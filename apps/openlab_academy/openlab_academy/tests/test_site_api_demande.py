@@ -283,6 +283,11 @@ class TestPageDeConfirmation(FrappeTestCase):
 
     def setUp(self):
         frappe.set_user("Administrator")
+        # Le compte d'envoi est pose ici, et pas seulement dans les classes qui lisent un courriel :
+        # ces tests passent par la route, qui en depose un. Sans lui, la classe ne passait qu'en
+        # s'appuyant sur un compte laisse en base par une autre suite — un test qui depend de ce
+        # qu'une autre a oublie ne tient pas.
+        _un_compte_sortant()
         _inscriptions(True)
         self.parcours = _un_parcours()
         frappe.db.delete(DOCTYPE)
@@ -311,6 +316,32 @@ class TestPageDeConfirmation(FrappeTestCase):
 
     def test_un_lien_sans_jeton_ne_rend_pas_de_jeton(self):
         self.assertEqual(self._page("").jeton, "")
+
+
+class TestUnAppelMalForme(FrappeTestCase):
+    """Un champ manquant doit recevoir le refus ordinaire, et non une trace Python.
+
+    Sans valeur par defaut, un appel incomplet sort en `TypeError` avant d'entrer dans la route, et
+    Frappe repond a un visiteur anonyme par une pile nommant les fichiers de l'application. Observe
+    au curl sur le banc, pas en test : la preuve est ici pour qu'il ne revienne pas.
+    """
+
+    def setUp(self):
+        frappe.set_user("Administrator")
+        _inscriptions(True)
+        _sans_validation(self)
+        frappe.set_user("Guest")
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_la_demande_sans_aucun_champ_est_un_refus_ordinaire(self):
+        with self.assertRaises(frappe.DoesNotExistError):
+            demander_inscription()
+
+    def test_la_confirmation_sans_jeton_est_un_refus_ordinaire(self):
+        with self.assertRaises(frappe.ValidationError):
+            confirmer_demande()
 
 
 class TestLesDeuxGabaritsDuChemin(FrappeTestCase):

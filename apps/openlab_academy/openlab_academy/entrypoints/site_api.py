@@ -181,7 +181,8 @@ def _parcours_exige(parcours) -> str:
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=LIMITE_DEMANDE, seconds=HEURE)
-def demander_inscription(parcours: str, nom: str, courriel: str, telephone: str = "") -> dict:
+def demander_inscription(parcours: str = "", nom: str = "", courriel: str = "",
+                         telephone: str = "") -> dict:
     """Enregistre une demande d'inscription, et dépose le courriel qui la fera confirmer.
 
     **Rend toujours `{"recu": True}`**, quelle que soit l'issue : qu'une adresse ait déjà un compte,
@@ -192,6 +193,11 @@ def demander_inscription(parcours: str, nom: str, courriel: str, telephone: str 
     voisines : un parcours retiré est traité comme inexistant. Les champs sont bornés — le nom par
     le domaine, le téléphone ici, parce qu'un numéro mal saisi ne doit pas faire perdre une
     inscription.
+
+    **Tous les paramètres ont une valeur par défaut**, et ce n'est pas une facilité : sans elle, un
+    appel auquel il manque un champ sort en `TypeError`, et Frappe répond à un visiteur anonyme par
+    une trace Python nommant les fichiers de l'application. Avec elle, l'appel mal formé reçoit le
+    refus ordinaire, comme un champ vide.
     """
     cours = _parcours_exige(parcours)
     if not _CatalogueDuSite().inscriptions_ouvertes(cours):
@@ -216,7 +222,7 @@ def demander_inscription(parcours: str, nom: str, courriel: str, telephone: str 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=LIMITE_DEMANDE, seconds=HEURE)
-def confirmer_demande(jeton: str) -> dict:
+def confirmer_demande(jeton: str = "") -> dict:
     """Confirme la demande que ce jeton désigne : le compte naît ici, et nulle part ailleurs.
 
     Le refus ne dit jamais pourquoi. Un jeton inconnu, expiré ou déjà servi reçoivent le même
