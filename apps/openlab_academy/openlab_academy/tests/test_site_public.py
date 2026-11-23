@@ -567,3 +567,65 @@ class TestCeQuUneCartePorte(FrappeTestCase):
                         "course": autre, "content": ""}).insert(ignore_permissions=True)
         compte = catalogue_public.seances_par_parcours([self.cours, autre])
         self.assertEqual((compte[self.cours], compte[autre]), (3, 1))
+
+
+class TestPageDeConnexion(FrappeTestCase):
+    """La page `/login` est celle de Frappe, habillée en CSS seul.
+
+    C'est la page que le parcours d'inscription atteint deux fois : au lien de première connexion,
+    puis à chaque retour. Elle est donc habillée — mais sans surcharger le gabarit de Frappe ni le
+    recopier dans l'application : une mise à jour de Frappe ne doit rien casser, et il n'y a pas de
+    gabarit dupliqué à tenir. La feuille est déjà servie sur toutes les pages web (`hooks.py`), et
+    la page expose des classes stables.
+
+    Le contrôle de couleur n'est pas cosmétique : du texte blanc sur l'orange vif `#EC7623` tombe
+    sous le seuil AA. La charte réserve l'orange vif aux filets et aux accents, et pose le texte
+    blanc sur `--ol-orange-deep` (5,1:1).
+    """
+
+    def test_notre_feuille_de_style_est_servie_sur_les_pages_web(self):
+        from openlab_academy import hooks
+        self.assertIn("/assets/openlab_academy/css/openlab.css", hooks.web_include_css)
+
+    def test_la_feuille_habille_la_carte_de_connexion(self):
+        css = _la_feuille()
+        for prise in (".login-content", ".btn-login", ".page-card-head"):
+            with self.subTest(prise=prise):
+                self.assertIn(prise, css)
+
+    def test_le_bouton_de_connexion_n_emploie_pas_l_orange_vif_sous_du_blanc(self):
+        regle = _regle_de(".login-content .btn-login")
+        self.assertNotIn("#EC7623", regle.upper())
+        self.assertIn("--ol-orange-deep", regle)
+
+    def test_aucune_couleur_en_dur_dans_la_section_de_connexion(self):
+        """Les jetons de la charte, et eux seuls : une couleur en dur y échappe au thème."""
+        import re
+        self.assertEqual(re.findall(r"#[0-9A-Fa-f]{3,8}", _la_section()), [])
+
+    def test_le_focus_reste_visible_dans_la_carte(self):
+        """Au clavier seul, le parcours de tabulation doit rester lisible de bout en bout."""
+        self.assertIn(":focus-visible", _la_section())
+
+
+def _la_feuille() -> str:
+    import pathlib
+    from openlab_academy import hooks
+    racine = pathlib.Path(hooks.__file__).resolve().parent
+    return (racine / "public" / "css" / "openlab.css").read_text(encoding="utf-8")
+
+
+MARQUE_SECTION = "/* ---- Page de connexion"
+
+
+def _la_section() -> str:
+    """La section d'habillage de la connexion, et elle seule."""
+    css = _la_feuille()
+    debut = css.index(MARQUE_SECTION)
+    return css[debut:]
+
+
+def _regle_de(selecteur: str) -> str:
+    section = _la_section()
+    debut = section.index(selecteur)
+    return section[debut:section.index("}", debut)]

@@ -27,6 +27,22 @@ ADRESSE_CONNUE = "deja.connue@exemple.ci"
 TITRE_ESSAI = "Parcours d essai des routes"
 
 
+def _sans_validation(cas) -> None:
+    """Neutralise la validation de transaction pour la duree du test.
+
+    La confirmation valide sa prise de jeton : il le faut, sans quoi l'annulation de transaction
+    d'un refus ressusciterait le jeton. Mais en test cette validation survit au `rollback` de la
+    classe, et le compte cree reste en base : le test suivant prendrait alors la branche « compte
+    existant » et ne mesurerait plus rien. La regle elle-meme est eprouvee la ou elle vit, sur le
+    cas d'usage et ses doubles (`test_accueillir_un_apprenant`).
+    """
+    import unittest.mock
+
+    patch = unittest.mock.patch.object(frappe.db, "commit")
+    patch.start()
+    cas.addCleanup(patch.stop)
+
+
 def _inscriptions(ouvertes: bool) -> None:
     """Ouvre ou ferme les inscriptions publiques du site.
 
@@ -50,16 +66,25 @@ def _un_parcours(publie: int = 1) -> str:
     ailleurs. Ce qui s'eprouve ici est la demande et sa confirmation.
     """
     existant = frappe.db.get_value("LMS Course", {"title": TITRE_ESSAI})
-    if existant:
-        frappe.db.set_value("LMS Course", existant,
-                            {"published": publie, CHAMP_GRATUIT: 1})
-        return existant
-    cours = frappe.get_doc({"doctype": "LMS Course", "title": TITRE_ESSAI, "published": publie,
-                            "short_introduction": "i", "description": "d",
-                            "instructors": [{"instructor": "Administrator"}]}
-                           ).insert(ignore_permissions=True).name
-    frappe.db.set_value("LMS Course", cours, CHAMP_GRATUIT, 1)
-    return cours
+    if not existant:
+        existant = frappe.get_doc({"doctype": "LMS Course", "title": TITRE_ESSAI,
+                                   "published": publie, "short_introduction": "i",
+                                   "description": "d",
+                                   "instructors": [{"instructor": "Administrator"}]}
+                                  ).insert(ignore_permissions=True).name
+    # La gratuité passe par le document, et non par une écriture directe : c'est le crochet de
+    # sauvegarde qui décoche « inscription autonome désactivée » quand un parcours devient gratuit.
+    # Écrite en base à côté, la case resterait cochée et le LMS refuserait l'inscription.
+    doc = frappe.get_doc("LMS Course", existant)
+    doc.published = publie
+    doc.set(CHAMP_GRATUIT, 1)
+    # « Inscription autonome désactivée » est posée ici aussi, et volontairement : le crochet qui la
+    # décoche ne le fait qu'au moment où un parcours *devient* gratuit, et un parcours d'essai déjà
+    # marqué gratuit ne repasse jamais par cette transition. Sans elle, le LMS refuse l'inscription
+    # directe et ce n'est pas ce qu'on mesure.
+    doc.disable_self_learning = 0
+    doc.save(ignore_permissions=True)
+    return existant
 
 
 class TestRouteDemande(FrappeTestCase):
@@ -77,6 +102,7 @@ class TestRouteDemande(FrappeTestCase):
         # La limite de débit vit dans Redis, que la transaction de test n'annule pas : sans cette
         # remise à zéro, relancer la suite dans l'heure buterait sur le cinquième appel.
         frappe.cache().delete_keys("rate-limit-*")
+        _sans_validation(self)
         frappe.set_user("Guest")
 
     def tearDown(self):
@@ -153,6 +179,7 @@ class TestRouteConfirmation(FrappeTestCase):
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
         frappe.cache().delete_keys("rate-limit-*")
+        _sans_validation(self)
         frappe.set_user("Guest")
 
     def tearDown(self):
@@ -260,6 +287,7 @@ class TestPageDeConfirmation(FrappeTestCase):
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
         frappe.cache().delete_keys("rate-limit-*")
+        _sans_validation(self)
 
     def _page(self, jeton: str) -> dict:
         from openlab_academy.www import confirmer_inscription
