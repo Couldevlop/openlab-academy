@@ -53,8 +53,8 @@
    "fieldname": "telephone",
    "fieldtype": "Data",
    "label": "Telephone",
-   "options": "Phone",
-   "length": 40
+   "length": 40,
+   "description": "Tel que saisi, borne en longueur. Aucun format n'est impose : un numero local mal devine ne doit pas faire perdre une inscription."
   },
   {
    "fieldname": "statut",

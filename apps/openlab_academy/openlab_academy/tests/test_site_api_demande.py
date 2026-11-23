@@ -1,0 +1,285 @@
+"""Les deux routes publiques de l'inscription, éprouvées en visiteur anonyme.
+
+Ces tests s'exécutent en `Guest`, et c'est le point : en Administrator ils emprunteraient un chemin
+que la production ne prend jamais, et les droits ne prouveraient rien.
+
+Trois propriétés sont gardées ici.
+
+**La réponse de la demande est constante.** Qu'une adresse ait déjà un compte ou non, la route
+répond la même chose. Autrement, elle devient un moyen de savoir qui est inscrit à l'académie.
+
+**La route n'écrit qu'une demande.** Aucun compte ne naît d'un POST anonyme ; seule la confirmation
+par courriel en crée un.
+
+**Les refus ne disent pas pourquoi.** Un jeton invalide, expiré ou déjà servi reçoivent le même
+message : distinguer les cas ferait de cette route un oracle.
+"""
+import frappe
+from frappe.tests.utils import FrappeTestCase
+
+from openlab_academy.entrypoints.site_api import confirmer_demande, demander_inscription
+from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
+from openlab_academy.infrastructure.reglages_source_frappe import DOCTYPE as DOCTYPE_REGLAGES
+from openlab_academy.infrastructure.demandes_frappe import DOCTYPE, empreinte
+from openlab_academy.tests.test_courriels_inscription import _un_compte_sortant
+
+ADRESSE_CONNUE = "deja.connue@exemple.ci"
+TITRE_ESSAI = "Parcours d essai des routes"
+
+
+def _inscriptions(ouvertes: bool) -> None:
+    """Ouvre ou ferme les inscriptions publiques du site.
+
+    Ce banc les laisse suspendues ; sans cette bascule, tous ces tests ne mesureraient que la
+    suspension. Et la fermeture est elle-même un cas à éprouver : un lien de confirmation ne doit
+    pas rouvrir une fenêtre fermée depuis.
+    """
+    doc = frappe.get_single(DOCTYPE_REGLAGES)
+    doc.inscriptions_ouvertes = 1 if ouvertes else 0
+    # La phase de lancement masque tout parcours hors de sa liste, et `refuser_inscription` refuse
+    # alors l'inscription : un parcours d'essai y resterait inaccessible.
+    doc.phase_lancement = 0
+    doc.save(ignore_permissions=True)
+
+
+def _un_parcours(publie: int = 1) -> str:
+    """Un parcours d'essai, offert : sans tarif ni cohorte, un parcours payant serait « ferme ».
+
+    La gratuite n'est pas une facilite ici : elle isole ce qu'on mesure. Le chemin payant a ses
+    propres regles — cohorte d'accueil, tarif du jour, dossier — et elles sont deja eprouvees
+    ailleurs. Ce qui s'eprouve ici est la demande et sa confirmation.
+    """
+    existant = frappe.db.get_value("LMS Course", {"title": TITRE_ESSAI})
+    if existant:
+        frappe.db.set_value("LMS Course", existant,
+                            {"published": publie, CHAMP_GRATUIT: 1})
+        return existant
+    cours = frappe.get_doc({"doctype": "LMS Course", "title": TITRE_ESSAI, "published": publie,
+                            "short_introduction": "i", "description": "d",
+                            "instructors": [{"instructor": "Administrator"}]}
+                           ).insert(ignore_permissions=True).name
+    frappe.db.set_value("LMS Course", cours, CHAMP_GRATUIT, 1)
+    return cours
+
+
+class TestRouteDemande(FrappeTestCase):
+    def setUp(self):
+        frappe.set_user("Administrator")
+        _un_compte_sortant()
+        _inscriptions(True)
+        self.parcours = _un_parcours()
+        if not frappe.db.exists("User", ADRESSE_CONNUE):
+            frappe.get_doc({"doctype": "User", "email": ADRESSE_CONNUE, "first_name": "Deja",
+                            "enabled": 1, "user_type": "Website User",
+                            "send_welcome_email": 0}).insert(ignore_permissions=True)
+        frappe.db.delete(DOCTYPE)
+        frappe.db.delete("Email Queue")
+        # La limite de débit vit dans Redis, que la transaction de test n'annule pas : sans cette
+        # remise à zéro, relancer la suite dans l'heure buterait sur le cinquième appel.
+        frappe.cache().delete_keys("rate-limit-*")
+        frappe.set_user("Guest")
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_la_reponse_est_la_meme_pour_une_adresse_connue_et_une_inconnue(self):
+        connue = demander_inscription(self.parcours, "Kone", ADRESSE_CONNUE)
+        inconnue = demander_inscription(self.parcours, "Kone", "jamais.vue@exemple.ci")
+        self.assertEqual(connue, inconnue)
+        self.assertEqual(connue, {"recu": True})
+
+    def test_aucun_compte_n_est_cree_par_la_route(self):
+        avant = frappe.db.count("User")
+        demander_inscription(self.parcours, "Kone", "jamais.vue@exemple.ci")
+        self.assertEqual(frappe.db.count("User"), avant)
+
+    def test_une_demande_est_ecrite_et_un_courriel_depose(self):
+        demander_inscription(self.parcours, "Kone", "  Awa@Exemple.CI ")
+        self.assertEqual(frappe.db.count(DOCTYPE, {"courriel": "awa@exemple.ci"}), 1)
+        self.assertEqual(frappe.db.count("Email Queue"), 1)
+
+    def test_un_parcours_inexistant_est_traite_comme_inexistant(self):
+        with self.assertRaises(frappe.DoesNotExistError):
+            demander_inscription("parcours-fantome", "Kone", "awa@exemple.ci")
+        self.assertEqual(frappe.db.count(DOCTYPE), 0)
+
+    def test_un_parcours_retire_du_catalogue_est_traite_comme_inexistant(self):
+        frappe.set_user("Administrator")
+        _un_parcours(publie=0)
+        frappe.set_user("Guest")
+        with self.assertRaises(frappe.DoesNotExistError):
+            demander_inscription(self.parcours, "Kone", "awa@exemple.ci")
+
+    def test_une_demande_pendant_une_suspension_est_refusee_sans_courriel(self):
+        """Inutile de promettre par courriel ce que le clic refusera au bout du compte."""
+        frappe.set_user("Administrator")
+        _inscriptions(False)
+        frappe.set_user("Guest")
+        try:
+            with self.assertRaises(frappe.ValidationError):
+                demander_inscription(self.parcours, "Kone", "suspendue@exemple.ci")
+        finally:
+            frappe.set_user("Administrator")
+            _inscriptions(True)
+        self.assertEqual(frappe.db.count(DOCTYPE), 0)
+        self.assertEqual(frappe.db.count("Email Queue"), 0)
+
+    def test_une_adresse_invalide_est_refusee_sans_nommer_de_compte(self):
+        with self.assertRaises(frappe.ValidationError) as e:
+            demander_inscription(self.parcours, "Kone", "awa.exemple.ci")
+        self.assertNotIn("@", str(e.exception))
+
+    def test_un_nom_vide_est_refuse(self):
+        with self.assertRaises(frappe.ValidationError):
+            demander_inscription(self.parcours, "   ", "awa@exemple.ci")
+
+    def test_un_nom_demesure_est_refuse(self):
+        with self.assertRaises(frappe.ValidationError):
+            demander_inscription(self.parcours, "K" * 400, "awa@exemple.ci")
+
+    def test_un_telephone_demesure_est_borne_et_non_refuse(self):
+        """Un numéro mal saisi ne doit pas faire perdre une inscription : il est tronqué."""
+        demander_inscription(self.parcours, "Kone", "awa@exemple.ci", "0" * 200)
+        garde = frappe.db.get_value(DOCTYPE, {"courriel": "awa@exemple.ci"}, "telephone")
+        self.assertLessEqual(len(garde), 40)
+
+
+class TestRouteConfirmation(FrappeTestCase):
+    def setUp(self):
+        frappe.set_user("Administrator")
+        _un_compte_sortant()
+        _inscriptions(True)
+        self.parcours = _un_parcours()
+        frappe.db.delete(DOCTYPE)
+        frappe.db.delete("Email Queue")
+        frappe.cache().delete_keys("rate-limit-*")
+        frappe.set_user("Guest")
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_un_jeton_invalide_ne_dit_pas_pourquoi(self):
+        with self.assertRaises(frappe.ValidationError) as e:
+            confirmer_demande("jeton-faux")
+        message = str(e.exception).lower()
+        for aveu in ("expir", "existe", "servi", "rejou", "inconnu"):
+            with self.subTest(aveu=aveu):
+                self.assertNotIn(aveu, message)
+
+    def test_un_jeton_vide_est_refuse(self):
+        with self.assertRaises(frappe.ValidationError):
+            confirmer_demande("")
+
+    def test_un_jeton_rejoue_est_refuse_et_ne_fait_qu_un_compte(self):
+        demander_inscription(self.parcours, "Kone", "bout@exemple.ci")
+        jeton = _jeton_du_dernier_courriel()
+        premiere = confirmer_demande(jeton)
+        self.assertIn("destination", premiere)
+        frappe.set_user("Guest")
+        with self.assertRaises(frappe.ValidationError):
+            confirmer_demande(jeton)
+        self.assertEqual(frappe.db.count("User", {"name": "bout@exemple.ci"}), 1)
+
+    def test_la_confirmation_cree_le_compte_et_inscrit(self):
+        demander_inscription(self.parcours, "Kone", "accueil@exemple.ci")
+        confirmer_demande(_jeton_du_dernier_courriel())
+        self.assertTrue(frappe.db.exists("User", "accueil@exemple.ci"))
+        self.assertIn("LMS Student", frappe.get_roles("accueil@exemple.ci"))
+        self.assertEqual(frappe.db.get_value(DOCTYPE, {"courriel": "accueil@exemple.ci"},
+                                             "statut"), "confirmee")
+        self.assertEqual(frappe.db.count("Email Queue"), 2)
+
+    def test_un_parcours_retire_entre_la_demande_et_le_clic_refuse_sans_creer(self):
+        demander_inscription(self.parcours, "Kone", "retire@exemple.ci")
+        jeton = _jeton_du_dernier_courriel()
+        frappe.db.set_value("LMS Course", self.parcours, "published", 0)
+        frappe.set_user("Guest")
+        with self.assertRaises(frappe.ValidationError):
+            confirmer_demande(jeton)
+        self.assertFalse(frappe.db.exists("User", "retire@exemple.ci"))
+        self.assertEqual(frappe.db.get_value(DOCTYPE, {"courriel": "retire@exemple.ci"},
+                                             "statut"), "refusee")
+
+    def test_une_fenetre_fermee_entre_la_demande_et_le_clic_refuse_sans_creer(self):
+        demander_inscription(self.parcours, "Kone", "ferme@exemple.ci")
+        jeton = _jeton_du_dernier_courriel()
+        _inscriptions(False)
+        frappe.set_user("Guest")
+        try:
+            with self.assertRaises(frappe.ValidationError):
+                confirmer_demande(jeton)
+        finally:
+            frappe.set_user("Administrator")
+            _inscriptions(True)
+        self.assertFalse(frappe.db.exists("User", "ferme@exemple.ci"))
+        self.assertEqual(frappe.db.get_value(DOCTYPE, {"courriel": "ferme@exemple.ci"},
+                                             "statut"), "refusee")
+
+    def test_le_jeton_n_est_jamais_stocke_en_clair(self):
+        demander_inscription(self.parcours, "Kone", "clair@exemple.ci")
+        jeton = _jeton_du_dernier_courriel()
+        garde = frappe.db.get_value(DOCTYPE, {"courriel": "clair@exemple.ci"}, "empreinte_jeton")
+        self.assertNotEqual(garde, jeton)
+        self.assertEqual(garde, empreinte(jeton))
+
+
+def _jeton_du_dernier_courriel() -> str:
+    """Le jeton tel que la personne le reçoit : extrait du lien du courriel, pas de la base.
+
+    Le message est un courriel complet, en « quoted-printable » : il se lit avec l'analyseur de la
+    bibliothèque standard, et non à coups de remplacements — un retour à la ligne doux tombé au
+    milieu du jeton suffirait sinon à en lire un faux.
+    """
+    import email
+    import re
+
+    frappe.set_user("Administrator")
+    brut = frappe.get_all("Email Queue", fields=["message"], order_by="creation desc")[0].message
+    message = email.message_from_string(brut)
+    for partie in message.walk():
+        if partie.get_content_type() != "text/plain":
+            continue
+        corps = partie.get_payload(decode=True).decode(partie.get_content_charset() or "utf-8")
+        trouve = re.search(r"confirmer-inscription\?j=([0-9a-zA-Z]+)", corps)
+        if trouve:
+            return trouve.group(1)
+    raise AssertionError("aucun lien de confirmation dans le dernier courriel")
+
+
+class TestPageDeConfirmation(FrappeTestCase):
+    """La page du lien : un chargement ne confirme rien.
+
+    Un client de messagerie précharge les liens qu'il reçoit, et un antivirus de passerelle les
+    ouvre pour les inspecter. Si le chargement confirmait, le jeton serait brûlé par un robot.
+    """
+
+    def setUp(self):
+        frappe.set_user("Administrator")
+        _inscriptions(True)
+        self.parcours = _un_parcours()
+        frappe.db.delete(DOCTYPE)
+        frappe.db.delete("Email Queue")
+        frappe.cache().delete_keys("rate-limit-*")
+
+    def _page(self, jeton: str) -> dict:
+        from openlab_academy.www import confirmer_inscription
+        frappe.form_dict = frappe._dict(j=jeton)
+        contexte = frappe._dict()
+        confirmer_inscription.get_context(contexte)
+        return contexte
+
+    def test_le_chargement_de_la_page_ne_confirme_rien(self):
+        frappe.set_user("Guest")
+        demander_inscription(self.parcours, "Kone", "page@exemple.ci")
+        jeton = _jeton_du_dernier_courriel()
+        self._page(jeton)
+        self.assertFalse(frappe.db.exists("User", "page@exemple.ci"))
+        self.assertEqual(frappe.db.get_value(DOCTYPE, {"courriel": "page@exemple.ci"},
+                                             "statut"), "recue")
+
+    def test_la_page_reporte_le_jeton_borne_en_longueur(self):
+        contexte = self._page("a" * 500)
+        self.assertEqual(len(contexte.jeton), 128)
+
+    def test_un_lien_sans_jeton_ne_rend_pas_de_jeton(self):
+        self.assertEqual(self._page("").jeton, "")
