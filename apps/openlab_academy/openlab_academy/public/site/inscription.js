@@ -7,6 +7,11 @@
  *
  * Il n'envoie qu'un nom de parcours. Ni la cohorte, ni le prix, ni l'identité : le serveur les décide, et
  * l'API refuserait de toute façon ce qu'il n'a pas choisi lui-même.
+ *
+ * Le visiteur sans compte, lui, poste une **demande**. La réponse du serveur est la même dans tous les
+ * cas, et ce script n'en dit pas davantage : annoncer « cette adresse a déjà un compte » referait ici
+ * la fuite que la route refuse de faire. Le formulaire fonctionne aussi sans ce script, par l'envoi
+ * ordinaire du navigateur — mais c'est lui qui évite de quitter la page.
  */
 (function () {
   'use strict'
@@ -68,4 +73,49 @@
   }
 
   if (bouton) bouton.addEventListener('click', inscrire)
+
+  // ---- La demande d'inscription d'un visiteur sans compte ----
+
+  const formulaire = offre.querySelector('[data-role="demande"]')
+  const etat = offre.querySelector('[data-role="demande-etat"]')
+
+  function annoncer(message) {
+    if (etat) etat.textContent = message
+  }
+
+  async function demander(evenement) {
+    evenement.preventDefault()
+    const envoi = formulaire.querySelector('[data-role="demander"]')
+    const champs = new FormData(formulaire)
+    envoi.disabled = true
+    annoncer('Envoi\u2026')
+    try {
+      const reponse = await fetch('/api/method/openlab_academy.entrypoints.site_api.demander_inscription', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': jeton(),
+        },
+        body: JSON.stringify({
+          parcours,
+          nom: champs.get('nom') || '',
+          courriel: champs.get('courriel') || '',
+          telephone: champs.get('telephone') || '',
+        }),
+      })
+      if (!reponse.ok) {
+        annoncer(await messageDe(reponse))
+        envoi.disabled = false
+        return
+      }
+      // Le même mot, qu'un compte existe ou non : le serveur ne le dit pas, et la page non plus.
+      formulaire.hidden = true
+      annoncer('C\u2019est enregistr\u00e9. Ouvrez le courriel que nous venons de vous envoyer pour confirmer votre inscription.')
+    } catch (_) {
+      annoncer('Connexion interrompue. V\u00e9rifiez votre r\u00e9seau, puis r\u00e9essayez.')
+      envoi.disabled = false
+    }
+  }
+
+  if (formulaire) formulaire.addEventListener('submit', demander)
 })()

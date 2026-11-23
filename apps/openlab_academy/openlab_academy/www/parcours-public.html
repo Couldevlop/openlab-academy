@@ -97,6 +97,31 @@
         <a class="ol-bouton ol-bouton--sobre" href="{{ lien_parcours }}">{{ _("Voir les autres parcours") }}</a>
       {% elif connecte %}
         <button class="ol-bouton" type="button" data-role="inscrire">{{ _("M’inscrire") }}</button>
+      {% elif peut_demander %}
+        {#- Le visiteur sans compte demande son inscription. Le compte naît de la confirmation
+            reçue par courriel, jamais d'ici : cette page n'écrit qu'une demande inerte. Le parcours
+            vient de l'URL et n'est pas un champ du formulaire — ce que le client ne fournit pas,
+            il ne peut pas le falsifier. -#}
+        <form class="ol-demande" data-role="demande" novalidate>
+          <p class="ol-demande-intro">{{ _("Laissez-nous ces trois informations : vous recevrez un courriel pour confirmer votre inscription.") }}</p>
+          <label class="ol-champ">
+            <span>{{ _("Nom et prénoms") }}</span>
+            <input type="text" name="nom" maxlength="140" required autocomplete="name">
+          </label>
+          <label class="ol-champ">
+            <span>{{ _("Adresse électronique") }}</span>
+            <input type="email" name="courriel" maxlength="140" required autocomplete="email">
+          </label>
+          <label class="ol-champ">
+            <span>{{ _("Téléphone") }} <em>{{ _("(facultatif)") }}</em></span>
+            <input type="tel" name="telephone" maxlength="40" autocomplete="tel">
+          </label>
+          <button class="ol-bouton" type="submit" data-role="demander">{{ _("Demander mon inscription") }}</button>
+          <p class="ol-demande-etat" data-role="demande-etat" role="status" aria-live="polite"></p>
+        </form>
+        <p class="ol-note">{{ _("Vous avez déjà un compte ?") }}
+          <a href="{{ lien_connexion | e }}">{{ _("Me connecter") }}</a>
+        </p>
       {% else %}
         <a class="ol-bouton" href="{{ lien_connexion | e }}">{{ _("Me connecter pour m’inscrire") }}</a>
       {% endif %}

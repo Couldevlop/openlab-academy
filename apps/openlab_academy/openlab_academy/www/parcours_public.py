@@ -5,6 +5,9 @@ HTML non échappé (le gabarit applique `| e`, l'autoéchappement de Frappe éta
 refusé — caché ou fermé — est traité comme inexistant plutôt que signalé : un visiteur ne doit pas pouvoir
 apprendre, par la différence entre deux réponses, qu'un parcours existe et se prépare.
 
+Le visiteur sans compte y **demande** son inscription : le compte naît de la confirmation par
+courriel, jamais de cette page. Qui a déjà un compte garde le lien de connexion.
+
 La page **porte son offre**, calculée au serveur : état des inscriptions, prochaine session, prix. Elle est
 donc juste pour un robot d'indexation comme pour un navigateur sans JavaScript, et le script qui l'habille
 ne fait que l'actualiser et poster l'inscription.
@@ -72,6 +75,13 @@ def get_context(context) -> None:
     context.blocs = len(context.programme)
     context.seances = sum(len(bloc["seances"]) for bloc in context.programme)
     context.connecte = bool(site_api._apprenant())
+    # Le formulaire de demande ne paraît que là où la demande aboutirait : visiteur sans compte,
+    # offre ouverte, et inscription réellement possible — `inscriptions_ouvertes` relit au passage
+    # le masquage de la phase de lancement, que la vitrine ignore mais que l'inscription refuse.
+    # Un bouton qui promettrait ce que la route refuse userait la confiance plus sûrement qu'une
+    # page sans bouton.
+    context.peut_demander = (not context.connecte
+                             and site_api._CatalogueDuSite().inscriptions_ouvertes(cours))
     context.lien_connexion = "/login?redirect-to=" + frappe.utils.quoted(catalogue_public.lien_de(cours))
     context.metatags = {
         "title": context.titre,
