@@ -1,0 +1,118 @@
+{
+ "doctype": "DocType",
+ "name": "Demande Inscription OpenLab",
+ "module": "OpenLab Academy",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 1,
+ "field_order": [
+  "parcours",
+  "nom",
+  "courriel",
+  "telephone",
+  "statut",
+  "recue_le",
+  "motif",
+  "empreinte_jeton"
+ ],
+ "fields": [
+  {
+   "fieldname": "parcours",
+   "fieldtype": "Link",
+   "label": "Parcours",
+   "options": "LMS Course",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "nom",
+   "fieldtype": "Data",
+   "label": "Nom",
+   "length": 140,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "courriel",
+   "fieldtype": "Data",
+   "label": "Adresse electronique",
+   "options": "Email",
+   "length": 140,
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "Toujours enregistree normalisee : sans espaces de bord et sans casse."
+  },
+  {
+   "fieldname": "telephone",
+   "fieldtype": "Data",
+   "label": "Telephone",
+   "options": "Phone",
+   "length": 40
+  },
+  {
+   "fieldname": "statut",
+   "fieldtype": "Select",
+   "label": "Statut",
+   "options": "recue\nconfirmee\nrefusee\nexpiree",
+   "default": "recue",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "recue_le",
+   "fieldtype": "Date",
+   "label": "Recue le",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "motif",
+   "fieldtype": "Data",
+   "label": "Motif du refus",
+   "read_only": 1,
+   "description": "Rempli quand la demande est refusee : fenetre fermee, parcours retire, jeton expire."
+  },
+  {
+   "fieldname": "empreinte_jeton",
+   "fieldtype": "Data",
+   "label": "Empreinte du jeton",
+   "length": 64,
+   "read_only": 1,
+   "search_index": 1,
+   "description": "L'empreinte du jeton de confirmation, jamais le jeton. Effacee des que la demande est tranchee."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Intendant OpenLab",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-11-23 19:00:00",
+ "modified": "2026-11-23 19:00:00",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
