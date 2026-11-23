@@ -4,6 +4,8 @@ import frappe
 
 from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.entrypoints import cohorte, lancement, seed
+from openlab_academy.infrastructure import depot_filieres_frappe
+from openlab_academy.infrastructure import comptes_frappe
 from openlab_academy.infrastructure import deuxieme_facteur_frappe
 from openlab_academy.infrastructure.champs_frappe import champ_personnalise
 from openlab_academy.infrastructure import (domaines_frappe, parties_frappe, reglages_evaluation_frappe,
@@ -119,10 +121,14 @@ def after_install(commit: bool = True) -> None:
     reglages_evaluation_frappe.preparer()
     preparer_roles()
     deuxieme_facteur_frappe.preparer()
+    comptes_frappe.preparer()
     preparer_parcours_gratuits()
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
+    # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
+    depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont
@@ -140,10 +146,14 @@ def after_migrate(commit: bool = True) -> None:
     reglages_evaluation_frappe.preparer()
     preparer_roles()
     deuxieme_facteur_frappe.preparer()
+    comptes_frappe.preparer()
     preparer_parcours_gratuits()
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
+    # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
+    depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont

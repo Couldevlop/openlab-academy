@@ -16,9 +16,11 @@ passerait.
 """
 import frappe
 from frappe import _
+from frappe.utils import sha256_hash
 
 ROLE_APPRENANT = "LMS Student"
 LONGUEUR_MINIMALE = 12
+VALIDITE_HEURES = 72
 
 
 def mot_de_passe_tire() -> str:
@@ -75,18 +77,46 @@ def creer(adresse: str, nom: str, prenom: str = "", mot_de_passe: str = "") -> t
     return propre, True
 
 
-def lien_de_premiere_connexion(adresse: str, heures: int) -> str:
-    """L'adresse où la personne choisit son mot de passe. À usage unique, et datée.
+def preparer() -> None:
+    """Pose la durée de validité d'un lien de première connexion, et la pose pour de bon.
+
+    Frappe laisse ce réglage à zéro par défaut, et zéro ne veut pas dire « une heure » : il veut
+    dire *jamais d'expiration*. Un lien qui ouvre un compte, envoyé par courriel, ne doit pas rester
+    valide indéfiniment — une boîte consultée deux ans plus tard le rendrait encore. Le réglage est
+    donc écrit à l'installation et à chaque migration, et `lien_de_premiere_connexion` refuse de
+    fabriquer un lien si le site ne le porte pas.
+    """
+    frappe.db.set_single_value("System Settings", "reset_password_link_expiry_duration",
+                               VALIDITE_HEURES * 3600)
+
+
+def lien_de_premiere_connexion(adresse: str, heures: int = VALIDITE_HEURES) -> str:
+    """L'adresse où la personne choisit son mot de passe. À usage unique, et bornée dans le temps.
 
     C'est la clé de réinitialisation de Frappe : elle s'invalide dès qu'elle a servi, ce qui est
     exactement ce qu'on veut d'un lien envoyé par courriel.
+
+    **La clé est enregistrée hachée**, parce que c'est ainsi que Frappe la relit
+    (`_get_user_for_update_password` cherche `sha256_hash(key)`) : une clé écrite en clair ne
+    retrouverait aucun compte, et le lien serait mort-né. L'écrire hachée veut dire de surcroît
+    qu'une base lue par un tiers ne lui livre pas de lien utilisable.
+
+    **La fenêtre est refusée si le site ne la tient pas.** La borne de validité n'est pas gardée
+    ici : Frappe la lit dans `System Settings.reset_password_link_expiry_duration` au moment où la
+    clé sert. Accepter `heures` sans vérifier ce réglage serait promettre une expiration que
+    personne n'applique — on vérifie donc, et on refuse plutôt que de livrer un lien éternel.
     """
     propre = _normalisee(adresse)
     if not compte_existe(propre):
         frappe.throw(_("Ce compte n'existe pas."), frappe.DoesNotExistError)
+    borne = frappe.utils.cint(
+        frappe.db.get_single_value("System Settings", "reset_password_link_expiry_duration"))
+    if not borne or borne > heures * 3600:
+        frappe.throw(_("La durée de validité des liens de connexion n'est pas en place sur ce "
+                       "site : aucun lien n'est émis."), frappe.ValidationError)
     compte = frappe.get_doc("User", propre)
     cle = frappe.generate_hash()
-    compte.db_set("reset_password_key", cle, update_modified=False)
-    compte.db_set("last_reset_password_key_generated_on", frappe.utils.now(),
+    compte.db_set("reset_password_key", sha256_hash(cle), update_modified=False)
+    compte.db_set("last_reset_password_key_generated_on", frappe.utils.now_datetime(),
                   update_modified=False)
     return frappe.utils.get_url(f"/update-password?key={cle}")

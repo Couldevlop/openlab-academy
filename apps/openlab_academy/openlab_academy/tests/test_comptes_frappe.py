@@ -12,8 +12,11 @@ reprise de compte : il suffirait de connaître l'adresse d'un apprenant pour lui
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from openlab_academy.infrastructure.comptes_frappe import (LONGUEUR_MINIMALE, compte_existe, creer,
-                                                           lien_de_premiere_connexion)
+from frappe.utils import sha256_hash
+
+from openlab_academy.infrastructure.comptes_frappe import (LONGUEUR_MINIMALE, VALIDITE_HEURES,
+                                                           compte_existe, creer,
+                                                           lien_de_premiere_connexion, preparer)
 
 ROLE_APPRENANT = "LMS Student"
 
@@ -67,11 +70,36 @@ class TestAtelierDeComptes(FrappeTestCase):
             creer("essai.court@exemple.ci", "Kone", mot_de_passe="1" * (LONGUEUR_MINIMALE - 1))
 
     def test_le_lien_de_premiere_connexion_porte_une_cle(self):
+        preparer()
         creer(self.adresse, "Kone")
-        lien = lien_de_premiere_connexion(self.adresse, heures=72)
+        lien = lien_de_premiere_connexion(self.adresse, heures=VALIDITE_HEURES)
         self.assertIn("/update-password?key=", lien)
         self.assertTrue(frappe.db.get_value("User", self.adresse, "reset_password_key"))
 
+    def test_la_cle_du_lien_n_est_pas_enregistree_en_clair(self):
+        """Frappe relit la clé hachée : en clair, le lien serait mort-né et la base le livrerait."""
+        preparer()
+        creer(self.adresse, "Kone")
+        lien = lien_de_premiere_connexion(self.adresse)
+        cle = lien.split("key=")[1]
+        enregistree = frappe.db.get_value("User", self.adresse, "reset_password_key")
+        self.assertNotEqual(enregistree, cle)
+        self.assertEqual(enregistree, sha256_hash(cle))
+
+    def test_aucun_lien_n_est_emis_si_le_site_ne_borne_pas_leur_validite(self):
+        """Promettre une expiration que personne n'applique vaut moins que refuser le lien."""
+        preparer()
+        creer(self.adresse, "Kone")
+        frappe.db.set_single_value("System Settings", "reset_password_link_expiry_duration", 0)
+        with self.assertRaises(frappe.ValidationError):
+            lien_de_premiere_connexion(self.adresse)
+
+    def test_aucun_lien_n_est_emis_si_le_site_est_plus_large_que_la_fenetre_demandee(self):
+        preparer()
+        creer(self.adresse, "Kone")
+        with self.assertRaises(frappe.ValidationError):
+            lien_de_premiere_connexion(self.adresse, heures=VALIDITE_HEURES - 1)
+
     def test_le_lien_d_un_compte_inconnu_est_refuse(self):
         with self.assertRaises(frappe.DoesNotExistError):
-            lien_de_premiere_connexion("jamais.vue@exemple.ci", heures=72)
+            lien_de_premiere_connexion("jamais.vue@exemple.ci")
