@@ -119,11 +119,56 @@ bench --site <site> execute openlab_academy.entrypoints.securite.activer_le_seco
 
 # en cas de besoin : rouvre la porte, en toute circonstance
 bench --site <site> execute openlab_academy.entrypoints.securite.eteindre_le_second_facteur
+
+# un rôle marqué hors de notre trace, retiré un par un et nommé
+bench --site <site> execute openlab_academy.entrypoints.securite.retirer_le_second_facteur_d_un_role   --kwargs "{'role': 'All'}"
 ```
+
+La dernière commande traite un cas précis : le rôle `All`, que **tout le monde** porte, apprenants
+compris. Marqué `two_factor_auth` — par une autre application, par une main dans le bureau — il
+impose un second facteur à chaque apprenant sur un téléphone, ce que la plateforme refuse par
+ailleurs. `activer_le_second_facteur` ne le retirera pas : elle ne retire que ce qu'elle a posé, et
+cette asymétrie est voulue — une migration de routine ne doit pas désarmer une protection qu'elle
+n'a pas mise. Le retrait est donc explicite, un rôle à la fois. Un rôle que nous protégeons et qui
+serait le dernier est refusé : pour éteindre, il y a la commande qui l'annonce.
 
 Ces commandes ne sont pas exposées en API : le secret TOTP ne doit traverser ni une réponse HTTP,
 ni les journaux d'un navigateur. Une migration n'active jamais le second facteur d'elle-même ; si
 le réglage demandé n'est plus tenable, elle le laisse éteint et le dit.
+
+## Le compte d'envoi de courriel
+
+Rien de l'inscription publique ne fonctionne sans envoi : ni le courriel qui fait confirmer une
+demande, ni celui qui porte le lien de première connexion. Le compte d'envoi vit **en base**, dans
+un document `Email Account`, et jamais dans le dépôt.
+
+À créer une fois par site, dans le bureau (*Email Account* → nouveau) :
+
+| Champ | Ce qu'on y met |
+|---|---|
+| `Email Account Name` | un nom lisible, par exemple « Envoi Academy » |
+| `Email Address`, `Login ID` | l'adresse d'envoi |
+| `SMTP Server`, `SMTP Port` | le serveur sortant et son port |
+| `Use TLS` / `Use SSL` | selon ce que le serveur attend |
+| `Password` | le mot de passe de l'adresse |
+| `Enable Outgoing`, `Default Outgoing` | cochés tous les deux |
+
+**Les six valeurs se lisent dans le `.env` d'un autre projet du poste** (`SMTP_HOST`, `SMTP_PORT`,
+`SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`). Aucune ne va dans le dépôt, ni dans un
+commit, ni dans un fichier de configuration suivi : elles sont saisies dans le document et y
+restent.
+
+Pour éprouver l'envoi, déposer un message dans la file et lire son statut :
+
+```bash
+bench --site <site> execute frappe.sendmail   --kwargs "{'recipients': ['vous@exemple.ci'], 'subject': 'Essai', 'message': 'Essai', 'now': True}"
+```
+
+Attendu : le message reçu, et le document `Email Queue` correspondant au statut `Sent`. Un statut
+`Error` porte la raison dans son champ `error`.
+
+Les suites de tests, elles, ne dépendent pas de ce compte : elles en créent un d'essai, qui ne sort
+rien — seul le dépôt dans la file y est mesuré.
 
 ## Publier
 

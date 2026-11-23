@@ -3,12 +3,15 @@
 Le test qui compte est celui qui refuse l'activation quand plus personne ne peut entrer. Un second
 facteur mal posé ne se répare pas depuis l'écran qu'il vient de fermer.
 """
+import unittest.mock
+
 import frappe
 import pyotp
 from frappe.tests.utils import FrappeTestCase
 
 from openlab_academy.domain.deuxieme_facteur import (METHODE_PAR_DEFAUT, ROLES_PAR_DEFAUT, Reglage,
                                                      SecondFacteurInvalide)
+from openlab_academy.entrypoints.securite import retirer_le_second_facteur_d_un_role
 from openlab_academy.infrastructure import deuxieme_facteur_frappe as second
 
 ROLE = "System Manager"
@@ -232,3 +235,64 @@ class TestCeQuiNeNousAppartientPas(_Socle):
         second.preparer()
         self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 0)
         self.assertEqual(frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth"), 0)
+
+
+class TestLeRetraitDUnRoleMarqueHorsTrace(_Socle):
+    """Le rôle `All` porte `two_factor_auth` sans que la plateforme l'ait posé.
+
+    `appliquer` ne retire que ce qu'elle a posé, et cette asymétrie est voulue : une migration de
+    routine ne doit pas désarmer une protection qu'elle n'a pas mise. Il faut donc une commande
+    explicite, un rôle à la fois, nommé — jamais un balayage.
+
+    Le rôle `All` est porté par tout le monde, apprenants compris : marqué, il impose un second
+    facteur à chaque apprenant sur un téléphone, ce que la plateforme refuse par ailleurs.
+
+    La commande valide sa transaction — il le faut, c'est une commande de terminal. Ici elle est
+    neutralisée : sans cela, un enrôlement d'essai survivrait au `rollback` de la classe et ferait
+    échouer les tests voisins, qui comptent les porteurs.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self._sans_commit = unittest.mock.patch.object(frappe.db, "commit")
+        self._sans_commit.start()
+        self.addCleanup(self._sans_commit.stop)
+
+    def test_un_role_marque_hors_trace_se_retire_un_par_un(self):
+        frappe.db.set_value("Role", "All", "two_factor_auth", 1)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+
+    def test_un_role_deja_sans_second_facteur_est_rejouable_sans_erreur(self):
+        frappe.db.set_value("Role", "All", "two_factor_auth", 0)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+
+    def test_un_role_inconnu_est_refuse(self):
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role("Role Qui N Existe Pas")
+
+    def test_un_role_vide_est_refuse(self):
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role("")
+
+    def test_retirer_le_dernier_role_protege_est_refuse_quand_le_facteur_est_actif(self):
+        """Sinon la commande éteindrait la protection sans le dire, par la petite porte."""
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.REGLAGES, "roles_deuxieme_facteur", ROLE)
+        frappe.db.set_single_value(second.REGLAGES, "deuxieme_facteur", 1)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role(ROLE)
+        self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)
+
+    def test_un_role_hors_trace_se_retire_meme_quand_le_facteur_est_actif(self):
+        """`All` n'est pas un rôle protégé par nous : le retirer ne laisse le site sans rien."""
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.REGLAGES, "roles_deuxieme_facteur", ROLE)
+        frappe.db.set_single_value(second.REGLAGES, "deuxieme_facteur", 1)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+        frappe.db.set_value("Role", "All", "two_factor_auth", 1)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+        self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)
