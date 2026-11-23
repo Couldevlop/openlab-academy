@@ -146,7 +146,7 @@ un document `Email Account`, et jamais dans le dépôt.
 
 | Champ | Ce qu'on y met |
 |---|---|
-| `Email Account Name` | un nom lisible, par exemple « Envoi Academy » |
+| `Email Account Name` | un nom lisible ; sur le banc de développement : « Envoi Openlab Academy » |
 | `Email Address`, `Login ID` | l'adresse d'envoi |
 | `SMTP Server`, `SMTP Port` | le serveur sortant et son port |
 | `Use TLS` / `Use SSL` | selon ce que le serveur attend |
@@ -157,6 +157,23 @@ un document `Email Account`, et jamais dans le dépôt.
 `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`). Aucune ne va dans le dépôt, ni dans un
 commit, ni dans un fichier de configuration suivi : elles sont saisies dans le document et y
 restent.
+
+`SMTP_SECURE` ne tranche pas à lui seul : selon l'outil qui a écrit le fichier il vaut `ssl`, `tls`
+ou un booléen. C'est le port qui décide — 465 veut `Use SSL`, 587 et 25 veulent `Use TLS`. Cocher
+les deux, ou se tromper, donne une authentification qui passe et un envoi qui échoue plus tard.
+
+Pour vérifier le compte **sans rien envoyer** — la connexion et l'authentification, et elles seules :
+
+```bash
+bench --site <site> console
+```
+
+```python
+frappe.get_doc("Email Account", "<nom du compte>").get_smtp_server().session
+```
+
+Une session rendue sans exception vaut preuve. Un refus d'authentification se voit ici, et non trois
+jours plus tard sur une inscription perdue.
 
 Pour éprouver l'envoi, déposer un message dans la file et lire son statut :
 

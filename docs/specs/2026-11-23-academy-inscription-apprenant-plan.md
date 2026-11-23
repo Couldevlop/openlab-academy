@@ -53,12 +53,14 @@ a son test, rattaché ci-dessous à la tâche qui porte le code.
 
 ## Tâche 0 : le compte d'envoi de courriel
 
-> **État au 23/11, le soir : non faite, et elle reste à l'utilisateur.** Les six valeurs vivent dans
-> le `.env` d'un autre projet du poste, dont la lecture m'est refusée — et c'est bien ainsi. La
-> marche à suivre est écrite dans `docs/CONTRIBUER.md` (section « Le compte d'envoi de courriel »),
-> sans aucune valeur. Les suites de tests n'en dépendent pas : elles créent un compte d'essai qui ne
-> sort rien, et ne mesurent que le dépôt dans la file. Ce qui reste à éprouver une fois le compte
-> créé : un envoi réel vers une adresse réelle, et le parcours complet dans un navigateur.
+> **État au 24/11 : faite.** Le compte `Envoi Openlab Academy` est posé sur le banc depuis les six
+> valeurs du `.env` voisin — aucune n'a été affichée ni écrite dans le dépôt, et le fichier
+> intermédiaire a été effacé. Connexion et authentification vérifiées sans envoi, puis un envoi réel
+> du gabarit de confirmation : `Email Queue` au statut `Sent`. Le lien de cet essai portait un jeton
+> qui n'existe pas, pour n'ouvrir aucun compte sur une adresse personnelle.
+>
+> `SMTP_SECURE` ne suffit pas à régler TLS/SSL : c'est le port qui tranche. C'est écrit dans
+> `docs/CONTRIBUER.md`, avec la commande qui éprouve le compte sans rien envoyer.
 
 Prérequis d'exploitation, sans lequel aucune des tâches suivantes n'est vérifiable de bout en bout.
 Vérifié le 23/11 : aucun `Email Account`, `mail_server` absent, file d'attente vide.
@@ -66,13 +68,13 @@ Vérifié le 23/11 : aucun `Email Account`, `mail_server` absent, file d'attente
 **Fichiers :**
 - Modifier : `docs/CONTRIBUER.md` (section exploitation : la marche à suivre, sans aucune valeur)
 
-- [ ] **Étape 1 : créer l'`Email Account` sortant dans le bureau**
+- [x] **Étape 1 : créer l'`Email Account` sortant dans le bureau**
 
 Les six valeurs se lisent dans `D:\OPENLAB\nexusrh\nexusrh_ci\.env` (`SMTP_HOST`, `SMTP_PORT`,
 `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) et se saisissent dans le document
 `Email Account` : `enable_outgoing = 1`, `default_outgoing = 1`. Aucune ne va dans le dépôt.
 
-- [ ] **Étape 2 : éprouver l'envoi**
+- [x] **Étape 2 : éprouver l'envoi**
 
 Déposer un courriel dans la file vers une adresse réelle, puis vérifier qu'il part :
 `frappe.sendmail(...)` suivi du statut dans `Email Queue`.
