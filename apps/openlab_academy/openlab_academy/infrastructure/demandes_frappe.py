@@ -46,10 +46,54 @@ class DepotDemandesFrappe:
         document.insert(ignore_permissions=True)
         return document.name
 
-    def par_empreinte(self, empreinte_jeton: str) -> tuple[str, Demande] | None:
-        """La demande que ce jeton désigne, ou rien. Une empreinte vide ne désigne jamais rien."""
+    def consommer(self, empreinte_jeton: str) -> tuple[str, Demande] | None:
+        """Prend le jeton, et ne le donne qu'à un seul appelant. Rend la demande, ou rien.
+
+        **C'est la seule lecture dont une confirmation a le droit de partir.** Lire d'abord puis
+        écrire ensuite laisse une fenêtre entre les deux : deux clics simultanés — un double clic,
+        un lien préchargé par le client de messagerie — y passent tous les deux et font naître deux
+        comptes. L'écriture conditionnelle ferme la fenêtre : `WHERE empreinte_jeton = …` est
+        évalué par la base sous verrou de ligne, et une seule des deux requêtes touche une ligne.
+        Qui n'en touche aucune a perdu, et n'obtient rien.
+
+        Le statut passe à `confirmee` ici même : c'est le prix de l'atomicité. La suite peut
+        encore refuser la demande — `refuser` repasse alors dessus — mais le jeton, lui, a déjà
+        servi, et c'est exactement ce qu'on veut d'un lien à usage unique.
+        """
         if not empreinte_jeton:
             return None
+        trouve = self._par_empreinte(empreinte_jeton)
+        if trouve is None:
+            return None
+        nom, demande = trouve
+        # `set_value` écrit par nom de document : il ne saurait pas porter la condition. La requête
+        # est donc écrite ici, avec la condition dans le `WHERE`.
+        frappe.db.sql(
+            f"update `tab{DOCTYPE}` set statut=%s, motif='', empreinte_jeton='', modified=%s "
+            "where name=%s and empreinte_jeton=%s and statut=%s",
+            (Statut.CONFIRMEE.value, frappe.utils.now(), nom, empreinte_jeton,
+             Statut.RECUE.value))
+        if frappe.db.sql("select row_count()")[0][0] != 1:
+            return None
+        return nom, demande
+
+    def par_empreinte(self, empreinte_jeton: str) -> tuple[str, Demande] | None:
+        """La demande que ce jeton désigne, sans la consommer. Pour lire, et pour les tests.
+
+        Une confirmation ne passe jamais par ici : elle emploie `consommer`, qui seul ferme la
+        fenêtre entre la lecture et l'écriture.
+        """
+        return self._par_empreinte(empreinte_jeton) if empreinte_jeton else None
+
+    def refuser(self, nom: str, motif: str) -> None:
+        """Passe la demande à `refusee` et garde le motif. Le jeton est déjà consommé."""
+        # Écriture directe, et non par le document : une demande tranchée n'a aucune règle de
+        # validation à rejouer, et l'empreinte doit partir dans la même requête que le statut —
+        # sans quoi un jeton resterait valide le temps d'un échec entre les deux.
+        frappe.db.set_value(DOCTYPE, nom, {"statut": Statut.REFUSEE.value, "motif": motif,
+                                           "empreinte_jeton": ""}, update_modified=True)
+
+    def _par_empreinte(self, empreinte_jeton: str) -> tuple[str, Demande] | None:
         ligne = frappe.db.get_value(
             DOCTYPE, {"empreinte_jeton": empreinte_jeton},
             ["name", "parcours", "nom", "courriel", "telephone", "statut", "recue_le"],
@@ -59,18 +103,3 @@ class DepotDemandesFrappe:
         return ligne.name, Demande(parcours=ligne.parcours, nom=ligne.nom, courriel=ligne.courriel,
                                    telephone=ligne.telephone or "", statut=Statut(ligne.statut),
                                    recue_le=ligne.recue_le)
-
-    def confirmer(self, nom: str) -> None:
-        """Passe la demande à `confirmee` et consomme son jeton."""
-        self._trancher(nom, Statut.CONFIRMEE, "")
-
-    def refuser(self, nom: str, motif: str) -> None:
-        """Passe la demande à `refusee`, garde le motif et consomme son jeton."""
-        self._trancher(nom, Statut.REFUSEE, motif)
-
-    def _trancher(self, nom: str, statut: Statut, motif: str) -> None:
-        # Écriture directe, et non par le document : une demande tranchée n'a aucune règle de
-        # validation à rejouer, et l'empreinte doit partir dans la même requête que le statut —
-        # sans quoi un jeton resterait valide le temps d'un échec entre les deux.
-        frappe.db.set_value(DOCTYPE, nom, {"statut": statut.value, "motif": motif,
-                                           "empreinte_jeton": ""}, update_modified=True)

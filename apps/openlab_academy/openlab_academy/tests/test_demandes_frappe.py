@@ -43,8 +43,8 @@ class TestDepotDemandes(FrappeTestCase):
 
     def test_une_empreinte_vide_ne_designe_jamais_rien(self):
         """Une demande tranchee a l'empreinte vide : sans cette garde, un jeton vide les retrouve."""
-        nom = self.depot.deposer(self._demande(), "empreinte-e")
-        self.depot.confirmer(nom)
+        self.depot.deposer(self._demande(), "empreinte-e")
+        self.depot.consommer("empreinte-e")
         self.assertIsNone(self.depot.par_empreinte(""))
         self.assertIsNone(self.depot.par_empreinte(None))
 
@@ -59,14 +59,34 @@ class TestDepotDemandes(FrappeTestCase):
         self.assertFalse(frappe.db.exists(DOCTYPE, {"empreinte_jeton": "jeton-secret"}))
         self.assertTrue(frappe.db.exists(DOCTYPE, {"empreinte_jeton": empreinte("jeton-secret")}))
 
-    def test_une_demande_confirmee_perd_son_empreinte(self):
+    def test_une_demande_consommee_perd_son_empreinte(self):
         nom = self.depot.deposer(self._demande(), "empreinte-b")
-        self.depot.confirmer(nom)
+        pris = self.depot.consommer("empreinte-b")
+        self.assertIsNotNone(pris)
+        self.assertEqual(pris[0], nom)
         self.assertIsNone(self.depot.par_empreinte("empreinte-b"))
         self.assertEqual(frappe.db.get_value(DOCTYPE, nom, "statut"), Statut.CONFIRMEE.value)
 
+    def test_un_seul_appelant_obtient_le_jeton(self):
+        """Deux clics simultanés ne font qu'un compte : la prise est une seule écriture, sous
+        condition. Le second appelant ne touche aucune ligne, et n'obtient rien."""
+        self.depot.deposer(self._demande(), "empreinte-course")
+        self.assertIsNotNone(self.depot.consommer("empreinte-course"))
+        self.assertIsNone(self.depot.consommer("empreinte-course"))
+
+    def test_une_demande_deja_tranchee_ne_se_consomme_pas(self):
+        """La condition porte aussi sur le statut : une demande traitée hors de ce chemin est
+        hors d'atteinte, même si son empreinte y était restée."""
+        nom = self.depot.deposer(self._demande(), "empreinte-f")
+        frappe.db.set_value(DOCTYPE, nom, "statut", Statut.REFUSEE.value)
+        self.assertIsNone(self.depot.consommer("empreinte-f"))
+
+    def test_un_jeton_vide_ne_se_consomme_pas(self):
+        self.assertIsNone(self.depot.consommer(""))
+
     def test_une_demande_refusee_porte_son_motif_et_perd_son_empreinte(self):
         nom = self.depot.deposer(self._demande(), "empreinte-c")
+        self.depot.consommer("empreinte-c")
         self.depot.refuser(nom, "fenetre fermee")
         self.assertIsNone(self.depot.par_empreinte("empreinte-c"))
         document = frappe.db.get_value(DOCTYPE, nom, ["statut", "motif"], as_dict=True)
