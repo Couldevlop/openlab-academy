@@ -569,37 +569,56 @@ class TestCeQuUneCartePorte(FrappeTestCase):
         self.assertEqual((compte[self.cours], compte[autre]), (3, 1))
 
 
-class TestPageDeConnexion(FrappeTestCase):
-    """La page `/login` est celle de Frappe, habillée en CSS seul.
+class TestPagesDAuthentification(FrappeTestCase):
+    """`/login` et `/update-password` sont celles de Frappe, habillees en CSS seul.
 
-    C'est la page que le parcours d'inscription atteint deux fois : au lien de première connexion,
-    puis à chaque retour. Elle est donc habillée — mais sans surcharger le gabarit de Frappe ni le
-    recopier dans l'application : une mise à jour de Frappe ne doit rien casser, et il n'y a pas de
-    gabarit dupliqué à tenir. La feuille est déjà servie sur toutes les pages web (`hooks.py`), et
-    la page expose des classes stables.
+    Ce sont les pages que l'inscription atteint : au lien de premiere connexion, puis a chaque
+    retour. Elles sont donc habillees — mais sans surcharger le gabarit de Frappe ni le recopier
+    dans l'application : une mise a jour de Frappe ne doit rien casser, et il n'y a pas de gabarit
+    duplique a tenir.
 
-    Le contrôle de couleur n'est pas cosmétique : du texte blanc sur l'orange vif `#EC7623` tombe
-    sous le seuil AA. La charte réserve l'orange vif aux filets et aux accents, et pose le texte
-    blanc sur `--ol-orange-deep` (5,1:1).
+    **Le test qui compte confronte les selecteurs au HTML reellement servi.** Une feuille de style
+    dont les selecteurs ne designent rien passe tous les controles de texte et n'habille rien : la
+    premiere version de cette section visait `.login-content .page-card-head`, alors que les deux
+    classes sont sur des elements voisins, et `/update-password` n'a aucun `.login-content`.
     """
+
+    PRISES = (".page-card", ".page-card-head", ".btn-primary")
+    PAGES = ("/login", "/update-password?key=inexistante")
+
+    @staticmethod
+    def _servie(chemin: str) -> str:
+        return _page_servie(chemin)
 
     def test_notre_feuille_de_style_est_servie_sur_les_pages_web(self):
         from openlab_academy import hooks
         self.assertIn("/assets/openlab_academy/css/openlab.css", hooks.web_include_css)
 
-    def test_la_feuille_habille_la_carte_de_connexion(self):
-        css = _la_feuille()
-        for prise in (".login-content", ".btn-login", ".page-card-head"):
-            with self.subTest(prise=prise):
-                self.assertIn(prise, css)
+    def test_les_prises_de_la_feuille_existent_vraiment_dans_le_html_servi(self):
+        for chemin in self.PAGES:
+            page = self._servie(chemin)
+            for prise in self.PRISES:
+                with self.subTest(chemin=chemin, prise=prise):
+                    self.assertIn(prise.lstrip("."), page)
 
-    def test_le_bouton_de_connexion_n_emploie_pas_l_orange_vif_sous_du_blanc(self):
-        regle = _regle_de(".login-content .btn-login")
+    def test_la_portee_de_la_section_est_une_section_que_la_page_porte(self):
+        """Sans quoi la section habillerait, ou n'habillerait pas, au hasard."""
+        css = _la_section()
+        self.assertIn(".for-login ", css)
+        self.assertIn(".for-reset-password ", css)
+        self.assertIn("for-login", self._servie("/login"))
+        self.assertIn("for-reset-password", self._servie("/update-password?key=inexistante"))
+        # Et la portee de `/login` n'est pas celle de `/update-password` : chacune doit etre
+        # nommee, sinon l'une des deux pages reste en gris.
+        self.assertNotIn("for-login", self._servie("/update-password?key=inexistante"))
+
+    def test_le_bouton_n_emploie_pas_l_orange_vif_sous_du_blanc(self):
+        regle = _regle_de(".for-login .btn-login")
         self.assertNotIn("#EC7623", regle.upper())
         self.assertIn("--ol-orange-deep", regle)
 
-    def test_aucune_couleur_en_dur_dans_la_section_de_connexion(self):
-        """Les jetons de la charte, et eux seuls : une couleur en dur y échappe au thème."""
+    def test_aucune_couleur_en_dur_dans_la_section(self):
+        """Les jetons de la charte, et eux seuls : une couleur en dur echappe au theme."""
         import re
         self.assertEqual(re.findall(r"#[0-9A-Fa-f]{3,8}", _la_section()), [])
 
@@ -615,17 +634,31 @@ def _la_feuille() -> str:
     return (racine / "public" / "css" / "openlab.css").read_text(encoding="utf-8")
 
 
-MARQUE_SECTION = "/* ---- Page de connexion"
+MARQUE_SECTION = "/* ---- Pages d'authentification"
 
 
 def _la_section() -> str:
-    """La section d'habillage de la connexion, et elle seule."""
+    """La section d'habillage des pages d'authentification, et elle seule."""
     css = _la_feuille()
-    debut = css.index(MARQUE_SECTION)
-    return css[debut:]
+    return css[css.index(MARQUE_SECTION):]
 
 
 def _regle_de(selecteur: str) -> str:
     section = _la_section()
     debut = section.index(selecteur)
     return section[debut:section.index("}", debut)]
+
+
+def _page_servie(chemin: str, utilisateur: str = "Guest") -> str:
+    """Le HTML d'une vraie requete HTTP.
+
+    `frappe.website.serve.get_response_content` ne suffit pas : hors contexte de requete il rend la
+    page d'erreur, dont le `<style>` contient par hasard les noms de classes cherches — un test bati
+    sur elle passe au vert en ne mesurant rien. Un client de requete, lui, traverse le routage, les
+    droits et les gabarits comme un navigateur.
+    """
+    from werkzeug.test import Client
+    import frappe.app
+    reponse = Client(frappe.app.application).get(
+        chemin, headers={"Host": frappe.local.site})
+    return reponse.get_data(as_text=True)

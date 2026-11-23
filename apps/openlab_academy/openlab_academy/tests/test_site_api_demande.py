@@ -13,6 +13,11 @@ par courriel en crée un.
 
 **Les refus ne disent pas pourquoi.** Un jeton invalide, expiré ou déjà servi reçoivent le même
 message : distinguer les cas ferait de cette route un oracle.
+
+Ce que ces tests **ne** mesurent pas, et qui se vérifie à la main sur la pile : la limite de débit,
+la méthode imposée et l'ouverture aux visiteurs. Les trois sont portées par des décorateurs que
+Frappe n'applique qu'à une vraie requête HTTP (`if not frappe.request: return fn(...)`) ; un appel
+Python direct les traverse sans les toucher.
 """
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -99,9 +104,6 @@ class TestRouteDemande(FrappeTestCase):
                             "send_welcome_email": 0}).insert(ignore_permissions=True)
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
-        # La limite de débit vit dans Redis, que la transaction de test n'annule pas : sans cette
-        # remise à zéro, relancer la suite dans l'heure buterait sur le cinquième appel.
-        frappe.cache().delete_keys("rate-limit-*")
         _sans_validation(self)
         frappe.set_user("Guest")
 
@@ -178,7 +180,6 @@ class TestRouteConfirmation(FrappeTestCase):
         self.parcours = _un_parcours()
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
-        frappe.cache().delete_keys("rate-limit-*")
         _sans_validation(self)
         frappe.set_user("Guest")
 
@@ -286,7 +287,6 @@ class TestPageDeConfirmation(FrappeTestCase):
         self.parcours = _un_parcours()
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
-        frappe.cache().delete_keys("rate-limit-*")
         _sans_validation(self)
 
     def _page(self, jeton: str) -> dict:
@@ -311,3 +311,59 @@ class TestPageDeConfirmation(FrappeTestCase):
 
     def test_un_lien_sans_jeton_ne_rend_pas_de_jeton(self):
         self.assertEqual(self._page("").jeton, "")
+
+
+class TestLesDeuxGabaritsDuChemin(FrappeTestCase):
+    r"""Les deux gabarits que le chemin traverse, compiles par Jinja.
+
+    Un test de contexte ne dit rien du gabarit. Le defaut qui a motive cette classe ne se voyait
+    nulle part ailleurs : `_('... n\'est plus valable ...')` dans un litteral Jinja, ou `\` est lu
+    comme un antislash echappe et l'apostrophe refermait la chaine. Le contexte restait juste, les
+    routes passaient, et la page entiere tombait en 500 au premier visiteur.
+
+    La compilation est la bonne mesure : elle leve une `TemplateSyntaxError` sur ce defaut, sans
+    dependre ni de la base ni du contexte web. Le rendu complet des pages d'authentification, lui,
+    passe par une vraie requete dans `test_site_public` ; ces deux pages-ci se verifient en plus a
+    la main dans un navigateur, ce que les tests ne remplacent pas.
+    """
+
+    GABARITS = (("confirmer_inscription", "confirmer-inscription.html"),
+                ("parcours_public", "parcours-public.html"))
+
+    @staticmethod
+    def _source(module_nom: str, gabarit: str) -> str:
+        import importlib
+        import pathlib
+        module = importlib.import_module("openlab_academy.www." + module_nom)
+        return (pathlib.Path(module.__file__).parent / gabarit).read_text(encoding="utf-8")
+
+    def test_les_deux_gabarits_compilent(self):
+        jenv = frappe.get_jenv()
+        for module_nom, gabarit in self.GABARITS:
+            with self.subTest(gabarit=gabarit):
+                jenv.parse(self._source(module_nom, gabarit))
+
+    def test_aucun_litteral_jinja_ne_porte_d_apostrophe_droite(self):
+        r"""La regle, plutot que le seul cas repare : `{{ _('... n\'est ...') }}` casse la page.
+
+        Deux parades suffisent et sont admises ici : un litteral entre guillemets doubles, ou
+        l'apostrophe typographique « ’ », qui ne ferme aucune chaine.
+        """
+        import re
+        for module_nom, gabarit in self.GABARITS:
+            source = self._source(module_nom, gabarit)
+            for litteral in re.findall(r"_\('((?:[^']|\')*)'\)", source):
+                with self.subTest(gabarit=gabarit, litteral=litteral[:40]):
+                    self.assertNotIn("\'", litteral)
+
+    def test_la_page_de_confirmation_porte_son_bouton_et_son_message(self):
+        source = self._source("confirmer_inscription", "confirmer-inscription.html")
+        self.assertIn('data-role="confirmer"', source)
+        self.assertIn("data-refus=", source)
+        self.assertIn("plus valable", source)
+
+    def test_la_fiche_porte_le_formulaire_sous_sa_condition(self):
+        source = self._source("parcours_public", "parcours-public.html")
+        self.assertIn("peut_demander", source)
+        self.assertIn('data-role="demande"', source)
+        self.assertIn("<noscript>", source)

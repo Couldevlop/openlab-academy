@@ -90,7 +90,7 @@ class TestFicheEtDemande(FrappeTestCase):
         self.assertTrue(contexte.connecte)
 
     def test_le_gabarit_porte_le_formulaire_et_ses_trois_champs(self):
-        """La page se lit sans JavaScript : le formulaire est dans le HTML rendu par le serveur."""
+        """Le formulaire est dans le HTML rendu par le serveur, pas construit par le script."""
         gabarit = _le_gabarit()
         self.assertIn('data-role="demande"', gabarit)
         for champ in ('name="nom"', 'name="courriel"', 'name="telephone"'):
@@ -103,3 +103,14 @@ class TestFicheEtDemande(FrappeTestCase):
         debut = gabarit.index('data-role="demande"')
         fin = gabarit.index("</form>", debut)
         self.assertNotIn('name="parcours"', gabarit[debut:fin])
+
+    def test_le_formulaire_n_a_ni_action_ni_methode(self):
+        """Un envoi natif partirait en GET sur la page et ecrirait l'adresse dans l'URL — donc dans
+        l'historique du navigateur et dans les journaux du serveur. L'envoi passe par le script, et
+        qui n'a pas JavaScript lit le `noscript`."""
+        gabarit = _le_gabarit()
+        debut = gabarit.index('data-role="demande"')
+        balise = gabarit[gabarit.rindex("<form", 0, debut):gabarit.index(">", debut)]
+        self.assertNotIn("action=", balise)
+        self.assertNotIn("method=", balise)
+        self.assertIn("<noscript>", gabarit[:debut])

@@ -102,6 +102,14 @@
             reçue par courriel, jamais d'ici : cette page n'écrit qu'une demande inerte. Le parcours
             vient de l'URL et n'est pas un champ du formulaire — ce que le client ne fournit pas,
             il ne peut pas le falsifier. -#}
+        {#- Le formulaire n'a ni `action` ni `method`, et c'est deliberé : un envoi natif partirait
+            en GET sur la page elle-meme et ecrirait l'adresse de la personne dans l'URL, donc dans
+            l'historique du navigateur et dans les journaux du serveur. L'envoi passe par le script,
+            et qui n'a pas JavaScript lit le `noscript` ci-dessous. Le reste de la fiche — programme,
+            prix, dates — se lit sans rien. -#}
+        <noscript>
+          <p class="ol-attente">{{ _("La demande d’inscription a besoin de JavaScript. Activez-le, ou écrivez-nous à l’adresse du pied de page et nous vous inscrirons.") }}</p>
+        </noscript>
         <form class="ol-demande" data-role="demande" novalidate>
           <p class="ol-demande-intro">{{ _("Laissez-nous ces trois informations : vous recevrez un courriel pour confirmer votre inscription.") }}</p>
           <label class="ol-champ">

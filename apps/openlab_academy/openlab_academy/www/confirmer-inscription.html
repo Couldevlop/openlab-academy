@@ -10,7 +10,8 @@
   {% if jeton %}
   <p>{{ _("Un dernier geste : confirmez que cette boîte est bien la vôtre, et votre accès s'ouvre.") }}</p>
   <p>
-    <button class="ol-bouton" type="button" data-role="confirmer" data-jeton="{{ jeton | e }}">
+    <button class="ol-bouton" type="button" data-role="confirmer" data-jeton="{{ jeton | e }}"
+            data-refus="{{ _("Ce lien de confirmation n’est plus valable. Redemandez votre inscription depuis la fiche du parcours.") | e }}">
       {{ _("Je confirme mon inscription") }}
     </button>
   </p>
@@ -30,9 +31,10 @@
   var bouton = document.querySelector('[data-role="confirmer"]');
   if (!bouton) { return; }
   var etat = document.querySelector('[data-role="etat"]');
+  var messageRefus = bouton.dataset.refus;
   bouton.addEventListener("click", function () {
     bouton.disabled = true;
-    etat.textContent = "{{ _('Confirmation en cours…') }}";
+    etat.textContent = "{{ _("Confirmation en cours…") }}";
     frappe.call({
       method: "openlab_academy.entrypoints.site_api.confirmer_demande",
       type: "POST",
@@ -43,7 +45,9 @@
       },
       error: function () {
         bouton.disabled = false;
-        etat.textContent = "{{ _('Ce lien de confirmation n\\'est plus valable. Redemandez votre inscription depuis la fiche du parcours.') }}";
+        // Le message vient du gabarit par un attribut, et non d'un littéral Jinja : une
+        // apostrophe française y refermerait la chaîne, et la page tomberait en 500.
+        etat.textContent = messageRefus;
       }
     });
   });

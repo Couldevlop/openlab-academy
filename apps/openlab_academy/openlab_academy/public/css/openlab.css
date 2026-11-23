@@ -232,87 +232,131 @@ div.bg-cover.bg-center.bg-no-repeat.rounded-t-5 {
   aspect-ratio: 16 / 9;
 }
 
-/* ---- Page de connexion (/login, /update-password) ------------------------------------------
-   La page vient de Frappe ; on ne la surcharge pas et on ne la recopie pas dans l'application.
-   Une mise a jour de Frappe ne casse donc rien, et il n'y a aucun gabarit duplique a tenir.
+/* ---- Pages d'authentification (/login, /update-password) ----------------------------------
+   Les pages viennent de Frappe ; on ne les surcharge pas et on ne les recopie pas dans
+   l'application. Une mise a jour de Frappe ne casse donc rien, et il n'y a aucun gabarit
+   duplique a tenir.
 
-   Tous les selecteurs sont prefixes par `.login-content` ou `.page-card`, les prises que la page
-   expose : partout ailleurs cette section est inerte.
+   La portee est l'une des six sections que ces pages exposent — `for-login`, `for-email-login`,
+   `for-signup`, `for-forgot`, `for-login-with-email-link`, `for-reset-password` — et non
+   `.login-content`. Trois raisons, toutes verifiees sur les gabarits servis : `.login-content` et
+   `.page-card` sont **le meme element** (un descendant `.login-content .page-card` ne designe
+   rien) ; `.page-card-head` et `.app-logo` sont a **cote** de `.login-content`, pas dedans ; et
+   `/update-password` n'a aucun `.login-content`. Ces sections, elles, enveloppent tout.
+
+   La feuille est aussi servie dans le bureau (`app_include_css`) : la portee par section evite
+   qu'une regle n'aille habiller une carte du bureau qui porterait la meme classe.
 
    Les couleurs viennent des jetons de la charte, et d'eux seuls. Le texte blanc d'un bouton se pose
    sur --ol-orange-deep (5,1:1) et jamais sur l'orange vif, qui reste aux filets et aux accents. */
 
-body:has(.login-content) {
+body:has(.for-login),
+body:has(.for-reset-password) {
   background: var(--ol-mist);
 }
 
-.login-content.page-card,
-.login-content .page-card {
+.for-login .page-card-head,
+.for-email-login .page-card-head,
+.for-signup .page-card-head,
+.for-forgot .page-card-head,
+.for-login-with-email-link .page-card-head,
+.for-reset-password .page-card-head {
   max-width: 26rem;
-  margin: 3rem auto;
-  padding: 0;
-  overflow: hidden;
+  margin: 3rem auto 0;
+  padding: 1.75rem 2rem 0.75rem;
+  border: 0;
+  border-radius: 16px 16px 0 0;
   background: var(--surface-base, var(--ol-blanc));
-  border: 0;
-  border-radius: 16px;
-  box-shadow: 0 8px 28px rgba(0, 30, 72, 0.1);
-}
-
-/* Le filet aux quatre couleurs du logo, en tete de carte : le meme que sur le site et les
-   courriels, pour que la page de connexion appartienne visiblement a la meme maison. */
-.login-content .page-card::before {
-  content: "";
-  display: block;
-  height: 5px;
-  background: var(--ol-filet);
-}
-
-.login-content .page-card-head {
-  padding: 1.75rem 2rem 0.5rem;
-  border: 0;
-  background: transparent;
+  box-shadow: 0 -2px 28px rgba(0, 30, 72, 0.08);
   font-family: var(--ol-font-display);
+  color: var(--ol-navy);
+  text-align: center;
+}
+
+.for-login .page-card-head h4,
+.for-email-login .page-card-head h4,
+.for-signup .page-card-head h4,
+.for-forgot .page-card-head h4,
+.for-login-with-email-link .page-card-head h4,
+.for-reset-password .page-card-head h4 {
+  margin: 0;
+  font-family: var(--ol-font-display);
+  font-weight: 700;
   color: var(--ol-navy);
 }
 
-.login-content .page-card-head .app-logo,
-.login-content .app-logo {
+.for-login .page-card-head .app-logo,
+.for-email-login .page-card-head .app-logo,
+.for-signup .page-card-head .app-logo,
+.for-forgot .page-card-head .app-logo,
+.for-login-with-email-link .page-card-head .app-logo {
   display: block;
   width: 3rem;
   height: auto;
   margin: 0 auto 1rem;
 }
 
-.login-content .page-card-head h4,
-.login-content .page-card-head .title {
-  font-family: var(--ol-font-display);
-  font-weight: 700;
-  color: var(--ol-navy);
-}
-
-.login-content .page-card-body {
-  padding: 0.5rem 2rem 1.5rem;
+.for-login .page-card,
+.for-email-login .page-card,
+.for-signup .page-card,
+.for-forgot .page-card,
+.for-login-with-email-link .page-card,
+.for-reset-password .page-card {
+  max-width: 26rem;
+  margin: 0 auto 3rem;
+  padding: 0.5rem 2rem 1.75rem;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  background: var(--surface-base, var(--ol-blanc));
+  box-shadow: 0 8px 28px rgba(0, 30, 72, 0.1);
   font-family: var(--ol-font-body);
 }
 
-.login-content .form-signin input,
-.login-content .page-card-body input {
+/* Le filet aux quatre couleurs du logo, entre la tete et le corps de la carte : le meme que sur le
+   site et dans les courriels, pour que ces pages appartiennent visiblement a la meme maison. */
+.for-login .page-card-head::after,
+.for-email-login .page-card-head::after,
+.for-signup .page-card-head::after,
+.for-forgot .page-card-head::after,
+.for-login-with-email-link .page-card-head::after,
+.for-reset-password .page-card-head::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 1rem -2rem 0;
+  background: var(--ol-filet);
+}
+
+.for-login .form-signin input,
+.for-login .page-card input,
+.for-email-login .page-card input,
+.for-signup .page-card input,
+.for-forgot .page-card input,
+.for-login-with-email-link .page-card input,
+.for-reset-password .page-card input {
   border: 1px solid var(--ol-mist);
   border-radius: 10px;
   background: var(--surface-base, var(--ol-blanc));
   color: var(--ol-graphite);
 }
 
-.login-content input:focus,
-.login-content input:focus-visible {
+.for-login .page-card input:focus-visible,
+.for-signup .page-card input:focus-visible,
+.for-forgot .page-card input:focus-visible,
+.for-reset-password .page-card input:focus-visible {
   border-color: var(--ol-sky);
   outline: 2px solid var(--ol-sky);
   outline-offset: 1px;
   box-shadow: none;
 }
 
-.login-content .btn-login,
-.login-content .btn-primary {
+.for-login .btn-login,
+.for-login .btn-primary,
+.for-email-login .btn-primary,
+.for-signup .btn-primary,
+.for-forgot .btn-primary,
+.for-login-with-email-link .btn-primary,
+.for-reset-password .btn-primary {
   width: 100%;
   padding: 0.7rem 1rem;
   border: 0;
@@ -323,60 +367,62 @@ body:has(.login-content) {
   font-weight: 700;
 }
 
-.login-content .btn-login:hover,
-.login-content .btn-primary:hover {
+.for-login .btn-login:hover,
+.for-login .btn-primary:hover,
+.for-reset-password .btn-primary:hover {
   background: var(--ol-orange-deeper);
 }
 
-.login-content .btn-login-with-email-link,
-.login-content .page-card-actions a,
-.login-content .login-divider {
+.for-login .login-divider,
+.for-login .btn-login-with-email-link,
+.for-login .page-card-actions,
+.for-login .page-card-actions a,
+.for-forgot .page-card-actions a,
+.for-reset-password .page-card-actions a {
   color: var(--ol-slate);
   font-family: var(--ol-font-body);
 }
 
-.login-content .page-card-actions a:hover {
+.for-login .page-card-actions a:hover,
+.for-forgot .page-card-actions a:hover {
   color: var(--ol-lien-survol);
 }
 
-/* Le parcours de tabulation reste lisible de bout en bout : aucun element de la carte ne perd son
-   anneau de focus, y compris les liens secondaires et le separateur d'authentification externe. */
-.login-content a:focus-visible,
-.login-content button:focus-visible,
-.login-content .btn-login:focus-visible {
-  outline: 2px solid var(--ol-focus);
-  outline-offset: 2px;
-}
-
-.login-content .social-login-buttons .btn {
+.for-login .social-login-buttons .btn,
+.for-login .btn-login-option {
   border: 1px solid var(--ol-mist);
   border-radius: 10px;
   color: var(--ol-graphite);
 }
 
-/* Le retour au site, en pied de carte : qui arrive ici par un lien de courriel doit pouvoir
-   repartir vers le catalogue sans toucher au bouton « precedent ». */
-.login-content .page-card-actions::after {
-  content: "openlabconsulting.com";
-  display: block;
-  margin-top: 1rem;
-  font-family: var(--ol-font-body);
-  font-size: 0.75rem;
-  color: var(--ol-slate);
-  text-align: center;
+/* Le parcours de tabulation reste lisible de bout en bout : aucun element de la carte ne perd son
+   anneau de focus, liens secondaires et boutons d'authentification externe compris. */
+.for-login a:focus-visible,
+.for-login button:focus-visible,
+.for-login .btn-login:focus-visible,
+.for-signup a:focus-visible,
+.for-forgot a:focus-visible,
+.for-reset-password a:focus-visible,
+.for-reset-password button:focus-visible {
+  outline: 2px solid var(--ol-focus);
+  outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
-  .login-content.page-card,
-  .login-content .page-card {
-    margin: 1.25rem 0.75rem;
+  .for-login .page-card-head,
+  .for-reset-password .page-card-head {
+    margin: 1.25rem 0.75rem 0;
+    padding: 1.25rem 1.25rem 0.75rem;
   }
 
-  .login-content .page-card-head {
-    padding: 1.25rem 1.25rem 0.5rem;
+  .for-login .page-card-head::after,
+  .for-reset-password .page-card-head::after {
+    margin: 1rem -1.25rem 0;
   }
 
-  .login-content .page-card-body {
+  .for-login .page-card,
+  .for-reset-password .page-card {
+    margin: 0 0.75rem 1.5rem;
     padding: 0.5rem 1.25rem 1.25rem;
   }
 }

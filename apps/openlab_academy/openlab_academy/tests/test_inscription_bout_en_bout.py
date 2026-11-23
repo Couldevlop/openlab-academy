@@ -16,6 +16,7 @@ from openlab_academy.domain.deuxieme_facteur import ROLE_APPRENANT
 from openlab_academy.entrypoints.site_api import confirmer_demande, demander_inscription
 from openlab_academy.infrastructure import deuxieme_facteur_frappe as second
 from openlab_academy.infrastructure.demandes_frappe import DOCTYPE
+from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.tests.test_courriels_inscription import _un_compte_sortant
 from openlab_academy.tests.test_site_api_demande import (_inscriptions, _jeton_du_dernier_courriel,
                                                          _sans_validation, _un_parcours)
@@ -31,7 +32,6 @@ class TestLeParcoursComplet(FrappeTestCase):
         self.parcours = _un_parcours()
         frappe.db.delete(DOCTYPE)
         frappe.db.delete("Email Queue")
-        frappe.cache().delete_keys("rate-limit-*")
         _sans_validation(self)
         # Une adresse par test : `FrappeTestCase` annule la transaction à la fin de la *classe*,
         # pas de chaque test. Un compte créé par l'un existerait encore pour le suivant, qui
@@ -96,3 +96,90 @@ class TestLeParcoursComplet(FrappeTestCase):
                                  order_by="creation desc")[0].message
         self.assertIn("update-password", accueil.replace("=\r\n", "").replace("=3D", "="))
         self.assertTrue(frappe.db.get_value("User", self.apprenant, "reset_password_key"))
+
+
+TITRE_PAYANT = "Parcours d essai payant des demandes"
+
+
+def _un_parcours_payant() -> str:
+    """Un parcours payant complet : tarif du jour et cohorte ouverte.
+
+    Sans tarif, l'offre repond « pas encore ouvert » et rien ne s'eprouve. Sans cohorte d'accueil,
+    l'inscription n'a nulle part ou aller.
+    """
+    cours = frappe.db.get_value("LMS Course", {"title": TITRE_PAYANT})
+    if not cours:
+        cours = frappe.get_doc({"doctype": "LMS Course", "title": TITRE_PAYANT, "published": 1,
+                                "short_introduction": "i", "description": "d",
+                                "instructors": [{"instructor": "Administrator"}]}
+                               ).insert(ignore_permissions=True).name
+    doc = frappe.get_doc("LMS Course", cours)
+    doc.published = 1
+    doc.set(CHAMP_GRATUIT, 0)
+    doc.save(ignore_permissions=True)
+    if not frappe.db.exists("Tarif Parcours OpenLab", cours):
+        frappe.get_doc({"doctype": "Tarif Parcours OpenLab", "cours": cours,
+                        "frais_inscription": 10000, "prix_une_fois": 100000,
+                        "prix_deux_tranches": 110000, "prix_mensuel": 120000}
+                       ).insert(ignore_permissions=True)
+    aujourd_hui = frappe.utils.getdate()
+    cohorte = frappe.db.get_value("LMS Batch", {"title": TITRE_PAYANT + " — cohorte"})
+    if not cohorte:
+        cohorte = frappe.get_doc({
+            "doctype": "LMS Batch", "title": TITRE_PAYANT + " — cohorte", "published": 1,
+            "medium": "Online", "start_date": frappe.utils.add_days(aujourd_hui, 7),
+            "end_date": frappe.utils.add_days(aujourd_hui, 97),
+            "start_time": "18:00:00", "end_time": "20:00:00", "timezone": "Africa/Abidjan",
+            "description": "Cohorte d essai", "batch_details": "<p>Essai</p>",
+            "instructors": [{"instructor": "Administrator"}], "courses": [{"course": cours}],
+            "allow_self_enrollment": 1, "seat_count": 20, "certification": 1, "evaluation": 1,
+        }).insert(ignore_permissions=True).name
+    return cours
+
+
+class TestLeCheminPayant(FrappeTestCase):
+    """Un parcours payant, confirme depuis une demande anonyme.
+
+    C'est ici qu'un contournement de paiement se verrait. Le cas d'usage passe par le port
+    d'inscription, qui passe lui-meme par `InscrireAuParcours` : un parcours payant y ouvre sa
+    cohorte et son dossier. Une inscription directe au parcours, elle, aurait donne l'acces sans
+    aucun dossier — et donc sans jamais rien a payer.
+    """
+
+    def setUp(self):
+        frappe.set_user("Administrator")
+        _un_compte_sortant()
+        _inscriptions(True)
+        self.parcours = _un_parcours_payant()
+        frappe.db.delete(DOCTYPE)
+        frappe.db.delete("Email Queue")
+        _sans_validation(self)
+        self.apprenant = "payant-essai@exemple.ci"
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_un_parcours_payant_ouvre_sa_cohorte_et_son_dossier(self):
+        frappe.set_user("Guest")
+        demander_inscription(self.parcours, "Kone", self.apprenant)
+        reponse = confirmer_demande(_jeton_du_dernier_courriel())
+
+        frappe.set_user("Administrator")
+        self.assertTrue(frappe.db.exists("User", self.apprenant))
+        self.assertTrue(frappe.db.exists("LMS Batch Enrollment", {"member": self.apprenant}))
+        self.assertTrue(frappe.db.exists("Dossier Paiement OpenLab",
+                                         {"apprenant": self.apprenant, "cours": self.parcours}))
+        # La destination mene au paiement, et non au cours : il n'est pas encore regle.
+        self.assertNotIn("/lms/courses/", reponse["destination"])
+
+    def test_aucun_acces_au_parcours_sans_dossier(self):
+        """La preuve en negatif : s'il existe une inscription, il existe un dossier."""
+        frappe.set_user("Guest")
+        demander_inscription(self.parcours, "Kone", self.apprenant)
+        confirmer_demande(_jeton_du_dernier_courriel())
+        frappe.set_user("Administrator")
+        inscriptions = frappe.db.count("LMS Enrollment",
+                                       {"member": self.apprenant, "course": self.parcours})
+        dossiers = frappe.db.count("Dossier Paiement OpenLab",
+                                   {"apprenant": self.apprenant, "cours": self.parcours})
+        self.assertTrue(inscriptions == 0 or dossiers >= 1)
