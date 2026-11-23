@@ -7,10 +7,11 @@ asymétrie est la protection principale du lot — qui ne possède pas la boîte
 **L'ordre du corps est la règle**, et il se lit ainsi :
 
 1. **consommer le jeton** — la lecture et la prise ne font qu'une opération,
-2. revérifier que le parcours est encore au catalogue,
-3. revérifier la recevabilité de la demande,
-4. créer le compte, ou rattacher celui qui existe,
-5. inscrire au parcours.
+2. **valider**, pour que la prise survive à ce qui suit,
+3. revérifier que le parcours est encore au catalogue,
+4. revérifier la recevabilité de la demande,
+5. créer le compte, ou rattacher celui qui existe,
+6. inscrire au parcours.
 
 Le jeton est consommé **avant** toute création, et non après. Si la création échoue ensuite, le
 lien est mort quand même : un jeton qui survivrait à un échec serait un lien rejouable, et le
@@ -22,11 +23,23 @@ simultanés passeraient tous les deux dans la fenêtre qui les sépare, et deux 
 C'est le port `Demandes.consommer` qui porte cette garantie, et c'est pourquoi ce cas d'usage ne
 dispose d'aucun moyen de lire une demande sans la prendre.
 
+**Et la prise est validée aussitôt**, par le port `valider`. Sans cela, elle ne survivrait pas :
+l'appelant annule sa transaction quand le cas d'usage refuse, et le jeton consommé reviendrait à la
+vie avec elle. Un lien refusé serait alors rejouable autant de fois qu'on veut — jusqu'à ce que la
+fenêtre se réouvre ou que le parcours revienne au catalogue. Le refus lui-même est validé de la
+même façon.
+
 **Trente jours séparent la demande du clic**, et la recevabilité se revérifie donc au clic : le
 parcours a pu quitter le catalogue, la fenêtre d'inscription a pu se refermer. Vérifier à la
 réception seulement laisserait un vieux lien rouvrir une porte fermée depuis.
 
-Aucun `import frappe` : les quatre ports sont décrits par des `Protocol`, et l'infrastructure les
+**L'inscription ne passe pas par un raccourci.** Le port `Inscripteur` reçoit le parcours et rend
+la destination, et l'adaptateur le remplit avec le cas d'usage d'inscription déjà en place : un
+parcours payant ouvre sa cohorte et son dossier de paiement, un parcours gratuit s'ouvre seul.
+Inscrire directement au parcours aurait donné un accès payant sans dossier — un contournement de
+paiement par la porte de l'inscription publique.
+
+Aucun `import frappe` : les cinq ports sont décrits par des `Protocol`, et l'infrastructure les
 remplit.
 """
 from collections.abc import Callable
@@ -60,14 +73,14 @@ class Demandes(Protocol):
 class Comptes(Protocol):
     """L'atelier de comptes. `creer` ne réinitialise jamais un compte qui existe."""
 
-    def compte_existe(self, adresse: str) -> bool: ...
-
     def creer(self, adresse: str, nom: str, prenom: str = "",
-              mot_de_passe: str = "") -> tuple[str, bool]: ...
+              mot_de_passe: str = "") -> tuple[str, bool]:
+        """Rend `(identifiant du compte, créé ou non)`."""
 
 
 class Inscripteur(Protocol):
-    def au_parcours(self, apprenant: str, cours: str) -> None: ...
+    def inscrire(self, apprenant: str, cours: str) -> str:
+        """Inscrit, et rend où aller ensuite. Un parcours payant y ouvre son dossier."""
 
 
 class Catalogue(Protocol):
@@ -84,18 +97,21 @@ class Accueil:
     apprenant: str
     parcours: str
     compte_cree: bool
+    destination: str = ""
 
 
 class AccueillirUnApprenant:
     def __init__(self, demandes: Demandes, comptes: Comptes, inscripteur: Inscripteur,
                  catalogue: Catalogue, empreinte: Callable[[str], str],
-                 aujourd_hui: Callable[[], date], jours_de_validite: int = JOURS_DE_VALIDITE):
+                 aujourd_hui: Callable[[], date], valider: Callable[[], None],
+                 jours_de_validite: int = JOURS_DE_VALIDITE):
         self._demandes = demandes
         self._comptes = comptes
         self._inscripteur = inscripteur
         self._catalogue = catalogue
         self._empreinte = empreinte
         self._aujourd_hui = aujourd_hui
+        self._valider = valider
         self._jours = jours_de_validite
 
     def confirmer(self, jeton: str) -> Accueil:
@@ -103,8 +119,11 @@ class AccueillirUnApprenant:
         trouve = self._demandes.consommer(self._empreinte(jeton)) if jeton else None
         if trouve is None:
             raise AccueilImpossible("Ce lien de confirmation n'est plus valable.")
-        # Le jeton est pris. Tout ce qui suit peut échouer ; le lien, lui, a déjà servi.
+        # Le jeton est pris, et validé sur-le-champ : tout ce qui suit peut échouer, et l'appelant
+        # annulera sa transaction en refusant. Sans cette validation, le jeton consommé revivrait
+        # avec elle, et le lien redeviendrait rejouable.
         nom, demande = trouve
+        self._valider()
 
         if not self._catalogue.existe(demande.parcours):
             self._refuser(nom, "parcours retire du catalogue")
@@ -122,10 +141,16 @@ class AccueillirUnApprenant:
             # l'atelier est tombé ne l'aiderait pas, et exposerait l'intérieur du site.
             raise AccueilImpossible("Votre compte n'a pas pu être ouvert. Reprenez votre "
                                     "inscription depuis la fiche du parcours.") from echec
-        self._inscripteur.au_parcours(apprenant, demande.parcours)
-        return Accueil(apprenant=apprenant, parcours=demande.parcours, compte_cree=cree)
+        try:
+            destination = self._inscripteur.inscrire(apprenant, demande.parcours)
+        except Exception as echec:
+            raise AccueilImpossible("Votre inscription n'a pas pu être enregistrée. Reprenez-la "
+                                    "depuis la fiche du parcours.") from echec
+        return Accueil(apprenant=apprenant, parcours=demande.parcours, compte_cree=cree,
+                       destination=destination)
 
     def _refuser(self, nom: str, motif: str) -> None:
         """Garde le motif sur la demande — l'intendance le lira — et n'en dit rien à la personne."""
         self._demandes.refuser(nom, motif)
+        self._valider()
         raise AccueilImpossible("Ce lien de confirmation n'est plus valable.")

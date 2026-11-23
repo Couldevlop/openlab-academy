@@ -101,6 +101,11 @@ def lien_de_premiere_connexion(adresse: str, heures: int = VALIDITE_HEURES) -> s
     retrouverait aucun compte, et le lien serait mort-né. L'écrire hachée veut dire de surcroît
     qu'une base lue par un tiers ne lui livre pas de lien utilisable.
 
+    **L'adresse vient de la configuration du site, pas de la requête.** `allow_header_override`
+    à faux : sans lui, Frappe accepterait l'en-tête `Host` de la requête, et un appel forgé depuis
+    la route publique mettrait le domaine de son auteur dans le lien envoyé par courriel. C'est la
+    précaution que prend Frappe lui-même dans `_reset_password`.
+
     **La fenêtre est refusée si le site ne la tient pas.** La borne de validité n'est pas gardée
     ici : Frappe la lit dans `System Settings.reset_password_link_expiry_duration` au moment où la
     clé sert. Accepter `heures` sans vérifier ce réglage serait promettre une expiration que
@@ -119,4 +124,4 @@ def lien_de_premiere_connexion(adresse: str, heures: int = VALIDITE_HEURES) -> s
     compte.db_set("reset_password_key", sha256_hash(cle), update_modified=False)
     compte.db_set("last_reset_password_key_generated_on", frappe.utils.now_datetime(),
                   update_modified=False)
-    return frappe.utils.get_url(f"/update-password?key={cle}")
+    return frappe.utils.get_url(f"/update-password?key={cle}", allow_header_override=False)

@@ -86,6 +86,19 @@ class TestAtelierDeComptes(FrappeTestCase):
         self.assertNotEqual(enregistree, cle)
         self.assertEqual(enregistree, sha256_hash(cle))
 
+    def test_le_lien_ignore_l_en_tete_host_de_la_requete(self):
+        """Sinon un appel forgé depuis la route publique mettrait son domaine dans le courriel."""
+        preparer()
+        creer(self.adresse, "Kone")
+        frappe.local.request = frappe._dict(
+            headers={"Host": "pirate.exemple.net", "X-Forwarded-Host": "pirate.exemple.net"})
+        try:
+            lien = lien_de_premiere_connexion(self.adresse)
+        finally:
+            frappe.local.request = None
+        self.assertNotIn("pirate.exemple.net", lien)
+        self.assertTrue(lien.startswith(frappe.utils.get_url(allow_header_override=False)))
+
     def test_aucun_lien_n_est_emis_si_le_site_ne_borne_pas_leur_validite(self):
         """Promettre une expiration que personne n'applique vaut moins que refuser le lien."""
         preparer()

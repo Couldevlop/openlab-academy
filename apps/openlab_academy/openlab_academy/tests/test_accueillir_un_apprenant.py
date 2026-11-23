@@ -4,9 +4,15 @@ Ce cas d'usage est la frontière entre « quelqu'un a dit vouloir s'inscrire » 
 existe ». Tout ce qui pourrait créer un compte à tort, ou en créer deux, ou en reprendre un qui
 appartient à autrui, se joue dans ces sept tests.
 
-L'ordre du corps est une règle, et le dernier test la garde : le jeton est consommé **avant** toute
-création. Si la création échoue ensuite, le lien est mort quand même — un jeton qui survivrait à un
-échec serait un lien rejouable, et donc un compte créé deux fois au deuxième essai.
+L'ordre du corps est une règle, et deux tests la gardent : le jeton est consommé **avant** toute
+création, et **validé avant** elle aussi. Si la création échoue ensuite, le lien est mort quand
+même — un jeton qui survivrait à un échec serait un lien rejouable, et donc un compte créé deux
+fois au deuxième essai. Sans la validation, l'annulation de transaction de l'appelant le
+ressusciterait à chaque refus.
+
+Un dernier test refuse le raccourci : l'inscription passe par le port, qui ouvre le dossier d'un
+parcours payant. L'avoir inscrit directement au parcours aurait ouvert un accès payant sans
+dossier.
 """
 import datetime
 import unittest
@@ -90,9 +96,13 @@ class ComptesDouble:
 class InscripteurDouble:
     def __init__(self):
         self.faits: list[tuple[str, str]] = []
+        self.tomber = False
 
-    def au_parcours(self, apprenant: str, cours: str) -> None:
+    def inscrire(self, apprenant: str, cours: str) -> str:
+        if self.tomber:
+            raise RuntimeError("le parcours a refuse l'inscription")
         self.faits.append((apprenant, cours))
+        return f"/lms/courses/{cours}"
 
 
 class CatalogueDouble:
@@ -117,9 +127,11 @@ class TestAccueil(unittest.TestCase):
     def setUp(self):
         self.demandes, self.comptes = DepotDouble(), ComptesDouble()
         self.inscripteur, self.catalogue = InscripteurDouble(), CatalogueDouble()
+        self.validations: list[str] = []
         self.usage = AccueillirUnApprenant(
             demandes=self.demandes, comptes=self.comptes, inscripteur=self.inscripteur,
-            catalogue=self.catalogue, empreinte=_empreinte, aujourd_hui=lambda: AUJOURD_HUI)
+            catalogue=self.catalogue, empreinte=_empreinte, aujourd_hui=lambda: AUJOURD_HUI,
+            valider=lambda: self.validations.append("valide"))
         self.jeton = self._jeton_pour("awa@exemple.ci")
 
     def _jeton_pour(self, courriel: str, recue_le: datetime.date = AUJOURD_HUI) -> str:
@@ -178,6 +190,27 @@ class TestAccueil(unittest.TestCase):
         self.assertEqual(accueil.apprenant, "awa@exemple.ci")
         self.assertEqual(accueil.parcours, PARCOURS)
         self.assertIn((accueil.apprenant, PARCOURS), self.inscripteur.faits)
+        self.assertEqual(accueil.destination, f"/lms/courses/{PARCOURS}")
+
+    def test_l_inscription_passe_par_le_port_et_sa_destination_est_rendue(self):
+        """Le port ouvre le dossier d'un parcours payant ; inscrire à côté serait un accès gratuit."""
+        self.inscripteur.tomber = True
+        with self.assertRaises(AccueilImpossible):
+            self.usage.confirmer(self.jeton)
+        self.assertEqual(self.inscripteur.faits, [])
+
+    def test_la_prise_du_jeton_est_validee_avant_la_creation(self):
+        """Sans cela, l'annulation de transaction de l'appelant ressuscite le jeton à chaque refus."""
+        self.comptes.tomber_a_la_creation = True
+        with self.assertRaises(AccueilImpossible):
+            self.usage.confirmer(self.jeton)
+        self.assertGreaterEqual(len(self.validations), 1)
+
+    def test_un_refus_est_valide_lui_aussi(self):
+        self.catalogue.retirer(PARCOURS)
+        with self.assertRaises(AccueilImpossible):
+            self.usage.confirmer(self.jeton)
+        self.assertEqual(len(self.validations), 2)
 
     def test_le_jeton_est_consomme_avant_la_creation(self):
         self.comptes.tomber_a_la_creation = True
