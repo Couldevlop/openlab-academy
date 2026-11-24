@@ -28,12 +28,40 @@ MODULES = [
 ]
 
 
+def _figures_et_tableaux(porteur):
+    """Les légendes et les cellules : du texte lu par l'apprenant, au même titre que les paragraphes."""
+    for f in porteur.figures:
+        yield from (f.nom, f.legende)
+    for t in porteur.tableaux:
+        yield t.titre
+        yield from t.entetes
+        for ligne in t.lignes:
+            yield from ligne
+
+
 def _textes(p: Parcours):
+    """Tout ce qu'un apprenant peut lire dans ce parcours, sans exception.
+
+    La version d'origine s'arrêtait à `contenu`, `livrable`, `mise_en_situation` et aux quiz. Elle
+    laissait donc dehors `travaux_pratiques` et surtout `cours` — le corps même des leçons, et de
+    loin le plus gros du fichier. Un « TODO » ou des points de suspension oubliés dans un paragraphe
+    de cours passaient au vert : le contrôle annonçait « aucun texte inachevé » en ne regardant
+    qu'une petite part du texte. Les titres de section, les légendes de figure, les cellules de
+    tableau et les extraits de code en font partie : tout cela s'affiche dans la leçon.
+    """
     yield from (p.title, p.short_introduction, p.description, *p.tags)
     for bloc in p.blocs:
         yield bloc.title
         for m in bloc.modules:
-            yield from (m.num, m.title, m.contenu, m.livrable, m.mise_en_situation)
+            yield from (m.num, m.title, m.contenu, m.livrable, m.mise_en_situation,
+                        m.travaux_pratiques)
+            yield from _figures_et_tableaux(m)
+            for section in m.cours:
+                yield section.titre
+                yield from section.paragraphes
+                yield from _figures_et_tableaux(section)
+                for extrait in section.extraits:
+                    yield from (extrait.titre, extrait.langage, extrait.code)
             for q in m.quiz:
                 yield from (q.enonce, q.explication, *q.options)
     c = p.capstone
