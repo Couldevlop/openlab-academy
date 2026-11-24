@@ -261,8 +261,16 @@ def _jeton_du_dernier_courriel() -> str:
     import email
     import re
 
+    # La session est rendue telle qu'elle a ete trouvee : cette aide s'emploie au milieu d'un
+    # parcours anonyme, et la laisser en « Administrator » ferait passer pour un defaut du code ce
+    # qui n'est qu'une trace du test.
+    appelant = frappe.session.user
     frappe.set_user("Administrator")
-    brut = frappe.get_all("Email Queue", fields=["message"], order_by="creation desc")[0].message
+    try:
+        brut = frappe.get_all("Email Queue", fields=["message"],
+                              order_by="creation desc")[0].message
+    finally:
+        frappe.set_user(appelant)
     message = email.message_from_string(brut)
     for partie in message.walk():
         if partie.get_content_type() != "text/plain":

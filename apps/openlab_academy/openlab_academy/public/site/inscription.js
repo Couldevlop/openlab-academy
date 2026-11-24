@@ -79,8 +79,13 @@
   const formulaire = offre.querySelector('[data-role="demande"]')
   const etat = offre.querySelector('[data-role="demande-etat"]')
 
-  function annoncer(message) {
-    if (etat) etat.textContent = message
+  // Le second argument porte l'etat dans le DOM : la feuille de style met en valeur la
+  // confirmation sans que le script connaisse une seule couleur.
+  function annoncer(message, nature) {
+    if (!etat) return
+    etat.textContent = message
+    if (nature) etat.setAttribute('data-etat', nature)
+    else etat.removeAttribute('data-etat')
   }
 
   async function demander(evenement) {
@@ -110,7 +115,7 @@
       }
       // Le même mot, qu'un compte existe ou non : le serveur ne le dit pas, et la page non plus.
       formulaire.hidden = true
-      annoncer('C\u2019est enregistr\u00e9. Ouvrez le courriel que nous venons de vous envoyer pour confirmer votre inscription.')
+      annoncer('C\u2019est enregistr\u00e9. Ouvrez le courriel que nous venons de vous envoyer pour confirmer votre inscription.', 'recu')
     } catch (_) {
       annoncer('Connexion interrompue. V\u00e9rifiez votre r\u00e9seau, puis r\u00e9essayez.')
       envoi.disabled = false

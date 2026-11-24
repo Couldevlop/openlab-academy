@@ -172,6 +172,34 @@ class TestLeCheminPayant(FrappeTestCase):
         # La destination mene au paiement, et non au cours : il n'est pas encore regle.
         self.assertNotIn("/lms/courses/", reponse["destination"])
 
+    def test_l_inscription_porte_l_apprenant_comme_auteur(self):
+        """Sans cela, la confirmation echoue des qu'un parcours a une cohorte.
+
+        Une confirmation venue d'un courriel s'execute en session `Guest`. Le LMS valide que
+        l'auteur d'une inscription a une cohorte soit le membre lui-meme — ou quelqu'un qui
+        l'encadre — et `ignore_permissions` ne leve pas cette regle : ce n'est pas un controle de
+        droits, c'est une validation. Vu au navigateur, et invisible autrement : les appels directs
+        d'une suite ne s'executent pas en `Guest`.
+        """
+        frappe.set_user("Guest")
+        demander_inscription(self.parcours, "Kone", self.apprenant)
+        confirmer_demande(_jeton_du_dernier_courriel())
+        frappe.set_user("Administrator")
+        auteurs = frappe.get_all("LMS Batch Enrollment", {"member": self.apprenant}, pluck="owner")
+        self.assertTrue(auteurs, "aucune inscription a la cohorte")
+        for auteur in auteurs:
+            with self.subTest(auteur=auteur):
+                self.assertEqual(auteur, self.apprenant)
+                self.assertNotEqual(auteur, "Guest")
+
+    def test_la_session_revient_a_sa_place_apres_l_inscription(self):
+        """On emprunte la session de l'apprenant ; on ne la garde pas."""
+        frappe.set_user("Guest")
+        demander_inscription(self.parcours, "Kone", self.apprenant)
+        confirmer_demande(_jeton_du_dernier_courriel())
+        self.assertEqual(frappe.session.user, "Guest")
+        frappe.set_user("Administrator")
+
     def test_aucun_acces_au_parcours_sans_dossier(self):
         """La preuve en negatif : s'il existe une inscription, il existe un dossier."""
         frappe.set_user("Guest")

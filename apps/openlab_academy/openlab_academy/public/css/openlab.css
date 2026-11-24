@@ -232,13 +232,103 @@ div.bg-cover.bg-center.bg-no-repeat.rounded-t-5 {
   aspect-ratio: 16 / 9;
 }
 
+/* ---- Formulaire de demande d'inscription, sur la fiche -------------------------------------
+   Le balisage etait la des le premier jour, pas la feuille : les trois champs s'affichaient en
+   elements bruts, libelle et champ cote a cote, chacun a sa largeur par defaut. Rien ne le
+   montrait, parce qu'aucun test ne regarde une page rendue — c'est la recette au navigateur qui
+   l'a vu.
+
+   Le `<label>` enveloppe son champ : pas de `for`/`id` a tenir en phase, et toute la ligne devient
+   cliquable. Les couleurs viennent des jetons de la charte, et d'eux seuls. */
+
+.ol-offre .ol-demande {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.ol-offre .ol-demande-intro {
+  margin: 0;
+  color: var(--ol-slate);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.ol-offre .ol-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--ol-graphite);
+}
+
+.ol-offre .ol-champ > span {
+  font-weight: 600;
+  color: var(--ol-navy);
+}
+
+/* « (facultatif) » se lit comme une precision, pas comme une part du libelle. */
+.ol-offre .ol-champ em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ol-slate);
+}
+
+.ol-offre .ol-champ input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ol-mist);
+  border-radius: 10px;
+  background: var(--ol-blanc);
+  color: var(--ol-graphite);
+  font-family: var(--ol-font-body);
+  font-size: 0.95rem;
+}
+
+.ol-offre .ol-champ input:focus-visible {
+  border-color: var(--ol-sky);
+  outline: 2px solid var(--ol-sky);
+  outline-offset: 1px;
+}
+
+/* Un champ refuse par le navigateur ne doit pas se signaler avant la premiere saisie : `:invalid`
+   seul colorerait en rouge un formulaire vide a l'ouverture. */
+.ol-offre .ol-champ input:user-invalid {
+  border-color: var(--ol-orange-deep);
+}
+
+.ol-offre .ol-demande .ol-bouton {
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+.ol-offre .ol-demande-etat {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--ol-slate);
+}
+
+.ol-offre .ol-demande-etat[data-etat="recu"] {
+  color: var(--ol-navy);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .ol-offre .ol-demande {
+    gap: 0.7rem;
+  }
+}
+
 /* ---- Pages d'authentification (/login, /update-password) ----------------------------------
    Les pages viennent de Frappe ; on ne les surcharge pas et on ne les recopie pas dans
    l'application. Une mise a jour de Frappe ne casse donc rien, et il n'y a aucun gabarit
    duplique a tenir.
 
-   La portee est l'une des six sections que ces pages exposent — `for-login`, `for-email-login`,
-   `for-signup`, `for-forgot`, `for-login-with-email-link`, `for-reset-password` — et non
+   La portee est l'une des six sections que ces pages exposent - `for-login`, `for-email-login`,
+   `for-signup`, `for-forgot`, `for-login-with-email-link`, `for-reset-password` - et non
    `.login-content`. Trois raisons, toutes verifiees sur les gabarits servis : `.login-content` et
    `.page-card` sont **le meme element** (un descendant `.login-content .page-card` ne designe
    rien) ; `.page-card-head` et `.app-logo` sont a **cote** de `.login-content`, pas dedans ; et
@@ -250,9 +340,39 @@ div.bg-cover.bg-center.bg-no-repeat.rounded-t-5 {
    Les couleurs viennent des jetons de la charte, et d'eux seuls. Le texte blanc d'un bouton se pose
    sur --ol-orange-deep (5,1:1) et jamais sur l'orange vif, qui reste aux filets et aux accents. */
 
+/* La barre du haut ne portait qu'un logo de 22 px dans 41 px de vide : elle n'annoncait rien et
+   volait la hauteur qui sert a centrer. Le pied de Frappe part avec elle. Le logo de la carte, lui,
+   est nettement agrandi : c'est desormais la seule marque de la page, il doit se voir.
+   `:has()` manque aux navigateurs anciens ; ils gardent alors la barre, sans rien de casse. */
+body:has(.for-login) .navbar,
+body:has(.for-reset-password) .navbar,
+body:has(.for-login) .web-footer,
+body:has(.for-reset-password) .web-footer {
+  display: none;
+}
+
 body:has(.for-login),
 body:has(.for-reset-password) {
   background: var(--ol-mist);
+}
+
+/* La carte haut-centree, et non centree : l'oeil se porte au-dessus du milieu geometrique, et un
+   formulaire pose exactement au centre parait tomber. Elle garde donc une marge haute mesuree, et
+   reste centree horizontalement. `100dvh` suit la hauteur reelle sur telephone, barre d'adresse
+   comprise ; `100vh` y laisserait un debordement. */
+body:has(.for-login) .page-content-wrapper,
+body:has(.for-reset-password) .page-content-wrapper {
+  display: flex;
+  min-height: 100dvh;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6vh;
+}
+
+body:has(.for-login) main.container,
+body:has(.for-reset-password) main.container {
+  width: 100%;
+  margin: 0 auto;
 }
 
 .for-login .page-card-head,
@@ -262,8 +382,8 @@ body:has(.for-reset-password) {
 .for-login-with-email-link .page-card-head,
 .for-reset-password .page-card-head {
   max-width: 26rem;
-  margin: 3rem auto 0;
-  padding: 1.75rem 2rem 0.75rem;
+  margin: 0 auto;
+  padding: 2.25rem 2rem 1rem;
   border: 0;
   border-radius: 16px 16px 0 0;
   background: var(--surface-base, var(--ol-blanc));
@@ -285,15 +405,17 @@ body:has(.for-reset-password) {
   color: var(--ol-navy);
 }
 
+/* Le logo de la carte : seule marque de la page depuis que la barre du haut est retiree, donc
+   franchement grand — 48 px a l'origine, 8 rem ici. */
 .for-login .page-card-head .app-logo,
 .for-email-login .page-card-head .app-logo,
 .for-signup .page-card-head .app-logo,
 .for-forgot .page-card-head .app-logo,
 .for-login-with-email-link .page-card-head .app-logo {
   display: block;
-  width: 3rem;
+  width: 8rem;
   height: auto;
-  margin: 0 auto 1rem;
+  margin: 0 auto 1.2rem;
 }
 
 .for-login .page-card,
@@ -303,8 +425,8 @@ body:has(.for-reset-password) {
 .for-login-with-email-link .page-card,
 .for-reset-password .page-card {
   max-width: 26rem;
-  margin: 0 auto 3rem;
-  padding: 0.5rem 2rem 1.75rem;
+  margin: 0 auto;
+  padding: 0.5rem 2rem 2rem;
   border: 0;
   border-radius: 0 0 16px 16px;
   background: var(--surface-base, var(--ol-blanc));
@@ -312,8 +434,8 @@ body:has(.for-reset-password) {
   font-family: var(--ol-font-body);
 }
 
-/* Le filet aux quatre couleurs du logo, entre la tete et le corps de la carte : le meme que sur le
-   site et dans les courriels, pour que ces pages appartiennent visiblement a la meme maison. */
+/* Le filet aux quatre couleurs entre la tete et le corps de la carte : le meme que sur le site et
+   dans les courriels, pour que ces pages appartiennent visiblement a la meme maison. */
 .for-login .page-card-head::after,
 .for-email-login .page-card-head::after,
 .for-signup .page-card-head::after,
@@ -323,7 +445,7 @@ body:has(.for-reset-password) {
   content: "";
   display: block;
   height: 4px;
-  margin: 1rem -2rem 0;
+  margin: 1.1rem -2rem 0;
   background: var(--ol-filet);
 }
 
@@ -411,8 +533,8 @@ body:has(.for-reset-password) {
 @media (max-width: 480px) {
   .for-login .page-card-head,
   .for-reset-password .page-card-head {
-    margin: 1.25rem 0.75rem 0;
-    padding: 1.25rem 1.25rem 0.75rem;
+    margin: 0 0.75rem;
+    padding: 1.75rem 1.25rem 0.9rem;
   }
 
   .for-login .page-card-head::after,
@@ -422,7 +544,11 @@ body:has(.for-reset-password) {
 
   .for-login .page-card,
   .for-reset-password .page-card {
-    margin: 0 0.75rem 1.5rem;
-    padding: 0.5rem 1.25rem 1.25rem;
+    margin: 0 0.75rem;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  .for-login .page-card-head .app-logo {
+    width: 6.5rem;
   }
 }

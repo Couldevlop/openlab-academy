@@ -104,6 +104,18 @@ class TestFicheEtDemande(FrappeTestCase):
         fin = gabarit.index("</form>", debut)
         self.assertNotIn('name="parcours"', gabarit[debut:fin])
 
+    def test_le_message_de_retour_est_hors_du_formulaire(self):
+        """Sinon il disparaît au moment même où il doit se lire.
+
+        Le script masque le formulaire dès que la demande est acceptée. Un message placé dedans
+        serait posé puis masqué dans le même geste : la personne verrait le formulaire s'effacer
+        sans un mot, et `aria-live` n'annonce pas un élément caché. Vu au navigateur.
+        """
+        gabarit = _le_gabarit()
+        fin_du_formulaire = gabarit.index("</form>")
+        position_du_message = gabarit.index('data-role="demande-etat"')
+        self.assertGreater(position_du_message, fin_du_formulaire)
+
     def test_le_formulaire_n_a_ni_action_ni_methode(self):
         """Un envoi natif partirait en GET sur la page et ecrirait l'adresse dans l'URL — donc dans
         l'historique du navigateur et dans les journaux du serveur. L'envoi passe par le script, et
@@ -114,3 +126,71 @@ class TestFicheEtDemande(FrappeTestCase):
         self.assertNotIn("action=", balise)
         self.assertNotIn("method=", balise)
         self.assertIn("<noscript>", gabarit[:debut])
+
+
+MARQUE_CSS = "/* ---- Formulaire de demande"
+
+
+def _la_feuille() -> str:
+    import pathlib
+    from openlab_academy import hooks
+    racine = pathlib.Path(hooks.__file__).resolve().parent
+    return (racine / "public" / "css" / "openlab.css").read_text(encoding="utf-8")
+
+
+def _la_section_du_formulaire() -> str:
+    css = _la_feuille()
+    debut = css.index(MARQUE_CSS)
+    suite = css.find("/* ---- ", debut + len(MARQUE_CSS))
+    return css[debut:suite if suite != -1 else len(css)]
+
+
+class TestLaFeuilleDuFormulaire(FrappeTestCase):
+    """Le formulaire avait son balisage et aucune regle : il s'affichait en elements bruts.
+
+    Rien ne le montrait. Les suites lisent le gabarit, le contexte et les routes ; aucune ne
+    regarde une page rendue, et une feuille absente ne casse aucun test. C'est la recette au
+    navigateur qui l'a vu — ces assertions sont la pour que le retour en arriere se voie, pas pour
+    remplacer le coup d'oeil.
+    """
+
+    PRISES = (".ol-offre .ol-demande", ".ol-offre .ol-champ", ".ol-offre .ol-champ input",
+              ".ol-offre .ol-demande-etat")
+
+    def test_chaque_prise_du_formulaire_a_sa_regle(self):
+        section = _la_section_du_formulaire()
+        for prise in self.PRISES:
+            with self.subTest(prise=prise):
+                self.assertIn(prise, section)
+
+    def test_les_prises_existent_dans_le_gabarit(self):
+        """Une regle qui ne designe rien habille autant qu'une regle absente."""
+        gabarit = _le_gabarit()
+        for classe in ("ol-demande", "ol-champ", "ol-demande-etat"):
+            with self.subTest(classe=classe):
+                self.assertIn('class="' + classe, gabarit.replace('class="ol-demande "', ''))
+
+    def test_le_champ_prend_toute_la_largeur_de_sa_colonne(self):
+        """Sans cela, les trois champs gardent la largeur par defaut du navigateur."""
+        regle = _la_section_du_formulaire()
+        debut = regle.index(".ol-offre .ol-champ input {")
+        corps = regle[debut:regle.index("}", debut)]
+        self.assertIn("width: 100%", corps)
+        self.assertIn("box-sizing: border-box", corps)
+
+    def test_aucune_couleur_en_dur(self):
+        import re
+        self.assertEqual(re.findall(r"#[0-9A-Fa-f]{3,8}", _la_section_du_formulaire()), [])
+
+    def test_le_focus_reste_visible(self):
+        self.assertIn(":focus-visible", _la_section_du_formulaire())
+
+    def test_l_etat_de_confirmation_est_pose_par_le_script(self):
+        """La feuille met en valeur `data-etat="recu"` : encore faut-il que le script le pose."""
+        import pathlib
+        from openlab_academy import hooks
+        racine = pathlib.Path(hooks.__file__).resolve().parent
+        script = (racine / "public" / "site" / "inscription.js").read_text(encoding="utf-8")
+        self.assertIn("data-etat", script)
+        self.assertIn("'recu'", script)
+        self.assertIn('[data-etat="recu"]', _la_section_du_formulaire())

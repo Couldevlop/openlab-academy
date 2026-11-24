@@ -125,8 +125,12 @@
             <input type="tel" name="telephone" maxlength="40" autocomplete="tel">
           </label>
           <button class="ol-bouton" type="submit" data-role="demander">{{ _("Demander mon inscription") }}</button>
-          <p class="ol-demande-etat" data-role="demande-etat" role="status" aria-live="polite"></p>
         </form>
+        {#- Le message de retour est en dehors du formulaire, et c'est tout l'enjeu : une fois la
+            demande acceptée le script masque le formulaire, et un message placé dedans
+            disparaîtrait avec lui. La personne ne verrait rien, et `aria-live` n'annonce pas un
+            élément caché : qui lit à l'oreille n'aurait rien non plus. -#}
+        <p class="ol-demande-etat" data-role="demande-etat" role="status" aria-live="polite"></p>
         <p class="ol-note">{{ _("Vous avez déjà un compte ?") }}
           <a href="{{ lien_connexion | e }}">{{ _("Me connecter") }}</a>
         </p>

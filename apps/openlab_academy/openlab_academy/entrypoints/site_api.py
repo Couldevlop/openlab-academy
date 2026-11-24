@@ -165,9 +165,34 @@ class _InscripteurDuSite:
         return _usage().executer(cours, apprenant)
 
 
+class _InscripteurConfirme:
+    """Le même chemin, mais **en qualité de l'apprenant** : c'est lui qui s'inscrit.
+
+    Vu au navigateur, et invisible autrement : une confirmation venue d'un courriel s'exécute en
+    session `Guest`, et le LMS refuse alors l'inscription à une cohorte — « You must be a Moderator,
+    Batch Evaluator, or this batch's instructor to enroll users. » Sa règle est que l'auteur du
+    document soit le membre lui-même, ou quelqu'un qui encadre la cohorte ; `ignore_permissions` ne
+    la lève pas, parce que ce n'est pas un contrôle de droits mais une validation.
+
+    Prendre la session de l'apprenant dit la vérité du geste : la personne vient de prouver qu'elle
+    possède cette boîte, et c'est elle qui s'inscrit. Le droit est **restreint**, jamais élargi : on
+    passe de `Guest` à un apprenant ordinaire, et tout ce que le LMS refuse à un apprenant reste
+    refusé. L'autorisation, elle, a été établie avant, par le jeton consommé en une écriture.
+    """
+
+    def inscrire(self, apprenant: str, cours: str) -> str:
+        precedent = frappe.session.user
+        frappe.set_user(apprenant)
+        try:
+            return _usage().executer(cours, apprenant)
+        finally:
+            frappe.set_user(precedent)
+
+
 def _accueil() -> AccueillirUnApprenant:
     return AccueillirUnApprenant(
-        demandes=DepotDemandesFrappe(), comptes=comptes_frappe, inscripteur=_InscripteurDuSite(),
+        demandes=DepotDemandesFrappe(), comptes=comptes_frappe,
+        inscripteur=_InscripteurConfirme(),
         catalogue=_CatalogueDuSite(), empreinte=empreinte, aujourd_hui=frappe.utils.getdate,
         valider=frappe.db.commit)
 

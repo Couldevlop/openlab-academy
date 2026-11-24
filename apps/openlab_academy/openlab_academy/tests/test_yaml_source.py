@@ -227,14 +227,28 @@ class TestChargementDossier(unittest.TestCase):
         lot = charger_dossier(PARCOURS_DIR)
         self.assertTrue(lot)
         complets = [p for p in lot if isinstance(p, Parcours)]
-        self.assertEqual(len(complets), 7)
+        self.assertEqual(len(complets), 9)
         for p in complets:
-            # le parcours de lancement et le parcours quotidien ne passent pas par le portfolio hebdomadaire
-            attendus = 0 if p.projets_attendus == 0 else 10
-            self.assertEqual(len(p.portfolio), attendus, p.title)
+            # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
+            # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,
+            # proportionné à ses huit séances. Dans les trois cas, le portfolio livré doit être
+            # exactement celui que le parcours annonce : c'est le compte annoncé qui fait foi, et un
+            # écart signifie qu'une fiche promet un travail qui n'existe pas.
+            self.assertEqual(len(p.portfolio), p.projets_attendus, p.title)
+            self.assertIn(p.projets_attendus, (0, 3, 10), p.title)
         annonces = {p.title: p for p in lot if isinstance(p, Annonce)}
-        self.assertEqual(sorted(annonces), ["Ingénieur Cybersécurité I", "Ingénieur Cybersécurité II",
-                                            "Rust pour l'infrastructure de l'IA"])
+        self.assertEqual(sorted(annonces), [
+            "Ansible, configuration et architecture",
+            "Cloud computing et services managés",
+            "Docker et conteneurisation",
+            "Git, GitLab CI et GitHub Actions",
+            "Ingénieur Cybersécurité I",
+            "Ingénieur Cybersécurité II",
+            "Kubernetes et orchestration",
+            "Rust pour l'infrastructure de l'IA",
+            "Supervision, observabilité et DevSecOps",
+            "Terraform et infrastructure as code",
+        ])
         # Le plan annoncé est facultatif, mais quand il existe il doit être entier : une fiche qui
         # montre trois blocs sur cinq laisse croire à un parcours trois fois plus court qu'il n'est,
         # et c'est le gros chiffre de la carte du catalogue qui porte le mensonge.
