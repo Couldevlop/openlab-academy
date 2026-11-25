@@ -6,6 +6,9 @@ from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
 
 TITRE = TITRE_LANCEMENT
+RESUME = "Résumé de la séance"
+ASTUCES = "Astuces pour retenir cette séance"
+SOURCES = "Sources de la séance"
 MODULES = [
     ("01", "Histoire de l'IA agentique, de 1966 à aujourd'hui"),
     ("02", "Les modèles de langage, de l'intérieur"),
@@ -102,6 +105,17 @@ class TestParcoursIaAgentique(unittest.TestCase):
         self.assertEqual(self.p.heures_par_module, 3)
         self.assertEqual(self.p.charge_horaire(), 3 * len(MODULES) + self.p.capstone.duree_h)
         self.assertEqual(self.p.capstone.titre, "Projet final et revue technique")
+
+    def test_chaque_seance_se_termine_par_un_resume_puis_des_astuces(self):
+        """Une séance se révise sans la relire : le résumé puis les astuces, toujours à la fin et dans
+        cet ordre. Seules les sources peuvent suivre, parce qu'elles se consultent après coup."""
+        for m in (m for b in self.p.blocs for m in b.modules):
+            with self.subTest(m.num):
+                titres = [s.titre for s in m.cours]
+                self.assertEqual(titres.count(RESUME), 1, titres)
+                self.assertEqual(titres.count(ASTUCES), 1, titres)
+                self.assertEqual(titres.index(ASTUCES), titres.index(RESUME) + 1, titres)
+                self.assertEqual([t for t in titres[titres.index(ASTUCES) + 1:] if t != SOURCES], [], titres)
 
     def test_aucun_texte_inacheve(self):
         for texte in _textes(self.p):

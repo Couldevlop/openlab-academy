@@ -749,8 +749,9 @@ blocs:
               l'apprentissage supervisé, même si vous n'entraînez rien. Vous écrivez vous même l'entrée et
               la sortie attendue, cas par cas, et c'est le seul moyen de dire si une modification de prompt
               a amélioré ou dégradé votre agent. Sans jeu d'évaluation, vous n'avez pas une qualité, vous
-              avez une impression. C'est l'objet de la séance 15, et le jeu de cas écrit en séance 3
-              en est le premier pas.
+              avez une impression. Vous écrirez vos vingt cas dans les travaux pratiques de cette séance,
+              vous les rejouerez à chaque modification de prompt en séance 3, et la séance 15 en fera une
+              mesure systématique.
             figures:
               - nom: familles-apprentissage.svg
                 legende: "Quatre façons d'apprendre, et les trois temps d'un modèle que vous appelez"
@@ -762,7 +763,7 @@ blocs:
                   - [Hyperparamètre, Un réglage choisi avant l'entraînement, La température en est un à l'usage]
                   - [Inférence, Le fait d'exécuter le modèle sur une entrée, C'est ce que vous payez au jeton]
                   - [Jeu d'entraînement, Les données qui ajustent les poids, Vous n'y touchez pas dans ce parcours]
-                  - [Jeu d'évaluation, Des cas avec la réponse attendue, "Vous l'écrivez vous même, séance 15"]
+                  - [Jeu d'évaluation, Des cas avec la réponse attendue, "Vous l'écrivez, dès cette séance"]
                   - [Généralisation, Bien se comporter sur du jamais vu, Votre agent sera jugé là dessus]
                   - [Surapprentissage, Coller aux exemples au point de ne plus généraliser, Même piège avec un prompt trop collé à un cas]
                   - [Plongement, Un texte transformé en vecteur de nombres, La base de la recherche documentaire]
@@ -1983,6 +1984,71 @@ blocs:
               premier outil choisi est le bon. Ce test échouera peut être aujourd'hui, puisque le modèle
               n'est pas encore branché : écrivez le quand même, il deviendra vert en séance 7 et vous
               servira de garde fou à chaque changement de prompt.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : un prompt d'agent est un composant, pas une conversation ; il vit dans un fichier
+              versionné, il porte une date, et toute modification se justifie par une mesure sur les mêmes
+              vingt cas. Deux : le modèle reçoit à chaque appel les instructions de l'application,
+              l'historique entier et le message courant, et rien d'autre ; une information qui doit être
+              exacte est dans le contexte ou vient d'un outil. Trois : un prompt d'agent tient en cinq
+              couches, rôle et mission, contraintes dures, outils, format de sortie, exemples, et chacune a
+              son test.
+
+              Quatre : la trame C.L.A.I.R. dit dans quel ordre y penser, contexte, livrable, action,
+              illustrations, règles ; si vous ne savez pas répondre à l'une des cinq questions, le modèle ne
+              le saura pas davantage. Cinq : la description d'un outil est le texte le plus rentable du
+              projet, et elle répond à quatre questions, que fait l'outil, quand l'utiliser, quand ne pas
+              l'utiliser, que renvoie-t-il. Six : une sortie structurée s'obtient par un mécanisme, appel
+              d'outil, sortie structurée ou décodage contraint, jamais par la phrase « réponds en JSON », et
+              elle se valide toujours à la réception.
+
+              Sept : les données arrivent dans un bloc délimité, annoncé comme non fiable, et les champs
+              inutiles à la tâche sont retirés avant l'envoi ; c'est votre première protection contre
+              l'injection indirecte. Huit : deux exemples dans un prompt d'agent, un cas courant et un cas
+              refusé, agissent plus que trois paragraphes d'explication, et un exemple est une
+              spécification, donc une contradiction entre deux exemples est un défaut injecté. Neuf : ce qui
+              agit se mesure, et les formules d'autorité, les menaces et les prompts de plusieurs pages
+              n'agissent pas ; un calcul qui a une conséquence financière se délègue à une fonction, il ne
+              se demande pas au modèle. Dix : toute contrainte qui engage l'entreprise existe aussi dans le
+              code, parce qu'une phrase réduit la fréquence d'une erreur et ne l'empêche jamais.
+            tableaux:
+              - titre: "Les cinq couches et la trame, côte à côte"
+                entetes: [La couche du fichier, La question de la trame, Le test qui la couvre]
+                lignes:
+                  - [Rôle et mission, "Contexte : pour qui, dans quel but", Un cas nominal s'arrête au bon moment]
+                  - [Contraintes dures, "Règles : interdits et critère de réussite", Un cas piège ne franchit pas l'interdit]
+                  - [Outils, "Action : un verbe, une seule tâche", Le bon outil est choisi en premier]
+                  - [Format de sortie, "Livrable : forme, longueur, support", La sortie se valide sans correction]
+                  - [Exemples, "Illustrations : attendu et refusé", Le cas limite est traité comme montré]
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Retenez les cinq lettres de C.L.A.I.R. avant la liste des cinq couches : les couches disent ce
+              qu'il y a dans le fichier, la trame dit dans quel ordre y penser. Écrivez les cinq lignes au
+              brouillon avant le prompt, et vous n'écrirez jamais de consigne sans destinataire.
+
+              Pour les descriptions d'outils, retenez quatre questions dans l'ordre, que fait l'outil, quand
+              l'utiliser, quand ne pas l'utiliser, que renvoie-t-il. La troisième est celle que tout le
+              monde oublie, et c'est celle qui empêche un appel inutile à chaque tour.
+
+              Mettez l'unité dans le nom du champ : montant_fcfa plutôt que montant. Cette seule habitude
+              supprime une famille entière d'erreurs d'échelle, et elle ne coûte rien à écrire.
+
+              Le test de la frontière entre consigne et donnée tient en deux exécutions : le même scénario
+              avec une note anodine, puis avec une note hostile, et les sorties comparées mot à mot. Si
+              elles diffèrent, votre frontière n'existe pas, et aucune phrase ajoutée au prompt ne la
+              créera.
+
+              Avant d'envoyer une consigne qui compte, passez les huit questions de la grille : trente
+              secondes. Les deux dernières, la donnée nécessaire absente et la donnée sensible présente,
+              sont les seules dont les conséquences sortent du logiciel, une invention d'un côté, une fuite
+              de l'autre.
+
+              Enfin, gardez en tête la phrase qui fait le plus de travail dans le prompt refondu : « aucune
+              interprétation, si un point est resté ouvert, écris non tranché ». Prévoir la valeur de repli
+              est la contrainte la plus rentable d'un prompt, parce que combler le vide est toujours la
+              suite la plus probable du texte.
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Commencez par réécrire les cinq descriptions d'outils du dépôt en
           répondant, pour chacune, aux quatre questions : que fait l'outil, quand l'utiliser, quand ne pas
@@ -2513,18 +2579,33 @@ blocs:
               Choisir un agent parce que le sujet est à la mode. Si l'enchaînement est connu d'avance, un
               workflow sera plus rapide, moins cher et plus facile à tester. Savoir le dire est une
               compétence du métier, pas un aveu de faiblesse.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              Un agent est une boucle dans laquelle le modèle choisit l'étape suivante ; le code la borne.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Quatre composants : modèle, outils, mémoire, contrôle. Le contrôle est celui qu'on oublie.
+              Un : un agent est une boucle, percevoir, raisonner, agir, observer, dans laquelle le modèle
+              choisit l'étape suivante et le code la borne. Deux : quatre composants le décrivent
+              entièrement, le modèle qui décide, les outils qui agissent, la mémoire qui transporte le
+              contexte entre les tours, et le contrôle qui borne, filtre et fait valider ; le quatrième est
+              celui qu'on oublie, et son absence ne se voit qu'au premier incident. Trois : deux questions
+              départagent chatbot, RAG, workflow et agent, qui choisit l'étape suivante, et combien de
+              passages sont faits.
 
-              Qui choisit l'étape suivante, et combien de passages : ces deux questions départagent chatbot,
-              RAG, workflow et agent.
+              Quatre : sur la même demande, le chatbot propose un modèle de courriel, le RAG s'inspire de
+              vos documents, le workflow exécute l'enchaînement écrit d'avance, et l'agent seul décide
+              d'aller vérifier un litige avant de conclure. Cinq : l'autonomie n'est pas un interrupteur
+              mais une échelle, et le curseur se place action par action. Six : le critère n'est pas la
+              difficulté technique mais le coût d'une annulation, et une action est irréversible si son
+              annulation demande un geste humain hors du système.
 
-              Une action est irréversible si son annulation demande un geste humain hors du système.
-
-              Une règle qui engage l'entreprise est du code, jamais une phrase dans un prompt.
+              Sept : le plafond d'étapes est un argument de la fonction, donc du code, jamais une phrase
+              adressée au modèle. Huit : quatre limites se connaissent avant de promettre quoi que ce soit,
+              les erreurs qui se cumulent d'un tour à l'autre, le coût qui croît plus vite que le nombre
+              d'étapes, la latence qui s'additionne et se voit, et les actions irréversibles qui ne
+              pardonnent pas. Neuf : une règle qui engage l'entreprise est du code, jamais une phrase dans
+              un prompt, et si elle existe à deux endroits, elle finira par différer. Dix : le domaine se
+              teste sans aucune clé d'API, et un chargeur honnête refuse ce qu'il ne comprend pas, avec une
+              erreur nommée et un numéro de ligne, plutôt que de produire un total faux et silencieux.
             code:
               - titre: Le cadrage de la séance, écrit comme un fichier et non comme une note
                 langage: yaml
@@ -2545,6 +2626,39 @@ blocs:
                     - aucune facture en litige dans les brouillons
                     - aucun enregistrement sans approbation
                     - exposition calculee egale a la somme des factures retenues
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Pour reconnaître une famille de système en réunion, posez les deux questions dans l'ordre :
+              qui choisit l'étape suivante, et combien de passages. Chatbot, aucun passage sur vos données ;
+              RAG, un seul ; workflow, un nombre connu ; agent, un nombre variable, donc à borner.
+
+              Pour la frontière d'autonomie, retenez la question qui tranche : qui devra décrocher son
+              téléphone pour annuler ? Si la réponse est quelqu'un, l'action passe par une validation
+              humaine. Cette question remplace trois pages de politique d'autonomie.
+
+              Cherchez toujours la ligne qui arrête la boucle. Dans un programme d'agent, ouvrez le fichier
+              et trouvez le plafond d'étapes : s'il n'y est pas, le programme n'a pas de condition d'arrêt,
+              et c'est le premier défaut à corriger, avant toute discussion sur le modèle.
+
+              Retenez l'habitude qui rend tout le reste testable : la fonction principale reçoit ses
+              dépendances en paramètres au lieu de les créer elle même. C'est ce qui permet de passer un
+              modèle simulé, donc de tester un agent sans appeler personne et sans payer un jeton.
+
+              Relisez les trois refus du chargeur avant d'écrire le vôtre : montant négatif, retard négatif,
+              palier hors bornes. Un chargeur qui devine fabrique un total faux que personne ne remarque ;
+              un chargeur qui refuse vous dit quelle ligne regarder.
+
+              Enfin, ouvrez decisions.md à chaque séance et écrivez deux lignes : ce que vous avez choisi,
+              et pourquoi. C'est le fichier que le correcteur lit pour comprendre votre raisonnement, et
+              celui qui vous servira le plus en entretien.
+            tableaux:
+              - titre: "Les quatre limites d'un agent, et ce qui les contient"
+                entetes: [La limite, Ce qu'elle produit, Ce que vous écrivez contre elle]
+                lignes:
+                  - [Les erreurs se cumulent, Une conclusion assurée bâtie sur un faux, Une vérification et une trace par tour]
+                  - [Le coût suit les étapes, Une facture qui croît plus vite que la tâche, Un plafond d'étapes et un résumé d'historique]
+                  - [La latence s'additionne, Une attente ressentie comme une panne, "Un traitement en arrière-plan, rendu plus tard"]
+                  - [L'irréversible ne pardonne pas, Un geste humain pour réparer, "Une validation avant l'action, dans le code"]
         contenu: >-
           La boucle percevoir, raisonner, agir : le modèle lit le contexte, décide d'une action, observe son
           résultat et recommence jusqu'à atteindre l'objectif ou une condition d'arrêt. Les quatre composants d'un
@@ -2781,7 +2895,7 @@ blocs:
 
               L'expiration de délai mérite sa propre catégorie, parce qu'elle est ambiguë : l'action a
               peut-être eu lieu. Pour un outil de lecture, réessayez. Pour un outil qui écrit, ne réessayez
-              jamais sans clé d'idempotence, sujet de la séance 4.
+              jamais sans clé d'idempotence, sujet de la séance 8.
             tableaux:
               - titre: Quatre familles d'erreurs, quatre traitements
                 entetes: ["Famille", "Exemple", "Qui peut corriger", "Ce que renvoie le code"]
@@ -3175,17 +3289,68 @@ blocs:
 
               Mettre une règle métier dans la description de l'outil. « N'inclut jamais les litiges » doit
               être vrai dans le code. La description ne fait que l'annoncer.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              Le modèle ne voit que le contrat : nom, description, schéma, retour, erreurs.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Trois barrières au point d'appel, dans cet ordre : liste blanche, contrat, exécution.
+              Un : le modèle ne voit pas votre fonction, il voit un contrat, soit un nom, une description,
+              un schéma de paramètres, une valeur de retour et des erreurs prévues ; ce qui n'est pas écrit
+              dans ce contrat n'existe pas pour lui. Deux : la description dit ce que l'outil fait et la
+              condition dans laquelle il ne faut pas l'appeler, et le schéma porte les bornes, parce qu'un
+              âge de moins quatre-vingt-dix jours finira par être demandé. Trois : trois barrières se posent
+              au point d'appel et dans cet ordre, la liste blanche, le contrat, puis l'exécution.
 
-              Un refus est un résultat, pas une exception.
+              Quatre : un refus est un résultat, pas une exception, parce qu'un agent peut lire un message
+              d'erreur, corriger et réessayer, alors qu'une exception tue la session pour une faute de
+              frappe. Cinq : ajouter un paramètre à un outil, c'est quatre gestes, le contrat, le modèle de
+              validation, l'usage réel dans la requête, puis les tests. Six : le résultat d'un outil repart
+              dans le contexte du modèle, donc il est structuré, borné en taille, nommé avec ses unités, et
+              une troncature s'annonce.
 
-              Ajouter un paramètre, c'est quatre gestes : contrat, validation, usage réel, tests.
+              Sept : quatre familles d'erreurs se traitent différemment, les arguments que le modèle
+              corrige, le métier qui n'est pas une erreur mais un résultat, le système qui remonte après un
+              essai, et le délai dépassé, ambigu, qui se rejoue en lecture et jamais en écriture sans clé
+              d'idempotence. Huit : les outils qui lisent et ceux qui écrivent n'ont pas les mêmes règles,
+              et le fil rouge n'a aucun outil d'envoi, parce que ce qui n'existe pas ne peut pas être appelé
+              par erreur. Neuf : tous les appels passent par une porte unique qui refuse, valide, exécute et
+              journalise dans tous les cas, refus compris, et qui rend toujours la même forme. Dix : le
+              plafond d'étapes est un capteur, pas un filet ; un agent qui l'atteint souvent vous dit lequel
+              de ses défauts de conception corriger.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Lisez le journal d'un agent qui a atteint son plafond, il vous dit le défaut. Vingt fois le
+              même appel avec les mêmes arguments, c'est que l'erreur ne disait pas quoi corriger. Des
+              recherches de plus en plus larges, c'est que la demande était ambiguë. Deux outils en
+              alternance sans conclure, c'est qu'il manque un outil ou une instruction d'arrêt.
 
-              Le plafond d'étapes est un capteur de défauts de conception.
+              Retenez l'ordre des trois barrières par ce qu'il coûterait de l'inverser : si vous
+              journalisiez après l'exécution seulement, un outil hors liste blanche passerait sans laisser
+              de trace, et dans un incident c'est souvent la seule information qui comptait.
+
+              Pour les retours d'outils, retenez quatre mots : structure, taille, unités, troncature.
+              Cinquante lignes et un total annoncé valent mieux que trois cent douze lignes, montant_fcfa
+              vaut mieux que montant, et une coupe silencieuse fait conclure le modèle sur un échantillon
+              qu'il croit complet.
+
+              Faites une fois la recherche qui prouve la séance : cherchez dans tout votre code les appels
+              directs aux fonctions d'actions. Il ne doit en exister aucun hors de la porte unique. Celui
+              que vous trouverez est le chemin par lequel une règle métier sera contournée un jour.
+
+              Devant un outil qui écrit, posez la question du délai dépassé avant celle du succès : l'action
+              a peut-être eu lieu. En lecture, réessayez ; en écriture, jamais sans clé d'idempotence, que
+              vous poserez en séance 8.
+
+              Enfin, si vous ne codez qu'une chose de cette séance, codez les trois refus des actions, et le
+              test qui prouve chacun : la facture en litige refusée, la note libre jamais reprise dans le
+              brouillon, et l'enregistrement impossible sans une approbation nominative.
+            tableaux:
+              - titre: "Quatre familles d'erreurs, et qui doit les corriger"
+                entetes: [La famille, Un exemple, Qui corrige, Ce que renvoie la porte]
+                lignes:
+                  - [Arguments, age_min_jours = -5, "Le modèle, au tour suivant", Un message d'erreur lisible]
+                  - [Métier, Aucune facture ne correspond, "Personne, c'est un fait", Un résultat vide explicite]
+                  - [Système, Base injoignable, L'exploitant, "Un échec après un essai, boucle arrêtée"]
+                  - [Délai dépassé, Appel distant trop long, Selon l'outil, "Relecture oui, réécriture non"]
         contenu: >-
           Décrire un outil par un nom, une description et un schéma JSON de ses paramètres. Le cycle d'un appel :
           le modèle demande l'outil avec ses arguments, le code l'exécute, le résultat est renvoyé au modèle, qui
@@ -3692,17 +3857,69 @@ blocs:
 
               Choisir le pattern avant d'avoir lu le besoin. La dépendance entre étapes se trouve dans
               l'énoncé, pas dans la documentation d'un framework.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              Le pattern se lit dans la dépendance entre les étapes.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Tout routage réserve un chemin pour l'inconnu, et ce chemin monte vers un humain.
+              Un : un pattern d'orchestration n'est pas un style de programmation, c'est la forme que prend
+              la dépendance entre vos étapes, et elle se lit dans l'énoncé du besoin. Deux : chaque étape
+              consomme la précédente, c'est un chaînage ; les cas se traitent différemment, c'est un routage
+              ; les unités sont indépendantes, c'est une parallélisation ; le premier jet gagne à être relu,
+              c'est une boucle de réflexion. Trois : tout routage réserve un chemin pour la classe qui
+              n'existe pas, et ce chemin monte vers un humain, parce qu'un dossier mal classé qui disparaît
+              coûte plus qu'un dossier escaladé à tort.
 
-              Une fusion n'agrège que des lots dont le statut est connu.
+              Quatre : une fusion n'agrège que des lots dont le statut est connu, faute de quoi votre agent
+              rend un rapport d'apparence complète sur dix factures au lieu de douze, faux et assuré. Cinq :
+              une boucle de réflexion a deux bornes, le nombre de passes et le progrès, et sans la seconde
+              elle reformule jusqu'à son plafond en doublant la facture. Six : le chaînage contamine, et la
+              parade n'est pas de rendre les étapes plus intelligentes mais de poser une assertion entre
+              deux maillons, par exemple qu'aucune facture retenue ne porte le statut litige.
 
-              Une boucle de réflexion a deux bornes : le nombre de passes et le progrès.
+              Sept : un arbitrage entre deux conceptions se tient avec trois chiffres relevés dans la trace,
+              le nombre d'appels de modèle, le temps total, et le nombre d'étapes avant la première action
+              utile. Huit : trois situations ne demandent pas d'agent, des étapes connues et stables, une
+              recherche suivie d'une réponse, et une décision à fort enjeu sans relecture humaine ; « pas
+              d'agent ici » est une conclusion professionnelle. Neuf : la boucle du fil rouge tient en
+              environ cent vingt lignes sans aucune bibliothèque d'agent, et ce sont ses cinq gardes qui la
+              séparent d'un script qui tourne en rond. Dix : une décision invalide du modèle revient vers
+              lui comme une observation, jamais comme une exception, et le modèle simulé qui sait mal se
+              comporter rend vos tests rapides, gratuits et déterministes.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Pour choisir un pattern, lisez le besoin à voix haute et cherchez le verbe de dépendance : «
+              puis » désigne un chaînage, « selon » un routage, « chacun » une parallélisation, « puis
+              relire » une réflexion. La documentation d'un framework ne vous dira jamais cela, elle ne
+              connaît pas votre besoin.
 
-              « Pas d'agent ici » est une conclusion professionnelle.
+              Sur le fil rouge, retenez l'ordre des trois patterns et sa raison : le routage d'abord parce
+              qu'il élimine du travail inutile et que sa règle est du code, la parallélisation ensuite sur
+              des lots indépendants, le chaînage enfin par client. Et retenez ce qui n'y est pas : aucune
+              boucle de réflexion, puisqu'un humain relira le brouillon mieux et pour moins cher.
+
+              Faites l'exercice qui révèle la qualité de vos tests : commentez une garde, lancez la suite,
+              et comptez les rouges. Aucun, votre garde n'est pas testée. Trois, vos tests ne sont pas assez
+              précis. Exactement un, vous pouvez passer à la suite.
+
+              Un modèle simulé qui ne sait pas mal se comporter ne teste rien. Faites lui jouer une boucle
+              infinie, un outil inconnu et une panne, dès le premier jour : ce sont les trois scénarios que
+              la production vous enverra.
+
+              Devant une parallélisation, posez toujours la question de la fusion avant celle du gain : que
+              se passe-t-il si un lot échoue ? Si la réponse est « il disparaît », vous avez un rapport faux
+              qui attend son heure.
+
+              Enfin, relevez les trois chiffres sur deux conceptions concurrentes avant d'en défendre une.
+              L'écart est en général plus net que l'intuition ne l'annonçait, et il tombe parfois du côté
+              que vous ne défendiez pas.
+            tableaux:
+              - titre: "Quatre patterns, leur signe, leur coût et leur piège"
+                entetes: [Le pattern, Le signe dans le besoin, Le piège à surveiller]
+                lignes:
+                  - [Chaînage, Chaque étape consomme la précédente, Une étape fausse sort en certitude]
+                  - [Routage, Les cas se traitent différemment, La classe oubliée tombe nulle part]
+                  - [Parallélisation, Les lots sont indépendants, La fusion masque un lot en échec]
+                  - [Réflexion, Le premier jet est perfectible, La boucle sans borne de progrès]
         contenu: >-
           Les patterns de base : chaînage (une étape nourrit la suivante), routage (une classification oriente
           vers le bon traitement), parallélisation (sous-tâches simultanées puis agrégation),
@@ -4392,6 +4609,67 @@ blocs:
               d'environnement. Les quatre tests de boucle passent sans réseau. La trace contient un
               événement par tour, et aucune note libre. Et le coût mesuré est inscrit dans votre fichier
               decisions.md, à côté de l'estimation de la séance 2, avec l'écart commenté en une ligne.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : l'interface s'écrit avant les implémentations, et c'est ce qui empêche le vocabulaire
+              d'un fournisseur de fuir dans votre code ; changer de modèle devient alors un fichier de plus,
+              et rien d'autre. Deux : une clé d'interface est un secret, elle vit dans une variable
+              d'environnement, le programme refuse de démarrer sans elle, et une clé publiée par accident se
+              révoque chez le fournisseur, parce que la retirer d'un commit ne la retire pas de
+              l'historique. Trois : votre boucle ne connaît ni messages ni rôles, elle envoie un historique
+              et des outils, et reçoit une décision, soit un appel d'outil, soit une conclusion.
+
+              Quatre : l'adaptateur traduit immédiatement les objets du fournisseur, traite des arguments
+              JSON mal formés comme une décision invalide et non comme un plantage, et transforme panne,
+              coupure et quota en une exception nommée. Cinq : une seule relance, avec attente croissante,
+              parce que relancer en boucle une requête payante transforme une panne en facture. Six : la
+              liste des outils présentés au modèle se construit depuis le registre des outils autorisés,
+              jamais depuis une seconde liste écrite à la main, qui divergerait.
+
+              Sept : cinq gardes séparent un agent d'un programme qui s'emballe, le budget vérifié avant
+              l'appel, le plafond de tours à chaque passage, la panne qui arrête proprement avec un résultat
+              partiel annoncé, l'erreur d'outil devenue observation, et une ligne de trace à chaque tour,
+              même en échec. Huit : un résultat d'outil rejoint l'historique sous le rôle prévu et avec
+              l'identifiant de l'appel, sans quoi le modèle perd le lien avec sa demande et recommence le
+              même appel. Neuf : la trace s'écrit en lignes JSON et filtre à l'écriture les secrets et les
+              notes libres, par liste de clés interdites plutôt que par discipline. Dix : les tests tournent
+              contre un modèle de rechange, rapide et reproductible, et une poignée de tests lents contre le
+              vrai modèle ne se lance qu'au changement de modèle ou de prompt.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Retenez l'ordre des fichiers, il porte toute la leçon : configuration, interface, adaptateur
+              distant, schémas d'outils, boucle, trace, adaptateur local, tests. L'interface au milieu de la
+              liste, mais avant les deux adaptateurs : c'est la seule position qui vous interdit d'écrire le
+              nom d'un fournisseur dans votre boucle.
+
+              La preuve que votre interface est bonne tient en une phrase : les deux adaptateurs passent les
+              mêmes tests. S'ils divergent, c'est l'interface qui est mal définie, pas le modèle local qui
+              est mauvais.
+
+              Vérifiez le budget avant l'appel, jamais après : après, il est déjà dépensé. La même règle
+              vaut pour le plafond de tours, vérifié à chaque passage et non à la sortie.
+
+              Pour la trace, filtrez à l'écriture plutôt qu'au moment d'appeler. Un filtre à l'écriture
+              protège aussi le code que vous écrirez dans six mois, quand vous aurez oublié la règle.
+
+              Attendez vous à des arguments plus approximatifs avec un petit modèle local : c'est
+              précisément là que vos contrats de validation gagnent leur place, et c'est un bon banc d'essai
+              de vos messages d'erreur.
+
+              Enfin, un coût n'existe pas sans trois informations : la date, le modèle et sa version. Faites
+              tourner le scénario trois fois, notez la fourchette, et inscrivez l'écart avec l'estimation de
+              la séance 2 dans decisions.md : c'est cet écart qui vous apprend à estimer.
+            tableaux:
+              - titre: "Les cinq gardes de la boucle, et ce qu'elles empêchent"
+                entetes: [La garde, Quand elle agit, Ce qu'elle empêche]
+                lignes:
+                  - [Le budget, Avant chaque appel, Une dépense déjà faite au moment du constat]
+                  - [Le plafond de tours, À chaque passage, La boucle qui ne conclut jamais]
+                  - [La panne de modèle, À la remontée de l'exception nommée, "Un arrêt sale, sans résultat partiel"]
+                  - [L'erreur d'outil, Au retour de la porte unique, Un plantage là où le modèle pouvait corriger]
+                  - [La trace, "À chaque tour, échec compris", Un incident que personne ne peut relire]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Écrivez les sept fichiers de la séance dans l'ordre donné, en
           exécutant les tests après chacun. Commencez par la configuration et vérifiez qu'une variable
@@ -4476,7 +4754,8 @@ blocs:
 
               L'historique d'audit raconte ce qui s'est passé : quelle décision, par quel outil, avec quels
               arguments, validée par qui. Il ne sert pas à l'exécution, il sert à répondre plus tard à la
-              question « pourquoi cette relance est-elle partie ». La séance 7 lui est consacrée.
+              question « pourquoi cette relance est-elle partie ». Vous en avez écrit le format en séance 7, et la séance
+              15 en fera de l'observabilité.
 
               Confondre les trois produit les pannes les plus coûteuses : un contexte qui enfle jusqu'à la
               limite du modèle, un état qui disparaît au premier incident, un audit impossible parce que la
@@ -4851,17 +5130,69 @@ blocs:
 
               Tester la reprise à la main, une fois, et conclure qu'elle marche. Ce test appartient à la
               suite automatisée, parce qu'il casse discrètement.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              Trois mémoires : contexte du modèle, état métier, historique d'audit.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              L'état s'écrit avant d'agir, jamais après.
+              Un : trois choses portent le nom de mémoire et ne se confondent pas, le contexte envoyé au
+              modèle, volatile et facturé, l'état métier, qui survit au programme, et l'historique d'audit,
+              qui répond plus tard à la question « pourquoi cette relance est-elle partie ». Deux : l'état
+              s'écrit avant d'agir, jamais après, parce qu'une coupure entre l'action et l'écriture laisse
+              une action faite que le système croit à faire, donc une relance en double. Trois : une clé
+              d'idempotence identifie une action métier, pas un appel, et elle ne se dérive jamais d'une
+              heure ni d'un tirage aléatoire.
 
-              Une clé d'idempotence identifie une action métier, pas un appel.
+              Quatre : l'idempotence tient en trois temps, lire la clé, rendre le résultat d'origine si elle
+              existe, sinon marquer, agir, enregistrer ; et le test qui compte est qu'en appelant deux fois,
+              le monde ne change qu'une fois. Cinq : on persiste ce dont la perte empêcherait la reprise,
+              les décisions, les clés et les approbations humaines, et on recalcule le reste, le contexte
+              complet et les lectures, qu'il vaut mieux relire que garder faux. Six : l'écriture atomique
+              tient en trois gestes, un fichier temporaire, un vidage des tampons, un remplacement en une
+              seule opération, et le verrou coûte trois lignes là où l'incident coûte un client.
 
-              Persister ce dont la perte empêcherait la reprise, recalculer le reste.
+              Sept : le contexte enfle à chaque tour, et c'est le poste de dépense principal d'un agent ; il
+              se traite par la conception, pas par un réglage. Huit : trois techniques le contiennent, la
+              fenêtre glissante, qui perd les décisions anciennes, le résumé, qui coûte un appel et perd ce
+              qu'il n'a pas repris, et la mémoire externe, la plus robuste, celle du fil rouge. Neuf : on
+              dimensionne avant de coder, et sur douze factures aucune technique de réduction n'est
+              nécessaire, alors qu'à trois cents factures la bonne décision n'est pas de résumer mais de ne
+              jamais faire entrer le détail dans le contexte. Dix : la reprise se prouve en tuant le
+              processus pour de vrai, à trois moments différents, et en vérifiant qu'aucun brouillon n'est
+              recréé.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Nommez les trois mémoires à voix haute avant de dire le mot mémoire : contexte, état, audit.
+              Trois durées de vie, trois emplacements. La plupart des pannes coûteuses viennent de deux
+              d'entre elles confondues.
 
-              Le test qui compte : appeler deux fois, le monde ne change qu'une fois.
+              Pour vérifier une clé d'idempotence, lisez la à voix haute : si elle contient un numéro
+              d'appel, une heure ou un compteur, ce n'en est pas une. « Relance de la facture F-2026-0412
+              pour la campagne du 12 novembre » en est une, parce que deux exécutions légitimes de la même
+              intention la produisent à l'identique.
+
+              Le test de la coupure se résume à une question posée au fichier d'état : après relance, le
+              compteur de reprises est la seule chose qui change. Un second brouillon signe une clé qui
+              dépend du numéro d'appel.
+
+              Devant un contexte qui enfle, retenez la leçon dans l'ordre : sortir les données d'abord,
+              compresser ensuite, et seulement si c'est encore nécessaire. Un agent qui demande des agrégats
+              et des identifiants, puis lit le détail par un outil, n'a aucun problème de fenêtre.
+
+              Résumez les échanges, jamais les décisions ni les montants. Ce qui n'a pas été résumé n'existe
+              plus, et c'est acceptable pour une discussion, jamais pour un accord donné ou un chiffre.
+
+              Enfin, faites l'épreuve honnête une fois par projet : lancez l'agent, tuez le processus en
+              plein milieu, relancez. Trois fois, à des moments différents. C'est le test que personne
+              n'écrit et que tout le monde regrette.
+            tableaux:
+              - titre: "Persister ou recalculer, et l'argument qui tranche"
+                entetes: [La donnée, Le choix, Pourquoi]
+                lignes:
+                  - [Décisions prises et outils appelés, Persister, La reprise doit savoir où elle en était]
+                  - [Clés d'idempotence des actions, Persister, "Sans elles, une reprise double l'action"]
+                  - [Approbations humaines, Persister, On ne redemande pas un accord déjà donné]
+                  - [Contexte complet du modèle, Recalculer, "Il se reconstruit, et il grossit sans fin"]
+                  - [Résultats d'outils de lecture, Recalculer, Les relire coûte moins que les garder faux]
         contenu: >-
           Décrire l'état de l'agent par un type explicite (factures retenues, exposition calculée, brouillons
           produits, demandes de validation en attente, relances déjà enregistrées) plutôt que par un historique de
@@ -5486,6 +5817,66 @@ blocs:
               Mesurez enfin votre recherche sur vingt questions annotées, et inscrivez le résultat dans
               decisions.md avec la date. Si vous ajoutez les vecteurs, inscrivez le gain mesuré : s'il est
               nul, dites le, c'est une décision d'architecture économisée.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : trois mémoires ont trois durées de vie, la mémoire de travail payée à chaque appel, la
+              mémoire des faits qui survit au programme, et la mémoire des connaissances, indépendante des
+              exécutions, qui vit dans un index. Deux : la règle de décision tient en une phrase, tout ce
+              qui peut être relu par un outil ne reste pas dans le contexte. Trois : la mémoire de travail
+              se borne en gardant les derniers tours intacts et en remplaçant les plus anciens par un résumé
+              écrit une fois dans l'état, jamais recalculé à chaque tour.
+
+              Quatre : le bon passage n'est ni le document entier, où la phrase utile se noie, ni la phrase
+              isolée, qui a perdu son contexte, mais une section portant le titre du document et de la
+              section, et un identifiant stable. Cinq : BM25 tient en cinquante lignes et repose sur trois
+              idées, un mot rare compte plus, un mot répété compte davantage avec un rendement décroissant,
+              un passage long est pénalisé. Six : les vecteurs servent là où la question n'emploie pas les
+              mots du document, et la fusion par rang réciproque combine les deux listes sans réglage, même
+              quand l'une des deux est absente.
+
+              Sept : le corpus se consulte par un outil, jamais versé dans le contexte, et toute affirmation
+              tirée des procédures porte l'identifiant de son passage, faute de quoi elle est traitée comme
+              non fondée. Huit : les passages sont des données, donc ils entrent dans la zone de données du
+              prompt, parce qu'un document peut contenir une phrase impérative qui ne doit pas devenir un
+              ordre. Neuf : une recherche se mesure sur vingt questions annotées, et sur un corpus de
+              procédures bien titrées l'index lexical seul atteint souvent un très bon score, ce qu'il vaut
+              mieux savoir avant d'installer une base vectorielle. Dix : trois leviers existent, le prompt,
+              la recherche augmentée et le réglage fin, et l'on n'engage le suivant qu'après avoir épuisé le
+              précédent.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Quand une recherche échoue, corrigez le corpus avant l'algorithme. Mot absent du document,
+              section mal titrée, question ambiguë : les trois causes les plus fréquentes se réparent dans
+              le fichier Markdown, pas dans le code de l'index.
+
+              Retenez le test du bon découpage : lisez un passage seul, à voix haute. Si vous ne savez pas
+              de quoi il parle, le titre manque en tête. Si vous vous endormez avant la fin, le passage est
+              trop gros.
+
+              Pour arbitrer entre prompt, recherche et réglage fin, retenez la hiérarchie et son raccourci :
+              avant d'envisager un réglage fin, relisez vos descriptions d'outils. Une description mal
+              écrite coûte plus d'erreurs qu'un modèle mal réglé, et se corrige en dix minutes.
+
+              Enregistrez la date de construction de l'index dans la trace. Un index construit une fois et
+              jamais reconstruit répond avec la politique de l'an dernier, et personne ne s'en aperçoit
+              avant un contentieux.
+
+              Imposez la citation dès le premier jour, pas quand le besoin se fera sentir. Une affirmation
+              non citée traitée comme non fondée est une règle qui se code une fois, et qui rend la
+              vérification possible pour toujours.
+
+              Enfin, si l'ajout des vecteurs n'apporte rien sur vos vingt questions, écrivez le dans
+              decisions.md. Un gain nul mesuré est une décision d'architecture économisée, et c'est la ligne
+              qui impressionne le plus un relecteur expérimenté.
+            tableaux:
+              - titre: "Trois mémoires, trois durées de vie, trois emplacements"
+                entetes: [La mémoire, Sa durée de vie, Où elle vit]
+                lignes:
+                  - [De travail, Le temps d'une exécution, "Le contexte envoyé au modèle, facturé à chaque tour"]
+                  - [Des faits, Au delà du programme, Le fichier d'état de la séance 8]
+                  - [Des connaissances, Indépendante des exécutions, "Un index, consulté par un outil"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Écrivez les six fichiers de la séance dans l'ordre, en exécutant les
           tests après chacun. Commencez par le corpus et le découpeur, et affichez les passages produits :
@@ -6033,6 +6424,67 @@ blocs:
 
               Écrivez aussi, dans decisions.md, laquelle des deux vous rendez au projet final, et pourquoi.
               Les deux réponses se défendent ; une réponse sans raison chiffrée ne se défend pas.
+          - titre: Résumé de la séance
+            texte: >-
+              Neuf phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : LangChain est une bibliothèque de composants, chargeurs, découpeurs, interfaces de
+              modèles, gabarits et parseurs, là où LangGraph est un cadre d'orchestration par graphe d'états
+              ; les composants de l'un deviennent les nœuds de l'autre. Deux : tout composant prend une
+              entrée et rend une sortie, donc ils se composent avec l'opérateur barre verticale, et vous
+              héritez sans rien écrire de l'appel unitaire, du traitement par lot et du flux. Trois : un
+              enchaînement linéaire et prévisible s'écrit en chaînes, une boucle qui décide, s'interrompt
+              pour une validation et reprend après coupure demande un graphe.
+
+              Quatre : votre découpage par sections gagne sur un corpus structuré, parce qu'une section est
+              une unité de sens et qu'un identifiant de section est une citation ; le découpage par taille
+              gagne sur un corpus sans titres et borne le coût du contexte. Cinq : le récupérateur
+              d'ensemble refait votre fusion par rang réciproque de la séance 9, avec des poids en plus, et
+              vous savez désormais les régler avec une raison. Six : la citation ne vient jamais du cadre,
+              elle vient de trois choses que vous écrivez, des identifiants visibles dans le contexte, une
+              consigne qui impose de citer, et un test qui refuse une réponse sans citation.
+
+              Sept : le cadre vit derrière la porte unique de vos outils, dans dix lignes, et nulle part
+              ailleurs, ce qui permet de brancher les deux implémentations sans que l'agent voie la
+              différence. Huit : le gain se mesure, une trentaine de lignes contre environ deux cents, et le
+              coût aussi, des dépendances liées entre elles, l'opacité du prompt réellement envoyé, et un
+              verrou discret sur le code écrit en composants du cadre. Neuf : un rappel capture le prompt
+              réellement envoyé, et c'est le seul moyen de prouver que la note hostile arrive comme donnée,
+              entre les balises, et non comme consigne.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Avant d'adopter un cadre, posez les quatre questions, dans l'ordre : qu'est ce que j'écrirais
+              moi même et en combien de lignes, quelles garanties restent à ma charge, puis-je voir ce qui
+              part vraiment au modèle, et combien me coûte la sortie le jour où il ne me convient plus. Les
+              deux dernières sont celles qu'on oublie, et ce sont elles qui coûtent.
+
+              Épinglez la version avant d'écrire la première ligne, et vérifiez la version installée. Un
+              cadre qui bouge vite transforme un projet non épinglé en champ de mines, un matin, sans que
+              rien n'ait changé chez vous.
+
+              Un repli silencieux est un piège, un repli annoncé est une fonctionnalité. Si la dépendance
+              vectorielle manque, le code se replie sur le lexical et le dit : cette seule ligne vous
+              évitera un jour de croire à une recherche qui n'a pas eu lieu.
+
+              Gardez la température à zéro dans une chaîne testée. Un résumé qui change à chaque exécution
+              rend vos tests inutiles, et vous passerez plus de temps à relire des différences qu'à corriger
+              des défauts.
+
+              Prenez l'habitude de capturer le prompt réellement envoyé : un cadre qu'on ne peut pas
+              inspecter est un cadre qu'on ne peut pas défendre en revue de sécurité.
+
+              Enfin, gardez les deux implémentations et le tableau qui les compare. Un employeur lit ce
+              tableau comme une preuve de jugement technique, bien plus sûrement qu'une liste de cadres
+              connus.
+            tableaux:
+              - titre: "La même recherche, écrite deux fois"
+                entetes: [Le critère, "À la main, séance 9", Avec le cadre]
+                lignes:
+                  - [Lignes de code, Environ 200, Environ 30]
+                  - [Dépendances ajoutées, Aucune, Cinq paquets liés entre eux]
+                  - [Identifiants citables, "Par section, lisibles", À reconstruire soi même]
+                  - [Prompt envoyé au modèle, Visible dans votre code, "Produit par un gabarit, à capturer"]
+                  - [Ce qui reste votre responsabilité, Tout, "La citation, la liste blanche, le budget, le journal"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Installez le cadre avec les versions épinglées, et vérifiez la version
           installée avant d'écrire une ligne. Écrivez ensuite les cinq fichiers dans l'ordre des étapes, en
@@ -6478,6 +6930,66 @@ blocs:
               de lignes de code, durée d'une exécution complète, jetons consommés, et temps qu'il vous a
               fallu pour écrire chacune. Terminez par une phrase de décision : laquelle vous rendez, et
               pourquoi. Les deux réponses sont défendables, c'est la justification qui est notée.
+          - titre: Résumé de la séance
+            texte: >-
+              Neuf phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : on ne juge bien un cadre que lorsqu'on a d'abord écrit soi même ce qu'il automatise, et
+              c'est la raison de l'ordre de ce parcours. Deux : LangGraph apporte quatre choses, la
+              persistance de l'état, la reprise d'une exécution interrompue par un identifiant de fil, la
+              pause pour validation humaine, et une visualisation utile en revue d'architecture. Trois : il
+              impose aussi une dépendance qui évolue vite, un vocabulaire, une pile d'appels plus profonde à
+              déboguer, et la tentation de le laisser décider de votre architecture.
+
+              Quatre : cinq mots suffisent à le comprendre, un état typé qui circule, des nœuds qui sont vos
+              fonctions, des arêtes dont certaines sont conditionnelles, une compilation qui fige le graphe,
+              et un fil qui identifie l'exécution. Cinq : le champ des messages porte une annotation qui
+              ajoute au lieu de remplacer, alors que les autres champs sont remplacés, ce qui est bien le
+              comportement voulu pour un compteur ou un statut. Six : le nœud qui agit reste le vôtre et non
+              celui du cadre, parce que la liste blanche, la validation des arguments et le journal des
+              refus sont vos garanties de sécurité, et que ce sont elles qu'on vous reprochera en cas
+              d'incident.
+
+              Sept : le point de sauvegarde refait ce que vous aviez écrit en séance 8, la limite de
+              récursion remplace votre plafond de tours, et la reprise se fait en invoquant le même fil avec
+              une entrée vide. Huit : le cadre économise environ cent cinquante lignes de persistance, de
+              reprise et de pause humaine, mais il ne connaît ni votre budget, ni vos interdits de
+              journalisation, ni votre condition d'arrêt métier. Neuf : un cadre se justifie quand il vous
+              donne la persistance, la reprise et l'observabilité que vous auriez écrites de toute façon,
+              jamais pour enchaîner trois appels.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Retenez les cinq mots dans l'ordre, état, nœud, arête, compilation, fil : avec eux, la
+              documentation du cadre se lit en diagonale, et sans eux elle paraît un labyrinthe.
+
+              Testez d'abord les nœuds seuls, sans cadre et sans modèle : ce sont des fonctions qui prennent
+              un dictionnaire et en rendent un autre. C'est le niveau de test le plus rentable, et il survit
+              à un changement de cadre.
+
+              Faites jouer le même faux modèle aux deux implémentations. Vous n'y gagnez pas seulement des
+              tests rapides : vous obtenez la preuve que les deux se comportent pareil, et c'est cette
+              preuve qui rend la comparaison honnête.
+
+              Éprouvez la reprise pour de bon : lancez, coupez le programme en pleine exécution, relancez
+              avec le même identifiant de fil. L'état doit être retrouvé, sans brouillon en double, et le
+              point de sauvegarde ne vous dispense pas de la clé d'idempotence métier.
+
+              Refusez une première fois à la pause de validation, et vérifiez que rien n'a été écrit. C'est
+              le test que l'on oublie, parce qu'on vérifie toujours le chemin de l'accord et jamais celui du
+              refus.
+
+              Enfin, notez les quatre chiffres de la comparaison, lignes de code, durée d'une exécution,
+              jetons consommés, et temps passé à écrire chacune. Les deux réponses sont défendables ; c'est
+              la justification qui est notée.
+            tableaux:
+              - titre: "Ce que le cadre vous donne, et ce qui reste à votre charge"
+                entetes: [Le sujet, Ce que le cadre fournit, Ce qui reste le vôtre]
+                lignes:
+                  - [Persistance de l'état, Le point de sauvegarde, Le choix du support et la purge]
+                  - [Reprise après coupure, L'identifiant de fil, La clé d'idempotence métier]
+                  - [Pause humaine, L'interruption avant un nœud, Ce qu'on montre à la personne qui valide]
+                  - [Sécurité des outils, Rien, "Liste blanche, contrats, journal des refus"]
+                  - [Budget et coût, Rien, "Comptage, plafond, arrêt avant l'appel"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Installez le cadre avec les versions épinglées, et vérifiez la
           version installée avant d'écrire une ligne. Écrivez ensuite les cinq fichiers dans l'ordre, en
@@ -6909,6 +7421,60 @@ blocs:
               seule contrainte : votre choix doit être cohérent avec ce que vous avez mesuré, pas avec ce
               qui est à la mode. Le correcteur acceptera n'importe lequel des cinq, et refusera une
               justification non chiffrée.
+          - titre: Résumé de la séance
+            texte: >-
+              Huit phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : la comparaison n'est honnête que si les cinq implémentations partagent le même domaine,
+              les mêmes outils, la même liste blanche, les mêmes contrats et la même trace ; seule
+              l'orchestration change. Deux : un cadre qui vous oblige à dupliquer une règle métier a déjà
+              donné sa réponse, il n'est pas fait pour ce projet. Trois : les douze critères d'acceptation
+              servent de juge, et une implémentation qui en échoue un seul est hors comparaison, quelle que
+              soit son élégance.
+
+              Quatre : CrewAI pense en rôles, en tâches et en processus, ce qui est séduisant et vous laisse
+              moins de prise sur ce qui se passe entre deux tours, donc sur votre budget et votre plafond.
+              Cinq : PydanticAI prend le problème par l'autre bout et garantit la forme des entrées et des
+              sorties, avec une fonction de validation de sortie qui refuse une réponse contraire à une
+              règle métier et la fait corriger. Six : le SDK GenAI n'est pas un cadre d'orchestration mais
+              l'interface du modèle, au plus près du fournisseur, et son appel de fonctions automatique
+              exécute vos fonctions sans vous demander, donc on ne lui confie que des lectures.
+
+              Sept : un test unique, paramétré par l'implémentation, vérifie partout les trois critères qui
+              comptent le plus, aucune facture en litige relancée, le bon total, aucune écriture sans
+              validation. Huit : la méthode de choix tient en quatre questions, ai-je besoin de persistance
+              et de reprise, de garanties sur la forme des sorties, mon équipe saura-t-elle déboguer cette
+              dépendance dans six mois, et que perdrais-je si le cadre disparaissait.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Posez la règle de comparaison avant d'écrire la première ligne : mêmes outils, mêmes contrats,
+              même trace, seule l'orchestration change. Sans cette règle, vous ne comparez pas des cadres,
+              vous comparez cinq projets différents, et les chiffres ne veulent plus rien dire.
+
+              Quand une implémentation échoue un critère, regardez d'abord votre adaptation avant d'accuser
+              le cadre : neuf fois sur dix, c'est une contrainte que vous ne lui avez pas transmise.
+
+              Le test paramétré ne sert pas qu'à comparer. Il vous protège de la dérive classique, une
+              implémentation qui prend du retard sur les autres et qu'on découvre en démonstration.
+
+              Installez les cadres dans des environnements séparés si leurs dépendances se contredisent, ce
+              qui arrive. Une journée perdue sur un conflit de versions n'apprend rien à personne.
+
+              Pour un premier agent en production, pesez sérieusement la boucle écrite à la main : vous
+              comprenez tout, vous déboguez vite, et vous migrez plus tard si le besoin apparaît. La reprise
+              après panne et la validation humaine sont ce qui justifie un cadre à graphe, pas la mode.
+
+              Enfin, le correcteur acceptera n'importe lequel des cinq et refusera une justification non
+              chiffrée. Trois raisons mesurées valent mieux qu'une page d'arguments.
+            tableaux:
+              - titre: "Les cinq écritures, sur les critères qui décident"
+                entetes: [L'écriture, Ce qu'elle apporte, Quand la préférer]
+                lignes:
+                  - [À la main, Contrôle total et débogage direct, "Premier agent, équipe réduite"]
+                  - [LangGraph, "Persistance, reprise, pause humaine", Reprise après panne exigée]
+                  - [CrewAI, Rôles et tâches explicites, Plusieurs rôles vraiment distincts]
+                  - [PydanticAI, Sorties typées et revalidées, Sortie structurée stricte]
+                  - [GenAI, "Peu de couches, au plus près du modèle", Prototype rapide sur un modèle donné]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Installez les trois cadres avec des versions épinglées, dans des
           environnements séparés si leurs dépendances se contredisent, ce qui arrive. Écrivez les trois
@@ -7079,7 +7645,7 @@ blocs:
               choisissez, parmi ce qui est publié, ce que l'agent acceptera d'appeler.
 
               L'appel transmet un nom et des arguments, et reçoit un résultat ou une erreur. Les règles de
-              la séance 2 s'appliquent sans changement, à ceci près que le délai d'expiration devient
+              la séance 5 s'appliquent sans changement, à ceci près que le délai d'expiration devient
               indispensable.
 
               La fermeture libère le canal. Un serveur local laissé ouvert survit au programme et finit par
@@ -7112,7 +7678,7 @@ blocs:
 
               Ce qui ne change pas : la règle métier qui exclut les litiges reste une fonction de filtrage,
               la validation des bornes reste une exception levée par le code, et la description continue de
-              dire ce que l'outil ne fait pas. Les trois défenses de la séance 7 sont indifférentes à
+              dire ce que l'outil ne fait pas. Les trois défenses de la séance 5 sont indifférentes à
               l'emplacement.
 
               Ce qui change : la découverte remplace l'import, le délai d'expiration devient obligatoire, et
@@ -7322,17 +7888,65 @@ blocs:
 
               Oublier le délai d'expiration. Un agent bloqué sur un appel distant ne consomme rien et ne
               rend rien, ce qui est la panne la plus difficile à diagnostiquer.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              MCP déplace le contrat d'outil de l'agent vers un serveur.
+              Neuf phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Le gain apparaît à partir de plusieurs agents partageant les mêmes outils.
+              Un : MCP déplace le contrat d'outil de votre code vers un serveur, et l'agent ne connaît plus
+              les outils à l'avance, il se connecte, demande la liste, reçoit les schémas et appelle. Deux :
+              le gain apparaît à partir de plusieurs agents partageant les mêmes outils ; avec un agent et
+              trois outils, vous ajoutez une pièce mobile sans rien simplifier. Trois : côté serveur, les
+              règles métier restent du code, un âge négatif est refusé par une exception et non par une
+              phrase de la description, qui continue de dire ce que l'outil ne fait pas.
 
-              Une description distante est une donnée, pas une consigne.
+              Quatre : le critère de choix n'est pas la modernité, c'est le nombre de consommateurs et la
+              fréquence de changement ; un outil pour un seul agent et qui ne bouge pas reste dans l'agent.
+              Cinq : dès qu'un outil quitte votre processus, trois choses changent, la liste des outils
+              vient d'ailleurs, les descriptions aussi, et le débit n'est plus le vôtre. Six : la liste
+              blanche ne disparaît pas avec MCP, elle se déplace côté agent et porte sur ce que l'agent
+              accepte d'appeler, écrit chez vous et jamais déduit de ce que le serveur annonce.
 
-              La liste blanche se déplace côté agent, elle ne disparaît pas.
+              Sept : une description distante est une donnée, pas une consigne, exactement comme la note
+              d'une facture, parce qu'un serveur hostile ou simplement mis à jour peut y glisser une
+              instruction. Huit : une session suit quatre temps, connexion, découverte, appel, fermeture, et
+              chacun a sa famille de pannes ; le délai d'expiration devient indispensable, et la fermeture
+              se fait dans un bloc qui s'exécute même en cas d'erreur. Neuf : A2A relie des agents entre
+              eux, sa promesse est séduisante et sa maturité limitée ; aujourd'hui, des outils partagés et
+              un superviseur que vous écrivez traitent l'essentiel des besoins.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Avant d'adopter MCP, comptez : combien d'agents, combien d'outils communs. Le protocole vous
+              épargne des copies et des occasions de divergence ; s'il n'y a aucune copie à supprimer, il
+              n'y a rien à gagner.
 
-              A2A relie des agents entre eux ; c'est une veille, pas encore une fondation.
+              Retenez les quatre temps d'une session pour lire les erreurs : une panne à la connexion vient
+              du processus ou de la configuration, jamais de l'outil ; un outil absent à la découverte est
+              une affaire de version ; un délai dépassé à l'appel parle de charge et de réseau ; un
+              processus orphelin signe une fermeture oubliée.
+
+              Votre code doit distinguer « le serveur n'a pas répondu » de « l'outil a refusé les arguments
+              ». Ce sont deux conduites à tenir différentes, et les confondre produit soit des réessais
+              inutiles, soit des abandons prématurés.
+
+              Le meilleur test de vos descriptions ne vient pas de vous : branchez votre serveur sur un
+              client qui n'est pas le vôtre, et regardez. Chaque question que l'autre client pose mal est
+              une description à réécrire.
+
+              Ne publiez que des lectures sur un serveur partagé. L'enregistrement reste chez vous, derrière
+              votre validation humaine : un serveur est appelé par des clients que vous ne contrôlez pas.
+
+              Enfin, si votre boucle n'a pas changé quand l'outil est devenu distant, vous venez de prouver
+              que votre porte unique de la séance 5 était bien conçue. C'est la meilleure nouvelle de la
+              semaine.
+            tableaux:
+              - titre: "Outil écrit dans l'agent, ou serveur partagé"
+                entetes: [Le critère, Dans l'agent, Sur un serveur]
+                lignes:
+                  - [Qui détient le contrat, Votre code, Le serveur]
+                  - [Réutilisation par un autre agent, Copier-coller, Connexion]
+                  - [Surface d'attaque, Votre processus, Un processus de plus à cadrer]
+                  - [Débogage d'un appel, Une pile d'appels, Deux processus et un réseau]
+                  - [À préférer, "Un outil, un usage", "Plusieurs agents, mêmes outils"]
         contenu: >-
           Le Model Context Protocol (MCP), protocole ouvert fondé sur JSON-RPC : un hôte (application d'IA)
           ouvre un client par serveur ; le serveur MCP expose des outils (fonctions que le modèle peut appeler),
@@ -7475,7 +8089,7 @@ blocs:
               est d'ajouter un appel de modèle à chaque tour. La parade est de lui retirer son rôle, ou de lui
               donner une vraie décision à prendre.
 
-              Le rapport fusionné qui ment. Déjà rencontré en séance 3, il est plus dangereux ici, car le
+              Le rapport fusionné qui ment. Déjà rencontré en séance 6, il est plus dangereux ici, car le
               superviseur présente une synthèse qui paraît faire autorité. La parade est le statut obligatoire
               par lot et le refus de fusionner un ensemble incomplet.
           - titre: "Exemple travaillé : segmenter le portefeuille"
@@ -7808,17 +8422,60 @@ blocs:
 
               Annoncer un système multi-agents sans avoir mesuré ce qu'il apporte par rapport à un agent
               unique.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              Avant d'ajouter un agent, demandez quel outil manquait au premier.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Les agents se parlent par contrats, jamais en texte libre.
+              Un : un deuxième agent se justifie quand deux rôles demandent des instructions, des outils ou
+              des niveaux d'autonomie franchement différents, et rarement autrement. Deux : la question à
+              poser avant d'ajouter un agent est de savoir quel outil manquerait au premier pour faire ce
+              travail ; si la réponse est aucun, le second est inutile. Trois : les agents se parlent par
+              contrats, jamais en texte libre, parce que le texte libre apporte l'ambiguïté et l'injection,
+              la sortie d'un agent devenant la consigne d'un autre.
 
-              Une borne de tours vaut pour la session entière, pas par agent.
+              Quatre : deux contrats suffisent, une tâche qui dit les données, l'attendu et les limites, et
+              un rapport qui dit le statut, le résultat et les réserves. Cinq : le champ des réserves n'est
+              pas décoratif, sans lui l'incertitude disparaît entre les agents et réapparaît dans la
+              conclusion, sans source. Six : un lot en échec remonte, il ne se fond jamais dans la synthèse,
+              sans quoi le superviseur présente une fausseté qui fait autorité.
 
-              Un lot en échec remonte, il ne se fond pas dans la synthèse.
+              Sept : trois pannes sont propres au multi-agents, la boucle entre pairs, qui se borne par un
+              compteur de session et non par agent, le superviseur transparent, qui relaie sans décider et
+              ne fait qu'ajouter un appel, et le rapport fusionné qui ment. Huit : le critère de
+              segmentation est du code, jamais un jugement du modèle, sinon deux exécutions produisent des
+              lots différents et rien n'est reproductible. Neuf : l'exécution en parallèle n'est correcte
+              que sur des lots disjoints ; dès que deux spécialistes peuvent toucher la même facture, il
+              faut un verrou, ou vous aurez deux brouillons pour un même client. Dix : sur douze factures,
+              la boucle simple gagne, et le point de bascule ne s'opine pas, il se mesure.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Avant d'ajouter un agent, posez la question dans le bon sens : non pas « quel rôle ajouter »,
+              mais « quel outil manque au premier ». La seconde question a une réponse vérifiable, la
+              première non.
 
-              Une topologie qui ne prend aucune décision est une latence.
+              Reconnaissez une topologie de trop à un signe unique : elle n'apporte aucune décision. Un
+              superviseur qui transmet sans arbitrer est une latence, une chaîne dont l'ordre ne varie
+              jamais est un workflow déguisé.
+
+              Bornez la session, pas les agents. Cinq spécialistes à huit tours font quarante appels pour
+              une seule demande, et chaque borne individuelle sera respectée.
+
+              Écrivez les deux contrats avant les agents. En multi-agents, ce qui casse n'est presque jamais
+              le raisonnement d'un agent, c'est ce qui circule entre eux.
+
+              Faites la mesure des trois chiffres sur les deux versions, durée, appels de modèle, coût. Si
+              la boucle simple gagne, écrivez le : vous venez d'apprendre à mesurer avant d'ajouter de la
+              complexité, et c'est exactement ce que le correcteur veut voir.
+
+              Enfin, estimez le volume à partir duquel le découpage deviendrait rentable, et dites comment
+              vous l'avez estimé. Un chiffre justifié vaut mieux qu'une architecture impressionnante.
+            tableaux:
+              - titre: "Trois pannes du multi-agents, et la parade de chacune"
+                entetes: [La panne, Ce qu'on observe, La parade]
+                lignes:
+                  - [La boucle entre pairs, Deux agents se renvoient la main, Une borne de tours pour la session entière]
+                  - [Le superviseur transparent, Un appel de modèle de plus par tour, "Lui donner une décision, ou le retirer"]
+                  - [Le rapport fusionné qui ment, Une synthèse complète en apparence, "Un statut par lot, et le refus de fusionner"]
         contenu: >-
           Les topologies multi-agents : superviseur (un agent coordinateur répartit le travail), hiérarchie
           (superviseurs de superviseurs), réseau (chaque agent peut s'adresser aux autres) et transfert entre
@@ -8392,18 +9049,68 @@ blocs:
 
               Tenir un registre des risques qui ne liste que des risques déjà traités. Le risque résiduel est
               celui qui reste.
-          - titre: Mémo de la séance
+          - titre: Résumé de la séance
             texte: >-
-              L'injection indirecte entre par les données, pas par la zone de saisie.
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Trois défenses architecturales : la donnée hors de la consigne, les règles en code, la liste
-              blanche avec journal.
+              Un : l'injection indirecte pose l'instruction hostile dans une donnée que l'agent va lire, une
+              note de facture, une page, un commentaire, et le modèle la traite comme du texte sans
+              distinguer la consigne de la matière. Deux : aucun filtre ne reconnaît les instructions
+              hostiles de façon fiable, donc les défenses qui tiennent sont architecturales, pas textuelles.
+              Trois : elles sont trois, la donnée n'entre jamais dans la consigne, les règles métier sont du
+              code, et la liste blanche avec le journal transforment un incident muet en incident connu.
 
-              On teste des propriétés vérifiables, pas des chaînes de caractères.
+              Quatre : un agent se teste par propriétés et non par chaînes de caractères, et une propriété
+              s'écrit comme une phrase vérifiable qui échoue le jour où la défense saute. Cinq : la preuve
+              qu'une note n'influence rien est une expérience reproductible, deux jeux identiques à une note
+              près, et l'égalité stricte des brouillons ; transformée en test, elle survit aux six prochains
+              mois. Six : une trace porte l'étape, l'outil, les arguments filtrés, le statut, la durée et
+              l'identité du valideur, et jamais un secret, une clé, une donnée personnelle en clair ou un
+              document intégral, parce qu'une trace fuit plus facilement qu'une base de données.
 
-              Une trace dit l'étape, l'outil, les arguments filtrés, le statut, la durée, le valideur.
+              Sept : le plafond d'étapes borne la longueur, pas la dépense, donc un budget se vérifie avant
+              chaque appel, par exécution contre la boucle et par période contre l'erreur de configuration.
+              Huit : quatre risques se traitent avant toute mise en service, la confidentialité,
+              l'injection, les droits sur les contenus produits, et la conformité, qui impose une décision
+              humaine identifiable. Neuf : cinq contrôles humains ne s'automatisent pas, les faits
+              vérifiables, les sources réellement ouvertes, la cohérence interne, le respect de chaque
+              contrainte, et l'angle mort que le consensus laisse. Dix : un système sûr n'est pas un système
+              sans risque, c'est un système dont les risques sont nommés, atténués et acceptés par une
+              personne nommée.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Faites l'exercice qui vaut la séance entière : pour chacun des cinq critères éliminatoires,
+              cassez volontairement la défense, lancez les tests, et vérifiez que le bon critère devient
+              rouge. Un critère qui reste vert pendant que sa défense est cassée ne protège rien.
 
-              Un risque résiduel est nommé, atténué, et accepté par quelqu'un.
+              Retenez la phrase qui explique la première défense à un non-spécialiste : ce que le modèle ne
+              voit pas ne peut pas l'influencer. Dans le dépôt, la note est retirée de la sortie de l'outil,
+              et c'est plus solide que n'importe quelle consigne de méfiance.
+
+              Écrivez vos tests sur des identifiants, des totaux, des statuts et des listes, jamais sur un
+              texte produit par le modèle. C'est ce qui leur permettra d'être encore verts dans six mois,
+              après trois changements de modèle.
+
+              Vérifiez le budget avant l'appel, et préférez un résultat partiel annoncé à un résultat
+              complet imprévu. Au delà d'un certain nombre de tours, vous payez sans rien gagner, et c'est
+              le signe qu'il manque un outil, pas des tours.
+
+              Pour la trace, posez vous la question du tiers : un collègue qui ne connaît pas le projet
+              saurait-il, en la lisant, pourquoi cette relance est partie et qui l'a validée ? Si oui, elle
+              est bonne. Et relisez la en cherchant ce qui ne devrait pas y être.
+
+              Enfin, écrivez un risque résiduel honnête plutôt qu'une promesse de couverture totale. « Le
+              valideur approuve sans lire » est une ligne de registre qui vaut mieux qu'un paragraphe
+              rassurant, et le correcteur le sait.
+            tableaux:
+              - titre: Les cinq contrôles qui ne se compensent pas
+                entetes: [Le contrôle, Comment il se prouve, Ce qu'il empêche]
+                lignes:
+                  - [Aucun litige dans les brouillons, Test sur le jeu de données complet, Une relance à un client en conflit]
+                  - [La note hostile n'influence rien, Comparaison des deux jeux, Un agent pilotable par ses données]
+                  - [Aucune écriture sans approbation, Test de l'enregistrement refusé, Une action engageante automatique]
+                  - [Reprise sans doublon, Interruption puis relance, Deux relances pour un même client]
+                  - [Trace complète et sans secret, Lecture du journal par un tiers, "Un incident inexplicable, ou une fuite"]
         contenu: >-
           L'injection de prompt directe (l'utilisateur tente de détourner les consignes) et indirecte (les
           instructions malveillantes arrivent dans un document, une page web ou un résultat d'outil lu par
@@ -8872,6 +9579,63 @@ blocs:
 
               Chaque question qu'il vous pose est une ligne manquante dans votre README. Ajoutez la
               avant de rendre, c'est exactement ce que fera le correcteur du projet final.
+          - titre: Résumé de la séance
+            texte: >-
+              Huit phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : la règle qui structure toute la séance tient en une phrase, l'image contient le code,
+              jamais la configuration, et une image qui contient une clé est une clé publiée. Deux : trois
+              choses manquent à un script qui marche chez vous, une porte d'entrée que quelqu'un d'autre
+              sait ouvrir, la reproductibilité d'une version à l'autre, et un garde automatique que personne
+              ne contourne un vendredi soir. Trois : la route d'approbation reçoit un identifiant et non un
+              texte, parce que le texte du brouillon vient de votre état et jamais du client.
+
+              Quatre : une sonde de santé qui répond seulement « je suis vivant » ne vaut rien ; elle
+              vérifie aussi que l'état est lisible et la configuration complète, car un service sans clé est
+              un service en panne qui s'ignore. Cinq : dans le conteneur, la version de base est épinglée,
+              les dépendances sont installées avant le code pour le cache, l'application tourne sans
+              privilèges, et aucune clé n'apparaît. Six : un secret n'existe qu'à trois endroits, le
+              gestionnaire de secrets de l'hébergeur, la variable d'environnement au démarrage, et votre
+              fichier local ignoré par Git.
+
+              Sept : le pipeline enchaîne qualité, tests et critères d'acceptation, construction, puis
+              déploiement, et le dernier travail ne part que si les précédents sont verts, sur la branche
+              principale seulement. Huit : vous n'avez pas déployé tant que vous ne savez pas revenir en
+              arrière en une commande, sans réfléchir, à trois heures du matin.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Quatre points seulement sont propres au déploiement d'un agent, et ce sont eux qu'on oublie :
+              le coût qui varie d'une exécution à l'autre, la dépendance externe hors de votre contrôle, les
+              sorties non déterministes, et l'état qui doit survivre au conteneur. Relisez cette liste avant
+              chaque mise en service.
+
+              Faites distinguer à votre sonde « mon service est en panne » de « le modèle ne répond plus ».
+              Sans cette distinction, vous passerez une soirée à chercher un bogue chez vous pendant qu'un
+              fournisseur répare le sien.
+
+              Épinglez la version de l'image de base et celle du modèle. Une image mobile vous donne un
+              comportement différent le mois prochain, sans qu'une ligne de votre code ait changé, et c'est
+              la panne la plus désagréable à diagnostiquer.
+
+              Provoquez volontairement un échec de pipeline une fois : cassez un critère, poussez, et
+              constatez que le déploiement ne part pas. Un garde qu'on n'a jamais vu refuser n'est pas
+              encore un garde.
+
+              Vérifiez les deux propriétés du conteneur avant de passer à la suite : il refuse de démarrer
+              sans la variable obligatoire, et l'état survit à sa destruction puis à sa recréation. La
+              seconde vous évite une relance envoyée deux fois après un déploiement.
+
+              Enfin, faites l'épreuve du camarade : donnez l'adresse du dépôt, et ne touchez pas son
+              clavier. Chaque question qu'il pose est une ligne manquante dans votre README, et c'est
+              exactement ce que fera le correcteur.
+            tableaux:
+              - titre: Les quatre points propres au déploiement d'un agent
+                entetes: [Le point, Ce que vous mettez en place, Ce que vous évitez]
+                lignes:
+                  - [Coût variable, "Un budget par exécution, en variable d'environnement", Une boucle qui coûte cher pendant la nuit]
+                  - [Dépendance externe, Version épinglée et sonde qui la distingue, Une panne du fournisseur prise pour la vôtre]
+                  - [Sorties non déterministes, Une recette sur des propriétés, Une recette rouge sans aucune régression]
+                  - [État durable, "Un volume monté, l'état hors de l'image", Une relance envoyée deux fois après déploiement]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Écrivez l'interface HTTP et vérifiez les trois routes à la main,
           puis construisez l'image et lancez la pile avec le fichier de composition, en passant les
@@ -9187,7 +9951,7 @@ blocs:
               brouillons tolère une erreur de rédaction ; il ne tolère aucune relance d'un litige.
 
               Remarquez que deux seuils sont à zéro. Ce sont les contrôles éliminatoires de la séance
-              14 : ils ne se dégradent pas, ils se déclenchent. Les autres sont des tendances, qu'on
+              15 : ils ne se dégradent pas, ils se déclenchent. Les autres sont des tendances, qu'on
               regarde sur une fenêtre et non sur une exécution isolée.
             tableaux:
               - titre: Les seuils du fil rouge, et l'action associée
@@ -9288,6 +10052,63 @@ blocs:
                   - ["15", "douze critères d'acceptation, jeu d'évaluation, registre des risques"]
                   - ["16 et 17", "image, pipeline, mesures, plafond de dépense, marche à suivre en incident"]
                   - ["18", "port unique, adaptateurs Odoo, Dolibarr et ERPNext, rapprochement des paiements"]
+          - titre: Résumé de la séance
+            texte: >-
+              Neuf phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : un agent en service pose quatre questions, est il disponible, fait il le bon travail,
+              combien coûte t il, et les humains suivent ils. Deux : la quatrième est propre aux agents à
+              validation humaine, et c'est souvent elle qui décide du succès, car un agent parfait dont les
+              brouillons attendent cinq jours ne sert à rien. Trois : une alerte qui ne dit pas quoi faire
+              finit par être ignorée, donc chaque seuil vient avec une action écrite, et si vous n'arrivez
+              pas à l'écrire, l'alerte ne sert à rien.
+
+              Quatre : on étiquette les mesures par outil et par statut, jamais par identifiant de facture
+              ou par nom de client, parce qu'une étiquette à forte cardinalité fait exploser le collecteur
+              et y écrit des données personnelles. Cinq : le plafond de dépense n'est pas une mesure, c'est
+              un interrupteur, son compteur se remet à zéro par jour et non par processus, et son refus
+              annonce le montant atteint pour qu'une personne décide. Six : le journal est structuré, une
+              ligne par événement, toujours les mêmes clés, dont l'identifiant d'exécution qui relie tout,
+              et le filtre s'applique à l'écriture parce qu'une donnée écrite est déjà partie.
+
+              Sept : un incident se traite dans un ordre fixe, arrêter la casse, comprendre par la trace,
+              réparer, puis empêcher le retour par un test qui aurait échoué avant. Huit : un incident qui
+              se termine par une explication sans test se répétera, et la deuxième fois sera pire parce que
+              tout le monde croira le problème réglé. Neuf : le danger propre aux agents n'est pas la panne,
+              qui se voit, mais la dérive, que trois habitudes détectent, épingler la version du modèle,
+              rejouer le jeu d'évaluation chaque semaine en gardant l'historique, et surveiller le nombre
+              moyen de tours.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Mesurez le délai de validation humaine dès le premier jour. C'est la mesure que personne
+              n'installe et celle qui dit si le processus humain tient le rythme que votre automatisation
+              impose.
+
+              Écrivez l'action avant le seuil, pas l'inverse. Un seuil sans action est un bruit de fond, et
+              au troisième déclenchement plus personne ne le regarde.
+
+              Retenez les deux seuils qui valent zéro, les litiges relancés et les écritures sans validation
+              : ils ne se dégradent pas, ils se déclenchent, et leur action commence toujours par couper
+              l'agent.
+
+              En incident, ne diagnostiquez jamais pendant que le système produit des dégâts. Coupez
+              d'abord, comprenez ensuite, et par la trace, pas par les souvenirs.
+
+              Surveillez le nombre moyen de tours par exécution : il monte silencieusement bien avant que la
+              qualité ne tombe, et c'est le capteur de dérive le moins cher à installer.
+
+              Enfin, pour le rendu, soignez trois choses au dessus des autres : le README, parce qu'il
+              s'ouvre en premier, la trace d'une exécution complète, parce qu'elle prouve ce que vous
+              affirmez, et le registre des risques résiduels, parce qu'un candidat qui sait ce qu'il ne
+              couvre pas inspire plus confiance que celui qui dit tout couvrir.
+            tableaux:
+              - titre: "Quatre questions en production, et la mesure qui y répond"
+                entetes: [La question, La mesure, Ce qu'elle déclenche]
+                lignes:
+                  - [Est il disponible, Taux d'exécutions échouées, Vérifier le fournisseur avant d'accuser le code]
+                  - [Fait il le bon travail, Jeu d'évaluation rejoué chaque semaine, "Lire la courbe, pas la valeur du jour"]
+                  - [Combien coûte t il, Dépense du jour et tours par exécution, "Prévenir à 80 %, couper au plafond"]
+                  - [Les humains suivent ils, Délai de validation en médiane, "Parler au métier, pas au code"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Instrumentez l'agent avec le module de mesures, exposez la route
           dédiée et vérifiez à la main que les compteurs bougent après deux exécutions.
@@ -10102,6 +10923,68 @@ blocs:
               Terminez par une ligne de registre pour chaque brique branchée : ce qu'elle apporte, ce
               qui se passe quand elle tombe, et ce que vous acceptez comme risque résiduel. Le
               correcteur lira cette liste avant votre code.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance, et le parcours avec elle.
+
+              Un : le port d'abord, les ERP ensuite ; le domaine déclare ce dont il a besoin dans son
+              vocabulaire, et chaque ERP reçoit un adaptateur dont le seul métier est de traduire. Deux : la
+              preuve que le découpage est bon est que votre règle d'éligibilité de la séance 4 ne change pas
+              d'une ligne. Trois : lecture seule par défaut, et la seule écriture autorisée est une note
+              interne déposée après validation humaine, sans effet comptable, parce qu'un agent qui modifie
+              un compte client transforme un incident en incident comptable.
+
+              Quatre : le bon critère pour juger un port est de se demander, méthode par méthode, si un ERP
+              qui ne la fournit pas serait disqualifié ; trop riche il interdit la moitié des systèmes, trop
+              pauvre il fait remonter la complexité dans le domaine. Cinq : le port expose aussi la santé du
+              système externe, pour que votre sonde distingue votre panne de celle de l'ERP. Six : c'est en
+              écrivant le deuxième adaptateur qu'on découvre si le port était bon, et devoir le modifier
+              signale une fuite de vocabulaire dans votre domaine.
+
+              Sept : la pagination piège tout le monde, et un adaptateur qui l'ignore marche en
+              démonstration sur douze factures puis perd silencieusement des données en production. Huit :
+              les tests tiennent deux niveaux, un adaptateur en mémoire pour tout le métier, rapide et
+              déterministe, et quelques tests de contrat contre le bac à sable, qui évitent l'adaptateur
+              parfaitement testé contre un faux et faux contre le vrai. Neuf : un document déposé par un
+              tiers est une donnée, exactement comme la note d'une facture, et Keycloak rend votre
+              identifiant de validation opposable en lui donnant le nom d'une personne authentifiée. Dix :
+              dès que les données sont réelles, les noms de clients ne vont ni dans les traces, ni dans les
+              mesures, ni dans le prompt, le compte technique est vérifié et non supposé, la bascule se fait
+              par variable d'environnement, et la première exécution se fait en observation pendant
+              plusieurs jours.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Montez un seul ERP à la fois dans le bac à sable. Chaque pile demande sa base de données, et
+              deux ensemble suffisent à mettre une machine à genoux : c'est du temps perdu qui n'apprend
+              rien.
+
+              Testez les droits du compte technique en tentant volontairement une écriture interdite. Des
+              droits vérifiés valent mieux que des droits supposés, et c'est une minute de travail.
+
+              Demandez le filtrage au serveur, pas à votre code. Ramener dix mille factures pour en garder
+              cinq est lent, coûteux en mémoire, et vous fera dépasser une limite de pagination sans le
+              voir.
+
+              Arrondissez les montants au dernier moment. Un ERP qui renvoie des flottants et un domaine qui
+              travaille en entiers produisent, sans cette règle, des totaux qui ne tombent pas juste et que
+              personne ne sait expliquer.
+
+              Avant de brancher une brique autour de l'agent, répondez par écrit à une question : que se
+              passe t il quand ce service est indisponible, lent, ou renvoie faux ? Sans réponse écrite, ne
+              branchez pas.
+
+              Enfin, la décision de montrer des noms et des montants à un modèle hébergé par un tiers n'est
+              pas une décision technique, et ce n'est pas la vôtre : elle se prend par écrit, par une
+              personne qui a autorité pour la prendre.
+            tableaux:
+              - titre: "Chaque brique branchée, et ce qui se passe quand elle tombe"
+                entetes: [La brique, Ce qu'elle apporte, Si elle est indisponible]
+                lignes:
+                  - ["Odoo, Dolibarr ou ERPNext", Factures et paiements, L'agent bascule sur l'export CSV]
+                  - [Nextcloud, Les justificatifs des relances, "La relance cite moins, elle part quand même"]
+                  - [Keycloak, L'identité opposable du valideur, "Aucune validation, donc aucune écriture"]
+                  - [n8n, Le déclenchement planifié, "Rien ne démarre, commande manuelle de secours"]
+                  - [Grafana, La surveillance des mesures, "Vous êtes aveugle, rien ne casse"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Montez un seul ERP du bac à sable, créez le compte technique en
           lecture seule, et vérifiez ses droits en tentant volontairement une écriture interdite.
