@@ -18,6 +18,29 @@ def _e(texte: str) -> str:
     return html.escape(texte, quote=False)
 
 
+_ADRESSE = re.compile(r"""https?://[^\s<>"'`]+""")
+_PONCTUATION_FINALE = ".,;:!?)»"
+
+
+def _prose(texte: str) -> str:
+    """Texte lu par l'apprenant : échappé, et ses adresses http(s) rendues cliquables.
+
+    Le découpage se fait sur le texte d'origine, jamais sur le texte échappé : une adresse s'arrête au
+    premier guillemet, chevron ou blanc, donc elle ne peut pas sortir de son attribut, et chaque morceau
+    est échappé pour son contexte (OWASP A03). Seuls http et https sont reconnus : « javascript: »,
+    « data: » et « file: » restent du texte. La ponctuation finale reste hors du lien.
+    """
+    morceaux, position = [], 0
+    for trouve in _ADRESSE.finditer(texte):
+        adresse = trouve.group(0).rstrip(_PONCTUATION_FINALE)
+        morceaux.append(_e(texte[position:trouve.start()]))
+        morceaux.append(f'<a href="{html.escape(adresse, quote=True)}" target="_blank"'
+                        f' rel="nofollow noopener noreferrer">{_e(adresse)}</a>')
+        position = trouve.start() + len(adresse)
+    morceaux.append(_e(texte[position:]))
+    return "".join(morceaux)
+
+
 def _bloc(type_: str, **data) -> dict:
     return {"type": type_, "data": data}
 
@@ -82,7 +105,7 @@ def _image(figure: Figure, urls: dict[str, str]) -> dict:
 
 
 def _tableau(tableau: Tableau) -> list[dict]:
-    contenu = [[_e(c) for c in tableau.entetes]] + [[_e(c) for c in ligne] for ligne in tableau.lignes]
+    contenu = [[_e(c) for c in tableau.entetes]] + [[_prose(c) for c in ligne] for ligne in tableau.lignes]
     return [_bloc("paragraph", text=f"<b>{_e(tableau.titre)}</b>"),
             _bloc("table", withHeadings=True, content=contenu)]
 
@@ -105,7 +128,7 @@ def _supports(module: AvecCours | Section, figures_urls: dict[str, str]) -> list
 
 def _section(section: Section, figures_urls: dict[str, str]) -> list[dict]:
     blocs = [_titre(_e(section.titre), niveau=3)]
-    blocs += [_bloc("paragraph", text=_e(p.strip())) for p in section.paragraphes if p.strip()]
+    blocs += [_bloc("paragraph", text=_prose(p.strip())) for p in section.paragraphes if p.strip()]
     return blocs + _supports(section, figures_urls)
 
 
@@ -165,7 +188,7 @@ def _travaux_pratiques(module: Module, archive_url: str | None,
         return None
     atelier_url = atelier_url if module.atelier else None
     blocs = [_titre("Travaux pratiques")]
-    blocs += [_bloc("paragraph", text=_e(paragraphe.strip()))
+    blocs += [_bloc("paragraph", text=_prose(paragraphe.strip()))
               for paragraphe in re.split(r"\n+", module.travaux_pratiques) if paragraphe.strip()]
     if archive_url is not None:
         blocs.append(_lien_archive(module.archive, archive_url))
@@ -231,7 +254,7 @@ def rubriques_module(module: Module, devoir: str | None, heures: int, quiz: str 
     urls = figures_urls or {}
     contenu = [
         _titre("Contenu du module"),
-        _bloc("paragraph", text=_e(module.contenu)),
+        _bloc("paragraph", text=_prose(module.contenu)),
     ]
     # la répartition théorie/pratique parle du travail à rendre : sans livrable, elle promettrait un exercice absent
     if devoir:
@@ -257,7 +280,7 @@ def rubriques_module(module: Module, devoir: str | None, heures: int, quiz: str 
     if devoir_cas:
         rubriques.append(_rubrique("mise-en-situation", "Mise en situation", [
             _titre("Mise en situation"),
-            _bloc("paragraph", text=_e(module.mise_en_situation)),
+            _bloc("paragraph", text=_prose(module.mise_en_situation)),
             _bloc("assignment", assignment=devoir_cas),
         ]))
     return [r for r in rubriques if r is not None]
@@ -266,7 +289,7 @@ def rubriques_module(module: Module, devoir: str | None, heures: int, quiz: str 
 def rubriques_projet(projet: Projet, devoir: str, reglages: Reglages,
                      figures_urls: dict[str, str] | None = None) -> list[Rubrique]:
     urls = figures_urls or {}
-    contexte = [_titre("Contexte"), _bloc("paragraph", text=_e(projet.contexte))]
+    contexte = [_titre("Contexte"), _bloc("paragraph", text=_prose(projet.contexte))]
     contexte += _supports(projet, urls)
     listes = [
         ("objectifs", "Objectifs", projet.objectifs),

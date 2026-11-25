@@ -115,6 +115,62 @@ class TestRenduModule(unittest.TestCase):
         self.assertIn("&lt;script&gt;", texte(rendu))
 
 
+
+class TestAdressesCliquables(unittest.TestCase):
+    """Une séance cite ses sources : l'adresse écrite dans le parcours devient un lien, et rien d'autre."""
+
+    def test_adresse_d_un_paragraphe_rendue_en_lien(self):
+        section = Section("Sources", ("L'article est sur https://arxiv.org/abs/2210.03629 depuis 2022.",))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertIn('<a href=\\"https://arxiv.org/abs/2210.03629\\" target=\\"_blank\\" '
+                      'rel=\\"nofollow noopener noreferrer\\">https://arxiv.org/abs/2210.03629</a>', rendu)
+
+    def test_adresse_d_une_cellule_de_tableau_rendue_en_lien(self):
+        tableau = Tableau("Sources", ("Source", "Adresse"),
+                          (("ReAct", "https://arxiv.org/abs/2210.03629"),))
+        section = Section("Sources", ("Les voici.",), tableaux=(tableau,))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertIn('href=\\"https://arxiv.org/abs/2210.03629\\"', rendu)
+
+    def test_ponctuation_finale_laissee_hors_du_lien(self):
+        section = Section("S", ("Tout est sur https://exemple.ci/a, puis sur https://exemple.ci/b.",))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertIn('href=\\"https://exemple.ci/a\\"', rendu)
+        self.assertIn('href=\\"https://exemple.ci/b\\"', rendu)
+        self.assertNotIn('href=\\"https://exemple.ci/b.\\"', rendu)
+
+    def test_seuls_http_et_https_deviennent_des_liens(self):
+        """OWASP A03 : ni javascript:, ni data:, ni file: ; le texte reste du texte."""
+        for adresse in ("javascript:alert(1)", "data:text/html;base64,PHA+", "file:///etc/passwd",
+                        "ftp://exemple.ci/a"):
+            section = Section("S", (f"Voir {adresse} pour la suite.",))
+            rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+            self.assertNotIn("<a href", rendu, adresse)
+
+    def test_aucune_evasion_d_attribut_par_une_adresse_fabriquee(self):
+        """OWASP A03 : guillemet, chevron et espace ferment l'adresse, ils n'entrent jamais dans l'attribut."""
+        section = Section("S", ('Voir https://exemple.ci/a"onmouseover="alert(1) et '
+                                "https://exemple.ci/b'x et https://exemple.ci/c<script>.",))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertIn('href=\\"https://exemple.ci/a\\"', rendu)
+        self.assertIn('href=\\"https://exemple.ci/b\\"', rendu)
+        self.assertIn('href=\\"https://exemple.ci/c\\"', rendu)
+        self.assertNotIn("onmouseover", rendu.split("</a>")[0])
+        self.assertNotIn("<script>", rendu)
+
+    def test_le_code_d_un_extrait_n_est_jamais_transforme_en_lien(self):
+        """Dans un extrait, une adresse est du code : elle se recopie, elle ne se clique pas."""
+        extrait = Extrait("Appel", "python", 'requests.get("https://exemple.ci/a")')
+        section = Section("S", ("Voici le code.",), extraits=(extrait,))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertNotIn("<a href", rendu)
+
+    def test_le_titre_d_une_section_n_est_jamais_transforme_en_lien(self):
+        section = Section("https://exemple.ci/a", ("Texte.",))
+        rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
+        self.assertNotIn("<a href", rendu)
+
+
 class TestRenduProjet(unittest.TestCase):
     def test_enonce_complet(self):
         rendu = texte(editorjs.lecon_projet(projet(exigences_specifiques=("Spécifique",)), "D", REGLAGES))
