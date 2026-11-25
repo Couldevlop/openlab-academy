@@ -395,7 +395,17 @@ describe('Mes paiements', () => {
     const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
     const bloc = w.find('#mobile')
     expect(bloc.exists()).toBe(true)
-    expect(bloc.findAll('.operateur').map((o) => o.text())).toEqual(['OOrange Money', 'MMTN MoMo', 'WWave'])
+    // l'icône porte le nom : c'est son alternative textuelle qui doit être juste, pas un texte à côté
+    expect(bloc.findAll('.operateur-icone').map((i) => i.attributes('alt'))).toEqual([
+      'Orange Money',
+      'MTN MoMo',
+      'Wave',
+    ])
+    expect(bloc.findAll('.operateur-icone').map((i) => i.attributes('src'))).toEqual([
+      '/assets/openlab_academy/images/paiement/orange.svg',
+      '/assets/openlab_academy/images/paiement/mtn.svg',
+      '/assets/openlab_academy/images/paiement/wave.svg',
+    ])
     expect(bloc.text()).toContain('+225 07 49 43 92 03')
     expect(bloc.text()).toContain('OL-a1b2c3d4e5')
     expect(bloc.text()).toContain(formaterXof(50000))

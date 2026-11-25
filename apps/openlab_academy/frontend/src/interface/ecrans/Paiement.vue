@@ -441,9 +441,15 @@ watch(cours, charger)
         <section v-if="dossier.paiement_mobile.propose" id="mobile" class="carte mobile" aria-labelledby="titre-mobile">
           <h2 id="titre-mobile">Payer par mobile money</h2>
           <ul class="operateurs" aria-label="Opérateurs acceptés">
-            <li v-for="o in dossier.paiement_mobile.operateurs" :key="o.cle" :class="`operateur operateur-${o.cle}`">
-              <span class="operateur-pastille" aria-hidden="true">{{ o.nom.charAt(0) }}</span>
-              <span class="operateur-nom">{{ o.nom }}</span>
+            <li v-for="o in dossier.paiement_mobile.operateurs" :key="o.cle" class="operateur">
+              <img
+                class="operateur-icone"
+                :src="`/assets/openlab_academy/images/paiement/${o.cle}.svg`"
+                :alt="o.nom"
+                width="132"
+                height="44"
+                loading="lazy"
+              />
             </li>
           </ul>
 
@@ -1091,36 +1097,18 @@ watch(cours, charger)
 }
 .operateur {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border: 1px solid var(--es-bord-fort);
-  border-radius: 999px;
-  background: var(--es-surface);
-  font-weight: 600;
-  font-size: 14px;
 }
-.operateur-pastille {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  color: #fff;
-  font-weight: 800;
-  font-size: 13px;
-  line-height: 1;
-}
-.operateur-orange .operateur-pastille {
-  background: #ff7900;
-}
-.operateur-mtn .operateur-pastille {
-  background: #ffcc00;
-  color: var(--ol-navy);
-}
-.operateur-wave .operateur-pastille {
-  background: #1dc8ff;
-  color: var(--ol-navy);
+
+/* Hauteur imposée, largeur libre : les logos des opérateurs n'ont pas le même rapport, et c'est la
+   hauteur commune qui les aligne. `object-fit: contain` empêche qu'un fichier au mauvais format
+   soit étiré. */
+.operateur-icone {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .mobile-coordonnees {

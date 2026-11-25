@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 44" role="img" aria-label="Orange Money">
+  <!-- Badge Openlab, aux couleurs de l'opérateur. Ce n'est pas le logo officiel : remplacer ce
+       fichier par celui de l'opérateur quand vous l'aurez, sans rien changer au code. -->
+  <rect width="132" height="44" rx="8" fill="#ff7900"/>
+  <text x="66" y="19" text-anchor="middle" fill="#fff"
+        font-family="'Nunito Sans',Arial,Helvetica,sans-serif" font-size="15" font-weight="800"
+        letter-spacing="0.2">Orange</text>
+  <text x="66" y="34" text-anchor="middle" fill="#fff"
+        font-family="'Nunito Sans',Arial,Helvetica,sans-serif" font-size="12" font-weight="600"
+        letter-spacing="0.4" opacity="0.95">Money</text>
+</svg>
