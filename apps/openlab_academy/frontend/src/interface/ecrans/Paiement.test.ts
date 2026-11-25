@@ -367,8 +367,9 @@ describe('Mes paiements', () => {
     expect(w.find('[role="alert"]').text()).toContain('Le serveur ne répond pas')
   })
 
-  const avecMobile = (autres = {}) =>
+  const avecMobile = (autres = {}, dossier = {}) =>
     dossierPaiement({
+      ...dossier,
       paiement_mobile: {
         propose: true,
         numero: '+225 07 49 43 92 03',
@@ -426,6 +427,22 @@ describe('Mes paiements', () => {
     const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
     expect(w.find('#mobile').exists()).toBe(true)
     expect(w.find('a.bouton-whatsapp').exists()).toBe(false)
+  })
+
+  it('mobile money proposé : le bandeau renvoie au mobile money, jamais au virement', async () => {
+    const ports = fauxPorts()
+    ports.paiement.monDossier.mockResolvedValue(avecMobile({}, { paiement_en_ligne: false }))
+    const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
+    const bandeau = w.find('.bientot')
+    expect(bandeau.text()).toContain('mobile money')
+    expect(bandeau.find('a[href="#mobile"]').exists()).toBe(true)
+    expect(bandeau.find('a[href="#virement"]').exists()).toBe(false)
+  })
+
+  it('sans mobile money : le bandeau renvoie encore au virement', async () => {
+    const { w } = await afficher(dossierPaiement({ paiement_en_ligne: false }))
+    expect(texte(w, '.bientot')).toContain('virement bancaire')
+    expect(w.find('.bientot a[href="#virement"]').exists()).toBe(true)
   })
 
   it('le bloc dit que l’accès s’ouvre au constat du versement, pas à l’envoi de la preuve', async () => {

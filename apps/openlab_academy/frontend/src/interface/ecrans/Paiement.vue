@@ -267,7 +267,8 @@ watch(cours, charger)
             </button>
             <p v-else class="bientot">
               Paiement en ligne bientôt disponible. En attendant, réglez par
-              <a href="#virement">virement bancaire</a>.
+              <a v-if="dossier.paiement_mobile.propose" href="#mobile">mobile money</a>
+              <a v-else href="#virement">virement bancaire</a>.
             </p>
             <p v-if="erreurPaiement" class="erreur-releve" role="alert">{{ erreurPaiement }}</p>
             <p v-if="dossier.paiement_en_ligne" class="moyens">Orange Money, MTN, Moov, Wave ou carte bancaire</p>

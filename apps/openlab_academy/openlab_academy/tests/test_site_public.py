@@ -649,6 +649,40 @@ def _regle_de(selecteur: str) -> str:
     return section[debut:section.index("}", debut)]
 
 
+class TestLaBarreDeLaFacadeSaitQuiRegarde(FrappeTestCase):
+    """La barre proposait « Se connecter » a tout le monde, connectes compris.
+
+    Vu au navigateur : l'apprenant venait de se connecter, lisait la page de son parcours, et la
+    barre l'invitait encore a se connecter — le seul lien qui lui etait offert le renvoyait a une
+    page de connexion dont il n'avait plus besoin, et aucun ne menait a son espace.
+    """
+
+    @staticmethod
+    def _rendu() -> str:
+        return frappe.render_template("templates/site_public.html", {})
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_un_visiteur_est_invite_a_se_connecter(self):
+        frappe.set_user("Guest")
+        rendu = self._rendu()
+        self.assertIn('href="/login"', rendu)
+        self.assertNotIn("/espace", rendu)
+
+    def test_une_personne_connectee_est_menee_a_son_espace(self):
+        frappe.set_user("Administrator")
+        rendu = self._rendu()
+        self.assertIn('href="/espace"', rendu)
+        self.assertNotIn('href="/login"', rendu)
+
+    def test_les_deux_liens_de_la_page_suivent_la_meme_regle(self):
+        """La barre du haut et le pied doivent dire la meme chose, sinon l'un contredit l'autre."""
+        frappe.set_user("Administrator")
+        rendu = self._rendu()
+        self.assertEqual(rendu.count('href="/espace"'), 2)
+
+
 class TestLeJetonCsrfDeLaFacade(FrappeTestCase):
     """Le jeton CSRF doit etre pose sur la facade, sinon toute personne connectee est bloquee.
 

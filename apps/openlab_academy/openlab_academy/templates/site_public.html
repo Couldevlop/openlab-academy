@@ -44,7 +44,11 @@
     <nav class="ol-nav" aria-label="{{ _('Navigation principale') }}">
       <a href="/parcours">{{ _("Les parcours") }}</a>
       <a href="/accueil#methode">{{ _("Notre méthode") }}</a>
+      {%- if frappe.session.user and frappe.session.user != "Guest" %}
+      <a class="ol-nav-action" href="/espace">{{ _("Mon espace") }}</a>
+      {%- else %}
       <a class="ol-nav-action" href="/login">{{ _("Se connecter") }}</a>
+      {%- endif %}
     </nav>
   </div>
   <div class="ol-entete-filet" aria-hidden="true"></div>
@@ -63,7 +67,11 @@
     <nav class="ol-pied-liens" aria-label="{{ _('Liens de bas de page') }}">
       <a href="/parcours">{{ _("Les parcours") }}</a>
       <a href="/accueil#methode">{{ _("Notre méthode") }}</a>
+      {%- if frappe.session.user and frappe.session.user != "Guest" %}
+      <a href="/espace">{{ _("Mon espace") }}</a>
+      {%- else %}
       <a href="/login">{{ _("Se connecter") }}</a>
+      {%- endif %}
     </nav>
   </div>
 </footer>
