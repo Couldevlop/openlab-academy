@@ -1,9 +1,9 @@
 {
+ "creation": "2026-10-22 00:00:00",
+ "custom": 0,
  "doctype": "DocType",
- "name": "Reglages Paiement OpenLab",
- "issingle": 1,
- "istable": 0,
  "editable_grid": 0,
+ "engine": "InnoDB",
  "field_order": [
   "section_cinetpay",
   "cinetpay_site_id",
@@ -23,6 +23,10 @@
   "jour_echeance",
   "delais_rappel",
   "inscription_tardive_mois",
+  "section_mobile",
+  "mobile_numero",
+  "mobile_operateurs",
+  "mobile_whatsapp",
   "section_virement",
   "instructions_virement"
  ],
@@ -103,23 +107,48 @@
    "label": "Échéances"
   },
   {
+   "default": "10",
    "fieldname": "jour_echeance",
    "fieldtype": "Int",
-   "label": "Jour d'échéance du mois (1 à 28)",
-   "default": "10"
+   "label": "Jour d'échéance du mois (1 à 28)"
   },
   {
+   "default": "7,3,1",
    "fieldname": "delais_rappel",
    "fieldtype": "Data",
-   "label": "Rappels (jours avant l'échéance, séparés par des virgules)",
-   "default": "7,3,1"
+   "label": "Rappels (jours avant l'échéance, séparés par des virgules)"
   },
   {
+   "default": "2",
    "fieldname": "inscription_tardive_mois",
    "fieldtype": "Int",
    "label": "Inscription refusée après (mois depuis le début)",
-   "default": "2",
    "non_negative": 1
+  },
+  {
+   "fieldname": "section_mobile",
+   "fieldtype": "Section Break",
+   "label": "Paiement mobile"
+  },
+  {
+   "description": "Affiché aux apprenants. Les chiffres seuls servent aux liens (le « + » et les espaces tombent).",
+   "fieldname": "mobile_numero",
+   "fieldtype": "Data",
+   "label": "Numéro qui reçoit les paiements"
+  },
+  {
+   "default": "orange,mtn,wave",
+   "description": "Parmi orange, mtn, wave, séparés par des virgules. Une valeur inconnue est ignorée.",
+   "fieldname": "mobile_operateurs",
+   "fieldtype": "Data",
+   "label": "Opérateurs acceptés"
+  },
+  {
+   "default": "0",
+   "description": "Ajoute un bouton qui ouvre WhatsApp avec un message déjà rédigé, portant la référence du dossier.",
+   "fieldname": "mobile_whatsapp",
+   "fieldtype": "Check",
+   "label": "Ce numéro est joignable sur WhatsApp"
   },
   {
    "fieldname": "section_virement",
@@ -127,33 +156,33 @@
    "label": "Virement"
   },
   {
+   "description": "Texte public affiché tel quel sur l'écran de paiement : banque, titulaire, IBAN, motif à indiquer.",
    "fieldname": "instructions_virement",
    "fieldtype": "Small Text",
-   "label": "Instructions de virement (montrées aux apprenants)",
-   "description": "Texte public affiché tel quel sur l'écran de paiement : banque, titulaire, IBAN, motif à indiquer."
+   "label": "Instructions de virement (montrées aux apprenants)"
   }
  ],
+ "issingle": 1,
+ "istable": 0,
+ "modified": "2026-10-22 12:00:00",
+ "modified_by": "Administrator",
+ "module": "OpenLab Academy",
+ "name": "Reglages Paiement OpenLab",
+ "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
-   "delete": 0
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
   },
   {
-   "role": "Intendant OpenLab",
-   "read": 1
+   "read": 1,
+   "role": "Intendant OpenLab"
   }
  ],
- "track_changes": 1,
- "owner": "Administrator",
- "modified_by": "Administrator",
- "creation": "2026-10-22 00:00:00",
- "modified": "2026-10-22 12:00:00",
  "sort_field": "modified",
  "sort_order": "DESC",
- "custom": 0,
- "engine": "InnoDB",
- "module": "OpenLab Academy"
+ "track_changes": 1
 }

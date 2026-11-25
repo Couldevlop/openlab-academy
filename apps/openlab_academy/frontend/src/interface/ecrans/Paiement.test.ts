@@ -2,7 +2,7 @@ import { enableAutoUnmount, flushPromises, type VueWrapper } from '@vue/test-uti
 import { afterEach, describe, expect, it } from 'vitest'
 import { ErreurDepot } from '../../application/erreurs'
 import { LIEN_REFUSE } from '../../application/paiement'
-import { TELEPHONE_INVALIDE, type DossierPaiement } from '../../domaine/paiement'
+import { formaterXof, TELEPHONE_INVALIDE, type DossierPaiement } from '../../domaine/paiement'
 import { dossierPaiement, parcoursGratuit } from '../../test/fabriques'
 import { fauxPorts, horlogeFixe } from '../../test/faux-ports'
 import { monterEcran } from '../../test/monter'
@@ -365,6 +365,64 @@ describe('Mes paiements', () => {
     ports.paiement.monDossier.mockRejectedValue(new ErreurDepot('hors_ligne'))
     const { w } = await monterEcran('/paiement/C1', ports)
     expect(w.find('[role="alert"]').text()).toContain('Le serveur ne répond pas')
+  })
+
+  const avecMobile = (autres = {}) =>
+    dossierPaiement({
+      paiement_mobile: {
+        propose: true,
+        numero: '+225 07 49 43 92 03',
+        operateurs: [
+          { cle: 'orange', nom: 'Orange Money' },
+          { cle: 'mtn', nom: 'MTN MoMo' },
+          { cle: 'wave', nom: 'Wave' },
+        ],
+        reference: 'OL-a1b2c3d4e5',
+        montant: 50000,
+        lien_whatsapp: 'https://wa.me/2250749439203?text=Bonjour',
+        ...autres,
+      },
+    })
+
+  it('sans réglage mobile, aucun bloc de paiement mobile', async () => {
+    const { w } = await afficher()
+    expect(w.find('#mobile').exists()).toBe(false)
+  })
+
+  it('le bloc mobile montre les opérateurs, le numéro, le montant et la référence', async () => {
+    const ports = fauxPorts()
+    ports.paiement.monDossier.mockResolvedValue(avecMobile())
+    const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
+    const bloc = w.find('#mobile')
+    expect(bloc.exists()).toBe(true)
+    expect(bloc.findAll('.operateur').map((o) => o.text())).toEqual(['OOrange Money', 'MMTN MoMo', 'WWave'])
+    expect(bloc.text()).toContain('+225 07 49 43 92 03')
+    expect(bloc.text()).toContain('OL-a1b2c3d4e5')
+    expect(bloc.text()).toContain(formaterXof(50000))
+  })
+
+  it('le bouton WhatsApp porte le lien du serveur, et s’ouvre sans donner la page', async () => {
+    const ports = fauxPorts()
+    ports.paiement.monDossier.mockResolvedValue(avecMobile())
+    const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
+    const lien = w.find('a.bouton-whatsapp')
+    expect(lien.attributes('href')).toBe('https://wa.me/2250749439203?text=Bonjour')
+    expect(lien.attributes('rel')).toContain('noopener')
+  })
+
+  it('numéro hors WhatsApp : le bloc reste, le bouton disparaît', async () => {
+    const ports = fauxPorts()
+    ports.paiement.monDossier.mockResolvedValue(avecMobile({ lien_whatsapp: '' }))
+    const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
+    expect(w.find('#mobile').exists()).toBe(true)
+    expect(w.find('a.bouton-whatsapp').exists()).toBe(false)
+  })
+
+  it('le bloc dit que l’accès s’ouvre au constat du versement, pas à l’envoi de la preuve', async () => {
+    const ports = fauxPorts()
+    ports.paiement.monDossier.mockResolvedValue(avecMobile())
+    const { w } = await monterEcran('/paiement/fondamentaux-data', ports)
+    expect(w.find('#mobile').text()).toContain('non à l’envoi de la preuve')
   })
 
   it('autre parcours dans l’adresse : le dossier est rechargé', async () => {

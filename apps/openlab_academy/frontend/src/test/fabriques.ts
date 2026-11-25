@@ -164,6 +164,8 @@ export const dossierPaiement = (autres: Partial<DossierPaiement> = {}): DossierP
   paiement_en_ligne: true,
   bloque: false,
   instructions_virement: '',
+  // par defaut, aucun reglage mobile : le bloc ne parait pas, comme sur un site qui n'a rien configure
+  paiement_mobile: { propose: false, numero: '', operateurs: [], reference: '', montant: 0, lien_whatsapp: '' },
   ...autres,
 })
 

@@ -22,6 +22,8 @@ from openlab_academy.application.ports_paiement import FiltresTableau
 from openlab_academy.application.rappels import EnvoyerRappels
 from openlab_academy.application.tableaux_paiement import Fiche, Intendance, Resume, vue_apprenant
 from openlab_academy.application.visibilite import Refus
+from openlab_academy.domain.paiement_mobile import PaiementMobile
+from openlab_academy.domain.paiement_mobile import operateurs as operateurs_mobiles
 from openlab_academy.domain.dossier_paiement import Statut
 from openlab_academy.entrypoints import lms
 from openlab_academy.entrypoints.lms import ROLES_NON_BLOQUES
@@ -239,8 +241,12 @@ def mon_dossier(apprenant: str, cours: str) -> dict:
     if d is None:
         raise DossierAbsent("Aucun dossier de paiement pour ce parcours.")
     titre = _titre(cours)
-    instructions = frappe.db.get_single_value("Reglages Paiement OpenLab", "instructions_virement")
-    return vue_apprenant(d, titre, jour_courant(), paiement_en_ligne(cours), instructions)
+    reglages = frappe.get_cached_doc("Reglages Paiement OpenLab")
+    mobile = PaiementMobile(numero=reglages.get("mobile_numero") or "",
+                            operateurs=operateurs_mobiles(reglages.get("mobile_operateurs")),
+                            whatsapp=bool(reglages.get("mobile_whatsapp")))
+    return vue_apprenant(d, titre, jour_courant(), paiement_en_ligne(cours),
+                         reglages.get("instructions_virement"), mobile)
 
 
 def choisir_mode(apprenant: str, cours: str, mode: str, telephone: str) -> None:

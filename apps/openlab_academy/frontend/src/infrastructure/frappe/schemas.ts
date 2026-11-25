@@ -168,6 +168,14 @@ export const schemaDossierPaiement: z.ZodMiniType<DossierPaiement> = z.object({
   paiement_en_ligne: z.boolean(),
   bloque: z.boolean(),
   instructions_virement: texte,
+  paiement_mobile: z.object({
+    propose: z.boolean(),
+    numero: texte,
+    operateurs: z.array(z.object({ cle: z.enum(['orange', 'mtn', 'wave']), nom: texte })),
+    reference: texte,
+    montant,
+    lien_whatsapp: texte,
+  }),
 })
 
 // paiement_api.mon_dossier d'un parcours gratuit (application/parcours_gratuits.vue_parcours_gratuit)

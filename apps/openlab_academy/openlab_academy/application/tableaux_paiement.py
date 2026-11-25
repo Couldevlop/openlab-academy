@@ -12,6 +12,8 @@ from datetime import date, timedelta
 from openlab_academy.application.paiements import DossierAbsent, montant_a_payer
 from openlab_academy.application.ports_paiement import (
     DepotDossiers, DossierEnregistre, FiltresTableau, LigneDossier, Tableaux)
+from openlab_academy.domain.paiement_mobile import PaiementMobile
+from openlab_academy.domain.paiement_mobile import vue as vue_mobile
 from openlab_academy.domain.dossier_paiement import (
     Dossier, Statut, a_echoir, arriere, bloque, exigible, reste_du, statut)
 from openlab_academy.domain.echeancier import Mode, Tarif
@@ -113,14 +115,22 @@ def _prochaine(d: Dossier, aujourd_hui: date) -> dict | None:
 
 
 def vue_apprenant(d: DossierEnregistre, titre: str, aujourd_hui: date, en_ligne: bool,
-                  instructions_virement: str | None = "") -> dict:
+                  instructions_virement: str | None = "",
+                  mobile: PaiementMobile | None = None) -> dict:
     """Dossier de l'apprenant connecté (le sien seulement : le point d'entrée le charge par la session), avec son
-    blocage et les instructions de virement publiques des réglages (texte brut)."""
+    blocage, les instructions de virement publiques des réglages (texte brut) et, sans passerelle en ligne, par où
+    payer de la main à la main.
+
+    Le montant proposé au paiement mobile est **le reste dû**, et non l'échéance du moment : quelqu'un qui décide de
+    solder son dossier d'un coup ne doit pas avoir à recalculer la somme lui-même.
+    """
     return {"cours": d.cours, "titre": titre, "mode": d.mode.value, "telephone": d.telephone,
             "tarif": _tarif(d.tarif), "echeances": _echeances(d.dossier), "paye": d.dossier.paye,
             "reste": reste_du(d.dossier), "statut": statut(d.dossier, aujourd_hui).value,
             "prochaine": _prochaine(d.dossier, aujourd_hui), "paiement_en_ligne": en_ligne,
-            "bloque": bloque(d.dossier, aujourd_hui), "instructions_virement": instructions_virement or ""}
+            "bloque": bloque(d.dossier, aujourd_hui), "instructions_virement": instructions_virement or "",
+            "paiement_mobile": vue_mobile(mobile or PaiementMobile("", (), False), d.nom, titre,
+                                          reste_du(d.dossier))}
 
 
 def _ligne(x: LigneDossier, aujourd_hui: date) -> dict:

@@ -83,6 +83,11 @@ class TestFiltres(unittest.TestCase):
                 lire_filtres(**c)
 
 
+from urllib.parse import unquote  # noqa: E402
+
+from openlab_academy.domain.paiement_mobile import PaiementMobile  # noqa: E402
+
+
 class TestVueApprenant(unittest.TestCase):
     def enregistre(self, paye=0, **dossier):
         return DossierEnregistre("D-A", "a@x.ci", "C1", Mode.DEUX_TRANCHES, "+2250700000000", TARIF,
@@ -100,7 +105,22 @@ class TestVueApprenant(unittest.TestCase):
                 {"date_limite": "2026-12-10", "montant": 45000, "libelle": "Échéance", "couverte": False}],
             "paye": 0, "reste": 100000, "statut": "en_retard",
             "prochaine": {"date_limite": "2026-10-15", "montant": 10000}, "paiement_en_ligne": True,
-            "bloque": True, "instructions_virement": ""})
+            "bloque": True, "instructions_virement": "",
+            # sans reglage mobile, le bloc ne propose rien : la page n'a aucune regle a connaitre
+            "paiement_mobile": {"propose": False, "numero": "", "operateurs": [], "reference": "",
+                                "montant": 0, "lien_whatsapp": ""}})
+
+    def test_le_paiement_mobile_propose_le_reste_du_et_la_reference_du_dossier(self):
+        """Le montant est le reste du, pas l'echeance du moment : solder d'un coup ne doit rien faire recalculer."""
+        mobile = PaiementMobile("+225 07 49 43 92 03", ("orange", "wave"), whatsapp=True)
+        v = vue_apprenant(self.enregistre(), "Titre C1", AUJOURDHUI, False, "", mobile)
+        m = v["paiement_mobile"]
+        self.assertTrue(m["propose"])
+        self.assertEqual(m["montant"], v["reste"])
+        self.assertEqual(m["reference"], "OL-D-A")
+        self.assertEqual([o["cle"] for o in m["operateurs"]], ["orange", "wave"])
+        self.assertIn("OL-D-A", unquote(m["lien_whatsapp"]))
+        self.assertTrue(m["lien_whatsapp"].startswith("https://wa.me/2250749439203?"))
 
     def test_instructions_de_virement_rendues_et_blocage_selon_le_domaine(self):
         v = vue_apprenant(self.enregistre(55000), "T", AUJOURDHUI, False, "Banque X\nIBAN CI00 0000")
