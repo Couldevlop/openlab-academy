@@ -68,6 +68,22 @@
   </div>
 </footer>
 
+{#- Le jeton CSRF de la session, pour les pages qui ecrivent.
+
+    Frappe n'expose pas ce jeton dans un contexte Jinja : son rendu de page remplace, apres coup,
+    le commentaire HTML pose juste en dessous par `<script>frappe.csrf_token = "…"</script>`
+    (`BaseTemplatePage.add_csrf_token`). Ce gabarit n'heritant pas de `base.html` de Frappe, il
+    n'avait pas ce commentaire : le jeton n'etait jamais pose, et toute ecriture faite par une
+    personne **connectee** partait avec un en-tete vide. Frappe la refusait alors par « Requete
+    invalide » — son controle se laisse passer quand la session n'a pas de jeton, ce qui est le cas
+    d'un visiteur anonyme, mais pas celui de quelqu'un qui s'est connecte par `/login`.
+
+    L'objet `frappe` est cree ici avant l'injection : le script que Frappe insere affecte
+    `frappe.csrf_token` sans declarer `frappe`, et sur une facade qui ne charge pas le paquet JS de
+    Frappe cela echouerait sur un `ReferenceError`. -#}
+<script>window.frappe = window.frappe || {}</script>
+<!-- csrf_token -->
+
 {% block script %}{% endblock %}
 </body>
 </html>

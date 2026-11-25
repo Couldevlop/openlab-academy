@@ -649,6 +649,76 @@ def _regle_de(selecteur: str) -> str:
     return section[debut:section.index("}", debut)]
 
 
+class TestLeJetonCsrfDeLaFacade(FrappeTestCase):
+    """Le jeton CSRF doit etre pose sur la facade, sinon toute personne connectee est bloquee.
+
+    Ce defaut n'a ete vu qu'au navigateur, et seulement en etant connecte. Le controle de Frappe
+    (`auth.py`, `validate_csrf_token`) se laisse passer quand la session ne porte aucun jeton :
+    un visiteur anonyme ecrit donc sans encombre, et toute la recette faite en anonyme passait au
+    vert. Des qu'on s'est connecte par `/login`, la session porte un jeton, le controle s'applique,
+    le script envoie un en-tete vide et Frappe refuse par « Requete invalide ».
+    """
+
+    GABARIT = "apps/openlab_academy/openlab_academy/templates/site_public.html"
+
+    @staticmethod
+    def _base() -> str:
+        import pathlib
+
+        import openlab_academy
+        racine = pathlib.Path(openlab_academy.__file__).parent
+        return (racine / "templates" / "site_public.html").read_text(encoding="utf-8")
+
+    def test_le_gabarit_porte_le_commentaire_que_frappe_remplace(self):
+        """Frappe cherche cette chaine **litterale**, et ne pose rien si elle manque."""
+        from frappe.website.page_renderers.base_template_page import BaseTemplatePage
+        import inspect
+        source = inspect.getsource(BaseTemplatePage.add_csrf_token)
+        self.assertIn("<!-- csrf_token -->", source,
+                      "Frappe ne cherche plus cette chaine : le gabarit doit suivre")
+        self.assertIn("<!-- csrf_token -->", self._base())
+
+    def test_l_objet_frappe_existe_avant_l_injection(self):
+        """Le script injecte affecte `frappe.csrf_token` sans declarer `frappe`."""
+        base = self._base()
+        self.assertIn("window.frappe = window.frappe || {}", base)
+        self.assertLess(base.index("window.frappe = window.frappe || {}"),
+                        base.index("<!-- csrf_token -->"),
+                        "l'objet doit exister avant que Frappe n'injecte son affectation")
+
+    def test_le_commentaire_ne_parait_qu_une_fois(self):
+        """Frappe remplace **toutes** les occurrences : une seule doit exister, dans le balisage."""
+        self.assertEqual(self._base().count("<!-- csrf_token -->"), 1)
+
+    @staticmethod
+    def _script() -> str:
+        import pathlib
+
+        import openlab_academy
+        racine = pathlib.Path(openlab_academy.__file__).parent
+        return (racine / "public" / "site" / "inscription.js").read_text(encoding="utf-8")
+
+    def test_le_script_lit_le_jeton_la_ou_frappe_le_pose(self):
+        script = self._script()
+        self.assertIn("frappe.csrf_token", script)
+        self.assertIn("X-Frappe-CSRF-Token", script)
+
+    def test_le_script_tient_la_chaine_none_pour_une_absence(self):
+        """L'injecteur de Frappe ecrit « None » quand la session n'a pas encore de jeton.
+
+        Un en-tete absent n'est pas controle ; un en-tete present qui ne correspond pas est
+        refuse. Envoyer « None » serait donc pire que ne rien envoyer.
+        """
+        self.assertIn("'None'", self._script())
+
+    def test_aucune_ecriture_ne_pose_l_entete_en_dur(self):
+        """Les deux ecritures passent par la meme fabrique d'en-tetes, sinon l'une repart vide."""
+        script = self._script()
+        self.assertEqual(script.count("headers: entetes()"), 2)
+        self.assertEqual(script.count("X-Frappe-CSRF-Token"), 1,
+                         "l'en-tete ne se pose qu'a un seul endroit")
+
+
 def _page_servie(chemin: str, utilisateur: str = "Guest") -> str:
     """Le HTML d'une vraie requete HTTP.
 

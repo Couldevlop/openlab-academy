@@ -23,8 +23,27 @@
   const bouton = offre.querySelector('[data-role="inscrire"]')
   const refus = offre.querySelector('[data-role="refus"]')
 
-  /** Le jeton CSRF de la session, posé par Frappe. Toute écriture le porte. */
-  const jeton = () => (window.frappe && window.frappe.csrf_token) || ''
+  /**
+   * Le jeton CSRF de la session, posé par le gabarit de la façade. Toute écriture le porte.
+   *
+   * Frappe ne fabrique ce jeton que paresseusement, au premier démarrage du bureau : une session
+   * connectée qui n'y est jamais passée n'en a pas, et son injecteur écrit alors la chaîne
+   * « None ». Elle est traitée ici comme une absence, et l'en-tête n'est pas envoyé du tout —
+   * Frappe ne contrôle rien quand la session n'a pas de jeton, mais il refuse un en-tête présent
+   * qui ne correspond pas. Envoyer « None » serait donc pire que ne rien envoyer.
+   */
+  function jeton() {
+    const valeur = window.frappe && window.frappe.csrf_token
+    return !valeur || valeur === 'None' ? '' : valeur
+  }
+
+  /** Les en-têtes d'une écriture : le jeton n'y figure que s'il en existe un. */
+  function entetes() {
+    const porte = { 'Content-Type': 'application/json' }
+    const valeur = jeton()
+    if (valeur) porte['X-Frappe-CSRF-Token'] = valeur
+    return porte
+  }
 
   function dire(message) {
     if (!refus) return
@@ -51,10 +70,7 @@
     try {
       const reponse = await fetch('/api/method/openlab_academy.entrypoints.site_api.inscrire', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Frappe-CSRF-Token': jeton(),
-        },
+        headers: entetes(),
         body: JSON.stringify({ parcours }),
       })
       if (!reponse.ok) {
@@ -97,10 +113,7 @@
     try {
       const reponse = await fetch('/api/method/openlab_academy.entrypoints.site_api.demander_inscription', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Frappe-CSRF-Token': jeton(),
-        },
+        headers: entetes(),
         body: JSON.stringify({
           parcours,
           nom: champs.get('nom') || '',
