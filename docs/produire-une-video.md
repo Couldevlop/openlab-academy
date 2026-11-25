@@ -26,7 +26,10 @@ en portable dans `D:\OPENLAB\outils-bin\` (avec le modèle `ggml-large-v3-turbo.
 `outils-bin\modeles\`). L'habillage porte son propre socle Remotion dans le dépôt
 (`outils/video/habillage/`) et demande un `npm install` une fois.
 
-À installer, une fois :
+À installer, une fois. **`winget` n'est pas présent sur tous les postes** — sur celui de
+production il manque, et les trois lignes ci-dessous échouent toutes les trois. Dans ce
+cas, prendre les installateurs sur `obsproject.com`, `ffmpeg.org` et la page des
+versions de `yt-dlp`, et vérifier ensuite que `ffmpeg -version` répond.
 
 ```powershell
 # capture d'écran et de voix
@@ -97,6 +100,35 @@ C'est ce chemin, exactement, que le YAML du parcours référencera.
 | Format d'enregistrement | `mkv` | une coupure de courant ne détruit pas le fichier |
 | Fréquence audio | 48 kHz, mono | la voix n'a aucun besoin de stéréo |
 | Micro | gain tel que la voix tape vers −12 dB | au-delà, ça sature et rien ne le répare |
+| Chemin d'enregistrement | `D:\OPENLAB\studio-academy\brut` | les médias restent hors du dépôt |
+
+Toutes les sources nomment leurs fichiers à l'heure : `22-11-2026 14.24.mkv` pour OBS,
+`VID_20261122_232554.mp4` pour un téléphone. Renomme la prise en `s01-intro.mkv` avant
+de lancer le montage — les espaces et les points de ces noms-là traversent mal quatre
+outils en ligne de commande, et dans un mois tu ne sauras plus quelle heure correspond
+à quelle séance.
+
+Deux vérifications qui coûtent dix secondes et sauvent une prise de trois minutes :
+**la source caméra est bien dans la scène active** (OBS enregistre ce qu'affiche la
+scène, pas ce qui existe ailleurs), et **l'enregistreur capture bien l'image**. Un
+dictaphone, ou une application restée en mode audio, produit un fichier sans piste
+vidéo ; la chaîne de montage attend une image, et l'ajouter après coup, c'est refilmer.
+
+### Le contre-jour ne se rattrape pas au montage
+
+C'est l'erreur la plus coûteuse, parce qu'elle ne se voit qu'une fois la prise finie.
+Si une fenêtre ou une lampe est **derrière** toi, la caméra expose pour elle : le mur
+part à 255 — du blanc pur — et ton visage reste délavé, sans modelé.
+
+Ce qui est perdu l'est définitivement. Un détourage par luminance ne peut alors plus
+distinguer un front, un crâne ou une épaule claire du mur derrière : ce sont
+littéralement les mêmes pixels. Un modèle de segmentation retrouve la silhouette, mais
+aucun ne réinvente un visage qui n'a pas été exposé.
+
+Le contrôle, avant d'enregistrer : regarde l'aperçu et cherche les zones **blanches et
+plates**, sans aucun détail. S'il y en a derrière toi, tourne-toi de cent quatre-vingts
+degrés — la source de lumière en face. C'est une rotation de cinq secondes, et elle
+vaut toutes les corrections qu'on tenterait ensuite.
 
 Dans la scène : une source **Capture d'écran** et une source **Micro**. Taille de police
 de l'éditeur à **18 pt au minimum** — ce qui est confortable sur ton écran est illisible
