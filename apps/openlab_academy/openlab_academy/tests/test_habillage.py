@@ -99,6 +99,36 @@ class TestCacheNavigateurVideAuChangementDUtilisateur(unittest.TestCase):
                 http.after_request(r, requete(chemin))
                 self.assertEqual(r.headers.get("Clear-Site-Data"), '"storage"')
 
+    def test_la_deconnexion_pose_la_marque_de_retour_a_la_connexion(self):
+        """Une marque de courte vie, relue au chargement suivant pour ramener a /login."""
+        for chemin in ("/api/method/logout", "/?cmd=web_logout"):
+            with self.subTest(chemin=chemin):
+                r = Response("{}", mimetype="application/json")
+                http.after_request(r, requete(chemin))
+                pose = r.headers.get("Set-Cookie") or ""
+                self.assertIn(http.MARQUE_DECONNEXION, pose)
+                self.assertIn("HttpOnly", pose)
+                self.assertIn("SameSite=Lax", pose)
+
+    def test_la_connexion_retire_la_marque(self):
+        """Sinon une marque oubliee renverrait a /login juste apres s'etre connecte."""
+        r = Response("{}", mimetype="application/json")
+        http.after_request(r, requete("/api/method/login"))
+        pose = r.headers.get("Set-Cookie") or ""
+        self.assertIn(http.MARQUE_DECONNEXION, pose)
+        self.assertIn("Max-Age=0", pose)
+
+    def test_la_page_de_fin_de_session_mene_a_la_connexion(self):
+        """`/?cmd=web_logout` rend sa propre page « Logged Out » : aucun chargement ne suit.
+
+        La marque ne servirait donc a rien ici, et c'est cette reponse meme qu'il faut tourner.
+        """
+        r = Response("<html>Logged Out</html>", mimetype="text/html")
+        http.after_request(r, requete("/?cmd=web_logout"))
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.headers.get("Location"), http.PAGE_DE_CONNEXION)
+        self.assertEqual(r.headers.get("Clear-Site-Data"), '"storage"')
+
     def test_autres_requetes_intactes(self):
         for chemin in ("/api/method/frappe.auth.get_logged_user", "/lms", "/?cmd=autre", "/login"):
             with self.subTest(chemin=chemin):
