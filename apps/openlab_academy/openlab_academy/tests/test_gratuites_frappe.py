@@ -11,6 +11,7 @@ from openlab_academy.application.gratuites import ACTION_OFFERT, ACTION_RETRAIT
 from openlab_academy.entrypoints import gratuites as ecran
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe
 from openlab_academy.infrastructure.gratuites_frappe import DOCTYPE, GratuitesFrappe
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import cours, tarif, utilisateur
 
@@ -313,3 +314,9 @@ class TestLaForceDuMotDePasse(_Socle):
         à tenir en plus. C'est épinglé ici parce que c'est la seule piste d'audit de ce chemin."""
         ecran.creer_apprenant(courriel=self.COURRIEL, nom="Essai")
         self.assertEqual(frappe.db.get_value("User", self.COURRIEL, "owner"), frappe.session.user)
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

@@ -17,6 +17,7 @@ from openlab_academy.entrypoints import paiement, paiement_api
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe, PagesPaiementFrappe
 from openlab_academy.infrastructure.tableaux_paiement_frappe import TableauxPaiementFrappe
 from openlab_academy.tests.http_simule import Reponse
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_cinetpay_frappe import BASE, CLE, SECRET, SITE, CinetPaySimule
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
@@ -741,3 +742,9 @@ class TestAdaptateurTableaux(BaseLecture):
 class TestJourCourant(FrappeTestCase):
     def test_date_du_site(self):
         self.assertEqual(paiement.jour_courant(), aujourd_hui())
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

@@ -7,6 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 from openlab_academy import hooks
 from openlab_academy.entrypoints import lms
 from openlab_academy.patches import fermer_autonomie_parcours_payants
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.test_paiement_api_frappe import agent
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
@@ -183,3 +184,9 @@ class TestCohorteAPlusieursParcours(Base):
         self.assertTrue(dossier_de(self.cours))
         self.assertIsNone(dossier_de(mooc))
         self.assertTrue(self.inscrit() and self.inscrit(c=mooc))
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

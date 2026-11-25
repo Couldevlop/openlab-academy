@@ -10,6 +10,7 @@ from openlab_academy.entrypoints import install
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.patches import dispenser_inscriptions_existantes
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.menage import effacer_jetables, jetable
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 
 ELEVE = "eleve.paiement@example.ci"
@@ -24,7 +25,8 @@ def utilisateur(email=ELEVE):
 
 
 def cours(titre="Parcours paiement test"):
-    return DepotFrappe(commit=False, reglages=Reglages()).creer(parcours(title=titre))
+    """Jetable : un point d'entrée qui valide ferait survivre ce parcours au rollback du tearDown."""
+    return jetable(DepotFrappe(commit=False, reglages=Reglages()).creer(parcours(title=titre)))
 
 
 def tarif(c, **autres):
@@ -392,3 +394,9 @@ class TestReferenceDeVersement(FrappeTestCase):
         rattrapee = frappe.db.get_value(DOSSIER_PAIEMENT, d.name, "reference")
         self.assertEqual(len(rattrapee or ""), LONGUEUR)
         self.assertTrue(set(rattrapee) <= set(ALPHABET), rattrapee)
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

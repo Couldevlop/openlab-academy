@@ -13,6 +13,7 @@ from openlab_academy.infrastructure import delegations_frappe, journal_frappe
 from openlab_academy.infrastructure import reglages_evaluation_frappe as source
 from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.patches import initialiser_reglages_evaluation, migrer_surcharges_partielles
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import cours, inscrire_sans_paiement
 
@@ -764,3 +765,9 @@ class TestDroitsConsole(FrappeTestCase):
         self.assertFalse(frappe.has_permission(JOURNAL, "write"))
         self.assertTrue(frappe.has_permission(EQUIPE, "read"))
         self.assertFalse(frappe.has_permission(EQUIPE, "write"))
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()
