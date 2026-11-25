@@ -444,10 +444,10 @@ watch(cours, charger)
             <li v-for="o in dossier.paiement_mobile.operateurs" :key="o.cle" class="operateur">
               <img
                 class="operateur-icone"
-                :src="`/assets/openlab_academy/images/paiement/${o.cle}.svg`"
+                :src="`/assets/openlab_academy/images/paiement/${o.cle}.png`"
                 :alt="o.nom"
-                width="132"
-                height="44"
+                width="182"
+                height="89"
                 loading="lazy"
               />
             </li>
@@ -1095,20 +1095,28 @@ watch(cours, charger)
   padding: 0;
   list-style: none;
 }
+/* Chaque logo est posé dans une tuile de même taille, sur fond blanc et avec un filet léger. Les
+   fichiers des opérateurs n'ont ni le même fond — Orange est détouré, MTN est jaune, Wave est bleu —
+   ni tout à fait le même rapport ; sans tuile commune, la rangée serait bancale. `object-fit:
+   contain` laisse chaque logo entier à l'intérieur, quelle que soit sa forme. */
 .operateur {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 52px;
+  padding: 6px 8px;
+  border: 1px solid var(--es-bord-fort);
+  border-radius: 10px;
+  background: #fff;
 }
-
-/* Hauteur imposée, largeur libre : les logos des opérateurs n'ont pas le même rapport, et c'est la
-   hauteur commune qui les aligne. `object-fit: contain` empêche qu'un fichier au mauvais format
-   soit étiré. */
 .operateur-icone {
   display: block;
-  height: 40px;
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
-  max-width: 160px;
+  height: auto;
   object-fit: contain;
-  border-radius: 8px;
 }
 
 .mobile-coordonnees {

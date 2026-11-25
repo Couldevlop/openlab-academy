@@ -402,9 +402,9 @@ describe('Mes paiements', () => {
       'Wave',
     ])
     expect(bloc.findAll('.operateur-icone').map((i) => i.attributes('src'))).toEqual([
-      '/assets/openlab_academy/images/paiement/orange.svg',
-      '/assets/openlab_academy/images/paiement/mtn.svg',
-      '/assets/openlab_academy/images/paiement/wave.svg',
+      '/assets/openlab_academy/images/paiement/orange.png',
+      '/assets/openlab_academy/images/paiement/mtn.png',
+      '/assets/openlab_academy/images/paiement/wave.png',
     ])
     expect(bloc.text()).toContain('+225 07 49 43 92 03')
     expect(bloc.text()).toContain('OL-a1b2c3d4e5')
