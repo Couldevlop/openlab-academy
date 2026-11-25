@@ -12,11 +12,11 @@ l'expéditeur : on paie très souvent depuis le téléphone d'un proche.
 from dataclasses import dataclass
 from urllib.parse import quote
 
+from openlab_academy.domain.reference_paiement import formater
+
 # Les opérateurs que la page sait afficher. Une valeur inconnue venue des réglages est écartée
 # plutôt que rendue : son nom part dans une classe CSS et dans une alternative textuelle.
 OPERATEURS: dict[str, str] = {"orange": "Orange Money", "mtn": "MTN MoMo", "wave": "Wave"}
-
-PREFIXE_REFERENCE = "OL-"
 
 
 @dataclass(frozen=True)
@@ -53,11 +53,6 @@ def operateurs(brut: str | None) -> tuple[str, ...]:
     return tuple(cle for cle in OPERATEURS if cle in demandes)
 
 
-def reference(dossier: str) -> str:
-    """La référence publique d'un dossier. Elle identifie, elle n'autorise rien."""
-    return PREFIXE_REFERENCE + (dossier or "").strip()
-
-
 def montant_lisible(montant: int) -> str:
     return f"{int(montant):,}".replace(",", " ")
 
@@ -69,7 +64,7 @@ def message(dossier: str, titre: str, montant: int) -> str:
     un versement, il ne le prouve pas.
     """
     return (f"Bonjour, je viens de régler {montant_lisible(montant)} FCFA "
-            f"pour « {titre} ». Référence : {reference(dossier)}. "
+            f"pour « {titre} ». Référence : {formater(dossier)}. "
             "Voici la capture de mon paiement.")
 
 
@@ -87,10 +82,16 @@ def lien_whatsapp(mobile: PaiementMobile, dossier: str, titre: str, montant: int
 
 def vue(mobile: PaiementMobile, dossier: str, titre: str, montant: int) -> dict:
     """Ce que l'écran reçoit. Vide quand il n'y a rien à proposer, pour que la page n'ait aucune
-    règle à connaître : elle affiche le bloc si `propose` est vrai."""
-    return {"propose": mobile.propose,
-            "numero": mobile.numero if mobile.propose else "",
-            "operateurs": [{"cle": c, "nom": OPERATEURS[c]} for c in mobile.operateurs] if mobile.propose else [],
-            "reference": reference(dossier) if mobile.propose else "",
-            "montant": int(montant) if mobile.propose else 0,
-            "lien_whatsapp": lien_whatsapp(mobile, dossier, titre, montant) if mobile.propose else ""}
+    règle à connaître : elle affiche le bloc si `propose` est vrai.
+
+    **Sans référence, rien n'est proposé**, même si le numéro et les opérateurs sont réglés. Un
+    versement qu'on ne saura pas rattacher à son dossier est pire que pas de versement du tout :
+    l'argent est parti, personne ne sait d'où, et l'apprenant croit avoir payé.
+    """
+    propose = mobile.propose and bool(formater(dossier))
+    return {"propose": propose,
+            "numero": mobile.numero if propose else "",
+            "operateurs": [{"cle": c, "nom": OPERATEURS[c]} for c in mobile.operateurs] if propose else [],
+            "reference": formater(dossier) if propose else "",
+            "montant": int(montant) if propose else 0,
+            "lien_whatsapp": lien_whatsapp(mobile, dossier, titre, montant) if propose else ""}

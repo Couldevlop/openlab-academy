@@ -3,11 +3,11 @@ import unittest
 from urllib.parse import parse_qs, urlparse
 
 from openlab_academy.domain.paiement_mobile import (OPERATEURS, PaiementMobile, chiffres,
-                                                    lien_whatsapp, message, operateurs,
-                                                    reference, vue)
+                                                    lien_whatsapp, message, operateurs, vue)
 
 TITRE = "IA agentique : concevoir & maîtriser les agents"
-DOSSIER = "a1b2c3d4e5"
+DOSSIER = "7K4C8V84"
+REFERENCE = "OL-7K4C-8V84"
 
 
 def _mobile(numero="+225 07 49 43 92 03", liste="orange,mtn,wave", whatsapp=True):
@@ -55,12 +55,9 @@ class TestOperateurs(unittest.TestCase):
 
 
 class TestReferenceEtMessage(unittest.TestCase):
-    def test_la_reference_porte_le_dossier(self):
-        self.assertEqual(reference(DOSSIER), "OL-a1b2c3d4e5")
-
     def test_le_message_porte_la_reference_et_le_montant(self):
         texte = message(DOSSIER, TITRE, 50000)
-        self.assertIn("OL-a1b2c3d4e5", texte)
+        self.assertIn(REFERENCE, texte)
         self.assertIn("50 000 FCFA", texte)
         self.assertIn(TITRE, texte)
 
@@ -90,7 +87,7 @@ class TestVue(unittest.TestCase):
         self.assertTrue(v["propose"])
         self.assertEqual([o["cle"] for o in v["operateurs"]], ["orange", "mtn", "wave"])
         self.assertEqual([o["nom"] for o in v["operateurs"]], [OPERATEURS[c] for c in ("orange", "mtn", "wave")])
-        self.assertEqual(v["reference"], "OL-a1b2c3d4e5")
+        self.assertEqual(v["reference"], REFERENCE)
         self.assertEqual(v["montant"], 50000)
         self.assertTrue(v["lien_whatsapp"].startswith("https://wa.me/2250749439203?text="))
 
@@ -109,3 +106,13 @@ class TestVue(unittest.TestCase):
         self.assertTrue(v["propose"])
         self.assertEqual(v["lien_whatsapp"], "")
         self.assertTrue(v["numero"])
+
+
+class TestSansReference(unittest.TestCase):
+    def test_sans_reference_rien_n_est_propose(self):
+        """Un versement qu'on ne saura pas rattacher est pire que pas de versement du tout."""
+        for absente in ("", None, "   "):
+            with self.subTest(absente=absente):
+                v = vue(_mobile(), absente, TITRE, 50000)
+                self.assertFalse(v["propose"])
+                self.assertEqual((v["numero"], v["reference"], v["lien_whatsapp"]), ("", "", ""))

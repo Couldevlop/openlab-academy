@@ -41,7 +41,7 @@ class DepotDossiersFrappe:
         inscription = getdate(d.date_inscription or d.creation)  # repli si la cohorte a été supprimée
         tarif = Tarif(d.frais_inscription, d.prix_une_fois, d.prix_deux_tranches, d.prix_mensuel)
         dossier = vers_dossier(d.echeances, self.paye(nom), d.delai_jusqu_au, d.dispense, d.frais_inscription)
-        return DossierEnregistre(nom, d.apprenant, d.cours, Mode(d.mode or Mode.UNE_FOIS), d.telephone or "", tarif,
+        return DossierEnregistre(nom, d.reference or "", d.apprenant, d.cours, Mode(d.mode or Mode.UNE_FOIS), d.telephone or "", tarif,
                                  getdate(lot.start_date) if lot else inscription,
                                  getdate(lot.end_date) if lot else inscription, dossier, inscription)
 

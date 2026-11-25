@@ -127,9 +127,23 @@ export interface Filtres {
   /** Période d'inscription, AAAA-MM-JJ. */
   du: string
   au: string
+  /**
+   * Référence de versement, telle que l'apprenant l'a envoyée. Recopiée depuis un message, elle
+   * arrive avec la casse, les tirets et les confusions de caractères de la vraie vie : c'est le
+   * serveur qui la normalise, pas cet écran. On transmet donc la saisie brute.
+   */
+  reference: string
 }
 
-export const FILTRES_VIDES: Filtres = { parcours: '', cohorte: '', mode: '', statut: '', du: '', au: '' }
+export const FILTRES_VIDES: Filtres = {
+  parcours: '',
+  cohorte: '',
+  mode: '',
+  statut: '',
+  du: '',
+  au: '',
+  reference: '',
+}
 
 /** Paramètres de l'API : seules les valeurs saisies, sans blancs. */
 export function parametresFiltres(f: Filtres): Record<string, string> {

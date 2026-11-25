@@ -10,3 +10,4 @@ openlab_academy.patches.dispenser_inscriptions_existantes
 openlab_academy.patches.fermer_autonomie_parcours_payants
 openlab_academy.patches.completer_places_cohortes
 openlab_academy.patches.delai_exercices_non_regle
+openlab_academy.patches.attribuer_references_paiement

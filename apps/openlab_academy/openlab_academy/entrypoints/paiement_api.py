@@ -200,8 +200,9 @@ def payer(cours: str) -> dict:
 # --- intendance et administration (lecture) --------------------------------------------------------------
 @frappe.whitelist(methods=["GET"])
 @_api
-def intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None) -> dict:
-    return paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au))
+def intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None,
+               reference=None) -> dict:
+    return paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au, reference))
 
 
 @frappe.whitelist(methods=["GET"])
@@ -213,9 +214,14 @@ def fiche(dossier: str) -> dict:
 @frappe.whitelist(methods=["GET"])
 @rate_limit(limit=LIMITE_AGENTS, seconds=HEURE)
 @_api
-def export_intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None) -> None:
-    """Classeur Excel des lignes filtrées (au plus LIGNES_MAX), cellules neutralisées contre les formules."""
-    vue = paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au))
+def export_intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None,
+                      reference=None) -> None:
+    """Classeur Excel des lignes filtrées (au plus LIGNES_MAX), cellules neutralisées contre les formules.
+
+    L'export prend **exactement** les filtres de l'écran, référence comprise : un export qui en
+    oublierait un rendrait silencieusement plus de lignes que ce que l'intendant a sous les yeux.
+    """
+    vue = paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au, reference))
     fichier = make_xlsx(tableur(vue["lignes"]), "Intendance")
     frappe.response["filename"] = f"intendance-paiements-{paiement.jour_courant().isoformat()}.xlsx"
     frappe.response["filecontent"] = fichier.getvalue()

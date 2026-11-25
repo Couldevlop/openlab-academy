@@ -31,7 +31,7 @@ class Depot:
         nom = f"D{self.noms}"
         self.payes.setdefault(nom, 0)
         self.dossiers[(d.apprenant, d.cours)] = DossierEnregistre(
-            nom, d.apprenant, d.cours, d.mode, "", d.tarif, DEBUT, FIN,
+            nom, f"REF{self.noms:05d}", d.apprenant, d.cours, d.mode, "", d.tarif, DEBUT, FIN,
             Dossier(d.echeances, 0, frais_inscription=d.tarif.frais_inscription), d.inscription)
         self.dernier = d
         return nom

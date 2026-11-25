@@ -28,6 +28,9 @@ class NouveauDossier:
 @dataclass(frozen=True)
 class DossierEnregistre:
     nom: str
+    # la reference publique, recopiee par l'apprenant avec son versement ; vide pour un dossier
+    # d'avant son introduction, que le correctif de migration rattrape
+    reference: str
     apprenant: str
     cours: str
     mode: Mode
@@ -124,6 +127,9 @@ class FiltresTableau:
     mode: Mode | None = None
     du: date | None = None
     au: date | None = None
+    # référence de versement, sous sa forme nue (déjà normalisée) : une saisie qui n'en est pas une
+    # vaut None, pour que la recherche ne rende rien plutôt que tout
+    reference: str | None = None
 
 
 @dataclass(frozen=True)

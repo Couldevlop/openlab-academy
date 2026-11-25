@@ -40,7 +40,8 @@ def _par_cle(lignes, cle: str, valeur: str) -> dict:
 class TableauxPaiementFrappe:
     def dossiers(self, f: FiltresTableau) -> tuple[LigneDossier, ...]:
         filtres = [[DOSSIER, champ, "=", v] for champ, v in
-                   (("cours", f.parcours), ("cohorte", f.cohorte), ("mode", f.mode.value if f.mode else None)) if v]
+                   (("cours", f.parcours), ("cohorte", f.cohorte), ("mode", f.mode.value if f.mode else None),
+                    ("reference", f.reference)) if v]
         filtres += [[DOSSIER, "date_inscription", op, d] for op, d in ((">=", f.du), ("<=", f.au)) if d]
         return self._construire(frappe.get_all(DOSSIER, filters=filtres, fields=CHAMPS,
                                                order_by="date_inscription desc, name asc"))

@@ -381,7 +381,7 @@ describe('Fiche d’un dossier', () => {
     await form.trigger('submit')
     await flushPromises()
     expect(w.find('form.virement [role="alert"]').text()).toBe('Cette référence de virement est déjà enregistrée.')
-    expect((w.find('input[name="reference"]').element as HTMLInputElement).value).toBe('VIR-2026-001')
+    expect((w.find('form.virement input[name="reference"]').element as HTMLInputElement).value).toBe('VIR-2026-001')
   })
 
   it('délai : échéance concernée, date après aujourd’hui et motif obligatoires, puis envoi', async () => {

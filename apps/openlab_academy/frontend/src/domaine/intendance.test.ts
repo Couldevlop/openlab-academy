@@ -47,6 +47,10 @@ describe('état d’une ligne (statut du serveur, blocage, rappel)', () => {
 describe('filtres', () => {
   it('seules les valeurs saisies partent, sans blancs', () => {
     expect(parametresFiltres(FILTRES_VIDES)).toEqual({})
+    // la référence part telle qu'elle a été collée : c'est le serveur qui la normalise, pas l'écran
+    expect(parametresFiltres({ ...FILTRES_VIDES, reference: ' ol-7k4c-8v84 ' })).toEqual({
+      reference: 'ol-7k4c-8v84',
+    })
     expect(parametresFiltres({ ...FILTRES_VIDES, statut: 'bloque' })).toEqual({ statut: 'bloque' })
     expect(
       parametresFiltres({
