@@ -28,7 +28,9 @@ website_route_rules = [{"from_route": "/espace/<path:app_path>", "to_route": "es
                        # fiche publique d'un parcours : un seul segment, le nom ne sort pas du préfixe
                        {"from_route": "/parcours/<parcours>", "to_route": "parcours-public"},
                        # parcours fermé : destination d'un refus de la fenêtre d'accès (page publique)
-                       {"from_route": "/parcours-ferme/<cours>", "to_route": "parcours-ferme"}]
+                       {"from_route": "/parcours-ferme/<cours>", "to_route": "parcours-ferme"},
+                       # page d'une filière : un seul segment, la clé ne sort pas du préfixe
+                       {"from_route": "/filiere/<filiere>", "to_route": "filiere-publique"}]
 
 # parcours en retard de paiement : présentation, leçons, quiz et réponses refusés par l'API (ParcoursBloque), documents
 # et listes retirés par les permissions, progression et certificat refusés. Nos hooks has_permission ne font que

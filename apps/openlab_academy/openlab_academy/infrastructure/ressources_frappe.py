@@ -28,7 +28,7 @@ def chemin(nom: str) -> pathlib.Path:
     return fichier
 
 
-def joindre_couverture(cours: str, nom: str) -> str:
+def joindre_couverture(cours: str, nom: str, doctype: str = "LMS Course") -> str:
     """Joint l'image de couverture au parcours en fichier public et renvoie son adresse.
 
     Publique, à l'inverse des archives et des figures : la vignette s'affiche au catalogue, donc avant
@@ -39,17 +39,20 @@ def joindre_couverture(cours: str, nom: str) -> str:
 
     L'adresse rendue porte l'empreinte du contenu : une couverture redessinée garde son nom de fichier, et
     sans ce marqueur les navigateurs continueraient d'afficher l'ancienne image, gardée en cache.
+
+    `doctype` existe pour la filière, qui porte elle aussi une couverture de catalogue et la range de la
+    même façon. Le paramètre garde sa valeur par défaut, de sorte que les appels existants ne changent pas.
     """
     contenu = chemin(nom).read_bytes()
     empreinte = hashlib.md5(contenu).hexdigest()
-    for deja in frappe.get_all("File", {"attached_to_doctype": "LMS Course", "attached_to_name": cours,
+    for deja in frappe.get_all("File", {"attached_to_doctype": doctype, "attached_to_name": cours,
                                         "attached_to_field": "image"}, ["name", "content_hash", "file_url"]):
         if deja.content_hash == empreinte:
             return _datee(deja.file_url, empreinte)
         frappe.delete_doc("File", deja.name, ignore_permissions=True, delete_permanently=True)
     adresse = frappe.get_doc({
         "doctype": "File", "file_name": nom, "is_private": 0, "decode": False,
-        "attached_to_doctype": "LMS Course", "attached_to_name": cours, "attached_to_field": "image",
+        "attached_to_doctype": doctype, "attached_to_name": cours, "attached_to_field": "image",
         "content": contenu,
     }).insert(ignore_permissions=True).file_url
     return _datee(adresse, empreinte)

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Les quatre indicateurs DORA par niveau de performance">
+<title>Les quatre indicateurs DORA par niveau de performance</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="820" height="350" fill="var(--surface)"/>
+<text x="410" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Les équipes les plus rapides sont aussi les plus stables</text>
+<text x="410" y="56" text-anchor="middle" font-size="12" fill="var(--encre2)">Deux mesures de rythme, deux de stabilité — et aucun arbitrage à faire entre elles.</text>
+<rect x="240" y="76" width="120" height="26" rx="4" fill="var(--critique)"/>
+<text x="300" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">Faible</text>
+<rect x="368" y="76" width="120" height="26" rx="4" fill="var(--serieux)"/>
+<text x="428" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">Moyen</text>
+<rect x="496" y="76" width="120" height="26" rx="4" fill="var(--attention)"/>
+<text x="556" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">Élevé</text>
+<rect x="624" y="76" width="120" height="26" rx="4" fill="var(--bon)"/>
+<text x="684" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">Très élevé</text>
+<text x="30" y="130" text-anchor="start" font-size="12" fill="var(--encre)">Fréquence de déploiement</text>
+<rect x="240" y="112" width="120" height="28" rx="4" class="b-critique" fill="var(--surface)"/>
+<text x="300" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">2 / an</text>
+<rect x="368" y="112" width="120" height="28" rx="4" class="b-serieux" fill="var(--surface)"/>
+<text x="428" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">1 / mois</text>
+<rect x="496" y="112" width="120" height="28" rx="4" class="b-attention" fill="var(--surface)"/>
+<text x="556" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">1 / semaine</text>
+<rect x="624" y="112" width="120" height="28" rx="4" class="b-bon" fill="var(--surface)"/>
+<text x="684" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">à la demande</text>
+<text x="30" y="176" text-anchor="start" font-size="12" fill="var(--encre)">Délai de livraison</text>
+<rect x="240" y="158" width="120" height="28" rx="4" class="b-critique" fill="var(--surface)"/>
+<text x="300" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">&gt; 6 mois</text>
+<rect x="368" y="158" width="120" height="28" rx="4" class="b-serieux" fill="var(--surface)"/>
+<text x="428" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">1 à 6 mois</text>
+<rect x="496" y="158" width="120" height="28" rx="4" class="b-attention" fill="var(--surface)"/>
+<text x="556" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">1 sem. à 1 mois</text>
+<rect x="624" y="158" width="120" height="28" rx="4" class="b-bon" fill="var(--surface)"/>
+<text x="684" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">&lt; 1 jour</text>
+<path d="M 30 200 L 750 200" fill="none" stroke="var(--trait)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="30" y="192" text-anchor="start" font-size="11" fill="var(--attenue)">stabilité</text>
+<text x="30" y="222" text-anchor="start" font-size="12" fill="var(--encre)">Taux d&#x27;échec des changements</text>
+<rect x="240" y="204" width="120" height="28" rx="4" class="b-critique" fill="var(--surface)"/>
+<text x="300" y="222" text-anchor="middle" font-size="11" fill="var(--encre2)">40 à 70 %</text>
+<rect x="368" y="204" width="120" height="28" rx="4" class="b-serieux" fill="var(--surface)"/>
+<text x="428" y="222" text-anchor="middle" font-size="11" fill="var(--encre2)">20 à 30 %</text>
+<rect x="496" y="204" width="120" height="28" rx="4" class="b-attention" fill="var(--surface)"/>
+<text x="556" y="222" text-anchor="middle" font-size="11" fill="var(--encre2)">10 à 15 %</text>
+<rect x="624" y="204" width="120" height="28" rx="4" class="b-bon" fill="var(--surface)"/>
+<text x="684" y="222" text-anchor="middle" font-size="11" fill="var(--encre2)">0 à 5 %</text>
+<text x="30" y="268" text-anchor="start" font-size="12" fill="var(--encre)">Temps de rétablissement</text>
+<rect x="240" y="250" width="120" height="28" rx="4" class="b-critique" fill="var(--surface)"/>
+<text x="300" y="268" text-anchor="middle" font-size="11" fill="var(--encre2)">&gt; 6 mois</text>
+<rect x="368" y="250" width="120" height="28" rx="4" class="b-serieux" fill="var(--surface)"/>
+<text x="428" y="268" text-anchor="middle" font-size="11" fill="var(--encre2)">1 sem. à 1 mois</text>
+<rect x="496" y="250" width="120" height="28" rx="4" class="b-attention" fill="var(--surface)"/>
+<text x="556" y="268" text-anchor="middle" font-size="11" fill="var(--encre2)">&lt; 1 jour</text>
+<rect x="624" y="250" width="120" height="28" rx="4" class="b-bon" fill="var(--surface)"/>
+<text x="684" y="268" text-anchor="middle" font-size="11" fill="var(--encre2)">&lt; 1 heure</text>
+<text x="30" y="112" text-anchor="start" font-size="11" fill="var(--attenue)">rythme</text>
+<text x="410" y="332" text-anchor="middle" font-size="12" fill="var(--encre2)">Le petit lot explique tout : un changement minuscule se diagnostique et s&#x27;annule en minutes.</text>
+</svg>

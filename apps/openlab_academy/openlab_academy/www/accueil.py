@@ -8,7 +8,7 @@ Tout ce qu'elle affiche est compté, jamais écrit à la main.
 """
 import frappe
 
-from openlab_academy.www import catalogue_public
+from openlab_academy.www import catalogue_public, regroupement
 
 no_cache = 1
 PARCOURS_EN_VEDETTE = 6
@@ -18,6 +18,12 @@ def get_context(context) -> None:
     context.no_cache = 1
     cours = catalogue_public.parcours_visibles()
     enrichis = catalogue_public.pour_les_cartes(catalogue_public.avec_offre(cours))
+
+    # Le regroupement précède la mise en vedette, et non l'inverse : une filière de neuf
+    # sous-parcours occuperait sinon toute la page d'accueil à elle seule.
+    filieres, cles_par_nom, familles = catalogue_public.filieres_et_cles()
+    enrichis = catalogue_public.avec_couverture_de_filiere(
+        regroupement.regrouper_par_filiere(enrichis, filieres, cles_par_nom, familles))
 
     # Les parcours ouverts d'abord : c'est ce sur quoi on peut agir aujourd'hui.
     ouverts = [p for p in enrichis if p["offre"]["ouverte"]]

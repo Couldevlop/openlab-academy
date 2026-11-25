@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310" role="img" aria-label="La chaîne de démarrage, du noyau au service applicatif">
+<title>La chaîne de démarrage, du noyau au service applicatif</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="310" fill="var(--surface)"/>
+<text x="390" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Votre service est le dernier maillon d&#x27;une chaîne</text>
+<text x="390" y="54" text-anchor="middle" font-size="12" fill="var(--encre2)">Savoir où il s&#x27;accroche dit pourquoi il démarre trop tôt, ou pas du tout</text>
+<rect x="24" y="92" width="130" height="44" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="89" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Microprogramme</text>
+<rect x="174" y="92" width="130" height="44" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="239" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Chargeur</text>
+<rect x="314" y="92" width="130" height="44" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="379" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Noyau</text>
+<rect x="454" y="92" width="130" height="44" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="519" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">systemd (PID 1)</text>
+<rect x="614" y="92" width="120" height="44" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="674" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Vos services</text>
+<path d="M 154 114 L 174 114" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 304 114 L 314 114" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 444 114 L 454 114" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 584 114 L 614 114" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="40" y="160" width="700" height="52" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="390" y="182" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">After= dit l&#x27;ordre. Requires= dit la dépendance. Ce n&#x27;est pas la même chose.</text>
+<text x="390" y="200" text-anchor="middle" font-size="11" fill="var(--encre2)">After sans Requires démarre quand même si l&#x27;autre a échoué.</text>
+<rect x="40" y="228" width="700" height="66" rx="8" class="b-trait" fill="var(--grille)"/>
+<text x="390" y="250" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Restart=always relance un service qui meurt. Sur un service qui meurt au démarrage faute</text>
+<text x="390" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre2)">de configuration, il produit une boucle : le journal se remplit, la panne reste.</text>
+<text x="390" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre2)">RestartSec et StartLimitBurst existent pour que l&#x27;échec finisse par être visible.</text>
+</svg>
