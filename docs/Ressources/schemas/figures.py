@@ -1121,6 +1121,222 @@ def chaines_langchain() -> Dessin:
     return d
 
 
+def jalons_agent_outille() -> Dessin:
+    """Séance 1 : les quatre années qui ont fait passer l'agent du prompt au protocole."""
+    d = Dessin(920, 440, "De ReAct aux protocoles : 2022 à 2025")
+    annees = [
+        ("2022", "Le raisonnement", "s3",
+         ["28 janvier", "raisonnement en chaîne", "6 octobre", "ReAct : pensée, action,", "observation"]),
+        ("2023", "L'outil", "s2",
+         ["9 février", "Toolformer", "printemps", "AutoGPT, et sa déception", "13 juin",
+          "appel de fonctions (OpenAI)"]),
+        ("2024", "Le protocole", "s1",
+         ["25 novembre", "MCP publié par Anthropic", "", "un port standard", "vers les outils"]),
+        ("2025", "La normalisation", "s1",
+         ["11 mars", "Agents SDK et Responses", "26 mars et 9 avril", "OpenAI puis Google adoptent MCP",
+          "9 avril et 23 juin", "A2A, puis la Linux Foundation"]),
+    ]
+    d.texte(460, 38, "Quatre ans pour passer du prompt bien écrit à des interfaces publiques.",
+            taille=14, gras=True)
+    d.texte(460, 60, "Chaque étape répond au manque de la précédente : raisonner, puis agir, "
+                     "puis s'entendre sur la façon d'agir.", taille=12, couleur="encre2")
+    for i, (annee, titre, teinte, lignes) in enumerate(annees):
+        x = 24 + i * 224
+        d.texte(x + 104, 96, annee, taille=16, gras=True, couleur=teinte)
+        d.boite(x, 108, 208, 230, teinte=teinte)
+        d.texte(x + 104, 132, titre, taille=13, gras=True)
+        for j, ligne in enumerate(lignes):
+            gras = j % 2 == 0 and ligne != ""
+            d.texte(x + 104, 160 + j * 24, ligne, taille=11, gras=gras,
+                    couleur="encre" if gras else "encre2")
+        if i < len(annees) - 1:
+            d.fleche(x + 208, 220, x + 222, 220, teinte="attenue")
+    d.boite(140, 356, 640, 64, teinte="s2", tirets=True)
+    d.texte(460, 380, "Ce que vous en gardez", taille=13, gras=True, couleur="s2")
+    d.texte(460, 402, "la boucle vient de ReAct, le contrat d'outil de l'appel de fonctions, "
+                      "la découverte des outils de MCP.", taille=11, couleur="encre2")
+    return d
+
+
+def pile_mcp_a2a() -> Dessin:
+    """Séance 1 : les deux protocoles ne répondent pas à la même question."""
+    d = Dessin(900, 430, "MCP en bas, A2A en haut")
+    d.texte(450, 38, "Deux protocoles, deux questions : accéder aux outils, et se parler entre agents.",
+            taille=14, gras=True)
+    d.texte(450, 60, "Un agent utilise MCP pour ses propres outils ; il utilise A2A pour déléguer "
+                     "à un autre agent.", taille=12, couleur="encre2")
+    d.boite(60, 84, 780, 70, teinte="s2", tirets=True)
+    d.texte(450, 108, "A2A : déléguer une tâche à un agent dont on ignore le code", taille=13,
+            gras=True, couleur="s2")
+    d.texte(450, 130, "Agent Card (identité, point d'entrée, compétences) · tâche · message · "
+                      "partie · artefact", taille=11, couleur="encre2")
+    for x, nom, role in ((130, "Votre agent", "recouvrement"), (570, "Agent partenaire", "facturation")):
+        d.boite(x, 176, 200, 70, teinte="s1")
+        d.texte(x + 100, 202, nom, taille=14, gras=True)
+        d.texte(x + 100, 224, role, taille=11, couleur="encre2")
+        d.fleche(x + 100, 176, x + 100, 156, teinte="s2")
+    d.fleche(330, 211, 570, 211, teinte="s2")
+    d.texte(450, 200, "A2A", taille=11, gras=True, couleur="s2")
+    d.boite(60, 268, 780, 60, teinte="s3", tirets=True)
+    d.texte(450, 292, "MCP : découvrir et appeler les outils d'un système", taille=13, gras=True,
+            couleur="s3")
+    d.texte(450, 312, "hôte, client, serveur · outils · ressources · prompts · JSON-RPC 2.0 en "
+                      "entrée standard ou en HTTP", taille=11, couleur="encre2")
+    for i, (nom, dessous) in enumerate((("Serveur MCP", "votre ERP"), ("Serveur MCP", "vos fichiers"),
+                                        ("Serveur MCP", "votre base SQL"))):
+        x = 110 + i * 250
+        d.boite(x, 344, 200, 56, teinte="s3")
+        d.texte(x + 100, 366, nom, taille=12, gras=True)
+        d.texte(x + 100, 386, dessous, taille=11, couleur="encre2")
+        d.fleche(x + 100, 344, x + 100, 330, teinte="s3")
+    d.texte(450, 420, "Un serveur MCP est du code tiers qui tourne chez vous : moindre privilège, "
+                      "et journal des appels.", taille=12, gras=True, couleur="critique")
+    return d
+
+
+def trace_react() -> Dessin:
+    """Séance 1 : à quoi ressemble une trace ReAct, sur le fil rouge du parcours."""
+    d = Dessin(920, 470, "Une trace ReAct, tour par tour")
+    d.texte(460, 38, "Pensée, action, observation : trois lignes par tour, et rien d'autre.",
+            taille=14, gras=True)
+    d.texte(460, 60, "C'est la forme que vous reconnaîtrez dans la documentation de n'importe quel "
+                     "outil agentique.", taille=12, couleur="encre2")
+    colonnes = [("Pensée", "s1", 30), ("Action", "s3", 335), ("Observation", "s2", 640)]
+    for nom, teinte, x in colonnes:
+        d.texte(x + 125, 96, nom, taille=13, gras=True, couleur=teinte)
+    tours = [
+        (["quelles factures dépassent", "trente jours de retard ?"],
+         ["lister_factures_impayees", "(age_min_jours=30,", "exclure_litiges=True)"],
+         ["cinq relançables sur douze,", "7 730 000 F CFA"]),
+        (["je commence par la plus", "ancienne, FAC-001"],
+         ["preparer_brouillon_relance", '(facture="FAC-001")'],
+         ["brouillon prêt,", "rien n'est envoyé"]),
+        (["aucune relance ne sort", "sans accord humain"],
+         ["enregistrer_relance_simulee", "(brouillon)"],
+         ["accord donné,", "simulation enregistrée"]),
+    ]
+    for i, (pensee, action, observation) in enumerate(tours):
+        y = 112 + i * 92
+        for (nom, teinte, x), lignes in zip(colonnes, (pensee, action, observation)):
+            d.boite(x, y, 250, 70, teinte=teinte)
+            depart = y + 30 if len(lignes) < 3 else y + 24
+            d.lignes_de_texte(x + 125, depart, lignes, taille=11, couleur="encre")
+        d.fleche(280, y + 35, 333, y + 35, teinte="s1")
+        d.fleche(585, y + 35, 638, y + 35, teinte="s3")
+        if i < len(tours) - 1:
+            d.ajouter('<path d="M 890 ' + str(y + 70) + ' L 890 ' + str(y + 84)
+                      + ' L 155 ' + str(y + 84) + ' L 155 ' + str(y + 92)
+                      + '" fill="none" stroke="var(--s2)" stroke-width="2"'
+                      ' marker-end="url(#pointe-s2)"/>')
+        d.texte(14, y + 40, str(i + 1), taille=13, gras=True, couleur="attenue")
+    d.boite(230, 396, 460, 48, teinte="bon", tirets=True)
+    d.texte(460, 416, "Réponse rendue à l'humain", taille=12, gras=True, couleur="bon")
+    d.texte(460, 434, "cinq brouillons proposés, enregistrés en simulation après accord", taille=11,
+            couleur="encre2")
+    d.texte(460, 462, "Aucun courriel ne part : l'agent propose, vous décidez, le dépôt garde "
+                      "la trace.", taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def agent_bdi() -> Dessin:
+    """Séance 1 : l'architecture BDI, et ce que vos agents en ont gardé."""
+    d = Dessin(900, 430, "L'agent BDI des années 1990, et son écho aujourd'hui")
+    d.texte(450, 38, "Croyances, désirs, intentions : trois états distincts, et c'est la distinction "
+                     "qui compte.", taille=14, gras=True)
+    d.texte(450, 60, "Un agent qui ne sépare pas le but de l'engagement en cours change d'avis à chaque "
+                     "tour, sans raison.", taille=12, couleur="encre2")
+    colonnes = [
+        ("Croyances", "s1", ["ce que l'agent tient", "pour vrai du monde"],
+         ["État et mémoire", "de l'agent"]),
+        ("Désirs", "s3", ["les états du monde", "qu'il préférerait"], ["Objectif", "de la tâche"]),
+        ("Intentions", "s2", ["ce à quoi il s'est", "engagé, et poursuit"],
+         ["Tâche en cours,", "et sa reprise"]),
+    ]
+    for i, (titre, teinte, lignes, moderne) in enumerate(colonnes):
+        x = 40 + i * 280
+        d.boite(x, 92, 240, 104, teinte=teinte)
+        d.texte(x + 120, 120, titre, taille=15, gras=True)
+        d.lignes_de_texte(x + 120, 146, lignes, taille=11)
+        d.fleche(x + 120, 196, x + 120, 226, teinte=teinte)
+        d.boite(x, 228, 240, 60, teinte="attenue", tirets=True)
+        d.lignes_de_texte(x + 120, 252, moderne, taille=11, couleur="encre2")
+        if i < 2:
+            d.fleche(x + 240, 144, x + 278, 144, teinte="attenue")
+    d.boite(40, 312, 820, 60, teinte="s1", tirets=True)
+    d.texte(450, 336, "Les protocoles d'échange de la même époque", taille=13, gras=True, couleur="s1")
+    d.texte(450, 358, "KQML en 1994, FIPA-ACL en 1996 : un type de message, un contenu, une ontologie. "
+                      "A2A reprend l'intention en 2025.", taille=11, couleur="encre2")
+    d.texte(450, 404, "Retenez la question de 1995 : situé, autonome, réactif, proactif, social. "
+                      "Sinon, ce n'est pas un agent.", taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def boucle_renforcement() -> Dessin:
+    """Séance 1 : la boucle de l'apprentissage par renforcement, et le piège qu'elle a légué."""
+    d = Dessin(900, 430, "L'apprentissage par renforcement, et le détournement de la récompense")
+    d.texte(450, 38, "L'agent y prend sa forme mathématique : un état, une action, une récompense.",
+            taille=14, gras=True)
+    d.texte(450, 60, "Tout le vocabulaire que vous croiserez vient de là : politique, exploration, "
+                     "fonction de valeur.", taille=12, couleur="encre2")
+    etapes = [("État", "ce que l'agent observe", 60, "s1"), ("Politique", "ce qu'elle choisit", 290, "s3"),
+              ("Action", "ce qui est exécuté", 520, "s3"), ("Récompense", "ce qui est mesuré", 700, "s2")]
+    for nom, dessous, x, teinte in etapes:
+        largeur = 170 if nom != "Récompense" else 160
+        d.boite(x, 108, largeur, 68, teinte=teinte)
+        d.texte(x + largeur / 2, 136, nom, taille=14, gras=True)
+        d.texte(x + largeur / 2, 158, dessous, taille=11, couleur="encre2")
+    for depart, arrivee in ((230, 288), (460, 518), (690, 698)):
+        d.fleche(depart, 142, arrivee, 142, teinte="s1")
+    d.ajouter('<path d="M 780 176 L 780 212 L 145 212 L 145 176" fill="none" stroke="var(--s2)"'
+              ' stroke-width="2" marker-end="url(#pointe-s2)"/>')
+    d.texte(462, 232, "la récompense met à jour la politique, et la boucle recommence",
+            taille=11, couleur="encre2")
+    d.boite(60, 256, 380, 110, teinte="bon", tirets=True)
+    d.texte(250, 280, "Ce que l'agent optimise", taille=13, gras=True, couleur="bon")
+    d.lignes_de_texte(250, 304, ["exactement la mesure qu'on lui donne,",
+                                 "pas l'intention qu'il y avait derrière,",
+                                 "et il la trouvera par le plus court chemin"], taille=11)
+    d.boite(470, 256, 380, 110, teinte="critique", tirets=True)
+    d.texte(660, 280, "Le piège, vu en 2016", taille=13, gras=True, couleur="critique")
+    d.lignes_de_texte(660, 304, ["un bateau de course tourne en rond dans un lagon",
+                                 "pour refaire tomber trois cibles au lieu de finir,",
+                                 "et dépasse de 20 % le score humain moyen"], taille=11)
+    d.texte(450, 400, "Votre version du piège : évaluer l'agent au nombre de relances produites.",
+            taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def trois_erreurs() -> Dessin:
+    """Séance 1 : les trois erreurs que l'histoire répète, et la borne qui les arrête."""
+    d = Dessin(920, 430, "Trois erreurs qui reviennent, et leurs trois antidotes")
+    d.texte(460, 38, "Chaque erreur revient à chaque âge, avec un vocabulaire neuf.", taille=14, gras=True)
+    d.texte(460, 60, "L'antidote n'est jamais une consigne au modèle : c'est une borne écrite dans "
+                     "votre code.", taille=12, couleur="encre2")
+    entetes = [("Hier", 40, "attenue"), ("Aujourd'hui", 350, "s2"), ("L'antidote", 660, "bon")]
+    for titre, x, teinte in entetes:
+        d.texte(x + 110, 96, titre, taille=13, gras=True, couleur=teinte)
+    lignes = [
+        ("Autonomie sans borne", ["agents de recherche", "des années 1990"],
+         ["boucle d'agent", "sans plafond"], ["plafond d'étapes et budget", "vérifiés avant l'appel"]),
+        ("Démonstration sans évaluation", ["SHRDLU dans son", "monde de cubes"],
+         ["vidéo d'agent", "impressionnante"], ["jeu de cas et critères", "d'acceptation"]),
+        ("Connaissance écrite à la main", ["base de dix mille", "règles expertes"],
+         ["prompt de quatre", "pages"], ["règles métier en code,", "prompt court"]),
+    ]
+    for i, (nom, hier, aujourdhui, antidote) in enumerate(lignes):
+        y = 112 + i * 100
+        d.texte(14, y + 14, nom, taille=12, gras=True, ancre="start", couleur="encre")
+        for (x, teinte), contenu in zip(((40, "attenue"), (350, "s2"), (660, "bon")),
+                                        (hier, aujourdhui, antidote)):
+            d.boite(x, y + 24, 220, 60, teinte=teinte)
+            d.lignes_de_texte(x + 110, y + 48, contenu, taille=11, couleur="encre")
+        d.fleche(264, y + 54, 346, y + 54, teinte="attenue")
+        d.fleche(574, y + 54, 656, y + 54, teinte="bon")
+    d.texte(460, 416, "Une consigne se contourne, une borne se teste : c'est toute la différence.",
+            taille=12, gras=True, couleur="encre2")
+    return d
+
+
 FIGURES = {
     "famille-ia.svg": famille_ia,
     "plongements-geometrie.svg": plongements_geometrie,
@@ -1146,6 +1362,12 @@ FIGURES = {
     "trois-temps-entrainement.svg": trois_temps_entrainement,
     "memoire-modeles-locaux.svg": memoire_modeles_locaux,
     "frise-agentique.svg": frise_agentique,
+    "jalons-agent-outille.svg": jalons_agent_outille,
+    "pile-mcp-a2a.svg": pile_mcp_a2a,
+    "trace-react.svg": trace_react,
+    "agent-bdi.svg": agent_bdi,
+    "trois-erreurs.svg": trois_erreurs,
+    "boucle-renforcement.svg": boucle_renforcement,
     "anatomie-llm.svg": anatomie_llm,
     "familles-modeles.svg": familles_modeles,
     "anatomie-prompt.svg": anatomie_prompt,

@@ -79,6 +79,13 @@ blocs:
               fournisseur parle de « planification hiérarchique » ou de « négociation entre agents », il
               reprend des termes qui ont quarante ans et un sens précis.
 
+              Trois objectifs, pour savoir ce qui est acquis à la fin de cette séance. Un : situer dans le
+              temps les cinq idées dont votre agent est fait, et nommer celle qui vient de quel âge. Deux :
+              définir sans hésiter les termes que l'offre d'emploi et l'appel d'offres emploient sans les
+              définir, MCP, A2A, appel d'outils, SDK d'agents, humain dans la boucle. Trois : reconnaître
+              les trois erreurs que l'histoire répète, et citer la borne concrète qui protège votre projet
+              de chacune.
+
               Lisez cette frise comme la carte du reste du parcours : chaque âge a légué une pièce que vous
               allez manipuler, de la boucle d'exécution jusqu'aux protocoles d'interopérabilité.
             figures:
@@ -94,8 +101,8 @@ blocs:
               vieilli : l'humain attribue spontanément une intention à une machine qui parle. Vous le
               reverrez quand vos utilisateurs prêteront un jugement à votre agent.
 
-              SHRDLU, de Terry Winograd en 1970, manipule des cubes dans un monde simulé et répond à des
-              ordres composés. C'est le premier système qui raisonne sur un état, planifie une suite
+              SHRDLU, écrit par Terry Winograd au MIT entre 1968 et 1970 et décrit dans son rapport de
+              février 1971, manipule des cubes dans un monde simulé et répond à des ordres composés. C'est le premier système qui raisonne sur un état, planifie une suite
               d'actions et dit ce qu'il a fait. Il fonctionne admirablement, dans un monde de quelques
               objets, et ne survit pas au passage à un monde réel. Première leçon durable : une
               démonstration impeccable dans un périmètre choisi ne prouve rien sur le périmètre d'à côté.
@@ -116,7 +123,7 @@ blocs:
                 entetes: [Invention, Date, Ce qui en reste aujourd'hui]
                 lignes:
                   - [ELIZA et l'illusion de compréhension, 1966, La vigilance sur l'intention prêtée à la machine]
-                  - [SHRDLU et la planification sur un état, 1970, La notion d'état du monde et de suite d'actions]
+                  - [SHRDLU et la planification sur un état, 1968 à 1971, La notion d'état du monde et de suite d'actions]
                   - [MYCIN et les règles expertes, Années 1970, "Les règles métier en dur, qui restent la bonne réponse"]
                   - [Le facteur de certitude de MYCIN, Années 1970, L'idée de mesurer la confiance d'une décision]
                   - [L'effondrement des bases de règles, Fin des années 1980, La méfiance envers les consignes qui enflent]
@@ -154,8 +161,11 @@ blocs:
                   - [Croyances de l'agent, État et mémoire de l'agent, Séance 8]
                   - [Intention engagée, Tâche en cours et idempotence, Séance 8]
                   - [Architecture de subsomption, Agent réactif contre agent planificateur, Séance 6]
-                  - [KQML et FIPA-ACL, Protocole A2A et cartes de capacités, Séance 13]
-                  - [Système multi-agents, Orchestrateur et exécutants, Séance 13]
+                  - [KQML et FIPA-ACL, Protocole A2A et cartes de capacités, Séance 14]
+                  - [Système multi-agents, Orchestrateur et exécutants, Séance 14]
+            figures:
+              - nom: agent-bdi.svg
+                legende: "Croyances, désirs, intentions : la distinction que beaucoup d'agents actuels ont perdue"
           - titre: 2006 à 2016, l'apprentissage reprend la main
             texte: >-
               Le symbolique cède la place à l'appris. En 2012, le réseau convolutif AlexNet gagne le
@@ -171,15 +181,18 @@ blocs:
               exploitation, fonction de valeur, signal de récompense.
 
               Ils installent aussi un piège célèbre, le détournement de la récompense : un agent optimise
-              exactement la mesure qu'on lui donne, pas l'intention derrière. Des agents de course de
-              bateaux apprennent à tourner en rond pour collecter des bonus plutôt que de finir la course.
+              exactement la mesure qu'on lui donne, pas l'intention derrière. Un agent de course de bateaux apprend à tourner en rond dans un lagon pour refaire tomber
+              trois cibles plutôt que de finir la course, et dépasse de 20 % le score humain moyen.
               Vous retrouverez ce piège dès que vous évaluerez un agent sur une métrique unique, par
               exemple le nombre de relances produites.
+            figures:
+              - nom: boucle-renforcement.svg
+                legende: "La boucle état, politique, action, récompense, et le piège qu'elle a légué"
           - titre: 2017 à 2021, le transformeur et le prompting
             texte: >-
               En juin 2017, l'article qui introduit le transformeur montre qu'un mécanisme d'attention
               suffit, sans récurrence. L'architecture se parallélise, donc elle passe à l'échelle, et la
-              taille des modèles explose. GPT-2 en 2019, puis GPT-3 en juin 2020, rendent visible un
+              taille des modèles explose. GPT-2 en 2019, puis l'article GPT-3 de mai 2020, rendent visible un
               phénomène inattendu : un modèle assez grand exécute une tâche décrite en quelques exemples
               dans son contexte, sans réentraînement. C'est la naissance du prompting comme interface de
               programmation.
@@ -192,41 +205,154 @@ blocs:
               À ce stade, le modèle parle bien mais n'agit pas : il ne consulte rien, ne calcule rien de
               fiable et ne sait pas ce qu'il ignore. Tout l'enjeu de la décennie suivante est de brancher
               ce générateur de texte sur le monde réel, sans lui donner les clés de la maison.
+            figures:
+              - nom: architecture-transformeur.svg
+                legende: "L'architecture de 2017, celle de tous les modèles que vous emploierez"
           - titre: 2022 à aujourd'hui, l'agent outillé
             texte: >-
-              Deux articles de 2022 ouvrent la voie. Le premier montre qu'inviter le modèle à détailler son
-              raisonnement améliore nettement ses réponses sur les problèmes à étapes. Le second, ReAct,
-              entrelace ce raisonnement avec des actions : le modèle alterne une pensée, un appel d'outil,
-              une observation. C'est, littéralement, la boucle que vous écrirez en séance 5.
+              Deux articles de 2022 ouvrent la voie. « Chain-of-Thought Prompting
+              Elicits Reasoning in Large Language Models », de Jason Wei et ses coauteurs chez Google, déposé
+              le 28 janvier 2022, montre qu'ajouter au prompt quelques exemples où le raisonnement est écrit
+              étape par étape améliore nettement les réponses aux problèmes à étapes. Le second, ReAct,
+              entrelace ce raisonnement avec des actions.
 
-              En 2023, l'écosystème s'emballe. Toolformer montre qu'un modèle peut apprendre quand appeler
-              une interface. AutoGPT, au printemps, fait rêver avec des agents autonomes qui poursuivent un
-              but sans supervision, et déçoit dans les mêmes semaines : boucles infinies, coûts
-              imprévisibles, résultats non reproductibles. L'été 2023 apporte la réponse industrielle avec
-              l'appel de fonctions intégré aux API des fournisseurs : le modèle ne devine plus un format,
-              il reçoit des schémas et renvoie des arguments structurés.
+              ReAct mérite d'être lu en entier. Son titre complet est « ReAct : Synergizing Reasoning and
+              Acting in Language Models », il est signé Shunyu Yao, de l'université de Princeton, avec six
+              coauteurs dont cinq de Google Research, il a été déposé le 6 octobre 2022 et sa version finale
+              est celle de la conférence ICLR 2023. L'idée est d'alterner dans une même trace une pensée,
+              une action et une observation : le modèle écrit ce qu'il cherche, appelle un outil, lit le
+              résultat, puis recommence. Les auteurs branchent cet enchaînement sur l'API de Wikipédia pour
+              les questions de recherche de faits, et c'est ainsi, écrivent ils, que ReAct surmonte les
+              hallucinations et la propagation d'erreur du raisonnement en chaîne ; leur analyse des échecs
+              sur le jeu de questions HotpotQA attribue une hallucination à 56 % des échecs du raisonnement
+              en chaîne, contre 0 % pour ReAct. Sur les environnements d'action ALFWorld et WebShop, le
+              résumé annonce 34 points et 10 points de taux de réussite absolus gagnés sur des méthodes
+              d'imitation et d'apprentissage par renforcement, avec seulement un ou deux exemples dans le
+              contexte, là où ces méthodes avaient été entraînées sur des milliers de tâches : 71 % de
+              réussite contre 37 % pour la meilleure méthode entraînée sur ALFWorld, 40 % contre 29 % sur
+              WebShop. Lisez la figure 1, qui met côte à côte quatre façons de prompter sur une même
+              question, la standard, le raisonnement en chaîne, l'action seule et ReAct : c'est,
+              littéralement, la boucle que vous écrirez en séance 5.
 
-              Depuis 2024, le mouvement est à la normalisation plutôt qu'à la prouesse. Le protocole MCP,
-              publié fin 2024, standardise la façon dont un agent découvre et appelle des outils, comme un
-              pilote standardise l'accès à un périphérique. Le protocole A2A, en 2025, fait le même travail
-              pour la délégation entre agents. En parallèle, les sujets qui occupent les équipes sérieuses
-              ne sont plus les démonstrations mais l'évaluation, l'observabilité, le coût par exécution et
-              la place de la validation humaine, c'est à dire le contenu des séances 13 à 17 de ce
-              parcours.
+              En 2023, l'écosystème s'emballe. Toolformer, de Timo Schick et ses coauteurs chez Meta AI,
+              déposé le 9 février 2023, montre qu'un modèle de 6,7 milliards de paramètres peut apprendre
+              seul quand appeler une calculatrice, un moteur de recherche, un traducteur ou un calendrier,
+              et avec quels arguments. AutoGPT, au printemps, fait rêver avec des agents autonomes qui
+              poursuivent un but sans supervision, et déçoit dans les mêmes semaines : boucles infinies,
+              coûts imprévisibles, résultats non reproductibles. Le 13 juin 2023, OpenAI publie l'appel de
+              fonctions dans son API : le modèle ne devine plus un format, il reçoit des schémas et renvoie
+              des arguments structurés. C'est la bascule de l'artisanat du prompt vers le contrat d'outil, et c'est ce contrat que
+              vous écrirez en séance 5.
+
+              Depuis fin 2024, le mouvement est à la normalisation plutôt qu'à la prouesse, et il passe par
+              deux protocoles. Anthropic publie MCP le 25 novembre 2024 ; OpenAI annonce s'y rallier le 26 mars 2025, Google
+              le 9 avril 2025, ce qui règle en moins de cinq mois une guerre de connecteurs que l'on pouvait
+              croire partie pour durer. Google lance A2A le 9 avril 2025, et la Linux Foundation annonce le 23 juin 2025 la création
+              du projet Agent2Agent, protocole ouvert créé par Google et désormais placé sous sa
+              gouvernance. Les spécifications et les trousses de développement des deux protocoles sont
+              publiques, ce qui est la meilleure nouvelle de ces deux années pour qui construit : vous
+              apprenez une interface, pas le catalogue d'un fournisseur.
+
+              La même période installe les outils de fabrication. Le 11 mars 2025, OpenAI publie son
+              Agents SDK et son API Responses, avec recherche web, recherche de fichiers et usage de
+              l'ordinateur comme outils intégrés ; LangGraph, CrewAI, PydanticAI et le SDK GenAI de Google
+              occupent le même terrain, chacun avec son parti pris, et vous réécrirez le même agent avec
+              chacun d'eux en séances 10 à 12 pour choisir sur des mesures et non sur une préférence. En
+              parallèle, les sujets qui occupent les équipes sérieuses ne sont plus les démonstrations mais
+              l'évaluation, l'observabilité, le coût par exécution et la place de la validation humaine, c'est à dire le contenu des séances 15 à 17 de ce parcours.
 
               Le cycle est lisible : une idée ancienne rencontre une capacité nouvelle, l'enthousiasme
               dépasse les résultats, puis le métier s'organise. Vous arrivez au moment où il s'organise, et
               c'est le bon moment pour apprendre à construire sérieusement.
             tableaux:
               - titre: Les jalons de l'agent outillé
-                entetes: [Jalon, Période, Ce qu'il change pour celui qui construit]
+                entetes: [Jalon, Date, Ce qu'il change pour celui qui construit]
                 lignes:
-                  - [Raisonnement explicité par le prompt, 2022, Les problèmes à étapes deviennent traitables]
-                  - [ReAct, 2022, "La boucle pensée, action, observation est formalisée"]
-                  - [Vague des agents autonomes, 2023, Démonstration de la puissance et des dérives sans borne]
-                  - [Appel de fonctions dans les API, 2023, Les arguments deviennent structurés et validables]
-                  - [Protocole MCP, 2024, Les outils se découvrent au lieu d'être codés en dur]
-                  - [Protocole A2A, 2025, La délégation entre agents devient interopérable]
+                  - ["Raisonnement explicité dans le prompt", 28 janvier 2022, Les problèmes à étapes deviennent traitables]
+                  - [ReAct, 6 octobre 2022, "La boucle pensée, action, observation est formalisée"]
+                  - [Toolformer, 9 février 2023, "Le modèle apprend quand appeler un outil, et avec quels arguments"]
+                  - [AutoGPT, printemps 2023, Démonstration de la puissance et des dérives sans borne]
+                  - ["Appel de fonctions dans l'API OpenAI", 13 juin 2023, Les arguments deviennent structurés et validables]
+                  - [Protocole MCP publié par Anthropic, 25 novembre 2024, Les outils se découvrent au lieu d'être codés en dur]
+                  - ["Ralliement d'OpenAI puis de Google à MCP", mars et avril 2025, Un seul protocole d'outils à apprendre]
+                  - ["Agents SDK et API Responses d'OpenAI", 11 mars 2025, "La boucle, les outils intégrés et les traces sont fournis"]
+                  - [Protocole A2A lancé par Google, 9 avril 2025, La délégation entre agents devient interopérable]
+                  - ["A2A confié à la Linux Foundation", 23 juin 2025, La gouvernance du protocole cesse d'être celle d'un éditeur]
+            figures:
+              - nom: jalons-agent-outille.svg
+                legende: Quatre années, du raisonnement écrit dans le prompt aux protocoles publics
+          - titre: Les mots de 2026, et ce qu'ils désignent vraiment
+            texte: >-
+              Le vocabulaire de l'agentique change vite, et beaucoup de textes l'emploient sans le définir.
+              Voici les cinq termes que vous rencontrerez dans la première offre d'emploi ou le premier
+              appel d'offres venu. Chacun est présenté de la même façon : son nom complet, à quoi il sert,
+              le rôle qu'il tient dans une architecture, qui le publie, et la séance où vous le pratiquerez.
+
+              MCP, pour Model Context Protocol, est présenté par sa documentation officielle comme « un
+              standard libre pour connecter les applications d'IA à des systèmes externes ». Il sert à
+              brancher un agent sur des outils et des données sans écrire un connecteur par logiciel : cinq
+              assistants et vingt logiciels demandaient cent intégrations, le protocole ramène le problème
+              à vingt-cinq. Son rôle dans l'architecture est celui d'un port standard, comme l'USB pour les
+              périphériques, avec trois participants que la spécification nomme : l'hôte, qui est
+              l'application d'IA, le client, qui tient une connexion, et le serveur, qui expose les
+              capacités d'un système. Un serveur MCP offre trois primitives : des outils, qui sont des
+              fonctions exécutables, des ressources, qui sont des données de contexte, et des prompts, qui
+              sont des gabarits réutilisables ; les échanges sont en JSON-RPC 2.0, par entrée et sortie
+              standard en local ou en HTTP continu à distance. Vous publierez vos propres outils en MCP en
+              séance 13, et vous retiendrez dès maintenant qu'un serveur MCP est du code tiers qui tourne
+              chez vous, donc un sujet de sécurité avant d'être un sujet de confort.
+
+              A2A, pour Agent2Agent, se présente comme « un protocole ouvert permettant la communication et
+              l'interopérabilité entre applications agentiques opaques ». Le mot opaque est le cœur du
+              sujet : deux agents coopèrent sans rien savoir du modèle, du framework ni du code de l'autre.
+              Son rôle est la délégation entre agents, là où MCP sert l'accès aux outils, d'où la formule
+              que retiennent la plupart des équipes : MCP en bas, A2A en haut. Chaque agent y publie une
+              Agent Card, un document JSON que la documentation compare à une carte de visite, portant son
+              identité, l'adresse de son service, ses capacités, ses exigences d'authentification et ses
+              compétences ; les échanges se font en HTTP et JSON-RPC 2.0 autour de quatre notions, la tâche,
+              qui a un cycle de vie, le message, qui est un tour de parole, la partie, qui porte le contenu,
+              et l'artefact, qui est une production de l'agent. Vous découperez un système multi-agents en
+              séance 14, et vous en mesurerez le surcoût, parce qu'un multi-agents consomme beaucoup plus
+              de jetons qu'un agent seul.
+
+              L'appel d'outils, que les fournisseurs appellent aussi appel de fonctions, est le mécanisme
+              par lequel le modèle ne répond pas du texte libre mais demande l'exécution d'une fonction avec
+              des arguments conformes à un schéma. Il sert à rendre vérifiable ce que le modèle décide : un
+              argument hors schéma est refusé par votre code avant toute conséquence, et non interprété au
+              mieux. Son rôle est la frontière entre la proposition, qui vient du modèle, et l'exécution,
+              qui reste à votre programme. Il a été publié dans l'API d'OpenAI le 13 juin 2023 et tous les
+              fournisseurs en offrent aujourd'hui une forme, ce qui en fait la brique la plus stable de
+              toute la pile. C'est l'objet de la séance 5, et c'est le seul mécanisme de cette liste
+              dont vous ne pourrez pas vous passer.
+
+              Un SDK d'agents est une bibliothèque qui vous fournit la boucle, l'appel d'outils, l'état et
+              les traces, au lieu de vous laisser les écrire. Il sert à ne pas réécrire la plomberie à
+              chaque projet, et son coût est une dépendance de plus et une part de magie que vous ne
+              contrôlez plus. Son rôle est celui d'un cadre d'exécution : vous décrivez des outils et des
+              étapes, il orchestre les tours et la reprise. Les familles que ce parcours traite sont
+              l'Agents SDK d'OpenAI, publié le 11 mars 2025, LangGraph, CrewAI, PydanticAI et le SDK GenAI
+              de Google. La règle de ce parcours est de les aborder après avoir écrit la boucle à la main,
+              en séances 5 à 9, pour que vous sachiez ce qu'ils font à votre place.
+
+              L'humain dans la boucle désigne le point d'arrêt obligatoire où une personne autorise une
+              action avant qu'elle n'ait d'effet. Il sert à rendre une erreur du modèle réversible, ce
+              qu'aucun prompt ne garantit. Son rôle est une barrière dans votre code, pas une consigne dans
+              une instruction : l'action irréversible est inaccessible à l'agent, il ne peut que la
+              proposer. C'est la réponse directe à la déception de 2023, et c'est ce qui distingue un agent
+              exploitable d'une démonstration. Votre agent de recouvrement, le fil rouge de ce parcours,
+              proposera des relances sans jamais en envoyer une seule de lui même.
+            tableaux:
+              - titre: Cinq termes, et la séance où vous les pratiquerez
+                entetes: [Terme, À quoi il sert, Qui le publie, Séance]
+                lignes:
+                  - ["MCP, Model Context Protocol", "Brancher un agent sur des outils et des données", "Anthropic, spécification publique", 13]
+                  - ["A2A, Agent2Agent", Faire coopérer des agents opaques entre eux, "Google, puis Linux Foundation", 14]
+                  - ["Appel d'outils (appel de fonctions)", Obtenir des arguments conformes à un schéma, Tous les fournisseurs de modèles, 5]
+                  - [SDK d'agents, "Fournir la boucle, l'état et les traces", "OpenAI, LangChain, CrewAI, Pydantic, Google", 10 à 12]
+                  - [Humain dans la boucle, Rendre une erreur du modèle réversible, "Votre code, et personne d'autre", 15]
+            figures:
+              - nom: pile-mcp-a2a.svg
+                legende: "MCP sert l'accès aux outils, A2A la délégation entre agents"
           - titre: Les trois erreurs que l'histoire répète
             texte: >-
               La première est l'autonomie sans borne. Elle apparaît à chaque âge : un système lâché sans
@@ -251,6 +377,9 @@ blocs:
                   - [Autonomie sans borne, Agents de recherche des années 1990, Boucle d'agent sans plafond, Plafond d'étapes et budget vérifiés avant l'appel]
                   - [Démonstration sans évaluation, SHRDLU dans son monde de cubes, Vidéo d'agent impressionnante, Jeu de cas et critères d'acceptation]
                   - [Connaissance écrite à la main, Base de dix mille règles expertes, Prompt de quatre pages, Règles métier en code et prompt court]
+            figures:
+              - nom: trois-erreurs.svg
+                legende: "La même erreur, hier, aujourd'hui, et la borne qui l'arrête"
           - titre: Votre projet final cette semaine
             texte: >-
               Chaque séance ajoute une pièce au même projet, celui que vous rendrez en séance 18. Cette
@@ -267,9 +396,110 @@ blocs:
               Ce fichier n'est pas un exercice de style. En séance 18, le correcteur le lira avant votre
               code, et vous y reviendrez vous même à chaque séance pour y inscrire la décision du jour.
               C'est votre journal de bord technique.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : la boucle percevoir, décider, agir, observer vient des architectures d'agents des années
+              1980, pas des modèles de langage. Deux : ce qui est neuf depuis 2022 est qu'un modèle
+              généraliste choisit l'étape suivante en langue naturelle, ce qui remplace des milliers de
+              règles écrites à la main. Trois : ELIZA a montré en 1966 que l'humain prête une intention à
+              toute machine qui parle, et vos utilisateurs le feront avec votre agent. Quatre : SHRDLU a
+              montré qu'une démonstration impeccable dans un périmètre choisi ne prouve rien sur le
+              périmètre d'à côté. Cinq : les systèmes experts se sont effondrés sous le poids de leurs
+              règles écrites à la main, et un prompt qui enfle reproduit exactement ce mécanisme.
+
+              Six : la définition de Wooldridge et Jennings, en 1995, tient encore en cinq qualités, situé,
+              autonome, réactif, proactif et social, et elle suffit à trancher si ce que vous construisez
+              mérite le nom d'agent. Sept : l'apprentissage par renforcement a légué le vocabulaire de
+              l'agent et son piège le plus durable, le détournement de la récompense. Huit : ReAct, en
+              octobre 2022, a formalisé l'alternance pensée, action, observation, et c'est la boucle du
+              parcours. Neuf : l'appel de fonctions de juin 2023, puis MCP en novembre 2024 et A2A en avril
+              2025, ont transformé l'artisanat du prompt en interfaces publiques et stables. Dix : les
+              trois erreurs que l'histoire répète sont l'autonomie sans borne, la démonstration sans
+              évaluation et la connaissance écrite à la main, et leurs trois antidotes sont des bornes dans
+              le code, un jeu d'évaluation et des règles métier en code.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Retenez cinq dates, pas quarante. 1966 pour ELIZA et l'illusion de compréhension, 1995 pour
+              la définition de l'agent, 2017 pour le transformeur, 2022 pour ReAct, 2024 pour MCP. Toutes
+              les autres se raccrochent à l'une de ces cinq, et un jalon qu'on raccroche se retient mieux
+              qu'un jalon qu'on récite.
+
+              Associez chaque âge à une pièce de votre code, c'est le fil de toute la séance. Les
+              programmes symboliques donnent les règles métier en dur. Les agents logiciels donnent la
+              boucle, l'état et les protocoles. L'apprentissage par renforcement donne la mesure et son
+              piège. Le transformeur donne le modèle. L'agent outillé donne le contrat d'outil. Si vous
+              savez réciter ces cinq correspondances, vous avez la séance.
+
+              Fabriquez votre propre trace ReAct à la main, sur une feuille, pour une question de votre
+              métier : pensée, action, observation, trois fois, puis la réponse. Cinq minutes de papier
+              ancrent la boucle mieux qu'une heure de lecture, et vous reconnaîtrez cette forme dans la
+              documentation de n'importe quel outil agentique.
+
+              Expliquez à quelqu'un, à voix haute, pourquoi les systèmes experts se sont effondrés, puis
+              pourquoi un prompt de quatre pages court le même risque. Ce qu'on explique sans notes est
+              acquis ; ce qu'on relit en hochant la tête ne l'est pas. Et cette explication vous servira
+              telle quelle en réunion.
+
+              Tenez votre fichier decisions.md à partir d'aujourd'hui, une ligne par séance. C'est ce
+              fichier que le correcteur lira pour comprendre votre raisonnement, et c'est lui qui vous
+              rappellera pourquoi vous avez tranché comme vous l'avez fait, ce qu'aucune relecture de code
+              ne vous rendra.
+            tableaux:
+              - titre: Les cinq âges, et la pièce que chacun a léguée à votre code
+                entetes: [Âge, Dates, Pièce léguée, Où vous l'utiliserez]
+                lignes:
+                  - [Programmes symboliques, 1966 à 1985, Règles métier en dur et mesure de confiance, Séances 5 et 15]
+                  - [Agents logiciels, 1986 à 2005, "Boucle, état, protocoles d'échange", Séances 5 à 8 et 14]
+                  - [Apprentissage par renforcement, 2006 à 2016, "Vocabulaire de la mesure, et son détournement", Séance 15]
+                  - [Transformeur et prompting, 2017 à 2021, Le modèle lui-même et son contexte, Séances 2 et 3]
+                  - [Agent outillé, 2022 à aujourd'hui, "Contrat d'outil, protocoles, validation humaine", Séances 5 à 14]
+            figures:
+              - nom: trace-react.svg
+                legende: "Une trace ReAct sur le fil rouge : trois tours, puis la main rendue à l'humain"
+          - titre: Sources de la séance
+            texte: >-
+              Voici les sources des affirmations datées de cette séance. L'usage de ce parcours est constant
+              : ce qui est daté ou chiffré renvoie à l'article, à l'annonce ou à la spécification qui le
+              porte, et vous pouvez tout vérifier vous-même. Les adresses sont celles des pages officielles,
+              sauf la dernière ligne, un article de presse spécialisée qui rapporte l'annonce d'OpenAI de
+              mars 2025. Les travaux et annonces nommés dans la séance sans figurer ici, Brooks, Bratman,
+              Rao et Georgeff, KQML, FIPA-ACL, AlexNet, GPT-2, ChatGPT, le ralliement de Google et le
+              lancement d'A2A, se retrouvent par leur titre exact ou sur le site de leur éditeur : ce
+              tableau ne porte que les adresses ouvertes une à une.
+
+              Deux conseils de lecture. Pour un article de recherche, lisez le titre, le résumé, la
+              première figure et la section d'expériences, dans cet ordre, et laissez le reste pour une
+              seconde lecture. Pour une annonce d'éditeur, cherchez la date et la liste exacte de ce qui est publié, et
+              méfiez-vous du reste, qui relève de la communication.
+            tableaux:
+              - titre: Les articles et annonces cités, dans l'ordre de la séance
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Weizenbaum, ELIZA, Communications of the ACM", 1966, "https://doi.org/10.1145/365153.365168"]
+                  - ["Winograd, SHRDLU, rapport MIT AI TR-235", 1971, "https://dspace.mit.edu/handle/1721.1/7095"]
+                  - ["Wooldridge et Jennings, Intelligent Agents, Theory and Practice", 1995, "https://doi.org/10.1017/S0269888900008122"]
+                  - ["Mnih et al., Playing Atari with Deep Reinforcement Learning", 2013, "https://arxiv.org/abs/1312.5602"]
+                  - ["Silver et al., AlphaGo, Nature 529", 2016, "https://doi.org/10.1038/nature16961"]
+                  - ["OpenAI, Faulty Reward Functions in the Wild (bateau de CoastRunners)", 2016, "https://openai.com/index/faulty-reward-functions/"]
+                  - ["Vaswani et al., Attention Is All You Need", 2017, "https://arxiv.org/abs/1706.03762"]
+                  - ["Brown et al., Language Models are Few-Shot Learners (GPT-3)", 2020, "https://arxiv.org/abs/2005.14165"]
+                  - ["Ouyang et al., Training language models to follow instructions (InstructGPT)", 2022, "https://arxiv.org/abs/2203.02155"]
+                  - ["Wei et al., Chain-of-Thought Prompting", 2022, "https://arxiv.org/abs/2201.11903"]
+                  - ["Yao et al., ReAct, Synergizing Reasoning and Acting in Language Models", 2022, "https://arxiv.org/abs/2210.03629"]
+                  - ["Schick et al., Toolformer", 2023, "https://arxiv.org/abs/2302.04761"]
+                  - [Dépôt AutoGPT, 2023, "https://github.com/Significant-Gravitas/AutoGPT"]
+                  - ["OpenAI, Function calling and other API updates", 2023, "https://openai.com/index/function-calling-and-other-api-updates/"]
+                  - ["Anthropic, Introducing the Model Context Protocol", 2024, "https://www.anthropic.com/news/model-context-protocol"]
+                  - [Spécification et documentation MCP, 2026, "https://modelcontextprotocol.io"]
+                  - ["OpenAI, New tools for building agents (Agents SDK)", 2025, "https://openai.com/index/new-tools-for-building-agents/"]
+                  - [Documentation du protocole A2A, 2026, "https://a2a-protocol.org/latest/"]
+                  - ["Linux Foundation, lancement du projet A2A", 23 juin 2025, "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents"]
+                  - ["TechCrunch, le ralliement d'OpenAI à MCP", 26 mars 2025, "https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Commencez par la frise de la séance et replacez y, de mémoire, cinq
-          jalons sur les onze cités dans le cours, puis vérifiez. Lisez ensuite deux sources primaires
+          jalons parmi ceux cités dans le cours, puis vérifiez. Lisez ensuite deux sources primaires
           courtes, l'article de 1995 de Wooldridge et Jennings sur la définition d'un agent, et l'article
           ReAct de 2022 ; relevez dans chacun la définition de l'autonomie et comparez les en trois lignes.
 
@@ -283,8 +513,9 @@ blocs:
           Défi : trouvez dans la documentation d'un outil agentique actuel, au choix, un terme hérité des
           années 1990, et citez sa définition d'origine à côté de son usage actuel.
 
-          Indices : la définition d'un agent par Wooldridge et Jennings tient en quatre adjectifs ;
-          l'article ReAct contient une figure d'une seule trace, lisez la ligne par ligne.
+          Indices : la définition d'un agent par Wooldridge et Jennings tient en cinq qualités ; la
+          figure 1 de l'article ReAct met quatre façons de prompter côte à côte sur une même question,
+          lisez la colonne ReAct ligne par ligne.
         livrable: >-
           Étape 1 : fichier decisions.md ouvert avec ses trois paragraphes, une page d'analyse d'un échec
           historique et sa borne correspondante dans votre projet.

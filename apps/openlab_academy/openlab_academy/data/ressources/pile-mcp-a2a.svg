@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="MCP en bas, A2A en haut">
+<title>MCP en bas, A2A en haut</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="430" fill="var(--surface)"/>
+<text x="450" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Deux protocoles, deux questions : accéder aux outils, et se parler entre agents.</text>
+<text x="450" y="60" text-anchor="middle" font-size="12" fill="var(--encre2)">Un agent utilise MCP pour ses propres outils ; il utilise A2A pour déléguer à un autre agent.</text>
+<rect x="60" y="84" width="780" height="70" rx="8" class="b-s2" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s2)">A2A : déléguer une tâche à un agent dont on ignore le code</text>
+<text x="450" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">Agent Card (identité, point d&#x27;entrée, compétences) · tâche · message · partie · artefact</text>
+<rect x="130" y="176" width="200" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="230" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Votre agent</text>
+<text x="230" y="224" text-anchor="middle" font-size="11" fill="var(--encre2)">recouvrement</text>
+<path d="M 230 176 L 230 156" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="570" y="176" width="200" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="670" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Agent partenaire</text>
+<text x="670" y="224" text-anchor="middle" font-size="11" fill="var(--encre2)">facturation</text>
+<path d="M 670 176 L 670 156" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<path d="M 330 211 L 570 211" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<text x="450" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="var(--s2)">A2A</text>
+<rect x="60" y="268" width="780" height="60" rx="8" class="b-s3" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="292" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s3)">MCP : découvrir et appeler les outils d&#x27;un système</text>
+<text x="450" y="312" text-anchor="middle" font-size="11" fill="var(--encre2)">hôte, client, serveur · outils · ressources · prompts · JSON-RPC 2.0 en entrée standard ou en HTTP</text>
+<rect x="110" y="344" width="200" height="56" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="210" y="366" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Serveur MCP</text>
+<text x="210" y="386" text-anchor="middle" font-size="11" fill="var(--encre2)">votre ERP</text>
+<path d="M 210 344 L 210 330" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<rect x="360" y="344" width="200" height="56" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="460" y="366" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Serveur MCP</text>
+<text x="460" y="386" text-anchor="middle" font-size="11" fill="var(--encre2)">vos fichiers</text>
+<path d="M 460 344 L 460 330" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<rect x="610" y="344" width="200" height="56" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="710" y="366" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Serveur MCP</text>
+<text x="710" y="386" text-anchor="middle" font-size="11" fill="var(--encre2)">votre base SQL</text>
+<path d="M 710 344 L 710 330" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<text x="450" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="var(--critique)">Un serveur MCP est du code tiers qui tourne chez vous : moindre privilège, et journal des appels.</text>
+</svg>
