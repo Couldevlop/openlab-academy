@@ -18,6 +18,24 @@ DEBUT=$(date +%s)
 cd "$BENCH/sites" || exit 1
 touch "$RESULTATS"
 
+# `docker exec` tue son client, pas le processus qu'il a lance dans le conteneur. Une reprise
+# lancee apres un arret se retrouvait donc a tourner EN PARALLELE de la boucle precedente, restee
+# vivante : meme base, deux suites a la fois, d'ou des attentes de verrou, un module execute deux
+# fois et une ligne de resultat ecrite par-dessus l'autre. Le verrou ci-dessous rend ce cas
+# impossible, et il se nettoie tout seul si le processus qui le detenait n'existe plus.
+VERROU=/tmp/paquets.verrou
+if [ -f "$VERROU" ]; then
+  ancien_pid=$(cat "$VERROU" 2>/dev/null)
+  if [ -n "$ancien_pid" ] && kill -0 "$ancien_pid" 2>/dev/null; then
+    echo "REFUS : une boucle tourne deja dans le conteneur (pid $ancien_pid)."
+    echo "        l'arreter avec : kill $ancien_pid    puis relancer avec REPRENDRE=1"
+    exit 2
+  fi
+  echo "verrou perime (pid $ancien_pid disparu), repris"
+fi
+echo $$ > "$VERROU"
+trap 'rm -f "$VERROU"' EXIT
+
 MODULES=$(ls "$BENCH/apps/openlab_academy/openlab_academy/tests/"test_*.py \
   | sed 's#.*/##; s#\.py$##' | sort)
 
