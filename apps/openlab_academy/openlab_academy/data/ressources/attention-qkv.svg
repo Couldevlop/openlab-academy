@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" role="img" aria-label="Dans une tête d&#x27;attention : requête, clé, valeur">
+<title>Dans une tête d&#x27;attention : requête, clé, valeur</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="480" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Chaque jeton pose une question, compare, puis récupère.</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Trois projections des mêmes vecteurs, et une règle : on ne regarde jamais vers la droite.</text>
+<rect x="40" y="86" width="260" height="84" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="170" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Requête</text>
+<text x="170" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">ce que ce jeton cherche</text>
+<text x="170" y="151" text-anchor="middle" font-size="11" fill="var(--encre2)">« à qui renvoie il ? »</text>
+<path d="M 302 128 L 376 128" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="340" y="86" width="260" height="84" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="470" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Clé</text>
+<text x="470" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">ce que chaque autre jeton</text>
+<text x="470" y="151" text-anchor="middle" font-size="11" fill="var(--encre2)">propose comme réponse</text>
+<path d="M 602 128 L 676 128" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="640" y="86" width="260" height="84" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="770" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Valeur</text>
+<text x="770" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;information effectivement</text>
+<text x="770" y="151" text-anchor="middle" font-size="11" fill="var(--encre2)">récupérée, une fois pondérée</text>
+<text x="470" y="196" text-anchor="middle" font-size="11.5" fill="var(--encre2)">score = requête · clé, normalisé ; la valeur est reprise à hauteur de ce score</text>
+<rect x="40" y="216" width="400" height="120" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="240" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le masque causal</text>
+<text x="240" y="264" text-anchor="middle" font-size="11" fill="var(--encre2)">un jeton ne voit que ce qui le précède,</text>
+<text x="240" y="279" text-anchor="middle" font-size="11" fill="var(--encre2)">sinon prédire le mot suivant serait</text>
+<text x="240" y="294" text-anchor="middle" font-size="11" fill="var(--encre2)">le recopier : c&#x27;est ce masque qui rend</text>
+<text x="240" y="309" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;entraînement honnête</text>
+<rect x="500" y="216" width="400" height="120" rx="8" class="b-s1" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="700" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">Plusieurs têtes en parallèle</text>
+<text x="700" y="264" text-anchor="middle" font-size="11" fill="var(--encre2)">chacune apprend un type de lien :</text>
+<text x="700" y="279" text-anchor="middle" font-size="11" fill="var(--encre2)">accord grammatical, référence d&#x27;un</text>
+<text x="700" y="294" text-anchor="middle" font-size="11" fill="var(--encre2)">pronom, thème de la phrase ;</text>
+<text x="700" y="309" text-anchor="middle" font-size="11" fill="var(--encre2)">leurs sorties sont concaténées</text>
+<rect x="40" y="356" width="860" height="66" rx="8" class="b-s2" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">Ce qui a changé depuis 2017, et qui est public</text>
+<text x="470" y="402" text-anchor="middle" font-size="11" fill="var(--encre2)">RoPE pour la position (2021), FlashAttention pour la vitesse sans approximation (2022), GQA pour le partage des têtes de clés (2023), mélange d&#x27;experts (2024)</text>
+<text x="470" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Le bloc de 2017 n&#x27;a pas bougé : ce sont ses pièces qui ont fait l&#x27;objet de propositions neuves.</text>
+</svg>

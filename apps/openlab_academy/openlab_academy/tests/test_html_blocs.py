@@ -90,6 +90,11 @@ class TestVersBlocs(unittest.TestCase):
         rendu = html_blocs.vers_blocs('<p><a href="https://arxiv.org/abs/2210.03629">ReAct</a></p>')
         self.assertEqual(rendu, [bloc("paragraph", text='<a href="https://arxiv.org/abs/2210.03629">ReAct</a>')])
 
+    def test_lien_vers_un_hote_nu_garde(self):
+        """Une spécification se cite parfois sans chemin : https://modelcontextprotocol.io est une source."""
+        rendu = html_blocs.vers_blocs('<p><a href="https://modelcontextprotocol.io">MCP</a></p>')
+        self.assertEqual(rendu, [bloc("paragraph", text='<a href="https://modelcontextprotocol.io">MCP</a>')])
+
     def test_lien_externe_en_http_refuse(self):
         """Seul https sort du site : une adresse en clair ne reste pas dans une leçon."""
         rendu = html_blocs.vers_blocs('<p><a href="http://ailleurs.example/x">clic</a></p>')
@@ -98,7 +103,7 @@ class TestVersBlocs(unittest.TestCase):
     def test_lien_de_schema_inconnu_refuse(self):
         """OWASP A03 : ni data:, ni file:, ni une adresse sans schéma qui ressemble à un chemin."""
         for adresse in ("data:text/html;base64,PHA+", "file:///etc/passwd", "ftp://ailleurs.example/x",
-                        "https:/exemple.ci/a", "https://exemple.ci"):
+                        "https:/exemple.ci/a", "http://exemple.ci/a"):
             rendu = html_blocs.vers_blocs(f'<p><a href="{adresse}">clic</a></p>')
             self.assertEqual(rendu, [bloc("paragraph", text="clic")], adresse)
 

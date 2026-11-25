@@ -27,7 +27,7 @@ TITRES = {"h2": 2, "h3": 3, "h4": 4}
 # une adresse du site, ou une source citée en https : les deux seuls schémas qui survivent à
 # l'aller-retour par l'éditeur riche (OWASP A03, échec fermé pour tout le reste)
 _LIEN = re.compile(r"/(?!/)[A-Za-z0-9._~+@%&=?/-]{0,400}"
-                   r"|https://[A-Za-z0-9.-]{1,120}/[A-Za-z0-9._~+@%&=?:/#-]{0,400}")
+                   r"|https://[A-Za-z0-9.-]{1,120}(?:/[A-Za-z0-9._~+@%&=?:/#-]{0,400})?")
 _MEDIA = re.compile(r"/private/files/[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:svg|jpg|png|webp)")
 _IDENTIFIANT = re.compile(r"[A-Za-z0-9_-]{1,140}")  # nom de document Frappe
 _MARQUEURS = {"assignment": "Devoir", "quiz": "Quiz"}

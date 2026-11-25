@@ -405,8 +405,8 @@ def jetons_decoupage() -> Dessin:
     d = Dessin(860, 392, "Le découpage en jetons, et son coût")
     exemples = [
         ("Anglais", ["The", " invoice", " is", " late"], "4 jetons", "s3"),
-        ("Français", ["La", " fact", "ure", " est", " en", " ret", "ard"], "7 jetons", "s1"),
-        ("Identifiant", ["FAC", "-", "0", "11"], "4 jetons pour 7 signes", "s2"),
+        ("Français", ["La", " facture", " est", " en", " retard"], "5 jetons", "s1"),
+        ("Identifiant", ["FAC", "-", "011"], "3 jetons pour 7 signes", "s2"),
     ]
     for i, (langue, morceaux, total, teinte) in enumerate(exemples):
         y = 96 + i * 76
@@ -420,8 +420,8 @@ def jetons_decoupage() -> Dessin:
         d.texte(x + 12, y + 28, total, taille=12, ancre="start", couleur="encre2")
     d.texte(430, 42, "Un jeton n'est ni un mot ni une lettre : c'est un fragment fréquent.",
             taille=14, gras=True)
-    d.texte(430, 64, "La même phrase coûte plus cher en français, et un identifiant coûte "
-                     "plus cher qu'un mot courant.", taille=12, couleur="encre2")
+    d.texte(430, 64, "Découpages mesurés avec tiktoken et l'encodeur o200k_base : "
+                     "un autre encodeur donnerait d'autres jetons.", taille=12, couleur="encre2")
     d.boite(150, 310, 560, 60, teinte="critique", tirets=True)
     d.texte(430, 334, "Ce que le modèle ne voit pas", taille=12, gras=True, couleur="critique")
     d.texte(430, 355, "les lettres à l'intérieur d'un jeton : d'où les erreurs de comptage et "
@@ -970,9 +970,13 @@ def architecture_transformeur() -> Dessin:
         d.texte(594, yy + 12, mot, taille=10, ancre="end", couleur="encre2")
         d.texte(606 + largeur, yy + 12, f"{poids} %", taille=10, ancre="start", couleur="encre2")
         yy += 22
-    d.texte(740, 404, "Aucune règle de grammaire ne dit que « il » désigne le trophée :",
+    d.texte(740, 396, "Aucune règle de grammaire ne dit que « il » désigne le trophée :",
             taille=11, couleur="encre2")
-    d.texte(740, 422, "le modèle l'a appris, et son attention le montre.", taille=11, couleur="encre2")
+    d.texte(740, 414, "le modèle l'a appris, et son attention le montre.", taille=11, couleur="encre2")
+    d.texte(740, 436, "Répartition illustrative, pas une mesure : elle change", taille=10,
+            couleur="attenue")
+    d.texte(740, 450, "d'un modèle, d'une couche et d'une tête à l'autre.", taille=10,
+            couleur="attenue")
     d.texte(470, 464, "La phrase entière est traitée d'un bloc : l'entraînement se parallélise, et deux jetons distants se lient directement.",
             taille=11, gras=True, couleur="encre2")
     return d
@@ -1337,6 +1341,239 @@ def trois_erreurs() -> Dessin:
     return d
 
 
+def modele_ce_que_c_est() -> Dessin:
+    """Séance 2 : ce qu'un modèle de langage contient, et ce qu'il ne contient pas."""
+    d = Dessin(920, 440, "Un modèle de langage : un fichier de poids, et une fonction")
+    d.texte(460, 38, "Un modèle, c'est un fichier de nombres et une fonction qui le lit.", taille=14,
+            gras=True)
+    d.texte(460, 60, "Rien d'autre n'est livré avec : ni base de données, ni moteur de recherche, "
+                     "ni calculatrice, ni mémoire.", taille=12, couleur="encre2")
+    d.boite(40, 86, 400, 150, teinte="s1")
+    d.texte(240, 112, "Ce qu'il y a dans la boîte", taille=13, gras=True, couleur="s1")
+    d.lignes_de_texte(240, 138, ["des poids figés, fixés à l'entraînement",
+                                 "une architecture qui dit comment les lire",
+                                 "un vocabulaire de jetons",
+                                 "une fonction : suite de jetons en entrée,",
+                                 "probabilité de chaque jeton suivant en sortie"], taille=11)
+    d.boite(480, 86, 400, 150, teinte="critique", tirets=True)
+    d.texte(680, 112, "Ce qui n'y est pas", taille=13, gras=True, couleur="critique")
+    d.lignes_de_texte(680, 138, ["aucune base de faits consultable",
+                                 "aucun accès au réseau au moment de répondre",
+                                 "aucun calcul exact garanti",
+                                 "aucune mémoire d'un appel au suivant",
+                                 "aucun signal interne qui dise « je ne sais pas »"], taille=11)
+    d.fleche(240, 236, 240, 266, teinte="s1")
+    d.fleche(680, 236, 680, 266, teinte="critique")
+    d.boite(40, 268, 400, 68, teinte="bon", tirets=True)
+    d.lignes_de_texte(240, 292, ["Ce que vous pouvez lui demander",
+                                 "formuler, reformuler, classer, choisir une étape"], taille=11)
+    d.boite(480, 268, 400, 68, teinte="s2", tirets=True)
+    d.lignes_de_texte(680, 292, ["Ce que vous devez confier à votre code",
+                                 "chiffrer, trier, vérifier, retenir, envoyer"], taille=11)
+    d.texte(460, 374, "Tout ce que votre agent sait du monde, c'est vous qui le lui mettez "
+                      "dans le contexte.", taille=13, gras=True, couleur="encre")
+    d.texte(460, 400, "Et vous le payez à chaque appel, parce que rien n'est conservé entre deux "
+                      "appels.", taille=12, couleur="encre2")
+    return d
+
+
+def cinq_phrases_jeton_suivant() -> Dessin:
+    """Séance 2 : cinq débuts de phrase, et ce que la prédiction du jeton suivant en fait."""
+    d = Dessin(1000, 500, "Cinq phrases, et ce que le modèle en fait vraiment")
+    d.texte(500, 36, "La même opération, cinq fois : quel jeton vient après ?", taille=14, gras=True)
+    d.texte(500, 58, "Ce n'est pas la vérité qui décide, c'est ce qui suit le plus souvent dans "
+                     "le corpus appris.", taille=12, couleur="encre2")
+    cas = [
+        ("« La capitale politique de la Côte d'Ivoire est »", "s1",
+         "suite très probable, deux candidats",
+         ["Yamoussoukro est la bonne réponse,", "Abidjan la plus écrite : la fréquence",
+          "n'est pas la vérité"]),
+        ("« FAC-011, FAC-012, FAC-0 »", "s3",
+         "suite de motif, pas de données",
+         ["il complétera « 13 » parce que la forme", "l'appelle, alors que le jeu de",
+          "données s'arrête à douze factures"]),
+        ("« Le total des cinq factures est de »", "s2",
+         "un montant bien formé, pas le bon",
+         ["7 730 000 F CFA ne sort que d'un outil", "qui additionne vraiment les lignes",
+          "du fichier"]),
+        ("« {\"client\": \"Kouamé\", \"montant\": »", "bon",
+         "le format appelle le format",
+         ["c'est pourquoi un schéma d'outil tient", "mieux qu'une consigne en prose :",
+          "la suite probable devient la bonne"]),
+        ("« Je ne connais pas ce dossier, donc »", "critique",
+         "il continue, avec aplomb",
+         ["rien en lui ne distingue le souvenir", "de l'invention : la borne est",
+          "dans votre code, pas dans le prompt"]),
+    ]
+    for i, (phrase, teinte, verdict, lecon) in enumerate(cas):
+        y = 84 + i * 78
+        d.boite(30, y, 330, 58, teinte=teinte)
+        d.texte(195, y + 34, phrase, taille=11, couleur="encre")
+        d.fleche(364, y + 29, 408, y + 29, teinte=teinte)
+        d.boite(412, y, 220, 58, teinte="attenue", tirets=True)
+        d.texte(522, y + 34, verdict, taille=10.5, couleur="encre2")
+        d.lignes_de_texte(648, y + 18, lecon, taille=10.5, interligne=14, ancre="start",
+                          couleur="encre2")
+    d.texte(500, 480, "Aucun pourcentage ici : les distributions dépendent du modèle. "
+                      "Ce qui ne dépend pas du modèle, c'est la leçon de droite.",
+            taille=11.5, gras=True, couleur="encre2")
+    return d
+
+
+def familles_apprentissage() -> Dessin:
+    """Séance 2 : supervisé, non supervisé, auto-supervisé, renforcement."""
+    d = Dessin(940, 450, "Quatre façons d'apprendre, et celle qui produit un modèle de langage")
+    d.texte(470, 36, "Ce qui change d'une famille à l'autre, c'est d'où vient la correction.",
+            taille=14, gras=True)
+    d.texte(470, 58, "Un modèle de langage est auto-supervisé : le texte se corrige lui-même, "
+                     "puisque la réponse est le mot suivant.", taille=12, couleur="encre2")
+    familles = [
+        ("Supervisé", "s1", ["des exemples étiquetés", "entrée → bonne réponse"],
+         ["Facture en litige : oui ou non", "2 000 exemples annotés à la main"]),
+        ("Non supervisé", "s3", ["des données sans étiquette", "le système cherche la structure"],
+         ["Regrouper les clients", "par comportement de paiement"]),
+        ("Auto-supervisé", "bon", ["l'étiquette est dans la donnée", "le mot suivant est la réponse"],
+         ["Le pré-entraînement", "d'un modèle de langage"]),
+        ("Renforcement", "s2", ["pas d'exemple, un signal", "récompense après coup"],
+         ["L'alignement sur des", "retours humains, après coup"]),
+    ]
+    for i, (nom, teinte, quoi, exemple) in enumerate(familles):
+        x = 24 + i * 232
+        d.boite(x, 86, 212, 104, teinte=teinte)
+        d.texte(x + 106, 112, nom, taille=14, gras=True)
+        d.lignes_de_texte(x + 106, 138, quoi, taille=11)
+        d.fleche(x + 106, 190, x + 106, 218, teinte=teinte)
+        d.boite(x, 220, 212, 62, teinte="attenue", tirets=True)
+        d.lignes_de_texte(x + 106, 244, exemple, taille=11, couleur="encre2")
+    d.boite(24, 304, 892, 64, teinte="s1", tirets=True)
+    d.texte(470, 328, "Les trois temps d'un modèle que vous appelez", taille=13, gras=True,
+            couleur="s1")
+    d.texte(470, 350, "pré-entraînement auto-supervisé, puis réglage supervisé sur des "
+                      "démonstrations, puis alignement par renforcement", taille=11,
+            couleur="encre2")
+    d.texte(470, 404, "Votre jeu d'évaluation, lui, est supervisé : c'est vous qui écrivez la "
+                      "bonne réponse attendue, cas par cas.", taille=12, gras=True, couleur="encre")
+    d.texte(470, 428, "Sans lui, vous n'avez pas une qualité, vous avez une impression.",
+            taille=11.5, couleur="encre2")
+    return d
+
+
+def choisir_code_workflow_agent() -> Dessin:
+    """Séance 2 : une fonction, un workflow ou un agent, et la question qui tranche."""
+    d = Dessin(940, 470, "Choisir entre du code, un workflow et un agent")
+    d.texte(470, 36, "Une seule question tranche : le chemin vers le résultat peut-il s'écrire "
+                     "à l'avance ?", taille=14, gras=True)
+    d.texte(470, 58, "On monte d'un cran seulement quand le cran du dessous échoue, parce que "
+                     "chaque cran coûte plus cher et se teste moins bien.", taille=12,
+            couleur="encre2")
+    niveaux = [
+        ("Une fonction", "bon", ["la règle s'écrit", "en une phrase exacte"],
+         ["exclure les litiges,", "additionner, trier, formater"],
+         ["coût connu, test exact,", "résultat identique à chaque fois"]),
+        ("Un workflow", "s1", ["les étapes sont connues,", "le contenu demande du jugement"],
+         ["résumer, classer, rédiger,", "chaque étape à sa place"],
+         ["chemin fixé par votre code,", "le modèle remplit les trous"]),
+        ("Un agent", "s2", ["le chemin dépend de ce", "qu'on découvre en route"],
+         ["choisir l'outil suivant", "selon le résultat précédent"],
+         ["souple, plus cher, plus lent,", "à borner et à évaluer"]),
+    ]
+    for i, (nom, teinte, quand, exemple, prix) in enumerate(niveaux):
+        x = 30 + i * 300
+        d.boite(x, 88, 280, 86, teinte=teinte)
+        d.texte(x + 140, 114, nom, taille=15, gras=True)
+        d.lignes_de_texte(x + 140, 138, quand, taille=11)
+        d.boite(x, 186, 280, 62, teinte="attenue", tirets=True)
+        d.lignes_de_texte(x + 140, 210, exemple, taille=11, couleur="encre2")
+        d.boite(x, 258, 280, 62, teinte=teinte, tirets=True)
+        d.lignes_de_texte(x + 140, 282, prix, taille=11, couleur="encre2")
+        if i < 2:
+            d.fleche(x + 282, 130, x + 326, 130, teinte="attenue")
+            d.texte(x + 304, 118, "sinon", taille=10, couleur="encre2")
+    d.boite(30, 344, 880, 60, teinte="critique", tirets=True)
+    d.texte(470, 368, "L'erreur coûteuse va toujours dans le même sens", taille=13, gras=True,
+            couleur="critique")
+    d.texte(470, 390, "mettre un agent là où une fonction suffisait : on paie des jetons pour "
+                      "obtenir un résultat moins sûr qu'un if", taille=11, couleur="encre2")
+    d.texte(470, 440, "Sur le fil rouge : le filtre des litiges est du code, le brouillon de "
+                      "relance est un appel de modèle, l'enchaînement est un agent.",
+            taille=12, gras=True, couleur="encre")
+    return d
+
+
+def cout_du_contexte() -> Dessin:
+    """Séance 2 : ce que coûte vraiment un historique d'agent, tour après tour."""
+    d = Dessin(940, 470, "Le coût caché d'un agent : l'historique renvoyé à chaque tour")
+    d.texte(470, 36, "Le prix d'un appel est proportionnel aux jetons envoyés. Le piège, c'est "
+                     "ce qu'on renvoie.", taille=14, gras=True)
+    d.texte(470, 58, "À chaque tour, l'agent renvoie tout l'historique : le total ne grandit "
+                     "pas en ligne droite, il s'accumule.", taille=12, couleur="encre2")
+    tours = [(1, 1500), (2, 3300), (3, 5400), (4, 7800), (5, 10500), (6, 13500)]
+    base_y = 300
+    for i, (tour, cumul) in enumerate(tours):
+        x = 90 + i * 128
+        hauteur = cumul / 13500 * 170
+        d.barre(x, base_y - hauteur, 70, hauteur, "s2")
+        d.texte(x + 35, base_y - hauteur - 10, f"{cumul:,}".replace(",", " "), taille=11,
+                couleur="encre2")
+        d.texte(x + 35, base_y + 20, f"tour {tour}", taille=11, couleur="encre2")
+    d.texte(470, base_y + 48, "jetons d'entrée facturés, cumulés depuis le début de la tâche : "
+                              "consigne de 1 200 jetons, puis 300 de plus à chaque tour",
+            taille=11, couleur="encre2")
+    d.boite(30, 366, 440, 76, teinte="bon", tirets=True)
+    d.texte(250, 390, "Ce qui fait baisser la facture", taille=12, gras=True, couleur="bon")
+    d.lignes_de_texte(250, 410, ["un préfixe stable que le fournisseur met en cache,",
+                                 "et des résultats d'outils résumés avant d'entrer"], taille=11)
+    d.boite(500, 366, 410, 76, teinte="critique", tirets=True)
+    d.texte(705, 390, "Ce qui la fait exploser", taille=12, gras=True, couleur="critique")
+    d.lignes_de_texte(705, 410, ["un préfixe qui change à chaque appel,",
+                                 "et une trace d'outil recollée entière"], taille=11)
+    return d
+
+
+def attention_qkv() -> Dessin:
+    """Séance 2 : requête, clé, valeur, et le masque causal."""
+    d = Dessin(940, 480, "Dans une tête d'attention : requête, clé, valeur")
+    d.texte(470, 36, "Chaque jeton pose une question, compare, puis récupère.", taille=14,
+            gras=True)
+    d.texte(470, 58, "Trois projections des mêmes vecteurs, et une règle : on ne regarde jamais "
+                     "vers la droite.", taille=12, couleur="encre2")
+    etapes = [
+        ("Requête", "s1", ["ce que ce jeton cherche", "« à qui renvoie il ? »"]),
+        ("Clé", "s3", ["ce que chaque autre jeton", "propose comme réponse"]),
+        ("Valeur", "s2", ["l'information effectivement", "récupérée, une fois pondérée"]),
+    ]
+    for i, (nom, teinte, lignes) in enumerate(etapes):
+        x = 40 + i * 300
+        d.boite(x, 86, 260, 84, teinte=teinte)
+        d.texte(x + 130, 112, nom, taille=15, gras=True)
+        d.lignes_de_texte(x + 130, 136, lignes, taille=11)
+        if i < 2:
+            d.fleche(x + 262, 128, x + 336, 128, teinte="attenue")
+    d.texte(470, 196, "score = requête · clé, normalisé ; la valeur est reprise à hauteur de "
+                      "ce score", taille=11.5, couleur="encre2")
+    d.boite(40, 216, 400, 120, teinte="attenue", tirets=True)
+    d.texte(240, 240, "Le masque causal", taille=13, gras=True, couleur="encre")
+    d.lignes_de_texte(240, 264, ["un jeton ne voit que ce qui le précède,",
+                                 "sinon prédire le mot suivant serait",
+                                 "le recopier : c'est ce masque qui rend",
+                                 "l'entraînement honnête"], taille=11)
+    d.boite(500, 216, 400, 120, teinte="s1", tirets=True)
+    d.texte(700, 240, "Plusieurs têtes en parallèle", taille=13, gras=True, couleur="s1")
+    d.lignes_de_texte(700, 264, ["chacune apprend un type de lien :",
+                                 "accord grammatical, référence d'un",
+                                 "pronom, thème de la phrase ;",
+                                 "leurs sorties sont concaténées"], taille=11)
+    d.boite(40, 356, 860, 66, teinte="s2", tirets=True)
+    d.texte(470, 380, "Ce qui a changé depuis 2017, et qui est public", taille=12, gras=True,
+            couleur="s2")
+    d.texte(470, 402, "RoPE pour la position (2021), FlashAttention pour la vitesse sans "
+                      "approximation (2022), GQA pour le partage des têtes de clés (2023), "
+                      "mélange d'experts (2024)", taille=11, couleur="encre2")
+    d.texte(470, 456, "Le bloc de 2017 n'a pas bougé : ce sont ses pièces qui ont fait "
+                      "l'objet de propositions neuves.", taille=12, gras=True, couleur="encre")
+    return d
+
+
 FIGURES = {
     "famille-ia.svg": famille_ia,
     "plongements-geometrie.svg": plongements_geometrie,
@@ -1367,6 +1604,12 @@ FIGURES = {
     "trace-react.svg": trace_react,
     "agent-bdi.svg": agent_bdi,
     "trois-erreurs.svg": trois_erreurs,
+    "modele-ce-que-c-est.svg": modele_ce_que_c_est,
+    "cinq-phrases-jeton-suivant.svg": cinq_phrases_jeton_suivant,
+    "familles-apprentissage.svg": familles_apprentissage,
+    "choisir-code-workflow-agent.svg": choisir_code_workflow_agent,
+    "cout-du-contexte.svg": cout_du_contexte,
+    "attention-qkv.svg": attention_qkv,
     "boucle-renforcement.svg": boucle_renforcement,
     "anatomie-llm.svg": anatomie_llm,
     "familles-modeles.svg": familles_modeles,

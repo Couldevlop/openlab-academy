@@ -420,3 +420,22 @@ class TestAtelier(unittest.TestCase):
         with self.assertRaises(FormatInvalide):
             self._module(archive="depot.zip", atelier="oui")
 
+class TestSectionsDeCours(unittest.TestCase):
+    """Une clé mal nommée dans une section faisait disparaître son contenu sans rien dire."""
+
+    def _brut_avec_section(self, section: dict) -> dict:
+        brut = parcours_brut()
+        brut["blocs"][0]["modules"][0]["cours"] = [section]
+        return brut
+
+    def test_un_extrait_de_code_se_declare_sous_la_cle_code(self):
+        p = depuis_dict(self._brut_avec_section(
+            {"titre": "t", "texte": "p",
+             "code": [{"titre": "c", "langage": "python", "source": "x = 1"}]}), "t.yaml")
+        extrait = p.blocs[0].modules[0].cours[0].extraits[0]
+        self.assertEqual((extrait.titre, extrait.langage, extrait.code), ("c", "python", "x = 1"))
+
+    def test_une_cle_inconnue_dans_une_section_est_refusee(self):
+        with self.assertRaises(FormatInvalide) as e:
+            depuis_dict(self._brut_avec_section({"titre": "t", "texte": "p", "extraits": []}), "t.yaml")
+        self.assertIn("extraits", str(e.exception))

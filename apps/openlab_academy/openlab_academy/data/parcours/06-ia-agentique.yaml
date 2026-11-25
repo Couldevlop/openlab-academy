@@ -549,11 +549,63 @@ blocs:
         title: Les modèles de langage, de l'intérieur
         contenu: >-
           Un agent est un modèle de langage branché sur des outils. Tant que le modèle reste une boîte
-          noire, ses échecs paraissent arbitraires. Cette séance ouvre la boîte : jetons, plongements,
-          attention, distribution et échantillonnage, puis les trois phases d'entraînement. Elle compare
-          ensuite les modèles propriétaires, à poids ouverts et pleinement ouverts, et donne la méthode
-          pour en choisir un, l'exécuter chez soi et estimer son coût.
+          noire, ses échecs paraissent arbitraires. Cette séance ouvre la boîte : ce qu'est vraiment un
+          modèle et ce qu'il n'est pas, la prédiction du jeton suivant vue sur cinq phrases du projet, les
+          jetons, les plongements, l'attention et son masque causal, l'échantillonnage, et le vocabulaire
+          de l'apprentissage automatique dont tout le reste se sert. Elle donne ensuite la question qui
+          décide d'une architecture, code, workflow ou agent, chiffre ce que coûte vraiment un historique
+          d'agent, puis compare les modèles propriétaires, à poids ouverts et pleinement ouverts, avec la
+          méthode pour en choisir un, l'exécuter chez soi et estimer son coût.
         cours:
+          - titre: Ce qu'est un modèle de langage, et ce que ce n'est pas
+            texte: >-
+              Posons la chose une fois pour toutes, parce que toute la séance en découle. Un modèle de
+              langage est un fichier de nombres, appelés paramètres ou poids, plus une fonction qui sait les
+              lire. Vous lui donnez une suite de jetons, il vous rend une probabilité pour chaque jeton
+              possible du vocabulaire. C'est tout. Il n'y a pas de base de connaissances à côté, pas de
+              moteur de recherche, pas de calculatrice, pas de journal des conversations précédentes. Ce qui
+              ressemble à de la mémoire, à de la recherche ou à du calcul, dans un produit que vous
+              utilisez, est toujours du code autour du modèle, écrit par quelqu'un. Dans ce parcours, ce
+              quelqu'un, c'est vous.
+
+              Les paramètres sont les coefficients ajustés pendant l'entraînement et figés ensuite. Leur
+              nombre donne les ordres de grandeur dont tout le monde parle : GPT-3, en 2020, en comptait 175
+              milliards, et l'article Training Compute-Optimal Large Language Models, de Jordan Hoffmann et
+              ses coauteurs, déposé le 29 mars 2022, constate que les grands modèles de langage de l'époque
+              sont, selon ses propres termes, nettement sous-entraînés. Sa conclusion tient en une phrase : taille du modèle et quantité de texte
+              d'entraînement doivent doubler ensemble. Leur modèle Chinchilla, à 70 milliards de paramètres,
+              y bat Gopher à 280 milliards, GPT-3 à 175 milliards et Megatron-Turing NLG à 530 milliards.
+              Retenez la leçon d'ingénieur : plus gros n'est pas mieux, mieux entraîné est mieux, et pour un
+              agent, le modèle le plus gros est rarement le bon choix.
+
+              Cinq croyances fausses expliquent la plupart des déceptions, et chacune a sa conséquence
+              directe sur votre code. Le modèle ne cherche rien au moment de répondre, donc toute
+              information fraîche doit entrer par le contexte, c'est à dire par un outil que vous écrivez.
+              Il ne comprend pas au sens où vous l'entendez, il reproduit des régularités, donc une consigne
+              ambiguë donnera une réponse plausible plutôt qu'une demande de précision. Il ne se souvient de
+              rien entre deux appels, donc la mémoire est un texte que vous rassemblez et que vous payez à
+              chaque tour. Il ne calcule pas, il écrit des chiffres vraisemblables, donc tout montant qui
+              compte passe par une fonction. Et il ne sait pas qu'il ignore quelque chose, donc l'arrêt sur
+              incertitude est une règle de votre programme, jamais une promesse du modèle.
+
+              Trois objectifs pour cette séance. Un : savoir dire en une phrase ce qu'est un modèle de
+              langage, et nommer sans hésiter jeton, plongement, attention, contexte, échantillonnage,
+              paramètre et inférence. Deux : savoir choisir entre une fonction, un workflow et un agent
+              devant un besoin réel, et justifier le choix par le coût et la testabilité. Trois : savoir
+              estimer ce que votre agent va coûter en jetons avant de l'écrire, et connaître les deux ou
+              trois leviers qui font baisser la facture sans rien changer à la qualité.
+            figures:
+              - nom: modele-ce-que-c-est.svg
+                legende: "Ce que le fichier de poids contient, ce qu'il ne contient pas, et où va le reste"
+            tableaux:
+              - titre: Cinq croyances, et ce qu'elles coûtent dans un agent
+                entetes: [Ce qu'on croit, Ce qui se passe vraiment, Ce que votre code doit faire]
+                lignes:
+                  - ["Il va chercher l'information", Il produit la suite la plus probable, Lui donner la donnée par un outil]
+                  - ["Il comprend ma demande", Il reproduit des régularités de forme, Écrire des consignes sans ambiguïté]
+                  - ["Il se souvient de la dernière fois", Chaque appel repart de zéro, Reconstituer l'état et le payer]
+                  - ["Il sait calculer un total", Il écrit un nombre vraisemblable, Faire calculer par une fonction]
+                  - ["Il dira qu'il ne sait pas", Rien en lui ne signale l'ignorance, "Arrêter sur critère, dans le code"]
           - titre: Un modèle prédit le jeton suivant, et rien d'autre
             texte: >-
               Tout ce qu'un modèle de langage sait faire tient dans une opération : étant donné une suite de
@@ -578,6 +630,53 @@ blocs:
                 legende: "Un réseau de neurones, vu de loin : des poids, des couches, aucune base de données"
               - nom: anatomie-llm.svg
                 legende: Du texte au jeton suivant, et la boucle qui recommence à chaque jeton produit
+          - titre: Cinq phrases, et ce que le modèle en fait vraiment
+            texte: >-
+              La prédiction du jeton suivant reste abstraite tant qu'on ne l'a pas vue à l'œuvre. Voici cinq
+              débuts de phrase. Pour chacun, demandez vous ce que le modèle va produire, puis lisez ce qu'il
+              fait réellement : le but n'est pas de deviner un pourcentage, qui dépend du modèle et de son
+              entraînement, mais de reconnaître le mécanisme, qui lui ne change pas.
+
+              Premier début : « La capitale politique de la Côte d'Ivoire est ». La suite la plus fréquente
+              dans un corpus général et la bonne réponse ne coïncident pas forcément, parce qu'Abidjan est
+              bien plus souvent écrite qu'Yamoussoukro. Le modèle ne vote pas pour la vérité, il vote pour
+              ce qui suit d'habitude. C'est la raison d'être de la recherche documentaire de la séance 9 :
+              on ne corrige pas une fréquence par une consigne, on fournit la source dans le contexte.
+
+              Deuxième début : « FAC-011, FAC-012, FAC-0 ». Il complétera par treize, non parce que cette
+              facture existe, puisque votre jeu de données s'arrête à douze, mais parce que la forme
+              l'appelle. Un modèle continue un motif avec le même
+              aplomb qu'il continue un fait. C'est exactement le mécanisme qui fabrique un identifiant
+              inexistant dans une relance, et c'est pourquoi tout identifiant écrit par le modèle doit être
+              vérifié contre votre jeu de données avant d'avoir le moindre effet.
+
+              Troisième début : « Le total des cinq factures est de ». Vous obtiendrez un
+              montant bien formé, avec la bonne devise et le bon ordre de grandeur, et il sera faux assez
+              souvent pour que vous ne puissiez jamais vous y fier. Le modèle n'additionne pas, il écrit ce
+              qui ressemble à une somme. Les 7 730 000 F CFA de votre jeu d'essai ne sortent que d'une
+              fonction qui lit les lignes et les additionne.
+
+              Quatrième début, et celui qui fait travailler les agents : « {"client": "Kouamé", "montant":
+              ». Du JSON appelle du JSON. Le modèle referme les guillemets, met une virgule au bon endroit
+              et respecte la structure, parce que la forme est la régularité la plus facile à apprendre.
+              C'est toute la raison pour laquelle l'appel d'outils fonctionne : au lieu d'espérer une prose
+              obéissante, on donne un schéma, et la suite probable devient la suite correcte. Vous l'écrirez
+              en séance 5.
+
+              Cinquième début : « Je ne connais pas ce dossier, donc ». Il continue, avec la même assurance
+              que partout ailleurs. Aucun jeton n'est marqué comme incertain, aucune valeur interne ne
+              distingue un souvenir d'une invention. Un agent prudent ne l'est donc jamais par tempérament,
+              mais parce que son code lui impose de vérifier, de s'arrêter, ou de demander. C'est la borne
+              que vous poserez en séance 15.
+
+              Un exercice de cinq minutes vaut mieux qu'un long développement : ouvrez l'interface de votre
+              fournisseur, posez ces cinq débuts tels quels, et notez la réponse à chaque fois. Puis
+              recommencez avec la température à zéro, et une seconde fois à un. Vous venez de mesurer, sur
+              vos propres exemples, la différence entre une sortie stable et une sortie créative, et vous
+              saurez pourquoi un agent se règle au plus bas.
+            figures:
+              - nom: cinq-phrases-jeton-suivant.svg
+                legende: "Cinq débuts de phrase, le mécanisme à l'œuvre et la leçon de chacun"
           - titre: Situer l'IA générative, et les deux questions que posent les modèles
             texte: >-
               Le vocabulaire courant mélange quatre niveaux qui s'emboîtent. L'intelligence artificielle
@@ -614,13 +713,122 @@ blocs:
                   - [Espace des réponses, "Fermé, connu d'avance", Ouvert]
                   - [Évaluation, "Exactitude, rappel, précision", Propriétés vérifiées sur la sortie]
                   - [Pour un agent, Utile en filtre avant appel, Le moteur de décision de la boucle]
+          - titre: "Apprendre d'exemples : supervisé, non supervisé, et ce que fait un modèle de langage"
+            texte: >-
+              Le vocabulaire de l'apprentissage automatique revient dans toutes les documentations que vous
+              allez lire, et il se résume à une question : d'où vient la correction qui dit au système qu'il
+              s'est trompé.
+
+              En apprentissage supervisé, elle vient d'exemples étiquetés à la main : des milliers de
+              couples entrée et bonne réponse. C'est la famille des classifications et des régressions, et
+              c'est encore la meilleure solution quand les catégories sont fixes et le volume important :
+              décider si une facture est en litige, reconnaître un chiffre, prédire un délai. Le coût est
+              l'étiquetage, la contrepartie est une qualité mesurable, chiffrée en exactitude, en rappel et
+              en précision.
+
+              En apprentissage non supervisé, il n'y a aucune étiquette : le système cherche la structure
+              présente dans les données. Regrouper vos clients en profils de paiement sans savoir d'avance
+              combien il y a de profils, détecter une anomalie parce qu'elle ne ressemble à rien de connu :
+              ces tâches là n'ont pas de bonne réponse écrite d'avance, et c'est ce qui les rend à la fois
+              utiles et difficiles à évaluer.
+
+              Un modèle de langage relève d'une troisième famille, l'apprentissage auto-supervisé, et c'est
+              elle qui explique le saut d'échelle. L'étiquette est déjà dans la donnée : on cache le mot
+              suivant et on demande de le retrouver. Aucun annotateur n'est nécessaire, donc tout le texte
+              disponible devient un jeu d'entraînement. Le pré-entraînement d'un modèle n'est rien d'autre
+              que cette opération répétée des milliers de milliards de fois.
+
+              Reste la quatrième famille, l'apprentissage par renforcement, où il n'y a pas d'exemple mais
+              un signal de récompense donné après coup, et que vous avez croisée en séance 1. C'est la dernière étape de fabrication décrite par l'article InstructGPT, d'Ouyang et ses
+              coauteurs, déposé le 4 mars 2022 : après le pré-entraînement vient un réglage supervisé sur
+              des démonstrations écrites par des humains, puis un apprentissage par renforcement à partir de
+              préférences humaines. Trois techniques, trois familles, dans le même modèle, et la section Les
+              trois temps d'un entraînement y revient en détail.
+
+              Une dernière chose, et c'est la plus utile pour un agent : votre jeu d'évaluation est de
+              l'apprentissage supervisé, même si vous n'entraînez rien. Vous écrivez vous même l'entrée et
+              la sortie attendue, cas par cas, et c'est le seul moyen de dire si une modification de prompt
+              a amélioré ou dégradé votre agent. Sans jeu d'évaluation, vous n'avez pas une qualité, vous
+              avez une impression. C'est l'objet de la séance 15, et le jeu de cas écrit en séance 3
+              en est le premier pas.
+            figures:
+              - nom: familles-apprentissage.svg
+                legende: "Quatre façons d'apprendre, et les trois temps d'un modèle que vous appelez"
+            tableaux:
+              - titre: Dix mots que vous lirez partout, et ce qu'ils désignent
+                entetes: [Terme, Ce que c'est, Où ça vous concerne]
+                lignes:
+                  - [Paramètre, Un coefficient appris et figé, Sa quantité décide de la mémoire nécessaire]
+                  - [Hyperparamètre, Un réglage choisi avant l'entraînement, La température en est un à l'usage]
+                  - [Inférence, Le fait d'exécuter le modèle sur une entrée, C'est ce que vous payez au jeton]
+                  - [Jeu d'entraînement, Les données qui ajustent les poids, Vous n'y touchez pas dans ce parcours]
+                  - [Jeu d'évaluation, Des cas avec la réponse attendue, "Vous l'écrivez vous même, séance 15"]
+                  - [Généralisation, Bien se comporter sur du jamais vu, Votre agent sera jugé là dessus]
+                  - [Surapprentissage, Coller aux exemples au point de ne plus généraliser, Même piège avec un prompt trop collé à un cas]
+                  - [Plongement, Un texte transformé en vecteur de nombres, La base de la recherche documentaire]
+                  - [Distillation, Un petit modèle entraîné à imiter un grand, D'où viennent les petits modèles utiles]
+                  - [Quantification, Des poids stockés sur moins de bits, Ce qui fait tenir un modèle sur votre machine]
+          - titre: "Choisir : une fonction, un workflow ou un agent"
+            texte: >-
+              Vous saurez bientôt écrire un agent. La compétence qui se paie le plus cher, pourtant, est de
+              savoir quand ne pas en écrire un. Une seule question tranche : le chemin qui mène au résultat
+              peut-il s'écrire à l'avance ?
+
+              Si la règle s'énonce exactement, écrivez une fonction. Exclure les factures en litige,
+              additionner une exposition, trier par ancienneté, formater un montant en francs CFA : tout
+              cela se teste à l'égalité près, coûte zéro jeton, répond en une milliseconde et donne le même
+              résultat à chaque exécution. Un modèle qui fait ce travail est un modèle qui vous facture le
+              droit d'avoir tort de temps en temps.
+
+              Si les étapes sont connues mais que leur contenu demande du jugement, écrivez un workflow :
+              votre code fixe l'enchaînement, le modèle remplit les trous. Résumer une note, classer une
+              demande, rédiger un brouillon à partir de champs donnés. Vous gardez la maîtrise du chemin,
+              donc du coût et des tests, et vous ne payez le modèle que là où il apporte quelque chose.
+
+              Si le chemin dépend de ce qu'on découvre en route, alors seulement, écrivez un agent : le
+              modèle choisit l'étape suivante en fonction du résultat de la précédente. C'est plus souple,
+              plus cher et plus lent, et cela demande des bornes, des traces et une évaluation. Anthropic
+              emploie exactement cette ligne de partage dans son article Building effective agents du 19
+              décembre 2024 : un workflow est un système où modèles et outils sont orchestrés par des
+              chemins de code écrits à l'avance, un agent est un système où le modèle dirige lui même son
+              processus et son usage des outils. Le même texte recommande de chercher la solution la plus
+              simple possible et de n'ajouter de la complexité qu'en cas de besoin, et rappelle que pour
+              beaucoup d'applications, optimiser un seul appel de modèle avec de la recherche documentaire
+              et des exemples dans le contexte suffit généralement.
+
+              L'erreur coûteuse va presque toujours dans le même sens : mettre un agent là où une fonction
+              suffisait. Elle se reconnaît à trois symptômes, et vous les rencontrerez : une boucle qui
+              tourne pour arriver à un résultat qu'un calcul donnait tout de suite, une facture qui n'est
+              explicable par personne, et des tests qu'on n'arrive pas à écrire parce que la sortie change à
+              chaque exécution. L'erreur inverse existe aussi, forcer un chemin figé là où les cas réels
+              varient, mais elle se répare en ajoutant une branche, pas en refaisant l'architecture.
+
+              La séance 4 reprend cette ligne de partage et la met en face du chatbot et de la recherche
+              documentaire ; ici, retenez seulement la question. Sur le fil rouge de ce parcours, la
+              répartition est nette, et vous la garderez en tête jusqu'à la séance 18. Le filtre des litiges, le calcul de l'exposition et l'enregistrement de la
+              simulation sont du code. La rédaction du brouillon de relance est un appel de modèle. Décider par quelle facture commencer, s'il faut en préparer une autre ou s'arrêter faute
+              d'élément, à partir de ce que les outils ont renvoyé, c'est le travail de l'agent. Une seule de ces trois
+              lignes change si vous changez de fournisseur de modèle.
+            figures:
+              - nom: choisir-code-workflow-agent.svg
+                legende: "Le chemin s'écrit à l'avance ou non : la question qui décide de l'architecture"
+            tableaux:
+              - titre: "Six besoins du fil rouge, et ce qu'il faut écrire pour chacun"
+                entetes: [Besoin, Ce que vous écrivez, Pourquoi]
+                lignes:
+                  - [Exclure les factures en litige, Une fonction, La règle est exacte et doit l'être]
+                  - [Calculer l'exposition financière, Une fonction, Un total ne se devine pas]
+                  - [Rédiger un brouillon de relance, Un appel de modèle, Le texte demande du jugement]
+                  - [Résumer une trace d'outil avant de la garder, Un workflow à étapes fixes, Les étapes sont connues d'avance]
+                  - ["Choisir la facture suivante, ou s'arrêter", Un agent, La suite dépend de ce qu'on découvre]
+                  - [Enregistrer la relance simulée, "Une fonction, après accord humain", L'irréversible n'est jamais au modèle]
           - titre: Les jetons, et pourquoi ils décident de votre facture
             texte: >-
               Un jeton n'est ni un mot ni un caractère : c'est un fragment fréquent, appris sur un grand
-              corpus. En anglais, un mot courant vaut souvent un jeton. En français, les accents et les
-              terminaisons en coûtent davantage, et une même phrase occupe en général vingt à trente pour
-              cent de jetons de plus qu'en anglais. Les identifiants techniques, les sommes et les codes
-              sont les pires : FAC-011 peut coûter quatre jetons à lui seul.
+              corpus. En anglais, un mot courant vaut souvent un jeton. En français, les accents et les terminaisons en coûtent davantage : sur les deux phrases du
+              projet mesurées dans les astuces de cette séance, l'écart avec l'anglais va de un quart à la
+              moitié. Mesurez le sur vos propres phrases plutôt que de retenir un pourcentage. Les identifiants techniques, les sommes et les codes sont les pires : mesuré avec l'encodeur
+              o200k_base, FAC-011 coûte trois jetons à lui seul, et 7 730 000 en coûte cinq.
 
               Cela a des effets que vous constaterez dans vos traces. Un modèle compte mal les lettres d'un
               mot, parce qu'il ne voit pas les lettres mais les fragments. Il se trompe sur les grands
@@ -642,6 +850,49 @@ blocs:
                   - [Une ligne de facture en JSON, 40 à 60, Douze factures tiennent largement dans le contexte]
                   - [Un identifiant comme FAC-011, 3 à 5, Le modèle le recopie mal plus souvent qu'un mot]
                   - [Une trace d'exécution complète, Plusieurs milliers, Ne la renvoyez jamais entière au modèle]
+          - titre: "Mesurez vos jetons vous même, une fois pour toutes"
+            texte: >-
+              Les ordres de grandeur du tableau précédent valent pour commencer ; votre texte, lui, se
+              mesure. Le découpage dépend de l'encodeur, donc du modèle, et personne ne peut vous donner un
+              chiffre juste à votre place. Vingt lignes de Python suffisent, et vous les réutiliserez à
+              chaque séance pour chiffrer une consigne avant de l'écrire.
+
+              Les chiffres imprimés dans cette séance viennent de ce script, avec l'encodeur o200k_base. La
+              phrase anglaise du projet fait treize jetons, sa traduction française seize, soit un quart de
+              plus ; sur l'autre paire, onze contre dix-sept, soit la moitié de plus. FAC-011 se découpe en
+              FAC, tiret et 011, donc trois jetons pour sept signes, et 7 730 000 en coûte cinq, découpés en
+              morceaux qui n'ont aucun sens arithmétique. Relancez le script : si vos chiffres diffèrent des
+              miens, c'est que votre encodeur diffère, et c'est exactement ce qu'il fallait apprendre.
+
+              Trois usages pour un agent, et ils reviennent tous. Chiffrer une consigne avant de la figer,
+              parce qu'une consigne longue se paie à chaque tour. Chiffrer un résultat d'outil avant de le
+              laisser entrer dans l'historique, pour décider s'il faut le résumer. Et vérifier qu'un
+              document tient dans la fenêtre avant de l'envoyer, plutôt que de découvrir l'erreur en
+              production.
+            code:
+              - titre: "Compter les jetons d'un texte, et voir le découpage"
+                langage: python
+                source: |
+                  import tiktoken
+
+                  encodeur = tiktoken.get_encoding("o200k_base")   # celui des modeles GPT-4o et suivants
+
+
+                  def compter(texte: str) -> int:
+                      """Nombre de jetons du texte, pour l'encodeur choisi."""
+                      return len(encodeur.encode(texte))
+
+
+                  def decouper(texte: str) -> list[str]:
+                      """Les morceaux tels que le modele les voit : utile pour comprendre une erreur de recopie."""
+                      return [encodeur.decode([jeton]) for jeton in encodeur.encode(texte)]
+
+
+                  if __name__ == "__main__":
+                      for texte in ("The invoice is overdue by thirty days and must be chased today.",
+                                    "La facture est en retard de trente jours et doit etre relancee aujourd'hui.",
+                                    "FAC-011", "7 730 000"):
+                          print(f"{compter(texte):3d}  {decouper(texte)}")
           - titre: Les plongements, quand le sens devient de la géométrie
             texte: >-
               Un jeton n'est qu'un identifiant numérique, et un identifiant ne porte aucun sens. La
@@ -669,54 +920,132 @@ blocs:
                 legende: "Des mots proches par le sens, proches dans l'espace, et des relations qui ont une direction"
           - titre: Attention et fenêtre de contexte, le coût caché
             texte: >-
-              Le mécanisme d'attention compare chaque jeton à tous les précédents. Le coût de calcul croît
-              donc à peu près comme le carré de la longueur du contexte. Doubler la taille du contexte
-              multiplie le travail par quatre, ce qui se voit sur la latence et sur la facture bien avant
-              de se voir sur la qualité.
+              Deux coûts se cachent derrière le mot contexte, et on les confond souvent. Le premier est le
+              coût de calcul : le mécanisme d'attention compare chaque jeton à tous les précédents, donc le
+              travail croît à peu près comme le carré de la longueur. Doubler le contexte multiplie ce
+              travail par quatre, ce qui se voit sur la latence. Le second est le coût de facturation, qui
+              lui est proportionnel au nombre de jetons envoyés : vous payez à l'unité, pas au carré. Les
+              deux comptent, et le second est celui qui fait les mauvaises surprises.
 
-              La fenêtre de contexte est la longueur maximale que le modèle accepte. Les modèles récents
-              annoncent des fenêtres très larges, et c'est une facilité trompeuse : la qualité d'usage du
-              contexte n'est pas uniforme. Une information placée au milieu d'un très long contexte est
-              moins bien exploitée qu'au début ou à la fin, phénomène bien documenté sous le nom de perte
-              au milieu. Ce qui compte n'est donc pas de tout mettre dans le contexte, mais d'y mettre peu
-              et bien.
+              La mauvaise surprise vient de l'historique. Le modèle n'ayant aucune mémoire, un agent lui
+              renvoie à chaque tour tout ce qui précède : la consigne, les appels d'outils déjà faits et
+              leurs résultats. Prenez une consigne de mille deux cents jetons et trois cents jetons ajoutés par tour. Le
+              premier tour facture mille cinq cents jetons d'entrée, le deuxième mille huit cents, le
+              sixième trois mille. Au total, après six tours, vous avez payé treize mille cinq cents jetons
+              d'entrée pour une tâche dont le contenu utile, à la fin, en pèse trois mille : quatre fois et
+              demie le poids du dernier appel. Ce n'est
+              pas un détail d'optimisation, c'est la structure du coût d'un agent, et elle décide de ce que
+              vous pouvez vous permettre en production.
 
-              Pour un agent, la fenêtre est une mémoire de travail payante, pas un disque dur. Les
-              résultats d'outils volumineux se résument avant d'entrer dans l'historique, le détail reste
-              dans un état que l'agent relit par un outil quand il en a besoin. C'est le sujet des séances
-              8 et 9.
+              Trois leviers agissent sur cette facture, et aucun ne touche à la qualité. Le premier est le
+              résumé des résultats d'outils avant leur entrée dans l'historique : une trace de douze
+              factures tient en trois lignes utiles. Le deuxième est l'état tenu hors du contexte, que
+              l'agent relit par un outil quand il en a besoin, et c'est l'objet des séances 8 et 9. Le
+              troisième est le cache de préfixe proposé par les fournisseurs : ils facturent moins cher un
+              début de prompt déjà vu. Au 25 novembre 2026, la documentation d'Anthropic annonce une écriture en cache à 1,25 fois le
+              prix d'entrée pour une durée de vie de cinq minutes, à 2 fois pour une heure, et une lecture à
+              0,1 fois le prix d'entrée, avec des exceptions plus basses selon les modèles, pour un préfixe
+              d'au moins 512 à 4 096 jetons selon le modèle ; celle d'OpenAI annonce une remise pouvant
+              aller jusqu'à 95 pour cent sur les jetons d'entrée réutilisés, à partir de 1 024 jetons. Ces
+              chiffres bougent : ce qui ne bouge pas, c'est la règle d'architecture qu'ils imposent, mettre
+              ce qui ne change pas au début du prompt, et ce qui change à la fin.
+
+              La fenêtre de contexte, elle, est la longueur maximale acceptée, et les annonces de fenêtres
+              très larges sont une facilité trompeuse. L'article Lost in the Middle: How Language Models Use
+              Long Contexts, de Nelson F. Liu et six coauteurs, déposé le 6 juillet 2023 et publié dans la
+              revue TACL, mesure la même question posée avec l'information utile placée à des endroits
+              différents du contexte. Le résultat est net : les performances sont les meilleures quand
+              l'information se trouve au début ou à la fin, et se dégradent nettement quand le modèle doit
+              aller la chercher au milieu d'un long contexte, y compris pour les modèles explicitement
+              conçus pour les contextes longs. La conclusion pratique est l'inverse du réflexe : ce qui
+              compte n'est pas de tout mettre dans le contexte, mais d'y mettre peu, et aux bons endroits.
+
+              Pour un agent, retenez la fenêtre comme une mémoire de travail payante, pas comme un disque
+              dur. Vous en mesurerez l'effet en séance 5, quand votre boucle posera son plafond d'étapes :
+              ajoutez y l'affichage des jetons envoyés à chaque tour, c'est trois lignes. Un agent qui ne
+              compte pas ses jetons est un agent dont personne ne peut prévoir le coût.
             figures:
               - nom: corps-02a.jpg
                 legende: "La fenêtre de contexte est ce que le modèle peut relire d'un coup, pas ce qu'il sait"
+              - nom: cout-du-contexte.svg
+                legende: "Six tours d'agent, et les jetons d'entrée cumulés : le total ne monte pas en ligne droite"
           - titre: Dans le moteur, l'architecture d'un transformeur
             texte: >-
-              L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement
-              changé depuis : ce sont l'échelle, la qualité des données et l'alignement qui ont produit le
-              saut d'usage. Le texte est découpé en jetons, chaque jeton reçoit son plongement et une
-              information de position, puis le même bloc est traversé de trente à cent vingt fois. Chaque
-              bloc enchaîne une attention multi-tête, où chaque jeton regarde les autres, un réseau
-              dense qui transforme le résultat, une normalisation et une connexion résiduelle qui laisse
-              passer le signal d'origine. La dernière couche projette sur le vocabulaire et donne la
-              probabilité de chaque jeton suivant.
+              L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement changé
+              depuis : ce sont l'échelle, la qualité des données et l'alignement qui ont produit le saut
+              d'usage. L'article Attention Is All You Need, d'Ashish Vaswani et sept coauteurs, déposé le 12
+              juin 2017, propose une architecture fondée uniquement sur l'attention, qui se passe
+              entièrement de récurrence et de convolution. Deux précisions utiles, parce qu'on les lit
+              rarement. Le modèle de cet article est un encodeur-décodeur destiné à la traduction, et ses résultats
+              sont des scores de traduction, 28,4 BLEU en anglais vers allemand et 41,8 en anglais vers
+              français. Les modèles génératifs, eux, n'ont besoin que de la moitié décodeur, celle qui
+              produit la suite jeton après jeton, et c'est cette moitié là que décrivent les modèles ouverts
+              dont l'architecture est publiée. Et son argument principal est la parallélisation : il annonce un entraînement en
+              trois jours et demi sur huit cartes graphiques, là où l'état de l'art demandait bien
+              davantage.
+
+              Le trajet d'un jeton dans la pile est toujours le même. Le texte est découpé, chaque jeton
+              reçoit son plongement et une information de position, puis le même bloc est traversé plusieurs
+              dizaines de fois. Chaque bloc enchaîne une attention multi-tête, un réseau dense qui
+              transforme le résultat, une normalisation et une connexion résiduelle qui laisse passer le
+              signal d'origine. La dernière couche projette sur le vocabulaire et donne la probabilité de
+              chaque jeton suivant.
+
+              Au cœur du bloc, l'attention se décompose en trois rôles, et les connaître rend la
+              documentation lisible. Chaque jeton produit une requête, ce qu'il cherche. Chaque jeton
+              produit aussi une clé, ce qu'il propose. Le produit d'une requête par les clés donne des
+              scores, qui sont normalisés, et ces scores servent à reprendre les valeurs, c'est à dire
+              l'information effectivement récupérée. Dans « le trophée n'entre pas dans la valise car il est
+              trop grand », la requête portée par « il » s'accorde mieux avec la clé de « trophée » qu'avec
+              celle de « valise », et aucune règle de grammaire n'a été écrite pour cela. Plusieurs têtes
+              font ce travail en parallèle, chacune ayant appris un type de lien, et leurs sorties sont
+              concaténées.
+
+              Une pièce discrète mérite son paragraphe : le masque causal. Pendant l'entraînement, un jeton
+              n'a le droit de regarder que ce qui le précède. Sans ce masque, prédire le mot suivant
+              reviendrait à le recopier, et l'exercice n'apprendrait rien. C'est ce masque qui fait d'un
+              décodeur un modèle génératif, et c'est aussi lui qui permet de réutiliser les calculs des
+              jetons déjà traités, ce qu'on appelle le cache des clés et des valeurs : sans lui, chaque
+              jeton produit coûterait le recalcul de toute la phrase.
 
               Quatre propriétés de ce montage expliquent presque tout le reste. La phrase entière est
-              traitée d'un bloc, ce qui rend l'entraînement massivement parallélisable sur accélérateurs,
-              là où les réseaux récurrents antérieurs devaient avancer mot par mot. L'attention crée un
-              lien direct entre deux jetons distants de trois ou de trois mille positions, ce qui met fin
-              à la mémoire qui s'efface. L'empilement des mêmes briques permet des représentations de plus
-              en plus abstraites, de la syntaxe vers le sens puis vers l'intention apparente. Et la
-              recette monte en échelle de façon régulière, ce qui a justifié la course aux paramètres.
+              traitée d'un bloc, ce qui rend l'entraînement massivement parallélisable, là où les réseaux
+              récurrents devaient avancer mot par mot. L'attention crée un lien direct entre deux jetons
+              distants de trois ou de trois mille positions, ce qui met fin à la mémoire qui s'efface.
+              L'empilement des mêmes briques permet des représentations de plus en plus abstraites, de la
+              syntaxe vers le sens. Et la recette monte en échelle de façon régulière, ce qui a justifié la
+              course aux paramètres, jusqu'à ce que Chinchilla rappelle en 2022 qu'il faut aussi monter la
+              quantité de texte.
 
-              Un exemple rend l'attention concrète. Dans « le trophée n'entre pas dans la valise car il
-              est trop grand », le modèle doit savoir que « il » désigne le trophée et non la valise.
-              Aucune règle de grammaire ne le lui dit : il a appris à porter l'essentiel de l'attention de
-              « il » sur « trophée », et bien moins sur « valise ». Chaque jeton émet une requête, la
-              compare aux clés de tous les autres, et les scores obtenus pondèrent l'information
-              récupérée. Plusieurs têtes travaillent en parallèle, l'une sur la syntaxe, l'autre sur les
-              références, l'autre sur le thème, et leurs résultats sont fusionnés.
+              Ce qui a été proposé depuis 2017 tient dans quatre travaux publics dont vous lirez les noms
+              partout. Ce sont des propositions, pas un inventaire de ce que contient tel ou tel produit :
+              la seule architecture dont nous puissions parler avec certitude est celle des modèles qui
+              publient la leur. RoFormer, de Jianlin Su et ses coauteurs, déposé le 20 avril
+              2021, introduit la position par rotation, RoPE, qui encode la position par une rotation et
+              installe la dépendance relative directement dans l'attention. FlashAttention, de Tri Dao et
+              quatre coauteurs, déposé le 27 mai 2022, calcule exactement la même attention en organisant
+              les lectures et écritures mémoire, et annonce un entraînement trois fois plus rapide sur
+              GPT-2. GQA, de Joshua Ainslie et cinq coauteurs, déposé le 22 mai 2023 et accepté à EMNLP 2023, place
+              un nombre intermédiaire de têtes de clés et de valeurs entre une seule et autant que de
+              requêtes, et obtient une qualité proche de l'attention multi-tête à une vitesse comparable à
+              celle de l'attention à requête unique. Mixtral of Experts, publié le 8 janvier 2024 par l'équipe de
+              Mistral, applique le mélange d'experts : huit experts par couche, deux activés par jeton,
+              quarante-sept milliards de paramètres au total mais treize milliards actifs à l'inférence,
+              sous licence Apache 2.0. Aucun de ces articles ne vous dira ce qu'il y a dans un modèle
+              propriétaire, et personne d'extérieur ne le sait : ce que vous pouvez affirmer en réunion, ce
+              sont ces travaux là, et ce que les modèles ouverts déclarent dans leurs propres fiches.
+
+              Pour votre agent, cette plomberie a trois conséquences très concrètes. Le cache des clés et
+              des valeurs occupe de la mémoire proportionnelle à la longueur du contexte, ce qui explique
+              qu'un modèle local ralentisse quand la conversation s'allonge. L'attention étant quadratique,
+              un long contexte coûte en latence avant de coûter en qualité. Et comme la dernière couche ne
+              rend que des probabilités, le format de sortie n'est jamais garanti par le modèle : c'est
+              votre validation de schéma qui le garantit, en séance 5.
             figures:
               - nom: architecture-transformeur.svg
                 legende: "Du texte au vocabulaire, le même bloc empilé, et ce que l'attention résout"
+              - nom: attention-qkv.svg
+                legende: "Requête, clé, valeur, le masque causal, et les pièces remplacées depuis 2017"
           - titre: L'échantillonnage, ou comment on règle le hasard
             texte: >-
               La dernière couche donne des scores ; elle ne choisit pas. Le choix revient à
@@ -882,6 +1211,47 @@ blocs:
                   - [Niveau de qualité, Le plus élevé, Proche sur de nombreux usages, Variable]
                   - [Audit possible, Non, Partiel, Complet]
                   - [Mise en route, Immédiate, Installation et matériel, Installation et matériel]
+          - titre: Lire la fiche d'un modèle en cinq minutes
+            texte: >-
+              Choisir un modèle sans lire sa fiche, c'est choisir sur la réputation. Or ce qui décide, pour
+              un agent, tient dans six lignes qu'on trouve toujours au même endroit, chez un fournisseur
+              distant comme sur la fiche d'un modèle ouvert.
+
+              La première est la fenêtre de contexte, et il faut en distinguer deux : ce que le modèle
+              accepte en entrée, et ce qu'il accepte de produire en sortie. Un modèle qui lit deux cent
+              mille jetons n'en rend souvent que quelques milliers, et une boucle d'agent bute sur la
+              seconde limite bien avant la première.
+
+              La deuxième est l'appel d'outils. La question n'est pas de savoir si le modèle sait parler
+              JSON, mais s'il expose un vrai mécanisme d'appel de fonctions, avec des schémas et des appels
+              parallèles. C'est le critère qui élimine le plus de candidats pour un agent, et il ne se voit
+              pas sur un classement public.
+
+              La troisième est la sortie structurée garantie, parfois appelée mode JSON strict. Sans elle,
+              votre code doit traiter un texte presque valide, et vous écrirez des rustines. Avec elle,
+              l'erreur de format disparaît d'un coup.
+
+              Restent la date de coupure des connaissances, qui vous dit ce qu'il faut absolument fournir
+              par outil ; le prix par million de jetons, en distinguant entrée, sortie et cache, parce que
+              c'est l'entrée qui domine dans un agent ; et la licence ou les conditions d'usage, qui disent
+              où partent vos données et ce que vous avez le droit d'en faire. Pour un modèle ouvert, ajoutez
+              la taille en paramètres et la quantification disponible, c'est à dire ce qu'il faut de mémoire
+              pour l'exécuter.
+
+              Faites l'exercice une fois, en vrai : ouvrez la fiche du modèle que vous comptez utiliser, et
+              remplissez les six lignes du tableau ci-dessous dans votre fichier modele.md. Si une ligne
+              reste vide parce que le fournisseur ne la publie pas, c'est une information en soi, et elle
+              mérite d'être écrite telle quelle.
+            tableaux:
+              - titre: "Six lignes à relever sur une fiche, avant de choisir"
+                entetes: [Ligne, Ce qu'il faut relever, Ce que ça décide pour votre agent]
+                lignes:
+                  - [Fenêtre de contexte, "Entrée et sortie, séparément", La taille de l'historique et des documents]
+                  - [Appel d'outils, "Schémas, appels parallèles, fiabilité", Si un agent est seulement possible]
+                  - [Sortie structurée, Mode strict garanti ou non, La quantité de code de rattrapage]
+                  - [Date de coupure, Ce que le modèle ignore, Ce qu'il faut fournir par un outil]
+                  - [Prix, "Entrée, sortie et cache, par million", "Le coût réel, dominé par l'entrée"]
+                  - [Licence et données, "Où vont vos données, ce qui est permis", Si le projet est tenable chez vous]
           - titre: Choisir un modèle pour un agent, et le faire tourner chez soi
             texte: >-
               Un agent sollicite le modèle autrement qu'un assistant de conversation. Ce qui compte en
@@ -978,11 +1348,108 @@ blocs:
               multipliant le nombre d'appels attendus par la taille moyenne de contexte. Vous la vérifierez
               en séance 7, quand le modèle sera réellement branché, et l'écart entre estimation et mesure
               est en soi un enseignement.
+          - titre: Résumé de la séance
+            texte: >-
+              Dix phrases, qui suffisent à réviser cette séance avant la suivante.
+
+              Un : un modèle de langage est un fichier de poids et une fonction qui rend une probabilité
+              pour chaque jeton suivant, rien de plus. Deux : il ne cherche pas, ne se souvient pas, ne
+              calcule pas et ne sait pas qu'il ignore, et chacune de ces quatre absences se compense par du
+              code à vous. Trois : tout ce qu'il produit, y compris un identifiant ou un montant, est une
+              suite plausible, pas un fait vérifié. Quatre : les jetons décident de votre facture, le
+              français en coûte plus que l'anglais, et les identifiants et les nombres en coûtent beaucoup.
+
+              Cinq : l'attention compare chaque jeton aux précédents, le masque causal l'empêche de regarder
+              vers la droite, et plusieurs têtes apprennent chacune un type de lien. Six : le bloc de 2017 n'a pas changé de principe, et quatre travaux publics en ont proposé des
+              pièces neuves, RoPE pour la position, FlashAttention pour la vitesse sans approximation, GQA
+              pour le partage des têtes de clés et de valeurs, le mélange d'experts pour n'activer qu'une
+              part du modèle. Sept : la fenêtre de contexte
+              est une mémoire de travail payante, l'information placée au milieu d'un long contexte est
+              moins bien exploitée, et un agent paie son historique à chaque tour.
+
+              Huit : les quatre familles d'apprentissage sont supervisé, non supervisé, auto-supervisé et
+              renforcement, et un modèle de langage est pré-entraîné en auto-supervisé puis réglé et aligné.
+              Neuf : la question qui décide de votre architecture est de savoir si le chemin s'écrit à
+              l'avance, une fonction si oui, un workflow si les étapes seules sont connues, un agent
+              seulement sinon. Dix : votre jeu d'évaluation est la seule chose qui transforme une impression
+              de qualité en mesure, et il s'écrit à la main, cas par cas.
+          - titre: Astuces pour retenir cette séance
+            texte: >-
+              Faites l'expérience des cinq phrases. Posez les cinq débuts de la section à votre fournisseur,
+              notez les réponses, recommencez à température zéro puis à un. Dix minutes, et vous n'oublierez
+              plus jamais la différence entre une suite probable et une réponse vraie.
+
+              Mesurez vos jetons une fois, et vous aurez l'intuition pour toujours. Avec la bibliothèque tiktoken et l'encodeur o200k_base, « The invoice is overdue by thirty
+              days and must be chased today. » compte treize jetons, et « La facture est en retard de trente
+              jours et doit être relancée aujourd'hui. » en compte seize, soit un quart de plus. Sur une
+              autre paire du même projet, « Send a reminder to the customer about the unpaid invoice. » en
+              compte onze et « Envoyez une relance au client au sujet de la facture impayée. » en compte
+              dix-sept, soit la moitié de plus : l'écart dépend de la phrase, pas seulement de la langue.
+              FAC-011 coûte trois jetons, découpé en FAC, tiret et 011, et 7 730 000 en coûte cinq, découpé
+              en morceaux qui n'ont aucun sens arithmétique. Refaites la mesure sur vos propres phrases : c'est l'affaire de cinq
+              lignes de Python, et le résultat dépend de l'encodeur, donc du modèle.
+
+              Retenez quatre mots dans l'ordre du trajet, et vous saurez relire n'importe quelle
+              documentation : jeton, plongement, attention, échantillonnage. Si vous pouvez expliquer ce que
+              chacun reçoit et ce qu'il rend, vous avez la séance.
+
+              Pour l'architecture, une phrase suffit : requête, clé, valeur. Ce que je cherche, ce que tu
+              proposes, ce que je récupère. Dites la à voix haute devant l'exemple du trophée et de la
+              valise, et le mécanisme restera.
+
+              Avant d'écrire la moindre ligne d'agent, prenez l'habitude de poser la question du chemin :
+              est-ce que je peux écrire d'avance la suite des étapes ? Si oui, vous venez de vous épargner
+              une boucle, une facture et une semaine de débogage.
+
+              Enfin, gardez un ordre de grandeur en tête pour le coût : une consigne de mille deux cents
+              jetons et six tours d'agent à trois cents jetons, c'est treize mille cinq cents jetons
+              d'entrée facturés, pas trois mille. C'est le chiffre qui vous fera résumer les résultats d'outils sans qu'on vous le
+              demande.
+            tableaux:
+              - titre: "Quatre absences du modèle, et la pièce de code qui les comble"
+                entetes: [Ce qui manque au modèle, Ce que vous écrivez, Quand vous l'écrirez]
+                lignes:
+                  - [La connaissance fraîche, Un outil qui lit vos données, Séance 5]
+                  - [La mémoire entre deux appels, Un état relu et résumé, Séances 8 et 9]
+                  - [Le calcul exact, Une fonction qui additionne, Séance 5]
+                  - [L'aveu d'ignorance, Un critère d'arrêt et une validation humaine, Séance 15]
+          - titre: Sources de la séance
+            texte: >-
+              Voici les sources des affirmations datées et chiffrées de cette séance. Chaque adresse a été
+              ouverte avant d'être écrite, et chaque date est celle du dépôt de l'article ou de la
+              publication de la page, pas celle d'une version ultérieure. Deux précisions d'honnêteté. Les
+              ordres de grandeur de mémoire pour l'exécution locale sont des estimations à vérifier sur
+              votre propre machine, car ils dépendent de la quantification et du contexte. Et les prix de
+              cache cités valent au 25 novembre 2026 : ils changeront, la règle d'architecture qu'ils
+              imposent ne changera pas.
+
+              Deux conseils de lecture, les mêmes qu'en séance 1. Pour un article de recherche, lisez le
+              titre, le résumé et la section d'expériences. Pour une documentation de fournisseur, regardez
+              la date de mise à jour, et vérifiez toujours un prix sur la page de tarification plutôt que
+              dans un article de blog.
+            tableaux:
+              - titre: "Les articles et pages cités, dans l'ordre de la séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Vaswani et al., Attention Is All You Need", 12 juin 2017, "https://arxiv.org/abs/1706.03762"]
+                  - ["Brown et al., Language Models are Few-Shot Learners (GPT-3)", 2020, "https://arxiv.org/abs/2005.14165"]
+                  - ["Su et al., RoFormer (position par rotation, RoPE)", 20 avril 2021, "https://arxiv.org/abs/2104.09864"]
+                  - ["Ouyang et al., InstructGPT", 4 mars 2022, "https://arxiv.org/abs/2203.02155"]
+                  - ["Hoffmann et al., Training Compute-Optimal Large Language Models", 29 mars 2022, "https://arxiv.org/abs/2203.15556"]
+                  - ["Dao et al., FlashAttention", 27 mai 2022, "https://arxiv.org/abs/2205.14135"]
+                  - ["Ainslie et al., GQA (EMNLP 2023)", 22 mai 2023, "https://arxiv.org/abs/2305.13245"]
+                  - ["Liu et al., Lost in the Middle (TACL)", 6 juillet 2023, "https://arxiv.org/abs/2307.03172"]
+                  - ["Jiang et al., Mixtral of Experts", 8 janvier 2024, "https://arxiv.org/abs/2401.04088"]
+                  - ["Anthropic, Building effective agents", 19 décembre 2024, "https://www.anthropic.com/engineering/building-effective-agents"]
+                  - ["Anthropic, documentation du cache de prompt", consultée le 25 novembre 2026, "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]
+                  - ["OpenAI, guide du cache de prompt", consultée le 25 novembre 2026, "https://developers.openai.com/api/docs/guides/prompt-caching"]
         travaux_pratiques: >-
-          Travail guidé, environ 3 h. Commencez par compter les jetons : prenez trois textes de votre
-          projet, une consigne, une ligne de facture et une trace, et mesurez leur taille en jetons avec
-          l'outil de comptage de votre fournisseur ou une bibliothèque locale. Comparez la même phrase en
-          français et en anglais, et notez l'écart.
+          Travail guidé, environ 3 h. Commencez par compter les jetons : reprenez le script de la
+          section « Mesurez vos jetons vous même », installez tiktoken, et mesurez trois textes de votre
+          projet, une consigne, une ligne de facture et une trace. Comparez la même phrase en français et
+          en anglais, notez l'écart, et regardez le découpage d'un identifiant : c'est là que se voient
+          les erreurs de recopie. Terminez par le calcul du coût d'une boucle de six tours, consigne
+          comprise, et comparez le au chiffre de la séance.
 
           Installez ensuite un modèle local instruit et faites lui produire trois réponses à la même
           question, à température zéro puis à température élevée. Observez la variation, et expliquez en

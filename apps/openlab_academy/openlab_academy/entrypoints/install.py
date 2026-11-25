@@ -116,6 +116,29 @@ def preparer_lancement(commit: bool = True) -> None:
     cohorte.ouvrir_pilote(commit=commit)
 
 
+LECON = "Course Lesson"
+
+
+def preparer_contenu_long() -> None:
+    """Élargit la colonne du contenu des leçons, que l'application LMS déclare en Text, donc 65 535 octets.
+
+    Une séance de ce parcours, avec ses tableaux, ses figures et ses extraits de code, dépasse cette limite :
+    MariaDB refuse l'insertion (« Data too long for column 'content' ») et c'est tout le parcours qui échoue
+    à la publication, sans que rien ne le laisse prévoir au moment de la rédaction. Le type est changé par un
+    « Property Setter », le mécanisme prévu par Frappe pour personnaliser le champ d'une application tierce :
+    la migration le respecte, là où un ALTER TABLE à la main serait défait au prochain `bench migrate`.
+    """
+    from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+    champ = frappe.get_meta(LECON).get_field("content")
+    if champ is None or champ.fieldtype == "Long Text":
+        return
+    make_property_setter(LECON, "content", "fieldtype", "Long Text", "Select",
+                         for_doctype=False, validate_fields_for_doctype=False)
+    frappe.clear_cache(doctype=LECON)
+    frappe.db.updatedb(LECON)
+
+
 def after_install(commit: bool = True) -> None:
     reglages_source_frappe.initialiser()
     reglages_evaluation_frappe.preparer()
@@ -126,6 +149,7 @@ def after_install(commit: bool = True) -> None:
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    preparer_contenu_long()
     # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
     # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
     depot_filieres_frappe.preparer()
@@ -151,6 +175,7 @@ def after_migrate(commit: bool = True) -> None:
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    preparer_contenu_long()
     # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
     # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
     depot_filieres_frappe.preparer()

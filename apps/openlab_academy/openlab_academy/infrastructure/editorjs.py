@@ -18,7 +18,7 @@ def _e(texte: str) -> str:
     return html.escape(texte, quote=False)
 
 
-_ADRESSE = re.compile(r"""https?://[^\s<>"'`]+""")
+_ADRESSE = re.compile(r"""https://[^\s<>"'`]+""")
 _PONCTUATION_FINALE = ".,;:!?)»"
 
 
@@ -27,8 +27,8 @@ def _prose(texte: str) -> str:
 
     Le découpage se fait sur le texte d'origine, jamais sur le texte échappé : une adresse s'arrête au
     premier guillemet, chevron ou blanc, donc elle ne peut pas sortir de son attribut, et chaque morceau
-    est échappé pour son contexte (OWASP A03). Seuls http et https sont reconnus : « javascript: »,
-    « data: » et « file: » restent du texte. La ponctuation finale reste hors du lien.
+    est échappé pour son contexte (OWASP A03). Seul https est reconnu : « javascript: »,
+    « data: », « file: » et « http: » en clair restent du texte, comme dans `html_blocs`. La ponctuation finale reste hors du lien.
     """
     morceaux, position = [], 0
     for trouve in _ADRESSE.finditer(texte):

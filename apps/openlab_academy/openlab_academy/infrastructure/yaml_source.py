@@ -12,6 +12,10 @@ from openlab_academy.domain.reglages import Reglages, ReglagesInvalides
 from openlab_academy.domain.reglages_evaluation import Chaine
 
 PARCOURS_DIR = pathlib.Path(__file__).parents[1] / "data" / "parcours"
+
+# Une section de cours : tout le reste est une faute de frappe, et une faute de frappe qui passe
+# fait disparaître du contenu sans bruit.
+CLES_DE_SECTION = frozenset({"titre", "texte", "figures", "tableaux", "code"})
 _NOM_ARCHIVE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.zip")
 _NOM_IMAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:jpg|jpeg|png|webp|svg)")
 _LISTES_PROJET = ("objectifs", "fonctionnalites", "stack", "criteres_acceptation", "livrables")
@@ -231,6 +235,10 @@ class _Lecteur:
         resultat = []
         for i, s in enumerate(self._entrees(brut, chemin)):
             ou = f"{chemin}[{i}]"
+            inconnues = sorted(set(s) - CLES_DE_SECTION)
+            if inconnues:
+                raise FormatInvalide(f"{self.source}: {ou} porte des clés inconnues : "
+                                     f"{', '.join(inconnues)} ; attendu {', '.join(sorted(CLES_DE_SECTION))}")
             paragraphes = tuple(p.strip() for p in re.split(r"\n+", str(s.get("texte") or "")) if p.strip())
             resultat.append(self._construire(
                 Section, ou, titre=str(s.get("titre") or ""), paragraphes=paragraphes,

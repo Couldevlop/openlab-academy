@@ -185,3 +185,35 @@ class TestChampsLancement(FrappeTestCase):
                 fonction(commit=False)
             publication.assert_called_once()
             self.assertTrue(frappe.db.exists("Custom Field", {"dt": "Course Lesson", "fieldname": "video_lecon"}))
+
+
+class TestContenuLongDesLecons(FrappeTestCase):
+    """Une leçon riche dépasse 65 535 octets : la colonne doit l'accepter, sinon la publication échoue.
+
+    Le champ `content` de « Course Lesson » est déclaré Text par l'application LMS, donc stocké en `text`
+    dans MariaDB. Les séances de ce parcours, avec leurs tableaux, leurs figures et leurs extraits de code,
+    passent cette limite : MariaDB refuse alors l'insertion avec « Data too long for column 'content' », et
+    tout le parcours échoue à la publication. L'installation élargit donc la colonne, par le mécanisme
+    prévu pour cela, et cette garantie est vérifiée ici.
+    """
+
+    def tearDown(self):
+        frappe.db.rollback()
+
+    def test_colonne_contenu_au_dela_de_65535_octets(self):
+        install.preparer_contenu_long()
+        type_colonne = frappe.db.sql(
+            """select data_type from information_schema.columns
+               where table_schema = database() and table_name = 'tabCourse Lesson'
+                 and column_name = 'content'""")[0][0]
+        self.assertIn(type_colonne.lower(), ("mediumtext", "longtext"))
+
+    def test_une_lecon_de_quatre_vingt_mille_octets_s_enregistre(self):
+        install.preparer_contenu_long()
+        cours = frappe.get_doc({"doctype": "LMS Course", "title": "Contenu long essai",
+                                "short_introduction": "x", "description": "x"}).insert(ignore_permissions=True)
+        chapitre = frappe.get_doc({"doctype": "Course Chapter", "title": "Chapitre",
+                                   "course": cours.name}).insert(ignore_permissions=True)
+        lecon = frappe.get_doc({"doctype": "Course Lesson", "title": "Leçon longue", "course": cours.name,
+                                "chapter": chapitre.name, "content": "é" * 40000}).insert(ignore_permissions=True)
+        self.assertEqual(len(frappe.db.get_value("Course Lesson", lecon.name, "content")), 40000)

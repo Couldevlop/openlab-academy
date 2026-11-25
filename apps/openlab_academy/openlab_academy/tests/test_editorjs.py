@@ -139,10 +139,13 @@ class TestAdressesCliquables(unittest.TestCase):
         self.assertIn('href=\\"https://exemple.ci/b\\"', rendu)
         self.assertNotIn('href=\\"https://exemple.ci/b.\\"', rendu)
 
-    def test_seuls_http_et_https_deviennent_des_liens(self):
-        """OWASP A03 : ni javascript:, ni data:, ni file: ; le texte reste du texte."""
+    def test_seul_https_devient_un_lien(self):
+        """OWASP A03 : ni javascript:, ni data:, ni file:, ni http en clair ; le texte reste du texte.
+
+        La même règle que `html_blocs`, pour qu'une leçon retouchée dans l'éditeur riche garde exactement
+        les liens qu'elle avait : deux politiques différentes feraient disparaître des sources en silence."""
         for adresse in ("javascript:alert(1)", "data:text/html;base64,PHA+", "file:///etc/passwd",
-                        "ftp://exemple.ci/a"):
+                        "ftp://exemple.ci/a", "http://exemple.ci/a"):
             section = Section("S", (f"Voir {adresse} pour la suite.",))
             rendu = texte(editorjs.lecon_module(Module("01", "M", "c", "l", cours=(section,)), "D", 3))
             self.assertNotIn("<a href", rendu, adresse)
