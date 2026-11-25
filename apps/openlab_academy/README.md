@@ -142,11 +142,11 @@ inscriptions suivantes.
 
 | Rôle | Peut |
 |---|---|
-| **Intendant OpenLab** (économe, créé à l'installation) | saisir les tarifs, voir l'écran Intendance (`/espace/intendance` : filtres, fiche, export Excel), enregistrer un virement, accorder un délai ; lire les réglages de paiement |
+| **Intendant OpenLab** (économe, créé à l'installation) | saisir les tarifs, voir l'écran Intendance (`/espace/intendance` : filtres, fiche, export Excel), constater un versement (virement ou mobile money), accorder un délai ; lire les réglages de paiement |
 | **System Manager** (administrateur) | tout ce que fait l'intendant, plus les réglages de paiement et l'écran Finances (`/espace/finances`, vue résumée) |
 | Apprenant | voir et régler son dossier (`/espace/paiement/<parcours>`), choisir ou changer son mode, donner son téléphone |
 
-Donner le rôle : Desk → Utilisateur → Rôles → « Intendant OpenLab ». Toute action d'un agent (virement, délai) et tout
+Donner le rôle : Desk → Utilisateur → Rôles → « Intendant OpenLab ». Toute action d'un agent (versement, délai) et tout
 changement de mode d'un apprenant sont journalisés (qui, quoi, quand, avant/après, motif) ; le journal se lit dans la
 fiche de l'apprenant, écran Intendance. Les rôles de l'équipe (System Manager, Moderator, Course Creator, Batch
 Evaluator, Intendant OpenLab) ne sont jamais bloqués.
@@ -213,7 +213,7 @@ Account). Sans compte sortant, le canal e-mail est ignoré.
 - Un parcours en retard est **bloqué seul** : toute page de ce parcours redirige vers `/espace/paiement/<parcours>`,
   l'API des leçons et des quiz refuse ; les autres parcours à jour restent ouverts. Rien n'est stocké : le blocage
   est recalculé à chaque requête depuis l'échéancier, les paiements confirmés et le délai accordé.
-- Déblocage : paiement CinetPay confirmé, virement enregistré par l'intendance, ou **délai** accordé (date limite et
+- Déblocage : paiement CinetPay confirmé, versement constaté par l'intendance, ou **délai** accordé (date limite et
   motif obligatoires).
 - Inscription refusée plus de 2 mois après le début de la cohorte (réglable).
 
@@ -234,11 +234,18 @@ bench --site <site> execute openlab_academy.entrypoints.paiement.envoyer_rappels
 
 Les e-mails passent par la file d'envoi de Frappe (Desk → Email Queue).
 
-### Virements
+### Versements constatés à la main (virement, mobile money)
 
-L'apprenant voit les instructions de virement sur sa page de paiement. À réception, l'intendant ouvre la fiche
-(`/espace/intendance` → apprenant) → « Enregistrer un virement » : montant, référence (unique), date, motif. Le
-virement est confirmé d'office et débloque aussitôt le parcours s'il couvre l'échéance en retard.
+L'apprenant voit sur sa page de paiement les instructions de virement et, si les réglages mobile money sont
+renseignés, le numéro à créditer chez Orange Money, MTN MoMo ou Wave, avec la référence de son dossier. À réception,
+l'intendant ouvre la fiche (`/espace/intendance` → apprenant) → « Constater un versement » : moyen, montant,
+référence de l'opérateur, date, motif. Le versement est confirmé d'office et débloque aussitôt le parcours s'il
+couvre l'échéance en retard.
+
+La référence attendue est celle **de l'opérateur**, pas celle du dossier : elle n'est unique que pour un moyen
+donné, donc deux opérateurs peuvent porter le même numéro de transaction sans se gêner, et un dossier mensuel
+reçoit plusieurs versements. `cinetpay` ne se constate jamais à la main : la passerelle l'écrit elle-même après
+vérification auprès d'elle.
 
 ### CinetPay : mise en service et essai
 

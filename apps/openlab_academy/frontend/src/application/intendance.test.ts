@@ -43,13 +43,15 @@ describe('intendance', () => {
 
   it('virement : saisie relue (montant entier, blancs ôtés) puis envoyée', async () => {
     const { ports, cas } = monter()
-    await cas.enregistrerVirement.executer('DP-0001', {
+    await cas.enregistrerVersement.executer('DP-0001', {
+      moyen: 'wave',
       montant: '50 000',
       reference: ' VIR-1 ',
       date: '2026-11-02',
       motif: ' Relevé ',
     })
-    expect(ports.intendance.enregistrerVirement).toHaveBeenCalledWith('DP-0001', {
+    expect(ports.intendance.enregistrerVersement).toHaveBeenCalledWith('DP-0001', {
+      moyen: 'wave',
       montant: 50000,
       reference: 'VIR-1',
       date_paiement: '2026-11-02',
@@ -59,12 +61,12 @@ describe('intendance', () => {
 
   it('virement : montant vide ou référence manquante refusés sans appel au serveur', async () => {
     const { ports, cas } = monter()
-    const erreur = await cas.enregistrerVirement
-      .executer('DP-0001', { montant: '', reference: '', date: '2026-11-02', motif: 'x' })
+    const erreur = await cas.enregistrerVersement
+      .executer('DP-0001', { moyen: 'virement', montant: '', reference: '', date: '2026-11-02', motif: 'x' })
       .catch((e: unknown) => e)
     expect(erreur).toBeInstanceOf(ErreurDepot)
-    expect(messageErreur(erreur)).toBe('Indiquez le montant reçu. Indiquez la référence du virement.')
-    expect(ports.intendance.enregistrerVirement).not.toHaveBeenCalled()
+    expect(messageErreur(erreur)).toBe('Indiquez le montant reçu. Indiquez la référence du versement.')
+    expect(ports.intendance.enregistrerVersement).not.toHaveBeenCalled()
   })
 
   it('délai : date après aujourd’hui et motif, sinon refus local', async () => {

@@ -1,8 +1,9 @@
 // Adaptateurs de chaque port : API de Frappe (évaluation, paiement), stockage et navigation du navigateur, horloge
 // système.
 import type { Ports } from '../application/cas-usages'
-import { ClientFrappe, RACINE_PAIEMENT, type RequeteFrappe } from './frappe/client'
+import { ClientFrappe, RACINE_FRAPPE, RACINE_PAIEMENT, type RequeteFrappe } from './frappe/client'
 import {
+  CompteFrappe,
   DepotCorrectionFrappe,
   DepotIntendanceFrappe,
   DepotPaiementFrappe,
@@ -24,6 +25,7 @@ export function creerPorts(
   const client = new ClientFrappe(requete)
   const clientPaiement = new ClientFrappe(requete, RACINE_PAIEMENT)
   return {
+    compte: new CompteFrappe(new ClientFrappe(requete, RACINE_FRAPPE)),
     correction: new DepotCorrectionFrappe(client),
     relecture: new DepotRelectureFrappe(client),
     retour: new DepotRetourFrappe(client),

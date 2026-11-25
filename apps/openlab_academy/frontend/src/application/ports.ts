@@ -2,7 +2,7 @@
 // Les adaptateurs (infrastructure) les implémentent ; un échec d'appel est une ErreurDepot.
 import type { ChargeCorrection, FileCorrection, ResultatLot, VersionTexte, VueCopie } from '../domaine/correction'
 import type { Brouillon, ResumeRelecture, SaisieRelecture, VueRelecture } from '../domaine/relecture'
-import type { FicheIntendance, ResumeFinances, VueIntendance } from '../domaine/intendance'
+import type { FicheIntendance, MoyenConstate, ResumeFinances, VueIntendance } from '../domaine/intendance'
 import type { DossierPaiement, Mode, MonPaiement } from '../domaine/paiement'
 import type { CopieEnSouffrance, ReglagesEffectifs } from '../domaine/pilotage'
 import type { AccuseDepot, Retour } from '../domaine/retour'
@@ -40,8 +40,10 @@ export interface DepotPaiement {
   payer(cours: string): Promise<string>
 }
 
-/** Virement saisi par un agent, relu par le cas d'usage. */
-export interface Virement {
+/** Versement constate par un agent, relu par le cas d'usage. */
+export interface Versement {
+  /** Virement bancaire, ou l'operateur mobile money par lequel l'argent est arrive. */
+  moyen: MoyenConstate
   montant: number
   reference: string
   /** AAAA-MM-JJ */
@@ -53,7 +55,7 @@ export interface Virement {
 export interface DepotIntendance {
   intendance(filtres: Record<string, string>): Promise<VueIntendance>
   fiche(dossier: string): Promise<FicheIntendance>
-  enregistrerVirement(dossier: string, virement: Virement): Promise<void>
+  enregistrerVersement(dossier: string, versement: Versement): Promise<void>
   accorderDelai(dossier: string, jusquau: string, motif: string): Promise<void>
   /** Adresse du classeur Excel des lignes filtrées. */
   lienExport(filtres: Record<string, string>): string
@@ -82,6 +84,12 @@ export interface Droits {
 
 export interface Session {
   droits(): Droits
+}
+
+/** Le compte de la session : pour l'instant, en sortir. */
+export interface Compte {
+  /** Ferme la session cote serveur. Le serveur vide ensuite le stockage du navigateur. */
+  deconnecter(): Promise<void>
 }
 
 /** Quitte l'application pour une page externe (paiement). */

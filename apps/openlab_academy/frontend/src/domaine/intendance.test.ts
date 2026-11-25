@@ -13,13 +13,14 @@ import {
   parametresFiltres,
   trier,
   validerDelai,
-  validerVirement,
+  validerVersement,
   FILTRES_VIDES,
   type EtatLigne,
-  type SaisieVirement,
+  type SaisieVersement,
 } from './intendance'
 
-const virement = (autres: Partial<SaisieVirement> = {}): SaisieVirement => ({
+const virement = (autres: Partial<SaisieVersement> = {}): SaisieVersement => ({
+  moyen: 'virement',
   montant: '50000',
   reference: 'VIR-2026-001',
   date: '2026-11-02',
@@ -113,38 +114,38 @@ describe('tri du tableau', () => {
   })
 })
 
-describe('saisie d’un virement', () => {
+describe('saisie d’un versement', () => {
   const AUJOURDHUI = '2026-11-02'
 
   it('saisie complète : aucune erreur, montant lu sans espaces', () => {
-    expect(validerVirement(virement({ montant: '50 000' }), AUJOURDHUI)).toEqual({})
+    expect(validerVersement(virement({ montant: '50 000' }), AUJOURDHUI)).toEqual({})
     expect(montantSaisi('50 000')).toBe(50000)
   })
 
   it('montant vide, nul, décimal ou négatif refusé', () => {
-    expect(validerVirement(virement({ montant: '' }), AUJOURDHUI).montant).toBe('Indiquez le montant reçu.')
+    expect(validerVersement(virement({ montant: '' }), AUJOURDHUI).montant).toBe('Indiquez le montant reçu.')
     for (const m of ['0', '12,5', '-100', 'abc', '1e5']) {
-      expect(validerVirement(virement({ montant: m }), AUJOURDHUI).montant).toBe(
+      expect(validerVersement(virement({ montant: m }), AUJOURDHUI).montant).toBe(
         'Montant en francs CFA : un nombre entier positif.',
       )
     }
   })
 
   it('référence obligatoire (blancs compris), 140 caractères au plus', () => {
-    expect(validerVirement(virement({ reference: '  ' }), AUJOURDHUI).reference).toBe(
-      'Indiquez la référence du virement.',
+    expect(validerVersement(virement({ reference: '  ' }), AUJOURDHUI).reference).toBe(
+      'Indiquez la référence du versement.',
     )
-    expect(validerVirement(virement({ reference: 'x'.repeat(141) }), AUJOURDHUI).reference).toBe(
+    expect(validerVersement(virement({ reference: 'x'.repeat(141) }), AUJOURDHUI).reference).toBe(
       'Référence trop longue : 140 caractères au plus.',
     )
   })
 
   it('date requise et jamais dans le futur ; motif obligatoire', () => {
-    expect(validerVirement(virement({ date: '' }), AUJOURDHUI).date).toBe('Indiquez la date du virement.')
-    expect(validerVirement(virement({ date: '2026-11-03' }), AUJOURDHUI).date).toBe(
-      'La date du virement ne peut pas être dans le futur.',
+    expect(validerVersement(virement({ date: '' }), AUJOURDHUI).date).toBe('Indiquez la date du versement.')
+    expect(validerVersement(virement({ date: '2026-11-03' }), AUJOURDHUI).date).toBe(
+      'La date du versement ne peut pas être dans le futur.',
     )
-    expect(validerVirement(virement({ motif: ' ' }), AUJOURDHUI).motif).toBe('Le motif est obligatoire.')
+    expect(validerVersement(virement({ motif: ' ' }), AUJOURDHUI).motif).toBe('Le motif est obligatoire.')
   })
 })
 

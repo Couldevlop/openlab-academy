@@ -11,6 +11,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, add_to_date, getdate, now_datetime, nowdate
 
 from openlab_academy.domain.dossier_paiement import Statut, statut
+from openlab_academy.domain.paiement_mobile import OPERATEURS
 from openlab_academy.domain.echeancier import dixieme_suivant
 from openlab_academy.entrypoints import paiement, paiement_api
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe, PagesPaiementFrappe
@@ -59,7 +60,7 @@ class Base(FrappeTestCase):
     def virer(self, **champs):
         args = {"dossier": self.dossier, "montant": 10000, "reference": "VIR-2026-001",
                 "date_paiement": nowdate(), "motif": "Virement reçu"} | champs
-        return paiement_api.enregistrer_virement(**args)
+        return paiement_api.enregistrer_versement(**args)
 
     def journal(self, action):
         return frappe.get_all(JOURNAL, {"dossier": self.dossier, "action": action},
@@ -75,7 +76,7 @@ class TestDroits(Base):
             paiement_api.accorder_delai(self.dossier, add_days(nowdate(), 5), "Motif")
         frappe.set_user("Administrator")
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}), [])
-        self.assertEqual(self.journal("virement_enregistre") + self.journal("delai_accorde"), [])
+        self.assertEqual(self.journal("versement_enregistre") + self.journal("delai_accorde"), [])
         self.assertEqual(self.statut(), Statut.EN_RETARD)
 
     def test_visiteur_refuse(self):
@@ -89,7 +90,7 @@ class TestDroits(Base):
             self.virer()
 
     def test_points_reserves_aux_connectes_et_en_post(self):
-        for f in (paiement_api.enregistrer_virement, paiement_api.accorder_delai):
+        for f in (paiement_api.enregistrer_versement, paiement_api.accorder_delai):
             with self.subTest(f=f.__name__):
                 self.assertNotIn(f, frappe.guest_methods)
                 self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[f], ["POST"])
@@ -105,7 +106,7 @@ class TestVirement(Base):
                          ("virement", "confirme", 10000, "VIR-2026-001", self.intendant, "virement|VIR-2026-001"))
         self.assertEqual(getdate(p.date_paiement), aujourd_hui())
         self.assertEqual(self.statut(), Statut.A_JOUR)
-        (ligne,) = self.journal("virement_enregistre")
+        (ligne,) = self.journal("versement_enregistre")
         self.assertEqual((ligne.acteur, ligne.motif), (self.intendant, "Virement reçu"))
         self.assertEqual(json.loads(ligne.avant), {"paye": 0, "statut": "en_retard"})
         self.assertEqual(json.loads(ligne.apres)["paye"], 10000)
@@ -115,7 +116,7 @@ class TestVirement(Base):
         self.virer(reference="VIR-I")
         frappe.set_user("Administrator")
         self.virer(reference="VIR-A", montant=5000)
-        self.assertEqual([j.acteur for j in self.journal("virement_enregistre")], [self.intendant, "Administrator"])
+        self.assertEqual([j.acteur for j in self.journal("versement_enregistre")], [self.intendant, "Administrator"])
         self.assertEqual(frappe.db.get_value(PAIEMENT, {"reference": "VIR-A"}, "auteur"), "Administrator")
 
     def test_requete_http_montant_en_chaine_de_chiffres(self):
@@ -125,10 +126,10 @@ class TestVirement(Base):
 
     def test_reference_en_double_refusee_et_rien_de_plus_n_est_ecrit(self):
         self.virer()
-        with self.assertRaisesRegex(frappe.ValidationError, "Cette référence de virement est déjà enregistrée."):
+        with self.assertRaisesRegex(frappe.ValidationError, "Cette référence de versement est déjà enregistrée."):
             self.virer(montant=5000)
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}, pluck="montant"), [10000])
-        self.assertEqual(len(self.journal("virement_enregistre")), 1)
+        self.assertEqual(len(self.journal("versement_enregistre")), 1)
 
     def test_reference_en_double_concurrente_traduite(self):
         """L'unicité en base prime si le contrôle préalable ne voit pas encore l'autre saisie."""
@@ -139,7 +140,7 @@ class TestVirement(Base):
             with self.assertRaisesRegex(frappe.ValidationError, "déjà enregistrée"):
                 self.virer(montant=5000)
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}, pluck="montant"), [10000])
-        self.assertEqual(len(self.journal("virement_enregistre")), 1)
+        self.assertEqual(len(self.journal("versement_enregistre")), 1)
 
     def test_motif_obligatoire_et_rien_n_est_ecrit(self):
         for motif in ("", "   "):
@@ -147,9 +148,9 @@ class TestVirement(Base):
                 self.virer(motif=motif)
         args = {"dossier": self.dossier, "montant": 10000, "reference": "VIR-SANS-MOTIF", "date_paiement": nowdate()}
         with self.assertRaisesRegex(frappe.ValidationError, "Le motif est obligatoire."):
-            paiement_api.enregistrer_virement(**args)
+            paiement_api.enregistrer_versement(**args)
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}), [])
-        self.assertEqual(self.journal("virement_enregistre"), [])
+        self.assertEqual(self.journal("versement_enregistre"), [])
 
     def test_saisies_invalides_refusees(self):
         cas = {"montant": [0, -5, 12.5, "abc", "1e3", "-5", True, None], "reference": ["", "  ", "x" * 141],
@@ -164,7 +165,7 @@ class TestVirement(Base):
         with self.assertRaisesRegex(frappe.ValidationError, r"supérieur au reste dû \(100 000 FCFA\)"):
             self.virer(montant=1000000)
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}), [])
-        self.assertEqual(self.journal("virement_enregistre"), [])
+        self.assertEqual(self.journal("versement_enregistre"), [])
         self.virer(montant=100000)
         self.assertEqual(self.statut(), Statut.SOLDE)
 
@@ -182,6 +183,52 @@ class TestVirement(Base):
         with self.assertRaisesRegex(frappe.ValidationError, "dispensé"):
             self.virer()
         self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}), [])
+
+
+class TestVersementMobileMoney(Base):
+    """Le chemin principal du lancement : pas de passerelle, donc l'intendance saisit chaque reglement.
+
+    Ce qui est verifie ici est ce qu'aucun test en memoire ne peut voir : le moyen arrive bien en base,
+    la cle d'unicite le porte, et l'acces s'ouvre pour de vrai.
+    """
+
+    def test_un_versement_orange_money_ouvre_l_acces_et_dit_son_moyen(self):
+        frappe.set_user(self.intendant)
+        self.virer(moyen="orange", reference="OM-99812", motif="Capture recue par WhatsApp")
+        frappe.set_user("Administrator")
+        paiements = frappe.get_all(PAIEMENT, {"dossier": self.dossier}, ["moyen", "reference", "statut", "cle"])
+        self.assertEqual([(p.moyen, p.reference, p.statut, p.cle) for p in paiements],
+                         [("orange", "OM-99812", "confirme", "orange|OM-99812")])
+        self.assertEqual(self.statut(), Statut.A_JOUR)
+        self.assertEqual(frappe.parse_json(self.journal("versement_enregistre")[0].apres)["moyen"], "orange")
+
+    def test_chaque_operateur_annonce_est_saisissable(self):
+        frappe.set_user(self.intendant)
+        for moyen in OPERATEURS:
+            with self.subTest(moyen=moyen):
+                self.virer(moyen=moyen, reference=f"TX-{moyen}", montant=1000)
+        frappe.set_user("Administrator")
+        self.assertEqual(sorted(frappe.get_all(PAIEMENT, {"dossier": self.dossier}, pluck="moyen")),
+                         sorted(OPERATEURS))
+
+    def test_la_meme_reference_chez_deux_operateurs_ne_se_gene_pas(self):
+        frappe.set_user(self.intendant)
+        self.virer(moyen="mtn", reference="77001", montant=4000)
+        self.virer(moyen="wave", reference="77001", montant=6000)
+        frappe.set_user("Administrator")
+        self.assertEqual(sorted(frappe.get_all(PAIEMENT, {"dossier": self.dossier}, pluck="cle")),
+                         ["mtn|77001", "wave|77001"])
+
+    def test_un_moyen_que_l_agent_ne_constate_pas_est_refuse_et_rien_n_est_ecrit(self):
+        frappe.set_user(self.intendant)
+        # une valeur qui n'est meme pas une chaine est arretee par le controle de type de Frappe,
+        # avant notre cas d'usage : les deux refus conviennent, l'essentiel est qu'il n'y ait pas d'ecriture
+        for moyen in ("cinetpay", "especes", "ORANGE", "", None, 7, "orange; drop"):
+            with self.subTest(moyen=moyen), self.assertRaises((frappe.ValidationError, frappe.FrappeTypeError)):
+                self.virer(moyen=moyen, reference=f"REF-{moyen}")
+        frappe.set_user("Administrator")
+        self.assertEqual(frappe.get_all(PAIEMENT, {"dossier": self.dossier}), [])
+        self.assertEqual(self.journal("versement_enregistre"), [])
 
 
 class TestDelai(Base):
@@ -282,8 +329,8 @@ class BaseLecture(FrappeTestCase):
         self.virement(TROISIEME, 100000, "VIR-LECT-C")
 
     def virement(self, email, montant, reference):
-        paiement.enregistrer_virement(self.intendant, self.dossiers[email], montant, reference, aujourd_hui(),
-                                      "Virement reçu")
+        paiement.enregistrer_versement(self.intendant, self.dossiers[email], montant, reference, aujourd_hui(),
+                                       "Virement reçu")
 
 
 class TestDroitsLecture(BaseLecture):
@@ -623,7 +670,7 @@ class TestFiche(BaseLecture):
                          [("virement", "VIR-LECT-A", 55000, self.intendant)])
         self.assertEqual([(r["canal"], r["jours_avant"], r["statut"]) for r in v["rappels"]], [("sms", 7, "envoye")])
         self.assertEqual([(j["acteur"], j["action"]) for j in v["journal"]],
-                         [(self.intendant, "delai_accorde"), (self.intendant, "virement_enregistre")])
+                         [(self.intendant, "delai_accorde"), (self.intendant, "versement_enregistre")])
         self.assertEqual(v["journal"][0]["motif"], "Geste")
         self.assertEqual(v["journal"][1]["apres"]["paye"], 55000)
         self.assertNotIn(CLE, json.dumps(v, default=str))
@@ -671,7 +718,7 @@ class TestResume(BaseLecture):
                 self.assertTrue(all(v["modes"][m] >= 1 for m in ("une_fois", "deux_tranches", "mensuel")))
                 self.assertLessEqual(len(v["dernieres_actions"]), 5)
                 derniere = v["dernieres_actions"][0]
-                self.assertEqual((derniere["acteur"], derniere["action"]), (self.intendant, "virement_enregistre"))
+                self.assertEqual((derniere["acteur"], derniere["action"]), (self.intendant, "versement_enregistre"))
                 # apprenant et parcours nommés, pas seulement l'identifiant du dossier
                 self.assertEqual((derniere["apprenant"], derniere["parcours"], derniere["titre"]),
                                  (TROISIEME, self.cours, "Parcours lecture paiement"))

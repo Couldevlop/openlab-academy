@@ -245,7 +245,7 @@ export const schemaFicheIntendance: z.ZodMiniType<FicheIntendance> = z.object({
   paiements: z.array(
     z.object({
       montant: z.number(),
-      moyen: z.enum(['cinetpay', 'virement']),
+      moyen: z.enum(['cinetpay', 'virement', 'orange', 'mtn', 'wave']),
       reference: texte,
       statut: z.enum(['en_attente', 'confirme', 'echoue']),
       date_paiement: date,

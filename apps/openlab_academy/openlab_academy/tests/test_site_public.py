@@ -676,6 +676,27 @@ class TestLaBarreDeLaFacadeSaitQuiRegarde(FrappeTestCase):
         self.assertIn('href="/espace"', rendu)
         self.assertNotIn('href="/login"', rendu)
 
+    def test_aucune_page_de_la_facade_n_est_mise_en_cache(self):
+        """Frappe met le HTML en cache par **chemin et langue, sans l'utilisateur**
+        (`website/utils.py: cache_html`). La barre dependant desormais de la session, une page de la
+        facade qui se laisserait mettre en cache servirait a tout le monde la barre du premier
+        visiteur rendu : « Mon espace » a un inconnu, ou « Se connecter » a l'apprenant qui vient
+        d'entrer. Le banc ne peut pas le montrer (`developer_mode` desactive le cache), d'ou ce
+        controle sur les declarations elles-memes.
+        """
+        import pathlib
+
+        import openlab_academy
+        www = pathlib.Path(openlab_academy.__file__).parent / "www"
+        pages = [f for f in sorted(www.glob("*.html"))
+                 if "site_public.html" in f.read_text(encoding="utf-8")]
+        self.assertTrue(pages, "aucune page n'etend le gabarit : le controle ne mesure plus rien")
+        for page in pages:
+            module = www / (page.stem.replace("-", "_") + ".py")
+            with self.subTest(page=page.name):
+                self.assertTrue(module.exists(), f"{page.name} n'a pas de controleur")
+                self.assertIn("no_cache = 1", module.read_text(encoding="utf-8"))
+
     def test_les_deux_liens_de_la_page_suivent_la_meme_regle(self):
         """La barre du haut et le pied doivent dire la meme chose, sinon l'un contredit l'autre."""
         frappe.set_user("Administrator")

@@ -14,8 +14,8 @@ from openlab_academy.application.gratuites import DispenserDossierOffert
 from openlab_academy.application.inscriptions import (
     InscriptionDirecte, InscriptionRefusee, parcours_facture, verifier_inscription_directe)
 from openlab_academy.application.paiements import (
-    AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVirement, InitierPaiement,
-    InscriptionTardive, OuvrirDossier, PaiementIndisponible, ReverifierPaiements, TarifAbsent)
+    MOYEN_VIREMENT, AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVersement,
+    InitierPaiement, InscriptionTardive, OuvrirDossier, PaiementIndisponible, ReverifierPaiements, TarifAbsent)
 from openlab_academy.application.parcours_gratuits import (
     DispenseReservee, DispenserParcoursGratuit, autonomie_fermee, etat_gratuit)
 from openlab_academy.application.ports_paiement import FiltresTableau
@@ -217,10 +217,10 @@ def reconcilier_paiements(apprenant: str, cours: str) -> None:
 
 
 # --- virements et délais (intendant, administrateur) -----------------------------------------------------
-def enregistrer_virement(acteur: str, dossier: str, montant: int, reference: str, date_paiement: datetime.date,
-                         motif: str = "") -> None:
-    EnregistrerVirement(DepotDossiersFrappe(), journaliser, jour_courant).executer(
-        acteur, dossier, montant, reference, date_paiement, motif)
+def enregistrer_versement(acteur: str, dossier: str, montant: int, reference: str, date_paiement: datetime.date,
+                          motif: str = "", moyen: str = MOYEN_VIREMENT) -> None:
+    EnregistrerVersement(DepotDossiersFrappe(), journaliser, jour_courant).executer(
+        acteur, dossier, montant, reference, date_paiement, motif, moyen)
 
 
 def accorder_delai(acteur: str, dossier: str, jusqu_au: datetime.date, motif: str) -> None:

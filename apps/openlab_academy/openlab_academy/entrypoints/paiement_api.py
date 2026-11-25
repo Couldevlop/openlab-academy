@@ -33,7 +33,7 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils.xlsxutils import make_xlsx
 
 from openlab_academy.application.paiements import (
-    DossierAbsent, OperationRefusee, PaiementIndisponible, RienADu, TelephoneInvalide)
+    MOYEN_VIREMENT, DossierAbsent, OperationRefusee, PaiementIndisponible, RienADu, TelephoneInvalide)
 from openlab_academy.application.tableaux_paiement import FiltreInvalide, lire_filtres, tableur
 from openlab_academy.domain.echeancier import Mode
 from openlab_academy.entrypoints import paiement
@@ -134,9 +134,12 @@ def _jour(valeur) -> date | None:
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=LIMITE_AGENTS, seconds=HEURE)
 @_api
-def enregistrer_virement(dossier: str, montant, reference: str, date_paiement: str, motif: str = "") -> None:
-    paiement.enregistrer_virement(frappe.session.user, dossier, _entier(montant), reference,
-                                  _jour(date_paiement), motif)
+def enregistrer_versement(dossier: str, montant, reference: str, date_paiement: str, motif: str = "",
+                          moyen: str = MOYEN_VIREMENT) -> None:
+    """Le moyen vient du client : il entre dans la clé d'unicité du paiement, donc le cas d'usage le refuse
+    s'il n'est pas l'un des moyens qu'un agent constate."""
+    paiement.enregistrer_versement(frappe.session.user, dossier, _entier(montant), reference,
+                                   _jour(date_paiement), motif, moyen if isinstance(moyen, str) else "")
 
 
 @frappe.whitelist(methods=["POST"])
