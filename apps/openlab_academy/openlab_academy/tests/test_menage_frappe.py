@@ -25,6 +25,8 @@ class TestEffacerJetables(FrappeTestCase):
         self.assertFalse(frappe.db.exists("LMS Course", cours))
         self.assertEqual(frappe.get_all("Course Lesson", filters={"course": cours}), [])
         self.assertEqual(frappe.get_all("Course Chapter", filters={"course": cours}), [])
+        self.assertEqual(frappe.get_all("LMS Quiz", filters={"course": cours}), [])
+        self.assertEqual(frappe.get_all("LMS Assignment", filters={"course": cours}), [])
 
     def test_un_parcours_deja_disparu_ne_fait_pas_echouer_le_menage(self):
         menage.jetable("parcours-qui-n-a-jamais-existe")

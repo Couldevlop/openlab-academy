@@ -32,8 +32,8 @@ def _effacer(cours: str) -> None:
     for lot in _noms("Batch Course", {"course": cours, "parenttype": "LMS Batch"}, champ="parent"):
         _supprimer_tous("LMS Batch Enrollment", {"batch": lot})
         _supprimer("LMS Batch", lot)
-    for doctype in ("LMS Enrollment", "LMS Quiz", "Cohorte Parcours OpenLab", "Tarif Parcours OpenLab",
-                    "Dossier Paiement OpenLab"):
+    for doctype in ("LMS Enrollment", "LMS Quiz", "LMS Assignment", "Cohorte Parcours OpenLab",
+                    "Tarif Parcours OpenLab", "Dossier Paiement OpenLab"):
         if frappe.db.exists("DocType", doctype):
             champ = "cours" if doctype.endswith("OpenLab") else "course"
             _supprimer_tous(doctype, {champ: cours})
