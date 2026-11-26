@@ -60,8 +60,15 @@ def joindre_couverture(cours: str, nom: str, doctype: str = "LMS Course") -> str
     jamais sur le nom du fichier — deux parcours peuvent porter le même nom de fichier, et le LMS suffixe
     alors celui qu'il écrit sur disque.
 
-    L'adresse rendue porte l'empreinte du contenu : une couverture redessinée garde son nom de fichier, et
-    sans ce marqueur les navigateurs continueraient d'afficher l'ancienne image, gardée en cache.
+    Le nom du fichier livré porte l'empreinte du contenu : une couverture redessinée garde son nom de
+    ressource, et sans ce marqueur les navigateurs continueraient d'afficher l'ancienne image, gardée en
+    cache. Le marqueur est dans le nom, et non derrière un « ? » : la plateforme revérifie à chaque
+    enregistrement du document que la valeur du champ image désigne un fichier joint, et une adresse
+    suivie d'une chaîne de requête n'en désignait aucun. Elle tentait alors d'attacher un fichier de plus,
+    échouait sur un chemin inexistant et laissait une erreur au journal à chaque sauvegarde.
+
+    L'adresse rendue est toujours celle que la plateforme a retenue pour le fichier, jamais une adresse
+    recomposée : c'est elle, et elle seule, qui désigne la pièce jointe.
 
     `doctype` existe pour la filière, qui porte elle aussi une couverture de catalogue et la range de la
     même façon. Le paramètre garde sa valeur par défaut, de sorte que les appels existants ne changent pas.
@@ -71,19 +78,26 @@ def joindre_couverture(cours: str, nom: str, doctype: str = "LMS Course") -> str
     for deja in frappe.get_all("File", {"attached_to_doctype": doctype, "attached_to_name": cours,
                                         "attached_to_field": "image"}, ["name", "content_hash", "file_url"]):
         if deja.content_hash == empreinte:
-            return _datee(deja.file_url, empreinte)
+            return deja.file_url
         frappe.delete_doc("File", deja.name, ignore_permissions=True, delete_permanently=True)
-    adresse = frappe.get_doc({
-        "doctype": "File", "file_name": nom, "is_private": 0, "decode": False,
+    return frappe.get_doc({
+        "doctype": "File", "file_name": _datee(nom, empreinte), "is_private": 0, "decode": False,
         "attached_to_doctype": doctype, "attached_to_name": cours, "attached_to_field": "image",
         "content": contenu,
     }).insert(ignore_permissions=True).file_url
-    return _datee(adresse, empreinte)
 
 
-def _datee(adresse: str, empreinte: str) -> str:
-    """Adresse d'image suivie de l'empreinte de son contenu, sans jamais empiler deux marqueurs."""
-    return f"{adresse.split('?', 1)[0]}?v={empreinte[:12]}"
+def _datee(nom: str, empreinte: str) -> str:
+    """Nom de fichier portant l'empreinte de son contenu, devant l'extension.
+
+    Deux contenus différents ne peuvent donc pas se disputer un nom, et un même contenu livré à deux
+    parcours tombe sur le même : la plateforme reconnaît alors les octets qu'elle détient déjà et rend
+    le chemin du fichier existant, au lieu d'en écrire un second sous un nom suffixé. L'adresse rendue
+    ne porte donc pas toujours l'empreinte ; ce qui est garanti, et ce que le test fige, c'est que deux
+    contenus ne partagent jamais une adresse.
+    """
+    tige, point, extension = nom.rpartition(".")
+    return f"{tige}-{empreinte[:12]}{point}{extension}"
 
 
 def joindre(lecon: str, nom: str) -> str:
