@@ -37,6 +37,18 @@ class DepotFrappe:
     def a_des_inscrits(self, cours_id: str) -> bool:
         return bool(frappe.db.count("LMS Enrollment", {"course": cours_id}))
 
+    def a_des_travaux(self, cours_id: str) -> bool:
+        """Dit si des apprenants ont déjà produit quelque chose sur ce parcours.
+
+        Une inscription ne suffit pas : c'est une porte ouverte, pas du travail. Ce qu'une
+        republication forcée détruirait, ce sont les leçons, les quiz et les devoirs, donc ce qui
+        s'y rattache : une progression, une copie de quiz, une copie de devoir. Les trois doctypes
+        portent le cours, la question se pose donc en trois comptages.
+        """
+        return any(frappe.db.count(doctype, {"course": cours_id})
+                   for doctype in ("LMS Course Progress", "LMS Quiz Submission",
+                                   "LMS Assignment Submission"))
+
     def creer(self, parcours: Parcours | Annonce) -> str:
         with retouches_frappe.publication():
             return self._creer(parcours)

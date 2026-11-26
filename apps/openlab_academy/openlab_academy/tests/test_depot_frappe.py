@@ -206,6 +206,37 @@ class TestDepotFrappe(FrappeTestCase):
                         "member_type": "Student"}).insert(ignore_permissions=True)
         self.assertTrue(self.depot.a_des_inscrits(nom))
 
+    def test_travaux_detectes(self):
+        """Ce qu'un apprenant a produit, et que réécrire le parcours détruirait.
+
+        Les trois traces vivent sur des doctypes différents mais portent toutes le cours : une
+        progression de leçon, une copie de quiz, une copie de devoir. Une seule suffit à refuser une
+        republication forcée.
+        """
+        nom = self.depot.creer(self.p)
+        self.assertFalse(self.depot.a_des_travaux(nom))
+        lecon = frappe.get_all("Course Lesson", {"course": nom}, pluck="name")[0]
+        progression = frappe.get_doc({"doctype": "LMS Course Progress", "course": nom, "lesson": lecon,
+                                      "chapter": frappe.db.get_value("Course Lesson", lecon, "chapter"),
+                                      "member": "Administrator", "status": "Complete"}
+                                     ).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_travaux(nom))
+        progression.delete(ignore_permissions=True)
+        self.assertFalse(self.depot.a_des_travaux(nom))
+        frappe.get_doc({"doctype": "LMS Assignment Submission", "course": nom, "member": "Administrator",
+                        "assignment": frappe.get_all("LMS Assignment", {"course": nom}, pluck="name")[0],
+                        "status": "Not Graded"}).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_travaux(nom))
+
+    def test_inscrit_sans_travail_n_est_pas_un_travail(self):
+        """Une inscription seule n'est pas du travail : c'est le cas d'un parcours ouvert la veille,
+        et c'est celui où une refonte doit pouvoir passer."""
+        nom = self.depot.creer(self.p)
+        frappe.get_doc({"doctype": "LMS Enrollment", "course": nom, "member": "Administrator",
+                        "member_type": "Student"}).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_inscrits(nom))
+        self.assertFalse(self.depot.a_des_travaux(nom))
+
     def test_titres_au_maximum_acceptes_par_lms(self):
         p = parcours(title=TITRE, portfolio=tuple(projet(titre="T" * 120) for _ in range(10)))
         nom = self.depot.creer(p)

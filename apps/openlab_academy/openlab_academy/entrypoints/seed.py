@@ -1,8 +1,16 @@
 """Commande : bench --site <site> execute openlab_academy.entrypoints.seed.run
 
 Racine de composition : réglages (écran) -> source YAML -> cas d'usage -> dépôt Frappe.
+
+Republier un parcours déjà ouvert, après une refonte de son contenu :
+
+    bench --site <site> execute openlab_academy.entrypoints.seed.run --kwargs "{'forcer': ['<titre exact>']}"
+
+La migration, elle, n'appelle jamais `run` avec `forcer` : un parcours qui a des inscrits reste
+protégé tant que personne ne décide le contraire, titre par titre.
 """
 import pathlib
+from collections.abc import Iterable
 
 import frappe
 
@@ -29,11 +37,12 @@ def _journal(message: str) -> None:
     frappe.log_error(title="openlab_academy : publication des parcours", message=message)
 
 
-def run(path: str | None = None, commit: bool = True) -> dict[str, str]:
+def run(path: str | None = None, commit: bool = True,
+        forcer: Iterable[str] = ()) -> dict[str, str]:
     reglages = reglages_source_frappe.charger()
     lot = charger_dossier(pathlib.Path(path) if path else PARCOURS_DIR, reglages)
     depot = DepotFrappe(commit=commit, reglages=reglages, evaluation=reglages_evaluation_frappe.charger())
-    statuts = PublierParcours(depot, _journal).executer(lot)
+    statuts = PublierParcours(depot, _journal).executer(lot, forcer=frozenset(forcer))
     resultat = {titre: statut.value for titre, statut in statuts.items()}
 
     # Les filières viennent après, et jamais avant : une filière ne publie que les sous-parcours
