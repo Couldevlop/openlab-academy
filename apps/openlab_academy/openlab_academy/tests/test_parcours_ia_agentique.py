@@ -8,6 +8,8 @@ from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dos
 TITRE = TITRE_LANCEMENT
 RESUME = "Résumé de la séance"
 ASTUCES = "Astuces pour retenir cette séance"
+RESUME_PROJET = "Résumé du projet final"
+ASTUCES_PROJET = "Astuces pour réussir le projet final"
 SOURCES = "Sources de la séance"
 MODULES = [
     ("01", "Histoire de l'IA agentique, de 1966 à aujourd'hui"),
@@ -116,6 +118,11 @@ class TestParcoursIaAgentique(unittest.TestCase):
                 self.assertEqual(titres.count(ASTUCES), 1, titres)
                 self.assertEqual(titres.index(ASTUCES), titres.index(RESUME) + 1, titres)
                 self.assertEqual([t for t in titres[titres.index(ASTUCES) + 1:] if t != SOURCES], [], titres)
+
+    def test_le_projet_final_se_termine_lui_aussi_par_un_resume_puis_des_astuces(self):
+        """Le capstone n'est pas une séance, mais il se révise de la même façon."""
+        titres = [s.titre for s in self.p.capstone.cours]
+        self.assertEqual(titres[-2:], [RESUME_PROJET, ASTUCES_PROJET], titres)
 
     def test_aucun_texte_inacheve(self):
         for texte in _textes(self.p):

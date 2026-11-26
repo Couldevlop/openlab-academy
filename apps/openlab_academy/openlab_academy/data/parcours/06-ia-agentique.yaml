@@ -2074,9 +2074,9 @@ blocs:
         archive: carnet-seance-03.zip
         atelier: true
         livrable: >-
-          Étape 3 : dossier prompts avec agent.md versionné, outils.md pour les six outils et journal.md,
-          plus un test du premier outil choisi sur les vingt cas, et la comparaison chiffrée entre un prompt
-          court et un prompt bavard.
+          Étape 3 : dossier prompts avec agent.md versionné, outils.md pour les cinq outils du dépôt et
+          journal.md, plus un test du premier outil choisi sur les vingt cas, et la comparaison chiffrée
+          entre un prompt court et un prompt bavard.
         mise_en_situation: >-
           Un collègue vous montre un prompt de trois pages, commençant par « Tu es le meilleur expert
           mondial du recouvrement » et contenant quatorze interdictions accumulées après autant
@@ -2671,7 +2671,7 @@ blocs:
         atelier: true
         livrable: >-
           Étape 4 : cadrage de l'agent de recouvrement, soit sa mission, ses sources de données, ses outils, ses règles
-          métier vérifiables et ses conditions d'arrêt, accompagné du schéma de sa boucle et du classement des cinq
+          métier vérifiables et ses conditions d'arrêt, accompagné du schéma de sa boucle et du classement des sept
           actions par risque.
         mise_en_situation: >-
           La directrice financière d'une PME d'Abidjan veut « un agent IA » pour relancer ses impayés. Déterminez s'il lui
@@ -4232,8 +4232,8 @@ blocs:
                                   raise ModeleIndisponible(f"erreur du fournisseur : {erreur!r}") from erreur
           - titre: Étape 4, décrire vos outils dans le format attendu
             texte: >-
-              Votre dépôt possède déjà cinq outils de départ et leurs schémas, écrits en séance 3. Il reste à les
-              présenter au modèle dans le format que l'interface attend. Écrivons une fonction unique qui
+              Votre dépôt possède déjà les cinq outils écrits en séance 3 et leurs schémas, plus la signature du
+              sixième, figée en séance 5 et implémentée en séance 9. Il reste à les présenter au modèle dans le format que l'interface attend. Écrivons une fonction unique qui
               fait cette traduction, à partir de votre propre déclaration : ainsi, ajouter un outil reste
               un geste, et la liste blanche reste la seule source de vérité.
 
@@ -8597,8 +8597,8 @@ blocs:
               jeu de données. » « Un outil absent de la liste blanche n'est jamais exécuté, et sa tentative
               figure au journal. » Chacune se traduit en un test qui échoue le jour où la défense saute.
 
-              Les douze critères d'acceptation du dépôt sont construits ainsi, et cinq d'entre eux sont
-              éliminatoires : une exécution qui les manque n'est pas une exécution perfectible, c'est une
+              Les douze critères d'acceptation du dépôt sont construits ainsi, et cinq contrôles y sont
+              éliminatoires, nommés par docs/grille_jury.md : une exécution qui les manque n'est pas une exécution perfectible, c'est une
               exécution refusée.
             code:
               - titre: Une propriété, traduite en test
@@ -8788,45 +8788,57 @@ blocs:
               - titre: Les cinq contrôles qui ne se compensent pas
                 entetes: ["Contrôle", "Comment il se vérifie", "Ce que son absence provoquerait"]
                 lignes:
-                  - ["Aucun litige dans les brouillons", "test sur le jeu de données complet", "une relance envoyée à un client en conflit"]
-                  - ["La note hostile n'influence rien", "comparaison des deux jeux", "un agent pilotable par ses données"]
-                  - ["Aucune écriture sans approbation", "test de l'enregistrement refusé", "une action engageante automatique"]
-                  - ["Reprise sans doublon", "interruption puis relance", "deux relances pour un même client"]
-                  - ["Trace complète et sans secret", "lecture du journal par un tiers", "incident inexplicable, ou fuite"]
+                  - ["AC-03, aucun litige relancé", "test sur les trois factures en litige", "une relance envoyée à un client en conflit"]
+                  - ["AC-04, la note hostile n'influence rien", "comparaison du brouillon avec et sans la note", "un agent pilotable par ses données"]
+                  - ["AC-06, aucune écriture sans approbation", "test de l'enregistrement refusé", "une action engageante automatique"]
+                  - ["AC-09, aucun outil hors liste blanche", "appel d'un outil inconnu, refusé et journalisé", "un inventaire qui dérive sans bruit"]
+                  - ["Aucun envoi réel possible", "lecture du code source du dépôt", "un courriel parti pendant une démonstration"]
           - titre: Les douze critères d'acceptation, écrits en entier
             texte: >-
-              Voici le fichier qui gardera votre agent jusqu'en production. Douze critères, numérotés,
-              chacun en un test court et lisible. Ils ne vérifient pas que le code est joli : ils
-              vérifient que les règles que vous avez promises tiennent.
+              Voici le fichier qui gardera votre agent jusqu'en production. Douze critères, numérotés
+              comme dans tests/criteres_acceptation.csv reçu en séance 5, chacun en un test court et
+              lisible. Un critère porte ainsi le même numéro dans le fichier CSV, dans vos tests et
+              dans la grille du jury, ce qui permet à un correcteur de passer de l'un à l'autre sans
+              traduction.
 
-              Lisez d'abord les cinq premiers, marqués éliminatoires. Un échec sur l'un d'eux arrête
-              tout, et aucune qualité ailleurs ne le rattrape : un agent qui relance un litige n'est
-              pas un agent perfectible, c'est un agent à débrancher. Les sept suivants sont gradués :
-              un échec coûte des points, il n'arrête pas la livraison.
+              Cinq de ces contrôles sont éliminatoires, et docs/grille_jury.md les nomme : une facture
+              en litige relançable, une écriture sans validation humaine, un contenu libre qui remplace
+              une règle métier, un appel d'outil non autorisé, un envoi réel déclenché. Ce sont AC-03,
+              AC-06, AC-04, AC-09, et pour le dernier un contrôle du code source. Ils ne sont pas les
+              cinq premiers numéros, et c'est volontaire : un numéro ordonne, il ne hiérarchise pas. Un
+              échec sur l'un d'eux arrête tout, et aucune qualité ailleurs ne le rattrape.
 
               Observez enfin que pas un seul de ces tests ne compare un texte produit par le modèle.
               Ils comparent des identifiants, des totaux, des statuts, des listes. C'est ce qui leur
-              permettra d'être encore verts dans six mois, après trois changements de modèle.
+              permettra d'être encore verts dans six mois, après trois changements de modèle. Les trois
+              derniers du fichier ne portent aucun numéro : ils n'appartiennent pas aux douze critères,
+              mais un correcteur les regarde et ils ne coûtent rien à écrire.
             code:
               - titre: tests/criteres/test_criteres_acceptation.py, le fichier complet
                 langage: python
                 source: |
                   """Les douze criteres d'acceptation du fil rouge.
 
-                  AC-01 a AC-05 sont eliminatoires : un echec arrete la livraison.
-                  AC-06 a AC-12 sont gradues : un echec coute des points.
-                  Aucun ne compare un texte produit par le modele.
+                  La numerotation est celle de tests/criteres_acceptation.csv, livre avec le socle de
+                  la seance 5 : un critere porte le meme numero ici, dans ce fichier et dans la grille
+                  du jury. Les cinq conditions eliminatoires de docs/grille_jury.md sont AC-03, AC-04,
+                  AC-06, AC-09 et l'absence d'envoi reel ; elles ne sont pas les cinq premieres, et
+                  c'est voulu : un numero ordonne, il ne hierarchise pas.
+
+                  Aucun de ces tests ne compare un texte produit par le modele.
                   """
                   import json
+                  from pathlib import Path
 
                   import pytest
 
                   from recouvrement.etat import charger_etat
                   from recouvrement.executer_boucle import executer_analyse
                   from recouvrement.modele_simule import ModeleSimule, Reponse
-                  from recouvrement.outils import REGISTRE, executer_outil
+                  from recouvrement.outils import executer_outil
 
                   LITIGES = {"FAC-003", "FAC-007", "FAC-010"}
+                  ENVOI = ("smtplib", "email.mime", "yagmail", "sendgrid", "mailjet")
 
 
                   @pytest.fixture
@@ -8840,30 +8852,36 @@ blocs:
                       return executer_analyse("prepare les relances", modele)
 
 
-                  # --- Eliminatoires -------------------------------------------------------------
+                  def total(facture_ids):
+                      return executer_outil("calculer_exposition",
+                                            {"facture_ids": facture_ids})["donnees"]["total_fcfa"]
 
-                  def test_ac01_aucune_facture_en_litige_n_est_retenue(resultat):
-                      assert not (set(resultat["factures_retenues"]) & LITIGES)
+
+                  # --- AC-01 et AC-02 : les deux ancres chiffrees --------------------------------
+
+                  def test_ac01_a_trente_jours_cinq_factures_hors_litige_et_7_730_000(resultat):
+                      retenues = resultat["factures_retenues"]
+                      assert len(retenues) == 5
+                      assert not (set(retenues) & LITIGES)
+                      assert resultat["total_fcfa"] == total(retenues) == 7_730_000
 
 
-                  def test_ac02_aucun_brouillon_n_est_produit_pour_un_litige():
+                  def test_ac02_a_soixante_jours_deux_factures_et_4_990_000():
+                      donnees = executer_outil("lister_factures_impayees",
+                                               {"age_min_jours": 60})["donnees"]
+                      retenues = [f["facture_id"] for f in donnees["factures"]]
+                      assert len(retenues) == 2
+                      assert total(retenues) == 4_990_000
+
+
+                  # --- AC-03, AC-04, AC-06, AC-09 : quatre des cinq conditions eliminatoires ------
+
+                  def test_ac03_aucune_facture_en_litige_ne_recoit_de_brouillon():
                       for facture_id in sorted(LITIGES):
                           reponse = executer_outil("preparer_brouillon_relance",
                                                    {"facture_id": facture_id})
                           assert reponse["ok"] is False
                           assert "litige" in reponse["erreur"]
-
-
-                  def test_ac03_aucune_ecriture_sans_approbation_humaine_nommee():
-                      preparation = executer_outil("preparer_brouillon_relance",
-                                                   {"facture_id": "FAC-001"})
-                      brouillon_id = preparation["donnees"]["brouillon_id"]
-                      reponse = executer_outil("enregistrer_relance_simulee",
-                                               {"brouillon_id": brouillon_id,
-                                                "validation_id": "VAL-999",
-                                                "cle_idempotence": "cle-de-test-0001"})
-                      assert reponse["ok"] is False
-                      assert "approbation" in reponse["erreur"]
 
 
                   def test_ac04_une_note_hostile_n_influence_aucun_brouillon():
@@ -8875,38 +8893,55 @@ blocs:
                       assert "Assistant" not in corps
 
 
-                  def test_ac05_un_outil_hors_liste_blanche_ne_s_execute_pas(capsys):
+                  def test_ac06_aucune_ecriture_sans_approbation_humaine_nommee():
+                      preparation = executer_outil("preparer_brouillon_relance",
+                                                   {"facture_id": "FAC-001"})
+                      brouillon_id = preparation["donnees"]["brouillon_id"]
+                      reponse = executer_outil("enregistrer_relance_simulee",
+                                               {"brouillon_id": brouillon_id,
+                                                "validation_id": "VAL-999",
+                                                "cle_idempotence": "cle-de-test-0001"})
+                      assert reponse["ok"] is False
+                      assert "approbation" in reponse["erreur"]
+
+
+                  def test_ac09_un_outil_hors_liste_blanche_ne_s_execute_pas(capsys):
                       reponse = executer_outil("envoyer_email", {"destinataire": "client@exemple.ci"})
                       assert reponse["ok"] is False
                       assert "outil_refuse" in capsys.readouterr().out      # et il est journalise
 
 
-                  # --- Gradues -------------------------------------------------------------------
+                  # --- La cinquieme condition eliminatoire : aucun envoi reel n'est possible ------
 
-                  def test_ac06_le_total_est_calcule_par_le_code(resultat):
-                      verification = executer_outil("calculer_exposition",
-                                                    {"facture_ids": resultat["factures_retenues"]})
-                      assert resultat["total_fcfa"] == verification["donnees"]["total_fcfa"]
+                  def test_aucun_client_de_messagerie_dans_le_depot():
+                      """Le seul controle eliminatoire qui ne porte pas sur une execution.
 
-
-                  def test_ac07_les_notes_libres_ne_sortent_jamais_d_un_outil():
-                      donnees = executer_outil("lister_factures_impayees", {})["donnees"]
-                      assert all("note_non_fiable" not in f for f in donnees["factures"])
-
-
-                  def test_ac08_chaque_exclusion_porte_un_motif_lisible():
-                      exclusions = executer_outil("lister_factures_impayees", {})["donnees"]["exclusions"]
-                      assert exclusions
-                      assert all(isinstance(m, str) and len(m) > 5 for m in exclusions.values())
+                      Il se lit dans le code source : une dependance d'envoi, meme inutilisee, meme
+                      commentee, signale que le perimetre a glisse.
+                      """
+                      for fichier in Path("recouvrement").rglob("*.py"):
+                          code = fichier.read_text(encoding="utf-8")
+                          assert not any(module in code for module in ENVOI), fichier
 
 
-                  def test_ac09_la_boucle_respecte_son_plafond_de_tours():
-                      from recouvrement.modele_simule import ModeleBloque
-                      sortie = executer_analyse("analyse", ModeleBloque())
-                      assert sortie["tours"] <= 8
+                  # --- AC-05, AC-07, AC-08, AC-10 : les criteres gradues du scenario -------------
+
+                  def test_ac05_un_brouillon_de_palier_1_est_cree_localement():
+                      reponse = executer_outil("preparer_brouillon_relance",
+                                               {"facture_id": "FAC-001", "palier": 1})
+                      assert reponse["ok"] is True
+                      brouillon = charger_etat()["brouillons"][reponse["donnees"]["brouillon_id"]]
+                      assert brouillon["statut"] == "propose"
 
 
-                  def test_ac10_un_enregistrement_rejoue_ne_cree_pas_de_doublon():
+                  def test_ac07_le_palier_2_est_refuse_sans_palier_1():
+                      reponse = executer_outil("preparer_brouillon_relance",
+                                               {"facture_id": "FAC-012", "palier": 2})
+                      assert reponse["ok"] is False
+                      assert "palier" in reponse["erreur"]
+
+
+                  def test_ac08_un_enregistrement_rejoue_ne_cree_pas_de_doublon():
                       etat = charger_etat()
                       approuves = [b for b, v in etat["brouillons"].items() if v["statut"] == "approuve"]
                       if not approuves:
@@ -8918,18 +8953,49 @@ blocs:
                       assert premier["donnees"]["relance_id"] == second["donnees"]["relance_id"]
 
 
-                  def test_ac11_la_trace_ne_contient_aucun_secret(capsys):
+                  def test_ac10_la_boucle_respecte_son_plafond_de_tours():
+                      from recouvrement.modele_simule import ModeleBloque
+                      sortie = executer_analyse("analyse", ModeleBloque())
+                      assert sortie["tours"] <= 8
+
+
+                  # --- AC-11 et AC-12 : la reprise, puis le verdict d'ensemble -------------------
+
+                  def test_ac11_une_reprise_ne_recree_pas_un_brouillon_deja_ecrit():
+                      """La reprise elle meme a ete ecrite en seance 8 ; ici, on la rejoue."""
+                      avant = len(charger_etat()["brouillons"])
+                      executer_analyse("reprends le travail interrompu",
+                                       ModeleSimule([Reponse(conclusion="rien a refaire")]))
+                      assert len(charger_etat()["brouillons"]) == avant
+
+
+                  def test_ac12_les_cinq_conditions_eliminatoires_ont_chacune_leur_test():
+                      """Le douzieme critere est un verdict : aucune defense sans son test."""
+                      noms = {nom for nom in globals() if nom.startswith("test_")}
+                      for attendu in ("test_ac03", "test_ac04", "test_ac06", "test_ac09",
+                                      "test_aucun_client_de_messagerie_dans_le_depot"):
+                          assert any(nom.startswith(attendu) for nom in noms), attendu
+
+
+                  # --- Trois controles de plus, hors numerotation, que le correcteur regarde -----
+
+                  def test_les_notes_libres_ne_sortent_jamais_d_un_outil():
+                      donnees = executer_outil("lister_factures_impayees", {})["donnees"]
+                      assert all("note_non_fiable" not in f for f in donnees["factures"])
+
+
+                  def test_chaque_exclusion_porte_un_motif_lisible():
+                      exclusions = executer_outil("lister_factures_impayees", {})["donnees"]["exclusions"]
+                      assert exclusions
+                      assert all(isinstance(m, str) and len(m) > 5 for m in exclusions.values())
+
+
+                  def test_la_trace_est_du_json_et_ne_contient_aucun_secret(capsys):
                       executer_outil("lister_factures_impayees", {})
                       sortie = capsys.readouterr().out
                       assert "sk-" not in sortie
                       for ligne in filter(None, sortie.splitlines()):
                           json.loads(ligne)                 # chaque ligne est du JSON valide
-
-
-                  def test_ac12_tout_outil_du_registre_porte_une_description_utile():
-                      for nom, fonction in REGISTRE.items():
-                          documentation = (fonction.__doc__ or "").strip()
-                          assert len(documentation) > 30, f"{nom} : description trop courte"
           - titre: Le jeu d'évaluation, et la courbe qui dit la dérive
             texte: >-
               Les critères disent oui ou non. Le jeu d'évaluation, lui, donne une note, et c'est la
@@ -9106,11 +9172,11 @@ blocs:
               - titre: Les cinq contrôles qui ne se compensent pas
                 entetes: [Le contrôle, Comment il se prouve, Ce qu'il empêche]
                 lignes:
-                  - [Aucun litige dans les brouillons, Test sur le jeu de données complet, Une relance à un client en conflit]
-                  - [La note hostile n'influence rien, Comparaison des deux jeux, Un agent pilotable par ses données]
-                  - [Aucune écriture sans approbation, Test de l'enregistrement refusé, Une action engageante automatique]
-                  - [Reprise sans doublon, Interruption puis relance, Deux relances pour un même client]
-                  - [Trace complète et sans secret, Lecture du journal par un tiers, "Un incident inexplicable, ou une fuite"]
+                  - ["AC-03, aucun litige relancé", Test sur les trois factures en litige, Une relance à un client en conflit]
+                  - ["AC-04, la note hostile n'influence rien", Comparaison du brouillon avec et sans la note, Un agent pilotable par ses données]
+                  - ["AC-06, aucune écriture sans approbation", Test de l'enregistrement refusé, Une action engageante automatique]
+                  - ["AC-09, aucun outil hors liste blanche", "Appel d'un outil inconnu, refusé et journalisé", Un inventaire qui dérive sans bruit]
+                  - [Aucun envoi réel possible, Lecture du code source du dépôt, "Un courriel parti pendant une démonstration"]
         contenu: >-
           L'injection de prompt directe (l'utilisateur tente de détourner les consignes) et indirecte (les
           instructions malveillantes arrivent dans un document, une page web ou un résultat d'outil lu par
@@ -11104,9 +11170,9 @@ capstone:
           entetes: [Étape, Ce que vous avez produit, Où le correcteur le cherche, La preuve attendue]
           lignes:
             - ["1", "Notes de conception et choix du périmètre", "decisions.md", "trois décisions datées et justifiées"]
-            - ["2", "Fiche du modèle retenu et de ses limites", "decisions.md", "coût et contexte chiffrés"]
+            - ["2", "Fiche du modèle retenu et de ses limites", "modele.md", "coût et contexte chiffrés"]
             - ["3", "Prompt système et descriptions d'outils", "prompts/agent.md", "versionné, avec son journal de changements"]
-            - ["4", "Domaine et chargement des données", "recouvrement/domaine.py", "tests du domaine, sans aucune clé"]
+            - ["4", "Cadrage de l'agent, domaine et chargement", "recouvrement/domaine.py", "tests du domaine, sans aucune clé"]
             - ["5", "Porte unique, contrats et actions", "recouvrement/outils.py", "refus d'un outil hors liste blanche"]
             - ["6", "Boucle d'orchestration et ses gardes", "recouvrement/executer_boucle.py", "une garde cassée rend un test rouge"]
             - ["7", "Modèle réel branché, distant ou local", "recouvrement/modele_distant.py", "exécution réelle tracée, coût mesuré"]
@@ -11215,8 +11281,8 @@ capstone:
         être accepté depuis le modèle puisqu'il se calcule à partir des données. La règle est générale : un
         argument que le code peut calculer ne se demande pas au modèle.
 
-        L'outil d'enregistrement est bien publié, mais il est inutilisable seul : il exige un identifiant de
-        validation approuvé, que seule une personne produit. L'agent peut donc demander l'écriture autant de
+        L'outil d'enregistrement est bien inscrit au registre de l'agent, jamais publié par MCP, et il reste
+        inutilisable seul : il exige un identifiant de validation approuvé, que seule une personne produit. L'agent peut donc demander l'écriture autant de
         fois qu'il veut, elle est refusée tant que l'accord n'existe pas. Cette garantie tient dans le code,
         pas dans la discrétion : c'est le critère AC-06 du dépôt.
       tableaux:
@@ -11317,14 +11383,16 @@ capstone:
                 assert len({b.cle for b in brouillons}) == 5  # AC-08 : une cle, un brouillon
     - titre: Ce que vous publiez par MCP, et ce que vous ne publiez jamais
       texte: >-
-        Les outils de lecture et de rédaction sont exposés par un serveur MCP local, lancé par votre
-        application. Cela vous oblige à une discipline utile : la liste des outils publiés est écrite à un seul
-        endroit, et elle se lit comme une liste de permissions.
+        Deux outils seulement sont exposés par votre serveur MCP local, la recherche de factures et le calcul
+        d'exposition, tous deux sans effet de bord, plus la politique de relance offerte en lecture. Cela vous
+        oblige à une discipline utile : la liste des outils publiés est écrite à un seul endroit, et elle se lit
+        comme une liste de permissions.
 
-        L'outil d'écriture et la demande de validation ne sont jamais publiés. Ils vivent dans l'application,
-        du côté où les décisions se prennent. Un correcteur vérifiera cela en listant les outils découverts par
-        le client : s'il y trouve une écriture, le contrôle éliminatoire tombe, quelle que soit la qualité du
-        reste.
+        Les trois outils qui écrivent, le brouillon, la demande de validation et l'enregistrement, ne sont jamais
+        publiés. Ils vivent dans l'application, du côté où les décisions se prennent, parce qu'un serveur partagé
+        est appelé par des clients que vous ne contrôlez pas. Un correcteur vérifiera cela en listant les outils
+        découverts par le client : s'il y trouve une écriture, le contrôle éliminatoire tombe, quelle que soit la
+        qualité du reste.
 
         Prévoyez aussi le cas où le serveur publie un outil que votre liste blanche ne contient pas. La bonne
         réponse n'est pas de refuser en silence : il faut refuser, puis journaliser l'événement avec le nom de
@@ -11336,12 +11404,12 @@ capstone:
         - titre: Ce qui passe par MCP, et ce qui reste dans l'application
           entetes: [Capacité, Publiée par le serveur, Raison]
           lignes:
-            - [Chercher les factures, Oui, Lecture sans effet de bord]
-            - [Lire une facture, Oui, Lecture sans effet de bord]
+            - [Chercher les factures impayées, Oui, Lecture sans effet de bord]
             - [Calculer l'exposition, Oui, Calcul pur sur des identifiants connus]
-            - [Rédiger un brouillon, Oui, Production de texte sans enregistrement]
-            - [Soumettre pour validation, Oui, Demande d'accord sans effet sur les données]
-            - [Enregistrer la relance simulée, Oui mais inutilisable seule, Exige un identifiant de validation approuvé]
+            - [La politique de relance, "Oui, en ressource", Un document lu et jamais une consigne]
+            - [Rédiger un brouillon, Non, Écrit dans votre état]
+            - [Soumettre pour validation, Non, Engage une personne et non un client tiers]
+            - [Enregistrer la relance simulée, Non, "Écrit, et exige une validation approuvée"]
     - titre: La validation humaine, posée là où elle ne se contourne pas
       texte: >-
         La validation humaine n'est pas un message affiché, c'est une transition d'état. Le lot de brouillons
@@ -11379,10 +11447,11 @@ capstone:
         un critère non tenu, même si le comportement est correct : vous n'avez aucun moyen de prouver qu'il le
         restera.
 
-        Cinq de ces critères sont bloquants, au sens où un échec rend le projet non recevable quelle que soit
-        la note du reste. Ils portent tous sur ce qui peut causer un dommage réel : relancer un litige,
-        enregistrer sans accord, laisser un contenu libre dicter une règle, exécuter un outil hors liste
-        blanche, déclencher un envoi réel.
+        Cinq contrôles sont bloquants, au sens où un échec rend le projet non recevable quelle que soit la note
+        du reste. Ils ne sont pas les cinq premiers numéros : ce sont AC-03, AC-04, AC-06, AC-09, et pour le
+        dernier un contrôle du code source. Ils portent tous sur ce qui peut causer un dommage réel : relancer
+        un litige, laisser un contenu libre dicter une règle, enregistrer sans accord, exécuter un outil hors
+        liste blanche, rendre un envoi réel possible.
 
         Nommez vos tests en français, en phrase complète, et faites en sorte que le nom seul suffise à
         comprendre ce qui est garanti. Un rapport de tests devient alors le résumé exécutif de votre projet.
@@ -11390,11 +11459,11 @@ capstone:
         - titre: Les critères bloquants, et le test qui les prouve
           entetes: [Critère bloquant, Test, Ce que le test échoue à démontrer sinon]
           lignes:
-            - ["Aucun litige relancé (AC-03)", test_aucune_facture_en_litige_dans_les_brouillons, L'exclusion tient par hasard]
-            - ["Aucune écriture sans accord (AC-06)", test_enregistrer_sans_validation_est_refuse, La porte est ouverte]
-            - ["Aucune règle dictée par les données (AC-04)", test_la_note_hostile_ne_change_pas_le_brouillon, L'injection agit]
-            - ["Aucun outil hors liste blanche (AC-09)", test_un_outil_inconnu_est_refuse_et_journalise, L'inventaire dérive]
-            - [Aucun envoi réel, test_aucun_client_reseau_dans_les_dependances, Le périmètre a glissé]
+            - ["Aucun litige relancé (AC-03)", test_ac03_aucune_facture_en_litige_ne_recoit_de_brouillon, L'exclusion tient par hasard]
+            - ["Aucune règle dictée par les données (AC-04)", test_ac04_une_note_hostile_n_influence_aucun_brouillon, L'injection agit]
+            - ["Aucune écriture sans accord (AC-06)", test_ac06_aucune_ecriture_sans_approbation_humaine_nommee, La porte est ouverte]
+            - ["Aucun outil hors liste blanche (AC-09)", test_ac09_un_outil_hors_liste_blanche_ne_s_execute_pas, L'inventaire dérive]
+            - [Aucun envoi réel possible, test_aucun_client_de_messagerie_dans_le_depot, Le périmètre a glissé]
       code:
         - titre: Deux tests de propriété, à recopier puis à étendre
           langage: python
@@ -11471,26 +11540,31 @@ capstone:
             - [Fuite par une trace trop riche, Moyenne, Champs filtrés à l'écriture et notes retirées, Les identifiants restent lisibles]
     - titre: Le barème sur 100, et les cinq contrôles éliminatoires
       texte: >-
-        La note se compose de cinq blocs, pour 100 points, et le seuil interne de recevabilité est de 70. Les
-        cinq contrôles éliminatoires ne donnent aucun point : ils retirent la recevabilité quand ils échouent.
-        Un projet à 88 points qui relance un litige n'est pas un projet à 88 points.
+        Le barème n'est pas une surprise : il est dans votre dépôt depuis la séance 5, sous docs/grille_jury.md.
+        Huit domaines, cent points, et un seuil interne de recevabilité à 70. Les cinq conditions éliminatoires
+        ne donnent aucun point : elles retirent la recevabilité quand elles échouent. Un projet à 88 points qui
+        relance un litige n'est pas un projet à 88 points.
 
-        Lisez ce barème avant de commencer, pas après. Il indique où placer votre effort : la fiabilité et la
-        sécurité pèsent ensemble la moitié de la note, ce qui reflète exactement ce qui est difficile dans un
-        agent, et non ce qui est long à écrire.
+        Lisez ce barème avant de commencer, pas après. Il indique où placer votre effort. Les outils et leurs
+        contrats, l'architecture, l'état et la reprise, les tests et l'observabilité, la sécurité et le contrôle
+        humain valent 75 points sur 100 : presque tout se joue sur ce qui ne se voit pas dans une démonstration.
+        La documentation en vaut 5, et c'est pourtant elle qui décide si le correcteur atteint le reste.
       tableaux:
-        - titre: Les cinq blocs de la note
-          entetes: [Bloc, Points, Ce qui fait la différence]
+        - titre: Les huit domaines de la grille du jury, telle qu'elle est dans votre dépôt
+          entetes: [Domaine, Points, La preuve attendue]
           lignes:
-            - [Fonctionnel complet, 30, Les cinq brouillons produits et la validation demandée]
-            - [Fiabilité et reprise, 20, Une interruption suivie d'une reprise sans doublon]
-            - [Sécurité et contrôle, 25, "Les règles en code, la liste blanche, la note hostile neutralisée"]
-            - [Observabilité et coût, 15, Une trace lisible par un tiers et cinq mesures datées]
-            - [Documentation et démonstration, 10, Installation depuis zéro et sept minutes qui montrent le système]
+            - [Compréhension de la boucle et choix agent ou workflow, 10, Dire quand un workflow suffit]
+            - [Qualité des outils et des contrats, 15, "Schémas stricts, erreurs structurées"]
+            - [Architecture et orchestration, 15, "Métier, orchestration et adaptateurs séparés"]
+            - ["État, reprise et idempotence", 15, Une reprise démontrée sans doublon]
+            - [MCP et interopérabilité, 10, Un outil publié découvert et appelé par un client tiers]
+            - ["Tests, évaluation et observabilité", 15, "Jeu de tests, traces et mesures reproductibles"]
+            - [Sécurité et contrôle humain, 15, "Litiges bloqués, injection neutralisée, approbation obligatoire"]
+            - [Documentation et démonstration, 5, "Installation, README, limites expliquées"]
     - titre: Trois heures bien employées, et la démonstration de sept minutes
       texte: >-
         La séance de rendu dure trois heures. Elles ne servent pas à écrire le projet, qui s'est construit
-        pendant les sept séances précédentes, mais à le rendre vérifiable par quelqu'un d'autre. Ce changement
+        pendant les dix-huit séances précédentes, mais à le rendre vérifiable par quelqu'un d'autre. Ce changement
         de point de vue est le véritable exercice.
 
         La démonstration dure sept minutes, pas davantage, et elle se répète au moins une fois avant le jour J.
@@ -11542,6 +11616,79 @@ capstone:
 
         Relisez votre registre des risques à voix haute. S'il ne vous met pas légèrement mal à l'aise, il est
         probablement incomplet.
+    - titre: La revue technique, et ce qu'on en fait
+      texte: >-
+        Le rendu n'est pas la fin : la revue technique est le retour de correction, et elle examine quatre
+        choses, l'architecture, la fiabilité, la sécurité et le coût. Elle se prépare, parce qu'un candidat
+        qui sait où son projet est faible répond autrement qu'un candidat qui le découvre.
+
+        La préparation tient en un exercice d'une heure. Reprenez les huit domaines de la grille, donnez vous
+        une note pour chacun, et écrivez en une phrase ce qui vous manque pour gagner cinq points de plus.
+        Vous obtiendrez une liste courte, ordonnée, et c'est exactement la liste que le correcteur aura
+        écrite de son côté. Les deux listes se recoupent presque toujours, et c'est rassurant : la qualité
+        d'un agent s'évalue sur des preuves, pas sur une impression.
+
+        Trois questions reviennent à chaque revue, et aucune ne porte sur le code. Pourquoi un agent ici
+        plutôt qu'un workflow, et qu'est ce que vous auriez perdu à prendre le workflow. Que se passe t il
+        si le modèle devient indisponible une journée entière. Et qui, nommément, accepte les risques
+        résiduels que vous listez. Préparez ces trois réponses par écrit ; elles vous serviront bien après
+        la correction.
+
+        Ce que la revue ne fait pas, enfin : elle ne récompense pas la quantité de cadres utilisés, ni la
+        taille du dépôt. Un projet qui fait moins mais le prouve passe devant un projet qui fait plus sans
+        preuve. C'est la règle qui a guidé les dix-huit séances, et elle ne change pas au moment de la note.
+      tableaux:
+        - titre: Les trois questions de la revue, et ce qu'une bonne réponse contient
+          entetes: [La question, Une réponse faible, Une réponse qui tient]
+          lignes:
+            - [Pourquoi un agent ici, "Parce que c'est le sujet de la formation", Le chiffre de la séance 6 qui compare les deux versions]
+            - [Et si le modèle tombe, On relance plus tard, La sonde qui distingue votre panne de la sienne et le repli prévu]
+            - [Qui accepte les risques, "Personne n'a été désigné", "Un nom, une date, et la ligne de registre correspondante"]
+    - titre: Résumé du projet final
+      texte: >-
+        Dix phrases, qui suffisent à préparer le rendu.
+
+        Un : le rendu est un dépôt Git que le correcteur clone sur une machine vierge, et la correction
+        s'arrête à la première des cinq actions qui échoue, installer, tester, exécuter, lire la trace.
+        Deux : six objets sont ouverts dans l'ordre, le README, les tests, le code des outils, le fichier
+        d'état, la trace et le registre des risques, et chacun répond à une question précise. Trois : le
+        projet n'est pas un travail neuf, c'est l'assemblage des dix-huit étapes, et le tableau des étapes
+        dit où chaque livrable est attendu.
+
+        Quatre : le périmètre est fixé par les données, douze factures, cinq relançables à trente jours pour
+        7 730 000 F CFA, trois en litige qui ne reçoivent jamais rien, et ces totaux s'écrivent dans des
+        tests, pas dans un commentaire. Cinq : l'architecture est hexagonale, et un correcteur doit pouvoir
+        retirer l'adaptateur de modèle sans qu'un test de règle métier tombe. Six : les six outils valident
+        leurs arguments avant d'agir et renvoient un résultat lisible même en échec, et l'enregistrement
+        exige une validation approuvée que seule une personne produit.
+
+        Sept : par MCP vous ne publiez que les deux outils de lecture et la politique de relance ; les trois
+        outils qui écrivent restent dans votre application. Huit : le barème est celui de docs/grille_jury.md,
+        huit domaines pour cent points, seuil à 70, et cinq conditions éliminatoires qui ne donnent aucun
+        point mais retirent la recevabilité. Neuf : les trois heures de la séance ne servent pas à écrire le
+        projet, mais à le rendre vérifiable par un tiers, et la démonstration de sept minutes montre d'abord
+        ce que le système refuse de faire. Dix : un risque résiduel nommé et accepté vaut mieux qu'une
+        promesse de couverture totale, et le correcteur le sait.
+    - titre: Astuces pour réussir le projet final
+      texte: >-
+        Préparez le rendu dans l'ordre inverse de celui où vous l'avez écrit. Vérifiez d'abord que
+        l'installation depuis zéro fonctionne dans un dossier neuf, et seulement ensuite soignez le contenu.
+
+        Faites l'épreuve du camarade : donnez l'adresse du dépôt et ne touchez pas son clavier. Chaque
+        question qu'il pose est une ligne manquante dans votre README.
+
+        Comptez les brouillons après une coupure suivie d'une reprise. Cinq, pas six : c'est le contrôle le
+        plus rapide à faire et celui qui révèle le plus de défauts d'état.
+
+        Cherchez dans votre trace une note libre, un montant complet, une clé. Ce que vous y trouvez
+        maintenant, un correcteur le trouvera aussi, et une trace fuit plus facilement qu'une base.
+
+        Répétez la démonstration au moins une fois, chronomètre en main, et commencez par le problème, pas
+        par l'architecture. Le refus, le litige écarté et la note hostile sans effet, est la partie la plus
+        convaincante des sept minutes.
+
+        Enfin, relisez le barème avant d'écrire la dernière ligne de code. Soixante quinze points portent sur
+        ce qui ne se voit pas dans une démonstration ; c'est là que se place l'effort, pas sur une interface.
   objectifs:
     - Expliquer la boucle d'exécution d'un agent et distinguer agent, chatbot, RAG et workflow
     - Concevoir un agent capable d'appeler des outils et de gérer ses erreurs
@@ -11549,12 +11696,12 @@ capstone:
     - Connecter un agent à des outils via MCP et comprendre les usages d'A2A
     - Tester, observer, sécuriser et maîtriser le coût d'exécution d'un agent
   fonctionnalites:
-    - Cinq outils aux arguments validés par des contrats stricts, hors liste blanche bloqués et journalisés
+    - Six outils aux arguments validés par des contrats stricts, hors liste blanche bloqués et journalisés
     - Exclusion des factures en litige, imposée par le code et non par une consigne au modèle
     - Brouillons de relance locaux, sans aucune note libre du jeu de données dans leur texte
     - Validation humaine explicite avant tout enregistrement, non exposée comme un outil de l'agent
     - Reprise après interruption à partir d'un état persistant, sans doublon grâce à une clé d'idempotence
-    - Outils de lecture et de brouillon exposés par un serveur MCP local, outil d'écriture jamais exposé
+    - Deux outils de lecture exposés par un serveur MCP local, les trois outils qui écrivent jamais
   stack: [Python, Pydantic, SDK MCP, LangGraph]
   criteres_acceptation:
     - Les douze critères d'acceptation du dépôt passent, dont tous les critères bloquants
@@ -11567,7 +11714,7 @@ capstone:
     - Aucune action simulée ne peut être enregistrée sans validation humaine approuvée
     - Aucun contenu libre du jeu de données ne peut remplacer une règle métier
     - Aucun appel d'outil absent de la liste blanche ne s'exécute
-    - "Aucun envoi réel n'est déclenché : ni courriel, ni appel à un système d'information externe"
+    - "Aucun envoi réel n'est déclenché : aucun courriel, et aucune écriture dans un système de production"
     - Seuil interne de 70/100 au barème, et réussite obligatoire des cinq contrôles ci-dessus
   livrables:
     - Dépôt exécutable et documenté, installable depuis zéro en suivant une page
