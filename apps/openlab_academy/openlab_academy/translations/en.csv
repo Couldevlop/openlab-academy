@@ -1,3 +1,4 @@
+(facultatif),(optional)
 Accueil,Home
 Accès libre,Open access
 Accès limité aux dates de la cohorte,Access limited to the cohort dates
@@ -5,6 +6,9 @@ Adresse électronique,Email address
 Aller au contenu,Skip to content
 Aucune session n’est ouverte en ce moment. Les prochaines arrivent.,No session is open right now. The next ones are on their way.
 Bientôt ouvert,Opening soon
+Ce compte n'existe pas.,This account does not exist.
+Ce lien de confirmation n’est plus valable. Redemandez votre inscription depuis la fiche du parcours.,This confirmation link is no longer valid. Request your registration again from the course page.
+"Ce lien est incomplet. Reprenez-le dans le courriel reçu, ou redemandez votre inscription depuis la fiche du parcours.","This link is incomplete. Use the one from the email you received, or request your registration again from the course page."
 Ce parcours est en cours de conception : le programme annoncé ici peut encore évoluer.,This course is still being designed: the programme announced here may still change.
 Ce parcours est fermé,This course is closed
 Ce parcours n'est pas disponible pour le moment.,This course is not available at the moment.
@@ -13,16 +17,20 @@ Ce parcours n'existe pas.,This course does not exist.
 Cette leçon n'a pas de dépôt du jour.,This lesson has no daily repository.
 "Chaque fiche annonce son programme, son prix et la prochaine session. Rien n’est caché derrière un formulaire.","Every course page states its syllabus, its price and the next session. Nothing is hidden behind a form."
 "Chaque rendu est relu, annoté et noté sur une grille que vous connaissez d’avance.","Every submission is reviewed, annotated and marked against a rubric you know in advance."
+"Chaque sous-parcours se suit seul et se certifie seul. Pris dans l'ordre, ils forment une progression complète.","Each sub-course can be taken and certified on its own. Taken in order, they form a complete path."
 Cochée : seuls les parcours ci-dessous sont visibles des apprenants et des visiteurs.,Ticked: only the courses below are visible to learners and visitors.
 Comment cela se passe,How it works
 Compte créé,Account created
 Compte créé pour {0},Account created for {0}
 Compte d'essai,Test account
 Compte déjà existant,Account already exists
+Confirmation en cours…,Confirming…
+Confirmer mon inscription,Confirm my registration
 Connectez-vous pour ouvrir l'atelier.,Log in to open the workshop.
 Créer,Create
 Créer un compte apprenant,Create a learner account
 Date d'ouverture du parcours de lancement,Launch course opening date
+Demander mon inscription,Request my registration
 "Des parcours encadrés, des projets corrigés un par un, et un certificat qui atteste de ce que vous savez faire.","Mentored courses, projects marked one by one, and a certificate that attests to what you can do."
 Du,From
 En préparation,In preparation
@@ -32,18 +40,25 @@ Filtrer par famille,Filter by field
 Gratuit,Free
 Inscriptions fermées,Enrollment closed
 Inscriptions ouvertes,Enrollment open
+Je confirme mon inscription,I confirm my registration
 "La cle doit s'ecrire sans accent ni espace : lettres, chiffres, tiret ou tiret bas.","The key must be written without accents or spaces: letters, digits, hyphen or underscore."
 La cle s'ecrit en minuscules.,The key is written in lower case.
+"La demande d’inscription a besoin de JavaScript. Activez-le, ou écrivez-nous à l’adresse du pied de page et nous vous inscrirons.","The registration form needs JavaScript. Enable it, or write to the address in the footer and we will register you."
+La durée de validité des liens de connexion n'est pas en place sur ce site : aucun lien n'est émis.,Login links have no expiry set on this site: no link is sent.
 Laissez vide pour qu'un mot de passe soit tiré et affiché une seule fois.,Leave empty to have a password drawn and shown once only.
+Laissez-nous ces trois informations : vous recevrez un courriel pour confirmer votre inscription.,Leave us these three details: you will receive an email to confirm your registration.
 Lancement,Launch
 Lancement initialisé,Launch initialised
 Langue non prise en charge.,Language not supported.
 Le catalogue est en préparation.,The catalogue is being prepared.
+Le dépôt de cette leçon n'est pas livré avec l'application.,The repository for this lesson does not ship with the application.
+Le lien du courriel n'est pas une adresse web.,The link from the email is not a web address.
 Le programme,The syllabus
 Le programme annoncé figure sur cette page.,The announced programme is on this page.
 Le programme complet figure sur cette page.,The full programme is on this page.
 "Le règlement se fait après l’inscription, en une fois ou en plusieurs tranches.","Payment is made after enrollment, in one go or in instalments."
 Les inscriptions ouvriront bientôt. Le programme de chaque parcours est consultable dès maintenant.,Enrolments will open soon. Every course programme can already be read.
+Les inscriptions à ce parcours ne sont pas ouvertes.,Registration for this course is not open.
 Les inscriptions à ce parcours sont fermées.,Enrollment for this course is closed.
 Les parcours,The courses
 Les parcours — Openlab Academy,Courses — Openlab Academy
@@ -53,11 +68,14 @@ Leçon introuvable,Lesson not found
 Liens de bas de page,Footer links
 "L’académie d’Openlab : parcours en data science, intelligence artificielle, développement et cybersécurité. Sessions encadrées, projets évalués, certificat à la clé.","The Openlab academy: courses in data science, artificial intelligence, software development and cybersecurity. Mentored sessions, marked projects, a certificate at the end."
 L’académie en chiffres,The academy in figures
+Me connecter,Log in
 Me connecter pour m’inscrire,Log in to enroll
+Mon espace,My space
 Mot de passe,Password
 M’inscrire,Enroll
 Navigation principale,Main navigation
 Nom,Last name
+Nom et prénoms,Full name
 Notez ce mot de passe maintenant : il ne sera plus affiché.,Write this password down now: it will not be shown again.
 Notre méthode,How we teach
 Offert,Gifted
@@ -82,23 +100,28 @@ Prénom,First name
 Reprendre le parcours,Resume the course
 Réservé à l'administrateur et à l'intendant.,Restricted to the administrator and the OpenLab steward.
 Sans dossier,No payment file
-Mon espace,My space
 Se connecter,Log in
 "Se former à l’IA et à la data, depuis Abidjan.","Learn AI and data, from Abidjan."
 Tous,All
 Tous les parcours,All courses
+Téléphone,Phone
 Un compte demande une adresse électronique et un nom.,An account needs an email address and a name.
+"Un dernier geste : confirmez que cette boîte est bien la vôtre, et votre accès s'ouvre.","One last step: confirm this mailbox is yours, and your access opens."
 Un mot de passe de moins de {0} caracteres est refuse.,A password shorter than {0} characters is refused.
+Un mot de passe de moins de {0} caractères est refusé.,A password shorter than {0} characters is refused.
 Vidéo de la leçon,Lesson video
 Voir le catalogue,View the catalogue
 Voir les autres parcours,See the other courses
 Voir les parcours,View the courses
 Voir tous les parcours,View all courses
 Vos travaux sont corrigés,Your work is marked
+Vous avez déjà un compte ?,Already have an account?
 Vous choisissez un parcours,You choose a course
 Vous rejoignez une promotion,You join a cohort
 en accès libre,open access
+ouverts aux inscriptions,open for registration
 parcours,courses
+sous-parcours,sub-courses
 séances,sessions
 "{0} a déjà un compte : il est repris tel quel, son mot de passe n'a pas été touché.","{0} already has an account: it is reused as is, and the password was left untouched."
 {0} blocs,{0} blocks

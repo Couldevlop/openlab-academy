@@ -117,8 +117,10 @@ def lien_de_premiere_connexion(adresse: str, heures: int = VALIDITE_HEURES) -> s
     borne = frappe.utils.cint(
         frappe.db.get_single_value("System Settings", "reset_password_link_expiry_duration"))
     if not borne or borne > heures * 3600:
-        frappe.throw(_("La durée de validité des liens de connexion n'est pas en place sur ce "
-                       "site : aucun lien n'est émis."), frappe.ValidationError)
+        # Une seule chaîne, et non deux littéraux accolés : Python les concatène avant l'appel, si bien
+        # que la clé réelle est la phrase entière alors que l'extracteur n'en voit que le premier morceau.
+        frappe.throw(_("La durée de validité des liens de connexion n'est pas en place sur ce site : aucun lien n'est émis."),
+                     frappe.ValidationError)
     compte = frappe.get_doc("User", propre)
     cle = frappe.generate_hash()
     compte.db_set("reset_password_key", sha256_hash(cle), update_modified=False)

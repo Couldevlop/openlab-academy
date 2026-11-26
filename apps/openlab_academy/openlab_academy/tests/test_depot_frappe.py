@@ -225,6 +225,9 @@ class TestDepotFrappe(FrappeTestCase):
         self.assertFalse(self.depot.a_des_travaux(nom))
         frappe.get_doc({"doctype": "LMS Assignment Submission", "course": nom, "member": "Administrator",
                         "assignment": frappe.get_all("LMS Assignment", {"course": nom}, pluck="name")[0],
+                        # answer : le LMS valide la réponse selon le type du devoir, et ce devoir
+                        # attend une adresse web. Une copie vide, ou du texte, y est refusée.
+                        "answer": "https://exemple.ci/copie-rendue",
                         "status": "Not Graded"}).insert(ignore_permissions=True)
         self.assertTrue(self.depot.a_des_travaux(nom))
 
