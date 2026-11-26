@@ -152,6 +152,24 @@ class TestDepotFrappe(FrappeTestCase):
         self.assertEqual(ressources_frappe.joindre(la_lecon.name, ARCHIVE), url)
         self.assertEqual(frappe.db.count("File", {"attached_to_name": la_lecon.name, "file_name": ARCHIVE}), 1)
 
+    def test_une_archive_corrigee_remplace_la_precedente_sans_l_empiler(self):
+        """Le LMS renomme le fichier privé qu'il écrit quand ce nom est déjà pris : apparier sur le
+        nom laissait donc une archive périmée jointe à la leçon à chaque correction, et l'atelier
+        pouvait ouvrir celle d'avant. L'appariement se fait sur l'empreinte du contenu."""
+        module = Module("01", "Un", "c", "l", travaux_pratiques="Déroulé.", archive=ARCHIVE)
+        nom = self.depot.creer(parcours(title=TITRE, blocs=(Bloc("B1", (module,)),)))
+        la_lecon = lecon(nom, "01 ")
+        perime = frappe.get_all("File", filters={"attached_to_name": la_lecon.name,
+                                                 "file_name": ARCHIVE}, pluck="name")[0]
+        frappe.db.set_value("File", perime, "content_hash", "unemprunteperimee")
+
+        ressources_frappe.joindre(la_lecon.name, ARCHIVE)
+
+        joints = frappe.get_all("File", filters={"attached_to_name": la_lecon.name,
+                                                 "file_name": ["like", "%.zip"]}, pluck="name")
+        self.assertEqual(len(joints), 1, joints)
+        self.assertNotIn(perime, joints)
+
     def test_archive_absente_des_ressources_refusee(self):
         """Échec fermé : aucune leçon ne cite une archive que l'application ne livre pas."""
         module = Module("01", "Un", "c", "l", travaux_pratiques="D", archive="inexistante.zip")

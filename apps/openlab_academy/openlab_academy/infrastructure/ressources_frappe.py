@@ -12,6 +12,8 @@ import frappe
 DOSSIER = pathlib.Path(__file__).resolve().parents[1] / "data" / "ressources"
 # champ cité : le LMS réserve un fichier à l'équipe quand le champ est vide ou réservé aux instructeurs
 CHAMP = "content"
+# suffixe que la plateforme ajoute à un nom de fichier déjà pris : des chiffres hexadécimaux
+HEXA = "0123456789abcdef"
 
 
 class RessourceInconnue(FileNotFoundError):
@@ -26,6 +28,27 @@ def chemin(nom: str) -> pathlib.Path:
     if fichier.parent != dossier or not fichier.is_file():
         raise RessourceInconnue(f"archive absente des ressources de l'application : {nom}")
     return fichier
+
+
+def nom_livre(nom_stocke: str) -> str:
+    """Nom de la ressource livrée qui correspond au fichier joint, suffixe de la plateforme retiré.
+
+    Le LMS écrit un fichier privé sous un nom suffixé dès qu'un autre fichier porte déjà ce nom :
+    « depot-python-j01.zip » devient « depot-python-j01ab12cd34.zip ». Chercher ce nom là dans les
+    ressources de l'application rendait une erreur, et l'atelier restait fermé après la moindre
+    correction d'une archive. Le suffixe est donc retiré, puis le nom obtenu vérifié comme les
+    autres : une archive qui n'est pas livrée avec l'application reste refusée.
+    """
+    dossier = DOSSIER.resolve()
+    if (dossier / nom_stocke).is_file():
+        return nom_stocke
+    tige, point, extension = nom_stocke.rpartition(".")
+    for longueur in range(4, 13):
+        suffixe = tige[-longueur:]
+        candidat = f"{tige[:-longueur]}{point}{extension}"
+        if all(c in HEXA for c in suffixe) and (dossier / candidat).is_file():
+            return candidat
+    raise RessourceInconnue(f"archive absente des ressources de l'application : {nom_stocke}")
 
 
 def joindre_couverture(cours: str, nom: str, doctype: str = "LMS Course") -> str:
@@ -64,14 +87,28 @@ def _datee(adresse: str, empreinte: str) -> str:
 
 
 def joindre(lecon: str, nom: str) -> str:
-    """Joint l'archive à la leçon en fichier privé et renvoie son adresse ; une archive déjà jointe est réutilisée."""
-    deja = frappe.db.get_value("File", {"attached_to_doctype": "Course Lesson", "attached_to_name": lecon,
-                                        "file_name": nom, "is_private": 1}, "file_url")
-    if deja:
-        return deja
-    fichier = chemin(nom)
+    """Joint l'archive à la leçon en fichier privé et renvoie son adresse.
+
+    L'appariement se fait sur l'empreinte du contenu, jamais sur le nom : le LMS suffixe le nom du
+    fichier privé qu'il écrit dès que ce nom est déjà pris, de sorte qu'une correction d'archive
+    laissait l'ancienne jointe à la leçon et en empilait une nouvelle à chaque republication. Une
+    archive au même contenu est réutilisée, une archive périmée du même dépôt est retirée.
+    """
+    contenu = chemin(nom).read_bytes()
+    empreinte = hashlib.md5(contenu).hexdigest()
+    for deja in frappe.get_all("File", {"attached_to_doctype": "Course Lesson",
+                                        "attached_to_name": lecon, "is_private": 1},
+                               ["name", "file_name", "content_hash", "file_url"]):
+        try:
+            if nom_livre(deja.file_name) != nom:
+                continue
+        except RessourceInconnue:
+            continue
+        if deja.content_hash == empreinte:
+            return deja.file_url
+        frappe.delete_doc("File", deja.name, ignore_permissions=True, delete_permanently=True)
     return frappe.get_doc({
         "doctype": "File", "file_name": nom, "is_private": 1, "decode": False,
         "attached_to_doctype": "Course Lesson", "attached_to_name": lecon, "attached_to_field": CHAMP,
-        "content": fichier.read_bytes(),
+        "content": contenu,
     }).insert(ignore_permissions=True).file_url

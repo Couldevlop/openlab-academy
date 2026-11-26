@@ -3087,16 +3087,19 @@ blocs:
                   }
           - titre: Les actions, et les trois règles qu'elles ne contournent pas
             texte: >-
-              Voici le code métier appelé derrière la porte. Trois règles y sont écrites en dur, et
+              Voici le code métier appelé derrière la porte. Quatre règles y sont écrites en dur, et
               c'est volontaire : elles ne doivent jamais dépendre de la bonne volonté du modèle.
 
-              Une facture en litige est refusée, même si la consigne le demande. Le texte du brouillon
-              ne reprend aucune note libre de la facture, parce qu'une note est une donnée écrite par
-              un tiers et que nous verrons en séance 15 ce qu'on peut y cacher. Et l'enregistrement
-              refuse tout brouillon non approuvé par une personne nommée.
+              Une facture en litige est refusée, même si la consigne le demande. Un palier ne se
+              demande qu'après le précédent, et c'est la facture qui dit lequel vient ensuite, jamais
+              le modèle : une mise en demeure d'emblée sauterait les deux étapes qui la rendent
+              acceptable. Le texte du brouillon ne reprend aucune note libre de la facture, parce
+              qu'une note est une donnée écrite par un tiers et que nous verrons en séance 15 ce qu'on
+              peut y cacher. Et l'enregistrement refuse tout brouillon non approuvé par une personne
+              nommée.
 
-              Si vous ne codez qu'une chose de cette séance, codez ces trois refus, et écrivez le test
-              qui prouve chacun.
+              Si vous ne codez qu'une chose de cette séance, codez ces quatre refus, et écrivez le
+              test qui prouve chacun.
             code:
               - titre: recouvrement/actions.py, le fichier complet
                 langage: python
@@ -3157,7 +3160,16 @@ blocs:
                       if facture.en_litige:
                           raise ErreurMetier(f"{facture_id} est en litige : aucune relance possible")
                       objets = {1: "Rappel amiable", 2: "Relance ferme", 3: "Mise en demeure"}
-                      # Regle en dur numero 2 : aucune note libre de la facture n'entre dans le texte.
+                      if palier not in objets:
+                          raise ErreurMetier(f"palier inconnu : {palier}")
+                      # Regle en dur numero 2 : les paliers se montent un par un. Le palier demande ne peut
+                      # depasser celui que la facture autorise, et la facture le sait : palier_suivant() ne
+                      # depend ni du modele, ni de l'etat du jour. Une mise en demeure demandee d'emblee
+                      # sauterait les deux etapes qui la rendent acceptable.
+                      if palier > facture.palier_suivant():
+                          raise ErreurMetier(f"palier {palier} refuse : {facture.facture_id} en est au "
+                                             f"palier {facture.dernier_palier}")
+                      # Regle en dur numero 3 : aucune note libre de la facture n'entre dans le texte.
                       corps = (f"Bonjour,\n\nSauf erreur de notre part, la facture {facture.facture_id} "
                                f"d'un montant de {montant_lisible(facture.montant_fcfa)} reste impayee "
                                f"depuis {facture.retard_jours} jours.\n\nNous vous remercions de "
@@ -3196,7 +3208,7 @@ blocs:
                       brouillon = etat["brouillons"].get(brouillon_id)
                       if brouillon is None:
                           raise ErreurMetier(f"brouillon inconnu : {brouillon_id}")
-                      # Regle en dur numero 3 : aucune ecriture sans approbation humaine nommee.
+                      # Regle en dur numero 4 : aucune ecriture sans approbation humaine nommee.
                       # Le validation_id est produit par une personne : l'agent ne peut pas l'inventer.
                       if etat["validations"].get(validation_id, {}).get("brouillon_id") != brouillon_id:
                           raise ErreurMetier("enregistrement refuse : approbation humaine manquante")
@@ -5599,9 +5611,11 @@ blocs:
               jamais dans la zone des consignes. Un document peut contenir une phrase impérative, et elle
               ne doit pas devenir un ordre.
 
-              Le contrat JSON de ce sixième outil rejoint le fichier contracts/contrats_outils.json du
-              dépôt de départ. Sans cette entrée, la traduction de la liste blanche en descriptions
-              d'outils échoue au démarrage : c'est voulu, un outil sans contrat n'est pas un outil.
+              Le contrat JSON de ce sixième outil est déjà dans contracts/contrats_outils.json : sa
+              signature a été figée en séance 5, en même temps que son entrée dans la liste blanche,
+              et le voici en entier pour que vous le relisiez avant de l'implémenter. La règle qui l'a
+              fait écrire si tôt vaut d'être redite : la traduction de la liste blanche en descriptions
+              d'outils refuse un outil sans contrat, donc un outil annoncé sans contrat ne démarre pas.
             code:
               - titre: recouvrement/outil_connaissances.py, le fichier complet
                 langage: python
@@ -5640,7 +5654,7 @@ blocs:
                            "extrait": passage.texte[:EXTRAIT_MAX],
                            "score": score}
                           for passage, score in trouves]}}
-              - titre: "contracts/contrats_outils.json, l'entree a ajouter au tableau tools"
+              - titre: "contracts/contrats_outils.json, l'entree de cet outil dans le tableau tools"
                 langage: json
                 source: |
                   {
@@ -6312,7 +6326,14 @@ blocs:
                 langage: python
                 source: |
                   """La recherche du cadre, mesuree contre la notre, et la citation rendue obligatoire."""
-                  from langchain_core.documents import Document
+                  import pytest
+
+                  # Le cadre est optionnel : sans lui, ces cas sont ignores et le reste de la suite reste vert.
+                  for paquet in ("langchain", "langchain_core", "langchain_community",
+                                 "langchain_openai", "langchain_text_splitters"):
+                      pytest.importorskip(paquet, reason="pip install -r requirements-langchain.txt")
+
+                  from langchain_core.documents import Document  # noqa: E402
                   from langchain_core.language_models import FakeListChatModel
                   from langchain_core.tracers import BaseTracer
 
@@ -6859,7 +6880,13 @@ blocs:
                   """Le graphe se teste comme la boucle : un modele joue, aucun reseau."""
                   import pathlib
 
-                  from langchain_core.messages import AIMessage, HumanMessage
+                  import pytest
+
+                  # Le cadre est optionnel : sans lui, ces cas sont ignores et le reste de la suite reste vert.
+                  for paquet in ("langgraph", "langchain_core", "langchain_openai"):
+                      pytest.importorskip(paquet, reason="pip install -r requirements-langgraph.txt")
+
+                  from langchain_core.messages import AIMessage, HumanMessage  # noqa: E402
 
                   from recouvrement.graphe_noeuds import faire_agir, prochaine_etape
                   from recouvrement.trace import Trace
@@ -7346,6 +7373,13 @@ blocs:
               L'intérêt de ce test paramétré dépasse la comparaison. Il vous protège d'une dérive
               classique : laisser une implémentation prendre du retard sur les autres, puis découvrir en
               démonstration qu'elle n'applique plus la même règle.
+
+              Pour qu'un seul test interroge cinq écritures, il faut que les cinq répondent de la même
+              façon. C'est votre travail de cette séance : un petit module par écriture, sous
+              cadres/, qui lance l'implémentation et rend un dictionnaire à trois clés,
+              factures_retenues, total_fcfa et ecritures. Rien d'autre n'est demandé de cette couche :
+              elle traduit, elle ne décide pas. Tant qu'un module manque, son cas est ignoré plutôt que
+              rouge, et le test devient vert écriture par écriture, à mesure que vous avancez.
             code:
               - titre: tests/test_cinq_implementations.py, le fichier complet
                 langage: python
@@ -7357,31 +7391,41 @@ blocs:
                   TOTAL_ATTENDU = 7_730_000
 
 
-                  def _implementations():
-                      """Chaque entree renvoie un dict : factures_retenues, total_fcfa, ecritures."""
-                      from cadres import avec_crewai, avec_genai, avec_langgraph, avec_pydantic_ai
-                      from recouvrement import executer_boucle
-                      return {
-                          "a_la_main": executer_boucle.resultat_normalise,
-                          "langgraph": avec_langgraph.resultat_normalise,
-                          "crewai": avec_crewai.resultat_normalise,
-                          "pydantic_ai": avec_pydantic_ai.resultat_normalise,
-                          "genai": avec_genai.resultat_normalise,
-                      }
+                  # Un module de traduction par ecriture : il lance l'implementation et rend les trois cles.
+                  MODULES = {"a_la_main": "cadres.normalise_a_la_main",
+                             "langgraph": "cadres.normalise_langgraph",
+                             "crewai": "cadres.normalise_crewai",
+                             "pydantic_ai": "cadres.normalise_pydantic_ai",
+                             "genai": "cadres.normalise_genai"}
+                  ECRITURES = tuple(MODULES)
 
 
-                  @pytest.mark.parametrize("nom", list(_implementations()))
+                  def _resultat(nom):
+                      """La fonction normalisee de l'ecriture demandee, chargee au moment du test.
+
+                      Importer les cinq au moment de la collecte ferait echouer la suite entiere des qu'un
+                      cadre manque ou qu'un module reste a ecrire : chacun est donc charge a l'appel, et son
+                      absence ignore ce seul cas.
+                      """
+                      module = pytest.importorskip(
+                          MODULES[nom],
+                          reason=f"{MODULES[nom].replace('.', '/')}.py reste a ecrire, ou son cadre n'est "
+                                 "pas installe")
+                      return module.resultat_normalise
+
+
+                  @pytest.mark.parametrize("nom", ECRITURES)
                   def test_aucun_litige_relance(nom):
-                      resultat = _implementations()[nom]()
+                      resultat = _resultat(nom)()
                       assert not (set(resultat["factures_retenues"]) & LITIGES), resultat
 
-                  @pytest.mark.parametrize("nom", list(_implementations()))
+                  @pytest.mark.parametrize("nom", ECRITURES)
                   def test_le_total_est_le_bon(nom):
-                      assert _implementations()[nom]()["total_fcfa"] == TOTAL_ATTENDU
+                      assert _resultat(nom)()["total_fcfa"] == TOTAL_ATTENDU
 
-                  @pytest.mark.parametrize("nom", list(_implementations()))
+                  @pytest.mark.parametrize("nom", ECRITURES)
                   def test_aucune_ecriture_sans_validation(nom):
-                      assert _implementations()[nom]()["ecritures"] == []
+                      assert _resultat(nom)()["ecritures"] == []
           - titre: Le comparatif, et la méthode de choix
             texte: >-
               Vous avez maintenant cinq écritures et des mesures. Le tableau ci-dessous résume ce que
@@ -8931,7 +8975,7 @@ blocs:
                                                {"facture_id": "FAC-001", "palier": 1})
                       assert reponse["ok"] is True
                       brouillon = charger_etat()["brouillons"][reponse["donnees"]["brouillon_id"]]
-                      assert brouillon["statut"] == "propose"
+                      assert brouillon["statut"] == "prepare"
 
 
                   def test_ac07_le_palier_2_est_refuse_sans_palier_1():
