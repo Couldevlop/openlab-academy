@@ -49,7 +49,9 @@
   "methode_deuxieme_facteur",
   "col_securite",
   "roles_deuxieme_facteur",
-  "roles_deuxieme_facteur_poses"
+  "roles_deuxieme_facteur_poses",
+  "section_atelier",
+  "source_pyodide"
  ],
  "fields": [
   {
@@ -323,6 +325,18 @@
    "hidden": 1,
    "label": "Rôles soumis par la plateforme",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_atelier",
+   "fieldtype": "Section Break",
+   "label": "Atelier de code"
+  },
+  {
+   "fieldname": "source_pyodide",
+   "fieldtype": "Data",
+   "label": "Source de Pyodide",
+   "default": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+   "description": "Adresse du dossier qui contient pyodide.js, barre finale comprise. Une adresse https ou un chemin du site, pour servir l'interpréteur hors ligne ou figer sa version."
   }
  ],
  "issingle": 1,

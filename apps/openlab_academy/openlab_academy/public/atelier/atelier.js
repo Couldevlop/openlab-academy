@@ -11,7 +11,10 @@
 (function () {
   "use strict";
 
-  var PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+  /* L'adresse vient des réglages de la plateforme : un site hors ligne sert son propre dossier,
+   * et une promotion peut figer sa version. La valeur en dur reste le repli. */
+  var PYODIDE = (typeof window !== "undefined" && window.atelier_pyodide)
+    || "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
   var DOSSIER = "/depot";
   var elements = {};
   var fichiers = [];
