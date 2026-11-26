@@ -11540,15 +11540,19 @@ capstone:
             - [Fuite par une trace trop riche, Moyenne, Champs filtrés à l'écriture et notes retirées, Les identifiants restent lisibles]
     - titre: Le barème sur 100, et les cinq contrôles éliminatoires
       texte: >-
-        Le barème n'est pas une surprise : il est dans votre dépôt depuis la séance 5, sous docs/grille_jury.md.
-        Huit domaines, cent points, et un seuil interne de recevabilité à 70. Les cinq conditions éliminatoires
-        ne donnent aucun point : elles retirent la recevabilité quand elles échouent. Un projet à 88 points qui
-        relance un litige n'est pas un projet à 88 points.
+        Deux grilles existent, et elles ne se contredisent pas. La note rendue par la plateforme suit le barème
+        affiché sous cet énoncé, celui de tous les projets de l'académie, avec ses cinq pondérations. La lecture
+        détaillée qui permet de la poser est dans votre dépôt depuis la séance 5, sous docs/grille_jury.md : huit
+        domaines, cent points, et un seuil interne de recevabilité à 70.
 
-        Lisez ce barème avant de commencer, pas après. Il indique où placer votre effort. Les outils et leurs
-        contrats, l'architecture, l'état et la reprise, les tests et l'observabilité, la sécurité et le contrôle
-        humain valent 75 points sur 100 : presque tout se joue sur ce qui ne se voit pas dans une démonstration.
-        La documentation en vaut 5, et c'est pourtant elle qui décide si le correcteur atteint le reste.
+        Les cinq conditions éliminatoires ne donnent aucun point : elles retirent la recevabilité quand elles
+        échouent. Un projet à 88 points qui relance un litige n'est pas un projet à 88 points.
+
+        Lisez ces deux grilles avant de commencer, pas après. Elles disent la même chose sur l'essentiel : les
+        outils et leurs contrats, l'architecture, l'état et la reprise, les tests et l'observabilité, la sécurité
+        et le contrôle humain valent soixante quinze points sur cent dans la grille du jury. Presque tout se joue
+        sur ce qui ne se voit pas dans une démonstration. La documentation en vaut cinq, et c'est pourtant elle
+        qui décide si le correcteur atteint le reste.
       tableaux:
         - titre: Les huit domaines de la grille du jury, telle qu'elle est dans votre dépôt
           entetes: [Domaine, Points, La preuve attendue]

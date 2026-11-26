@@ -263,9 +263,21 @@
     );
   }
 
+  function aDesTests(liste) {
+    /* Un dépôt a des tests s'il porte un fichier .py dans un dossier « tests », à quelque
+     * profondeur que ce soit : une archive de carnet range tout sous un dossier de tête. Sans
+     * cette vérification, le bouton lançait pytest sur un dossier absent et rendait une erreur
+     * d'outil là où il n'y a tout simplement rien à lancer. */
+    return (liste || []).some(function (fichier) {
+      var segments = String(fichier.nom || "").split("/");
+      return fichier.nom.endsWith(".py") && segments.slice(0, -1).indexOf("tests") > -1;
+    });
+  }
+
   function occuper(occupe) {
     elements.executer.disabled = occupe;
-    elements.tester.disabled = occupe;
+    elements.tester.disabled = occupe || !aDesTests(fichiers);
+    elements.tester.title = aDesTests(fichiers) ? "" : "Ce dépôt du jour n'a pas de dossier tests.";
   }
 
   function chargerPaquetsDuDepot() {
@@ -371,7 +383,9 @@
     occuper(true);
     synchroniser();
     var nom = ouvert.nom;
-    preparer(nom).then(function () {
+    /* Les paquets du dépôt d'abord : un fichier qui importe pydantic ne doit pas échouer sur un
+     * ModuleNotFoundError alors que le carnet, lui, les charge. */
+    preparer(nom).then(chargerPaquetsDuDepot).then(function () {
       return python.runPythonAsync(
         "import runpy\n"
         + "runpy.run_path(" + JSON.stringify(DOSSIER + "/" + nom) + ", run_name='__main__')\n"
@@ -394,7 +408,7 @@
     python.loadPackage("pytest").then(function () {
       /* les tests du jour vivent à côté du fichier ouvert : on les lance depuis son dossier */
       return preparer(ouvert ? ouvert.nom : "");
-    }).then(function () {
+    }).then(chargerPaquetsDuDepot).then(function () {
       return python.runPythonAsync(
         "import sys, pytest\n" +
         "for module in [m for m in list(sys.modules) if m.startswith('test_')]:\n" +
@@ -434,6 +448,11 @@
       };
       document.head.appendChild(balise);
     });
+  }
+
+  /* Exposé pour les tests : fonctions pures, sans DOM ni réseau. */
+  if (typeof globalThis !== "undefined") {
+    globalThis.Atelier = { aDesTests: aDesTests };
   }
 
   function tabulation(evenement) {
