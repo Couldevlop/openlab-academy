@@ -22,6 +22,8 @@ docker/secrets/
 *.PNG
 !docs/charte/logo/**/*.png
 !apps/openlab_academy/openlab_academy/public/images/logo*.png
+# figures de cours : des schémas à plat, que le JPEG abîmerait sur le texte
+!apps/openlab_academy/openlab_academy/data/ressources/*.png
 sh.exe.stackdump
 skills-lock.json
 .claude/

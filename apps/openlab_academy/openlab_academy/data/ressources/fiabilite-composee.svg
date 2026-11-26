@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="La fiabilité composée : le taux par étape élevé à la puissance du nombre d&#x27;étapes">
+<title>La fiabilité composée : le taux par étape élevé à la puissance du nombre d&#x27;étapes</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="920" height="440" fill="var(--surface)"/>
+<text x="460" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Les erreurs ne s&#x27;additionnent pas : elles se multiplient.</text>
+<text x="460" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Une fiabilité de 95 % par étape ne donne que 36 % de succès sur vingt étapes.</text>
+<line x1="90" y1="340" x2="660" y2="340" stroke="var(--trait)" stroke-width="1.5"/>
+<line x1="90" y1="340" x2="90" y2="90" stroke="var(--trait)" stroke-width="1.5"/>
+<text x="78" y="344" text-anchor="end" font-size="11" fill="var(--attenue)">0 %</text>
+<line x1="90" y1="340" x2="660" y2="340" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="78" y="224" text-anchor="end" font-size="11" fill="var(--attenue)">50 %</text>
+<line x1="90" y1="220.0" x2="660" y2="220.0" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="78" y="104" text-anchor="end" font-size="11" fill="var(--attenue)">100 %</text>
+<line x1="90" y1="100" x2="660" y2="100" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="118.5" y="362" text-anchor="middle" font-size="11" fill="var(--encre2)">1</text>
+<text x="232.5" y="362" text-anchor="middle" font-size="11" fill="var(--encre2)">5</text>
+<text x="375" y="362" text-anchor="middle" font-size="11" fill="var(--encre2)">10</text>
+<text x="517.5" y="362" text-anchor="middle" font-size="11" fill="var(--encre2)">15</text>
+<text x="660" y="362" text-anchor="middle" font-size="11" fill="var(--encre2)">20</text>
+<text x="375" y="384" text-anchor="middle" font-size="11" fill="var(--encre2)">nombre d&#x27;étapes</text>
+<path d="M 118.5 102.4 L 147.0 104.78 L 175.5 107.13 L 204.0 109.46 L 232.5 111.76 L 261.0 114.04 L 289.5 116.3 L 318.0 118.54 L 346.5 120.76 L 375.0 122.95 L 403.5 125.12 L 432.0 127.27 L 460.5 129.39 L 489.0 131.5 L 517.5 133.59 L 546.0 135.65 L 574.5 137.69 L 603.0 139.72 L 631.5 141.72 L 660.0 143.7" fill="none" stroke="var(--bon)" stroke-width="2.5"/>
+<text x="672" y="147.7" text-anchor="start" font-size="11" fill="var(--bon)">99% par étape</text>
+<text x="672" y="163.7" text-anchor="start" font-size="11" fill="var(--attenue)">82% sur 20</text>
+<path d="M 118.5 112.0 L 147.0 123.4 L 175.5 134.23 L 204.0 144.52 L 232.5 154.29 L 261.0 163.58 L 289.5 172.4 L 318.0 180.78 L 346.5 188.74 L 375.0 196.3 L 403.5 203.49 L 432.0 210.31 L 460.5 216.8 L 489.0 222.96 L 517.5 228.81 L 546.0 234.37 L 574.5 239.65 L 603.0 244.67 L 631.5 249.44 L 660.0 253.96" fill="none" stroke="var(--attention)" stroke-width="2.5"/>
+<text x="672" y="257.96" text-anchor="start" font-size="11" fill="var(--attention)">95% par étape</text>
+<text x="672" y="273.96" text-anchor="start" font-size="11" fill="var(--attenue)">36% sur 20</text>
+<path d="M 118.5 124.0 L 147.0 145.6 L 175.5 165.04 L 204.0 182.54 L 232.5 198.28 L 261.0 212.45 L 289.5 225.21 L 318.0 236.69 L 346.5 247.02 L 375.0 256.32 L 403.5 264.69 L 432.0 272.22 L 460.5 279.0 L 489.0 285.1 L 517.5 290.59 L 546.0 295.53 L 574.5 299.97 L 603.0 303.98 L 631.5 307.58 L 660.0 310.82" fill="none" stroke="var(--critique)" stroke-width="2.5"/>
+<text x="672" y="314.82" text-anchor="start" font-size="11" fill="var(--critique)">90% par étape</text>
+<text x="672" y="330.82" text-anchor="start" font-size="11" fill="var(--attenue)">12% sur 20</text>
+<text x="460" y="400" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Cinq parades : raccourcir, vérifier chaque étape, permettre l&#x27;auto-correction,</text>
+<text x="460" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">placer des points de contrôle humains, et choisir le bon modèle aux étapes clés.</text>
+</svg>

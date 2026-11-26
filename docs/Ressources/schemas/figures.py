@@ -1574,7 +1574,236 @@ def attention_qkv() -> Dessin:
     return d
 
 
+def marche_agentique() -> Dessin:
+    """Séance 1 : l'usage progresse plus vite que la gouvernance, et c'est là que meurent les projets."""
+    d = Dessin(940, 430, "Les chiffres du marché des agents : adoption et gouvernance")
+    d.texte(470, 36, "L'adoption est rapide. La gouvernance, non. L'écart explique la mortalité "
+                     "des projets.", taille=14, gras=True)
+    d.texte(470, 58, "Chiffres datés et attribués ; les enquêtes varient selon les échantillons, "
+                     "à lire comme des ordres de grandeur.", taille=12, couleur="encre2")
+    base_y = 300
+    barres = [("Applications\navec agents", 40, "s1", "Gartner, fin 2026"),
+              ("Agents en production\nou en pilote", 54, "s1", "Liferay, 2026"),
+              ("Organisations qui\norchestrent plusieurs agents", 18, "s2", "Enterprise DNA, 2026"),
+              ("Plateforme centrale\nde gouvernance", 12, "critique", "Enterprise DNA, 2026"),
+              ("Projets annulés\nd'ici fin 2027", 40, "critique", "Gartner, juin 2025")]
+    for i, (libelle, valeur, teinte, source) in enumerate(barres):
+        x = 70 + i * 172
+        hauteur = valeur / 60 * 180
+        d.barre(x, base_y - hauteur, 92, hauteur, teinte)
+        d.texte(x + 46, base_y - hauteur - 12, f"{valeur} %", taille=13, gras=True, couleur=teinte)
+        d.lignes_de_texte(x + 46, base_y + 22, libelle.split("\n"), taille=11)
+        d.texte(x + 46, base_y + 62, source, taille=10, couleur="attenue")
+    d.ajouter(f'<line x1="40" y1="{base_y}" x2="900" y2="{base_y}" stroke="var(--trait)"'
+              ' stroke-width="1.5"/>')
+    d.boite(40, 348, 860, 62, teinte="attention", tirets=True)
+    d.texte(470, 372, "Les deux prévisions de Gartner ne se contredisent pas", taille=12, gras=True,
+            couleur="attention")
+    d.texte(470, 392, "la vague est là, et la plupart de ceux qui s'y jettent sans mesure ni "
+                      "gouvernance couleront", taille=11, couleur="encre2")
+    return d
+
+
+def horizon_metr() -> Dessin:
+    """Séance 2 : l'horizon de tâche progresse vite, mais au seuil d'une réussite sur deux."""
+    d = Dessin(920, 430, "L'horizon de tâche mesuré par METR, et ses réserves de lecture")
+    d.texte(460, 36, "La durée d'une tâche humaine qu'un agent réussit seul une fois sur deux.",
+            taille=14, gras=True)
+    d.texte(460, 58, "Doublement d'environ cent trente jours depuis 2023, selon la mise à jour "
+                     "Time Horizon 1.1 du 29 janvier 2026.", taille=12, couleur="encre2")
+    gauche, base_y, droite, haut = 90, 320, 700, 110
+    d.ajouter(f'<line x1="{gauche}" y1="{base_y}" x2="{droite}" y2="{base_y}"'
+              ' stroke="var(--trait)" stroke-width="1.5"/>')
+    d.ajouter(f'<line x1="{gauche}" y1="{base_y}" x2="{gauche}" y2="{haut - 20}"'
+              ' stroke="var(--trait)" stroke-width="1.5"/>')
+    for libelle, y in (("16 h", haut + 10), ("1 h", haut + 80), ("1 min", haut + 150),
+                       ("1 s", base_y - 10)):
+        d.texte(gauche - 14, y + 4, libelle, taille=11, ancre="end", couleur="attenue")
+        d.ajouter(f'<line x1="{gauche}" y1="{y}" x2="{droite}" y2="{y}" stroke="var(--grille)"'
+                  ' stroke-width="1" stroke-dasharray="3 4"/>')
+    points = [(gauche + 20, base_y - 12, "2019"), (gauche + 140, base_y - 52, "2021"),
+              (gauche + 270, haut + 166, "2023"), (gauche + 400, haut + 96, "2025"),
+              (gauche + 530, haut + 42, "2026")]
+    chemin = " ".join(f"{'M' if i == 0 else 'L'} {x} {y}" for i, (x, y, _) in enumerate(points))
+    d.ajouter(f'<path d="{chemin}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>')
+    for x, y, annee in points:
+        d.ajouter(f'<circle cx="{x}" cy="{y}" r="5" fill="var(--s1)"/>')
+        d.texte(x, base_y + 22, annee, taille=11, couleur="encre2")
+    d.ajouter(f'<rect x="{gauche}" y="{haut - 14}" width="{droite - gauche}" height="26"'
+              ' fill="var(--critique)" opacity="0.12"/>')
+    d.texte(droite - 10, haut + 4, "au delà de 16 h, la mesure n'est plus fiable", taille=11,
+            ancre="end", couleur="critique")
+    d.boite(716, 110, 190, 210, teinte="attention", tirets=True)
+    d.texte(811, 134, "Trois réserves", taille=12, gras=True, couleur="attention")
+    d.lignes_de_texte(811, 158, ["tâches logicielles", "bien définies", "", "seuil d'une réussite",
+                                 "sur deux", "", "une production visera", "95 % ou plus"], taille=11)
+    d.texte(460, 400, "C'est l'écart entre cette courbe et votre exigence qui justifie les bornes, "
+                      "les contrôles et la main humaine.", taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def cinq_niveaux_autonomie() -> Dessin:
+    """Séance 4 : cinq niveaux d'autonomie, et celui que le projet final vise."""
+    d = Dessin(960, 420, "Cinq niveaux d'autonomie, du chatbot au système multi-agent")
+    d.texte(480, 36, "La question n'est pas lequel est le meilleur, mais lequel suffit.",
+            taille=14, gras=True)
+    d.texte(480, 58, "Plus haut sur l'échelle : plus puissant, plus cher, plus lent, plus "
+                     "difficile à tester.", taille=12, couleur="encre2")
+    niveaux = [("0", "Chatbot", "personne", "s1"), ("1", "Assistant documentaire", "le développeur", "s1"),
+               ("2", "Workflow", "le développeur", "s3"), ("3", "Agent", "le modèle", "s2"),
+               ("4", "Multi-agent", "plusieurs modèles", "critique")]
+    for i, (num, nom, decide, teinte) in enumerate(niveaux):
+        x = 40 + i * 184
+        hauteur = 74 + i * 26
+        y = 330 - hauteur
+        d.boite(x, y, 168, hauteur, teinte=teinte)
+        d.texte(x + 84, y + 24, f"Niveau {num}", taille=11, couleur="attenue")
+        d.texte(x + 84, y + 44, nom, taille=13, gras=True)
+        d.texte(x + 84, y + 64, f"décide : {decide}", taille=11, couleur="encre2")
+    d.fleche(40, 356, 920, 356, teinte="attenue")
+    d.texte(480, 378, "coût, latence, difficulté de test et de preuve", taille=11, couleur="encre2")
+    d.boite(588, 100, 168, 36, teinte="s2", tirets=True)
+    d.texte(672, 123, "votre projet final", taille=12, gras=True, couleur="s2")
+    d.fleche(672, 138, 672, 172, teinte="s2")
+    d.texte(480, 404, "Ne montez d'un niveau qu'avec une mesure qui prouve que le résultat "
+                      "s'améliore.", taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def six_patrons_orchestration() -> Dessin:
+    """Séance 6 : les six patrons de référence, et lesquels s'écrivent cette semaine."""
+    d = Dessin(960, 520, "Les six patrons d'orchestration de référence")
+    d.texte(480, 36, "Six patrons couvrent l'essentiel des besoins, et ils se combinent.",
+            taille=14, gras=True)
+    d.texte(480, 58, "Quatre s'écrivent en séance 6 ; les deux derniers supposent plusieurs "
+                     "agents, donc la séance 14.", taille=12, couleur="encre2")
+    panneaux = [
+        ("1 · Chaîne", "séance 6", "s1", [(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 2)]),
+        ("2 · Routage", "séance 6", "s1", [(0, 1), (2, 0), (2, 2)], [(0, 1), (0, 2)]),
+        ("3 · Parallélisation", "séance 6", "s1", [(0, 1), (1, 0), (1, 2), (2, 1)],
+         [(0, 1), (0, 2), (1, 3), (2, 3)]),
+        ("4 · Orchestrateur", "séance 14", "s2", [(0, 1), (1, 0), (1, 2)], [(0, 1), (0, 2)]),
+        ("5 · Évaluateur", "séance 6", "s1", [(0, 1), (2, 1)], [(0, 1), (1, 0)]),
+        ("6 · Hiérarchie", "séance 14", "s2", [(1, 0), (0, 2), (2, 2)], [(0, 1), (0, 2)]),
+    ]
+    for i, (nom, quand, teinte, noeuds, liens) in enumerate(panneaux):
+        col, rang = i % 3, i // 3
+        ox, oy = 30 + col * 310, 96 + rang * 200
+        d.boite(ox, oy, 290, 176, teinte="trait")
+        d.texte(ox + 145, oy + 26, nom, taille=13, gras=True)
+        d.texte(ox + 145, oy + 46, quand, taille=11, couleur="attenue")
+        centres = []
+        for cx, cy in noeuds:
+            px, py = ox + 60 + cx * 85, oy + 78 + cy * 38
+            centres.append((px, py))
+            d.ajouter(f'<circle cx="{px}" cy="{py}" r="13" fill="var(--surface)"'
+                      f' stroke="var(--{teinte})" stroke-width="2"/>')
+        for depart, arrivee in liens:
+            x1, y1 = centres[depart]
+            x2, y2 = centres[arrivee]
+            d.fleche(x1 + 14 if x2 > x1 else x1, y1, x2 - 16 if x2 > x1 else x2, y2, teinte=teinte)
+    d.texte(480, 500, "Un système réel : un routage à l'entrée, une chaîne pour les cas simples, "
+                      "un évaluateur en sortie.", taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def defense_en_profondeur() -> Dessin:
+    """Séance 15 : six couches indépendantes autour de l'agent."""
+    d = Dessin(880, 470, "Six couches de défense autour de l'agent")
+    d.texte(440, 36, "Aucune couche ne suffit, en particulier contre l'injection de prompt.",
+            taille=14, gras=True)
+    d.texte(440, 58, "Ce qui franchit l'une doit encore franchir la suivante : c'est tout le "
+                     "principe.", taille=12, couleur="encre2")
+    couches = [("Entrées : contenu externe traité comme donnée", "critique"),
+               ("Droits : moindre privilège, lecture et écriture séparées", "serieux"),
+               ("Outils : liste blanche, paramètres contraints", "attention"),
+               ("Sorties : schéma validé, données personnelles filtrées", "s3"),
+               ("Limites : plafonds d'étapes, de jetons, de budget", "s1"),
+               ("Traces : chaque action journalisée, et un interrupteur", "bon")]
+    for i, (libelle, teinte) in enumerate(couches):
+        marge = i * 30
+        d.boite(40 + marge, 90 + i * 24, 800 - 2 * marge, 300 - i * 44, teinte=teinte)
+        d.texte(440, 108 + i * 24, libelle, taille=11, couleur=teinte)
+    d.boite(380, 244, 120, 36, teinte="encre", remplissage="grille")
+    d.texte(440, 267, "Agent", taille=14, gras=True)
+    d.texte(440, 424, "Retirez une seule branche de la triade fatale et la chaîne d'attaque la "
+                      "plus courante tombe.", taille=12, gras=True, couleur="encre2")
+    d.texte(440, 446, "données privées · contenu non fiable · communication vers l'extérieur",
+            taille=11, couleur="attenue")
+    return d
+
+
+def fiabilite_composee() -> Dessin:
+    """Séance 17 : la fiabilité par étape se multiplie, elle ne s'additionne pas."""
+    d = Dessin(920, 440, "La fiabilité composée : le taux par étape élevé à la puissance du nombre d'étapes")
+    d.texte(460, 36, "Les erreurs ne s'additionnent pas : elles se multiplient.", taille=14, gras=True)
+    d.texte(460, 58, "Une fiabilité de 95 % par étape ne donne que 36 % de succès sur vingt étapes.",
+            taille=12, couleur="encre2")
+    gauche, base_y, droite, haut = 90, 340, 660, 100
+    d.ajouter(f'<line x1="{gauche}" y1="{base_y}" x2="{droite}" y2="{base_y}"'
+              ' stroke="var(--trait)" stroke-width="1.5"/>')
+    d.ajouter(f'<line x1="{gauche}" y1="{base_y}" x2="{gauche}" y2="{haut - 10}"'
+              ' stroke="var(--trait)" stroke-width="1.5"/>')
+    for part, libelle in ((0, "0 %"), (0.5, "50 %"), (1, "100 %")):
+        y = base_y - part * (base_y - haut)
+        d.texte(gauche - 12, y + 4, libelle, taille=11, ancre="end", couleur="attenue")
+        d.ajouter(f'<line x1="{gauche}" y1="{y}" x2="{droite}" y2="{y}" stroke="var(--grille)"'
+                  ' stroke-width="1" stroke-dasharray="3 4"/>')
+    for etapes in (1, 5, 10, 15, 20):
+        x = gauche + etapes / 20 * (droite - gauche)
+        d.texte(x, base_y + 22, str(etapes), taille=11, couleur="encre2")
+    d.texte((gauche + droite) / 2, base_y + 44, "nombre d'étapes", taille=11, couleur="encre2")
+    for taux, teinte in ((0.99, "bon"), (0.95, "attention"), (0.90, "critique")):
+        chemin = []
+        for etapes in range(1, 21):
+            x = gauche + etapes / 20 * (droite - gauche)
+            y = base_y - (taux ** etapes) * (base_y - haut)
+            chemin.append(f"{'M' if etapes == 1 else 'L'} {round(x, 2)} {round(y, 2)}")
+        d.ajouter(f'<path d="{" ".join(chemin)}" fill="none" stroke="var(--{teinte})"'
+                  ' stroke-width="2.5"/>')
+        fin_y = base_y - (taux ** 20) * (base_y - haut)
+        d.texte(droite + 12, fin_y + 4, f"{taux:.0%} par étape", taille=11, ancre="start",
+                couleur=teinte)
+        d.texte(droite + 12, fin_y + 20, f"{taux ** 20:.0%} sur 20", taille=11, ancre="start",
+                couleur="attenue")
+    d.texte(460, 400, "Cinq parades : raccourcir, vérifier chaque étape, permettre l'auto-correction,",
+            taille=12, gras=True, couleur="encre2")
+    d.texte(460, 420, "placer des points de contrôle humains, et choisir le bon modèle aux étapes clés.",
+            taille=12, gras=True, couleur="encre2")
+    return d
+
+
+def calendrier_ai_act() -> Dessin:
+    """Séance 18 : les échéances du règlement européen, et la prudence qu'elles imposent."""
+    d = Dessin(940, 330, "Les échéances du règlement européen sur l'IA")
+    d.texte(470, 36, "Un calendrier qui a déjà été modifié une fois.", taille=14, gras=True)
+    d.texte(470, 58, "Retenez la mécanique ; la date s'ouvre à la source avant d'entrer dans un "
+                     "contrat.", taille=12, couleur="encre2")
+    y = 170
+    d.ajouter(f'<line x1="60" y1="{y}" x2="880" y2="{y}" stroke="var(--trait)" stroke-width="2"/>')
+    jalons = [("2 août 2026", ["Transparence,", "article 50 :", "dire à la personne", "qu'elle parle à une IA"], "s1", 150),
+              ("2 décembre 2027", ["Haut risque,", "systèmes autonomes :", "recrutement, crédit,", "éducation"], "attention", 430),
+              ("été 2028", ["Haut risque intégré", "à un produit déjà", "réglementé"], "serieux", 710)]
+    for date, lignes, teinte, x in jalons:
+        d.ajouter(f'<circle cx="{x}" cy="{y}" r="8" fill="var(--{teinte})"/>')
+        d.texte(x, y - 24, date, taille=13, gras=True, couleur=teinte)
+        d.lignes_de_texte(x, y + 30, lignes, taille=11)
+    d.boite(60, 262, 820, 52, teinte="attention", tirets=True)
+    d.texte(470, 284, "Deux textes de plus pour un projet ivoirien", taille=12, gras=True,
+            couleur="attention")
+    d.texte(470, 303, "la loi n° 2013-450 sur les données personnelles, et les formalités auprès "
+                      "de l'ARTCI", taille=11, couleur="encre2")
+    return d
+
+
 FIGURES = {
+    "marche-agentique.svg": marche_agentique,
+    "horizon-metr.svg": horizon_metr,
+    "cinq-niveaux-autonomie.svg": cinq_niveaux_autonomie,
+    "six-patrons-orchestration.svg": six_patrons_orchestration,
+    "defense-en-profondeur.svg": defense_en_profondeur,
+    "fiabilite-composee.svg": fiabilite_composee,
+    "calendrier-ai-act.svg": calendrier_ai_act,
     "famille-ia.svg": famille_ia,
     "plongements-geometrie.svg": plongements_geometrie,
     "architecture-transformeur.svg": architecture_transformeur,
