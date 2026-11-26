@@ -51,6 +51,15 @@ class SourceVisibiliteFrappe:
     def cours_limites_publies(self) -> tuple[str, ...]:
         return tuple(frappe.get_all("LMS Course", {CHAMP_LIMITE: 1, "published": 1}, pluck="name"))
 
+    def republier(self, cours: str) -> None:
+        """Remet le parcours au catalogue, symétrique de `depublier` et aussi étroite que lui.
+
+        Sans elle, un parcours retiré après la fin de sa fenêtre n'y revenait jamais, même une fois
+        de nouvelles dates posées : la seule issue était d'aller cocher la case à la main.
+        """
+        frappe.db.set_value("LMS Course", cours, "published", 1, update_modified=False)
+        frappe.clear_document_cache("LMS Course", cours)
+
     def depublier(self, cours: str) -> None:
         """Retire le parcours du catalogue : la seule écriture, sans date de modification ni crochet de document
         (leçons, inscriptions, progressions et certificats restent intacts)."""

@@ -276,6 +276,7 @@
    "options": "Parcours Lancement OpenLab"
   },
   {
+   "description": "Premier jour de la fenêtre des parcours ci-dessus ; elle dure un mois. Vide, l'ouverture se fait le jour même. Changer cette date ici déplace la fenêtre de la cohorte déjà ouverte, et remet le parcours au catalogue si elle n'est pas terminée.",
    "fieldname": "ouverture_lancement",
    "fieldtype": "Date",
    "label": "Date d'ouverture du parcours de lancement"
@@ -332,11 +333,11 @@
    "label": "Atelier de code"
   },
   {
+   "default": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+   "description": "Adresse du dossier qui contient pyodide.js, barre finale comprise. Une adresse https ou un chemin du site, pour servir l'interpréteur hors ligne ou figer sa version.",
    "fieldname": "source_pyodide",
    "fieldtype": "Data",
-   "label": "Source de Pyodide",
-   "default": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
-   "description": "Adresse du dossier qui contient pyodide.js, barre finale comprise. Une adresse https ou un chemin du site, pour servir l'interpréteur hors ligne ou figer sa version."
+   "label": "Source de Pyodide"
   }
  ],
  "issingle": 1,

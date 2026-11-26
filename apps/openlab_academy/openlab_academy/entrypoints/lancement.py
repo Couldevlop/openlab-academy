@@ -2,9 +2,12 @@
 les autres, et retrait quotidien du catalogue une fois la fenêtre terminée."""
 import frappe
 
+from openlab_academy.application.redater_fenetre import RedaterFenetre
+from openlab_academy.domain.fenetre import Fenetre, un_mois_apres
 from openlab_academy.application.visibilite import Visibilite
 from openlab_academy.entrypoints import lms
 from openlab_academy.entrypoints.lms import _exempte, issue_de_cohorte
+from openlab_academy.infrastructure import reglages_source_frappe
 from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFrappe
 from openlab_academy.infrastructure.visibilite_frappe import SourceVisibiliteFrappe
 
@@ -24,6 +27,37 @@ def rejoindre_cohorte(doc, method=None) -> None:
         return
     frappe.get_doc({"doctype": INSCRIPTION_COHORTE, "batch": lot, "member": doc.member}).insert(
         ignore_permissions=True)
+
+
+def appliquer_ouverture_reglee(commit: bool = True) -> tuple[str, ...]:
+    """Enregistrement de l'écran de réglages : la fenêtre des parcours de lancement suit la date
+    d'ouverture réglée, et un parcours déplacé revient au catalogue si sa fenêtre n'est pas terminée.
+
+    C'est ce qui rend la date réglable *après* la première ouverture. `OuvrirCohorte`, lui, ne déplace
+    jamais une cohorte existante : une tâche qui repasse ne doit pas bouger les dates sous les pieds
+    des inscrits, alors qu'une personne qui change la date dans l'écran le demande expressément.
+
+    La republication est le pendant exact du retrait quotidien : celui-ci retire un parcours limité
+    dont la fenêtre est terminée, celle-là rend au catalogue celui dont la fenêtre ne l'est plus.
+    Sans elle, une nouvelle date ne ramenait pas le parcours, et il fallait cocher la case à la main.
+    """
+    reglages = reglages_source_frappe.charger()
+    if reglages.ouverture_lancement is None:
+        return ()
+    debut = reglages.ouverture_lancement
+    source = SourceVisibiliteFrappe()
+    cas = RedaterFenetre(DepotCohortesFrappe(reglages.formateur),
+                         lambda message: frappe.logger("openlab_academy").info(message))
+    # Les parcours que l'écran désigne comme visibles pendant le lancement : les seuls dont la date
+    # d'ouverture réglée décrit la fenêtre.
+    deplaces = tuple(c for c in sorted(reglages_source_frappe.phase_lancement().visibles)
+                     if cas.executer(c, debut))
+    for cours in deplaces:
+        if not Fenetre(debut, un_mois_apres(debut)).terminee(lms.aujourd_hui()):
+            source.republier(cours)
+    if deplaces and commit:
+        frappe.db.commit()
+    return deplaces
 
 
 def retirer_parcours_echus(commit: bool = True) -> tuple[str, ...]:
