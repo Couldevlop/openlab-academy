@@ -1,17 +1,34 @@
 # Agents IA : quatre sous-parcours de 65 séances
 
 Référentiel de découpage, 27 novembre 2026. Décision prise : **quatre sous-parcours, 65 séances de
-trois heures chacun**, soit 195 heures par partie et 780 heures pour l'ensemble, projets compris.
+trois heures chacun**, soit 195 heures de séances par partie, 780 heures en tout, auxquelles
+s'ajoutent les quatre rendus de fin de partie de 3 heures : 792 heures au total.
 Le fichier d'un bloc (`06-ia-agentique.yaml`, 18 séances) devient la source de 18 de ces 260 séances.
 
 ## Ce que ce document fixe, et ce qu'il laisse ouvert
 
-Il fixe l'ordre, les modules et le titre de chaque séance, parce que c'est ce qui ne doit plus bouger
-une fois la rédaction lancée : une séance déplacée casse un prérequis et un jalon. Il ne contient pas
-le contenu des séances. Chacune apporte, comme les séances déjà livrées, son cours, son cas pratique
-avec livrable, son résumé, ses astuces, ses sources vérifiées et son quiz.
+Il fixe l'ordre, les modules et le titre de chaque séance : c'est ce qui ne doit plus bouger une fois
+la rédaction lancée, parce qu'une séance déplacée casse un prérequis et un jalon sans rien casser dans
+le code. Il ne contient pas le contenu des séances, ni même leur portée en une ligne : celle-ci
+s'écrit à l'ouverture de chaque module, quand on sait exactement ce que les séances précédentes ont
+déjà dit. Chaque séance apporte, comme les dix-huit déjà livrées, son cours, son cas pratique avec
+livrable, son résumé, ses astuces, ses sources vérifiées et son quiz.
 
-Trois points restent à trancher, et ils ne tiennent pas à la pédagogie :
+Deux frontières sont à tracer à ce moment-là, sous peine de redites : mesurer une consigne (partie I)
+face à évaluer un système (partie IV) ; l'instruction cachée dans une donnée (partie I) face à
+l'injection indirecte (partie IV) ; et le modèle local, abordé trois fois, une fois pour l'essayer,
+une fois pour le brancher derrière l'interface, une fois pour le servir en production.
+
+### Ce que « héritée » veut dire
+
+Une séance héritée garde son cours et son quiz, mais pas son numéro : hors la première, toutes
+changent de rang, donc leur livrable (« Étape *n* : ») est renuméroté et les renvois d'une séance à
+l'autre sont réécrits. Et un livrable hérité couvre souvent tout un module à lui seul (la boucle, son
+état, sa reprise) : dans ce découpage, la séance héritée **ouvre** son module en version guidée, et la
+séance « assemblé » qui le ferme reprend ce livrable pour l'étendre. Le comparatif des cadres, lui,
+reste placé après les cadres qu'il compare. Cette reprise est un travail de rédaction, pas une copie.
+
+Quatre points restent à trancher, et ils ne tiennent pas à la pédagogie :
 
 1. **Une partie de 195 heures ne peut pas être « gratuite, ouverte un mois ».** C'est 6,5 heures par
    jour pendant trente jours. La fenêtre d'un parcours limité est aujourd'hui calculée à un mois
@@ -20,7 +37,11 @@ Trois points restent à trancher, et ils ne tiennent pas à la pédagogie :
 2. **Le quiz.** Les séances livrées portent cinq questions ; la maquette AI Engineering du même jour
    en demande six, avec un diagnostic de cinq questions par parcours. Le domaine impose aujourd'hui
    un nombre unique par parcours (`questions_par_quiz`), réglable par fiche.
-3. **La coexistence.** Tant que le bloc de 18 séances reste livré, le même contenu existe deux fois.
+3. **La maquette du même jour dit autre chose.** Le référentiel AI Engineering du 27 novembre 2026
+   fixe « entre 8 et 25 leçons » par sous-parcours, et son parcours agentique en compte douze. Soixante-
+   cinq séances par partie en sont loin. La décision de 65 × 3 h tient ; les deux documents ne peuvent
+   pas rester tels quels côte à côte.
+4. **La coexistence.** Tant que le bloc de 18 séances reste livré, le même contenu existe deux fois.
    Les fiches des quatre parties annoncent encore trois, cinq, six et quatre séances : elles sont
    fausses depuis cette décision et sont réécrites avec la première tranche de rédaction.
 
