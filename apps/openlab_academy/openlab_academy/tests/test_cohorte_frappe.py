@@ -1,20 +1,23 @@
+import dataclasses
 import datetime
+from unittest import mock
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from openlab_academy.domain.cohorte import Cohorte
-from openlab_academy.domain.reglages import TITRE_LANCEMENT, Reglages
+from openlab_academy.domain.reglages import Reglages
 from openlab_academy.entrypoints import cohorte as commande
-from openlab_academy.entrypoints import seed
 from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFrappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.menage import effacer_jetables, jetable
 
 LUNDI = datetime.date(2026, 11, 2)
 STANDARD = Reglages().rythme("standard")
-TITRE_PILOTE = f"Promo 1 — {TITRE_LANCEMENT}"
-FONDAMENTAUX = "Fondamentaux de la Data Science"
+PILOTE_LIMITE = "Parcours limite essai cohorte"
+PILOTE_ORDINAIRE = "Parcours pilote essai cohorte"
+PILOTE_VALIDE = "Parcours valide essai cohorte"
 
 
 def supprimer_cohortes(filtre: dict) -> None:
@@ -81,22 +84,40 @@ class TestDepotCohortesFrappe(FrappeTestCase):
 
 
 class TestCommandeCohorte(FrappeTestCase):
+    """La commande est exercée sur des parcours à elle, jamais sur le parcours de lancement du site.
+
+    `test_ouverture_validee_en_base` valide en base — c'est tout son objet —, donc sans retour possible.
+    Il ouvrait le vrai parcours de lancement après avoir supprimé sa cohorte : la fenêtre du site se
+    retrouvait déplacée au jour du test, et la vitrine avec elle. Les réglages ne sont plus écrits non
+    plus : le parcours pilote est donné par les réglages chargés, que ces tests remplacent.
+    """
+
+    def setUp(self):
+        self.limite = parcours(title=PILOTE_LIMITE, acces_limite_a_la_cohorte=True)
+        self.ordinaire = parcours(title=PILOTE_ORDINAIRE)
+        for p in (self.limite, self.ordinaire):
+            jetable(DepotFrappe(commit=False, reglages=Reglages()).creer(p))
+        self.fichiers = mock.patch.object(commande, "charger_dossier",
+                                          return_value=[self.limite, self.ordinaire]).start()
+        self.reglages = mock.patch.object(commande.reglages_source_frappe, "charger").start()
+        self.addCleanup(mock.patch.stopall)
+        self.pilote(PILOTE_LIMITE)
+
     def tearDown(self):
         frappe.db.rollback()
 
+    def pilote(self, titre, **autres):
+        self.reglages.return_value = dataclasses.replace(Reglages(), parcours_pilote=titre, **autres)
+
     def test_ouvrir_pilote_idempotent(self):
-        seed.run(commit=False)
-        frappe.db.set_single_value("Reglages OpenLab Academy", "parcours_pilote", TITRE_LANCEMENT)
-        supprimer_cohortes({"title": TITRE_PILOTE})
         premiere = commande.ouvrir_pilote(commit=False)
         self.assertTrue(premiere["creee"])
-        self.assertEqual(frappe.db.get_value("LMS Batch", premiere["cohorte"], "title"), TITRE_PILOTE)
+        self.assertEqual(frappe.db.get_value("LMS Batch", premiere["cohorte"], "title"),
+                         f"Promo 1 — {PILOTE_LIMITE}")
         self.assertEqual(commande.ouvrir_pilote(commit=False), {"cohorte": premiere["cohorte"], "creee": False})
 
     def test_ouvrir_pilote_intensif(self):
-        seed.run(commit=False)
-        supprimer_cohortes({"title": ("like", "%· Intensif 16 h")})
-        frappe.db.set_single_value("Reglages OpenLab Academy", "parcours_pilote", FONDAMENTAUX)
+        self.pilote(PILOTE_ORDINAIRE)
         resultat = commande.ouvrir_pilote(rythme="intensif", commit=False)
         b = frappe.get_doc("LMS Batch", resultat["cohorte"])
         self.assertTrue(b.title.endswith("· Intensif 16 h"))
@@ -106,10 +127,20 @@ class TestCommandeCohorte(FrappeTestCase):
         with self.assertRaisesRegex(ValueError, "rythme « turbo » inconnu"):
             commande.ouvrir_pilote(rythme="turbo", commit=False)
 
+    def test_parcours_pilote_absent_message_explicite(self):
+        self.pilote("Parcours jamais livré")
+        with self.assertRaisesRegex(ValueError, "parcours pilote « Parcours jamais livré » introuvable"):
+            commande.ouvrir_pilote(commit=False)
+
     def test_ouverture_validee_en_base(self):
-        seed.run(commit=False)
-        frappe.db.set_single_value("Reglages OpenLab Academy", "parcours_pilote", TITRE_LANCEMENT)
-        supprimer_cohortes({"title": TITRE_PILOTE})
+        # Seul test de la suite à valider : il ouvre un parcours qui n'est qu'à lui, et ses données ne
+        # lui survivent pas. Sans cela, la cohorte validée restait en place et les tests suivants
+        # trouvaient leur parcours déjà ouvert.
+        self.addCleanup(effacer_jetables)
+        valide = parcours(title=PILOTE_VALIDE, acces_limite_a_la_cohorte=True)
+        jetable(DepotFrappe(commit=False, reglages=Reglages()).creer(valide))
+        self.fichiers.return_value = [valide]
+        self.pilote(PILOTE_VALIDE)
         nom = commande.ouvrir_pilote(commit=True)["cohorte"]
         frappe.db.rollback()
         self.assertTrue(frappe.db.exists("LMS Batch", nom))
@@ -120,3 +151,8 @@ class TestCommandeCohorte(FrappeTestCase):
         """OWASP A01."""
         with self.assertRaises(frappe.PermissionError):
             frappe.is_whitelisted(commande.ouvrir_pilote)
+
+
+def tearDownModule():
+    """`test_ouverture_validee_en_base` valide : ses parcours et leurs cohortes ne survivent pas au module."""
+    effacer_jetables()
