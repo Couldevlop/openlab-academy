@@ -227,7 +227,8 @@ class TestChargementDossier(unittest.TestCase):
         lot = charger_dossier(PARCOURS_DIR)
         self.assertTrue(lot)
         complets = [p for p in lot if isinstance(p, Parcours)]
-        self.assertEqual(len(complets), 9)
+        # neuf parcours entiers, plus les quatre parties du parcours Agents IA
+        self.assertEqual(len(complets), 13)
         for p in complets:
             # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
             # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,

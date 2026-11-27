@@ -1,0 +1,19 @@
+# Le parcours Agents IA : quatre sous-parcours autonomes, pris dans cet ordre.
+# L'ordre de cette liste *est* la progression affichée. Aucun rang n'est écrit ailleurs.
+# Les séances gardent les numéros 1 à 18 de la progression entière : les renvois d'une séance à
+# l'autre restent donc vrais, et la partie II commence bien à la séance 4.
+cle: agents-ia
+titre: Parcours Agents IA
+introduction: >-
+  Quatre sous-parcours autonomes, de ce qu'un modèle de langage sait faire jusqu'à l'agent tenu en
+  production. Chacun se suit seul et se certifie seul ; pris dans l'ordre, ils mènent du premier prompt
+  mesuré au système branché sur un vrai système d'information. Un projet final commun les traverse : les
+  trois premières parties en déposent une pièce, la quatrième le rend et le défend.
+couverture: couverture-filiere-agents-ia.svg
+domaine: ia
+teinte: Violet
+membres:
+  - 19-agents-ia-comprendre
+  - 20-agents-ia-construire
+  - 21-agents-ia-outiller
+  - 22-agents-ia-exploiter

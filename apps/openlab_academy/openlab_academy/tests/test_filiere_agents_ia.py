@@ -1,0 +1,153 @@
+"""La filière « Agents IA » : quatre sous-parcours autonomes, et le projet final qui les traverse.
+
+Le découpage est épinglé séance par séance. Une séance qui glisse d'une partie à l'autre casse une
+progression et un jalon de projet sans rien casser dans le code : seul un test peut le dire. Les
+titres et les numéros des séances sont donc comparés à ceux du parcours livré d'un bloc, ce qui
+prouve aussi que le découpage ne perd ni ne renomme rien.
+
+Chaque partie se suit et se certifie seule : elle est gratuite, ouverte sur sa cohorte, porte ses
+trois heures par séance et se ferme sur un jalon rendu. Le projet final, lui, n'est pas quatre
+projets : les trois premiers jalons déposent les pièces que la quatrième partie relit dans sa grille.
+"""
+import unittest
+
+from openlab_academy.domain.parcours import Parcours
+from openlab_academy.domain.reglages import TITRE_LANCEMENT
+from openlab_academy.infrastructure.filiere_source import FILIERES_DIR, charger_filieres
+from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
+
+CLE = "agents-ia"
+RESUME_PROJET = "Résumé du projet final"
+ASTUCES_PROJET = "Astuces pour réussir le projet final"
+PROJET_FINAL = "Projet final et revue technique"
+
+# clé de fichier -> (titre affiché, séances, titre du jalon ou du projet final)
+DECOUPAGE = (
+    ("19-agents-ia-comprendre", "Agents IA I : comprendre et piloter un modèle de langage",
+     ("01", "02", "03"), "Jalon I : le registre de prompts et le plafond de coût"),
+    ("20-agents-ia-construire", "Agents IA II : construire un agent sans framework",
+     ("04", "05", "06", "07", "08"), "Jalon II : l'agent complet, de la boucle à la reprise"),
+    ("21-agents-ia-outiller", "Agents IA III : mémoire, documents, cadres et interopérabilité",
+     ("09", "10", "11", "12", "13", "14"), "Jalon III : la recherche citée et le choix de cadre"),
+    ("22-agents-ia-exploiter", "Agents IA IV : sécuriser, déployer et exploiter un agent",
+     ("15", "16", "17", "18"), PROJET_FINAL),
+)
+
+
+def _par_cle() -> dict:
+    return {f.stem: p for f, p in zip(sorted(PARCOURS_DIR.glob("*.yaml")), charger_dossier(PARCOURS_DIR))}
+
+
+class TestDecoupage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.livres = _par_cle()
+        cls.parties = [cls.livres[cle] for cle, *_ in DECOUPAGE]
+        (cls.bloc,) = [p for p in cls.livres.values() if p.title == TITRE_LANCEMENT]
+
+    def seances(self, parcours: Parcours):
+        return [(m.num, m.title) for b in parcours.blocs for m in b.modules]
+
+    def test_les_quatre_parties_sont_livrees_et_titrees(self):
+        for partie, (cle, titre, *_) in zip(self.parties, DECOUPAGE):
+            with self.subTest(cle):
+                self.assertIsInstance(partie, Parcours)
+                self.assertEqual(partie.title, titre)
+
+    def test_les_seances_sont_celles_du_parcours_entier_dans_le_meme_ordre(self):
+        """Le découpage ne perd, ne renomme et ne réordonne aucune séance."""
+        attendues = self.seances(self.bloc)
+        reparties = [s for partie in self.parties for s in self.seances(partie)]
+        self.assertEqual(reparties, attendues)
+
+    def test_les_seances_sont_identiques_a_celles_du_parcours_entier(self):
+        """Deux copies des mêmes dix-huit séances vivent dans le dépôt tant que le bloc est livré :
+        celle-ci est la seule garantie qu'une correction faite d'un côté n'a pas été oubliée de l'autre."""
+        entier = [m for b in self.bloc.blocs for m in b.modules]
+        decoupees = [m for partie in self.parties for b in partie.blocs for m in b.modules]
+        self.assertEqual(decoupees, entier)
+
+    def test_chaque_partie_porte_les_seances_annoncees(self):
+        for partie, (cle, _, nums, _) in zip(self.parties, DECOUPAGE):
+            with self.subTest(cle):
+                self.assertEqual([n for n, _ in self.seances(partie)], list(nums))
+
+    def test_chaque_partie_se_suit_seule(self):
+        """Autonome veut dire : au catalogue comme les autres, gratuite, ouverte sur sa cohorte."""
+        for partie, (cle, *_) in zip(self.parties, DECOUPAGE):
+            with self.subTest(cle):
+                self.assertEqual((partie.gratuit, partie.acces_limite_a_la_cohorte), (True, True))
+                self.assertEqual(partie.heures_par_module, 3)
+                self.assertEqual(partie.portfolio, ())
+                self.assertFalse(partie.mise_en_avant, "la carte mise en avant est celle de la filière")
+                self.assertEqual(partie.domaine, "ia")
+
+    def test_les_seances_gardent_leurs_epreuves(self):
+        for partie, (cle, *_) in zip(self.parties, DECOUPAGE):
+            for m in (m for b in partie.blocs for m in b.modules):
+                with self.subTest(cle=cle, seance=m.num):
+                    self.assertEqual(len(m.quiz), 5)
+                    self.assertTrue(m.mise_en_situation.strip())
+                    self.assertTrue(m.livrable.startswith(f"Étape {int(m.num)} :"), m.livrable)
+
+    def test_chaque_partie_se_ferme_sur_un_rendu(self):
+        for partie, (cle, _, _, rendu) in zip(self.parties, DECOUPAGE):
+            with self.subTest(cle):
+                self.assertEqual(partie.capstone.titre, rendu)
+                self.assertEqual(partie.capstone.duree_h, 3)
+                self.assertTrue(partie.capstone.livrables)
+                titres = [s.titre for s in partie.capstone.cours]
+                self.assertEqual(titres[-2:], [RESUME_PROJET, ASTUCES_PROJET], titres)
+
+    def test_le_projet_final_traverse_les_quatre_parties(self):
+        """Les trois jalons déposent les pièces, la quatrième partie porte le projet et sa grille."""
+        jalons, final = self.parties[:3], self.parties[3]
+        self.assertEqual(final.capstone.titre, PROJET_FINAL)
+        for partie in jalons:
+            with self.subTest(partie.title):
+                self.assertTrue(partie.capstone.titre.startswith("Jalon "))
+                self.assertIn("projet final", partie.capstone.contexte)
+
+    def test_charge_horaire_de_chaque_partie(self):
+        for partie, (cle, _, nums, _) in zip(self.parties, DECOUPAGE):
+            with self.subTest(cle):
+                self.assertEqual(partie.charge_horaire(), 3 * len(nums) + 3)
+
+    def test_aucun_texte_inacheve_dans_les_entetes_et_les_jalons(self):
+        for partie in self.parties:
+            c = partie.capstone
+            for texte in (partie.title, partie.short_introduction, partie.description, *partie.tags,
+                          c.titre, c.contexte, *c.objectifs, *c.fonctionnalites, *c.stack,
+                          *c.criteres_acceptation, *c.exigences_specifiques, *c.livrables,
+                          *(s.titre for s in c.cours), *(p for s in c.cours for p in s.paragraphes)):
+                with self.subTest(texte[:40]):
+                    self.assertNotIn("TODO", texte)
+                    self.assertNotIn("…", texte)
+
+
+class TestFiliere(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        livres = _par_cle()
+        cls.filieres = {f.cle: f for f in charger_filieres(FILIERES_DIR, {c: p.title for c, p in livres.items()})}
+
+    def test_la_filiere_porte_les_quatre_parties_dans_l_ordre(self):
+        filiere = self.filieres[CLE]
+        self.assertEqual([m.cle for m in filiere.membres], [cle for cle, *_ in DECOUPAGE])
+        self.assertEqual([m.titre for m in filiere.membres], [titre for _, titre, *_ in DECOUPAGE])
+        self.assertEqual(filiere.nombre, 4)
+        self.assertEqual(filiere.rang_lisible(4), "4 sur 4")
+
+    def test_les_quatre_parties_n_appartiennent_qu_a_cette_filiere(self):
+        """Le chargeur refuse déjà un parcours rangé deux fois ; ici, c'est le découpage qui est vérifié."""
+        ailleurs = {m.cle for cle, f in self.filieres.items() if cle != CLE for m in f.membres}
+        self.assertEqual(ailleurs & {cle for cle, *_ in DECOUPAGE}, set())
+
+    def test_le_parcours_entier_n_est_pas_membre_de_la_filiere(self):
+        """La filière montre le contenu redécoupé, jamais le bloc de dix-huit séances en plus."""
+        membres = {m.cle for f in self.filieres.values() for m in f.membres}
+        self.assertNotIn("06-ia-agentique", membres)
+
+
+if __name__ == "__main__":
+    unittest.main()
