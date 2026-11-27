@@ -11,7 +11,8 @@ projets : les trois premiers jalons déposent les pièces que la quatrième part
 """
 import unittest
 
-from openlab_academy.domain.parcours import Parcours
+from openlab_academy.domain.parcours import Bloc, Module, Parcours, valider_video
+from openlab_academy.tests.fabriques import parcours as fabriquer, projet, question
 from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.infrastructure.filiere_source import FILIERES_DIR, charger_filieres
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
@@ -123,6 +124,40 @@ class TestDecoupage(unittest.TestCase):
                 with self.subTest(texte[:40]):
                     self.assertNotIn("TODO", texte)
                     self.assertNotIn("…", texte)
+
+
+class TestLaTailleVisee(unittest.TestCase):
+    """Soixante-cinq séances de trois heures par partie : la taille décidée, éprouvée sur le domaine.
+
+    Le découpage livré n'en porte encore que trois à six ; ce test ne les compte donc pas. Il répond à
+    la seule question qui bloquerait la rédaction : une partie de cette taille passe-t-elle les règles
+    du domaine, et la vidéo d'une soixante-cinquième séance a-t-elle un nom valide ? Les séances
+    écrites s'ajoutent ensuite sans surprise, et le jour où une partie est complète, c'est ici que le
+    compte de 65 est exigé.
+    """
+
+    SEANCES = 65
+
+    def partie(self) -> Parcours:
+        seances = tuple(Module(f"{n:02d}", f"Séance {n}", "contenu", f"Étape {n} : livrable",
+                               quiz=tuple(question() for _ in range(5)), mise_en_situation="Cas pratique")
+                        for n in range(1, self.SEANCES + 1))
+        return fabriquer(blocs=(Bloc("Partie", seances),), portfolio=(), projets_attendus=0, heures_par_module=3,
+                         questions_par_quiz=5,
+                         capstone=projet(titre="Jalon", apres_module=None, duree_h=3))
+
+    def test_une_partie_de_soixante_cinq_seances_est_un_parcours_valide(self):
+        partie = self.partie()
+        self.assertEqual([m.num for b in partie.blocs for m in b.modules][-1], "65")
+        self.assertEqual(partie.heures_par_module, 3)
+
+    def test_la_charge_horaire_d_une_partie_entiere(self):
+        """195 h de séances, plus les trois heures du rendu de fin de partie."""
+        self.assertEqual(self.partie().charge_horaire(), 3 * self.SEANCES + 3)
+
+    def test_la_video_d_une_soixante_cinquieme_seance_porte_un_nom_valide(self):
+        self.assertEqual(valider_video("19-agents-ia-comprendre/s65-intro.mp4"),
+                         "19-agents-ia-comprendre/s65-intro.mp4")
 
 
 class TestFiliere(unittest.TestCase):

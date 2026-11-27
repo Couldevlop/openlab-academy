@@ -38,8 +38,9 @@ description: >-
   de données, exceptions) ; être à l'aise avec un terminal et l'installation de dépendances Python.</p>
   <p><b>Compte chez un fournisseur de modèle :</b> inutile ici. Les mesures de cette partie se font sur un
   modèle simulé et sur des relevés publiés, afin que la mécanique s'observe avant d'être payée.</p>
-  <p><b>Format :</b> Gratuit. Trois séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 tags: [IA agentique, Modèles de langage, Prompting, Coût des jetons, Mesure]
 card_gradient: Violet
 couverture: couverture-agents-ia-i.svg
@@ -50,7 +51,7 @@ parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
 blocs:
-  - title: "Programme — séances 1 à 3, jalon de projet en séance 4"
+  - title: "Programme de la partie, et son jalon de projet"
     modules:
       - num: "01"
         title: Histoire de l'IA agentique, de 1966 à aujourd'hui
@@ -2190,7 +2191,7 @@ capstone:
         remplace au hasard ; un coût que personne n'a plafonné se découvre sur la facture. Ce jalon vous fait
         donc écrire, dès la première partie, les deux instruments qui serviront jusqu'à la revue technique.
 
-        Il tient en une séance de trois heures parce que le travail a déjà été fait pendant les séances 1 à 3 :
+        Il tient en une séance de trois heures parce que le travail a déjà été fait pendant la partie :
         vous assemblez, vous nommez les versions, vous rejouez la mesure et vous écrivez la note de coût.
     - titre: "La mesure, et ce qui compte comme preuve"
       texte: >-

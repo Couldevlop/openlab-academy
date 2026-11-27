@@ -8,6 +8,7 @@ from openlab_academy.infrastructure import depot_filieres_frappe
 from openlab_academy.infrastructure import comptes_frappe
 from openlab_academy.infrastructure import deuxieme_facteur_frappe
 from openlab_academy.infrastructure.champs_frappe import champ_personnalise
+from openlab_academy.infrastructure import gratuite_administree_frappe
 from openlab_academy.infrastructure import (domaines_frappe, parties_frappe, reglages_evaluation_frappe,
                                             reglages_frappe, reglages_source_frappe)
 from openlab_academy.infrastructure.retouches_frappe import CHAMP as CHAMP_RETOUCHE
@@ -58,6 +59,11 @@ def preparer_parcours_gratuits() -> None:
         "fieldtype": "Check", "label": "Parcours gratuit (MOOC)", "default": "0",
         "insert_after": "pricing_section", "permlevel": NIVEAU_GRATUIT,
         "description": "Aucun paiement : ni tarif, ni échéancier, ni rappel, ni blocage."})
+    champ_personnalise(PARCOURS, gratuite_administree_frappe.CHAMP, {
+        "fieldtype": "Check", "label": "Gratuité décidée ici", "default": "0",
+        "insert_after": CHAMP_GRATUIT, "permlevel": NIVEAU_GRATUIT,
+        "description": "Cochée dès que la case ci-dessus change ici : la publication du fichier du parcours "
+                       "ne la touche plus. Décochez-la pour que le fichier reprenne la main."})
     if not frappe.db.exists("Custom DocPerm", {"parent": PARCOURS, "role": ADMINISTRATEUR,
                                                "permlevel": NIVEAU_GRATUIT}):
         setup_custom_perms(PARCOURS)
@@ -73,7 +79,7 @@ def preparer_champs_lancement() -> None:
     à l'affichage."""
     champ_personnalise(PARCOURS, CHAMP_LIMITE, {
         "fieldtype": "Check", "label": "Accès limité aux dates de la cohorte", "default": "0",
-        "insert_after": CHAMP_GRATUIT, "permlevel": NIVEAU_GRATUIT})
+        "insert_after": gratuite_administree_frappe.CHAMP, "permlevel": NIVEAU_GRATUIT})
     champ_personnalise(PARCOURS, CHAMP_DELAI, {
         "fieldtype": "Int", "label": "Délai avant les exercices (minutes)", "default": "-1",
         "insert_after": CHAMP_LIMITE, "permlevel": NIVEAU_GRATUIT,

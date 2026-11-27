@@ -39,8 +39,9 @@ description: >-
   <p><b>Compte chez un fournisseur de modèle :</b> inutile jusqu'à la séance 6, dont la boucle est
   déterministe. À partir de la séance 7, prévoyez soit une clé d'API, soit un modèle local ; les deux chemins
   sont enseignés, et le modèle simulé reste utilisable pour tous les tests.</p>
-  <p><b>Format :</b> Gratuit. Cinq séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 tags: [IA agentique, Agents IA, Tool calling, Orchestrateur, État et reprise]
 card_gradient: Violet
 couverture: couverture-agents-ia-ii.svg
@@ -51,7 +52,7 @@ parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
 blocs:
-  - title: "Programme — séances 4 à 8, jalon de projet en séance 9"
+  - title: "Programme de la partie, et son jalon de projet"
     modules:
       - num: "04"
         title: Anatomie d'un agent IA

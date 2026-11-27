@@ -364,7 +364,7 @@ s'écrit à l'ouverture de chaque module, quand on sait exactement ce que les s�
 déjà dit. Chaque séance apporte, comme les dix-huit déjà livrées, son cours, son cas pratique avec
 livrable, son résumé, ses astuces, ses sources vérifiées et son quiz.
 
-Deux frontières sont à tracer à ce moment-là, sous peine de redites : mesurer une consigne (partie I)
+Trois frontières sont à tracer à ce moment-là, sous peine de redites : mesurer une consigne (partie I)
 face à évaluer un système (partie IV) ; l'instruction cachée dans une donnée (partie I) face à
 l'injection indirecte (partie IV) ; et le modèle local, abordé trois fois, une fois pour l'essayer,
 une fois pour le brancher derrière l'interface, une fois pour le servir en production.
@@ -378,22 +378,26 @@ l'autre sont réécrits. Et un livrable hérité couvre souvent tout un module �
 séance « assemblé » qui le ferme reprend ce livrable pour l'étendre. Le comparatif des cadres, lui,
 reste placé après les cadres qu'il compare. Cette reprise est un travail de rédaction, pas une copie.
 
-Quatre points restent à trancher, et ils ne tiennent pas à la pédagogie :
+Trois décisions sont prises, et un point reste ouvert :
 
-1. **Une partie de 195 heures ne peut pas être « gratuite, ouverte un mois ».** C'est 6,5 heures par
-   jour pendant trente jours. La fenêtre d'un parcours limité est aujourd'hui calculée à un mois
-   exactement (`un_mois_apres`) : ou bien la durée de fenêtre devient réglable, ou bien ces parties
-   ne sont pas des parcours à fenêtre.
-2. **Le quiz.** Les séances livrées portent cinq questions ; la maquette AI Engineering du même jour
-   en demande six, avec un diagnostic de cinq questions par parcours. Le domaine impose aujourd'hui
-   un nombre unique par parcours (`questions_par_quiz`), réglable par fiche.
-3. **La maquette du même jour dit autre chose.** Le référentiel AI Engineering du 27 novembre 2026
-   fixe « entre 8 et 25 leçons » par sous-parcours, et son parcours agentique en compte douze. Soixante-
-   cinq séances par partie en sont loin. La décision de 65 × 3 h tient ; les deux documents ne peuvent
-   pas rester tels quels côte à côte.
-4. **La coexistence.** Tant que le bloc de 18 séances reste livré, le même contenu existe deux fois.
-   Les fiches des quatre parties annoncent encore trois, cinq, six et quatre séances : elles sont
-   fausses depuis cette décision et sont réécrites avec la première tranche de rédaction.
+1. **Gratuit, et décidé dans l'administration.** Les quatre parties restent gratuites : c'est la
+   formation de lancement. Le passage au payant viendra, et il se décide dans l'administration, pas
+   dans les fichiers : décochée sur la fiche du parcours, la case « Parcours gratuit (MOOC) » n'est
+   plus recochée par la publication suivante, et une marque dit que la décision vient d'ici
+   (`gratuite_administree_frappe`). Reste câblée, elle, la durée de la fenêtre d'un parcours limité :
+   un mois exactement (`un_mois_apres`), ce qui ne tient pas pour 195 heures de séances. À régler
+   quand une partie approchera de sa taille.
+2. **Soixante-cinq séances, et les anciennes valeurs cèdent.** Le référentiel AI Engineering du
+   27 novembre 2026 fixe « entre 8 et 25 leçons » par sous-parcours, et son parcours agentique en
+   compte douze : c'est lui qui sera aligné sur ce découpage, pas l'inverse. Le domaine accepte une
+   partie de cette taille, éprouvé par `tests/test_filiere_agents_ia.py`.
+3. **Plus aucun compte dans les fiches.** Elles annonçaient trois, cinq, six et quatre séances. Un
+   compte dans une fiche se périme à chaque séance ajoutée, et une fiche qui annonce soixante-cinq
+   séances quand elle en porte trois ment : les fiches disent désormais le format d'une séance et
+   renvoient au programme, qui est la seule source du compte.
+4. **Le quiz, à trancher.** Les séances livrées portent cinq questions ; la maquette en demande six,
+   avec un diagnostic de cinq questions par parcours. Le domaine impose un nombre unique par
+   parcours (`questions_par_quiz`), réglable par fiche : la question est pédagogique, pas technique.
 
 ## Le projet final, qui traverse les quatre parties
 

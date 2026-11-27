@@ -39,8 +39,9 @@ description: >-
   reprise ; être à l'aise avec l'installation de dépendances Python.</p>
   <p><b>Compte chez un fournisseur de modèle :</b> une clé d'API ou un modèle local est nécessaire dès la
   première séance ; le modèle simulé reste utilisable pour tous les tests.</p>
-  <p><b>Format :</b> Gratuit. Six séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 tags: [IA agentique, RAG, LangChain, LangGraph, CrewAI, PydanticAI, MCP, A2A]
 card_gradient: Violet
 couverture: couverture-agents-ia-iii.svg
@@ -51,7 +52,7 @@ parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
 blocs:
-  - title: "Programme — séances 9 à 14, jalon de projet en séance 15"
+  - title: "Programme de la partie, et son jalon de projet"
     modules:
       - num: "09"
         title: Mémoire longue et recherche documentaire

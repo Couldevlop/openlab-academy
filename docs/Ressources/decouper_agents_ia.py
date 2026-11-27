@@ -40,7 +40,7 @@ PARTIES = [
     {
         "fichier": "19-agents-ia-comprendre.yaml",
         "title": "Agents IA I : comprendre et piloter un modèle de langage",
-        "bloc": "Programme — séances 1 à 3, jalon de projet en séance 4",
+        "bloc": "Programme de la partie, et son jalon de projet",
         "seances": ["01", "02", "03"],
         "couverture": "couverture-agents-ia-i.svg",
         "tags": "[IA agentique, Modèles de langage, Prompting, Coût des jetons, Mesure]",
@@ -72,8 +72,9 @@ PARTIES = [
   de données, exceptions) ; être à l'aise avec un terminal et l'installation de dépendances Python.</p>
   <p><b>Compte chez un fournisseur de modèle :</b> inutile ici. Les mesures de cette partie se font sur un
   modèle simulé et sur des relevés publiés, afin que la mécanique s'observe avant d'être payée.</p>
-  <p><b>Format :</b> Gratuit. Trois séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 """,
         "capstone": {
             "titre": "Jalon I : le registre de prompts et le plafond de coût",
@@ -124,7 +125,7 @@ PARTIES = [
         remplace au hasard ; un coût que personne n'a plafonné se découvre sur la facture. Ce jalon vous fait
         donc écrire, dès la première partie, les deux instruments qui serviront jusqu'à la revue technique.
 
-        Il tient en une séance de trois heures parce que le travail a déjà été fait pendant les séances 1 à 3 :
+        Il tient en une séance de trois heures parce que le travail a déjà été fait pendant la partie :
         vous assemblez, vous nommez les versions, vous rejouez la mesure et vous écrivez la note de coût."""),
                 ("La mesure, et ce qui compte comme preuve", """\
         Une mesure est une comparaison entre deux versions sur le même jeu de cas, avec un résultat attendu
@@ -151,7 +152,7 @@ PARTIES = [
     {
         "fichier": "20-agents-ia-construire.yaml",
         "title": "Agents IA II : construire un agent sans framework",
-        "bloc": "Programme — séances 4 à 8, jalon de projet en séance 9",
+        "bloc": "Programme de la partie, et son jalon de projet",
         "seances": ["04", "05", "06", "07", "08"],
         "couverture": "couverture-agents-ia-ii.svg",
         "tags": "[IA agentique, Agents IA, Tool calling, Orchestrateur, État et reprise]",
@@ -184,8 +185,9 @@ PARTIES = [
   <p><b>Compte chez un fournisseur de modèle :</b> inutile jusqu'à la séance 6, dont la boucle est
   déterministe. À partir de la séance 7, prévoyez soit une clé d'API, soit un modèle local ; les deux chemins
   sont enseignés, et le modèle simulé reste utilisable pour tous les tests.</p>
-  <p><b>Format :</b> Gratuit. Cinq séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 """,
         "capstone": {
             "titre": "Jalon II : l'agent complet, de la boucle à la reprise",
@@ -257,7 +259,7 @@ PARTIES = [
     {
         "fichier": "21-agents-ia-outiller.yaml",
         "title": "Agents IA III : mémoire, documents, cadres et interopérabilité",
-        "bloc": "Programme — séances 9 à 14, jalon de projet en séance 15",
+        "bloc": "Programme de la partie, et son jalon de projet",
         "seances": ["09", "10", "11", "12", "13", "14"],
         "couverture": "couverture-agents-ia-iii.svg",
         "tags": "[IA agentique, RAG, LangChain, LangGraph, CrewAI, PydanticAI, MCP, A2A]",
@@ -290,8 +292,9 @@ PARTIES = [
   reprise ; être à l'aise avec l'installation de dépendances Python.</p>
   <p><b>Compte chez un fournisseur de modèle :</b> une clé d'API ou un modèle local est nécessaire dès la
   première séance ; le modèle simulé reste utilisable pour tous les tests.</p>
-  <p><b>Format :</b> Gratuit. Six séances d'environ trois heures plus le jalon, en vidéo, à votre rythme,
-  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Ouvert un mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le jalon, en vidéo, à votre rythme,
+  sans séance en direct ; quiz, exercices et jalon rendus et corrigés sur la plateforme. Le programme ci-dessous
+  dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 """,
         "capstone": {
             "titre": "Jalon III : la recherche citée et le choix de cadre",
@@ -360,7 +363,7 @@ PARTIES = [
     {
         "fichier": "22-agents-ia-exploiter.yaml",
         "title": "Agents IA IV : sécuriser, déployer et exploiter un agent",
-        "bloc": "Programme — séances 15 à 18, projet final en séance 19",
+        "bloc": "Programme de la partie, et son projet final",
         "seances": ["15", "16", "17", "18"],
         "couverture": "couverture-agents-ia-iv.svg",
         "tags": "[IA agentique, Sécurité, Évaluation, Observabilité, Déploiement, Production, ERP]",
@@ -395,9 +398,9 @@ PARTIES = [
   documentaire ; savoir lancer une image de conteneur.</p>
   <p><b>Compte chez un fournisseur de modèle :</b> une clé d'API ou un modèle local est nécessaire ; le modèle
   simulé reste utilisable pour tous les tests.</p>
-  <p><b>Format :</b> Gratuit. Quatre séances d'environ trois heures plus le projet final, en vidéo, à votre
-  rythme, sans séance en direct ; quiz, exercices et projet rendus et corrigés sur la plateforme. Ouvert un
-  mois.</p>
+  <p><b>Format :</b> Gratuit. Des séances d'environ trois heures, plus le projet final, en vidéo, à votre
+  rythme, sans séance en direct ; quiz, exercices et projet rendus et corrigés sur la plateforme. Le programme
+  ci-dessous dit où en est la partie : les séances y paraissent à mesure qu'elles sont enregistrées.</p>
 """,
         "capstone": None,  # le projet final du fichier livré, recopié tel quel
     },
