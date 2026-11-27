@@ -52,20 +52,12 @@ def preparer_parcours_gratuits() -> None:
     """Case « Parcours gratuit (MOOC) » du formulaire des parcours, en tête de la section des prix, réservée à
     l'administrateur (niveau 1) : ni le créateur du parcours, ni le modérateur, ni l'intendant ne la modifient.
     Propriétés remises à jour sur un site où la case existe déjà."""
-    from frappe.custom.doctype.custom_field.custom_field import create_custom_field
     from frappe.permissions import setup_custom_perms
 
-    proprietes = {"fieldtype": "Check", "label": "Parcours gratuit (MOOC)", "default": "0",
-                  "insert_after": "pricing_section", "permlevel": NIVEAU_GRATUIT,
-                  "description": "Aucun paiement : ni tarif, ni échéancier, ni rappel, ni blocage."}
-    existant = frappe.db.get_value("Custom Field", {"dt": PARCOURS, "fieldname": CHAMP_GRATUIT})
-    if existant:
-        champ = frappe.get_doc("Custom Field", existant)
-        if any(str(champ.get(k)) != str(v) for k, v in proprietes.items()):
-            champ.update(proprietes)
-            champ.save(ignore_permissions=True)
-    else:
-        create_custom_field(PARCOURS, {"fieldname": CHAMP_GRATUIT, **proprietes})
+    champ_personnalise(PARCOURS, CHAMP_GRATUIT, {
+        "fieldtype": "Check", "label": "Parcours gratuit (MOOC)", "default": "0",
+        "insert_after": "pricing_section", "permlevel": NIVEAU_GRATUIT,
+        "description": "Aucun paiement : ni tarif, ni échéancier, ni rappel, ni blocage."})
     if not frappe.db.exists("Custom DocPerm", {"parent": PARCOURS, "role": ADMINISTRATEUR,
                                                "permlevel": NIVEAU_GRATUIT}):
         setup_custom_perms(PARCOURS)

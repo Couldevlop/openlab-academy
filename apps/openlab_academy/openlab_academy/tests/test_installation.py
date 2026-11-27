@@ -8,7 +8,9 @@ from openlab_academy.domain.fenetre import un_mois_apres
 from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.entrypoints import cohorte as commande
 from openlab_academy.entrypoints import install
-from openlab_academy.infrastructure import reglages_frappe
+from openlab_academy.infrastructure import depot_filieres_frappe, reglages_frappe
+from openlab_academy.infrastructure.champs_frappe import champ_personnalise
+from openlab_academy.tests.garde_banc import SansAbimerLeBanc
 from openlab_academy.tests.test_cohorte_frappe import supprimer_cohortes
 
 REGLAGES = "Reglages OpenLab Academy"
@@ -16,10 +18,7 @@ FONDAMENTAUX = "Fondamentaux de la Data Science"
 TITRE_FENETRE = f"Promo 1 — {TITRE_LANCEMENT}"
 
 
-class TestReglages(FrappeTestCase):
-    def tearDown(self):
-        frappe.db.rollback()
-
+class TestReglages(SansAbimerLeBanc, FrappeTestCase):
     def test_plateforme_en_francais_fcfa_abidjan(self):
         reglages_frappe.appliquer()
         s = frappe.get_single("System Settings")
@@ -54,12 +53,10 @@ def sans_publication():
     return mock.patch.object(install.seed, "run", return_value={})
 
 
-class TestInstallation(FrappeTestCase):
+class TestInstallation(SansAbimerLeBanc, FrappeTestCase):
     def setUp(self):
+        super().setUp()
         frappe.db.set_single_value(REGLAGES, "ouverture_lancement", None)  # indépendant de l'état du banc
-
-    def tearDown(self):
-        frappe.db.rollback()
 
     def test_after_install_configure_et_publie(self):
         frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)
@@ -75,8 +72,10 @@ class TestInstallation(FrappeTestCase):
     def test_sans_cours_de_lancement_aucune_ligne_de_parcours(self):
         """Jamais de ligne `cours=None` dans les parcours visibles pendant le lancement."""
         frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)
-        frappe.db.set_value("LMS Course", {"title": TITRE_LANCEMENT}, "title", "Titre écarté")
-        with mock.patch.object(install.cohorte, "ouvrir_pilote"):
+        # Le parcours de lancement du site n'est pas renommé pour l'occasion : c'est l'installation
+        # qui vise un titre absent du catalogue.
+        absent = mock.patch.object(install, "TITRE_LANCEMENT", "Parcours de lancement jamais publié")
+        with absent, mock.patch.object(install.cohorte, "ouvrir_pilote"):
             install.preparer_lancement(commit=False)
         self.assertEqual(frappe.get_single(REGLAGES).get("parcours_lancement"), [])
 
@@ -146,6 +145,69 @@ class TestInstallation(FrappeTestCase):
         for fonction in (install.after_install, install.after_migrate, reglages_frappe.appliquer):
             with self.subTest(fonction=fonction.__name__), self.assertRaises(frappe.PermissionError):
                 frappe.is_whitelisted(fonction)
+
+
+class TestMigrationSansValidation(SansAbimerLeBanc, FrappeTestCase):
+    """`commit=False` est un contrat, et c'est le seul filet des suites qui traversent l'installation.
+
+    Une validation qui se glisse dans ce passage transforme en écriture définitive tout ce que le test
+    avait posé avant elle, y compris la suppression d'une cohorte ou la remise à zéro des réglages de
+    lancement. C'est ainsi que le site a perdu son parcours au catalogue pendant une suite verte.
+
+    Le contrat porte sur un site déjà à jour, le seul cas où ces suites tournent : une vraie migration
+    de schéma valide par elle-même, le DDL de MariaDB étant implicitement validé, et c'est son droit.
+    """
+
+    def test_migration_ne_valide_rien_quand_on_le_lui_interdit(self):
+        with sans_publication():
+            install.after_migrate(commit=False)
+        frappe.db.commit.assert_not_called()
+
+    def test_installation_ne_valide_rien_quand_on_le_lui_interdit(self):
+        with sans_publication():
+            install.after_install(commit=False)
+        frappe.db.commit.assert_not_called()
+
+
+class TestChampPersonnalise(FrappeTestCase):
+    """Un champ déjà posé n'est pas réécrit, description en chevrons comprise.
+
+    Frappe filtre le HTML des champs texte à l'enregistrement : la description « /filiere/<clé> »
+    revient « /filiere/&lt;clé&gt; ». Comparée telle quelle à la valeur déclarée, elle montrait un
+    écart éternel, le champ était réécrit à chaque migration, et `Custom Field.on_update` appelle
+    `frappe.db.updatedb`, qui valide la transaction. Une seule description mal comparée suffisait
+    donc à percer le `commit=False` de toute l'installation.
+    """
+
+    DT = "LMS Program"
+    NOM = "ol_champ_essai"
+    PROPRIETES = {"fieldtype": "Small Text", "label": "Essai",
+                  "description": "Adresse publique de la filière, /filiere/<clé>."}
+
+    def tearDown(self):
+        frappe.db.rollback()
+        frappe.db.delete("Custom Field", {"dt": self.DT, "fieldname": self.NOM})
+        frappe.db.commit()
+        frappe.clear_cache(doctype=self.DT)
+
+    def test_description_en_chevrons_posee_une_seule_fois(self):
+        champ_personnalise(self.DT, self.NOM, self.PROPRIETES)
+        with mock.patch("frappe.model.document.Document.save") as ecrit:
+            champ_personnalise(self.DT, self.NOM, self.PROPRIETES)
+        ecrit.assert_not_called()
+
+    def test_propriete_vraiment_changee_toujours_reecrite(self):
+        champ_personnalise(self.DT, self.NOM, self.PROPRIETES)
+        champ_personnalise(self.DT, self.NOM, {**self.PROPRIETES, "label": "Autre"})
+        self.assertEqual(frappe.db.get_value("Custom Field", {"dt": self.DT, "fieldname": self.NOM}, "label"),
+                         "Autre")
+
+    def test_champs_de_la_filiere_stables_apres_une_migration(self):
+        """Le cas réel : deux descriptions en chevrons sur « LMS Program »."""
+        depot_filieres_frappe.preparer()
+        with mock.patch("frappe.model.document.Document.save") as ecrit:
+            depot_filieres_frappe.preparer()
+        ecrit.assert_not_called()
 
 
 class TestChampsLancement(FrappeTestCase):

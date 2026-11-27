@@ -1,8 +1,8 @@
 """La date d'ouverture réglée dans l'écran gouverne la fenêtre, et pas seulement à la première ouverture.
 
 Ces tests ne touchent que leurs propres données : un parcours jetable, sa cohorte, et le document de
-réglages que le `rollback` du `tearDown` remet en place. Aucune écriture sur un parcours du catalogue,
-aucune validation.
+réglages, qui est unique et ne peut pas avoir de double. Pour celui-là, le garde-fou du banc interdit
+la validation et vérifie après coup que le lancement du site n'a pas bougé.
 """
 import datetime
 
@@ -16,14 +16,16 @@ from openlab_academy.entrypoints import lancement
 from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFrappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.garde_banc import SansAbimerLeBanc
 
 REGLAGES = "Reglages OpenLab Academy"
 TITRE = "Parcours ouverture réglée test"
 HIER = datetime.date.today() - datetime.timedelta(days=1)
 
 
-class TestOuvertureReglee(FrappeTestCase):
+class TestOuvertureReglee(SansAbimerLeBanc, FrappeTestCase):
     def setUp(self):
+        super().setUp()
         self.p = parcours(title=TITRE, acces_limite_a_la_cohorte=True)
         self.cours = DepotFrappe(commit=False).creer(self.p)
         self.depot = DepotCohortesFrappe()
@@ -33,10 +35,6 @@ class TestOuvertureReglee(FrappeTestCase):
         doc.set("parcours_lancement", [{"cours": self.cours}])
         doc.ouverture_lancement = None
         doc.save(ignore_permissions=True)
-
-    def tearDown(self):
-        frappe.db.rollback()
-        frappe.clear_cache(doctype=REGLAGES)
 
     def regler(self, date):
         doc = frappe.get_doc(REGLAGES)
