@@ -8,8 +8,8 @@ import io
 import pathlib
 import re
 
-RESSOURCES = pathlib.Path(
-    r"D:\OPENLAB\Openlab_Academy\apps\openlab_academy\openlab_academy\data\ressources")
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+RESSOURCES = RACINE / "apps" / "openlab_academy" / "openlab_academy" / "data" / "ressources"
 GABARIT = RESSOURCES / "couverture-docker.svg"
 
 POLICE = 'font-family="Montserrat, Helvetica, Arial, sans-serif"'

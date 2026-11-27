@@ -11,7 +11,8 @@ ce script, et `tests/test_filiere_agents_ia.py` refuse le découpage dès que le
 import io
 import pathlib
 
-PARCOURS = pathlib.Path(r"D:\OPENLAB\Openlab_Academy\apps\openlab_academy\openlab_academy\data\parcours")
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+PARCOURS = RACINE / "apps" / "openlab_academy" / "openlab_academy" / "data" / "parcours"
 SOURCE = PARCOURS / "06-ia-agentique.yaml"
 
 # bornes relevées dans le fichier livré (1-based, inclusives)
