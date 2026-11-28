@@ -6,7 +6,8 @@
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "Domaine public": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+    "Domaine public": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/"
   },
   "figures": [
     {
@@ -140,6 +141,40 @@
       "sujet": "Apprendre un plongement en devinant le mot d'après son entourage",
       "credit": "Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0",
       "empreinte": "74df8188f13ba166cfcc949c59d06c1d2988f1b14f783f846d68546dcf033be9"
+    },
+    {
+      "nom": "source-architecture-agent.png",
+      "auteur_court": "Wang et al.",
+      "origine": "arxiv",
+      "ref": "2308.11432",
+      "page": 3,
+      "zone": [
+        42,
+        52,
+        556,
+        288
+      ],
+      "zoom": 2.6,
+      "auteur": "Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen",
+      "oeuvre": "A Survey on Large Language Model based Autonomous Agents, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2308.11432",
+      "sujet": "Un autre decoupage en quatre composants : profil, memoire, planification, action",
+      "empreinte": "8946c2eb272686125f9ed68c02692c338f28a9778a35a6c7a51f19f2c3cd6a52",
+      "credit": "A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-chaine-livraison-conteneurs.png",
+      "auteur_court": "D. Duvall (WMF)",
+      "origine": "commons",
+      "ref": "File:Containerized Continuous Deployment Pipeline 2018.png",
+      "auteur": "User:DDuvall (WMF), Wikimedia Foundation Release Engineering",
+      "oeuvre": "Containerized Continuous Deployment Pipeline 2018",
+      "licence": "CC BY-SA 2.5",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Containerized_Continuous_Deployment_Pipeline_2018.png",
+      "sujet": "La chaine de livraison conteneurisee de Wikimedia, telle qu'elle est publiee",
+      "empreinte": "55bfe7faf436c2fbb903c5c92eb81d7e3f8c02dae0e7140acdc29205ede0b9a8",
+      "credit": "Containerized Continuous Deployment Pipeline 2018, D. Duvall (WMF), CC BY-SA 2.5"
     }
   ]
 }

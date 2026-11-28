@@ -32,7 +32,8 @@ TAILLE_MINIMALE = 4096  # en deçà, le téléchargement a été tronqué et la 
 # confronté à cette liste là, et toute ouverture à une nouvelle licence se voit dans un diff de
 # code, relu, et non dans une ligne de données.
 LICENCES_REUTILISABLES = frozenset({
-    "CC BY 4.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY 3.0", "CC0", "Domaine public",
+    "CC BY 4.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY 3.0", "CC BY-SA 2.5", "CC0",
+    "Domaine public",
 })
 
 

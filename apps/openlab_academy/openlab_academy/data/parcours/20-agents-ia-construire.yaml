@@ -140,6 +140,8 @@ blocs:
             figures:
               - nom: corps-04a.jpg
                 legende: "Quatre composants, et un bras qui ne bouge que si les quatre tiennent"
+              - nom: source-architecture-agent.png
+                legende: "Un autre découpage en quatre, publié par la littérature : profil, mémoire, planification, action. La mémoire s'y retrouve, le contrôle n'y figure pas. A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
           - titre: Agent, chatbot, RAG, workflow
             texte: >-
               Ces quatre mots désignent des systèmes différents, et les confondre coûte cher : on paie la

@@ -370,11 +370,36 @@ def depuis_dict(d, source: str, reglages: Reglages = Reglages()) -> Parcours | A
         raise FormatInvalide(f"{source}: {e}") from e
 
 
+class _SansDoublon(yaml.SafeLoader):
+    """Le chargeur sûr, qui refuse en plus une clé déclarée deux fois dans le même bloc.
+
+    YAML garde silencieusement la dernière valeur. Une section de cours qui déclarerait
+    `figures` une seconde fois perdrait donc la première liste sans un mot : rien dans le rendu
+    ne le signalerait, et le fichier resterait valide. Le cas s'est produit en posant une figure
+    au dessus du texte d'une section qui en portait déjà. Un contenu perdu en silence coûte plus
+    cher qu'un chargement refusé.
+    """
+
+    def construct_mapping(self, noeud, deep=False):  # noqa: N802  (signature de PyYAML)
+        vues = set()
+        for cle_noeud, _ in noeud.value:
+            cle = self.construct_object(cle_noeud, deep=deep)
+            if cle in vues:
+                raise yaml.constructor.ConstructorError(
+                    None, None,
+                    f"la clé « {cle} » est déclarée deux fois dans le même bloc ; YAML ne "
+                    f"garderait que la dernière", cle_noeud.start_mark)
+            vues.add(cle)
+        return super().construct_mapping(noeud, deep)
+
+
 def charger_dossier(dossier: pathlib.Path, reglages: Reglages = Reglages()) -> list[Parcours | Annonce]:
     lot = []
     for fichier in sorted(dossier.glob("*.yaml")):
         try:
-            data = yaml.safe_load(fichier.read_text(encoding="utf-8"))
+            data = yaml.load(fichier.read_text(encoding="utf-8"), Loader=_SansDoublon)
+        except yaml.constructor.ConstructorError as e:
+            raise FormatInvalide(f"{fichier.name}: {e.problem}") from e
         except yaml.YAMLError as e:
             raise FormatInvalide(f"{fichier.name}: YAML invalide ou non sûr ({e.__class__.__name__})") from e
         lot.append(depuis_dict(data, fichier.name, reglages))

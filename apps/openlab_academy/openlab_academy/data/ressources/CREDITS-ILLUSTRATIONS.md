@@ -158,5 +158,7 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-attention-multi-tetes.png` | Multiheaded attention, block diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png |
 | `source-index-hnsw.png` | Hierarchical Navigable Small World (HNSW) | Rose electric | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png |
 | `source-plongements-cbow.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
+| `source-architecture-agent.png` | A Survey on Large Language Model based Autonomous Agents, figure 2 | Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2308.11432 |
+| `source-chaine-livraison-conteneurs.png` | Containerized Continuous Deployment Pipeline 2018 | User:DDuvall (WMF), Wikimedia Foundation Release Engineering | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | https://commons.wikimedia.org/wiki/File:Containerized_Continuous_Deployment_Pipeline_2018.png |
 
 <!-- illustrations-sourcees:fin -->

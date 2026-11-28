@@ -208,6 +208,16 @@ class TestChargementDossier(unittest.TestCase):
             self._charger(**{"x.yaml": f'!!python/object/apply:os.system ["touch {temoin}"]'})
         self.assertFalse(temoin.exists())
 
+    def test_une_cle_declaree_deux_fois_est_refusee(self):
+        """YAML garde silencieusement la dernière : une figure posée au mauvais endroit disparaît.
+
+        Le cas s'est produit : une section portait déjà `figures`, un second bloc `figures` a été
+        ajouté au dessus de son texte, et c'est le premier qui a été perdu, sans un mot. Rien dans
+        le rendu ne le signalait, et le compte de figures de la séance restait juste par ailleurs.
+        """
+        with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: la clé « figures » est déclarée"):
+            self._charger(**{"x.yaml": "title: T\nfigures: [a]\nfigures: [b]\n"})
+
     def test_yaml_malforme(self):
         with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide"):
             self._charger(**{"x.yaml": "title: [non fermé"})

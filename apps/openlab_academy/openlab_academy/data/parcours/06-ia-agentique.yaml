@@ -2281,6 +2281,8 @@ blocs:
             figures:
               - nom: corps-04a.jpg
                 legende: "Quatre composants, et un bras qui ne bouge que si les quatre tiennent"
+              - nom: source-architecture-agent.png
+                legende: "Un autre découpage en quatre, publié par la littérature : profil, mémoire, planification, action. La mémoire s'y retrouve, le contrôle n'y figure pas. A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
           - titre: Agent, chatbot, RAG, workflow
             texte: >-
               Ces quatre mots désignent des systèmes différents, et les confondre coûte cher : on paie la
@@ -10385,6 +10387,9 @@ blocs:
                   volumes:
                     etat-agent:
           - titre: Le pipeline qui refuse de déployer
+            figures:
+              - nom: source-chaine-livraison-conteneurs.png
+                legende: "Une chaîne de livraison conteneurisée réelle, celle de Wikimedia : dev, build, verify, stage, deploy, et le retour arrière au bout. Containerized Continuous Deployment Pipeline 2018, D. Duvall (WMF), CC BY-SA 2.5"
             texte: >-
               Voici le cœur de la séance. Le pipeline enchaîne quatre travaux : qualité du code, tests
               et critères d'acceptation, construction de l'image, puis déploiement. Le dernier ne
