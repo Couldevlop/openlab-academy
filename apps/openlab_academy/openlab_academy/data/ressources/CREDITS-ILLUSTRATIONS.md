@@ -167,5 +167,7 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-architecture-agent.png` | A Survey on Large Language Model based Autonomous Agents, figure 2 (détail) | Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2308.11432 |
 | `source-n-fois-m-mcp.png` | The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3 | Andreas Schlapbach | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2602.18764 |
 | `source-modules-erp.png` | ERP Modules | Shing Hin Yeung | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:ERP_Modules.png |
+| `source-conversation-eliza.png` | ELIZA conversation | Auteur inconnu | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png |
+| `source-boucle-agent-environnement.png` | MDP control loop | MistWiz | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:MDP_control_loop_en.png |
 
 <!-- illustrations-sourcees:fin -->

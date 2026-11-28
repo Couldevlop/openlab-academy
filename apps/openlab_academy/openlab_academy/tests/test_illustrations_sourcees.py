@@ -17,6 +17,7 @@ La fin de la légende est le seul endroit où le crédit atteint le lecteur.
 import hashlib
 import json
 import pathlib
+import re
 import unittest
 
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
@@ -33,7 +34,7 @@ TAILLE_MINIMALE = 4096  # en deçà, le téléchargement a été tronqué et la 
 # code, relu, et non dans une ligne de données.
 LICENCES_REUTILISABLES = frozenset({
     "CC BY 4.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY 3.0", "CC BY-SA 2.5", "CC0",
-    "Domaine public",
+    "Domaine public", "Public domain",
 })
 
 
@@ -151,3 +152,50 @@ class TestIllustrationsSourcees(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLegendeVisibleParLApprenant(unittest.TestCase):
+    """Le crédit n'est une attribution que s'il s'affiche, et le LMS cachait toutes les légendes.
+
+    Relevé au navigateur le 28 novembre 2026, sur la séance 4 du parcours IA agentique : la feuille
+    livrée par le LMS (`assets/lms/frontend/assets/index-*.css`) porte
+
+        .embed-tool__caption, .cdx-simple-image__caption { display: none }
+
+    et les onze légendes de la page, toutes renseignées, étaient invisibles. Rien ne le disait : le
+    texte est bien dans le document, les tests ci-dessus le trouvent, et c'est le rendu seul qui
+    l'escamote. Deux conséquences, dont la seconde est juridique : l'apprenant perdait la phrase qui
+    explique chaque figure, et le crédit exigé par CC BY n'atteignait personne, alors que la
+    doctrine de `docs/Ressources/illustrations.py` le dit « visible par l'apprenant ».
+
+    Le contournement vit dans notre feuille, jamais dans celle du LMS, qu'une mise à jour
+    écraserait. Il ne vise que la lecture (`contenteditable="false"`) : dans l'éditeur, une légende
+    vide doit garder son comportement d'origine, sans quoi son texte d'invite s'afficherait.
+
+    Ce test lit la règle ; il ne rend pas la page. Seul un passage au navigateur prouve qu'elle
+    gagne encore contre la feuille du LMS, et c'est à refaire après chaque montée de version.
+    """
+
+    CSS = pathlib.Path(__file__).resolve().parents[1] / "public" / "css" / "openlab.css"
+
+    def setUp(self):
+        self.css = self.CSS.read_text(encoding="utf-8")
+        self.blocs = [b for b in re.findall(r"[^{}]*cdx-simple-image__caption[^{]*\{[^}]*\}",
+                                            self.css) if "display: block" in b]
+
+    def test_les_deux_sortes_de_legendes_sont_visees(self):
+        self.assertIn('.cdx-simple-image__caption[contenteditable="false"]', self.css)
+        self.assertIn('.embed-tool__caption[contenteditable="false"]', self.css)
+
+    def test_la_regle_existe_et_rend_la_legende_visible(self):
+        self.assertTrue(self.blocs, "aucune règle ne rétablit l'affichage des légendes")
+
+    def test_une_legende_vide_reste_cachee(self):
+        """Sinon le « Enter a caption » de l'éditeur s'afficherait dans la leçon."""
+        for bloc in self.blocs:
+            self.assertIn(":not(:empty)", bloc)
+
+    def test_la_legende_est_mise_en_forme_et_pas_seulement_affichee(self):
+        for bloc in self.blocs:
+            self.assertIn("font-size", bloc)
+            self.assertIn("color", bloc)

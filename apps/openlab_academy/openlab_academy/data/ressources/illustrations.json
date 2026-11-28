@@ -7,7 +7,8 @@
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "Domaine public": "https://commons.wikimedia.org/wiki/Commons:Licensing",
-    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/"
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "Public domain": "https://commons.wikimedia.org/wiki/Commons:Licensing"
   },
   "figures": [
     {
@@ -286,6 +287,19 @@
       "sujet": "Les modules d'un progiciel de gestion intégré, achats, production, distribution, comptabilité, RH, relation client",
       "empreinte": "ef7ecd8d250c6c80d3139e7b72a0023191669e1c86353907e1fa990d86a197c9",
       "credit": "ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
+    },
+    {
+      "nom": "source-conversation-eliza.png",
+      "origine": "commons",
+      "ref": "File:ELIZA conversation.png",
+      "auteur_court": "auteur inconnu",
+      "auteur": "Auteur inconnu",
+      "oeuvre": "ELIZA conversation",
+      "licence": "Public domain",
+      "adresse": "https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png",
+      "sujet": "Une vraie session avec ELIZA, le programme de 1966 par lequel le parcours commence",
+      "empreinte": "fef839c1d6fe94546f4149e95cb487dc3cecd32ea12c8753cdb1892d51179d26",
+      "credit": "ELIZA conversation, auteur inconnu, Public domain"
     }
   ]
 }

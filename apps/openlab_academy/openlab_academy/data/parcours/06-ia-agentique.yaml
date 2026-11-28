@@ -135,6 +135,8 @@ blocs:
             figures:
               - nom: corps-01b.jpg
                 legende: "Les programmes symboliques raisonnaient sur des règles écrites à la main"
+              - nom: source-conversation-eliza.png
+                legende: "Une vraie session avec ELIZA, le programme de 1966 par lequel ce parcours commence : pas une ligne de compréhension, des motifs et des renvois de question, et pourtant l'illusion tient encore à la lecture. ELIZA conversation, auteur inconnu, Public domain"
           - titre: 1986 à 2005, les agents logiciels et leurs protocoles
             texte: >-
               C'est la période qui a inventé le mot agent au sens où vous l'employez. Rodney Brooks propose
