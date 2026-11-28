@@ -20,7 +20,7 @@ nomme (interrogation d'une base en lecture seule, paramètres d'inférence et va
 documents scannés, trois niveaux de reprise distincts, file d'approbation et piste d'audit, API
 multicanale). Chacun a désormais sa séance.
 
-Trois arbitrages ont été rendus le 28 novembre 2026, et ils ne se rouvrent pas :
+Quatre arbitrages ont été rendus le 28 novembre 2026, et ils ne se rouvrent pas :
 
 1. **Le fil rouge reste l'agent de recouvrement.** Le catalogue d'agents de la maquette s'exprime
    dessus ; le canal courriel reste un appel entrant simulé, jamais un envoi.
@@ -28,6 +28,18 @@ Trois arbitrages ont été rendus le 28 novembre 2026, et ils ne se rouvrent pas
    3 h par séance pour le lancement, cohorte encadrée de 7 h par module pour la version payante.
 3. **Le quiz passe à six questions fixes.** Le seuil de 5 sur 6 de la maquette s'applique. La banque
    de dix-huit questions avec tirage aléatoire demande un développement du LMS : elle est remise.
+4. **Le projet final livré est conservé, et la plateforme de la maquette devient un second terrain,
+   au choix.** « Projet final et revue technique », l'agent de recouvrement assisté et contrôlé,
+   reste le terrain par défaut : sa grille sur 100, ses cinq contrôles éliminatoires, ses six
+   exigences et ses sept livrables ne changent pas. L'« AI Enterprise Operations Platform » de la
+   maquette est ouverte en option à qui veut présenter un orchestrateur et un catalogue plutôt qu'un
+   cas d'usage. **Une seule grille note les deux** : elle ne connaît pas le terrain, elle demande une
+   boucle bornée, des outils sous contrat, un état qui reprend, une recherche qui cite, une action
+   qui attend un accord, des traces et un registre. L'option n'ouvre droit à aucun point de plus,
+   impose de monter son propre jeu de données, et s'annonce avant de commencer. Les contrôles
+   éliminatoires priment sur la mention : un projet qui en rate un ne se rattrape par aucun agent de
+   catalogue. Le choix est posé dans la section « Deux terrains possibles, une seule grille » du
+   projet final.
 
 ## Ce que ce document fixe, et ce qu'il laisse ouvert
 

@@ -54,7 +54,7 @@ Rapporté au référentiel, le livré couvre **18 séances sur 260**, et il ouvr
 | Titre et ordre des 24 modules | non, nos modules étaient 28 et nommés autrement | les six modules de chaque partie du référentiel |
 | Référentiel de compétences C1 à C10 | absent | section « Référentiel de compétences » du référentiel |
 | Architecture cible en six couches, chaque couche rattachée à une partie | absent | section « Architecture cible » |
-| Catalogue d'agents du projet final, 4 obligatoires et 2 au choix | absent | section « Catalogue d'agents », exprimé sur le recouvrement |
+| Catalogue d'agents du projet final, 4 obligatoires et 2 au choix | absent | section « Catalogue d'agents », exprimé sur le recouvrement, **ajouté** au projet final livré et non substitué |
 | Grilles de jalon pondérées (critère, attendu, poids) | jalons écrits, sans grille chiffrée | à écrire, travail de cadrage avant le premier module |
 | Quiz de 6 questions, seuil 5 sur 6 | 5 questions, et un seuil de 100 % | arbitrage rendu : 6 questions fixes. `questions_par_quiz`, `score_min` et `tentatives_max` sont des champs **du parcours** (`domain/parcours.py:369-379`), pas du site : seul le parcours Agents IA change. Il faut `questions_par_quiz: 6` et `score_min: 83`, sinon le seuil reste à 100 % |
 | Trois tentatives par quiz | déjà là : `tentatives_max: 3`, posé sur `max_attempts` du LMS | rien à faire ; c'est la **remise à zéro toutes les 24 h** qui n'existe pas |
@@ -85,6 +85,15 @@ Rapporté au référentiel, le livré couvre **18 séances sur 260**, et il ouvr
   lancement, cohorte encadrée de 7 h par module pour la version payante. Le contenu est le même.
 - **Le fil rouge d'entreprise générique** avec envoi de courriel. Arbitrage rendu : le recouvrement
   reste le fil rouge, rien n'est jamais envoyé, le canal courriel est un appel entrant simulé.
+- **Le Capstone « AI Enterprise Operations Platform » ne remplace pas le nôtre, il s'ajoute.**
+  Arbitrage rendu : le projet final livré reste le terrain par défaut, avec sa grille sur 100, ses
+  cinq contrôles éliminatoires, ses six exigences et ses sept livrables. La plateforme de la
+  maquette est ouverte **en option**, pour qui veut présenter un orchestrateur et un catalogue
+  plutôt qu'un cas d'usage. Une seule grille note les deux. L'option n'ouvre droit à aucun point de
+  plus, impose de monter son propre jeu de données (corpus, base en lecture seule, API métier
+  simulée) et s'annonce dans `decisions.md` avant de commencer. Écrit dans le projet final, section
+  « Deux terrains possibles, une seule grille », avec les quatre agents attendus exprimés sur l'un
+  et l'autre terrain.
 - **La banque de 18 questions avec tirage aléatoire, et la remise à zéro des tentatives toutes les
   24 h.** Le LMS ne sait pas tirer au sort, et son compteur de tentatives ne se réarme pas : ce
   serait 432 questions et un développement. Remis. La limite de trois tentatives, elle, est déjà en
@@ -230,8 +239,10 @@ Travaux de cadrage, avant le premier module :
    la valeur ne dépende plus du réglage du site. Les quatre copies sont régénérées, et
    `decouper_agents_ia.py` calcule désormais ses bornes au lieu de les porter en dur.
 2. Écrire les quatre grilles de jalon pondérées, d'après les poids de la maquette.
-3. Construire l'entreprise fictive du projet final : corpus documentaire, base de données, API métier
-   simulée, le tout en francs CFA et sans aucune donnée personnelle.
+3. Étendre le jeu de données du projet final conservé, sans le refonder : aux douze factures
+   fictives s'ajoutent le corpus documentaire, la base interrogeable en lecture seule et l'API métier
+   simulée dont le catalogue d'agents a besoin, le tout en francs CFA et sans aucune donnée
+   personnelle.
 4. Renuméroter le bloc, relire les 124 renvois et les 18 livrables, régénérer les figures, recalculer
    les bornes de `decouper_agents_ia.py`, relancer la suite par paquets.
 
