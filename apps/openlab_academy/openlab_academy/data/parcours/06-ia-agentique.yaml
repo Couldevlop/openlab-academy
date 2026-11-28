@@ -4419,7 +4419,7 @@ blocs:
                   .env
             figures:
               - nom: secret-son-chemin.svg
-                legende: "Le chemin d'une clé d'interface, les trois endroits où elle vit, et les quatre où elle n'entre jamais"
+                legende: "Le chemin d'une clé d'interface, du fichier ignoré par Git jusqu'à la requête, et les quatre endroits où elle n'entre jamais"
           - titre: Étape 2, l'interface que votre code connaîtra
             texte: >-
               Nous décidons maintenant du vocabulaire que votre boucle emploie. Elle ne connaîtra ni
@@ -4894,8 +4894,13 @@ blocs:
                   import pathlib
                   import sys
 
-                  # tarifs lus chez le fournisseur, en F CFA par million de jetons ; a dater et a verifier
-                  TARIFS = {"gpt-4o-mini": {"entree": 98_000, "sortie": 393_000}}
+                  # Tarifs publies par le fournisseur, en dollars par million de jetons, releves le
+                  # 28 novembre 2026. Gardez l'unite du fournisseur : une valeur deja convertie se
+                  # perime deux fois, au changement de tarif et au changement de taux.
+                  TARIFS = {"gpt-4o-mini": {"entree": 0.15, "sortie": 0.60}}
+                  # Taux a relever le jour de la mesure, et a noter a cote du resultat. Le franc CFA
+                  # est arrime a l'euro, pas au dollar : ce taux bouge.
+                  FCFA_PAR_DOLLAR = 600
 
 
                   def mesurer(trace: pathlib.Path, modele: str) -> dict:
@@ -4908,16 +4913,17 @@ blocs:
                       tarif = TARIFS.get(modele)
                       if tarif is None:
                           raise SystemExit(f"tarif inconnu pour {modele} : ajoutez-le et datez-le")
-                      cout = (entree * tarif["entree"] + sortie * tarif["sortie"]) / 1_000_000
+                      dollars = (entree * tarif["entree"] + sortie * tarif["sortie"]) / 1_000_000
                       return {"tours": tours, "jetons_entree": entree, "jetons_sortie": sortie,
-                              "cout_fcfa": round(cout)}
+                              "cout_dollars": round(dollars, 4),
+                              "cout_fcfa": round(dollars * FCFA_PAR_DOLLAR, 2)}
 
 
                   if __name__ == "__main__":
                       print(json.dumps(mesurer(pathlib.Path(sys.argv[1]), sys.argv[2]), indent=2))
             figures:
               - nom: tarif-entree-sortie.svg
-                legende: "Le tarif d'entrée et de sortie du modèle du fil rouge, et le rapport de un à quatre entre les deux"
+                legende: "Le tarif publié du modèle du fil rouge, en entrée et en sortie, et le rapport de un à quatre entre les deux"
           - titre: Erreurs fréquentes
             texte: >-
               Mettre la clé dans le code « juste pour essayer ». Elle finit dans un commit, puis dans une

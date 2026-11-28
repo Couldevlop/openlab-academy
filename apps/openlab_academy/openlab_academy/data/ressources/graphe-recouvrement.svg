@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" role="img" aria-label="Le graphe du fil rouge : trois nœuds, et la condition qui reste la vôtre">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 452" width="940" height="452" role="img" aria-label="Le graphe du fil rouge : trois nœuds, et la condition qui reste la vôtre">
 <title>Le graphe du fil rouge : trois nœuds, et la condition qui reste la vôtre</title>
 <defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
 <style>
@@ -48,7 +48,7 @@ rect[class^='b-']{stroke-width:1.5}
 .b-serieux{stroke:var(--serieux)}
 .b-critique{stroke:var(--critique)}
 </style>
-<rect width="940" height="440" fill="var(--surface)"/>
+<rect width="940" height="452" fill="var(--surface)"/>
 <text x="470" y="36" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Un nœud est une fonction Python ordinaire. Une arête conditionnelle est une fonction qui rend un nom de nœud.</text>
 <rect x="40" y="150" width="140" height="56" rx="8" class="b-trait" fill="var(--surface)"/>
 <text x="110" y="184" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre2)">START</text>
@@ -64,15 +64,16 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="800" y="282" width="116" height="58" rx="8" class="b-trait" fill="var(--surface)"/>
 <text x="858" y="317" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre2)">END</text>
 <path d="M 180 178 L 238 178" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
-<path d="M 420 170 L 558 170" fill="none" stroke="var(--attention)" stroke-width="2" marker-end="url(#pointe-attention)"/>
+<path d="M 420 170 L 558 170" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
 <path d="M 330 218 L 330 280" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
 <path d="M 238 318 Q 184 259 238 200" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
-<path d="M 700 218 L 812 278" fill="none" stroke="var(--attention)" stroke-width="2" marker-end="url(#pointe-attention)"/>
+<path d="M 700 218 L 812 278" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
 <path d="M 424 202 L 796 302" fill="none" stroke="var(--attenue)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pointe-attenue)"/>
 <text x="488" y="160" text-anchor="middle" font-size="10.5" fill="var(--attenue)">un appel d&#x27;écriture</text>
 <text x="346" y="254" text-anchor="start" font-size="10.5" fill="var(--attenue)">l&#x27;observation repart décider</text>
 <text x="626" y="292" text-anchor="middle" font-size="10.5" fill="var(--attenue)">plus rien à faire, ou budget atteint</text>
-<rect x="24" y="364" width="892" height="60" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="470" y="386" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">prochaine_etape, la fonction que vous écrivez : jetons ≥ 60 000 ou plus aucun appel d&#x27;outil, fin ; un appel parmi les écritures, valider ; sinon, agir.</text>
-<text x="470" y="410" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La compilation branche le point de sauvegarde SQLite et la pause : c&#x27;est là que la reprise devient possible.</text>
+<rect x="24" y="364" width="892" height="74" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="386" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">prochaine_etape, la fonction que vous écrivez : jetons ≥ 60 000 ou plus aucun appel d&#x27;outil, fin ;</text>
+<text x="470" y="406" text-anchor="middle" font-size="11.5" fill="var(--encre2)">un appel parmi les écritures, valider ; sinon, agir. La compilation branche le point de sauvegarde SQLite</text>
+<text x="470" y="424" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et la pause : c&#x27;est là que la reprise devient possible.</text>
 </svg>

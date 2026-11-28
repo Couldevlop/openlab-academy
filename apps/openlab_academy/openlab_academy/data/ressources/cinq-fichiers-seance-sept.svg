@@ -49,8 +49,9 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="940" height="440" fill="var(--surface)"/>
-<text x="470" y="36" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">L&#x27;interface s&#x27;écrit avant les implémentations : c&#x27;est ce qui interdit au vocabulaire d&#x27;un fournisseur d&#x27;entrer dans votre code.</text>
-<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Changer de modèle, c&#x27;est alors écrire un fichier de plus, et ne toucher à rien d&#x27;autre.</text>
+<text x="470" y="34" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">L&#x27;interface s&#x27;écrit avant les implémentations : c&#x27;est ce qui interdit</text>
+<text x="470" y="54" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">au vocabulaire d&#x27;un fournisseur d&#x27;entrer dans votre code.</text>
+<text x="470" y="74" text-anchor="middle" font-size="12" fill="var(--encre2)">Changer de modèle, c&#x27;est alors écrire un fichier de plus, et ne toucher à rien d&#x27;autre.</text>
 <rect x="360" y="88" width="220" height="76" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="470" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="var(--s1)">boucle.py</text>
 <text x="470" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">décision, action, observation</text>

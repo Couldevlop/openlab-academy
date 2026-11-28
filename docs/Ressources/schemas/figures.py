@@ -2026,10 +2026,11 @@ def trois_patterns_imbriques() -> Dessin:
 def cinq_fichiers_seance_sept() -> Dessin:
     """Séance 7 : les cinq fichiers de la séance, et la seule direction que prennent les flèches."""
     d = Dessin(940, 440, "Les cinq fichiers de la séance, et le sens des dépendances")
-    d.texte(470, 36, "L'interface s'écrit avant les implémentations : c'est ce qui interdit au "
-                     "vocabulaire d'un fournisseur d'entrer dans votre code.", taille=13.5,
+    d.texte(470, 34, "L'interface s'écrit avant les implémentations : c'est ce qui interdit",
+            taille=13.5, gras=True)
+    d.texte(470, 54, "au vocabulaire d'un fournisseur d'entrer dans votre code.", taille=13.5,
             gras=True)
-    d.texte(470, 58, "Changer de modèle, c'est alors écrire un fichier de plus, et ne toucher à "
+    d.texte(470, 74, "Changer de modèle, c'est alors écrire un fichier de plus, et ne toucher à "
                      "rien d'autre.", taille=12, couleur="encre2")
     d.boite(360, 88, 220, 76, teinte="s1")
     d.texte(470, 116, "boucle.py", taille=14, gras=True, couleur="s1")
@@ -2067,18 +2068,18 @@ def cinq_fichiers_seance_sept() -> Dessin:
 def secret_son_chemin() -> Dessin:
     """Séance 7 : les trois endroits où vit une clé d'interface, et ceux où elle n'entre jamais."""
     d = Dessin(940, 400, "Le chemin d'une clé d'interface, et les quatre endroits interdits")
-    d.texte(470, 36, "Une clé vit dans trois endroits, et le programme refuse de démarrer si "
-                     "elle manque.", taille=14, gras=True)
+    d.texte(470, 36, "Une clé se lit au démarrage, et le programme refuse de démarrer si elle "
+                     "manque.", taille=14, gras=True)
     d.texte(470, 58, "Ce refus immédiat vaut mieux qu'une erreur obscure au bout de trois "
                      "minutes d'exécution.", taille=12, couleur="encre2")
     passages = [
         (".env, local", "ignoré par Git"),
         ("variable d'environnement", "posée au démarrage"),
         ("config.py", "lue une fois, vérifiée"),
-        ("l'adaptateur distant", "l'en-tête de la requête"),
+        ("l'adaptateur distant", "passée au client du fournisseur"),
     ]
-    d.texte(361, 90, "les trois endroits où elle vit", taille=10.5, couleur="attenue")
-    d.texte(825, 90, "et le seul où elle sert", taille=10.5, couleur="attenue")
+    d.texte(361, 90, "là où elle se trouve, sur votre poste", taille=10.5, couleur="attenue")
+    d.texte(825, 90, "et là où elle sert", taille=10.5, couleur="attenue")
     for i, (nom, sous) in enumerate(passages):
         x = 24 + i * 232
         d.boite(x, 100, 210, 72, teinte="s3" if i < 3 else "s1")
@@ -2107,17 +2108,19 @@ def secret_son_chemin() -> Dessin:
 
 def trace_ligne_json() -> Dessin:
     """Séance 7 : une ligne de trace, et le filtre qui s'applique à l'écriture."""
-    d = Dessin(940, 400, "Une ligne de trace, et ce que le filtre retire avant d'écrire")
+    d = Dessin(940, 424, "Une ligne de trace, et ce que le filtre retire avant d'écrire")
     d.texte(470, 36, "Le filtre est à l'écriture, pas dans la tête de celui qui appelle.",
             taille=14, gras=True)
     d.texte(470, 58, "Il protège aussi le code que vous écrirez dans six mois, et celui que "
                      "quelqu'un d'autre écrira.", taille=12, couleur="encre2")
     champs = [
-        ("execution", "l'identifiant du lancement", "s1", False),
-        ("horodatage", "UTC, pour comparer deux traces", "s1", False),
-        ("etape", "le numéro du tour", "s1", False),
-        ("outil et arguments", "ce qui a été appelé, et avec quoi", "s3", False),
-        ("jetons_entree, jetons_sortie", "ce qui fait la facture de l'étape 9", "s3", False),
+        ("horodatage", "UTC, à la seconde : deux traces se comparent", "s1", False),
+        ("execution_id", "il relie entre elles les lignes d'un même lancement", "s1", False),
+        ("evenement", "ce qui vient de se passer", "s1", False),
+        ("vos champs : etape, outil, arguments, duree", "ce que la boucle passe à l'appel",
+         "s3", False),
+        ("vos champs : jetons_entree, jetons_sortie", "ce qui fait la facture de l'étape 9",
+         "s3", False),
         ("cle, api_key, authorization", "un secret, quel que soit celui qui l'a passé",
          "critique", True),
         ("note_non_fiable, mot_de_passe", "du texte venu de l'extérieur, ou un secret",
@@ -2126,34 +2129,37 @@ def trace_ligne_json() -> Dessin:
     for i, (nom, role, teinte, retire) in enumerate(champs):
         y = 92 + i * 40
         d.boite(24, y, 892, 32, teinte=teinte, tirets=retire)
-        d.texte(44, y + 21, nom, taille=12.5, gras=True, ancre="start", couleur=teinte)
-        d.texte(420, y + 21, role, taille=11.5, ancre="start", couleur="encre2")
+        d.texte(44, y + 21, nom, taille=11.5, gras=True, ancre="start", couleur=teinte)
+        d.texte(480, y + 21, role, taille=11.5, ancre="start", couleur="encre2")
         if retire:
             d.texte(896, y + 21, "[retire]", taille=12, gras=True, ancre="end", couleur="critique")
-    d.texte(470, 392, "Un fichier de lignes JSON se lit à l'œil, se filtre avec les outils du "
-                      "système, et se charge en trois lignes pour en faire des mesures.",
-            taille=11.5, couleur="encre2")
+    d.texte(470, 388, "Les trois premiers champs sont posés par la trace elle même ; les "
+                      "suivants sont ceux que l'appelant passe,", taille=11.5, couleur="encre2")
+    d.texte(470, 410, "et c'est parmi eux que le filtre cherche les clés interdites, "
+                      "jusque dans les dictionnaires imbriqués.", taille=11.5, couleur="encre2")
     return d
 
 
 def tarif_entree_sortie() -> Dessin:
     """Séance 7 : le tarif que l'étape 9 multiplie, et le rapport entre entrée et sortie."""
-    d = Dessin(900, 360, "Le tarif du modèle, en entrée et en sortie")
+    d = Dessin(900, 372, "Le tarif publié du modèle, en entrée et en sortie")
     d.texte(450, 36, "Un jeton produit coûte quatre fois un jeton envoyé.", taille=14, gras=True)
     d.texte(450, 58, "C'est pourquoi une consigne de brièveté se mesure sur la facture, et pas "
                      "seulement sur la lisibilité.", taille=12, couleur="encre2")
-    d.texte(450, 94, "en F CFA, par million de jetons", taille=11, couleur="attenue")
-    d.histogramme(30, 112, 760, 120, [("Jetons envoyés au modèle", 98_000),
-                                      ("Jetons produits par le modèle", 393_000)],
-                  unite="F CFA", colonne_libelle=250)
-    d.boite(30, 248, 840, 96, teinte="attention", tirets=True)
-    d.texte(450, 274, "Un tarif sans date ne vaut rien", taille=12.5, gras=True,
-            couleur="attention")
-    d.lignes_de_texte(450, 300, ["les valeurs ci-dessus sont celles du fichier outils/cout.py du "
-                                 "fil rouge, pour gpt-4o-mini.",
-                                 "Relevez les chez le fournisseur, datez les, et notez la version "
-                                 "du modèle : sans ces trois informations,",
-                                 "un coût ne veut plus rien dire dans six mois."],
+    d.texte(450, 94, "gpt-4o-mini, en dollars par million de jetons", taille=11, couleur="attenue")
+    d.histogramme(30, 112, 760, 120, [("Jetons envoyés au modèle", 0.15),
+                                      ("Jetons produits par le modèle", 0.60)],
+                  unite="$", colonne_libelle=250, decimales=2)
+    d.boite(30, 248, 840, 110, teinte="attention", tirets=True)
+    d.texte(450, 274, "Un tarif sans date, et un coût sans taux, ne valent rien", taille=12.5,
+            gras=True, couleur="attention")
+    d.lignes_de_texte(450, 300, ["tarifs publiés par le fournisseur, relevés le 28 novembre 2026, "
+                                 "et gardés dans leur unité d'origine :",
+                                 "une valeur déjà convertie se périme deux fois, au changement de "
+                                 "tarif et au changement de taux.",
+                                 "Le franc CFA est arrimé à l'euro, pas au dollar : relevez le "
+                                 "taux le jour de la mesure, et notez le",
+                                 "à côté du résultat, avec la version du modèle."],
                       taille=11, interligne=17)
     return d
 
@@ -2229,7 +2235,7 @@ def composants_langchain() -> Dessin:
 
 def seance_neuf_vers_langchain() -> Dessin:
     """Séance 10 : chaque fichier de la séance 9 et le composant qui lui correspond, et celui qui n'existe pas."""
-    d = Dessin(940, 420, "Ce que vous avez écrit en séance 9, et le composant qui lui correspond")
+    d = Dessin(940, 440, "Ce que vous avez écrit en séance 9, et le composant qui lui correspond")
     d.texte(470, 36, "Le cadre ne remplace pas ce qui vous engage : il remplace ce qui est "
                      "mécanique.", taille=14, gras=True)
     rangees = [
@@ -2248,10 +2254,11 @@ def seance_neuf_vers_langchain() -> Dessin:
         d.fleche(448, y + 23, 484, y + 23, teinte=teinte)
         d.boite(492, y, 424, 46, teinte=teinte)
         d.texte(704, y + 28, apres, taille=11.5, gras=(teinte == "critique"))
-    d.boite(24, 378, 892, 36, teinte="critique", tirets=True)
+    d.boite(24, 378, 892, 56, teinte="critique", tirets=True)
     d.texte(470, 402, "Le cadre ne vous donne aucune garantie de citation : elle reste votre "
-                      "code, et c'est elle qui décide si la réponse vaut quelque chose en "
-                      "recouvrement.", taille=11.5, couleur="encre2")
+                      "code, et c'est elle qui décide", taille=11.5, couleur="encre2")
+    d.texte(470, 422, "si la réponse vaut quelque chose en recouvrement.", taille=11.5,
+            couleur="encre2")
     return d
 
 
@@ -2265,8 +2272,8 @@ def lignes_economisees() -> Dessin:
     d.histogramme(30, 86, 760, 110, [("Séance 9, écrit à la main", 200),
                                      ("Séance 10, avec LangChain", 30)],
                   unite="lignes", colonne_libelle=250)
-    d.texte(450, 212, "ordres de grandeur mesurés sur le dépôt du fil rouge", taille=10.5,
-            couleur="attenue")
+    d.texte(450, 212, "ordres de grandeur annoncés par la séance, à relever vous même sur "
+                      "votre dépôt", taille=10.5, couleur="attenue")
     d.texte(450, 250, "Ce que la colonne de droite ne montre pas", taille=13, gras=True,
             couleur="critique")
     couts = [("Dépendances", "cinq paquets liés entre eux,\nà leur rythme de mise à jour"),
@@ -2321,7 +2328,7 @@ def prompt_reellement_envoye() -> Dessin:
 
 def graphe_recouvrement() -> Dessin:
     """Séance 11 : le graphe du fil rouge, ses trois nœuds et l'arête conditionnelle que vous écrivez."""
-    d = Dessin(940, 440, "Le graphe du fil rouge : trois nœuds, et la condition qui reste la vôtre")
+    d = Dessin(940, 452, "Le graphe du fil rouge : trois nœuds, et la condition qui reste la vôtre")
     d.texte(470, 36, "Un nœud est une fonction Python ordinaire. Une arête conditionnelle est "
                      "une fonction qui rend un nom de nœud.", taille=13.5, gras=True)
     d.boite(40, 150, 140, 56, teinte="trait")
@@ -2338,21 +2345,22 @@ def graphe_recouvrement() -> Dessin:
     d.boite(800, 282, 116, 58, teinte="trait")
     d.texte(858, 317, "END", taille=13, gras=True, couleur="encre2")
     d.fleche(180, 178, 238, 178)
-    d.fleche(420, 170, 558, 170, teinte="attention")
+    d.fleche(420, 170, 558, 170, teinte="s2")
     d.fleche(330, 218, 330, 280, teinte="s3")
     d.fleche(238, 318, 238, 200, courbe=-54, teinte="s3")
-    d.fleche(700, 218, 812, 278, teinte="attention")
+    d.fleche(700, 218, 812, 278, teinte="s2")
     d.fleche(424, 202, 796, 302, teinte="attenue", tirets=True)
     d.texte(488, 160, "un appel d'écriture", taille=10.5, couleur="attenue")
     d.texte(346, 254, "l'observation repart décider", taille=10.5, ancre="start",
             couleur="attenue")
     d.texte(626, 292, "plus rien à faire, ou budget atteint", taille=10.5, couleur="attenue")
-    d.boite(24, 364, 892, 60, teinte="trait", tirets=True)
+    d.boite(24, 364, 892, 74, teinte="trait", tirets=True)
     d.texte(470, 386, "prochaine_etape, la fonction que vous écrivez : jetons ≥ 60 000 ou plus "
-                      "aucun appel d'outil, fin ; un appel parmi les écritures, valider ; "
-                      "sinon, agir.", taille=11.5, gras=True)
-    d.texte(470, 410, "La compilation branche le point de sauvegarde SQLite et la pause : "
-                      "c'est là que la reprise devient possible.", taille=11.5, couleur="encre2")
+                      "aucun appel d'outil, fin ;", taille=11.5, gras=True)
+    d.texte(470, 406, "un appel parmi les écritures, valider ; sinon, agir. La compilation "
+                      "branche le point de sauvegarde SQLite", taille=11.5, couleur="encre2")
+    d.texte(470, 424, "et la pause : c'est là que la reprise devient possible.", taille=11.5,
+            couleur="encre2")
     return d
 
 
@@ -2393,17 +2401,20 @@ def reprise_par_fil() -> Dessin:
                      "que le cadre économise.", taille=12, couleur="encre2")
     d.boite(24, 96, 282, 150, teinte="s1")
     d.texte(165, 124, "Première invocation", taille=13.5, gras=True, couleur="s1")
-    d.lignes_de_texte(165, 152, ["fil « portefeuille-novembre »,", "une entrée réelle,",
-                                 "le graphe avance jusqu'à la pause"], taille=11.5)
-    d.texte(165, 228, "statut : attente_validation", taille=11, gras=True, couleur="encre2")
+    d.lignes_de_texte(165, 152, ["le fil passé en argument, « demo »", "par défaut, et une entrée "
+                                 "réelle :", "le graphe avance jusqu'à la pause"], taille=11.5)
+    d.texte(165, 228, "une trace par fil, .local/trace-demo.jsonl", taille=10.5, gras=True,
+            couleur="encre2")
     d.boite(330, 96, 282, 150, teinte="attention")
     d.texte(471, 124, "L'exécution s'arrête", taille=13.5, gras=True, couleur="attention")
     d.lignes_de_texte(471, 152, ["pause avant « valider »,", "ou coupure du programme :",
                                  "c'est le même cas pour le cadre"], taille=11.5)
-    d.texte(471, 228, "l'état est dans le fichier SQLite", taille=11, gras=True, couleur="encre2")
+    d.texte(471, 222, "le nœud « valider » n'a pas tourné :", taille=10.5, couleur="encre2")
+    d.texte(471, 240, "c'est instantane.next qui le dit", taille=10.5, gras=True,
+            couleur="encre2")
     d.boite(636, 96, 282, 150, teinte="s3")
     d.texte(777, 124, "Seconde invocation", taille=13.5, gras=True, couleur="s3")
-    d.lignes_de_texte(777, 152, ["le même identifiant de fil,", "et une entrée vide :",
+    d.lignes_de_texte(777, 152, ["le même identifiant de fil,", "et None à la place de l'entrée :",
                                  "continuer, non recommencer"], taille=11.5)
     d.texte(777, 228, "aucun brouillon en double", taille=11, gras=True, couleur="encre2")
     d.fleche(306, 170, 328, 170)
@@ -2629,8 +2640,8 @@ def outil_empoisonne() -> Dessin:
 def trois_pannes_multi_agents() -> Dessin:
     """Séance 14 : les trois pannes qui n'existent qu'à plusieurs agents, et la parade de chacune."""
     d = Dessin(940, 400, "Les trois pannes propres au multi-agents, et leur parade")
-    d.texte(470, 36, "Aucune de ces trois pannes n'existe avec un agent unique : elles "
-                     "apparaissent le jour où vous en mettez deux.", taille=13.5, gras=True)
+    d.texte(470, 36, "Les deux premières n'existent qu'à plusieurs agents. La troisième, déjà "
+                     "vue en séance 6, devient plus dangereuse ici.", taille=13, gras=True)
     pannes = [
         ("La boucle entre pairs", "s1",
          ["deux agents se renvoient la main,", "chacun attendant de l'autre", "une précision"],
@@ -2639,7 +2650,7 @@ def trois_pannes_multi_agents() -> Dessin:
          ["il relaie sans rien décider ;", "son seul effet mesurable est", "un appel de plus par tour"],
          ["lui retirer son rôle, ou lui", "donner une vraie décision", "à prendre"]),
         ("Le rapport fusionné qui ment", "critique",
-         ["la synthèse paraît faire autorité,", "et l'incomplet y disparaît", "sans laisser de trace"],
+         ["déjà rencontré en séance 6, mais", "le superviseur présente ici une", "synthèse qui paraît faire autorité"],
          ["statut obligatoire par lot,", "et refus de fusionner un", "ensemble incomplet"]),
     ]
     for i, (nom, teinte, symptome, parade) in enumerate(pannes):
@@ -2697,10 +2708,11 @@ def contrat_tache_rapport() -> Dessin:
 
 def conteneur_quatre_points() -> Dessin:
     """Séance 16 : l'image, ce qu'elle contient dans l'ordre, et ce qui n'y entre jamais."""
-    d = Dessin(940, 430, "Le conteneur de l'agent : quatre points, et ce qui entre au démarrage")
-    d.texte(470, 36, "Les dépendances sont copiées avant le code, parce que l'outil met chaque "
-                     "étape en cache et que vos fichiers changent plus souvent qu'elles.",
-            taille=13, gras=True)
+    d = Dessin(940, 456, "Le conteneur de l'agent : quatre points, et ce qui entre au démarrage")
+    d.texte(470, 34, "Les dépendances sont copiées avant le code, parce que l'outil met chaque "
+                     "étape en cache", taille=13, gras=True)
+    d.texte(470, 56, "et que vos fichiers changent bien plus souvent qu'elles.", taille=13,
+            gras=True)
     couches = [
         ("python:3.12.7-slim", "s1", "une version épinglée, jamais « latest » :\n"
                                      "une image mobile change le comportement\n"
@@ -2734,19 +2746,20 @@ def conteneur_quatre_points() -> Dessin:
                                  "d'environnement du conteneur ;",
                                  "l'état et les traces, sur un volume."],
                       taille=11, interligne=18)
-    d.texte(470, 400, "HEALTHCHECK fait partie de l'image : c'est la sonde que la séance 17 "
-                      "interrogera, et celle qui distingue votre panne de celle du modèle.",
-            taille=11.5, couleur="encre2")
-    d.texte(470, 422, "Un conteneur sans sonde se déclare en bonne santé jusqu'à ce qu'un "
-                      "humain remarque le contraire.", taille=11.5, couleur="encre2")
+    d.texte(470, 400, "HEALTHCHECK fait partie de l'image : c'est elle qui doit distinguer "
+                      "« mon service est en panne »", taille=11.5, couleur="encre2")
+    d.texte(470, 420, "de « le modèle ne répond plus ». Un conteneur sans sonde se déclare en "
+                      "bonne santé jusqu'à ce qu'un humain", taille=11.5, couleur="encre2")
+    d.texte(470, 440, "remarque le contraire.", taille=11.5, couleur="encre2")
     return d
 
 
 def bascule_et_retour_arriere() -> Dessin:
     """Séance 16 : vous n'avez pas déployé tant que vous ne savez pas revenir en arrière."""
     d = Dessin(940, 400, "La bascule, la sonde, et le retour arrière qui n'attend personne")
-    d.texte(470, 36, "Vous n'avez pas déployé tant que vous ne savez pas revenir en arrière en "
-                     "une commande, sans réfléchir, à trois heures du matin.", taille=13.5,
+    d.texte(470, 34, "Vous n'avez pas déployé tant que vous ne savez pas revenir en arrière",
+            taille=13.5, gras=True)
+    d.texte(470, 56, "en une commande, sans réfléchir, à trois heures du matin.", taille=13.5,
             gras=True)
     etapes = [("1. Noter la version en place", "s1", "avant de toucher à quoi que ce soit"),
               ("2. Basculer", "s1", "la nouvelle version prend la main"),

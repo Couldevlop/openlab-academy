@@ -42,16 +42,20 @@ def _t(texte: str) -> str:
     return html.escape(texte, quote=True)
 
 
-def _nombre_lisible(valeur: float) -> str:
+def _nombre_lisible(valeur: float, decimales: int | None = None) -> str:
     """Un nombre de graphique, écrit comme on l'écrit en français.
 
     Au delà de dix mille, les chiffres se groupent par trois avec une espace fine insécable
     (U+202F) : « 393 000 » se lit d'un coup d'œil, « 393000 » se compte. L'espace est insécable
     pour qu'un rendu n'aille jamais passer la ligne au milieu d'un nombre.
     """
+    if decimales is not None:
+        entier, _, fraction = f"{valeur:,.{decimales}f}".partition(".")
+        groupe = entier.replace(",", " ") if abs(valeur) >= 10_000 else entier.replace(",", "")
+        return groupe + ("," + fraction if fraction else "")
     if float(valeur).is_integer() and abs(valeur) >= 10_000:
         return f"{int(valeur):,}".replace(",", " ")
-    return f"{valeur:g}"
+    return f"{valeur:g}".replace(".", ",")  # la virgule décimale, en français
 
 
 def _largeur_estimee(texte: str, taille: float) -> float:
@@ -100,8 +104,16 @@ class Dessin:
         for i, ligne in enumerate(lignes):
             self.texte(x, y + i * interligne, ligne, taille=taille, ancre=ancre, couleur=couleur)
 
+    # les teintes pour lesquelles une pointe de flèche est déclarée dans le rendu. Une flèche d'une
+    # autre teinte partirait sans pointe, et rien ne le dirait : le SVG reste valide, le trait
+    # s'affiche, et seul un œil attentif remarque qu'il ne pointe nulle part.
+    TEINTES_FLECHE = ("attenue", "s1", "s2", "s3", "critique", "bon")
+
     def fleche(self, x1: float, y1: float, x2: float, y2: float, *, teinte: str = "attenue",
                courbe: float = 0, tirets: bool = False) -> None:
+        if teinte not in self.TEINTES_FLECHE:
+            raise ValueError(f"fleche : aucune pointe n'est déclarée pour la teinte « {teinte} ». "
+                             f"Teintes possibles : {', '.join(self.TEINTES_FLECHE)}.")
         if courbe:
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             chemin = f"M {_n(x1)} {_n(y1)} Q {_n(mx + courbe)} {_n(my)} {_n(x2)} {_n(y2)}"
@@ -187,11 +199,15 @@ class Dessin:
 
     def histogramme(self, x: float, y: float, largeur: float, hauteur: float,
                     parts: list[tuple[str, float]], *, unite: str = "",
-                    maximum: float | None = None, colonne_libelle: float = 190) -> None:
+                    maximum: float | None = None, colonne_libelle: float = 190,
+                    decimales: int | None = None) -> None:
         """Diagramme en bâtons horizontaux : une barre par part, l'échelle déduite des valeurs.
 
         Horizontal et non vertical, parce qu'un libellé de cours tient rarement sous une barre
         verticale sans être tourné, et qu'un texte tourné ne se lit pas sur un téléphone.
+
+        `decimales` force le nombre de décimales : un prix s'écrit « 0,60 $ » et non « 0,6 $ »,
+        et c'est la seule façon d'obtenir le zéro final, qu'un formatage automatique supprime.
         """
         teintes = self._teintes(min(len(parts), len(self.TEINTES_SERIE)), "histogramme")             if len(parts) <= len(self.TEINTES_SERIE) else None
         plafond = maximum if maximum is not None else max(valeur for _, valeur in parts)
@@ -210,7 +226,8 @@ class Dessin:
             self.ajouter(f'<rect x="{_n(piste)}" y="{_n(centre - epaisseur / 2)}"'
                          f' width="{_n(longueur)}" height="{_n(epaisseur)}" rx="3"'
                          f' fill="var(--{teinte})"/>')
-            valeur_lue = f"{_nombre_lisible(valeur)}{(' ' + unite) if unite else ''}"
+            valeur_lue = (f"{_nombre_lisible(valeur, decimales)}"
+                          f"{(' ' + unite) if unite else ''}")
             depart_valeur = piste + longueur + 10
             # la valeur s'écrit à droite de la barre : si elle sort du dessin, personne ne la lit,
             # et le défaut ne se voit que sur un aperçu. On le refuse ici plutôt qu'à l'œil.
@@ -232,7 +249,7 @@ class Dessin:
             f'<marker id="pointe-{t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"'
             f' markerHeight="6" orient="auto-start-reverse">'
             f'<path d="M 0 0 L 10 5 L 0 10 z" fill="var(--{t})"/></marker>'
-            for t in ("attenue", "s1", "s2", "s3", "critique", "bon"))
+            for t in self.TEINTES_FLECHE)
         style = (
             "svg{font-family:" + POLICE + ";background:var(--surface)}\n"
             ":root{\n" + self._variables(CLAIR) + "}\n"

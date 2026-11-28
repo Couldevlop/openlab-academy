@@ -58,7 +58,7 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="280" y="155.5" width="66" height="26" rx="3" fill="var(--s2)"/>
 <text x="356" y="172.5" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--encre)">30 lignes</text>
 <path d="M 280 86 L 280 196" stroke="var(--trait)" stroke-width="1.5"/>
-<text x="450" y="212" text-anchor="middle" font-size="10.5" fill="var(--attenue)">ordres de grandeur mesurés sur le dépôt du fil rouge</text>
+<text x="450" y="212" text-anchor="middle" font-size="10.5" fill="var(--attenue)">ordres de grandeur annoncés par la séance, à relever vous même sur votre dépôt</text>
 <text x="450" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Ce que la colonne de droite ne montre pas</text>
 <rect x="28" y="266" width="266" height="96" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="161" y="292" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Dépendances</text>

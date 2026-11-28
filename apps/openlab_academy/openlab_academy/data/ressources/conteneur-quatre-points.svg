@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-label="Le conteneur de l&#x27;agent : quatre points, et ce qui entre au démarrage">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 456" width="940" height="456" role="img" aria-label="Le conteneur de l&#x27;agent : quatre points, et ce qui entre au démarrage">
 <title>Le conteneur de l&#x27;agent : quatre points, et ce qui entre au démarrage</title>
 <defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
 <style>
@@ -48,8 +48,9 @@ rect[class^='b-']{stroke-width:1.5}
 .b-serieux{stroke:var(--serieux)}
 .b-critique{stroke:var(--critique)}
 </style>
-<rect width="940" height="430" fill="var(--surface)"/>
-<text x="470" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les dépendances sont copiées avant le code, parce que l&#x27;outil met chaque étape en cache et que vos fichiers changent plus souvent qu&#x27;elles.</text>
+<rect width="940" height="456" fill="var(--surface)"/>
+<text x="470" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les dépendances sont copiées avant le code, parce que l&#x27;outil met chaque étape en cache</text>
+<text x="470" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">et que vos fichiers changent bien plus souvent qu&#x27;elles.</text>
 <rect x="24" y="80" width="540" height="62" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="44" y="106" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--s1)">python:3.12.7-slim</text>
 <text x="44" y="128" text-anchor="start" font-size="10.5" fill="var(--encre2)">une version épinglée, jamais « latest » : une image mobile change le comportement sans qu&#x27;une ligne de code bouge</text>
@@ -74,6 +75,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="756" y="300" text-anchor="middle" font-size="11" fill="var(--encre2)">de l&#x27;hébergeur, en variables</text>
 <text x="756" y="318" text-anchor="middle" font-size="11" fill="var(--encre2)">d&#x27;environnement du conteneur ;</text>
 <text x="756" y="336" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;état et les traces, sur un volume.</text>
-<text x="470" y="400" text-anchor="middle" font-size="11.5" fill="var(--encre2)">HEALTHCHECK fait partie de l&#x27;image : c&#x27;est la sonde que la séance 17 interrogera, et celle qui distingue votre panne de celle du modèle.</text>
-<text x="470" y="422" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un conteneur sans sonde se déclare en bonne santé jusqu&#x27;à ce qu&#x27;un humain remarque le contraire.</text>
+<text x="470" y="400" text-anchor="middle" font-size="11.5" fill="var(--encre2)">HEALTHCHECK fait partie de l&#x27;image : c&#x27;est elle qui doit distinguer « mon service est en panne »</text>
+<text x="470" y="420" text-anchor="middle" font-size="11.5" fill="var(--encre2)">de « le modèle ne répond plus ». Un conteneur sans sonde se déclare en bonne santé jusqu&#x27;à ce qu&#x27;un humain</text>
+<text x="470" y="440" text-anchor="middle" font-size="11.5" fill="var(--encre2)">remarque le contraire.</text>
 </svg>

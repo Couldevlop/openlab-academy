@@ -49,7 +49,8 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="940" height="400" fill="var(--surface)"/>
-<text x="470" y="36" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Vous n&#x27;avez pas déployé tant que vous ne savez pas revenir en arrière en une commande, sans réfléchir, à trois heures du matin.</text>
+<text x="470" y="34" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Vous n&#x27;avez pas déployé tant que vous ne savez pas revenir en arrière</text>
+<text x="470" y="56" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">en une commande, sans réfléchir, à trois heures du matin.</text>
 <rect x="24" y="96" width="210" height="86" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="129" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--s1)">1. Noter la version en place</text>
 <text x="129" y="156" text-anchor="middle" font-size="10.5" fill="var(--encre2)">avant de toucher à quoi que ce soit</text>

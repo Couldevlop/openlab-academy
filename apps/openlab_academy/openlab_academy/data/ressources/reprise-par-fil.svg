@@ -53,20 +53,21 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">C&#x27;est le travail de la séance 8, fait à la main, et vous mesurez ici ce que le cadre économise.</text>
 <rect x="24" y="96" width="282" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="165" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s1)">Première invocation</text>
-<text x="165" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">fil « portefeuille-novembre »,</text>
-<text x="165" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">une entrée réelle,</text>
+<text x="165" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le fil passé en argument, « demo »</text>
+<text x="165" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">par défaut, et une entrée réelle :</text>
 <text x="165" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le graphe avance jusqu&#x27;à la pause</text>
-<text x="165" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre2)">statut : attente_validation</text>
+<text x="165" y="228" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--encre2)">une trace par fil, .local/trace-demo.jsonl</text>
 <rect x="330" y="96" width="282" height="150" rx="8" class="b-attention" fill="var(--surface)"/>
 <text x="471" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--attention)">L&#x27;exécution s&#x27;arrête</text>
 <text x="471" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">pause avant « valider »,</text>
 <text x="471" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">ou coupure du programme :</text>
 <text x="471" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">c&#x27;est le même cas pour le cadre</text>
-<text x="471" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre2)">l&#x27;état est dans le fichier SQLite</text>
+<text x="471" y="222" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le nœud « valider » n&#x27;a pas tourné :</text>
+<text x="471" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--encre2)">c&#x27;est instantane.next qui le dit</text>
 <rect x="636" y="96" width="282" height="150" rx="8" class="b-s3" fill="var(--surface)"/>
 <text x="777" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s3)">Seconde invocation</text>
 <text x="777" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le même identifiant de fil,</text>
-<text x="777" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et une entrée vide :</text>
+<text x="777" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et None à la place de l&#x27;entrée :</text>
 <text x="777" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">continuer, non recommencer</text>
 <text x="777" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre2)">aucun brouillon en double</text>
 <path d="M 306 170 L 328 170" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>

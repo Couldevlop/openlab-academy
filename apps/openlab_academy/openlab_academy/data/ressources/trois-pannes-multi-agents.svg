@@ -49,7 +49,7 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="940" height="400" fill="var(--surface)"/>
-<text x="470" y="36" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Aucune de ces trois pannes n&#x27;existe avec un agent unique : elles apparaissent le jour où vous en mettez deux.</text>
+<text x="470" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les deux premières n&#x27;existent qu&#x27;à plusieurs agents. La troisième, déjà vue en séance 6, devient plus dangereuse ici.</text>
 <rect x="24" y="80" width="282" height="132" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="165" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">La boucle entre pairs</text>
 <text x="165" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">deux agents se renvoient la main,</text>
@@ -74,9 +74,9 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="471" y="330" text-anchor="middle" font-size="11" fill="var(--encre2)">à prendre</text>
 <rect x="636" y="80" width="282" height="132" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="777" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Le rapport fusionné qui ment</text>
-<text x="777" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">la synthèse paraît faire autorité,</text>
-<text x="777" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">et l&#x27;incomplet y disparaît</text>
-<text x="777" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">sans laisser de trace</text>
+<text x="777" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">déjà rencontré en séance 6, mais</text>
+<text x="777" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">le superviseur présente ici une</text>
+<text x="777" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">synthèse qui paraît faire autorité</text>
 <path d="M 777 216 L 777 240" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
 <rect x="636" y="244" width="282" height="114" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="777" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bon)">la parade</text>
