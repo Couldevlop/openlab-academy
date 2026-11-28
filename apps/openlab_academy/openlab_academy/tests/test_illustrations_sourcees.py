@@ -56,19 +56,25 @@ class TestIllustrationsSourcees(unittest.TestCase):
     def test_toute_figure_sourcee_citee_porte_son_credit_dans_sa_legende(self):
         """Le crédit suit l'image jusqu'à l'écran de l'apprenant, séance par séance."""
         par_nom = {e["nom"]: e for e in self.catalogue.SOURCEES}
-        vues = 0
+        posees = set()
         for parcours in charger_dossier(PARCOURS_DIR):
             # le dossier porte aussi des annonces, qui n'ont ni blocs ni figures
             if not getattr(parcours, "blocs", None):
                 continue
             for figure, legende in self._figures(parcours):
-                if not figure.startswith("source-"):
+                # le nom suffit à désigner une figure sourcée, mais une figure renommée hors du
+                # catalogue doit être rattrapée aussi : les deux conditions sont donc réunies.
+                if figure not in par_nom and not figure.startswith("source-"):
                     continue
-                with self.subTest(parcours=parcours.titre[:40], figure=figure):
+                with self.subTest(parcours=parcours.title[:40], figure=figure):
                     self.assertIn(figure, par_nom, "figure sourcée absente du catalogue")
-                    self.assertIn(self.catalogue.credit(par_nom[figure]), legende)
-                    vues += 1
-        self.assertEqual(vues % 1, 0)
+                    self.assertIn(self.catalogue.credit(par_nom[figure]), legende,
+                                  "crédit absent de la fin de la légende")
+                    posees.add(figure)
+        # une figure rapportée, créditée et jamais posée est un octet livré pour rien : le
+        # catalogue n'est pas une réserve, il décrit ce que les séances montrent vraiment.
+        self.assertEqual(sorted(posees), sorted(par_nom),
+                         "illustrations sourcées livrées mais citées par aucune séance")
 
     @staticmethod
     def _figures(parcours):

@@ -963,6 +963,8 @@ blocs:
             figures:
               - nom: plongements-geometrie.svg
                 legende: "Des mots proches par le sens, proches dans l'espace, et des relations qui ont une direction"
+              - nom: source-plongements-cbow-skipgram.png
+                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, celui dont descendent les vecteurs que vous indexerez en séance 9. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
           - titre: Attention et fenêtre de contexte, le coût caché
             texte: >-
               Deux coûts se cachent derrière le mot contexte, et on les confond souvent. Le premier est le
@@ -1014,6 +1016,8 @@ blocs:
                 legende: "La fenêtre de contexte est ce que le modèle peut relire d'un coup, pas ce qu'il sait"
               - nom: cout-du-contexte.svg
                 legende: "Six tours d'agent, et les jetons d'entrée cumulés : le total ne monte pas en ligne droite"
+              - nom: source-attention-causale.png
+                legende: "Le masque causal vu en détail : chaque jeton ne regarde que ceux qui le précèdent, ce qui explique qu'un modèle de génération ne puisse jamais relire la suite de votre phrase. Decoder self-attention with causal masking, detailed diagram, dvgodoy, CC BY 4.0"
           - titre: Dans le moteur, l'architecture d'un transformeur
             texte: >-
               L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement changé
@@ -1091,6 +1095,10 @@ blocs:
                 legende: "Du texte au vocabulaire, le même bloc empilé, et ce que l'attention résout"
               - nom: attention-qkv.svg
                 legende: "Requête, clé, valeur, le masque causal, et les pièces remplacées depuis 2017"
+              - nom: source-transformeur-complet.png
+                legende: "La même architecture, telle qu'elle est publiée et telle que vous la retrouverez dans la littérature : encodeur à gauche, décodeur à droite, et les blocs empilés de part et d'autre. Transformer, full architecture, dvgodoy, CC BY 4.0"
+              - nom: source-attention-multi-tetes.png
+                legende: "L'attention à plusieurs têtes en blocs : plusieurs regards sur la même phrase, concaténés puis projetés, ce qui est la seule nouveauté réelle de l'article de 2017. Multiheaded attention, block diagram, dvgodoy, CC BY 4.0"
           - titre: L'échantillonnage, ou comment on règle le hasard
             texte: >-
               La dernière couche donne des scores ; elle ne choisit pas. Le choix revient à
@@ -1868,6 +1876,8 @@ blocs:
             figures:
               - nom: techniques-prompting.svg
                 legende: Les techniques qui résistent à la mesure, et celles qui n'y résistent pas
+              - nom: source-chaine-de-pensee.png
+                legende: "La figure qui a fait entrer la chaîne de pensée dans la pratique : le même problème, avec et sans l'exemple qui montre le raisonnement, et la réponse qui bascule. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1, Wei et al., CC BY 4.0"
           - titre: Faire raisonner, c'est décomposer, pas demander plus fort
             texte: >-
               Demandez le résultat d'un enchaînement de calculs et vous obtiendrez un nombre plausible,
@@ -1913,6 +1923,8 @@ blocs:
             figures:
               - nom: chaine-de-prompts.svg
                 legende: "Quatre prompts nets, quatre validations, au lieu d'un prompt qui s'allonge"
+              - nom: source-arbre-de-pensees.png
+                legende: "Quatre façons de conduire un modèle vers une réponse, de la réponse directe à l'arbre exploré avec retour en arrière : votre chaîne de prompts est la deuxième, et la quatrième coûte cher. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0"
           - titre: Trois techniques pour fiabiliser un résultat
             texte: >-
               L'autocritique consiste à faire produire, puis à faire relire selon des critères explicites,
@@ -2249,6 +2261,8 @@ blocs:
             figures:
               - nom: boucle-agent.svg
                 legende: "La boucle d'un agent, et les trois conditions qui l'arrêtent."
+              - nom: source-boucle-react.png
+                legende: "La figure qui a nommé la boucle : la même question traitée sans raisonnement, avec raisonnement seul, avec action seule, puis avec les deux entrelacés, et l'unique colonne qui aboutit. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0"
           - titre: Les quatre composants, et ce qui casse quand l'un manque
             texte: >-
               Un agent se décrit entièrement par quatre composants. Les énumérer n'a d'intérêt que si l'on
@@ -5087,6 +5101,8 @@ blocs:
             figures:
               - nom: etat-reprise.svg
                 legende: "Chaque transition est écrite avant d'être annoncée : une reprise mène à l'état déjà atteint."
+              - nom: source-reflexion-reprise.png
+                legende: "Un agent qui apprend de son échec dans la même session : mémoire courte de trajectoire, mémoire longue d'expérience, et le retour qui repart dans l'acteur plutôt que dans un réentraînement. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0"
           - titre: La clé d'idempotence
             texte: >-
               Une clé d'idempotence est une chaîne qui identifie une action métier, pas un appel. « Relance
@@ -5864,6 +5880,8 @@ blocs:
             figures:
               - nom: pipeline-rag.svg
                 legende: Le trajet d'une question, de la reformulation à la réponse citée
+              - nom: source-index-hnsw.png
+                legende: "L'index vectoriel que vous appellerez sans le voir : un graphe de voisinage à étages, où la recherche descend du clairsemé vers le dense au lieu de comparer tous les vecteurs. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
             code:
               - titre: recouvrement/recherche.py, le fichier complet
                 langage: python
@@ -9458,6 +9476,9 @@ blocs:
                   - ["arguments, après filtrage", "données personnelles en clair"]
                   - ["résultat résumé et statut", "le contenu intégral d'un document privé"]
                   - ["décision humaine et son auteur", "une justification écrite par un tiers sans son accord"]
+            figures:
+              - nom: gouvernance-des-agents.svg
+                legende: "Douze organisations sur cent ont une plateforme centrale de gouvernance : votre registre n'est pas une formalité de cours, c'est la pièce que la plupart des projets n'ont pas"
           - titre: "Exemple travaillé : prouver qu'une note n'influence rien"
             texte: >-
               Affirmer qu'une défense tient ne suffit pas ; il faut le démontrer par une expérience
@@ -10964,6 +10985,9 @@ blocs:
               automatiquement, et conservez l'historique des résultats : c'est la courbe qui parle, pas
               la valeur du jour. Et surveillez le nombre moyen de tours par exécution, qui monte
               silencieusement bien avant que la qualité ne tombe.
+            figures:
+              - nom: projets-abandonnes.svg
+                legende: "Deux projets agentiques sur cinq abandonnés d'ici fin 2027, pour le coût et la valeur mal établie, jamais pour la capacité des modèles : c'est ce que vos mesures servent à éviter"
           - titre: Votre projet final, en entier
             texte: >-
               Le fil rouge touche à sa fin. Reprenez votre dépôt et vérifiez que les étapes y sont,

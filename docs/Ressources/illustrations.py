@@ -66,6 +66,7 @@ SOURCEES = (
     # --- figures d'articles, sous CC BY 4.0 (licence relevée sur la page arXiv de l'article) ---
     {
         "nom": "source-boucle-react.png",
+        "auteur_court": "Yao et al.",
         "origine": "arxiv", "ref": "2210.03629", "page": 1, "zone": (95, 60, 520, 470), "zoom": 2.6,
         "auteur": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
         "oeuvre": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1",
@@ -74,6 +75,7 @@ SOURCEES = (
     },
     {
         "nom": "source-arbre-de-pensees.png",
+        "auteur_court": "Yao et al.",
         "origine": "arxiv", "ref": "2305.10601", "page": 1, "zone": (100, 60, 515, 282), "zoom": 2.6,
         "auteur": "Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan",
         "oeuvre": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1",
@@ -82,6 +84,7 @@ SOURCEES = (
     },
     {
         "nom": "source-reflexion-reprise.png",
+        "auteur_court": "Shinn et al.",
         "origine": "arxiv", "ref": "2303.11366", "page": 3, "zone": (100, 60, 515, 296), "zoom": 2.6,
         "auteur": "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao",
         "oeuvre": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2",
@@ -90,6 +93,7 @@ SOURCEES = (
     },
     {
         "nom": "source-chaine-de-pensee.png",
+        "auteur_court": "Wei et al.",
         "origine": "arxiv", "ref": "2201.11903", "page": 0, "zone": (100, 420, 515, 672), "zoom": 2.6,
         "auteur": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou",
         "oeuvre": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1",
@@ -213,8 +217,14 @@ def _reduire(octets: bytes) -> bytes:
 
 
 def credit(entree: dict) -> str:
-    """La phrase de crédit, telle qu'elle doit finir la légende de la figure dans le YAML."""
-    return f"{entree['oeuvre']}, {entree['auteur']}, {entree['licence']}"
+    """La phrase de crédit, telle qu'elle doit finir la légende de la figure dans le YAML.
+
+    Un article à neuf auteurs ferait une légende plus longue que la phrase qu'elle explique :
+    le crédit visible nomme le premier auteur suivi de « et al. », l'usage des articles eux mêmes,
+    et le tableau des crédits porte la liste entière. L'œuvre et la licence, elles, sont toujours
+    nommées en entier, parce que ce sont elles qui permettent de remonter à la source.
+    """
+    return f"{entree['oeuvre']}, {entree.get('auteur_court') or entree['auteur']}, {entree['licence']}"
 
 
 def tableau_credits() -> str:

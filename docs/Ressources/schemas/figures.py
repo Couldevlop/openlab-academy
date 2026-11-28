@@ -1796,8 +1796,47 @@ def calendrier_ai_act() -> Dessin:
     return d
 
 
+
+def gouvernance_des_agents() -> Dessin:
+    """Séance 15 : presque tout le monde déploie, presque personne ne gouverne.
+
+    Les deux parts viennent de la même enquête que la séance 1 cite déjà en barres. Le camembert
+    n'ajoute pas un chiffre, il en change la lecture : une barre de 12 % se compare, une part de
+    12 % se ressent, et c'est le sentiment de la part qui doit rester quand la séance parle de
+    registre des risques.
+    """
+    d = Dessin(900, 350, "La part des organisations dotées d'une plateforme centrale de gouvernance")
+    d.texte(450, 34, "Déployer des agents est courant. Les gouverner ne l'est pas.",
+            taille=14, gras=True)
+    d.texte(450, 56, "La gouvernance n'est pas en retard sur la technique par négligence : "
+                     "elle coûte, et elle ne se voit pas en démonstration.",
+            taille=11.5, couleur="encre2")
+    d.camembert(250, 200, 98, [("Plateforme centrale de gouvernance", 12),
+                               ("Aucune plateforme de gouvernance", 88)])
+    d.texte(450, 330, "Source : Enterprise DNA, 2026. Enquête déclarative, à lire comme un ordre "
+                      "de grandeur.", taille=10.5, couleur="attenue")
+    return d
+
+
+def projets_abandonnes() -> Dessin:
+    """Séance 17 : la prévision qui justifie de mesurer avant de promettre."""
+    d = Dessin(900, 350, "La part des projets agentiques que Gartner prévoit abandonnés "
+                         "d'ici fin 2027")
+    d.texte(450, 34, "Deux projets agentiques sur cinq seraient abandonnés avant fin 2027.",
+            taille=14, gras=True)
+    d.texte(450, 56, "Les causes citées sont le coût, la valeur mal établie et la maîtrise du "
+                     "risque, jamais la capacité des modèles.", taille=11.5, couleur="encre2")
+    d.camembert(250, 200, 98, [("Abandonnés d'ici fin 2027", 40),
+                               ("Poursuivis", 60)])
+    d.texte(450, 330, "Source : Gartner, juin 2025, prévision. Une prévision n'est pas une mesure : "
+                      "elle dit un risque, pas un fait.", taille=10.5, couleur="attenue")
+    return d
+
+
 FIGURES = {
     "marche-agentique.svg": marche_agentique,
+    "gouvernance-des-agents.svg": gouvernance_des_agents,
+    "projets-abandonnes.svg": projets_abandonnes,
     "horizon-metr.svg": horizon_metr,
     "cinq-niveaux-autonomie.svg": cinq_niveaux_autonomie,
     "six-patrons-orchestration.svg": six_patrons_orchestration,

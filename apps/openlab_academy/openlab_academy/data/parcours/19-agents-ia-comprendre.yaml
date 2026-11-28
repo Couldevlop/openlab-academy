@@ -962,6 +962,8 @@ blocs:
             figures:
               - nom: plongements-geometrie.svg
                 legende: "Des mots proches par le sens, proches dans l'espace, et des relations qui ont une direction"
+              - nom: source-plongements-cbow-skipgram.png
+                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, celui dont descendent les vecteurs que vous indexerez en séance 9. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
           - titre: Attention et fenêtre de contexte, le coût caché
             texte: >-
               Deux coûts se cachent derrière le mot contexte, et on les confond souvent. Le premier est le
@@ -1013,6 +1015,8 @@ blocs:
                 legende: "La fenêtre de contexte est ce que le modèle peut relire d'un coup, pas ce qu'il sait"
               - nom: cout-du-contexte.svg
                 legende: "Six tours d'agent, et les jetons d'entrée cumulés : le total ne monte pas en ligne droite"
+              - nom: source-attention-causale.png
+                legende: "Le masque causal vu en détail : chaque jeton ne regarde que ceux qui le précèdent, ce qui explique qu'un modèle de génération ne puisse jamais relire la suite de votre phrase. Decoder self-attention with causal masking, detailed diagram, dvgodoy, CC BY 4.0"
           - titre: Dans le moteur, l'architecture d'un transformeur
             texte: >-
               L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement changé
@@ -1090,6 +1094,10 @@ blocs:
                 legende: "Du texte au vocabulaire, le même bloc empilé, et ce que l'attention résout"
               - nom: attention-qkv.svg
                 legende: "Requête, clé, valeur, le masque causal, et les pièces remplacées depuis 2017"
+              - nom: source-transformeur-complet.png
+                legende: "La même architecture, telle qu'elle est publiée et telle que vous la retrouverez dans la littérature : encodeur à gauche, décodeur à droite, et les blocs empilés de part et d'autre. Transformer, full architecture, dvgodoy, CC BY 4.0"
+              - nom: source-attention-multi-tetes.png
+                legende: "L'attention à plusieurs têtes en blocs : plusieurs regards sur la même phrase, concaténés puis projetés, ce qui est la seule nouveauté réelle de l'article de 2017. Multiheaded attention, block diagram, dvgodoy, CC BY 4.0"
           - titre: L'échantillonnage, ou comment on règle le hasard
             texte: >-
               La dernière couche donne des scores ; elle ne choisit pas. Le choix revient à
@@ -1867,6 +1875,8 @@ blocs:
             figures:
               - nom: techniques-prompting.svg
                 legende: Les techniques qui résistent à la mesure, et celles qui n'y résistent pas
+              - nom: source-chaine-de-pensee.png
+                legende: "La figure qui a fait entrer la chaîne de pensée dans la pratique : le même problème, avec et sans l'exemple qui montre le raisonnement, et la réponse qui bascule. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1, Wei et al., CC BY 4.0"
           - titre: Faire raisonner, c'est décomposer, pas demander plus fort
             texte: >-
               Demandez le résultat d'un enchaînement de calculs et vous obtiendrez un nombre plausible,
@@ -1912,6 +1922,8 @@ blocs:
             figures:
               - nom: chaine-de-prompts.svg
                 legende: "Quatre prompts nets, quatre validations, au lieu d'un prompt qui s'allonge"
+              - nom: source-arbre-de-pensees.png
+                legende: "Quatre façons de conduire un modèle vers une réponse, de la réponse directe à l'arbre exploré avec retour en arrière : votre chaîne de prompts est la deuxième, et la quatrième coûte cher. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0"
           - titre: Trois techniques pour fiabiliser un résultat
             texte: >-
               L'autocritique consiste à faire produire, puis à faire relire selon des critères explicites,
