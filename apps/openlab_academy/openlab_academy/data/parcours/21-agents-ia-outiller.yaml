@@ -3692,7 +3692,7 @@ capstone:
             - ["Index reconstructible en une commande", "15", "La commande aboutit sur une machine vierge, depuis les documents du dépôt"]
             - ["Relevé comparant la main et le cadre", "15", "Les mêmes questions des deux côtés, et l'écart chiffré"]
             - ["Jeu de questions et réponses attendues", "10", "Les attentes écrites avant l'indexation, pour ne pas écrire un corpus qui répond"]
-            - ["Chemin de l'agent réécrit avec un cadre", "10", "Le cadre reste derrière un adaptateur, le domaine ne l'importe jamais"]
+            - ["Chemin de l'agent réécrit avec un cadre", "10", "Au moins un chemin réécrit, et les mêmes questions passent des deux côtés"]
             - ["Note de choix chiffrée", "10", "Temps, jetons et lignes évitées, puis ce que le cadre cache"]
     - titre: "Résumé du projet final"
       texte: >-

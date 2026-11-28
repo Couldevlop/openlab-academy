@@ -370,6 +370,16 @@ def depuis_dict(d, source: str, reglages: Reglages = Reglages()) -> Parcours | A
         raise FormatInvalide(f"{source}: {e}") from e
 
 
+class _CleEnDouble(yaml.constructor.ConstructorError):
+    """Une clé déclarée deux fois, et rien d'autre.
+
+    Une classe à elle, parce que `ConstructorError` est aussi ce que PyYAML lève devant un tag
+    non sûr, `!!python/object/apply` en tête. Les attraper ensemble ferait passer une
+    désérialisation refusée pour une faute de frappe, et le message cesserait de nommer le
+    danger (OWASP A08). Les deux chemins restent donc distincts.
+    """
+
+
 class _SansDoublon(yaml.SafeLoader):
     """Le chargeur sûr, qui refuse en plus une clé déclarée deux fois dans le même bloc.
 
@@ -385,7 +395,7 @@ class _SansDoublon(yaml.SafeLoader):
         for cle_noeud, _ in noeud.value:
             cle = self.construct_object(cle_noeud, deep=deep)
             if cle in vues:
-                raise yaml.constructor.ConstructorError(
+                raise _CleEnDouble(
                     None, None,
                     f"la clé « {cle} » est déclarée deux fois dans le même bloc ; YAML ne "
                     f"garderait que la dernière", cle_noeud.start_mark)
@@ -398,7 +408,7 @@ def charger_dossier(dossier: pathlib.Path, reglages: Reglages = Reglages()) -> l
     for fichier in sorted(dossier.glob("*.yaml")):
         try:
             data = yaml.load(fichier.read_text(encoding="utf-8"), Loader=_SansDoublon)
-        except yaml.constructor.ConstructorError as e:
+        except _CleEnDouble as e:
             raise FormatInvalide(f"{fichier.name}: {e.problem}") from e
         except yaml.YAMLError as e:
             raise FormatInvalide(f"{fichier.name}: YAML invalide ou non sûr ({e.__class__.__name__})") from e

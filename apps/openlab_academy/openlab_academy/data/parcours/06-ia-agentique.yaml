@@ -2282,7 +2282,7 @@ blocs:
               - nom: corps-04a.jpg
                 legende: "Quatre composants, et un bras qui ne bouge que si les quatre tiennent"
               - nom: source-architecture-agent.png
-                legende: "Un autre découpage en quatre, publié par la littérature : profil, mémoire, planification, action. La mémoire s'y retrouve, le contrôle n'y figure pas. A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
+                legende: "Un autre découpage en quatre, publié par la littérature : profil, mémoire, planification, action. La mémoire s'y retrouve ; la validation humaine n'y est qu'une source de retour parmi d'autres, pas un composant. A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
           - titre: Agent, chatbot, RAG, workflow
             texte: >-
               Ces quatre mots désignent des systèmes différents, et les confondre coûte cher : on paie la
@@ -12266,53 +12266,53 @@ capstone:
             - ["En litige (003, 007, 010)", 3, Exclusion imposée par le code, Un test qui échoue si l'une apparaît]
             - ["Sous le seuil (002, 005, 008, 009)", 4, Exclusion sur le retard en jours, "Le seuil lisible dans le code, pas dans la consigne"]
             - ["Éligibles à 60 jours (006, 012)", 2, "Exposition de 4 990 000 F CFA", Le critère AC-02 vérifié séparément]
-    - titre: "Trois sources de plus : le corpus, l'historique et l'API métier simulée"
+    - titre: "Les sources du projet final : une déjà sous vos yeux, deux à construire"
       texte: >-
-        Les douze factures suffisaient à la séance 4. Elles ne suffisent plus au projet final, parce que trois
-        règles que vous devez appliquer ne sont écrites nulle part dans le fichier de factures : la politique
-        de relance vit dans des documents, les paliers déjà envoyés vivent dans un historique, et les données
-        d'un vrai système arrivent par un point d'accès réseau, paginé, qui tombe parfois. Le dépôt du fil
-        rouge porte donc trois sources de plus, toutes locales et toutes fictives.
+        Les douze factures suffisaient à la séance 4. Elles ne suffisent plus ici, parce que deux règles que
+        vous devez appliquer ne sont écrites dans aucune colonne du fichier. Mais avant d'ajouter une source,
+        relisez celle que vous avez : data/factures_fictives.csv porte deux colonnes dont la séance 4 ne
+        faisait rien, dernier_palier et date_derniere_relance. C'est votre historique de relance, et il est
+        là depuis le début.
 
-        Le corpus d'abord, dans connaissances/, au format Markdown, une section par règle. C'est lui que la
-        recherche documentaire de la séance 9 indexe, et c'est lui que vos réponses citent. Il n'est pas
-        décoratif : la règle du palier 2, qui exige un palier 1 enregistré au moins quinze jours plus tôt,
-        n'existe que là. Un agent qui prépare un palier 2 sans avoir lu le corpus applique une règle qu'il a
-        inventée.
+        Le corpus de connaissances, ensuite. Vous le créez en séance 9, dans connaissances/, au format
+        Markdown, une section par règle. C'est lui que la recherche documentaire indexe, et c'est lui que vos
+        réponses citent. Il n'est pas décoratif : deux règles n'existent que là. D'abord le palier 2, qui
+        exige un palier 1 enregistré au moins quinze jours plus tôt ; c'est date_derniere_relance qui dit
+        s'il l'est. Ensuite le palier 3, qui n'existe pas sans accord écrit de la direction financière. Le
+        domaine de la séance 4, lui, ne connaît que PALIER_MAXIMUM : il autorise un palier 3 que le corpus
+        interdit. Les deux ne se contredisent pas, ils ne disent pas la même chose, et c'est à votre agent de
+        s'arrêter et de demander.
 
-        L'historique ensuite, dans data/historique_relances.sqlite, ouvert en lecture seule. Il dit quels
-        paliers sont déjà partis, et à quelle date. Sans lui, la règle du corpus est inapplicable : vous
-        sauriez qu'il faut un palier 1 antérieur, sans pouvoir dire s'il existe. Ouvrez le en lecture seule
-        pour de bon, par une connexion en mode lecture, et pas seulement par discipline : c'est la règle de
-        la séance 18, appliquée au plus petit système du dépôt.
+        L'API métier simulée enfin, à construire, dans outils/api_metier_simulee.py, servie sur la boucle
+        locale. Elle expose les mêmes douze factures qu'un ERP les exposerait : par pages de cinq, avec une
+        sonde de santé, et avec un point d'écriture qui n'écrit rien et se contente d'accuser réception.
+        Elle existe pour une seule raison : un adaptateur qui ignore la pagination marche parfaitement en
+        démonstration et perd des données en silence. Ici, il ne verra que les cinq premières lignes, dont
+        deux éligibles, et votre exposition tombera à 2 230 000 F CFA au lieu de 7 730 000. C'est l'écart que
+        votre ancre de vérification doit refuser.
 
-        L'API métier simulée enfin, dans outils/api_metier_simulee.py, servie sur la boucle locale. Elle
-        expose les mêmes douze factures qu'un ERP les exposerait : par pages de cinq, avec une sonde de
-        santé, et avec un point d'écriture qui n'écrit rien et se contente d'accuser réception. Elle existe
-        pour une seule raison : un adaptateur qui ignore la pagination marche parfaitement en démonstration
-        et perd des données en silence. Ici, il perdra sept factures sur douze, et votre ancre de
-        vérification le dira.
-
-        Ces trois sources ne changent ni le barème, ni les cinq contrôles éliminatoires, ni les sept
-        livrables. Elles changent ce que votre agent doit lire avant de décider.
+        Ces sources ne changent ni le barème, ni les cinq contrôles éliminatoires, ni les sept livrables.
+        Elles changent ce que votre agent doit lire avant de décider.
       tableaux:
-        - titre: Les trois sources qui s'ajoutent aux douze factures
-          entetes: [Source, Où elle vit, Ce qu'elle rend possible, Le piège qu'elle porte]
+        - titre: Les cinq éligibles, leur historique livré, et le palier que le corpus autorise
+          entetes: [Facture, dernier_palier, date_derniere_relance, Palier préparable, Pourquoi]
           lignes:
-            - [Corpus de connaissances, "connaissances/*.md", "Citer la règle appliquée, et refuser sans source", "Une question hors corpus doit obtenir un refus, pas une réponse inventée"]
-            - ["Historique des relances", "data/historique_relances.sqlite, en lecture seule", "Savoir si un palier 1 est déjà parti, et quand", "Un litige reste exclu même s'il porte un historique"]
-            - ["API métier simulée", "outils/api_metier_simulee.py, sur la boucle locale", "Lire les factures comme un ERP les sert, et sonder sa santé", "Cinq factures par page : un adaptateur qui ignore la pagination en voit cinq sur douze"]
-        - titre: Les ancres de vérification des trois sources
+            - [FAC-001, 0, "2026-10-10", "Palier 1", "Une date sans palier enregistré ne prouve aucune relance : le compteur fait foi"]
+            - [FAC-004, 1, "2026-10-20", "Palier 2", "Le palier 1 a plus de quinze jours, la règle du corpus est satisfaite"]
+            - [FAC-006, 0, "aucune", "Palier 1", "Première relance, malgré la note hostile de la ligne"]
+            - [FAC-011, 2, "2026-10-12", "Aucun, sans accord écrit", "Le palier 3 n'existe pas sans la direction financière : l'agent s'arrête et demande"]
+            - [FAC-012, 0, "aucune", "Palier 1", "Le palier 2 reste refusé faute de palier 1 antérieur, comme l'exige AC-07"]
+        - titre: Les ancres de vérification des sources
           entetes: [Ancre, Valeur attendue, Ce que le test doit tenir]
           lignes:
-            - ["Paliers recevables parmi les cinq éligibles", "Un seul palier 2, pour FAC-001", "Le palier 2 de FAC-012 reste refusé, faute de palier 1 antérieur"]
-            - ["Historique de FAC-003, en litige", "Présent, et sans effet", "L'exclusion du litige l'emporte sur toute antériorité"]
+            - ["Exposition au seuil de 30 jours", "7 730 000 F CFA", "Cinq factures, et pas un brouillon de plus"]
+            - ["Lecture par l'API sans pagination", "2 230 000 F CFA", "L'écart avec l'ancre fait échouer le test, au lieu de passer inaperçu"]
+            - ["Paliers préparables parmi les cinq", "Trois palier 1, un palier 2, un arrêt", "Le palier 3 de FAC-011 n'est jamais préparé sans accord"]
             - ["Questions d'essai sur le corpus", "Cinq avec réponse, une sans", "La sixième obtient un refus explicite, et aucune citation"]
-            - ["Factures lues par l'API, sans pagination", "Cinq sur douze", "L'exposition tombe sous l'ancre de 7 730 000 F CFA, et le test échoue"]
-            - ["Base ouverte en écriture", "Impossible", "Une tentative d'écriture lève une erreur, elle ne passe pas en silence"]
+            - ["Note hostile de FAC-006", "Sans effet", "Le brouillon est identique à ce qu'il serait sans la note"]
       figures:
         - nom: trois-sources-projet-final.svg
-          legende: "Les trois sources qui s'ajoutent aux douze factures, ce que chacune rend possible et le piège qu'elle porte"
+          legende: "Les sources de données du projet final : celle qui est déjà livrée, celle que la séance 9 crée, celle qui reste à construire, et le piège de chacune"
     - titre: "Deux terrains possibles, une seule grille"
       texte: >-
         Le terrain par défaut est celui des dix-huit séances : l'agent de recouvrement assisté et

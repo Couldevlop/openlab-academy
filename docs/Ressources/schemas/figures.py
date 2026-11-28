@@ -2885,22 +2885,22 @@ def trois_adaptateurs_erp() -> Dessin:
 
 
 def trois_sources_projet_final() -> Dessin:
-    """Projet final : les trois sources qui s'ajoutent aux douze factures, et le piège de chacune."""
-    d = Dessin(940, 430, "Les trois sources qui s'ajoutent aux douze factures")
-    d.texte(470, 34, "Trois règles que vous devez appliquer ne sont écrites nulle part dans le "
-                     "fichier de factures.", taille=13.5, gras=True)
-    d.texte(470, 56, "Elles vivent dans des documents, dans un historique, et derrière un point "
-                     "d'accès réseau.", taille=12, couleur="encre2")
+    """Projet final : la source déjà livrée, celle que la séance 9 crée, celle qui reste à faire."""
+    d = Dessin(940, 430, "Les sources de données du projet final")
+    d.texte(470, 34, "Avant d'ajouter une source, relisez celle que vous avez déjà.",
+            taille=13.5, gras=True)
+    d.texte(470, 56, "Deux règles à appliquer ne sont écrites dans aucune colonne du fichier "
+                     "de factures.", taille=12, couleur="encre2")
     sources = [
-        ("Corpus de connaissances", "s1", "connaissances/*.md",
-         ["la politique de relance,", "une section par règle"],
-         "citer la règle appliquée,", "et refuser sans source"),
-        ("Historique des relances", "s3", "data/historique_relances.sqlite",
-         ["quels paliers sont partis,", "et à quelle date"],
-         "ouvert en lecture seule,", "par la connexion, pas par discipline"),
-        ("API métier simulée", "s2", "outils/api_metier_simulee.py",
-         ["les douze factures,", "servies par pages de cinq"],
-         "sonde de santé, et une écriture", "qui n'écrit rien"),
+        ("Les douze factures", "s3", "data/factures_fictives.csv",
+         ["dernier_palier et", "date_derniere_relance"], "déjà livrée,",
+         "depuis la séance 4"),
+        ("Le corpus", "s1", "connaissances/*.md",
+         ["la règle du palier 2,", "et celle du palier 3"], "créée en séance 9,",
+         "par vous"),
+        ("L'API métier simulée", "s2", "outils/api_metier_simulee.py",
+         ["les douze factures,", "servies par pages de cinq"], "à construire,",
+         "sur la boucle locale"),
     ]
     for i, (nom, teinte, fichier, corps, bas1, bas2) in enumerate(sources):
         x = 24 + i * 306
@@ -2911,17 +2911,17 @@ def trois_sources_projet_final() -> Dessin:
         d.texte(x + 141, 214, bas1, taille=11, couleur="encre2")
         d.texte(x + 141, 232, bas2, taille=11, couleur="encre2")
     pieges = [
-        "une question hors corpus obtient un refus,\npas une réponse inventée",
-        "un litige reste exclu, même s'il porte\nun historique de relance",
-        "un adaptateur qui ignore la pagination\nvoit cinq factures sur douze",
+        ("une date de relance sans palier", "enregistré ne prouve aucune relance"),
+        ("une question hors corpus obtient", "un refus, pas une réponse inventée"),
+        ("qui ignore la pagination ne voit", "que 2 230 000 F CFA sur 7 730 000"),
     ]
     for i, piege in enumerate(pieges):
         x = 24 + i * 306
         d.fleche(x + 141, 254, x + 141, 276, teinte="critique")
         d.boite(x, 280, 282, 76, teinte="critique", tirets=True)
         d.texte(x + 141, 302, "le piège", taille=10.5, gras=True, couleur="critique")
-        d.lignes_de_texte(x + 141, 322, piege.split("\n"), taille=11, interligne=17)
-    d.texte(470, 392, "Ces trois sources ne changent ni le barème, ni les cinq contrôles "
+        d.lignes_de_texte(x + 141, 322, list(piege), taille=11, interligne=17)
+    d.texte(470, 392, "Ces sources ne changent ni le barème, ni les cinq contrôles "
                       "éliminatoires, ni les sept livrables.", taille=12, gras=True)
     d.texte(470, 414, "Elles changent ce que votre agent doit lire avant de décider.",
             taille=11.5, couleur="encre2")

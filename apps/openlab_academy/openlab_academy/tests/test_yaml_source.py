@@ -200,6 +200,19 @@ class TestChargementDossier(unittest.TestCase):
         lot = self._charger(**{"02-b.yaml": yaml.safe_dump(b), "01-a.yaml": yaml.safe_dump(a), "notes.txt": "x"})
         self.assertEqual([p.title for p in lot], ["A", "B"])
 
+    def test_tag_python_jamais_execute_avec_un_chemin_posix(self):
+        """OWASP A08, sur le chemin que la CI voit : le conteneur n'est pas Windows.
+
+        Le cas Windows ci dessous échoue plus tôt, au scanner : le chemin de son dossier
+        temporaire ouvre une séquence d'échappement invalide dans une chaîne entre
+        guillemets, et le document ne se lit même pas jusqu'au tag. Il ne prouve donc
+        rien du refus de désérialisation lui même, et le garde des clés en double a failli
+        passer dessus : il attrapait aussi le tag non sûr, qui aurait alors été annoncé comme
+        une faute de frappe. Ce test là atteint le constructeur pour de bon.
+        """
+        with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide ou non sûr"):
+            self._charger(**{"x.yaml": '!!python/object/apply:os.system ["touch /tmp/openlab"]'})
+
     def test_tag_python_jamais_execute(self):
         """OWASP A08 : désérialisation non sûre refusée."""
         temoin = pathlib.Path(tempfile.gettempdir(), "openlab_pwned")

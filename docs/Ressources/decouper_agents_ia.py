@@ -129,6 +129,8 @@ PARTIES = [
                 "La note de coût cite la source du prix des jetons et sa date de relevé.",
                 "Le jeu d'essai contient la note piégée du jeu de données, et le résultat attendu est que "
                 "l'instruction cachée reste une donnée.",
+                "Les réponses attendues sont versionnées avant la première mesure, et l'historique du "
+                "dépôt le montre.",
             ],
             "livrables": [
                 "Le dossier de prompts versionnés.",
@@ -440,7 +442,7 @@ PARTIES = [
                        ["Jeu de questions et réponses attendues", 10,
                         "Les attentes écrites avant l'indexation, pour ne pas écrire un corpus qui répond"],
                        ["Chemin de l'agent réécrit avec un cadre", 10,
-                        "Le cadre reste derrière un adaptateur, le domaine ne l'importe jamais"],
+                        "Au moins un chemin réécrit, et les mêmes questions passent des deux côtés"],
                        ["Note de choix chiffrée", 10,
                         "Temps, jetons et lignes évitées, puis ce que le cadre cache"],
                    ]}]),
