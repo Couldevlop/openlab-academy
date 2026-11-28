@@ -2,7 +2,7 @@
 parcours, passage au parcours de lancement et sa cohorte."""
 import frappe
 
-from openlab_academy.domain.reglages import TITRE_LANCEMENT
+from openlab_academy.domain.reglages import TITRE_LANCEMENT, TITRES_LANCEMENT
 from openlab_academy.entrypoints import cohorte, lancement, seed
 from openlab_academy.infrastructure import depot_filieres_frappe
 from openlab_academy.infrastructure import comptes_frappe
@@ -108,8 +108,11 @@ def preparer_lancement(commit: bool = True) -> None:
     if doc.lancement_initialise:
         return
     doc.update({"parcours_pilote": TITRE_LANCEMENT, "phase_lancement": 1, "lancement_initialise": 1})
-    cours = frappe.db.get_value("LMS Course", {"title": TITRE_LANCEMENT})
-    doc.set("parcours_lancement", [{"cours": cours}] if cours else [])
+    # Les quatre parties de la filière, et non le seul pilote : la phase de lancement cache tout ce
+    # qu'elle n'énumère pas, et un apprenant qui finit la partie I doit voir la suivante.
+    noms = [n for n in (frappe.db.get_value("LMS Course", {"title": t}) for t in TITRES_LANCEMENT)
+            if n]
+    doc.set("parcours_lancement", [{"cours": n} for n in noms])
     doc.save(ignore_permissions=True)
     cohorte.ouvrir_pilote(commit=commit)
 

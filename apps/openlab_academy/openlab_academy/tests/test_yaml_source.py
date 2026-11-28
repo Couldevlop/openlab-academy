@@ -267,8 +267,11 @@ class TestChargementDossier(unittest.TestCase):
         lot = charger_dossier(PARCOURS_DIR)
         self.assertTrue(lot)
         complets = [p for p in lot if isinstance(p, Parcours)]
-        # neuf parcours entiers, plus les quatre parties du parcours Agents IA
-        self.assertEqual(len(complets), 13)
+        # neuf parcours entiers, plus les quatre parties du parcours Agents IA. Le parcours
+        # d'un bloc dont ces quatre parties sont tirées n'est plus là : il vit dans `sources/`,
+        # que ce `glob` ne descend pas, pour que le catalogue ne porte pas deux fois la même
+        # matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
+        self.assertEqual(len(complets), 12)
         for p in complets:
             # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
             # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,

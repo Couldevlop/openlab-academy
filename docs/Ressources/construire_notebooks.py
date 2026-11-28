@@ -34,7 +34,7 @@ from cellules import AMORCE, SEANCES  # noqa: E402
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 APPLICATION = RACINE / "apps/openlab_academy/openlab_academy"
-PARCOURS = APPLICATION / "data/parcours/06-ia-agentique.yaml"
+PARCOURS = APPLICATION / "data/parcours/sources/06-ia-agentique.yaml"
 SOCLE = APPLICATION / "data/ressources/socle-ia-agentique-v0.3.0.zip"
 DESTINATION = APPLICATION / "data/ressources"
 PREFIXE_SOCLE = "openlab-academy-agentic-starter"

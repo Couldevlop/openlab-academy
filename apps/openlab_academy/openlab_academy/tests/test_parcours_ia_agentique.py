@@ -2,10 +2,13 @@
 import unittest
 
 from openlab_academy.domain.parcours import Parcours
-from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
 
-TITRE = TITRE_LANCEMENT
+# Le parcours d'un bloc n'est plus semé : il vit dans `sources/`, d'où les quatre parties de la
+# filière sont produites. Ses séances restent la référence, et ce fichier les garde ; mais le
+# catalogue ne porte plus qu'une entrée pour cette matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
+SOURCES_DIR = PARCOURS_DIR / "sources"
+TITRE = "IA agentique : comprendre, concevoir et maîtriser les agents IA"
 RESUME = "Résumé de la séance"
 ASTUCES = "Astuces pour retenir cette séance"
 RESUME_PROJET = "Résumé du projet final"
@@ -80,7 +83,7 @@ def _textes(p: Parcours):
 class TestParcoursIaAgentique(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.trouves = [p for p in charger_dossier(PARCOURS_DIR) if p.title == TITRE]
+        cls.trouves = [p for p in charger_dossier(SOURCES_DIR) if p.title == TITRE]
 
     def setUp(self):
         self.assertEqual(len(self.trouves), 1)

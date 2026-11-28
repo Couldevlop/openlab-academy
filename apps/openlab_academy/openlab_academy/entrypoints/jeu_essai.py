@@ -35,7 +35,7 @@ MARQUE = "ESSAI-"
 # diffèrent d'un banc à l'autre. Les noms ci-dessous ne sont que des préférences ; `_decor()` retombe sur
 # le premier enregistrement qui convient, et refuse clairement si le banc n'a pas encore été ensemencé.
 EXERCICE_PREFERE = "ASG-27985"
-COURS_MOOC = "ia-agentique-comprendre-concevoir-et-ma-triser-les-agents-ia"  # gratuit : aucun paiement
+COURS_MOOC = "agents-ia-i-comprendre-et-piloter-un-mod-le-de-langage"  # gratuit : aucun paiement
 COURS_PAYANT = "d-veloppeur-python"  # porte un tarif
 TYPE_EXERCICE = "mise_en_situation"
 

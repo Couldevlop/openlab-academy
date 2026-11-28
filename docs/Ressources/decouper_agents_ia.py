@@ -4,16 +4,20 @@
 Les en-têtes et les trois jalons sont écrits ici ; les séances sont recopiées telles quelles, ligne
 par ligne, depuis le fichier livré. Relancer le script réécrit les quatre fichiers à l'identique.
 
-Tant que 06-ia-agentique.yaml reste livré, les mêmes dix-huit séances existent en deux exemplaires
-dans le dépôt. Le fichier d'un bloc reste la source : une séance corrigée là se reporte en relançant
-ce script, et `tests/test_filiere_agents_ia.py` refuse le découpage dès que les deux copies diffèrent.
+Le fichier d'un bloc vit désormais dans `data/parcours/sources/`, que le semis ne lit pas : il est la
+source du découpage, et non un parcours du catalogue. Il l'a d'abord été des deux, et le catalogue a
+porté deux entrées pour la même matière, « IA agentique » à côté de « Parcours Agents IA ».
+
+Les mêmes dix-huit séances existent toujours en deux exemplaires dans le dépôt, et c'est voulu : une
+séance se corrige dans la source, puis on relance ce script, et `tests/test_filiere_agents_ia.py`
+refuse le découpage dès que les deux copies diffèrent.
 """
 import io
 import pathlib
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 PARCOURS = RACINE / "apps" / "openlab_academy" / "openlab_academy" / "data" / "parcours"
-SOURCE = PARCOURS / "06-ia-agentique.yaml"
+SOURCE = PARCOURS / "sources" / "06-ia-agentique.yaml"
 
 
 def _bornes(lignes):

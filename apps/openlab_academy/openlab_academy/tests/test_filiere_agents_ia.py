@@ -13,7 +13,6 @@ import unittest
 
 from openlab_academy.domain.parcours import Bloc, Module, Parcours, valider_video
 from openlab_academy.tests.fabriques import parcours as fabriquer, projet, question
-from openlab_academy.domain.reglages import TITRE_LANCEMENT
 from openlab_academy.infrastructure.filiere_source import FILIERES_DIR, charger_filieres
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
 
@@ -21,6 +20,7 @@ CLE = "agents-ia"
 RESUME_PROJET = "Résumé du projet final"
 ASTUCES_PROJET = "Astuces pour réussir le projet final"
 PROJET_FINAL = "Projet final et revue technique"
+TITRE_BLOC = "IA agentique : comprendre, concevoir et maîtriser les agents IA"
 
 # clé de fichier -> (titre affiché, séances, titre du jalon ou du projet final)
 DECOUPAGE = (
@@ -35,8 +35,64 @@ DECOUPAGE = (
 )
 
 
+SOURCES_DIR = PARCOURS_DIR / "sources"
+SOURCE_BLOC = SOURCES_DIR / "06-ia-agentique.yaml"
+
+
 def _par_cle() -> dict:
     return {f.stem: p for f, p in zip(sorted(PARCOURS_DIR.glob("*.yaml")), charger_dossier(PARCOURS_DIR))}
+
+
+def _bloc():
+    """Le parcours d'un bloc, chargé depuis `sources/`, qui n'est pas semé."""
+    (parcours,) = charger_dossier(SOURCES_DIR)
+    return parcours
+
+
+class TestLeBlocNEstPlusUnParcoursDuCatalogue(unittest.TestCase):
+    """Le même contenu ne peut pas s'offrir deux fois dans le catalogue.
+
+    La consigne était de **réorganiser l'existant** en sous-parcours. Le découpage a bien été fait à
+    partir de `06-ia-agentique.yaml`, mais ce fichier est resté dans le dossier semé : le catalogue
+    a donc porté, côte à côte, « IA agentique » (19 leçons) et « Parcours Agents IA » (22 séances en
+    quatre parties), pour la même matière. Deux cartes voisines, presque le même nom : on s'y trompe,
+    et l'auteur du découpage s'y est trompé le premier.
+
+    Le fichier d'un bloc redevient donc ce qu'il est : la **source** d'où les quatre parties sont
+    produites, rangée dans `sources/`, que `charger_dossier` ne voit pas puisque son `glob` ne
+    descend pas. La comparaison séance par séance continue de le lire, donc les quatre parties
+    restent fidèles ; mais plus personne ne peut s'y inscrire.
+    """
+
+    def test_le_dossier_seme_ne_porte_plus_le_parcours_d_un_bloc(self):
+        titres = [p.title for p in charger_dossier(PARCOURS_DIR)]
+        self.assertNotIn(TITRE_BLOC, titres)
+
+    def test_la_source_existe_toujours_et_se_charge(self):
+        self.assertTrue(SOURCE_BLOC.exists(), "la source du découpage a disparu")
+        self.assertEqual(_bloc().title, TITRE_BLOC)
+
+    def test_le_lancement_expose_les_quatre_parties_et_non_le_bloc(self):
+        """La phase de lancement ne peut plus montrer un parcours que le semis ne publie pas.
+
+        Elle ne laissait voir que « IA agentique », d'un seul bloc. Ce parcours parti du catalogue,
+        elle aurait caché toute la filière : le pilote est donc la première partie, et les quatre
+        parties sont exposées ensemble, sans quoi un apprenant verrait la partie I et rien après.
+        """
+        from openlab_academy.domain.reglages import TITRE_LANCEMENT, TITRES_LANCEMENT
+
+        semes = {p.title for p in charger_dossier(PARCOURS_DIR)}
+        self.assertEqual(list(TITRES_LANCEMENT), [titre for _, titre, *_ in DECOUPAGE])
+        self.assertIn(TITRE_LANCEMENT, semes)
+        self.assertEqual(TITRE_LANCEMENT, TITRES_LANCEMENT[0])
+        for titre in TITRES_LANCEMENT:
+            with self.subTest(titre):
+                self.assertIn(titre, semes)
+
+    def test_le_catalogue_ne_porte_qu_une_entree_pour_cette_matiere(self):
+        """Aucun parcours semé ne reprend le titre du bloc, même partiellement."""
+        semes = [p.title for p in charger_dossier(PARCOURS_DIR)]
+        self.assertEqual([t for t in semes if t.startswith("IA agentique")], [])
 
 
 class TestDecoupage(unittest.TestCase):
@@ -44,7 +100,7 @@ class TestDecoupage(unittest.TestCase):
     def setUpClass(cls):
         cls.livres = _par_cle()
         cls.parties = [cls.livres[cle] for cle, *_ in DECOUPAGE]
-        (cls.bloc,) = [p for p in cls.livres.values() if p.title == TITRE_LANCEMENT]
+        cls.bloc = _bloc()
 
     def seances(self, parcours: Parcours):
         return [(m.num, m.title) for b in parcours.blocs for m in b.modules]
