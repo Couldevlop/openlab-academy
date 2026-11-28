@@ -91,10 +91,19 @@ class TestParcoursIaAgentique(unittest.TestCase):
         modules = [(m.num, m.title) for b in self.p.blocs for m in b.modules]
         self.assertEqual(modules, MODULES)
 
+    def test_seuil_du_quiz(self):
+        """Maquette « Agents IA Engineering » : six questions, et cinq bonnes réponses exigées.
+
+        `score_min` vaut 100 par défaut dans la plateforme : sans la valeur posée sur la fiche, le
+        LMS continuerait d'exiger les six, et le seuil de la maquette ne s'appliquerait pas."""
+        self.assertEqual(self.p.questions_par_quiz, 6)
+        self.assertEqual(self.p.score_min, 83)
+        self.assertEqual(self.p.tentatives_max, 3)
+
     def test_exercices_et_fil_rouge(self):
         for m in (m for b in self.p.blocs for m in b.modules):
             with self.subTest(m.num):
-                self.assertEqual(len(m.quiz), 5)
+                self.assertEqual(len(m.quiz), 6)
                 self.assertTrue(m.mise_en_situation.strip())
                 # le livrable porte le numéro de la séance : les séances se lisent dans l'ordre du dépôt
                 self.assertTrue(m.livrable.startswith(f"Étape {int(m.num)} :"), m.livrable)

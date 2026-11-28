@@ -223,8 +223,12 @@ production réelle, qui est la dernière marche du système d'information.
 
 Travaux de cadrage, avant le premier module :
 
-1. Porter les 18 séances livrées de cinq à six questions de quiz, puis poser sur le parcours
-   `questions_par_quiz: 6` et `score_min: 83`. Sans le second, le LMS continue d'exiger 100 %.
+1. ~~Porter les 18 séances livrées de cinq à six questions de quiz, puis poser sur le parcours
+   `questions_par_quiz: 6` et `score_min: 83`.~~ **Fait le 28 novembre 2026.** La sixième question
+   est une mise en situation professionnelle à choix argumenté, tirée de la mise en situation de la
+   séance, et placée en dernier. `tentatives_max: 3` est posé explicitement sur la fiche, pour que
+   la valeur ne dépende plus du réglage du site. Les quatre copies sont régénérées, et
+   `decouper_agents_ia.py` calcule désormais ses bornes au lieu de les porter en dur.
 2. Écrire les quatre grilles de jalon pondérées, d'après les poids de la maquette.
 3. Construire l'entreprise fictive du projet final : corpus documentaire, base de données, API métier
    simulée, le tout en francs CFA et sans aucune donnée personnelle.

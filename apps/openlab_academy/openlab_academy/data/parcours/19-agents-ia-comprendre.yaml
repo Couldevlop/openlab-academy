@@ -50,6 +50,11 @@ mise_en_avant: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
+  # Maquette « Agents IA Engineering » : six questions, cinq bonnes réponses exigées. Sans score_min,
+  # la plateforme en demande 100 %, et le seuil de la maquette ne s'appliquerait pas.
+  questions_par_quiz: 6
+  score_min: 83
+  tentatives_max: 3
 blocs:
   - title: "Programme de la partie, et son jalon de projet"
     modules:
@@ -579,6 +584,10 @@ blocs:
             options: ["Le format d'entraînement des modèles", "La découverte et l'appel des outils par un agent", "La tarification des fournisseurs", "La structure des bases vectorielles"]
             bonnes: [2]
             explication: "MCP joue pour les outils le rôle d'un pilote standard : l'agent découvre les outils et leurs schémas au lieu de les coder en dur."
+          - question: "Un responsable vous oppose que les agents ont déjà été essayés en 2023, qu'ils tournaient en rond et coûtaient cher. Quelle réponse s'appuie sur l'histoire plutôt que sur une promesse ?"
+            options: ["La boucle est la même qu'en 2023 ; ce qui change, c'est que le plafond d'étapes et le budget de jetons sont écrits dans le code", "Les modèles de 2026 ne tournent plus en rond", "Le problème venait du matériel, devenu beaucoup plus rapide depuis", "Les agents de 2023 n'utilisaient pas encore de réseau de neurones"]
+            bonnes: [1]
+            explication: "Rien n'empêche un agent de 2026 de tourner en rond : c'est la borne écrite qui l'arrête. L'histoire montre que la promesse « cette fois c'est différent » revient à chaque cycle, alors qu'une borne, elle, se vérifie."
       - num: "02"
         title: Les modèles de langage, de l'intérieur
         contenu: >-
@@ -1567,6 +1576,10 @@ blocs:
             options: ["Son rang dans un classement public", "Le nombre de ses paramètres", "Sa réussite sur votre propre jeu de cas, avec le coût et le nombre d'étapes", "La taille maximale de sa fenêtre de contexte"]
             bonnes: [3]
             explication: "Les classements mesurent d'autres tâches et finissent par fuiter dans les corpus ; vingt cas de votre domaine tranchent mieux."
+          - question: "Votre direction exige qu'aucune donnée de facturation ne quitte l'entreprise, avec un budget matériel modeste. Qu'acceptez vous de perdre en choisissant un modèle ouvert exécuté sur place ?"
+            options: ["Du suivi d'instructions et de la tenue sur les tâches longues, que l'on compense par des consignes plus courtes et plus de contrôle humain", "La possibilité d'appeler des outils, qu'un modèle ouvert ne sait pas faire", "Le contrôle sur les données, qui passe à l'hébergeur du modèle", "Rien : un modèle ouvert de taille modeste égale un modèle propriétaire"]
+            bonnes: [1]
+            explication: "Un modèle ouvert de taille modeste appelle des outils et garde les données sur place. Ce qu'il perd se mesure : le suivi d'instructions et la tenue sur les tâches longues. Cela se compense par des consignes plus courtes et un contrôle humain plus présent."
       - num: "03"
         title: Le prompting, pratiques qui tiennent à la mesure
         contenu: >-
@@ -2172,6 +2185,10 @@ blocs:
             options: ["Montrer un exemple complet du format attendu", "Écrire « tu es un expert mondial » en tête du prompt", "Découper une tâche complexe en plusieurs appels", "Ajouter un cas limite parmi les exemples"]
             bonnes: [2]
             explication: "Les formules d'autorité relèvent du folklore ; ce qui agit est l'objectif vérifiable, le format montré et les exemples bien choisis."
+          - question: "Un collègue vous montre un prompt de trois pages, quatorze interdictions accumulées après autant d'incidents, et se plaint que l'agent en oublie. Par quoi commencez vous ?"
+            options: ["Déplacer dans le code les règles qu'un programme sait vérifier, puis prouver sur le jeu d'essai que la version courte fait aussi bien", "Ajouter en majuscules « RESPECTE TOUTES LES RÈGLES » en tête du prompt", "Passer à un modèle à fenêtre plus longue pour que tout y tienne", "Répéter les quatorze interdictions à la fin du prompt"]
+            bonnes: [1]
+            explication: "Une règle qu'un programme sait vérifier n'a rien à faire dans une consigne : elle s'y dilue à mesure que le texte enfle. Et la version courte ne se défend pas par l'intuition, mais par la comparaison chiffrée sur le jeu d'essai."
 
 capstone:
   titre: "Jalon I : le registre de prompts et le plafond de coût"

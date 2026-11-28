@@ -15,13 +15,31 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 PARCOURS = RACINE / "apps" / "openlab_academy" / "openlab_academy" / "data" / "parcours"
 SOURCE = PARCOURS / "06-ia-agentique.yaml"
 
-# bornes relevées dans le fichier livré (1-based, inclusives)
-SEANCES = {"01": (57, 582), "02": (583, 1570), "03": (1571, 2175), "04": (2176, 2873),
-           "05": (2874, 3607), "06": (3608, 4239), "07": (4240, 4989), "08": (4990, 5577),
-           "09": (5578, 6261), "10": (6262, 6877), "11": (6878, 7386), "12": (7387, 7930),
-           "13": (7931, 8500), "14": (8501, 9097), "15": (9098, 9973), "16": (9974, 10495),
-           "17": (10496, 11030), "18": (11031, 11959)}
-CAPSTONE = (11961, 12643)
+
+def _bornes(lignes):
+    """Bornes de chaque séance et du capstone, relevées dans le fichier livré, jamais écrites ici.
+
+    Une borne codée en dur se périme à la première ligne ajoutée au bloc, et le découpage recopie
+    alors une séance tronquée sans que rien ne le dise. `test_filiere_agents_ia` finit par le
+    rattraper, mais beaucoup plus tard. Les bornes se calculent donc à chaque passage.
+    """
+    marque = '      - num: "'
+    debuts = [(l.split('"')[1], i + 1) for i, l in enumerate(lignes) if l.startswith(marque)]
+    capstone = next(i + 1 for i, l in enumerate(lignes) if l.startswith("capstone:"))
+
+    def derniere_ligne_pleine(avant):
+        j = avant - 1
+        while not lignes[j - 1].strip():
+            j -= 1
+        return j
+
+    suivants = [d for _, d in debuts[1:]] + [capstone]
+    seances = {num: (depart, derniere_ligne_pleine(suivant))
+               for (num, depart), suivant in zip(debuts, suivants)}
+    attendu = ["%02d" % n for n in range(1, 19)]
+    assert sorted(seances) == attendu, sorted(seances)
+    return seances, (capstone, derniere_ligne_pleine(len(lignes) + 1))
+
 
 COMMUN = """\
   <p><b>Méthode :</b> tout le code est écrit dans le cours, fichier par fichier, avec les tests qui vont avec.
@@ -425,6 +443,11 @@ mise_en_avant: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
+  # Maquette « Agents IA Engineering » : six questions, cinq bonnes réponses exigées. Sans score_min,
+  # la plateforme en demande 100 %, et le seuil de la maquette ne s'appliquerait pas.
+  questions_par_quiz: 6
+  score_min: 83
+  tentatives_max: 3
 blocs:
   - title: "{bloc}"
     modules:
@@ -447,14 +470,15 @@ def _capstone(c):
 
 def main():
     lignes = io.open(SOURCE, encoding="utf-8", newline="").read().replace("\r\n", "\n").split("\n")
-    capstone_livre = "\n".join(lignes[CAPSTONE[0] - 1:CAPSTONE[1]]).rstrip("\n") + "\n"
+    seances, capstone = _bornes(lignes)
+    capstone_livre = "\n".join(lignes[capstone[0] - 1:capstone[1]]).rstrip("\n") + "\n"
 
     for rang, partie in enumerate(PARTIES, start=1):
         texte = ENTETE.format(rang=rang, title=partie["title"], short=partie["short"].rstrip("\n"),
                               description=partie["description"].rstrip("\n"), tags=partie["tags"],
                               couverture=partie["couverture"], bloc=partie["bloc"])
         for num in partie["seances"]:
-            debut, fin = SEANCES[num]
+            debut, fin = seances[num]
             texte += "\n".join(lignes[debut - 1:fin]) + "\n"
         texte += "\n"
         texte += capstone_livre if partie["capstone"] is None else _capstone(partie["capstone"])

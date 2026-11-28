@@ -79,6 +79,8 @@ class TestDecoupage(unittest.TestCase):
             with self.subTest(cle):
                 self.assertEqual((partie.gratuit, partie.acces_limite_a_la_cohorte), (True, True))
                 self.assertEqual(partie.heures_par_module, 3)
+                # le seuil de la maquette suit les séances dans chaque partie, qui se certifie seule
+                self.assertEqual((partie.questions_par_quiz, partie.score_min), (6, 83))
                 self.assertEqual(partie.portfolio, ())
                 self.assertFalse(partie.mise_en_avant, "la carte mise en avant est celle de la filière")
                 self.assertEqual(partie.domaine, "ia")
@@ -87,7 +89,7 @@ class TestDecoupage(unittest.TestCase):
         for partie, (cle, *_) in zip(self.parties, DECOUPAGE):
             for m in (m for b in partie.blocs for m in b.modules):
                 with self.subTest(cle=cle, seance=m.num):
-                    self.assertEqual(len(m.quiz), 5)
+                    self.assertEqual(len(m.quiz), 6)
                     self.assertTrue(m.mise_en_situation.strip())
                     self.assertTrue(m.livrable.startswith(f"Étape {int(m.num)} :"), m.livrable)
 

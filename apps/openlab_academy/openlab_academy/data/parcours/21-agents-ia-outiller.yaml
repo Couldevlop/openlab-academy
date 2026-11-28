@@ -51,6 +51,11 @@ mise_en_avant: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
+  # Maquette « Agents IA Engineering » : six questions, cinq bonnes réponses exigées. Sans score_min,
+  # la plateforme en demande 100 %, et le seuil de la maquette ne s'appliquerait pas.
+  questions_par_quiz: 6
+  score_min: 83
+  tentatives_max: 3
 blocs:
   - title: "Programme de la partie, et son jalon de projet"
     modules:
@@ -738,6 +743,10 @@ blocs:
             options: ["Répondre avec le passage le moins mauvais", "Dire qu'il ne sait pas, sans inventer de règle", "Augmenter k jusqu'à trouver quelque chose", "Relancer la recherche avec une température plus haute"]
             bonnes: [2]
             explication: "Une règle inventée en recouvrement coûte plus cher qu'un refus honnête, et la trace doit garder ce refus."
+          - question: "Un commercial affirme que l'agent a refusé une relance légitime en citant une règle supprimée depuis la dernière mise à jour des procédures. Que mettez vous en place pour que cela ne se reproduise pas ?"
+            options: ["Une réindexation déclenchée par la modification des documents, et la date d'indexation affichée dans la citation", "Un modèle plus récent, mieux à jour sur les procédures du métier", "Une instruction dans le prompt demandant de n'utiliser que les règles en vigueur", "La suppression des citations, qui induisent l'utilisateur en erreur"]
+            bonnes: [1]
+            explication: "L'agent a lu ce que l'index contenait : il n'a pas inventé, il a cité un passage périmé. Le défaut est dans la fraîcheur de l'index, et la citation datée est ce qui permet de le constater en une seconde."
       - num: "10"
         title: Les chaînes LangChain, et la recherche documentaire refaite avec le cadre
         contenu: >-
@@ -1354,6 +1363,10 @@ blocs:
             options: ["Quand le corpus dépasse mille documents", "Quand le traitement doit décider de l'étape suivante, s'interrompre pour une validation et reprendre après une coupure", "Quand la question est longue", "Quand le modèle est local"]
             bonnes: [2]
             explication: "Un enchaînement connu d'avance se compose ; une boucle avec reprise et pause humaine demande un graphe d'états."
+          - question: "Votre responsable technique demande de réécrire tout le projet en LangChain, « puisque c'est le standard ». Que refusez vous de confier au cadre ?"
+            options: ["La porte unique d'appel des outils, parce que c'est là que vivent la liste blanche et la validation des arguments", "Le chargement et le découpage des documents, trop spécifiques au métier", "La fusion des deux recherches, que le cadre implémente mal", "Rien : un cadre qui s'impose se prend en entier, sous peine d'incohérence"]
+            bonnes: [1]
+            explication: "Les chargeurs, les découpeurs et la fusion sont exactement ce qu'un cadre fait bien, et les reprendre fait gagner du temps. Ce qui ne se délègue pas, c'est le point par lequel passe chaque action : il est la seule garantie que l'agent ne peut pas faire plus que prévu."
       - num: "11"
         title: Le même orchestrateur avec LangGraph
         contenu: >-
@@ -1863,6 +1876,10 @@ blocs:
             options: ["Pour enchaîner trois appels dans un ordre connu d'avance", "Quand vous avez besoin de persistance, de reprise et de pause humaine que vous auriez écrites de toute façon", "Pour impressionner en revue d'architecture", "Quand le prompt dépasse deux pages"]
             bonnes: [2]
             explication: "Un ordre connu d'avance demande un workflow ; le cadre se paie quand il fournit l'état, la reprise et l'observabilité."
+          - question: "Votre équipe veut adopter le cadre partout, y compris pour un traitement de nuit qui enchaîne trois appels dans un ordre connu d'avance. Que défendez vous ?"
+            options: ["Garder le code simple, parce que le graphe n'apporte ici ni branche ni reprise et ajoute une dépendance à suivre", "Adopter le cadre partout, pour l'homogénéité du dépôt", "Adopter le cadre, parce que son point de sauvegarde accélère le traitement", "Réécrire le traitement en agent, pour qu'il choisisse l'ordre lui même"]
+            bonnes: [1]
+            explication: "Le graphe se paie en dépendance, en temps de démarrage et en indirection. Il se rembourse par les branches conditionnelles, la reprise et la pause de validation. Trois appels dans un ordre connu n'en demandent aucune."
       - num: "12"
         title: CrewAI, PydanticAI et GenAI, puis le comparatif
         contenu: >-
@@ -2407,6 +2424,10 @@ blocs:
             options: ["Sur sa popularité et son nombre d'étoiles", "Sur ce qu'il vous économise réellement, mesuré sur vos propres critères, et sur votre capacité à le déboguer dans six mois", "Sur le nombre de ses fonctionnalités", "Sur l'avis d'un concurrent"]
             bonnes: [2]
             explication: "Un cadre se paie quand il fournit la persistance, la reprise ou les garanties que vous auriez écrites de toute façon."
+          - question: "Vos mesures montrent que votre boucle écrite à la main consomme moins et passe les douze critères, tandis que le cadre imposé par la direction apporte une reprise dont le projet n'a pas besoin aujourd'hui. Comment répondez vous ?"
+            options: ["En reconnaissant ce que le cadre apporte réellement, en disant qu'il ne sert pas aujourd'hui, et en fixant à l'avance ce qui ferait changer d'avis", "En envoyant le tableau de mesures, qui tranche seul la question", "En acceptant le cadre, puisque la décision appartient à la direction", "En réécrivant tout le projet dans le cadre pour comparer sur pièces"]
+            bonnes: [1]
+            explication: "Un tableau ne décide pas : il informe une décision qui porte aussi sur ce qui arrivera. La réponse honnête nomme l'apport réel du cadre, situe le besoin dans le temps, et pose le critère chiffré qui rouvrirait le choix."
       - num: "13"
         title: MCP et interopérabilité
         cours:
@@ -2977,6 +2998,10 @@ blocs:
             options: ["MCP relie un agent à ses outils et données, A2A fait collaborer des agents entre eux", "A2A remplace MCP depuis sa publication", "MCP sert aux agents distants, A2A aux outils locaux", "Ce sont deux noms du même protocole"]
             bonnes: [1]
             explication: "Un agent peut utiliser MCP pour ses outils et A2A pour déléguer une tâche à un autre agent, éventuellement d'un autre éditeur."
+          - question: "Un collègue propose d'installer un serveur MCP trouvé sur internet, qui donnerait à votre agent l'accès au système de fichiers complet et à la messagerie. Quel est le risque principal ?"
+            options: ["C'est du code tiers qui s'exécute chez vous, et le texte qu'il renvoie, descriptions d'outils comprises, entre dans le contexte du modèle", "Le protocole MCP n'est pas chiffré en transport local", "Le serveur ralentira l'agent, qui doit découvrir ses outils à chaque démarrage", "Les outils exposés ne seront pas validés par un modèle de données"]
+            bonnes: [1]
+            explication: "Le risque n'est pas de performance mais de périmètre et de confiance : le serveur étend d'un coup ce que l'agent peut atteindre, et tout ce qu'il renvoie arrive dans le contexte comme une donnée que le modèle lit."
       - num: "14"
         title: Architectures multi-agents et A2A
         cours:
@@ -3574,6 +3599,10 @@ blocs:
             options: ["copier le modèle d'un agent dans un autre", "dupliquer la même tâche sur deux agents", "passer la main à un autre agent avec le contexte nécessaire pour poursuivre", "arrêter l'exécution et prévenir l'utilisateur"]
             bonnes: [3]
             explication: "L'agent qui reçoit la main poursuit la conversation ou la tâche dans son domaine de compétence."
+          - question: "Une équipe a monté huit agents pour traiter les relances : le traitement coûte cinq fois plus cher et répond plus tard qu'avec un agent unique. Sur quoi fondez vous la configuration que vous gardez ?"
+            options: ["Sur la mesure comparée de la qualité, du coût et de la latence, l'agent unique servant de référence à battre", "Sur le nombre de rôles métier identifiés par le service comptable", "Sur la recommandation du cadre d'orchestration retenu", "Sur la règle d'un agent par outil"]
+            bonnes: [1]
+            explication: "Le découpage se justifie par une mesure, pas par un organigramme : chaque agent ajouté coûte un passage de contexte et de la latence. L'agent unique reste la référence qu'il faut battre."
 
 capstone:
   titre: "Jalon III : la recherche citée et le choix de cadre"

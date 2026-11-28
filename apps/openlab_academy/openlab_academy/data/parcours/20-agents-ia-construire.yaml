@@ -51,6 +51,11 @@ mise_en_avant: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
+  # Maquette « Agents IA Engineering » : six questions, cinq bonnes réponses exigées. Sans score_min,
+  # la plateforme en demande 100 %, et le seuil de la maquette ne s'appliquerait pas.
+  questions_par_quiz: 6
+  score_min: 83
+  tentatives_max: 3
 blocs:
   - title: "Programme de la partie, et son jalon de projet"
     modules:
@@ -752,6 +757,10 @@ blocs:
             options: ["Parce que le modèle oublie son prompt système", "Parce que chaque décision s'appuie sur les résultats, parfois faux, des étapes précédentes", "Parce que les outils sont toujours lents", "Parce que le contexte est vidé à chaque étape"]
             bonnes: [2]
             explication: "Une petite erreur au début oriente toute la suite : d'où l'intérêt de vérifier les résultats intermédiaires."
+          - question: "La directrice financière d'une PME veut relancer ses impayés. Qu'est ce qui, dans sa demande, justifierait un agent plutôt qu'un workflow écrit d'avance ?"
+            options: ["Le nombre et l'ordre des étapes varient d'une facture à l'autre et ne se connaissent qu'en cours de traitement", "Le volume de factures à traiter est important", "Elle souhaite poser ses questions en langue naturelle", "Le traitement doit s'exécuter la nuit"]
+            bonnes: [1]
+            explication: "Le volume, l'interface et l'horaire se traitent très bien par un workflow, moins cher et reproductible. Ce qui justifie un agent, c'est l'ordre des étapes inconnu à l'avance : un litige, une relance partielle et un échéancier n'empruntent pas le même chemin."
       - num: "05"
         title: Tool calling et boucle d'agent
         cours:
@@ -1486,6 +1495,10 @@ blocs:
             options: ["Après chaque appel d'outil", "Quand le modèle répond sans demander d'outil, ou quand la borne de tours est atteinte", "Quand le contexte est plein", "Au bout d'une minute"]
             bonnes: [2]
             explication: "Une réponse sans appel d'outil marque la fin ; la borne protège contre les boucles infinies."
+          - question: "Votre agent appelle l'outil de recherche avec un âge minimal de moins cinq jours, puis rappelle vingt fois le même outil après le refus. Quelle correction traite la cause, et non le symptôme ?"
+            options: ["Porter le refus dans le contrat de l'outil, et renvoyer l'erreur au modèle sous une forme dont il peut tirer parti", "Augmenter le plafond d'étapes pour que la boucle finisse par aboutir", "Baisser la température du modèle", "Retirer l'outil de recherche du catalogue"]
+            bonnes: [1]
+            explication: "Le plafond d'étapes arrête la casse, il n'empêche pas la faute. La cause est double : un contrat qui laisse passer une valeur absurde, et une erreur renvoyée sous une forme dont le modèle ne peut rien faire."
       - num: "06"
         title: L'orchestrateur sans framework
         cours:
@@ -2118,6 +2131,10 @@ blocs:
             options: ["Quand l'agent utilise des outils", "Quand une ou deux étapes fixes suffisent et que quelques lignes de code les enchaînent", "Quand l'agent doit être testé", "Quand on veut tracer les exécutions"]
             bonnes: [2]
             explication: "Un framework ajoute des abstractions ; pour un enchaînement simple, le code direct reste plus lisible et plus facile à déboguer."
+          - question: "Le service comptable veut trois traitements selon que le retard est récent, lourd ou contesté. Qu'est ce qui ferait basculer ce cas du workflow vers l'agent ?"
+            options: ["Que les cas ne soient plus énumérables à l'avance, et qu'un traitement doive en appeler un autre selon ce qu'il découvre", "Que le nombre de factures dépasse un millier par jour", "Que la direction demande d'utiliser un modèle de langage", "Que les trois traitements partagent une partie de leur code"]
+            bonnes: [1]
+            explication: "Trois cas nommés, c'est un routage, et le code le fait mieux : moins cher, reproductible, testable. L'agent se justifie quand la liste des cas n'est pas close et que la suite dépend de ce qui vient d'être observé."
       - num: "07"
         title: Brancher un vrai modèle sur votre boucle
         contenu: >-
@@ -2868,6 +2885,10 @@ blocs:
             options: ["Pour réduire la facture", "Pour que le modèle relie le résultat à sa propre demande et ne recommence pas le même appel", "Parce que le format JSON l'impose", "Pour chiffrer les données"]
             bonnes: [2]
             explication: "Sans ce lien, le modèle perd le fil de sa demande et répète souvent l'appel, ce qui gonfle les tours et le coût."
+          - question: "Votre agent a tourné toute la nuit sur une boucle et la facture du lendemain est salée. Quelle mesure vous aurait prévenu avant la fin de la nuit ?"
+            options: ["Une alerte sur la dépense cumulée de l'exécution, déclenchée au franchissement d'un seuil", "Un relevé de la dépense totale, consulté le lendemain matin", "Un test qui vérifie que la boucle se termine, exécuté à chaque enregistrement", "Un plafond d'étapes par exécution"]
+            bonnes: [1]
+            explication: "Le plafond d'étapes et le test sont des gardes, et ils auraient dû arrêter la boucle, mais aucun des deux ne prévient personne. Prévenir demande une mesure suivie pendant l'exécution et un seuil qui déclenche."
       - num: "08"
         title: État, mémoire et reprise sur erreur
         cours:
@@ -3456,6 +3477,10 @@ blocs:
             options: ["Avant chaque appel au modèle", "Avant une action sensible ou irréversible, comme envoyer, payer ou supprimer", "Jamais, l'agent doit être autonome", "Uniquement à la fin, après toutes les actions"]
             bonnes: [2]
             explication: "L'exécution s'interrompt, l'état est sauvegardé, et elle reprend après accord : c'est l'un des usages des checkpoints."
+          - question: "Le poste s'éteint entre la demande de validation et l'accord. Au redémarrage, l'agent recrée un brouillon et une seconde demande pour la même facture. Qu'est ce qui manquait ?"
+            options: ["Une clé d'idempotence dérivée de la facture et de l'étape, vérifiée avant de recréer quoi que ce soit", "Un point de sauvegarde écrit après chaque étape", "Un verrou empêchant deux exécutions simultanées", "Une mémoire longue conservant les préférences du comptable"]
+            bonnes: [1]
+            explication: "Le point de sauvegarde permet de reprendre, il n'empêche pas le doublon, puisque l'étape reprise est justement celle qui crée. C'est la clé d'idempotence qui rend le rejeu sans effet."
 
 capstone:
   titre: "Jalon II : l'agent complet, de la boucle à la reprise"
