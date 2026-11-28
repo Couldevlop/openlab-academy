@@ -157,8 +157,12 @@ PARTIES = [
         Écrivez la mesure comme un test, dans le même dépôt que le reste : une mesure qui vit dans un carnet
         sur votre machine ne sera rejouée par personne, et surtout pas par le correcteur."""),
                 ("Le barème de ce jalon, et ce qu'il refuse de noter", """\
-        Ce jalon se note sur cent points, et les pondérations ci-dessous sont celles que le correcteur
-        applique. Elles ne sont pas réparties à parts égales : les deux instruments, le dossier de prompts et
+        La grille ci-dessous dit où sont les cent points de ce jalon, domaine par domaine. Elle ne
+        remplace pas le barème commun du parcours, rappelé plus bas sur cette page : celui là dit en
+        quelles catégories la note se décompose, fonctionnel, qualité, architecture, sécurité et
+        documentation, celle ci dit quelles preuves ce jalon attend. Les deux se lisent ensemble.
+
+        Les poids ne sont pas répartis à parts égales : les deux instruments, le dossier de prompts et
         le jeu d'essai, valent la moitié du barème à eux deux, parce que tout le reste de la partie s'appuie
         dessus. Le barème sur cent du projet final, lui, reste celui de la partie IV : ce jalon en prépare les
         pièces, il ne s'y substitue pas.
@@ -289,7 +293,8 @@ PARTIES = [
         une clé qui permette de dire qu'elle a déjà eu lieu. Le test qui coupe au milieu est la preuve que le
         correcteur cherche en premier."""),
                 ("Le barème de ce jalon, et les deux conditions qui ne se rattrapent pas", """\
-        Cent points, répartis ci-dessous. La reprise pèse le quart à elle seule, et ce n'est pas une sévérité
+        Cent points, répartis ci-dessous, à lire avec le barème commun rappelé plus bas, qui dit en
+        quelles catégories la note se décompose. La reprise pèse le quart à elle seule, et ce n'est pas une sévérité
         gratuite : c'est le seul point de ce jalon qui ne s'improvise pas dans les trois heures de la séance.
         Un agent qui refait un brouillon déjà écrit enverrait, en production, deux fois la même relance.
 
@@ -421,7 +426,8 @@ PARTIES = [
         faudra le réparer : si vous ne savez pas dire où passe votre requête, vous avez acheté du confort
         contre de l'autonomie, et la note doit le dire."""),
                 ("Le barème de ce jalon, et pourquoi la citation pèse le quart", """\
-        Cent points, répartis ci-dessous. La citation et le refus valent quarante points à eux deux, parce
+        Cent points, répartis ci-dessous, à lire avec le barème commun rappelé plus bas, qui dit en
+        quelles catégories la note se décompose. La citation et le refus valent quarante points à eux deux, parce
         qu'une recherche qui répond sans source n'est pas une recherche utilisable dans un dossier de
         recouvrement : elle est seulement plausible. Le cadre, lui, ne vaut que vingt points, et c'est
         voulu : ce que l'on note ici n'est pas d'avoir adopté un cadre, c'est de savoir dire ce qu'il coûte.

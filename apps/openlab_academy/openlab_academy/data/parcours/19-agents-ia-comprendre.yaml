@@ -2232,8 +2232,12 @@ capstone:
         sur votre machine ne sera rejouée par personne, et surtout pas par le correcteur.
     - titre: "Le barème de ce jalon, et ce qu'il refuse de noter"
       texte: >-
-        Ce jalon se note sur cent points, et les pondérations ci-dessous sont celles que le correcteur
-        applique. Elles ne sont pas réparties à parts égales : les deux instruments, le dossier de prompts et
+        La grille ci-dessous dit où sont les cent points de ce jalon, domaine par domaine. Elle ne
+        remplace pas le barème commun du parcours, rappelé plus bas sur cette page : celui là dit en
+        quelles catégories la note se décompose, fonctionnel, qualité, architecture, sécurité et
+        documentation, celle ci dit quelles preuves ce jalon attend. Les deux se lisent ensemble.
+
+        Les poids ne sont pas répartis à parts égales : les deux instruments, le dossier de prompts et
         le jeu d'essai, valent la moitié du barème à eux deux, parce que tout le reste de la partie s'appuie
         dessus. Le barème sur cent du projet final, lui, reste celui de la partie IV : ce jalon en prépare les
         pièces, il ne s'y substitue pas.

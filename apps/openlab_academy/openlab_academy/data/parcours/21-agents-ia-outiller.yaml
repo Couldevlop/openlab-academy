@@ -571,7 +571,7 @@ blocs:
               - nom: rag-six-etapes.svg
                 legende: "De la question à la réponse sourcée, et ce que la méthode ne répare pas"
               - nom: source-schema-rag.png
-                legende: "Le même enchaînement, publié : documents et question passent par le même encodeur, la base vectorielle rend le contexte, et le modèle ne voit que la question, l'instruction et ce contexte. RAG schema, Gknor, CC BY-SA 4.0"
+                legende: "Le même enchaînement, publié : documents et question passent chacun par un encodeur, la base vectorielle rend le contexte, et le modèle ne voit que la question, l'instruction et ce contexte. RAG schema, Gknor, CC BY-SA 4.0"
             tableaux:
               - titre: Ce que la recherche augmentée résout, et ce qu'elle ne résout pas
                 entetes: [Elle résout, Elle ne résout pas]
@@ -3681,7 +3681,8 @@ capstone:
         contre de l'autonomie, et la note doit le dire.
     - titre: "Le barème de ce jalon, et pourquoi la citation pèse le quart"
       texte: >-
-        Cent points, répartis ci-dessous. La citation et le refus valent quarante points à eux deux, parce
+        Cent points, répartis ci-dessous, à lire avec le barème commun rappelé plus bas, qui dit en
+        quelles catégories la note se décompose. La citation et le refus valent quarante points à eux deux, parce
         qu'une recherche qui répond sans source n'est pas une recherche utilisable dans un dossier de
         recouvrement : elle est seulement plausible. Le cadre, lui, ne vaut que vingt points, et c'est
         voulu : ce que l'on note ici n'est pas d'avoir adopté un cadre, c'est de savoir dire ce qu'il coûte.

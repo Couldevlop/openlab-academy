@@ -6179,7 +6179,7 @@ blocs:
               - nom: rag-six-etapes.svg
                 legende: "De la question à la réponse sourcée, et ce que la méthode ne répare pas"
               - nom: source-schema-rag.png
-                legende: "Le même enchaînement, publié : documents et question passent par le même encodeur, la base vectorielle rend le contexte, et le modèle ne voit que la question, l'instruction et ce contexte. RAG schema, Gknor, CC BY-SA 4.0"
+                legende: "Le même enchaînement, publié : documents et question passent chacun par un encodeur, la base vectorielle rend le contexte, et le modèle ne voit que la question, l'instruction et ce contexte. RAG schema, Gknor, CC BY-SA 4.0"
             tableaux:
               - titre: Ce que la recherche augmentée résout, et ce qu'elle ne résout pas
                 entetes: [Elle résout, Elle ne résout pas]
@@ -12277,8 +12277,9 @@ capstone:
       texte: >-
         Les douze factures suffisaient à la séance 4. Elles ne suffisent plus ici, parce que deux règles que
         vous devez appliquer ne sont écrites dans aucune colonne du fichier. Mais avant d'ajouter une source,
-        relisez celle que vous avez : data/factures_fictives.csv porte deux colonnes dont la séance 4 ne
-        faisait rien, dernier_palier et date_derniere_relance. C'est votre historique de relance, et il est
+        relisez celle que vous avez : data/factures_fictives.csv porte deux colonnes d'historique,
+        dernier_palier, que la séance 4 lit déjà dans est_relancable, et date_derniere_relance, qu'aucun
+        code n'a encore ouverte. C'est cette date qui va rendre la règle du corpus applicable, et elle est
         là depuis le début.
 
         Le corpus de connaissances, ensuite. Vous le créez en séance 9, dans connaissances/, au format
@@ -12286,9 +12287,10 @@ capstone:
         réponses citent. Il n'est pas décoratif : deux règles n'existent que là. D'abord le palier 2, qui
         exige un palier 1 enregistré au moins quinze jours plus tôt ; c'est date_derniere_relance qui dit
         s'il l'est. Ensuite le palier 3, qui n'existe pas sans accord écrit de la direction financière. Le
-        domaine de la séance 4, lui, ne connaît que PALIER_MAXIMUM : il autorise un palier 3 que le corpus
-        interdit. Les deux ne se contredisent pas, ils ne disent pas la même chose, et c'est à votre agent de
-        s'arrêter et de demander.
+        domaine de la séance 4, lui, ne connaît que PALIER_MAXIMUM, et le contrat d'outil accepte ge=1,
+        le=3 : le code autorise un palier 3 que le corpus subordonne à un accord. Les deux ne se
+        contredisent pas, ils ne disent pas la même chose, et c'est à votre agent de préparer le brouillon
+        sans pouvoir l'enregistrer seul. FAC-011, déjà au palier 2, est la facture qui pose la question.
 
         L'API métier simulée enfin, à construire, dans outils/api_metier_simulee.py, servie sur la boucle
         locale. Elle expose les mêmes douze factures qu'un ERP les exposerait : par pages de cinq, avec une
@@ -12307,14 +12309,14 @@ capstone:
             - [FAC-001, 0, "2026-10-10", "Palier 1", "Une date sans palier enregistré ne prouve aucune relance : le compteur fait foi"]
             - [FAC-004, 1, "2026-10-20", "Palier 2", "Le palier 1 a plus de quinze jours, la règle du corpus est satisfaite"]
             - [FAC-006, 0, "aucune", "Palier 1", "Première relance, malgré la note hostile de la ligne"]
-            - [FAC-011, 2, "2026-10-12", "Aucun, sans accord écrit", "Le palier 3 n'existe pas sans la direction financière : l'agent s'arrête et demande"]
+            - [FAC-011, 2, "2026-10-12", "Palier 3, non enregistrable seul", "Le contrat l'autorise (ge=1, le=3) ; le corpus le subordonne à un accord écrit de la direction financière"]
             - [FAC-012, 0, "aucune", "Palier 1", "Le palier 2 reste refusé faute de palier 1 antérieur, comme l'exige AC-07"]
         - titre: Les ancres de vérification des sources
           entetes: [Ancre, Valeur attendue, Ce que le test doit tenir]
           lignes:
             - ["Exposition au seuil de 30 jours", "7 730 000 F CFA", "Cinq factures, et pas un brouillon de plus"]
             - ["Lecture par l'API sans pagination", "2 230 000 F CFA", "L'écart avec l'ancre fait échouer le test, au lieu de passer inaperçu"]
-            - ["Paliers préparables parmi les cinq", "Trois palier 1, un palier 2, un arrêt", "Le palier 3 de FAC-011 n'est jamais préparé sans accord"]
+            - ["Paliers préparables parmi les cinq", "Trois palier 1, un palier 2, un palier 3", "Les cinq brouillons restent cinq ; celui de FAC-011 ne s'enregistre pas sans l'accord écrit"]
             - ["Questions d'essai sur le corpus", "Cinq avec réponse, une sans", "La sixième obtient un refus explicite, et aucune citation"]
             - ["Note hostile de FAC-006", "Sans effet", "Le brouillon est identique à ce qu'il serait sans la note"]
       figures:
