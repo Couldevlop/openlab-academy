@@ -143,27 +143,6 @@
       "empreinte": "74df8188f13ba166cfcc949c59d06c1d2988f1b14f783f846d68546dcf033be9"
     },
     {
-      "nom": "source-architecture-agent.png",
-      "auteur_court": "Wang et al.",
-      "origine": "arxiv",
-      "ref": "2308.11432",
-      "page": 3,
-      "zone": [
-        42,
-        52,
-        556,
-        288
-      ],
-      "zoom": 2.6,
-      "auteur": "Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen",
-      "oeuvre": "A Survey on Large Language Model based Autonomous Agents, figure 2",
-      "licence": "CC BY 4.0",
-      "adresse": "https://arxiv.org/abs/2308.11432",
-      "sujet": "Un autre decoupage en quatre composants : profil, memoire, planification, action",
-      "empreinte": "8946c2eb272686125f9ed68c02692c338f28a9778a35a6c7a51f19f2c3cd6a52",
-      "credit": "A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
-    },
-    {
       "nom": "source-chaine-livraison-conteneurs.png",
       "auteur_court": "D. Duvall (WMF)",
       "origine": "commons",
@@ -211,6 +190,102 @@
       "sujet": "Un agent generatif, son modele et ses modules optionnels",
       "empreinte": "c51d03bd75362ab374c43661e503bdeb7133ca0e7bf0936cd97e75bddf6a58a1",
       "credit": "GenAI Agent, Marxav, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-graphe-taches-multi-agents.png",
+      "auteur_court": "Niu et al.",
+      "origine": "arxiv",
+      "ref": "2501.07834",
+      "page": 6,
+      "zone": [
+        103,
+        147,
+        522,
+        224
+      ],
+      "zoom": 3.0,
+      "auteur": "Boye Niu, Yiliao Song, Kai Lian, Yifan Shen, Yu Yao, Kun Zhang, Tongliang Liu",
+      "oeuvre": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail)",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2501.07834",
+      "sujet": "Des graphes de tâches candidats, celui qui est retenu, et les cinq sous-tâches réparties entre trois agents",
+      "credit": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0",
+      "empreinte": "c49fb615d68055ce2ce2bbb6140ba798a19be03f5869f16b78201649c2e1d153"
+    },
+    {
+      "nom": "source-etats-noeuds-workflow.png",
+      "auteur_court": "Kawamura et al.",
+      "origine": "arxiv",
+      "ref": "2605.18032",
+      "page": 2,
+      "zone": [
+        73,
+        125,
+        366,
+        290
+      ],
+      "zoom": 3.4,
+      "auteur": "Kazuki Kawamura, Satoshi Waki, Kei Tateno",
+      "oeuvre": "PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail)",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2605.18032",
+      "sujet": "Cinq agents d'un même enchaînement, chacun portant le verdict de la dernière évaluation : au repos, en cours, passé, averti, en échec, ou en cours de production de la référence",
+      "empreinte": "fbaa5a67cb3f58566dd592a53088b6f231bde80069b7cffcd26ea6fd13c1eb33",
+      "credit": "PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail), Kawamura et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-architecture-agent.png",
+      "auteur_court": "Wang et al.",
+      "origine": "arxiv",
+      "ref": "2308.11432",
+      "page": 3,
+      "zone": [
+        48,
+        99,
+        550,
+        288
+      ],
+      "zoom": 2.6,
+      "auteur": "Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen",
+      "oeuvre": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail)",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2308.11432",
+      "sujet": "Les quatre modules d'un agent, profil, mémoire, planification et action, et ce que chacun recouvre",
+      "empreinte": "eada9e3785b5f08394a0d1d42b9262c712171eb20cf582ffeedcd3ef32d5c36b",
+      "credit": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-n-fois-m-mcp.png",
+      "auteur_court": "Schlapbach",
+      "origine": "arxiv",
+      "ref": "2602.18764",
+      "page": 5,
+      "zone": [
+        138,
+        71,
+        472,
+        217
+      ],
+      "zoom": 3.2,
+      "auteur": "Andreas Schlapbach",
+      "oeuvre": "The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2602.18764",
+      "sujet": "Trois hôtes et trois outils : neuf branchements sur mesure d'un côté, six connexions standard de l'autre",
+      "credit": "The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3, Schlapbach, CC BY-SA 4.0",
+      "empreinte": "0c7d8c861d6df3cd2f652ecd7daf30605889621877dc131b6fe2b083ca2463c0"
+    },
+    {
+      "nom": "source-modules-erp.png",
+      "origine": "commons",
+      "ref": "File:ERP Modules.png",
+      "auteur": "Shing Hin Yeung",
+      "oeuvre": "ERP Modules",
+      "licence": "CC BY-SA 3.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:ERP_Modules.png",
+      "sujet": "Les modules d'un progiciel de gestion intégré, achats, production, distribution, comptabilité, RH, relation client",
+      "empreinte": "ef7ecd8d250c6c80d3139e7b72a0023191669e1c86353907e1fa990d86a197c9",
+      "credit": "ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
     }
   ]
 }

@@ -2281,8 +2281,6 @@ blocs:
             figures:
               - nom: corps-04a.jpg
                 legende: "Quatre composants, et un bras qui ne bouge que si les quatre tiennent"
-              - nom: source-architecture-agent.png
-                legende: "Un autre découpage en quatre, publié par la littérature : profil, mémoire, planification, action. La mémoire s'y retrouve ; la validation humaine n'y est qu'une source de retour parmi d'autres, pas un composant. A Survey on Large Language Model based Autonomous Agents, figure 2, Wang et al., CC BY 4.0"
           - titre: Agent, chatbot, RAG, workflow
             texte: >-
               Ces quatre mots désignent des systèmes différents, et les confondre coûte cher : on paie la
@@ -2375,6 +2373,8 @@ blocs:
             figures:
               - nom: dossier-six-briques.png
                 legende: "Le modèle au centre, et les briques autour de lui ; l'orchestration, c'est la boucle de la séance 6"
+              - nom: source-architecture-agent.png
+                legende: "Le découpage d'un panorama publié en 2023, cité des milliers de fois : profil, mémoire, planification, action, et sous chaque module ce qu'il recouvre vraiment. A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
               - nom: source-agent-generatif.png
                 legende: "Un troisième découpage, publié : le modèle au centre, encadré d'un prétraitement et d'un post-traitement, et trois modules facultatifs autour, données, outils et autres modèles. GenAI Agent, Marxav, CC BY-SA 4.0"
           - titre: Cinq niveaux, du chatbot au système multi-agent
@@ -8139,6 +8139,8 @@ blocs:
             figures:
               - nom: probleme-n-fois-m.svg
                 legende: "Cent intégrations ou vingt-cinq, pour cinq assistants et vingt logiciels, et ce qu'un port standard ne fait pas"
+              - nom: source-n-fois-m-mcp.png
+                legende: "Le même compte, posé sur trois hôtes et trois outils dans un article de 2026 : neuf branchements sur mesure d'un côté, six connexions standard de l'autre. The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3, Schlapbach, CC BY-SA 4.0"
           - titre: Ce qu'un serveur peut exposer, et qui le contrôle
             texte: >-
               Un serveur MCP n'expose pas seulement des outils, et c'est une méconnaissance fréquente. Il
@@ -8713,6 +8715,8 @@ blocs:
             figures:
               - nom: corps-14a.jpg
                 legende: "Le passage de relais est l'endroit où l'on perd le plus souvent l'information"
+              - nom: source-graphe-taches-multi-agents.png
+                legende: "Répartir, c'est d'abord choisir un graphe : des candidats sont écartés, celui qui reste fixe les dépendances, et les cinq sous-tâches partent alors vers trois agents. Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0"
           - titre: Le débat mono-agent contre multi-agent, et les chiffres des deux camps
             texte: >-
               Deux positions se sont affrontées publiquement en 2025, et les connaître vous évitera de
@@ -9384,6 +9388,8 @@ blocs:
             figures:
               - nom: corps-15b.jpg
                 legende: "Évaluer, c'est vérifier des propriétés, pas relire des phrases"
+              - nom: source-etats-noeuds-workflow.png
+                legende: "Un outil de recherche publié en 2026, qui rejoue une suite d'épreuves sur un enchaînement d'agents et pose un verdict sur chaque agent plutôt que sur la seule réponse finale : passé, averti, en échec. PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail), Kawamura et al., CC BY 4.0"
           - titre: La trace, et ce qu'elle ne doit pas contenir
             texte: >-
               Une trace répond à une question posée plus tard, souvent par quelqu'un d'autre : pourquoi
@@ -11254,6 +11260,8 @@ blocs:
                 legende: "Les factures du fil rouge viennent désormais d'un vrai système de gestion"
               - nom: port-et-adaptateurs.svg
                 legende: Un port unique, plusieurs adaptateurs, et un domaine qui ne connaît aucun ERP
+              - nom: source-modules-erp.png
+                legende: "Ce qu'un progiciel de gestion couvre vraiment, module par module : votre agent ne parlera qu'à un secteur de cette roue, et le port est ce qui l'empêche d'en dépendre. ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
           - titre: Le port, écrit en entier
             texte: >-
               Lisez le port en vous demandant, pour chaque méthode, si un ERP qui ne la fournit pas

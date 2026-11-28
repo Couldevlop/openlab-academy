@@ -15,6 +15,23 @@ CC BY, CC BY-SA, CC0 et domaine public. Les articles sous la licence de distribu
 d'arXiv, qui ne permet pas la republication des figures, sont nommés dans la prose des séances au
 lieu d'être recopiés, et leur schéma est redessiné à la trousse quand il le faut.
 
+**Deux pièges que la licence seule ne dit pas**, et qu'aucun test ne peut relever :
+
+1. **Une figure libre peut incorporer une marque déposée.** La figure 2 du panorama des agents
+   (arXiv 2308.11432) est sous CC BY 4.0, mais son bandeau supérieur porte un logo OpenAI : la
+   licence des auteurs ne s'étend pas à ce qu'ils y ont incorporé, et une marque dans un produit
+   de formation vendu est un risque distinct du droit d'auteur. La figure n'est pas perdue pour
+   autant : `zone` **recadre sous le bandeau**, et les quatre colonnes, qui sont ce qu'elle
+   apporte, restent entières. Même traitement pour la figure 2 de Flow (2501.07834), dont la
+   bande « Agents » porte trois logos. **Regarder la figure avant de la verser, pas seulement sa
+   fiche** — et préférer un recadrage à un abandon.
+2. **Une licence dont l'attribution ne tient pas dans une légende ne convient pas ici.** Deux
+   diagrammes du protocole MCP existent sur Commons sous licence **MIT**, qui demande que sa
+   notice accompagne toute copie ; le seul endroit qui atteigne l'apprenant est la fin de la
+   légende, où elle ne tient pas. Ils restent dehors, et la séance 13 porte à la place la figure 3
+   de 2602.18764, CC BY-SA 4.0, qui dit la même chose. La liste n'accepte donc que des licences
+   dont l'attribution se résume en une phrase.
+
 **Le crédit est visible par l'apprenant**, pas seulement ici : CC BY et CC BY-SA l'exigent là où
 l'image est vue. Une section de cours n'accepte que les clés `titre`, `texte`, `figures`,
 `tableaux` et `code`, et une figure n'a que `nom` et `legende` : le crédit se pose donc à la fin de
