@@ -119,6 +119,12 @@ jobs:
       - name: Schémas SVG à jour
         run: python docs/Ressources/construire_schemas.py --verifier
 
+      # les illustrations rapportées du web : présentes, entières, et toutes créditées. Le
+      # téléchargement n'est pas rejoué ici (il sort du réseau) ; ce qui est vérifié, c'est que
+      # le dépôt ne livre pas une figure sans la licence et l'auteur qui vont avec.
+      - name: Illustrations sourcées complètes et créditées
+        run: python docs/Ressources/illustrations.py --verifier
+
       # même règle pour les archives du fil rouge : l'archive livrée doit être celle que le
       # script rend à partir du parcours, sinon un carnet servirait du code déjà corrigé
       - name: Archives du fil rouge à jour

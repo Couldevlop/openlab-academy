@@ -1,6 +1,6 @@
 # Origine des illustrations
 
-Trois origines, qu'il ne faut pas confondre :
+Quatre origines, qu'il ne faut pas confondre :
 
 - Les schémas (`*.svg`) sont construits par `docs/Ressources/construire_schemas.py`.
 - Les **couvertures** (`couverture-*.jpg`) sont dessinées par
@@ -8,7 +8,12 @@ Trois origines, qu'il ne faut pas confondre :
   vient d'une banque d'images, et aucune n'a donc à être créditée ici.
 - Les photographies de corps de leçon (`corps-*.jpg`) proviennent d'Unsplash, sous
   licence Unsplash : usage gratuit, y compris commercial, sans autorisation ni
-  attribution obligatoire. L'attribution est donnée ci-dessous par courtoisie et pour
+  attribution obligatoire.
+- Les **figures sourcées** (`source-*.png`) sont de vraies figures publiées, rapportées
+  d'articles et de Wikimedia Commons par `docs/Ressources/illustrations.py`, qui refuse
+  toute licence hors de sa liste. Celles-là portent une attribution **obligatoire** :
+  elle est reprise à la fin de la légende de la figure, là où l'apprenant la lit, et
+  `test_illustrations_sourcees` échoue si elle disparaît. L'attribution est donnée ci-dessous par courtoisie et pour
   la traçabilité.
 
 Licence : https://unsplash.com/license
@@ -133,3 +138,26 @@ licences CC BY et CC BY-SA l'exigent.
 Chaque image de leçon est servie en fichier privé : elle suit le contrôle d'accès du parcours.
 L'image de couverture fait exception : elle est publique, puisque la vignette s'affiche au catalogue,
 donc avant toute inscription.
+
+<!-- illustrations-sourcees:debut -->
+
+## Figures rapportées du web, sous licence vérifiée
+
+Rapportées et vérifiées par `docs/Ressources/illustrations.py`, qui refuse toute
+licence absente de sa liste. Les figures d'articles sont découpées de l'article
+publié, sans retouche ; les fichiers de Commons sont rendus en PNG, jamais servis
+en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le lit.
+
+| Fichier | Œuvre | Auteur | Licence | Origine |
+|---|---|---|---|---|
+| `source-boucle-react.png` | ReAct: Synergizing Reasoning and Acting in Language Models, figure 1 | Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2210.03629 |
+| `source-arbre-de-pensees.png` | Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1 | Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2305.10601 |
+| `source-reflexion-reprise.png` | Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2 | Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2303.11366 |
+| `source-chaine-de-pensee.png` | Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1 | Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2201.11903 |
+| `source-transformeur-complet.png` | Transformer, full architecture | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png |
+| `source-attention-multi-tetes.png` | Multiheaded attention, block diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png |
+| `source-attention-causale.png` | Decoder self-attention with causal masking, detailed diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png |
+| `source-index-hnsw.png` | Hierarchical Navigable Small World (HNSW) | Rose electric | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png |
+| `source-plongements-cbow-skipgram.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
+
+<!-- illustrations-sourcees:fin -->

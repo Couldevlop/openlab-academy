@@ -96,6 +96,104 @@ class Dessin:
         self.ajouter(f'<rect x="{_n(x)}" y="{_n(y + h - 6)}" width="{_n(l)}" height="6"'
                      f' fill="var(--{teinte})"/>')
 
+    # ---- graphiques -------------------------------------------------------
+    #
+    # Un chiffre de cours se dessine ici, jamais dans un tableur : il suit alors la même règle que
+    # les schémas, reproductible octet pour octet et corrigé dans un diff. Les deux primitives
+    # ci-dessous n'acceptent que des séries étiquetées, parce qu'un graphique sans unité ni source
+    # n'apprend rien et ne se vérifie pas.
+
+    TEINTES_SERIE = ("s1", "s2", "s3", "attenue")
+
+    def _teintes(self, nombre: int, quoi: str) -> tuple[str, ...]:
+        """Les teintes catégorielles, dans l'ordre, et le refus au delà de quatre.
+
+        La palette n'a que trois teintes catégorielles dont les écarts ont été contrôlés pour la
+        vision des couleurs, plus un gris. Une cinquième inventée ici passerait la relecture et
+        serait illisible pour une partie des apprenants : mieux vaut regrouper la queue de
+        distribution sous « autres », ce qui se lit de toute façon mieux.
+        """
+        if not 1 <= nombre <= len(self.TEINTES_SERIE):
+            raise ValueError(f"{quoi} : {nombre} parts demandées, la palette en porte "
+                             f"{len(self.TEINTES_SERIE)} distinguables. Regrouper le reste.")
+        return self.TEINTES_SERIE[:nombre]
+
+    def camembert(self, cx: float, cy: float, rayon: float, parts: list[tuple[str, float]], *,
+                  decimales: int = 0) -> None:
+        """Camembert à quatre parts au plus, avec sa légende et ses pourcentages calculés.
+
+        Les pourcentages ne sont pas saisis à la main : ils se déduisent des valeurs, pour qu'un
+        total qui ne fait pas 100 soit impossible à livrer.
+        """
+        import math
+
+        teintes = self._teintes(len(parts), "camembert")
+        total = sum(valeur for _, valeur in parts)
+        if total <= 0:
+            raise ValueError("camembert : le total des parts doit être positif")
+
+        angle = -90.0
+        for (libelle, valeur), teinte in zip(parts, teintes):
+            balaye = 360.0 * valeur / total
+            fin = angle + balaye
+            if balaye >= 359.999:  # une part unique : le cercle entier, qu'un arc ne sait pas tracer
+                self.ajouter(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(rayon)}"'
+                             f' fill="var(--{teinte})"/>')
+            else:
+                x1 = cx + rayon * math.cos(math.radians(angle))
+                y1 = cy + rayon * math.sin(math.radians(angle))
+                x2 = cx + rayon * math.cos(math.radians(fin))
+                y2 = cy + rayon * math.sin(math.radians(fin))
+                grand = 1 if balaye > 180 else 0
+                self.ajouter(f'<path d="M {_n(cx)} {_n(cy)} L {_n(x1)} {_n(y1)}'
+                             f' A {_n(rayon)} {_n(rayon)} 0 {grand} 1 {_n(x2)} {_n(y2)} Z"'
+                             f' fill="var(--{teinte})" stroke="var(--surface)" stroke-width="2"/>')
+            milieu = math.radians(angle + balaye / 2)
+            if balaye >= 18:  # sous ce seuil l'étiquette chevauche sa voisine : elle reste en légende
+                self.texte(cx + rayon * 0.62 * math.cos(milieu),
+                           cy + rayon * 0.62 * math.sin(milieu) + 4,
+                           f"{100 * valeur / total:.{decimales}f} %",
+                           taille=12, gras=True, couleur="surface")
+            angle = fin
+
+        haut = cy - rayon + 6
+        for i, ((libelle, valeur), teinte) in enumerate(zip(parts, teintes)):
+            y = haut + i * 22
+            self.ajouter(f'<rect x="{_n(cx + rayon + 24)}" y="{_n(y - 10)}" width="13" height="13"'
+                         f' rx="3" fill="var(--{teinte})"/>')
+            self.texte(cx + rayon + 44, y, libelle, taille=12.5, ancre="start", couleur="encre")
+
+    def histogramme(self, x: float, y: float, largeur: float, hauteur: float,
+                    parts: list[tuple[str, float]], *, unite: str = "",
+                    maximum: float | None = None, colonne_libelle: float = 190) -> None:
+        """Diagramme en bâtons horizontaux : une barre par part, l'échelle déduite des valeurs.
+
+        Horizontal et non vertical, parce qu'un libellé de cours tient rarement sous une barre
+        verticale sans être tourné, et qu'un texte tourné ne se lit pas sur un téléphone.
+        """
+        teintes = self._teintes(min(len(parts), len(self.TEINTES_SERIE)), "histogramme")             if len(parts) <= len(self.TEINTES_SERIE) else None
+        plafond = maximum if maximum is not None else max(valeur for _, valeur in parts)
+        if plafond <= 0:
+            raise ValueError("histogramme : il faut au moins une valeur positive")
+
+        piste = x + colonne_libelle
+        utile = largeur - colonne_libelle - 70
+        pas = hauteur / len(parts)
+        epaisseur = min(26.0, pas * 0.56)
+        for i, (libelle, valeur) in enumerate(parts):
+            centre = y + pas * (i + 0.5)
+            self.texte(piste - 12, centre + 4, libelle, taille=12.5, ancre="end", couleur="encre")
+            teinte = teintes[i] if teintes else "s1"
+            longueur = max(2.0, utile * valeur / plafond)
+            self.ajouter(f'<rect x="{_n(piste)}" y="{_n(centre - epaisseur / 2)}"'
+                         f' width="{_n(longueur)}" height="{_n(epaisseur)}" rx="3"'
+                         f' fill="var(--{teinte})"/>')
+            valeur_lue = f"{valeur:g}{(' ' + unite) if unite else ''}"
+            self.texte(piste + longueur + 10, centre + 4, valeur_lue,
+                       taille=12.5, gras=True, ancre="start", couleur="encre")
+        self.ajouter(f'<path d="M {_n(piste)} {_n(y)} L {_n(piste)} {_n(y + hauteur)}"'
+                     f' stroke="var(--trait)" stroke-width="1.5"/>')
+
     # ---- rendu ------------------------------------------------------------
     def _variables(self, valeurs: dict[str, str]) -> str:
         return "".join(f"  --{cle}: {val};\n" for cle, val in valeurs.items())
