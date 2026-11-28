@@ -1808,11 +1808,11 @@ def gouvernance_des_agents() -> Dessin:
     d = Dessin(900, 350, "La part des organisations dotées d'une plateforme centrale de gouvernance")
     d.texte(450, 34, "Déployer des agents est courant. Les gouverner ne l'est pas.",
             taille=14, gras=True)
-    d.texte(450, 56, "La gouvernance n'est pas en retard sur la technique par négligence : "
-                     "elle coûte, et elle ne se voit pas en démonstration.",
+    d.texte(450, 56, "L'enquête porte sur une plateforme centrale : les 88 % restants ne sont "
+                     "pas sans aucun contrôle, ils sont sans point unique.",
             taille=11.5, couleur="encre2")
-    d.camembert(250, 200, 98, [("Plateforme centrale de gouvernance", 12),
-                               ("Aucune plateforme de gouvernance", 88)])
+    d.camembert(250, 200, 98, [("Avec plateforme centrale de gouvernance", 12),
+                               ("Sans plateforme centrale", 88)])
     d.texte(450, 330, "Source : Enterprise DNA, 2026. Enquête déclarative, à lire comme un ordre "
                       "de grandeur.", taille=10.5, couleur="attenue")
     return d
@@ -1824,8 +1824,8 @@ def projets_abandonnes() -> Dessin:
                          "d'ici fin 2027")
     d.texte(450, 34, "Deux projets agentiques sur cinq seraient abandonnés avant fin 2027.",
             taille=14, gras=True)
-    d.texte(450, 56, "Les causes citées sont le coût, la valeur mal établie et la maîtrise du "
-                     "risque, jamais la capacité des modèles.", taille=11.5, couleur="encre2")
+    d.texte(450, 56, "Gartner cite le coût croissant, la valeur d'affaires mal établie et "
+                     "l'insuffisance des contrôles du risque.", taille=11.5, couleur="encre2")
     d.camembert(250, 200, 98, [("Abandonnés d'ici fin 2027", 40),
                                ("Poursuivis", 60)])
     d.texte(450, 330, "Source : Gartner, juin 2025, prévision. Une prévision n'est pas une mesure : "

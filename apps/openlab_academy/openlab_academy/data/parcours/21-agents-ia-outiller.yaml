@@ -312,7 +312,7 @@ blocs:
               - nom: pipeline-rag.svg
                 legende: Le trajet d'une question, de la reformulation à la réponse citée
               - nom: source-index-hnsw.png
-                legende: "L'index vectoriel que vous appellerez sans le voir : un graphe de voisinage à étages, où la recherche descend du clairsemé vers le dense au lieu de comparer tous les vecteurs. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
+                legende: "Ce que font les index de production au delà de quelques milliers de passages : un graphe de voisinage à étages, où la recherche part du clairsemé et descend vers le dense au lieu de comparer tous les vecteurs. Votre séance en reste à la comparaison directe, qui suffit largement sur un corpus de cette taille. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
             code:
               - titre: recouvrement/recherche.py, le fichier complet
                 langage: python

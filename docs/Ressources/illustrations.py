@@ -49,99 +49,22 @@ MARQUE_FIN = "<!-- illustrations-sourcees:fin -->"
 AGENT = "course-figure-fetcher/1.0"
 LARGEUR_MAX = 1600  # au delà, le LMS réduit à l'affichage et l'octet est perdu
 
-LICENCES_ADMISES = {
-    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
-    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
-    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "Domaine public": "https://commons.wikimedia.org/wiki/Commons:Licensing",
-}
+# ---------------------------------------------------------------------------
+# Le catalogue vit dans l'application, pas ici. Le banc Frappe ne reçoit que
+# `apps/openlab_academy` : un catalogue resté dans `docs/` rendait son test introuvable dans le
+# conteneur, donc rouge là où il compte le plus. Ce script le lit, le vérifie et le complète ;
+# il n'en est pas la source.
+# ---------------------------------------------------------------------------
+CATALOGUE = RESSOURCES / "illustrations.json"
 
-# ---------------------------------------------------------------------------
-# Le catalogue. Chaque entrée est épinglée : ni recherche ni classement au moment du
-# téléchargement, pour que deux exécutions rapportent la même image.
-# ---------------------------------------------------------------------------
-SOURCEES = (
-    # --- figures d'articles, sous CC BY 4.0 (licence relevée sur la page arXiv de l'article) ---
-    {
-        "nom": "source-boucle-react.png",
-        "auteur_court": "Yao et al.",
-        "origine": "arxiv", "ref": "2210.03629", "page": 1, "zone": (95, 60, 520, 470), "zoom": 2.6,
-        "auteur": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
-        "oeuvre": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1",
-        "licence": "CC BY 4.0", "adresse": "https://arxiv.org/abs/2210.03629",
-        "sujet": "La boucle Think, Act, Observe, comparée aux trois autres façons de demander",
-    },
-    {
-        "nom": "source-arbre-de-pensees.png",
-        "auteur_court": "Yao et al.",
-        "origine": "arxiv", "ref": "2305.10601", "page": 1, "zone": (100, 60, 515, 282), "zoom": 2.6,
-        "auteur": "Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan",
-        "oeuvre": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1",
-        "licence": "CC BY 4.0", "adresse": "https://arxiv.org/abs/2305.10601",
-        "sujet": "Quatre façons de décomposer un problème, de la réponse directe à l'arbre exploré",
-    },
-    {
-        "nom": "source-reflexion-reprise.png",
-        "auteur_court": "Shinn et al.",
-        "origine": "arxiv", "ref": "2303.11366", "page": 3, "zone": (100, 60, 515, 296), "zoom": 2.6,
-        "auteur": "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao",
-        "oeuvre": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2",
-        "licence": "CC BY 4.0", "adresse": "https://arxiv.org/abs/2303.11366",
-        "sujet": "Mémoire courte, mémoire longue et retour d'échec : l'agent qui reprend après s'être trompé",
-    },
-    {
-        "nom": "source-chaine-de-pensee.png",
-        "auteur_court": "Wei et al.",
-        "origine": "arxiv", "ref": "2201.11903", "page": 0, "zone": (100, 420, 515, 672), "zoom": 2.6,
-        "auteur": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou",
-        "oeuvre": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1",
-        "licence": "CC BY 4.0", "adresse": "https://arxiv.org/abs/2201.11903",
-        "sujet": "Le même problème, avec et sans l'exemple qui montre le raisonnement",
-    },
-    # --- figures de Wikimedia Commons (licence relevée par l'API, champ LicenseShortName) ---
-    {
-        "nom": "source-transformeur-complet.png",
-        "origine": "commons", "ref": "File:Transformer, full architecture.png",
-        "auteur": "dvgodoy", "oeuvre": "Transformer, full architecture",
-        "licence": "CC BY 4.0",
-        "adresse": "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png",
-        "sujet": "L'architecture complète d'un transformeur, encodeur et décodeur",
-    },
-    {
-        "nom": "source-attention-multi-tetes.png",
-        "origine": "commons", "ref": "File:Multiheaded attention, block diagram.png",
-        "auteur": "dvgodoy", "oeuvre": "Multiheaded attention, block diagram",
-        "licence": "CC BY 4.0",
-        "adresse": "https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png",
-        "sujet": "L'attention à plusieurs têtes, vue en blocs",
-    },
-    {
-        "nom": "source-attention-causale.png",
-        "origine": "commons", "ref": "File:Decoder self-attention with causal masking, detailed diagram.png",
-        "auteur": "dvgodoy", "oeuvre": "Decoder self-attention with causal masking, detailed diagram",
-        "licence": "CC BY 4.0",
-        "adresse": "https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png",
-        "sujet": "Le masque causal : pourquoi un modèle de génération ne lit jamais la suite",
-    },
-    {
-        "nom": "source-index-hnsw.png",
-        "origine": "commons", "ref": "File:Hierarchical Navigable Small World (HNSW).png",
-        "auteur": "Rose electric", "oeuvre": "Hierarchical Navigable Small World (HNSW)",
-        "licence": "CC BY 4.0",
-        "adresse": "https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png",
-        "sujet": "L'index vectoriel en graphe de voisinage, et sa recherche par étages",
-    },
-    {
-        "nom": "source-plongements-cbow-skipgram.png",
-        "origine": "commons", "ref": "File:Word embeddings CBOW.svg",
-        "auteur": "Jeran Renz", "oeuvre": "Word embeddings CBOW",
-        "licence": "CC BY-SA 4.0",
-        "adresse": "https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg",
-        "sujet": "Apprendre un plongement en devinant le mot d'après son entourage",
-    },
-)
+
+def _catalogue() -> dict:
+    return json.loads(CATALOGUE.read_text(encoding="utf-8"))
+
+
+_DONNEES = _catalogue()
+LICENCES_ADMISES = _DONNEES["licences_admises"]
+SOURCEES = tuple(_DONNEES["figures"])
 
 
 def _lire(url: str, timeout: int = 90) -> bytes:
@@ -217,12 +140,15 @@ def _reduire(octets: bytes) -> bytes:
 
 
 def credit(entree: dict) -> str:
-    """La phrase de crédit, telle qu'elle doit finir la légende de la figure dans le YAML.
+    """La phrase de crédit, telle qu'elle finit la légende de la figure dans le YAML.
 
-    Un article à neuf auteurs ferait une légende plus longue que la phrase qu'elle explique :
-    le crédit visible nomme le premier auteur suivi de « et al. », l'usage des articles eux mêmes,
-    et le tableau des crédits porte la liste entière. L'œuvre et la licence, elles, sont toujours
-    nommées en entier, parce que ce sont elles qui permettent de remonter à la source.
+    Elle est écrite dans le catalogue au moment du téléchargement, et relue telle quelle par le
+    test : la règle n'existe qu'ici, et personne n'a à la réécrire ailleurs pour la vérifier.
+
+    Un article à neuf auteurs ferait une légende plus longue que la phrase qu'elle explique : le
+    crédit visible nomme le premier auteur suivi de « et al. », l'usage des articles eux mêmes, et
+    le tableau des crédits porte la liste entière. L'œuvre et la licence sont toujours nommées en
+    entier, parce que ce sont elles qui permettent de remonter à la source.
     """
     return f"{entree['oeuvre']}, {entree.get('auteur_court') or entree['auteur']}, {entree['licence']}"
 
@@ -271,6 +197,13 @@ def verifier() -> int:
             continue
         if fichier.stat().st_size < 4096:
             fautes.append(f"{entree['nom']} : {fichier.stat().st_size} octets, téléchargement tronqué")
+        attendue = entree.get("empreinte")
+        if attendue:
+            relevee = hashlib.sha256(fichier.read_bytes()).hexdigest()
+            if relevee != attendue:
+                fautes.append(f"{entree['nom']} : empreinte {relevee[:12]}, "
+                              f"catalogue {attendue[:12]}. Le fichier livré n'est plus celui qui a "
+                              "été vérifié : le retélécharger plutôt que le remplacer à la main.")
         if f"`{entree['nom']}`" not in texte:
             fautes.append(f"{entree['nom']} : aucune ligne dans CREDITS-ILLUSTRATIONS.md")
     for faute in fautes:
@@ -289,8 +222,14 @@ def telecharger() -> int:
         brut = _rendre_arxiv(entree) if entree["origine"] == "arxiv" else _rendre_commons(entree)
         image = _reduire(brut)
         (RESSOURCES / entree["nom"]).write_bytes(image)
-        empreinte = hashlib.sha256(image).hexdigest()[:12]
-        print(f"{entree['nom']:42s} {len(image):>8d} octets  {empreinte}  {entree['licence']}")
+        entree["empreinte"] = hashlib.sha256(image).hexdigest()
+        entree["credit"] = credit(entree)
+        print(f"{entree['nom']:42s} {len(image):>8d} octets  "
+              f"{entree['empreinte'][:12]}  {entree['licence']}")
+    donnees = _catalogue()
+    donnees["figures"] = [dict(e) for e in SOURCEES]
+    CATALOGUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=2) + chr(10),
+                         encoding="utf-8", newline=chr(10))
     _ecrire_credits()
     print(f"\nCrédits réécrits dans {CREDITS.relative_to(RACINE)}")
     return 0

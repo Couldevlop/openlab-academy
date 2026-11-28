@@ -1,0 +1,145 @@
+{
+  "_lisez_moi": "Catalogue des illustrations rapportées du web. Source unique : le script docs/Ressources/illustrations.py le lit pour télécharger et vérifier, et test_illustrations_sourcees le lit pour contrôler ce que le dépôt livre. Il vit ici, dans l'application, parce que le banc Frappe ne reçoit que apps/openlab_academy : un catalogue resté dans docs/ rendait le test introuvable dans le conteneur, donc rouge là où il compte le plus.",
+  "licences_admises": {
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Domaine public": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+  },
+  "figures": [
+    {
+      "nom": "source-boucle-react.png",
+      "auteur_court": "Yao et al.",
+      "origine": "arxiv",
+      "ref": "2210.03629",
+      "page": 1,
+      "zone": [
+        95,
+        60,
+        520,
+        470
+      ],
+      "zoom": 2.6,
+      "auteur": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
+      "oeuvre": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2210.03629",
+      "sujet": "La boucle Think, Act, Observe, comparée aux trois autres façons de demander",
+      "credit": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0",
+      "empreinte": "84dc4f1393a592e8f2a1f321f2e44409b4d9df648af91839fd4090da75569ce3"
+    },
+    {
+      "nom": "source-arbre-de-pensees.png",
+      "auteur_court": "Yao et al.",
+      "origine": "arxiv",
+      "ref": "2305.10601",
+      "page": 1,
+      "zone": [
+        100,
+        60,
+        515,
+        282
+      ],
+      "zoom": 2.6,
+      "auteur": "Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan",
+      "oeuvre": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2305.10601",
+      "sujet": "Quatre façons de décomposer un problème, de la réponse directe à l'arbre exploré",
+      "credit": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0",
+      "empreinte": "f656822894133712586c55bd77bd57e66ed87fc0b6d06c02e6f70f45f74efc21"
+    },
+    {
+      "nom": "source-reflexion-reprise.png",
+      "auteur_court": "Shinn et al.",
+      "origine": "arxiv",
+      "ref": "2303.11366",
+      "page": 3,
+      "zone": [
+        100,
+        60,
+        515,
+        296
+      ],
+      "zoom": 2.6,
+      "auteur": "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao",
+      "oeuvre": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2303.11366",
+      "sujet": "Mémoire courte, mémoire longue et retour d'échec : l'agent qui reprend après s'être trompé",
+      "credit": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0",
+      "empreinte": "d6b0ef3faf55983314095d715541e74a319bb56ca2f5eada72bf630ea050676d"
+    },
+    {
+      "nom": "source-chaine-de-pensee.png",
+      "auteur_court": "Wei et al.",
+      "origine": "arxiv",
+      "ref": "2201.11903",
+      "page": 0,
+      "zone": [
+        100,
+        442,
+        515,
+        672
+      ],
+      "zoom": 2.6,
+      "auteur": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou",
+      "oeuvre": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2201.11903",
+      "sujet": "Le même problème, avec et sans l'exemple qui montre le raisonnement",
+      "credit": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1, Wei et al., CC BY 4.0",
+      "empreinte": "0906421c0f188e4f9812ec32a04bbd42c31c4384d4ab3ef69c0a043efa0d3275"
+    },
+    {
+      "nom": "source-transformeur-complet.png",
+      "origine": "commons",
+      "ref": "File:Transformer, full architecture.png",
+      "auteur": "dvgodoy",
+      "oeuvre": "Transformer, full architecture",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png",
+      "sujet": "L'architecture complète d'un transformeur, encodeur et décodeur",
+      "credit": "Transformer, full architecture, dvgodoy, CC BY 4.0",
+      "empreinte": "da89a132593c72f399151d4446a148c7e734a16076b5d3ec16335e61ed48c09c"
+    },
+    {
+      "nom": "source-attention-multi-tetes.png",
+      "origine": "commons",
+      "ref": "File:Multiheaded attention, block diagram.png",
+      "auteur": "dvgodoy",
+      "oeuvre": "Multiheaded attention, block diagram",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png",
+      "sujet": "L'attention à plusieurs têtes, vue en blocs",
+      "credit": "Multiheaded attention, block diagram, dvgodoy, CC BY 4.0",
+      "empreinte": "5309a32c84e621f22cda7f96a4dafec8210c3b2bd16ff184d62d78a9442ae743"
+    },
+    {
+      "nom": "source-index-hnsw.png",
+      "origine": "commons",
+      "ref": "File:Hierarchical Navigable Small World (HNSW).png",
+      "auteur": "Rose electric",
+      "oeuvre": "Hierarchical Navigable Small World (HNSW)",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png",
+      "sujet": "L'index vectoriel en graphe de voisinage, et sa recherche par étages",
+      "credit": "Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0",
+      "empreinte": "25a3d54452e419516f4b87552f003a10ac1acb86e4595f64de21be142c411381"
+    },
+    {
+      "nom": "source-plongements-cbow.png",
+      "origine": "commons",
+      "ref": "File:Word embeddings CBOW.svg",
+      "auteur": "Jeran Renz",
+      "oeuvre": "Word embeddings CBOW",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg",
+      "sujet": "Apprendre un plongement en devinant le mot d'après son entourage",
+      "credit": "Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0",
+      "empreinte": "74df8188f13ba166cfcc949c59d06c1d2988f1b14f783f846d68546dcf033be9"
+    }
+  ]
+}

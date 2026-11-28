@@ -50,7 +50,7 @@ rect[class^='b-']{stroke-width:1.5}
 </style>
 <rect width="900" height="350" fill="var(--surface)"/>
 <text x="450" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Deux projets agentiques sur cinq seraient abandonnés avant fin 2027.</text>
-<text x="450" y="56" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les causes citées sont le coût, la valeur mal établie et la maîtrise du risque, jamais la capacité des modèles.</text>
+<text x="450" y="56" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Gartner cite le coût croissant, la valeur d&#x27;affaires mal établie et l&#x27;insuffisance des contrôles du risque.</text>
 <path d="M 250 200 L 250 102 A 98 98 0 0 1 307.6 279.28 Z" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
 <text x="307.79" y="185.22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">40 %</text>
 <path d="M 250 200 L 307.6 279.28 A 98 98 0 1 1 250 102 Z" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>

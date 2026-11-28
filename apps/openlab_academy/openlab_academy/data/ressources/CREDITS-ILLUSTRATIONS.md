@@ -156,8 +156,7 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-chaine-de-pensee.png` | Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1 | Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2201.11903 |
 | `source-transformeur-complet.png` | Transformer, full architecture | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png |
 | `source-attention-multi-tetes.png` | Multiheaded attention, block diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png |
-| `source-attention-causale.png` | Decoder self-attention with causal masking, detailed diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png |
 | `source-index-hnsw.png` | Hierarchical Navigable Small World (HNSW) | Rose electric | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png |
-| `source-plongements-cbow-skipgram.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
+| `source-plongements-cbow.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
 
 <!-- illustrations-sourcees:fin -->

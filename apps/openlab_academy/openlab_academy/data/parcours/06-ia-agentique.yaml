@@ -963,8 +963,8 @@ blocs:
             figures:
               - nom: plongements-geometrie.svg
                 legende: "Des mots proches par le sens, proches dans l'espace, et des relations qui ont une direction"
-              - nom: source-plongements-cbow-skipgram.png
-                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, celui dont descendent les vecteurs que vous indexerez en séance 9. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
+              - nom: source-plongements-cbow.png
+                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, où le sens d'un mot se déduit des mots qui l'encadrent. Les modèles d'aujourd'hui produisent leurs vecteurs autrement, mais l'intuition reste celle là. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
           - titre: Attention et fenêtre de contexte, le coût caché
             texte: >-
               Deux coûts se cachent derrière le mot contexte, et on les confond souvent. Le premier est le
@@ -1016,8 +1016,6 @@ blocs:
                 legende: "La fenêtre de contexte est ce que le modèle peut relire d'un coup, pas ce qu'il sait"
               - nom: cout-du-contexte.svg
                 legende: "Six tours d'agent, et les jetons d'entrée cumulés : le total ne monte pas en ligne droite"
-              - nom: source-attention-causale.png
-                legende: "Le masque causal vu en détail : chaque jeton ne regarde que ceux qui le précèdent, ce qui explique qu'un modèle de génération ne puisse jamais relire la suite de votre phrase. Decoder self-attention with causal masking, detailed diagram, dvgodoy, CC BY 4.0"
           - titre: Dans le moteur, l'architecture d'un transformeur
             texte: >-
               L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement changé
@@ -1098,7 +1096,7 @@ blocs:
               - nom: source-transformeur-complet.png
                 legende: "La même architecture, telle qu'elle est publiée et telle que vous la retrouverez dans la littérature : encodeur à gauche, décodeur à droite, et les blocs empilés de part et d'autre. Transformer, full architecture, dvgodoy, CC BY 4.0"
               - nom: source-attention-multi-tetes.png
-                legende: "L'attention à plusieurs têtes en blocs : plusieurs regards sur la même phrase, concaténés puis projetés, ce qui est la seule nouveauté réelle de l'article de 2017. Multiheaded attention, block diagram, dvgodoy, CC BY 4.0"
+                legende: "L'attention à plusieurs têtes en blocs : plusieurs regards sur la même phrase, concaténés puis projetés en un seul vecteur de contexte. Requête, clé et valeur entrent en bas, et chaque tête les projette à sa façon avant que l'attention ne soit calculée. Multiheaded attention, block diagram, dvgodoy, CC BY 4.0"
           - titre: L'échantillonnage, ou comment on règle le hasard
             texte: >-
               La dernière couche donne des scores ; elle ne choisit pas. Le choix revient à
@@ -1924,7 +1922,7 @@ blocs:
               - nom: chaine-de-prompts.svg
                 legende: "Quatre prompts nets, quatre validations, au lieu d'un prompt qui s'allonge"
               - nom: source-arbre-de-pensees.png
-                legende: "Quatre façons de conduire un modèle vers une réponse, de la réponse directe à l'arbre exploré avec retour en arrière : votre chaîne de prompts est la deuxième, et la quatrième coûte cher. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0"
+                legende: "Quatre façons de conduire un modèle vers une réponse : la réponse directe, le raisonnement en chaîne, plusieurs raisonnements mis au vote, puis l'arbre exploré avec retour en arrière. Découper un prompt en plusieurs appels et découper un raisonnement en plusieurs branches sont deux choses différentes ; cette figure montre la seconde, et la dernière colonne coûte cher. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0, https://arxiv.org/abs/2305.10601"
           - titre: Trois techniques pour fiabiliser un résultat
             texte: >-
               L'autocritique consiste à faire produire, puis à faire relire selon des critères explicites,
@@ -5101,8 +5099,6 @@ blocs:
             figures:
               - nom: etat-reprise.svg
                 legende: "Chaque transition est écrite avant d'être annoncée : une reprise mène à l'état déjà atteint."
-              - nom: source-reflexion-reprise.png
-                legende: "Un agent qui apprend de son échec dans la même session : mémoire courte de trajectoire, mémoire longue d'expérience, et le retour qui repart dans l'acteur plutôt que dans un réentraînement. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0"
           - titre: La clé d'idempotence
             texte: >-
               Une clé d'idempotence est une chaîne qui identifie une action métier, pas un appel. « Relance
@@ -5435,6 +5431,8 @@ blocs:
             figures:
               - nom: dossier-quatre-memoires.png
                 legende: "Les quatre mémoires, et la compaction qui libère la fenêtre de contexte"
+              - nom: source-reflexion-reprise.png
+                legende: "Les deux mémoires, telles qu'un article les a posées : la trajectoire en mémoire courte, l'expérience accumulée d'un essai à l'autre en mémoire longue, et un retour d'échec qui repart dans l'acteur au lieu de passer par un réentraînement. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0, https://arxiv.org/abs/2303.11366"
           - titre: Point de contrôle, exécution durable, et ce qu'un moteur apporte
             texte: >-
               Votre état écrit avant d'agir est un point de contrôle, et c'est le nom qu'il porte partout
@@ -5881,7 +5879,7 @@ blocs:
               - nom: pipeline-rag.svg
                 legende: Le trajet d'une question, de la reformulation à la réponse citée
               - nom: source-index-hnsw.png
-                legende: "L'index vectoriel que vous appellerez sans le voir : un graphe de voisinage à étages, où la recherche descend du clairsemé vers le dense au lieu de comparer tous les vecteurs. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
+                legende: "Ce que font les index de production au delà de quelques milliers de passages : un graphe de voisinage à étages, où la recherche part du clairsemé et descend vers le dense au lieu de comparer tous les vecteurs. Votre séance en reste à la comparaison directe, qui suffit largement sur un corpus de cette taille. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
             code:
               - titre: recouvrement/recherche.py, le fichier complet
                 langage: python

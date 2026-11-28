@@ -2958,8 +2958,6 @@ blocs:
             figures:
               - nom: etat-reprise.svg
                 legende: "Chaque transition est écrite avant d'être annoncée : une reprise mène à l'état déjà atteint."
-              - nom: source-reflexion-reprise.png
-                legende: "Un agent qui apprend de son échec dans la même session : mémoire courte de trajectoire, mémoire longue d'expérience, et le retour qui repart dans l'acteur plutôt que dans un réentraînement. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0"
           - titre: La clé d'idempotence
             texte: >-
               Une clé d'idempotence est une chaîne qui identifie une action métier, pas un appel. « Relance
@@ -3292,6 +3290,8 @@ blocs:
             figures:
               - nom: dossier-quatre-memoires.png
                 legende: "Les quatre mémoires, et la compaction qui libère la fenêtre de contexte"
+              - nom: source-reflexion-reprise.png
+                legende: "Les deux mémoires, telles qu'un article les a posées : la trajectoire en mémoire courte, l'expérience accumulée d'un essai à l'autre en mémoire longue, et un retour d'échec qui repart dans l'acteur au lieu de passer par un réentraînement. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0, https://arxiv.org/abs/2303.11366"
           - titre: Point de contrôle, exécution durable, et ce qu'un moteur apporte
             texte: >-
               Votre état écrit avant d'agir est un point de contrôle, et c'est le nom qu'il porte partout
