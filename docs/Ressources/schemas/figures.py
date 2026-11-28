@@ -2896,11 +2896,11 @@ def trois_sources_projet_final() -> Dessin:
          ["dernier_palier et", "date_derniere_relance"], "déjà livrée,",
          "depuis la séance 4"),
         ("Le corpus", "s1", "connaissances/*.md",
-         ["la règle du palier 2,", "et celle du palier 3"], "créée en séance 9,",
-         "par vous"),
-        ("L'API métier simulée", "s2", "outils/api_metier_simulee.py",
-         ["les douze factures,", "servies par pages de cinq"], "à construire,",
-         "sur la boucle locale"),
+         ["la règle du palier 2,", "et celle du palier 3"], "écrit en séance 9,",
+         "livré avec le dépôt"),
+        ("Le système d'information", "s2", "integrations/ + semer_bac_a_sable.py",
+         ["trois adaptateurs ERP,", "et un bac à sable local"], "livré en séance 18,",
+         "à éprouver par vous"),
     ]
     for i, (nom, teinte, fichier, corps, bas1, bas2) in enumerate(sources):
         x = 24 + i * 306
@@ -2913,7 +2913,7 @@ def trois_sources_projet_final() -> Dessin:
     pieges = [
         ("une date de relance sans palier", "enregistré ne prouve aucune relance"),
         ("une question hors corpus obtient", "un refus, pas une réponse inventée"),
-        ("qui ignore la pagination ne voit", "que 2 230 000 F CFA sur 7 730 000"),
+        ("un adaptateur qui ne boucle pas", "perd des lignes sans lever d'erreur"),
     ]
     for i, piege in enumerate(pieges):
         x = 24 + i * 306

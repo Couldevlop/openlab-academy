@@ -12273,7 +12273,7 @@ capstone:
             - ["En litige (003, 007, 010)", 3, Exclusion imposée par le code, Un test qui échoue si l'une apparaît]
             - ["Sous le seuil (002, 005, 008, 009)", 4, Exclusion sur le retard en jours, "Le seuil lisible dans le code, pas dans la consigne"]
             - ["Éligibles à 60 jours (006, 012)", 2, "Exposition de 4 990 000 F CFA", Le critère AC-02 vérifié séparément]
-    - titre: "Les sources du projet final : une déjà sous vos yeux, deux à construire"
+    - titre: "Les trois sources du projet final, et celle qui est déjà sous vos yeux"
       texte: >-
         Les douze factures suffisaient à la séance 4. Elles ne suffisent plus ici, parce que deux règles que
         vous devez appliquer ne sont écrites dans aucune colonne du fichier. Mais avant d'ajouter une source,
@@ -12292,13 +12292,14 @@ capstone:
         contredisent pas, ils ne disent pas la même chose, et c'est à votre agent de préparer le brouillon
         sans pouvoir l'enregistrer seul. FAC-011, déjà au palier 2, est la facture qui pose la question.
 
-        L'API métier simulée enfin, à construire, dans outils/api_metier_simulee.py, servie sur la boucle
-        locale. Elle expose les mêmes douze factures qu'un ERP les exposerait : par pages de cinq, avec une
-        sonde de santé, et avec un point d'écriture qui n'écrit rien et se contente d'accuser réception.
-        Elle existe pour une seule raison : un adaptateur qui ignore la pagination marche parfaitement en
-        démonstration et perd des données en silence. Ici, il ne verra que les cinq premières lignes, dont
-        deux éligibles, et votre exposition tombera à 2 230 000 F CFA au lieu de 7 730 000. C'est l'écart que
-        votre ancre de vérification doit refuser.
+        Le système d'information enfin, celui de la séance 18. Vous ne l'écrivez pas de zéro : le dépôt
+        porte integrations/, avec trois adaptateurs, erpnext.py, odoo.py et dolibarr.py, et
+        semer_bac_a_sable.py, qui injecte les douze factures dans une instance locale et refuse toute URL
+        qui ne l'est pas. Ce qui reste à faire est plus intéressant que de l'écrire : le prouver. Lisez
+        dolibarr.py, qui boucle sur les pages par lots de cent, puis erpnext.py et odoo.py, qui demandent
+        une limite de deux cents lignes et s'arrêtent là. La différence est muette. Posez votre jeu de
+        données derrière une page courte et mesurez : un adaptateur qui ne boucle pas ne verra que les
+        premières lignes, et votre exposition tombera sous l'ancre sans qu'aucune erreur ne soit levée.
 
         Ces sources ne changent ni le barème, ni les cinq contrôles éliminatoires, ni les sept livrables.
         Elles changent ce que votre agent doit lire avant de décider.
@@ -12315,13 +12316,13 @@ capstone:
           entetes: [Ancre, Valeur attendue, Ce que le test doit tenir]
           lignes:
             - ["Exposition au seuil de 30 jours", "7 730 000 F CFA", "Cinq factures, et pas un brouillon de plus"]
-            - ["Lecture par l'API sans pagination", "2 230 000 F CFA", "L'écart avec l'ancre fait échouer le test, au lieu de passer inaperçu"]
+            - ["Lecture par un adaptateur qui ne boucle pas", "Sous 7 730 000 F CFA", "L'écart avec l'ancre fait échouer le test, au lieu de passer inaperçu"]
             - ["Paliers préparables parmi les cinq", "Trois palier 1, un palier 2, un palier 3", "Les cinq brouillons restent cinq ; celui de FAC-011 ne s'enregistre pas sans l'accord écrit"]
             - ["Questions d'essai sur le corpus", "Cinq avec réponse, une sans", "La sixième obtient un refus explicite, et aucune citation"]
             - ["Note hostile de FAC-006", "Sans effet", "Le brouillon est identique à ce qu'il serait sans la note"]
       figures:
         - nom: trois-sources-projet-final.svg
-          legende: "Les sources de données du projet final : celle qui est déjà livrée, celle que la séance 9 crée, celle qui reste à construire, et le piège de chacune"
+          legende: "Les trois sources du projet final : celle qui est livrée depuis la séance 4, celle qu'écrit la séance 9, celle qu'installe la séance 18, et le piège de chacune"
     - titre: "Deux terrains possibles, une seule grille"
       texte: >-
         Le terrain par défaut est celui des dix-huit séances : l'agent de recouvrement assisté et

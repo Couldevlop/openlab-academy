@@ -6,8 +6,8 @@ import yaml
 
 from openlab_academy.domain.parcours import Annonce, Niveau, Parcours
 from openlab_academy.domain.reglages import Reglages
-from openlab_academy.infrastructure.yaml_source import (PARCOURS_DIR, FormatInvalide, _Lecteur, charger_dossier,
-                                                       depuis_dict)
+from openlab_academy.infrastructure.yaml_source import (PARCOURS_DIR, FormatInvalide, _Lecteur, _SansDoublon,
+                                                       charger_dossier, depuis_dict)
 from openlab_academy.tests.fabriques import parcours_brut
 
 
@@ -230,6 +230,23 @@ class TestChargementDossier(unittest.TestCase):
         """
         with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: la clé « figures » est déclarée"):
             self._charger(**{"x.yaml": "title: T\nfigures: [a]\nfigures: [b]\n"})
+
+    def test_une_cle_de_fusion_reste_acceptee(self):
+        """`<<` n'est pas une clé en double : PyYAML l'aplatit avant de construire le bloc.
+
+        Le garde des doublons a d'abord lu le bloc brut, et refusait alors tout document portant
+        une ancre fusionnée, ce que PyYAML accepte depuis toujours. Aucun parcours livré n'en
+        porte, et rien ne l'aurait dit.
+        """
+        fusion = "commun: &c {title: T, duree: 3}\nparcours: {<<: *c, title: U}\n"
+        self.assertEqual(yaml.load(fusion, Loader=_SansDoublon)["parcours"],
+                         {"title": "U", "duree": 3})
+
+    def test_une_cle_non_hachable_reste_une_erreur_de_format(self):
+        """Une clé composite sort en FormatInvalide, et non en TypeError brute."""
+        composite = "? [a, b]\n: c\n"
+        with self.assertRaises(FormatInvalide):
+            self._charger(**{"x.yaml": composite})
 
     def test_yaml_malforme(self):
         with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide"):

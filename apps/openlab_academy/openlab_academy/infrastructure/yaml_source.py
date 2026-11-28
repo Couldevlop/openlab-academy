@@ -391,10 +391,23 @@ class _SansDoublon(yaml.SafeLoader):
     """
 
     def construct_mapping(self, noeud, deep=False):  # noqa: N802  (signature de PyYAML)
+        # Le contrôle porte sur le bloc **tel qu'il est écrit**, avant que PyYAML n'y verse les
+        # ancres fusionnées : après fusion, une clé redéfinie par dessus un « << » est normale et
+        # c'est la redéfinition qui doit gagner. La clé de fusion elle même n'est pas une clé du
+        # bloc, c'est l'ordre d'y verser un autre bloc ; la lire comme une clé ordinaire refusait
+        # tout document à ancre fusionnée, ce que PyYAML accepte depuis toujours.
         vues = set()
-        for cle_noeud, _ in noeud.value:
-            cle = self.construct_object(cle_noeud, deep=deep)
-            if cle in vues:
+        for cle_noeud, _ in getattr(noeud, "value", ()):
+            if getattr(cle_noeud, "tag", "") == "tag:yaml.org,2002:merge":
+                continue
+            try:
+                cle = self.construct_object(cle_noeud, deep=deep)
+                deja_vue = cle in vues
+            except (TypeError, yaml.YAMLError):
+                # Clé composite, non hachable, ou tag que le chargeur sûr refuse : PyYAML dit
+                # mieux que nous ce qui ne va pas, et c'est lui qui lèvera.
+                continue
+            if deja_vue:
                 raise _CleEnDouble(
                     None, None,
                     f"la clé « {cle} » est déclarée deux fois dans le même bloc ; YAML ne "

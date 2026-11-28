@@ -63,15 +63,15 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="471" y="136" text-anchor="middle" font-size="10" fill="var(--attenue)">connaissances/*.md</text>
 <text x="471" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">la règle du palier 2,</text>
 <text x="471" y="183" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et celle du palier 3</text>
-<text x="471" y="214" text-anchor="middle" font-size="11" fill="var(--encre2)">créée en séance 9,</text>
-<text x="471" y="232" text-anchor="middle" font-size="11" fill="var(--encre2)">par vous</text>
+<text x="471" y="214" text-anchor="middle" font-size="11" fill="var(--encre2)">écrit en séance 9,</text>
+<text x="471" y="232" text-anchor="middle" font-size="11" fill="var(--encre2)">livré avec le dépôt</text>
 <rect x="636" y="86" width="282" height="166" rx="8" class="b-s2" fill="var(--surface)"/>
-<text x="777" y="114" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s2)">L&#x27;API métier simulée</text>
-<text x="777" y="136" text-anchor="middle" font-size="10" fill="var(--attenue)">outils/api_metier_simulee.py</text>
-<text x="777" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les douze factures,</text>
-<text x="777" y="183" text-anchor="middle" font-size="11.5" fill="var(--encre2)">servies par pages de cinq</text>
-<text x="777" y="214" text-anchor="middle" font-size="11" fill="var(--encre2)">à construire,</text>
-<text x="777" y="232" text-anchor="middle" font-size="11" fill="var(--encre2)">sur la boucle locale</text>
+<text x="777" y="114" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s2)">Le système d&#x27;information</text>
+<text x="777" y="136" text-anchor="middle" font-size="10" fill="var(--attenue)">integrations/ + semer_bac_a_sable.py</text>
+<text x="777" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">trois adaptateurs ERP,</text>
+<text x="777" y="183" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et un bac à sable local</text>
+<text x="777" y="214" text-anchor="middle" font-size="11" fill="var(--encre2)">livré en séance 18,</text>
+<text x="777" y="232" text-anchor="middle" font-size="11" fill="var(--encre2)">à éprouver par vous</text>
 <path d="M 165 254 L 165 276" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
 <rect x="24" y="280" width="282" height="76" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="165" y="302" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--critique)">le piège</text>
@@ -85,8 +85,8 @@ rect[class^='b-']{stroke-width:1.5}
 <path d="M 777 254 L 777 276" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
 <rect x="636" y="280" width="282" height="76" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="777" y="302" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--critique)">le piège</text>
-<text x="777" y="322" text-anchor="middle" font-size="11" fill="var(--encre2)">qui ignore la pagination ne voit</text>
-<text x="777" y="339" text-anchor="middle" font-size="11" fill="var(--encre2)">que 2 230 000 F CFA sur 7 730 000</text>
+<text x="777" y="322" text-anchor="middle" font-size="11" fill="var(--encre2)">un adaptateur qui ne boucle pas</text>
+<text x="777" y="339" text-anchor="middle" font-size="11" fill="var(--encre2)">perd des lignes sans lever d&#x27;erreur</text>
 <text x="470" y="392" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Ces sources ne changent ni le barème, ni les cinq contrôles éliminatoires, ni les sept livrables.</text>
 <text x="470" y="414" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elles changent ce que votre agent doit lire avant de décider.</text>
 </svg>
