@@ -111,6 +111,37 @@ class TestDecoupage(unittest.TestCase):
                 self.assertTrue(partie.capstone.titre.startswith("Jalon "))
                 self.assertIn("projet final", partie.capstone.contexte)
 
+    def test_chaque_jalon_porte_un_bareme_qui_fait_cent(self):
+        """Un jalon qui se rend seul se note seul : chaque partie I à III porte sa grille pondérée.
+
+        Le total est vérifié parce qu'une grille qui ne fait pas cent se corrige au jugé, ce qui est
+        exactement ce qu'une grille doit empêcher. La quatrième partie n'est pas concernée : elle
+        porte le projet final, dont le barème sur cent est déjà celui de l'énoncé complet.
+        """
+        for partie in self.parties[:3]:
+            grilles = [t for s in partie.capstone.cours for t in s.tableaux
+                       if "Points" in t.entetes]
+            with self.subTest(partie.capstone.titre[:20]):
+                self.assertEqual(len(grilles), 1, "un jalon porte une grille, et une seule")
+                (grille,) = grilles
+                colonne = grille.entetes.index("Points")
+                points = [int(ligne[colonne]) for ligne in grille.lignes]
+                self.assertEqual(sum(points), 100, points)
+                self.assertTrue(all(p > 0 for p in points), points)
+                # une ligne à elle seule ne doit pas décider du jalon : au delà de 40 %, la grille
+                # cesse d'être une grille et devient une condition unique déguisée
+                self.assertLessEqual(max(points), 40, points)
+
+    def test_le_projet_final_garde_le_bareme_de_l_enonce_complet(self):
+        """La partie IV ne réécrit pas la grille : elle porte celle des huit domaines, sur cent."""
+        final = self.parties[3].capstone
+        grilles = [t for s in final.cours for t in s.tableaux if "Points" in t.entetes]
+        self.assertEqual(len(grilles), 1)
+        (grille,) = grilles
+        colonne = grille.entetes.index("Points")
+        self.assertEqual(sum(int(ligne[colonne]) for ligne in grille.lignes), 100)
+        self.assertEqual(len(grille.lignes), 8)
+
     def test_charge_horaire_de_chaque_partie(self):
         for partie, (cle, _, nums, _) in zip(self.parties, DECOUPAGE):
             with self.subTest(cle):

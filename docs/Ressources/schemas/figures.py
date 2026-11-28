@@ -1567,8 +1567,9 @@ def attention_qkv() -> Dessin:
     d.texte(470, 380, "Ce qui a changé depuis 2017, et qui est public", taille=12, gras=True,
             couleur="s2")
     d.texte(470, 402, "RoPE pour la position (2021), FlashAttention pour la vitesse sans "
-                      "approximation (2022), GQA pour le partage des têtes de clés (2023), "
-                      "mélange d'experts (2024)", taille=11, couleur="encre2")
+                      "approximation (2022),", taille=11, couleur="encre2")
+    d.texte(470, 422, "GQA pour le partage des têtes de clés (2023), mélange d'experts (2024)",
+            taille=11, couleur="encre2")
     d.texte(470, 456, "Le bloc de 2017 n'a pas bougé : ce sont ses pièces qui ont fait "
                       "l'objet de propositions neuves.", taille=12, gras=True, couleur="encre")
     return d
@@ -2883,8 +2884,53 @@ def trois_adaptateurs_erp() -> Dessin:
     return d
 
 
+def trois_sources_projet_final() -> Dessin:
+    """Projet final : les trois sources qui s'ajoutent aux douze factures, et le piège de chacune."""
+    d = Dessin(940, 430, "Les trois sources qui s'ajoutent aux douze factures")
+    d.texte(470, 34, "Trois règles que vous devez appliquer ne sont écrites nulle part dans le "
+                     "fichier de factures.", taille=13.5, gras=True)
+    d.texte(470, 56, "Elles vivent dans des documents, dans un historique, et derrière un point "
+                     "d'accès réseau.", taille=12, couleur="encre2")
+    sources = [
+        ("Corpus de connaissances", "s1", "connaissances/*.md",
+         ["la politique de relance,", "une section par règle"],
+         "citer la règle appliquée,", "et refuser sans source"),
+        ("Historique des relances", "s3", "data/historique_relances.sqlite",
+         ["quels paliers sont partis,", "et à quelle date"],
+         "ouvert en lecture seule,", "par la connexion, pas par discipline"),
+        ("API métier simulée", "s2", "outils/api_metier_simulee.py",
+         ["les douze factures,", "servies par pages de cinq"],
+         "sonde de santé, et une écriture", "qui n'écrit rien"),
+    ]
+    for i, (nom, teinte, fichier, corps, bas1, bas2) in enumerate(sources):
+        x = 24 + i * 306
+        d.boite(x, 86, 282, 166, teinte=teinte)
+        d.texte(x + 141, 114, nom, taille=13.5, gras=True, couleur=teinte)
+        d.texte(x + 141, 136, fichier, taille=10, couleur="attenue")
+        d.lignes_de_texte(x + 141, 164, corps, taille=11.5, interligne=19)
+        d.texte(x + 141, 214, bas1, taille=11, couleur="encre2")
+        d.texte(x + 141, 232, bas2, taille=11, couleur="encre2")
+    pieges = [
+        "une question hors corpus obtient un refus,\npas une réponse inventée",
+        "un litige reste exclu, même s'il porte\nun historique de relance",
+        "un adaptateur qui ignore la pagination\nvoit cinq factures sur douze",
+    ]
+    for i, piege in enumerate(pieges):
+        x = 24 + i * 306
+        d.fleche(x + 141, 254, x + 141, 276, teinte="critique")
+        d.boite(x, 280, 282, 76, teinte="critique", tirets=True)
+        d.texte(x + 141, 302, "le piège", taille=10.5, gras=True, couleur="critique")
+        d.lignes_de_texte(x + 141, 322, piege.split("\n"), taille=11, interligne=17)
+    d.texte(470, 392, "Ces trois sources ne changent ni le barème, ni les cinq contrôles "
+                      "éliminatoires, ni les sept livrables.", taille=12, gras=True)
+    d.texte(470, 414, "Elles changent ce que votre agent doit lire avant de décider.",
+            taille=11.5, couleur="encre2")
+    return d
+
+
 FIGURES = {
     "marche-agentique.svg": marche_agentique,
+    "trois-sources-projet-final.svg": trois_sources_projet_final,
     "trois-pannes-multi-agents.svg": trois_pannes_multi_agents,
     "contrat-tache-rapport.svg": contrat_tache_rapport,
     "conteneur-quatre-points.svg": conteneur_quatre_points,

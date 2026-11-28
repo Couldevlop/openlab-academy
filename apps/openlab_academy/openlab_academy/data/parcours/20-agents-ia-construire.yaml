@@ -3550,6 +3550,27 @@ capstone:
         deux fois la même relance. Écrivez donc l'état avant l'action, jamais après, et donnez à chaque action
         une clé qui permette de dire qu'elle a déjà eu lieu. Le test qui coupe au milieu est la preuve que le
         correcteur cherche en premier.
+    - titre: "Le barème de ce jalon, et les deux conditions qui ne se rattrapent pas"
+      texte: >-
+        Cent points, répartis ci-dessous. La reprise pèse le quart à elle seule, et ce n'est pas une sévérité
+        gratuite : c'est le seul point de ce jalon qui ne s'improvise pas dans les trois heures de la séance.
+        Un agent qui refait un brouillon déjà écrit enverrait, en production, deux fois la même relance.
+
+        Deux conditions ne donnent aucun point et retirent la recevabilité. La première : aucun client de
+        messagerie dans le dépôt, même inutilisé, même commenté, parce que l'étape finale est une simulation
+        et qu'un client présent finit par être appelé. La seconde : un argument invalide ne doit jamais
+        atteindre l'outil ; un outil qui devine ce que le modèle voulait dire est un outil qui agira un jour
+        sur la mauvaise facture.
+      tableaux:
+        - titre: "Les six domaines du jalon II, et leur poids"
+          entetes: ["Domaine", "Points", "La preuve attendue"]
+          lignes:
+            - ["Reprise après interruption", "25", "Un test automatisé coupe l'exécution au milieu, relance, et aucun doublon n'apparaît"]
+            - ["Contrats d'outils et refus avant exécution", "20", "Un argument invalide est refusé avec un message, et l'outil n'est pas exécuté"]
+            - ["Installation vierge et suite de tests", "20", "Clonage, installation et scénario en dix minutes, tests verts"]
+            - ["Scénario complet en une commande", "15", "Les douze factures traitées jusqu'à la demande de validation"]
+            - ["Journal d'exécution lisible", "10", "Chaque appel nommé avec ses arguments, lisible par une personne"]
+            - ["Bornes de la boucle", "10", "Budget d'étapes atteint, arrêt net, message qui dit quelle garde a parlé"]
     - titre: "Résumé du projet final"
       texte: >-
         Vous livrez l'agent de recouvrement qui s'exécute de bout en bout jusqu'à la demande de validation :

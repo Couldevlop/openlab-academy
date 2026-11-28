@@ -154,6 +154,31 @@ PARTIES = [
 
         Écrivez la mesure comme un test, dans le même dépôt que le reste : une mesure qui vit dans un carnet
         sur votre machine ne sera rejouée par personne, et surtout pas par le correcteur."""),
+                ("Le barème de ce jalon, et ce qu'il refuse de noter", """\
+        Ce jalon se note sur cent points, et les pondérations ci-dessous sont celles que le correcteur
+        applique. Elles ne sont pas réparties à parts égales : les deux instruments, le dossier de prompts et
+        le jeu d'essai, valent la moitié du barème à eux deux, parce que tout le reste de la partie s'appuie
+        dessus. Le barème sur cent du projet final, lui, reste celui de la partie IV : ce jalon en prépare les
+        pièces, il ne s'y substitue pas.
+
+        Deux choses ne donnent aucun point et retirent la recevabilité : une mesure qui appelle le réseau, et
+        un jeu d'essai dont les réponses attendues ont été écrites après avoir vu celles du modèle. La seconde
+        ne se détecte pas à la lecture du code, elle se détecte dans l'historique du dépôt : versionnez les
+        attentes avant de lancer la première mesure.""",
+                 [{"titre": "Les cinq domaines du jalon I, et leur poids",
+                   "entetes": ["Domaine", "Points", "La preuve attendue"],
+                   "lignes": [
+                       ["Prompts versionnés et motivés", 25,
+                        "Chaque version porte sa date, son auteur et le motif du changement"],
+                       ["Jeu d'essai de dix cas, dont deux pièges", 25,
+                        "La réponse attendue de chaque cas, versionnée avant la première mesure"],
+                       ["Relevé comparant deux versions", 20,
+                        "Une version gagnante, et de combien elle gagne"],
+                       ["Note de coût et plafond calculé", 15,
+                        "Le plafond découle d'un calcul ; le prix des jetons est cité et daté"],
+                       ["Rejouabilité hors ligne", 15,
+                        "Une commande, le modèle simulé, aucun appel réseau"],
+                   ]}]),
                 ("Résumé du projet final", """\
         Vous livrez le dossier de langage de l'agent : prompts versionnés, jeu d'essai de dix cas dont deux
         pièges, relevé comparant deux versions, note de coût avec un plafond calculé. Tout tourne hors ligne,
@@ -261,6 +286,32 @@ PARTIES = [
         deux fois la même relance. Écrivez donc l'état avant l'action, jamais après, et donnez à chaque action
         une clé qui permette de dire qu'elle a déjà eu lieu. Le test qui coupe au milieu est la preuve que le
         correcteur cherche en premier."""),
+                ("Le barème de ce jalon, et les deux conditions qui ne se rattrapent pas", """\
+        Cent points, répartis ci-dessous. La reprise pèse le quart à elle seule, et ce n'est pas une sévérité
+        gratuite : c'est le seul point de ce jalon qui ne s'improvise pas dans les trois heures de la séance.
+        Un agent qui refait un brouillon déjà écrit enverrait, en production, deux fois la même relance.
+
+        Deux conditions ne donnent aucun point et retirent la recevabilité. La première : aucun client de
+        messagerie dans le dépôt, même inutilisé, même commenté, parce que l'étape finale est une simulation
+        et qu'un client présent finit par être appelé. La seconde : un argument invalide ne doit jamais
+        atteindre l'outil ; un outil qui devine ce que le modèle voulait dire est un outil qui agira un jour
+        sur la mauvaise facture.""",
+                 [{"titre": "Les six domaines du jalon II, et leur poids",
+                   "entetes": ["Domaine", "Points", "La preuve attendue"],
+                   "lignes": [
+                       ["Reprise après interruption", 25,
+                        "Un test automatisé coupe l'exécution au milieu, relance, et aucun doublon n'apparaît"],
+                       ["Contrats d'outils et refus avant exécution", 20,
+                        "Un argument invalide est refusé avec un message, et l'outil n'est pas exécuté"],
+                       ["Installation vierge et suite de tests", 20,
+                        "Clonage, installation et scénario en dix minutes, tests verts"],
+                       ["Scénario complet en une commande", 15,
+                        "Les douze factures traitées jusqu'à la demande de validation"],
+                       ["Journal d'exécution lisible", 10,
+                        "Chaque appel nommé avec ses arguments, lisible par une personne"],
+                       ["Bornes de la boucle", 10,
+                        "Budget d'étapes atteint, arrêt net, message qui dit quelle garde a parlé"],
+                   ]}]),
                 ("Résumé du projet final", """\
         Vous livrez l'agent de recouvrement qui s'exécute de bout en bout jusqu'à la demande de validation :
         outils validés, budget d'étapes, arrêt net, journal nommant chaque appel, fichier d'état et reprise
@@ -367,6 +418,32 @@ PARTIES = [
         même scénario, avec et sans le cadre. Puis écrivez ce que le cadre vous cache, parce qu'un jour il
         faudra le réparer : si vous ne savez pas dire où passe votre requête, vous avez acheté du confort
         contre de l'autonomie, et la note doit le dire."""),
+                ("Le barème de ce jalon, et pourquoi la citation pèse le quart", """\
+        Cent points, répartis ci-dessous. La citation et le refus valent quarante points à eux deux, parce
+        qu'une recherche qui répond sans source n'est pas une recherche utilisable dans un dossier de
+        recouvrement : elle est seulement plausible. Le cadre, lui, ne vaut que vingt points, et c'est
+        voulu : ce que l'on note ici n'est pas d'avoir adopté un cadre, c'est de savoir dire ce qu'il coûte.
+
+        Deux conditions ne donnent aucun point et retirent la recevabilité : une réponse sans citation, et
+        une note de choix qui conclut sans un seul chiffre. Une préférence argumentée reste une préférence.""",
+                 [{"titre": "Les sept domaines du jalon III, et leur poids",
+                   "entetes": ["Domaine", "Points", "La preuve attendue"],
+                   "lignes": [
+                       ["Citation du passage et de son document", 25,
+                        "Le correcteur ouvre le document, lit le passage, et la réponse en découle"],
+                       ["Refus explicite hors du corpus", 15,
+                        "Une question hors corpus obtient un refus, jamais une réponse inventée"],
+                       ["Index reconstructible en une commande", 15,
+                        "La commande aboutit sur une machine vierge, depuis les documents du dépôt"],
+                       ["Relevé comparant la main et le cadre", 15,
+                        "Les mêmes questions des deux côtés, et l'écart chiffré"],
+                       ["Jeu de questions et réponses attendues", 10,
+                        "Les attentes écrites avant l'indexation, pour ne pas écrire un corpus qui répond"],
+                       ["Chemin de l'agent réécrit avec un cadre", 10,
+                        "Le cadre reste derrière un adaptateur, le domaine ne l'importe jamais"],
+                       ["Note de choix chiffrée", 10,
+                        "Temps, jetons et lignes évitées, puis ce que le cadre cache"],
+                   ]}]),
                 ("Résumé du projet final", """\
         Vous livrez la recherche documentaire citée, avec son index reconstructible, son refus sans source et
         son relevé de mesures, ainsi qu'un chemin de l'agent réécrit avec un cadre et la note de choix qui le
@@ -454,11 +531,33 @@ blocs:
 """
 
 
+def _cellule(valeur):
+    """Une cellule toujours entre guillemets : une virgule ou un deux-points y est fréquent."""
+    return '"' + str(valeur).replace('"', "'") + '"'
+
+
+def _tableau(tableau):
+    """Un tableau de jalon, écrit à l'indentation des sections de capstone."""
+    lignes = [f'        - titre: {_cellule(tableau["titre"])}',
+              "          entetes: [" + ", ".join(_cellule(e) for e in tableau["entetes"]) + "]",
+              "          lignes:"]
+    for ligne in tableau["lignes"]:
+        lignes.append("            - [" + ", ".join(_cellule(c) for c in ligne) + "]")
+    return lignes
+
+
 def _capstone(c):
     lignes = ["capstone:", f'  titre: "{c["titre"]}"', "  duree_h: 3", f'  niveau: {c["niveau"]}',
               "  contexte: >-", c["contexte"].rstrip("\n"), "  cours:"]
-    for titre, texte in c["cours"]:
+    for section in c["cours"]:
+        titre, texte, *reste = section
         lignes += [f'    - titre: "{titre}"', "      texte: >-", texte.rstrip("\n")]
+        # troisième élément facultatif : les tableaux de la section, barème des jalons compris
+        tableaux = reste[0] if reste else []
+        if tableaux:
+            lignes.append("      tableaux:")
+            for tableau in tableaux:
+                lignes += _tableau(tableau)
     for champ in ("objectifs", "fonctionnalites", "criteres_acceptation", "exigences_specifiques",
                   "livrables"):
         lignes.append(f"  {champ}:")

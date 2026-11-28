@@ -95,6 +95,21 @@ class Dessin:
 
     def texte(self, x: float, y: float, contenu: str, *, taille: float = 13, gras: bool = False,
               ancre: str = "middle", couleur: str = "encre") -> None:
+        """Une ligne de texte, refusée si elle sort du dessin.
+
+        Un titre trop long ne se voit pas sur un aperçu : les rasteriseurs disponibles ici rendent
+        dans une police de repli plus étroite que le `system-ui` livré, si bien qu'une ligne qui
+        tient à l'aperçu peut déborder chez l'apprenant. Le contrôle est donc fait sur l'estimation,
+        à la construction. Le texte pivoté passe par `ajouter` et n'est pas concerné : il s'étend
+        en hauteur.
+        """
+        largeur = _largeur_estimee(contenu, taille) * (1.04 if gras else 1.0)
+        gauche = {"middle": x - largeur / 2, "start": x, "end": x - largeur}[ancre]
+        if gauche < -1 or gauche + largeur > self.largeur + 1:
+            raise ValueError(
+                f"texte : « {contenu[:48]} » déborde du dessin ({_n(gauche)} à "
+                f"{_n(gauche + largeur)} pour une largeur de {_n(self.largeur)}). "
+                f"Couper la ligne en deux, ou élargir le dessin.")
         poids = ' font-weight="600"' if gras else ""
         self.ajouter(f'<text x="{_n(x)}" y="{_n(y)}" text-anchor="{ancre}" font-size="{_n(taille)}"'
                      f'{poids} fill="var(--{couleur})">{_t(contenu)}</text>')

@@ -3674,6 +3674,26 @@ capstone:
         même scénario, avec et sans le cadre. Puis écrivez ce que le cadre vous cache, parce qu'un jour il
         faudra le réparer : si vous ne savez pas dire où passe votre requête, vous avez acheté du confort
         contre de l'autonomie, et la note doit le dire.
+    - titre: "Le barème de ce jalon, et pourquoi la citation pèse le quart"
+      texte: >-
+        Cent points, répartis ci-dessous. La citation et le refus valent quarante points à eux deux, parce
+        qu'une recherche qui répond sans source n'est pas une recherche utilisable dans un dossier de
+        recouvrement : elle est seulement plausible. Le cadre, lui, ne vaut que vingt points, et c'est
+        voulu : ce que l'on note ici n'est pas d'avoir adopté un cadre, c'est de savoir dire ce qu'il coûte.
+
+        Deux conditions ne donnent aucun point et retirent la recevabilité : une réponse sans citation, et
+        une note de choix qui conclut sans un seul chiffre. Une préférence argumentée reste une préférence.
+      tableaux:
+        - titre: "Les sept domaines du jalon III, et leur poids"
+          entetes: ["Domaine", "Points", "La preuve attendue"]
+          lignes:
+            - ["Citation du passage et de son document", "25", "Le correcteur ouvre le document, lit le passage, et la réponse en découle"]
+            - ["Refus explicite hors du corpus", "15", "Une question hors corpus obtient un refus, jamais une réponse inventée"]
+            - ["Index reconstructible en une commande", "15", "La commande aboutit sur une machine vierge, depuis les documents du dépôt"]
+            - ["Relevé comparant la main et le cadre", "15", "Les mêmes questions des deux côtés, et l'écart chiffré"]
+            - ["Jeu de questions et réponses attendues", "10", "Les attentes écrites avant l'indexation, pour ne pas écrire un corpus qui répond"]
+            - ["Chemin de l'agent réécrit avec un cadre", "10", "Le cadre reste derrière un adaptateur, le domaine ne l'importe jamais"]
+            - ["Note de choix chiffrée", "10", "Temps, jetons et lignes évitées, puis ce que le cadre cache"]
     - titre: "Résumé du projet final"
       texte: >-
         Vous livrez la recherche documentaire citée, avec son index reconstructible, son refus sans source et

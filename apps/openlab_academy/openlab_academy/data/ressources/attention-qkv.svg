@@ -80,6 +80,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="700" y="309" text-anchor="middle" font-size="11" fill="var(--encre2)">leurs sorties sont concaténées</text>
 <rect x="40" y="356" width="860" height="66" rx="8" class="b-s2" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="470" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">Ce qui a changé depuis 2017, et qui est public</text>
-<text x="470" y="402" text-anchor="middle" font-size="11" fill="var(--encre2)">RoPE pour la position (2021), FlashAttention pour la vitesse sans approximation (2022), GQA pour le partage des têtes de clés (2023), mélange d&#x27;experts (2024)</text>
+<text x="470" y="402" text-anchor="middle" font-size="11" fill="var(--encre2)">RoPE pour la position (2021), FlashAttention pour la vitesse sans approximation (2022),</text>
+<text x="470" y="422" text-anchor="middle" font-size="11" fill="var(--encre2)">GQA pour le partage des têtes de clés (2023), mélange d&#x27;experts (2024)</text>
 <text x="470" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Le bloc de 2017 n&#x27;a pas bougé : ce sont ses pièces qui ont fait l&#x27;objet de propositions neuves.</text>
 </svg>

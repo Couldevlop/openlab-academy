@@ -2230,6 +2230,27 @@ capstone:
 
         Écrivez la mesure comme un test, dans le même dépôt que le reste : une mesure qui vit dans un carnet
         sur votre machine ne sera rejouée par personne, et surtout pas par le correcteur.
+    - titre: "Le barème de ce jalon, et ce qu'il refuse de noter"
+      texte: >-
+        Ce jalon se note sur cent points, et les pondérations ci-dessous sont celles que le correcteur
+        applique. Elles ne sont pas réparties à parts égales : les deux instruments, le dossier de prompts et
+        le jeu d'essai, valent la moitié du barème à eux deux, parce que tout le reste de la partie s'appuie
+        dessus. Le barème sur cent du projet final, lui, reste celui de la partie IV : ce jalon en prépare les
+        pièces, il ne s'y substitue pas.
+
+        Deux choses ne donnent aucun point et retirent la recevabilité : une mesure qui appelle le réseau, et
+        un jeu d'essai dont les réponses attendues ont été écrites après avoir vu celles du modèle. La seconde
+        ne se détecte pas à la lecture du code, elle se détecte dans l'historique du dépôt : versionnez les
+        attentes avant de lancer la première mesure.
+      tableaux:
+        - titre: "Les cinq domaines du jalon I, et leur poids"
+          entetes: ["Domaine", "Points", "La preuve attendue"]
+          lignes:
+            - ["Prompts versionnés et motivés", "25", "Chaque version porte sa date, son auteur et le motif du changement"]
+            - ["Jeu d'essai de dix cas, dont deux pièges", "25", "La réponse attendue de chaque cas, versionnée avant la première mesure"]
+            - ["Relevé comparant deux versions", "20", "Une version gagnante, et de combien elle gagne"]
+            - ["Note de coût et plafond calculé", "15", "Le plafond découle d'un calcul ; le prix des jetons est cité et daté"]
+            - ["Rejouabilité hors ligne", "15", "Une commande, le modèle simulé, aucun appel réseau"]
     - titre: "Résumé du projet final"
       texte: >-
         Vous livrez le dossier de langage de l'agent : prompts versionnés, jeu d'essai de dix cas dont deux
