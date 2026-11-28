@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" aria-label="Les trois pannes propres au multi-agents, et leur parade">
+<title>Les trois pannes propres au multi-agents, et leur parade</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="400" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Aucune de ces trois pannes n&#x27;existe avec un agent unique : elles apparaissent le jour où vous en mettez deux.</text>
+<rect x="24" y="80" width="282" height="132" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="165" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">La boucle entre pairs</text>
+<text x="165" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">deux agents se renvoient la main,</text>
+<text x="165" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">chacun attendant de l&#x27;autre</text>
+<text x="165" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">une précision</text>
+<path d="M 165 216 L 165 240" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="24" y="244" width="282" height="114" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="165" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bon)">la parade</text>
+<text x="165" y="294" text-anchor="middle" font-size="11" fill="var(--encre2)">une borne commune à toute</text>
+<text x="165" y="312" text-anchor="middle" font-size="11" fill="var(--encre2)">la session, et non une borne</text>
+<text x="165" y="330" text-anchor="middle" font-size="11" fill="var(--encre2)">par agent</text>
+<rect x="330" y="80" width="282" height="132" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="471" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s2)">Le superviseur transparent</text>
+<text x="471" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">il relaie sans rien décider ;</text>
+<text x="471" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">son seul effet mesurable est</text>
+<text x="471" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">un appel de plus par tour</text>
+<path d="M 471 216 L 471 240" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="330" y="244" width="282" height="114" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="471" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bon)">la parade</text>
+<text x="471" y="294" text-anchor="middle" font-size="11" fill="var(--encre2)">lui retirer son rôle, ou lui</text>
+<text x="471" y="312" text-anchor="middle" font-size="11" fill="var(--encre2)">donner une vraie décision</text>
+<text x="471" y="330" text-anchor="middle" font-size="11" fill="var(--encre2)">à prendre</text>
+<rect x="636" y="80" width="282" height="132" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="777" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Le rapport fusionné qui ment</text>
+<text x="777" y="136" text-anchor="middle" font-size="11" fill="var(--encre2)">la synthèse paraît faire autorité,</text>
+<text x="777" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">et l&#x27;incomplet y disparaît</text>
+<text x="777" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">sans laisser de trace</text>
+<path d="M 777 216 L 777 240" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
+<rect x="636" y="244" width="282" height="114" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="777" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bon)">la parade</text>
+<text x="777" y="294" text-anchor="middle" font-size="11" fill="var(--encre2)">statut obligatoire par lot,</text>
+<text x="777" y="312" text-anchor="middle" font-size="11" fill="var(--encre2)">et refus de fusionner un</text>
+<text x="777" y="330" text-anchor="middle" font-size="11" fill="var(--encre2)">ensemble incomplet</text>
+<text x="470" y="386" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Avant d&#x27;adopter une topologie, chiffrez la : si l&#x27;écart d&#x27;appels de modèle ne s&#x27;accompagne pas d&#x27;un gain observable, revenez à l&#x27;agent unique.</text>
+</svg>

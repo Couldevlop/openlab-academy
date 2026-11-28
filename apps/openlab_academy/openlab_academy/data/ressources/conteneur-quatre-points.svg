@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-label="Le conteneur de l&#x27;agent : quatre points, et ce qui entre au démarrage">
+<title>Le conteneur de l&#x27;agent : quatre points, et ce qui entre au démarrage</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="430" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les dépendances sont copiées avant le code, parce que l&#x27;outil met chaque étape en cache et que vos fichiers changent plus souvent qu&#x27;elles.</text>
+<rect x="24" y="80" width="540" height="62" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="44" y="106" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--s1)">python:3.12.7-slim</text>
+<text x="44" y="128" text-anchor="start" font-size="10.5" fill="var(--encre2)">une version épinglée, jamais « latest » : une image mobile change le comportement sans qu&#x27;une ligne de code bouge</text>
+<rect x="24" y="154" width="540" height="62" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="44" y="180" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--s3)">requirements.txt, puis pip install</text>
+<text x="44" y="202" text-anchor="start" font-size="10.5" fill="var(--encre2)">avant le code, pour que l&#x27;étape reste en cache tant que les dépendances ne bougent pas</text>
+<rect x="24" y="228" width="540" height="62" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="44" y="254" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--s3)">recouvrement/ et service/</text>
+<text x="44" y="276" text-anchor="start" font-size="10.5" fill="var(--encre2)">votre code, en dernier : c&#x27;est lui qui change à chaque construction d&#x27;image</text>
+<rect x="24" y="302" width="540" height="62" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="44" y="328" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--s2)">USER agent, uid 10001</text>
+<text x="44" y="350" text-anchor="start" font-size="10.5" fill="var(--encre2)">un compte sans privilèges, pour qu&#x27;une faille n&#x27;offre pas la racine</text>
+<rect x="596" y="80" width="320" height="136" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="756" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Ce qui n&#x27;entre jamais dans l&#x27;image</text>
+<text x="756" y="134" text-anchor="middle" font-size="11" fill="var(--encre2)">aucune clé : ni dans une ligne ENV,</text>
+<text x="756" y="152" text-anchor="middle" font-size="11" fill="var(--encre2)">ni dans un fichier copié, ni dans</text>
+<text x="756" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">une couche que l&#x27;on croit effacée.</text>
+<text x="756" y="200" text-anchor="middle" font-size="10" fill="var(--attenue)">une couche supprimée reste dans l&#x27;historique</text>
+<rect x="596" y="228" width="320" height="146" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="756" y="256" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--bon)">Ce qui entre au démarrage</text>
+<text x="756" y="282" text-anchor="middle" font-size="11" fill="var(--encre2)">les secrets, depuis le gestionnaire</text>
+<text x="756" y="300" text-anchor="middle" font-size="11" fill="var(--encre2)">de l&#x27;hébergeur, en variables</text>
+<text x="756" y="318" text-anchor="middle" font-size="11" fill="var(--encre2)">d&#x27;environnement du conteneur ;</text>
+<text x="756" y="336" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;état et les traces, sur un volume.</text>
+<text x="470" y="400" text-anchor="middle" font-size="11.5" fill="var(--encre2)">HEALTHCHECK fait partie de l&#x27;image : c&#x27;est la sonde que la séance 17 interrogera, et celle qui distingue votre panne de celle du modèle.</text>
+<text x="470" y="422" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un conteneur sans sonde se déclare en bonne santé jusqu&#x27;à ce qu&#x27;un humain remarque le contraire.</text>
+</svg>

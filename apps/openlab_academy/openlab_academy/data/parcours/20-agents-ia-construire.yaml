@@ -929,6 +929,9 @@ blocs:
                   - ["Unités", "montant : 7730", "montant_fcfa : 7730.00", "pas d'erreur d'échelle"]
                   - ["Troncature", "coupe silencieuse", "champ « tronque : true »", "le modèle sait qu'il manque des données"]
                   - ["Vide", "chaîne vide", "« aucune facture ne correspond »", "le modèle ne croit pas à une panne"]
+            figures:
+              - nom: forme-observation.svg
+                legende: "Cinq choix de forme, dans leur mauvaise et leur bonne version, et ce que chacun change au tour suivant"
           - titre: Les erreurs d'outil, classées par ce qu'il faut en faire
             texte: >-
               Toutes les erreurs ne se traitent pas de la même façon, et les confondre produit soit des
@@ -954,6 +957,9 @@ blocs:
                   - ["Métier", "aucun résultat", "personne, c'est un fait", "résultat vide explicite"]
                   - ["Système", "base injoignable", "l'exploitant", "échec après un essai, boucle arrêtée"]
                   - ["Délai dépassé", "appel distant trop long", "selon l'outil", "relecture oui, réécriture non"]
+            figures:
+              - nom: erreurs-outil-classees.svg
+                legende: "Les quatre familles d'erreurs, avec pour chacune qui peut corriger et ce que le code renvoie"
           - titre: Séparer les outils qui lisent de ceux qui écrivent
             texte: >-
               Cette séparation paraît évidente une fois énoncée, et elle est pourtant absente de la plupart
@@ -992,6 +998,9 @@ blocs:
               L'observation rejoint l'historique comme un message d'outil. Au tour suivant, le modèle lit
               cinq factures et décide d'appeler le calcul d'exposition. Si vous ne voyez pas ces six étapes
               dans votre journal, c'est votre journal qu'il faut corriger avant d'aller plus loin.
+            figures:
+              - nom: appel-trace-six-etapes.svg
+                legende: "Les six étapes d'un appel unique, avec les valeurs du fil rouge, telles qu'elles doivent apparaître dans votre journal"
           - titre: La porte unique, écrite en entier
             texte: >-
               Nous écrivons maintenant le fichier le plus sensible du projet. Tous les appels d'outils
@@ -1704,6 +1713,9 @@ blocs:
                   - [Réflexion, L'agent relit son travail et se corrige, Qualité accrue, Coût et latence supplémentaires, "Rédaction, code, analyses"]
                   - [Arbre de pensées, Explorer plusieurs pistes et garder la meilleure, Problèmes à forte combinatoire, Très coûteux, Recherche de solution et planification complexe]
                   - [Modèle de raisonnement, Le modèle réfléchit longuement avant de répondre, "Excellent sur la logique, les maths, le code", Plus lent et plus cher par appel, L'étape de planification ou la décision clé]
+            figures:
+              - nom: cinq-strategies-raisonnement.svg
+                legende: "Les cinq stratégies, leur principe et leur limite, et celle que votre boucle emploie déjà"
           - titre: Mesurer un pattern avec trois chiffres
             texte: >-
               Un arbitrage entre patterns se tient avec des chiffres, sinon il se tient avec des
@@ -1726,6 +1738,8 @@ blocs:
             figures:
               - nom: corps-06a.jpg
                 legende: "Mesurer un enchaînement avant de le complexifier : trois chiffres suffisent"
+              - nom: trois-chiffres-arbitrage.svg
+                legende: "Les trois chiffres d'un arbitrage, ce que chacun révèle, et le seuil qui doit vous alerter"
           - titre: "Exemple travaillé : composer trois patterns sur le fil rouge"
             texte: >-
               Le traitement complet du portefeuille se décrit en trois patterns imbriqués, et l'ordre dans
@@ -1744,6 +1758,9 @@ blocs:
 
               Notez ce qui n'apparaît pas : aucune boucle de réflexion. Le brouillon passe de toute façon
               devant un humain, qui le corrigera mieux et pour moins cher qu'une seconde passe du modèle.
+            figures:
+              - nom: trois-patterns-imbriques.svg
+                legende: "Routage, parallélisation puis chaînage sur le portefeuille, et la boucle de réflexion qui n'y figure pas"
           - titre: La boucle, enfin écrite en entier
             texte: >-
               Vous avez le domaine, les outils et la porte. Il manque le chef d'orchestre. Nous
@@ -2176,6 +2193,8 @@ blocs:
             figures:
               - nom: ouverture-07.jpg
                 legende: "Derrière une clé d'API, des machines réelles et une facture réelle"
+              - nom: cinq-fichiers-seance-sept.svg
+                legende: "Les cinq fichiers de la séance, et le sens des dépendances : les implémentations connaissent l'interface, jamais l'inverse"
           - titre: Étape 1, la configuration et les secrets
             texte: >-
               Une clé d'interface est un secret. Elle ne figure jamais dans le code, jamais dans un dépôt,
@@ -2257,6 +2276,9 @@ blocs:
 
                   # .gitignore : la ligne qui evite la fuite
                   .env
+            figures:
+              - nom: secret-son-chemin.svg
+                legende: "Le chemin d'une clé d'interface, les trois endroits où elle vit, et les quatre où elle n'entre jamais"
           - titre: Étape 2, l'interface que votre code connaîtra
             texte: >-
               Nous décidons maintenant du vocabulaire que votre boucle emploie. Elle ne connaîtra ni
@@ -2586,6 +2608,9 @@ blocs:
                               return
                           with self.chemin.open("a", encoding="utf-8") as fichier:
                               fichier.write(texte + "\n")
+            figures:
+              - nom: trace-ligne-json.svg
+                legende: "Les champs d'une ligne de trace, et ceux que le filtre remplace par [retire] au moment de l'écriture"
 
           - titre: Étape 7, l'adaptateur local, pour travailler sans budget
             texte: >-
@@ -2749,6 +2774,9 @@ blocs:
 
                   if __name__ == "__main__":
                       print(json.dumps(mesurer(pathlib.Path(sys.argv[1]), sys.argv[2]), indent=2))
+            figures:
+              - nom: tarif-entree-sortie.svg
+                legende: "Le tarif d'entrée et de sortie du modèle du fil rouge, et le rapport de un à quatre entre les deux"
           - titre: Erreurs fréquentes
             texte: >-
               Mettre la clé dans le code « juste pour essayer ». Elle finit dans un commit, puis dans une
@@ -2982,6 +3010,9 @@ blocs:
                       resultat = action()
                       etat.ecrire(cle, statut="fait", resultat=resultat)
                       return resultat
+            figures:
+              - nom: cle-idempotence.svg
+                legende: "Ce qui est une clé et ce qui n'en est pas une, la règle en trois temps, et le test à écrire en premier"
           - titre: Ce qui se persiste, ce qui se recalcule
             texte: >-
               Tout persister coûte cher et vieillit mal : une donnée enregistrée devient fausse dès que la

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="La même recherche, écrite deux fois">
+<title>La même recherche, écrite deux fois</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Le gain se mesure en lignes. Le coût ne s&#x27;y mesure pas.</text>
+<text x="450" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Découpage, BM25, base vectorielle et fusion : la même fonctionnalité, des deux côtés.</text>
+<text x="268" y="117.5" text-anchor="end" font-size="12.5" fill="var(--encre)">Séance 9, écrit à la main</text>
+<rect x="280" y="100.5" width="440" height="26" rx="3" fill="var(--s1)"/>
+<text x="730" y="117.5" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--encre)">200 lignes</text>
+<text x="268" y="172.5" text-anchor="end" font-size="12.5" fill="var(--encre)">Séance 10, avec LangChain</text>
+<rect x="280" y="155.5" width="66" height="26" rx="3" fill="var(--s2)"/>
+<text x="356" y="172.5" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--encre)">30 lignes</text>
+<path d="M 280 86 L 280 196" stroke="var(--trait)" stroke-width="1.5"/>
+<text x="450" y="212" text-anchor="middle" font-size="10.5" fill="var(--attenue)">ordres de grandeur mesurés sur le dépôt du fil rouge</text>
+<text x="450" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Ce que la colonne de droite ne montre pas</text>
+<rect x="28" y="266" width="266" height="96" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="161" y="292" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Dépendances</text>
+<text x="161" y="314" text-anchor="middle" font-size="11" fill="var(--encre2)">cinq paquets liés entre eux,</text>
+<text x="161" y="331" text-anchor="middle" font-size="11" fill="var(--encre2)">à leur rythme de mise à jour</text>
+<rect x="316" y="266" width="266" height="96" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="449" y="292" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Opacité</text>
+<text x="449" y="314" text-anchor="middle" font-size="11" fill="var(--encre2)">le prompt envoyé n&#x27;est plus</text>
+<text x="449" y="331" text-anchor="middle" font-size="11" fill="var(--encre2)">celui que vous avez écrit</text>
+<rect x="604" y="266" width="266" height="96" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="737" y="292" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Verrou</text>
+<text x="737" y="314" text-anchor="middle" font-size="11" fill="var(--encre2)">du code en composants du cadre</text>
+<text x="737" y="331" text-anchor="middle" font-size="11" fill="var(--encre2)">ne se déplace pas sans réécriture</text>
+<text x="450" y="388" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La parade est une règle d&#x27;architecture : le cadre reste dans un adaptateur, derrière vos ports.</text>
+</svg>

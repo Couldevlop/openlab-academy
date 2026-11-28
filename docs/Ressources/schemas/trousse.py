@@ -42,6 +42,28 @@ def _t(texte: str) -> str:
     return html.escape(texte, quote=True)
 
 
+def _nombre_lisible(valeur: float) -> str:
+    """Un nombre de graphique, écrit comme on l'écrit en français.
+
+    Au delà de dix mille, les chiffres se groupent par trois avec une espace fine insécable
+    (U+202F) : « 393 000 » se lit d'un coup d'œil, « 393000 » se compte. L'espace est insécable
+    pour qu'un rendu n'aille jamais passer la ligne au milieu d'un nombre.
+    """
+    if float(valeur).is_integer() and abs(valeur) >= 10_000:
+        return f"{int(valeur):,}".replace(",", " ")
+    return f"{valeur:g}"
+
+
+def _largeur_estimee(texte: str, taille: float) -> float:
+    """Largeur approchée d'une chaîne, pour refuser un texte qui sortirait du dessin.
+
+    Approchée, et volontairement : mesurer vraiment demanderait la police, donc une dépendance et
+    un rendu. Le facteur 0,55 em est l'ordre de grandeur d'une sans-serif courante, et il suffit
+    pour attraper un débordement franc, le seul qui compte ici.
+    """
+    return 0.55 * taille * len(texte)
+
+
 @dataclass
 class Dessin:
     """Accumulateur d'éléments SVG. L'ordre d'ajout est l'ordre de rendu."""
@@ -188,8 +210,15 @@ class Dessin:
             self.ajouter(f'<rect x="{_n(piste)}" y="{_n(centre - epaisseur / 2)}"'
                          f' width="{_n(longueur)}" height="{_n(epaisseur)}" rx="3"'
                          f' fill="var(--{teinte})"/>')
-            valeur_lue = f"{valeur:g}{(' ' + unite) if unite else ''}"
-            self.texte(piste + longueur + 10, centre + 4, valeur_lue,
+            valeur_lue = f"{_nombre_lisible(valeur)}{(' ' + unite) if unite else ''}"
+            depart_valeur = piste + longueur + 10
+            # la valeur s'écrit à droite de la barre : si elle sort du dessin, personne ne la lit,
+            # et le défaut ne se voit que sur un aperçu. On le refuse ici plutôt qu'à l'œil.
+            if depart_valeur + _largeur_estimee(valeur_lue, 12.5) > self.largeur - 8:
+                raise ValueError(
+                    f"histogramme : « {valeur_lue} » déborde du dessin. Raccourcir l'unité (la "
+                    f"porter en sous-titre), réduire colonne_libelle, ou élargir le dessin.")
+            self.texte(depart_valeur, centre + 4, valeur_lue,
                        taille=12.5, gras=True, ancre="start", couleur="encre")
         self.ajouter(f'<path d="M {_n(piste)} {_n(y)} L {_n(piste)} {_n(y + hauteur)}"'
                      f' stroke="var(--trait)" stroke-width="1.5"/>')

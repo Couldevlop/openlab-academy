@@ -11,6 +11,9 @@ ASTUCES = "Astuces pour retenir cette séance"
 RESUME_PROJET = "Résumé du projet final"
 ASTUCES_PROJET = "Astuces pour réussir le projet final"
 SOURCES = "Sources de la séance"
+# plancher d'illustration par séance : nombre de figures, et nombre de figures porteuses de sens
+FIGURES_PAR_SEANCE = 6
+PORTEUSES_PAR_SEANCE = 4
 MODULES = [
     ("01", "Histoire de l'IA agentique, de 1966 à aujourd'hui"),
     ("02", "Les modèles de langage, de l'intérieur"),
@@ -137,3 +140,33 @@ class TestParcoursIaAgentique(unittest.TestCase):
         for texte in _textes(self.p):
             self.assertNotIn("TODO", texte)
             self.assertNotIn("…", texte)
+
+    def test_chaque_seance_est_illustree_jusqu_au_plancher(self):
+        """Une séance de trois heures sans schéma s'enseigne mal : le plancher est écrit ici.
+
+        « Illustrée » ne veut pas dire « avec des photos » : une photo d'ouverture habille, elle
+        n'explique rien. Le plancher compte donc deux choses, et la seconde est la vraie : le
+        nombre de figures, et parmi elles le nombre de **figures qui portent du sens** — un schéma
+        dessiné par la trousse, un graphique, ou une figure publiée rapportée du web.
+
+        Le plancher est bas exprès. Il ne juge pas la qualité d'un schéma, ce qu'aucun test ne sait
+        faire ; il attrape le seul défaut qu'une machine voit sûrement, la séance qu'on a écrite en
+        texte et qu'on n'est jamais revenu illustrer.
+        """
+        for m in (m for b in self.p.blocs for m in b.modules):
+            noms = [f.nom for f in m.figures] + [f.nom for s in m.cours for f in s.figures]
+            # un .jpg est une photographie d'habillage ; le sens est porté par les schémas de la
+            # trousse (.svg), les extraits de la maquette et les figures publiées (`dossier-`,
+            # `source-`), qui sont des .png mais pas des photos
+            porteuses = [n for n in noms
+                         if n.endswith(".svg") or n.startswith(("source-", "dossier-"))]
+            with self.subTest(m.num):
+                self.assertGreaterEqual(len(noms), FIGURES_PAR_SEANCE, noms)
+                self.assertGreaterEqual(len(porteuses), PORTEUSES_PAR_SEANCE, noms)
+
+    def test_aucune_figure_n_est_posee_deux_fois_dans_la_meme_seance(self):
+        """Le plancher ci-dessus se contourne en répétant une figure : il ne doit pas pouvoir."""
+        for m in (m for b in self.p.blocs for m in b.modules):
+            noms = [f.nom for f in m.figures] + [f.nom for s in m.cours for f in s.figures]
+            with self.subTest(m.num):
+                self.assertEqual(sorted(noms), sorted(set(noms)), noms)
