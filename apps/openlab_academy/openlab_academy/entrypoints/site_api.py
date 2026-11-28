@@ -47,7 +47,7 @@ from openlab_academy.infrastructure import comptes_frappe, courriels_inscription
 from openlab_academy.infrastructure.demandes_frappe import DepotDemandesFrappe, empreinte
 from openlab_academy.infrastructure.depot_dossiers_frappe import (ParcoursGratuitsFrappe,
                                                                   ReglagesPaiementFrappe)
-from openlab_academy.infrastructure.inscriptions_frappe import (CohortesPubliquesFrappe, InscripteurFrappe,
+from openlab_academy.infrastructure.inscriptions_frappe import (AccesParcoursFrappe, CohortesPubliquesFrappe, InscripteurFrappe,
                                                                 ReglagesInscriptionFrappe,
                                                                 TarifsPublicsFrappe)
 
@@ -64,6 +64,7 @@ def _usage() -> InscrireAuParcours:
         cohortes=CohortesPubliquesFrappe(),
         inscripteur=InscripteurFrappe(),
         gratuits=ParcoursGratuitsFrappe(),
+        acces=AccesParcoursFrappe(),
         tarifs=TarifsPublicsFrappe(),
         reglages=ReglagesInscriptionFrappe(ReglagesPaiementFrappe()),
         aujourd_hui=frappe.utils.getdate)

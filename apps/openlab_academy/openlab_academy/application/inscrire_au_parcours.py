@@ -43,6 +43,11 @@ class Gratuits(Protocol):
     def gratuit(self, cours: str) -> bool: ...
 
 
+class Acces(Protocol):
+    def limite_a_la_cohorte(self, cours: str) -> bool:
+        """Vrai si le contenu ne s'ouvre qu'aux dates de la cohorte, gratuit ou non."""
+
+
 class Tarifs(Protocol):
     def montant(self, cours: str) -> int | None:
         """Prix du parcours en francs CFA, ou None s'il n'en a pas encore."""
@@ -89,10 +94,11 @@ class Offre:
 
 class InscrireAuParcours:
     def __init__(self, cohortes: Cohortes, inscripteur: Inscripteur, gratuits: Gratuits, tarifs: Tarifs,
-                 reglages: Reglages, aujourd_hui: Callable[[], date]):
+                 reglages: Reglages, aujourd_hui: Callable[[], date], acces: Acces):
         self._cohortes = cohortes
         self._inscripteur = inscripteur
         self._gratuits = gratuits
+        self._acces = acces
         self._tarifs = tarifs
         self._reglages = reglages
         self._aujourd_hui = aujourd_hui
@@ -105,7 +111,9 @@ class InscrireAuParcours:
         n'en veut aucune. Elle passe aussi avant l'absence de tarif, pour que le visiteur lise la vraie
         raison et non « pas encore ouvert ».
 
-        Un parcours gratuit s'ouvre sans cohorte ni prix — un MOOC n'a pas de promotion. Un parcours
+        Un parcours gratuit s'ouvre sans cohorte ni prix — un MOOC n'a pas de promotion — **sauf s'il
+        est limité à sa cohorte** : là, le contenu ne s'ouvre qu'à ses dates, et annoncer l'inscription
+        ouverte hors de ces dates promettrait une porte devant un mur. Un parcours
         payant sans tarif n'est pas proposé : `OuvrirDossier.verifier` le refuserait plus loin
         (`TarifAbsent`), autant ne pas l'annoncer ouvert.
         """
@@ -116,17 +124,28 @@ class InscrireAuParcours:
             gratuit = self._gratuits.gratuit(cours)
             return Etat.SUSPENDUE, None, gratuit, None if gratuit else self._tarifs.montant(cours)
         if self._gratuits.gratuit(cours):
-            return Etat.OUVERTE, None, True, None
+            if not self._acces.limite_a_la_cohorte(cours):
+                return Etat.OUVERTE, None, True, None
+            # Gratuit, mais le contenu ne s'ouvre qu'aux dates de la cohorte : l'état se lit sur les
+            # cohortes, comme pour un parcours payant. Sans cette lecture, la page annonçait
+            # « ouvertes » là où la route refusait, et le visiteur lisait une porte devant un mur.
+            etat, accueil = self._sur_cohortes(cours)
+            return etat, accueil, True, None
         montant = self._tarifs.montant(cours)
         if montant is None:
             return SANS_TARIF, None, False, None
+        etat, accueil = self._sur_cohortes(cours)
+        return etat, accueil, False, montant
+
+    def _sur_cohortes(self, cours: str) -> tuple[Etat, Candidate | None]:
+        """L'état que disent les cohortes du parcours, et celle qui accueillerait."""
         aujourd_hui = self._aujourd_hui()
         mois = self._reglages.inscription_tardive_mois()
         candidates = self._cohortes.candidates(cours)
         accueil = cohorte_d_accueil(candidates, aujourd_hui, mois)
         if accueil is None:
-            return etat_du_parcours(candidates, aujourd_hui, mois), None, False, montant
-        return Etat.OUVERTE, accueil, False, montant
+            return etat_du_parcours(candidates, aujourd_hui, mois), None
+        return Etat.OUVERTE, accueil
 
     def offre(self, cours: str, apprenant: str) -> Offre:
         """Ce que montre la page. Une lecture, et rien d'autre : afficher une page n'écrit jamais rien —

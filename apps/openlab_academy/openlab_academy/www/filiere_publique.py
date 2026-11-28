@@ -78,5 +78,10 @@ def get_context(context) -> None:
     context.cartes = cartes
     context.nombre = len(cartes)
     context.seances = sum(c.get("seances", 0) for c in cartes)
-    context.ouverts = sum(1 for c in cartes if c.get("etat") == "ouvert")
+    # L'offre tranche, pas le libellé de la carte : `etat_de` rend « libre » pour un parcours
+    # gratuit et ouvert, et « ouvert » pour un payant. Compter le seul « ouvert » faisait disparaître
+    # la ligne entière d'une filière de sous-parcours gratuits — celle d'Agents IA, justement.
+    # Le catalogue compte déjà ainsi (`www/parcours.py`) : une seule règle pour les deux pages.
+    context.ouverts = sum(1 for c in cartes
+                          if (c.get("offre") or {}).get("ouverte") or c.get("etat") == "ouvert")
     context.title = programme.title or _("Parcours")
