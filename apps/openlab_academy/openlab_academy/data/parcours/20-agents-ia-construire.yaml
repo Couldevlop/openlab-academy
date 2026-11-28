@@ -234,6 +234,8 @@ blocs:
             figures:
               - nom: dossier-six-briques.png
                 legende: "Le modèle au centre, et les briques autour de lui ; l'orchestration, c'est la boucle de la séance 6"
+              - nom: source-agent-generatif.png
+                legende: "Un troisième découpage, publié : le modèle au centre, encadré d'un prétraitement et d'un post-traitement, et trois modules facultatifs autour, données, outils et autres modèles. GenAI Agent, Marxav, CC BY-SA 4.0"
           - titre: Cinq niveaux, du chatbot au système multi-agent
             texte: >-
               Les quatre familles répondent à la question de savoir qui choisit l'étape suivante. Une échelle

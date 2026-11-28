@@ -160,5 +160,9 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-plongements-cbow.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
 | `source-architecture-agent.png` | A Survey on Large Language Model based Autonomous Agents, figure 2 | Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2308.11432 |
 | `source-chaine-livraison-conteneurs.png` | Containerized Continuous Deployment Pipeline 2018 | User:DDuvall (WMF), Wikimedia Foundation Release Engineering | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | https://commons.wikimedia.org/wiki/File:Containerized_Continuous_Deployment_Pipeline_2018.png |
+| `source-schema-rag.png` | RAG schema | Gknor | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:RAG_schema.svg |
+| `source-base-vectorielle.png` | Vector database diagram | Jonas R L Goncalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Vector_database_diagram.png |
+| `source-injection-de-prompt.png` | Prompt injection | Gknor | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Prompt_injection.svg |
+| `source-agent-generatif.png` | GenAI Agent | Marxav | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:GenAI_Agent.png |
 
 <!-- illustrations-sourcees:fin -->

@@ -175,6 +175,42 @@
       "sujet": "La chaine de livraison conteneurisee de Wikimedia, telle qu'elle est publiee",
       "empreinte": "55bfe7faf436c2fbb903c5c92eb81d7e3f8c02dae0e7140acdc29205ede0b9a8",
       "credit": "Containerized Continuous Deployment Pipeline 2018, D. Duvall (WMF), CC BY-SA 2.5"
+    },
+    {
+      "nom": "source-schema-rag.png",
+      "origine": "commons",
+      "ref": "File:RAG schema.svg",
+      "auteur": "Gknor",
+      "oeuvre": "RAG schema",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:RAG_schema.svg",
+      "sujet": "Les deux temps de la recherche documentaire : indexer, puis interroger",
+      "empreinte": "ad2d9b4a81d867e5cd30d1a8308320e79dab45b12f155aa615fe2422850ec7d3",
+      "credit": "RAG schema, Gknor, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-base-vectorielle.png",
+      "origine": "commons",
+      "ref": "File:Vector database diagram.png",
+      "auteur": "Jonas R L Goncalves",
+      "oeuvre": "Vector database diagram",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Vector_database_diagram.png",
+      "sujet": "Ce qu'une base vectorielle range, et ce qu'elle rend",
+      "empreinte": "510a6c02d9a3c5827f98b92df42019d9db9add286712bea929d0671093fb7cef",
+      "credit": "Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-agent-generatif.png",
+      "origine": "commons",
+      "ref": "File:GenAI Agent.png",
+      "auteur": "Marxav",
+      "oeuvre": "GenAI Agent",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:GenAI_Agent.png",
+      "sujet": "Un agent generatif, son modele et ses modules optionnels",
+      "empreinte": "c51d03bd75362ab374c43661e503bdeb7133ca0e7bf0936cd97e75bddf6a58a1",
+      "credit": "GenAI Agent, Marxav, CC BY-SA 4.0"
     }
   ]
 }

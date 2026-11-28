@@ -570,6 +570,8 @@ blocs:
             figures:
               - nom: rag-six-etapes.svg
                 legende: "De la question à la réponse sourcée, et ce que la méthode ne répare pas"
+              - nom: source-schema-rag.png
+                legende: "Le même enchaînement, publié : documents et question passent par le même encodeur, la base vectorielle rend le contexte, et le modèle ne voit que la question, l'instruction et ce contexte. RAG schema, Gknor, CC BY-SA 4.0"
             tableaux:
               - titre: Ce que la recherche augmentée résout, et ce qu'elle ne résout pas
                 entetes: [Elle résout, Elle ne résout pas]
@@ -947,6 +949,9 @@ blocs:
                   def citable(passage: Document) -> str:
                       return f"{passage.metadata['identifiant']} ({passage.metadata['document']})"
           - titre: Étape 4, le récupérateur lexical, le vectoriel, et leur fusion
+            figures:
+              - nom: source-base-vectorielle.png
+                legende: "Ce qu'une base vectorielle range et ce qu'elle rend : des données encodées une fois, indexées, puis retrouvées par rapprochement, image, texte et son par le même chemin. Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
             texte: >-
               Un récupérateur est un composant qui prend une question et rend des documents. Le cadre en
               fournit deux qui nous intéressent. Le premier applique BM25, exactement la formule que vous
