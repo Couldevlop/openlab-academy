@@ -70,14 +70,34 @@ class TestInstallation(SansAbimerLeBanc, FrappeTestCase):
         self.assertEqual(frappe.db.get_single_value(REGLAGES, "lancement_initialise"), 1)
 
     def test_sans_cours_de_lancement_aucune_ligne_de_parcours(self):
-        """Jamais de ligne `cours=None` dans les parcours visibles pendant le lancement."""
+        """Jamais de ligne `cours=None` dans les parcours visibles pendant le lancement.
+
+        Une telle ligne ne ferme pas la phase : elle la rend incohérente en silence, puisque la
+        visibilité se lit sur des noms de cours et qu'un `None` n'en est pas un.
+        """
         frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)
-        # Le parcours de lancement du site n'est pas renommé pour l'occasion : c'est l'installation
-        # qui vise un titre absent du catalogue.
-        absent = mock.patch.object(install, "TITRE_LANCEMENT", "Parcours de lancement jamais publié")
-        with absent, mock.patch.object(install.cohorte, "ouvrir_pilote"):
+        # Les parcours de lancement du site ne sont pas renommés pour l'occasion : c'est
+        # l'installation qui vise des titres absents du catalogue.
+        absents = mock.patch.object(install, "TITRES_LANCEMENT",
+                                    ("Parcours de lancement jamais publié", "Second jamais publié"))
+        with absents, mock.patch.object(install.cohorte, "ouvrir_pilote"):
             install.preparer_lancement(commit=False)
         self.assertEqual(frappe.get_single(REGLAGES).get("parcours_lancement"), [])
+
+    def test_le_lancement_expose_chaque_partie_de_la_filiere(self):
+        """Les quatre parties, et pas seulement le pilote.
+
+        La phase cache tout ce qu'elle n'énumère pas. N'exposer que la partie I rendait les trois
+        suivantes introuvables : un apprenant qui finissait la première ne voyait rien après elle.
+        """
+        frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)
+        with mock.patch.object(install.cohorte, "ouvrir_pilote"):
+            install.preparer_lancement(commit=False)
+        lignes = [ligne.cours for ligne in frappe.get_single(REGLAGES).parcours_lancement]
+        attendus = [frappe.db.get_value("LMS Course", {"title": titre})
+                    for titre in install.TITRES_LANCEMENT]
+        self.assertEqual(lignes, attendus)
+        self.assertNotIn(None, lignes)
 
     def test_migration_site_existant(self):
         """Un site déjà installé, réglé sur l'ancien parcours pilote, passe au parcours de lancement."""
@@ -100,8 +120,9 @@ class TestInstallation(SansAbimerLeBanc, FrappeTestCase):
         doc = frappe.get_doc(REGLAGES)
         self.assertEqual(doc.parcours_pilote, TITRE_LANCEMENT)
         self.assertEqual(doc.phase_lancement, 1)
-        self.assertEqual([l.cours for l in doc.parcours_lancement],
-                         [frappe.db.get_value("LMS Course", {"title": TITRE_LANCEMENT})])
+        self.assertEqual([ligne.cours for ligne in doc.parcours_lancement],
+                         [frappe.db.get_value("LMS Course", {"title": titre})
+                          for titre in install.TITRES_LANCEMENT])
         self.assertEqual(doc.lancement_initialise, 1)
         self.assertTrue(frappe.db.exists("LMS Batch", {"title": TITRE_FENETRE}))
         apres = frappe.get_all("LMS Batch", {"title": ("like", f"Promo 1 — {FONDAMENTAUX}%")},

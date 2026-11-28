@@ -12,3 +12,4 @@ openlab_academy.patches.completer_places_cohortes
 openlab_academy.patches.delai_exercices_non_regle
 openlab_academy.patches.attribuer_references_paiement
 openlab_academy.patches.retirer_marqueur_de_couverture
+openlab_academy.patches.retirer_le_parcours_d_un_bloc
