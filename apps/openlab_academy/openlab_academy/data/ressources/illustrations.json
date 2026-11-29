@@ -12,25 +12,16 @@
   },
   "figures": [
     {
-      "nom": "source-boucle-react.png",
-      "auteur_court": "Yao et al.",
-      "origine": "arxiv",
-      "ref": "2210.03629",
-      "page": 1,
-      "zone": [
-        95,
-        60,
-        520,
-        470
-      ],
-      "zoom": 2.6,
-      "auteur": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
-      "oeuvre": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1",
-      "licence": "CC BY 4.0",
-      "adresse": "https://arxiv.org/abs/2210.03629",
-      "sujet": "La boucle Think, Act, Observe, comparée aux trois autres façons de demander",
-      "credit": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0",
-      "empreinte": "84dc4f1393a592e8f2a1f321f2e44409b4d9df648af91839fd4090da75569ce3"
+      "nom": "source-agent-generatif.png",
+      "origine": "commons",
+      "ref": "File:GenAI Agent.png",
+      "auteur": "Marxav",
+      "oeuvre": "GenAI Agent",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:GenAI_Agent.png",
+      "sujet": "Un agent generatif, son modele et ses modules optionnels",
+      "empreinte": "c51d03bd75362ab374c43661e503bdeb7133ca0e7bf0936cd97e75bddf6a58a1",
+      "credit": "GenAI Agent, Marxav, CC BY-SA 4.0"
     },
     {
       "nom": "source-arbre-de-pensees.png",
@@ -54,25 +45,70 @@
       "empreinte": "f656822894133712586c55bd77bd57e66ed87fc0b6d06c02e6f70f45f74efc21"
     },
     {
-      "nom": "source-reflexion-reprise.png",
-      "auteur_court": "Shinn et al.",
+      "nom": "source-architecture-agent.png",
+      "auteur_court": "Wang et al.",
       "origine": "arxiv",
-      "ref": "2303.11366",
+      "ref": "2308.11432",
       "page": 3,
       "zone": [
-        100,
-        60,
-        515,
-        296
+        48,
+        99,
+        550,
+        288
       ],
       "zoom": 2.6,
-      "auteur": "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao",
-      "oeuvre": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2",
+      "auteur": "Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen",
+      "oeuvre": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail)",
       "licence": "CC BY 4.0",
-      "adresse": "https://arxiv.org/abs/2303.11366",
-      "sujet": "Mémoire courte, mémoire longue et retour d'échec : l'agent qui reprend après s'être trompé",
-      "credit": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0",
-      "empreinte": "d6b0ef3faf55983314095d715541e74a319bb56ca2f5eada72bf630ea050676d"
+      "adresse": "https://arxiv.org/abs/2308.11432",
+      "sujet": "Les quatre modules d'un agent, profil, mémoire, planification et action, et ce que chacun recouvre",
+      "empreinte": "eada9e3785b5f08394a0d1d42b9262c712171eb20cf582ffeedcd3ef32d5c36b",
+      "credit": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-attention-multi-tetes.png",
+      "origine": "commons",
+      "ref": "File:Multiheaded attention, block diagram.png",
+      "auteur": "dvgodoy",
+      "oeuvre": "Multiheaded attention, block diagram",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png",
+      "sujet": "L'attention à plusieurs têtes, vue en blocs",
+      "credit": "Multiheaded attention, block diagram, dvgodoy, CC BY 4.0",
+      "empreinte": "5309a32c84e621f22cda7f96a4dafec8210c3b2bd16ff184d62d78a9442ae743"
+    },
+    {
+      "nom": "source-base-vectorielle.png",
+      "origine": "commons",
+      "ref": "File:Vector database diagram.png",
+      "auteur": "Jonas R L Goncalves",
+      "oeuvre": "Vector database diagram",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Vector_database_diagram.png",
+      "sujet": "Ce qu'une base vectorielle range, et ce qu'elle rend",
+      "empreinte": "510a6c02d9a3c5827f98b92df42019d9db9add286712bea929d0671093fb7cef",
+      "credit": "Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-boucle-react.png",
+      "auteur_court": "Yao et al.",
+      "origine": "arxiv",
+      "ref": "2210.03629",
+      "page": 1,
+      "zone": [
+        95,
+        60,
+        520,
+        470
+      ],
+      "zoom": 2.6,
+      "auteur": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
+      "oeuvre": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2210.03629",
+      "sujet": "La boucle Think, Act, Observe, comparée aux trois autres façons de demander",
+      "credit": "ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0",
+      "empreinte": "84dc4f1393a592e8f2a1f321f2e44409b4d9df648af91839fd4090da75569ce3"
     },
     {
       "nom": "source-chaine-de-pensee.png",
@@ -96,54 +132,6 @@
       "empreinte": "0906421c0f188e4f9812ec32a04bbd42c31c4384d4ab3ef69c0a043efa0d3275"
     },
     {
-      "nom": "source-transformeur-complet.png",
-      "origine": "commons",
-      "ref": "File:Transformer, full architecture.png",
-      "auteur": "dvgodoy",
-      "oeuvre": "Transformer, full architecture",
-      "licence": "CC BY 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png",
-      "sujet": "L'architecture complète d'un transformeur, encodeur et décodeur",
-      "credit": "Transformer, full architecture, dvgodoy, CC BY 4.0",
-      "empreinte": "da89a132593c72f399151d4446a148c7e734a16076b5d3ec16335e61ed48c09c"
-    },
-    {
-      "nom": "source-attention-multi-tetes.png",
-      "origine": "commons",
-      "ref": "File:Multiheaded attention, block diagram.png",
-      "auteur": "dvgodoy",
-      "oeuvre": "Multiheaded attention, block diagram",
-      "licence": "CC BY 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png",
-      "sujet": "L'attention à plusieurs têtes, vue en blocs",
-      "credit": "Multiheaded attention, block diagram, dvgodoy, CC BY 4.0",
-      "empreinte": "5309a32c84e621f22cda7f96a4dafec8210c3b2bd16ff184d62d78a9442ae743"
-    },
-    {
-      "nom": "source-index-hnsw.png",
-      "origine": "commons",
-      "ref": "File:Hierarchical Navigable Small World (HNSW).png",
-      "auteur": "Rose electric",
-      "oeuvre": "Hierarchical Navigable Small World (HNSW)",
-      "licence": "CC BY 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png",
-      "sujet": "L'index vectoriel en graphe de voisinage, et sa recherche par étages",
-      "credit": "Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0",
-      "empreinte": "25a3d54452e419516f4b87552f003a10ac1acb86e4595f64de21be142c411381"
-    },
-    {
-      "nom": "source-plongements-cbow.png",
-      "origine": "commons",
-      "ref": "File:Word embeddings CBOW.svg",
-      "auteur": "Jeran Renz",
-      "oeuvre": "Word embeddings CBOW",
-      "licence": "CC BY-SA 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg",
-      "sujet": "Apprendre un plongement en devinant le mot d'après son entourage",
-      "credit": "Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0",
-      "empreinte": "74df8188f13ba166cfcc949c59d06c1d2988f1b14f783f846d68546dcf033be9"
-    },
-    {
       "nom": "source-chaine-livraison-conteneurs.png",
       "auteur_court": "D. Duvall (WMF)",
       "origine": "commons",
@@ -157,61 +145,17 @@
       "credit": "Containerized Continuous Deployment Pipeline 2018, D. Duvall (WMF), CC BY-SA 2.5"
     },
     {
-      "nom": "source-schema-rag.png",
+      "nom": "source-conversation-eliza.png",
       "origine": "commons",
-      "ref": "File:RAG schema.svg",
-      "auteur": "Gknor",
-      "oeuvre": "RAG schema",
-      "licence": "CC BY-SA 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:RAG_schema.svg",
-      "sujet": "Les deux temps de la recherche documentaire : indexer, puis interroger",
-      "empreinte": "ad2d9b4a81d867e5cd30d1a8308320e79dab45b12f155aa615fe2422850ec7d3",
-      "credit": "RAG schema, Gknor, CC BY-SA 4.0"
-    },
-    {
-      "nom": "source-base-vectorielle.png",
-      "origine": "commons",
-      "ref": "File:Vector database diagram.png",
-      "auteur": "Jonas R L Goncalves",
-      "oeuvre": "Vector database diagram",
-      "licence": "CC BY-SA 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:Vector_database_diagram.png",
-      "sujet": "Ce qu'une base vectorielle range, et ce qu'elle rend",
-      "empreinte": "510a6c02d9a3c5827f98b92df42019d9db9add286712bea929d0671093fb7cef",
-      "credit": "Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
-    },
-    {
-      "nom": "source-agent-generatif.png",
-      "origine": "commons",
-      "ref": "File:GenAI Agent.png",
-      "auteur": "Marxav",
-      "oeuvre": "GenAI Agent",
-      "licence": "CC BY-SA 4.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:GenAI_Agent.png",
-      "sujet": "Un agent generatif, son modele et ses modules optionnels",
-      "empreinte": "c51d03bd75362ab374c43661e503bdeb7133ca0e7bf0936cd97e75bddf6a58a1",
-      "credit": "GenAI Agent, Marxav, CC BY-SA 4.0"
-    },
-    {
-      "nom": "source-graphe-taches-multi-agents.png",
-      "auteur_court": "Niu et al.",
-      "origine": "arxiv",
-      "ref": "2501.07834",
-      "page": 6,
-      "zone": [
-        103,
-        147,
-        522,
-        224
-      ],
-      "zoom": 3.0,
-      "auteur": "Boye Niu, Yiliao Song, Kai Lian, Yifan Shen, Yu Yao, Kun Zhang, Tongliang Liu",
-      "oeuvre": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail)",
-      "licence": "CC BY 4.0",
-      "adresse": "https://arxiv.org/abs/2501.07834",
-      "sujet": "Des graphes de tâches candidats, celui qui est retenu, et les cinq sous-tâches réparties entre trois agents",
-      "credit": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0",
-      "empreinte": "c49fb615d68055ce2ce2bbb6140ba798a19be03f5869f16b78201649c2e1d153"
+      "ref": "File:ELIZA conversation.png",
+      "auteur_court": "auteur inconnu",
+      "auteur": "Auteur inconnu",
+      "oeuvre": "ELIZA conversation",
+      "licence": "Public domain",
+      "adresse": "https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png",
+      "sujet": "Une vraie session avec ELIZA, le programme de 1966 par lequel le parcours commence",
+      "empreinte": "fef839c1d6fe94546f4149e95cb487dc3cecd32ea12c8753cdb1892d51179d26",
+      "credit": "ELIZA conversation, auteur inconnu, Public domain"
     },
     {
       "nom": "source-etats-noeuds-workflow.png",
@@ -235,25 +179,49 @@
       "credit": "PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail), Kawamura et al., CC BY 4.0"
     },
     {
-      "nom": "source-architecture-agent.png",
-      "auteur_court": "Wang et al.",
+      "nom": "source-graphe-taches-multi-agents.png",
+      "auteur_court": "Niu et al.",
       "origine": "arxiv",
-      "ref": "2308.11432",
-      "page": 3,
+      "ref": "2501.07834",
+      "page": 6,
       "zone": [
-        48,
-        99,
-        550,
-        288
+        103,
+        147,
+        522,
+        224
       ],
-      "zoom": 2.6,
-      "auteur": "Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen",
-      "oeuvre": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail)",
+      "zoom": 3.0,
+      "auteur": "Boye Niu, Yiliao Song, Kai Lian, Yifan Shen, Yu Yao, Kun Zhang, Tongliang Liu",
+      "oeuvre": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail)",
       "licence": "CC BY 4.0",
-      "adresse": "https://arxiv.org/abs/2308.11432",
-      "sujet": "Les quatre modules d'un agent, profil, mémoire, planification et action, et ce que chacun recouvre",
-      "empreinte": "eada9e3785b5f08394a0d1d42b9262c712171eb20cf582ffeedcd3ef32d5c36b",
-      "credit": "A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
+      "adresse": "https://arxiv.org/abs/2501.07834",
+      "sujet": "Des graphes de tâches candidats, celui qui est retenu, et les cinq sous-tâches réparties entre trois agents",
+      "credit": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0",
+      "empreinte": "c49fb615d68055ce2ce2bbb6140ba798a19be03f5869f16b78201649c2e1d153"
+    },
+    {
+      "nom": "source-index-hnsw.png",
+      "origine": "commons",
+      "ref": "File:Hierarchical Navigable Small World (HNSW).png",
+      "auteur": "Rose electric",
+      "oeuvre": "Hierarchical Navigable Small World (HNSW)",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png",
+      "sujet": "L'index vectoriel en graphe de voisinage, et sa recherche par étages",
+      "credit": "Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0",
+      "empreinte": "25a3d54452e419516f4b87552f003a10ac1acb86e4595f64de21be142c411381"
+    },
+    {
+      "nom": "source-modules-erp.png",
+      "origine": "commons",
+      "ref": "File:ERP Modules.png",
+      "auteur": "Shing Hin Yeung",
+      "oeuvre": "ERP Modules",
+      "licence": "CC BY-SA 3.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:ERP_Modules.png",
+      "sujet": "Les modules d'un progiciel de gestion intégré, achats, production, distribution, comptabilité, RH, relation client",
+      "empreinte": "ef7ecd8d250c6c80d3139e7b72a0023191669e1c86353907e1fa990d86a197c9",
+      "credit": "ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
     },
     {
       "nom": "source-n-fois-m-mcp.png",
@@ -277,29 +245,82 @@
       "empreinte": "0c7d8c861d6df3cd2f652ecd7daf30605889621877dc131b6fe2b083ca2463c0"
     },
     {
-      "nom": "source-modules-erp.png",
+      "nom": "source-plongements-cbow.png",
       "origine": "commons",
-      "ref": "File:ERP Modules.png",
-      "auteur": "Shing Hin Yeung",
-      "oeuvre": "ERP Modules",
-      "licence": "CC BY-SA 3.0",
-      "adresse": "https://commons.wikimedia.org/wiki/File:ERP_Modules.png",
-      "sujet": "Les modules d'un progiciel de gestion intégré, achats, production, distribution, comptabilité, RH, relation client",
-      "empreinte": "ef7ecd8d250c6c80d3139e7b72a0023191669e1c86353907e1fa990d86a197c9",
-      "credit": "ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
+      "ref": "File:Word embeddings CBOW.svg",
+      "auteur": "Jeran Renz",
+      "oeuvre": "Word embeddings CBOW",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg",
+      "sujet": "Apprendre un plongement en devinant le mot d'après son entourage",
+      "credit": "Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0",
+      "empreinte": "74df8188f13ba166cfcc949c59d06c1d2988f1b14f783f846d68546dcf033be9"
     },
     {
-      "nom": "source-conversation-eliza.png",
+      "nom": "source-reflexion-reprise.png",
+      "auteur_court": "Shinn et al.",
+      "origine": "arxiv",
+      "ref": "2303.11366",
+      "page": 3,
+      "zone": [
+        100,
+        60,
+        515,
+        296
+      ],
+      "zoom": 2.6,
+      "auteur": "Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao",
+      "oeuvre": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2303.11366",
+      "sujet": "Mémoire courte, mémoire longue et retour d'échec : l'agent qui reprend après s'être trompé",
+      "credit": "Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0",
+      "empreinte": "d6b0ef3faf55983314095d715541e74a319bb56ca2f5eada72bf630ea050676d"
+    },
+    {
+      "nom": "source-schema-rag.png",
       "origine": "commons",
-      "ref": "File:ELIZA conversation.png",
-      "auteur_court": "auteur inconnu",
-      "auteur": "Auteur inconnu",
-      "oeuvre": "ELIZA conversation",
-      "licence": "Public domain",
-      "adresse": "https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png",
-      "sujet": "Une vraie session avec ELIZA, le programme de 1966 par lequel le parcours commence",
-      "empreinte": "fef839c1d6fe94546f4149e95cb487dc3cecd32ea12c8753cdb1892d51179d26",
-      "credit": "ELIZA conversation, auteur inconnu, Public domain"
+      "ref": "File:RAG schema.svg",
+      "auteur": "Gknor",
+      "oeuvre": "RAG schema",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:RAG_schema.svg",
+      "sujet": "Les deux temps de la recherche documentaire : indexer, puis interroger",
+      "empreinte": "ad2d9b4a81d867e5cd30d1a8308320e79dab45b12f155aa615fe2422850ec7d3",
+      "credit": "RAG schema, Gknor, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-taxonomie-outils.png",
+      "auteur_court": "Zhao et al.",
+      "origine": "arxiv",
+      "ref": "2508.17692",
+      "page": 4,
+      "zone": [
+        44,
+        70,
+        443,
+        180
+      ],
+      "zoom": 2.8,
+      "auteur": "Bingxi Zhao, Lin Geng Foo, Ping Hu, Christian Theobalt, Hossein Rahmani, Jun Liu",
+      "oeuvre": "LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2508.17692",
+      "sujet": "Les trois questions que pose l'outillage d'un agent : l'intégrer, le choisir, l'utiliser",
+      "empreinte": "4efa4667ac38fa6ff3a6a3e4b979f0877fe67d41e7e00a630a7359268a3aa8d3",
+      "credit": "LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios, figure 2, Zhao et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-transformeur-complet.png",
+      "origine": "commons",
+      "ref": "File:Transformer, full architecture.png",
+      "auteur": "dvgodoy",
+      "oeuvre": "Transformer, full architecture",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png",
+      "sujet": "L'architecture complète d'un transformeur, encodeur et décodeur",
+      "credit": "Transformer, full architecture, dvgodoy, CC BY 4.0",
+      "empreinte": "da89a132593c72f399151d4446a148c7e734a16076b5d3ec16335e61ed48c09c"
     }
   ]
 }

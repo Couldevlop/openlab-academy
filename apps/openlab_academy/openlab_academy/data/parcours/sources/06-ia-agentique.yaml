@@ -2946,6 +2946,8 @@ blocs:
             figures:
               - nom: appel-outil.svg
                 legende: "Le cycle complet d'un appel : qui parle, dans quel ordre, et où se valide le contrat."
+              - nom: source-taxonomie-outils.png
+                legende: "Intégrer l'outil, le choisir, l'utiliser : les trois questions que pose l'outillage, et que cette séance traite dans cet ordre. LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios, figure 2, Zhao et al., CC BY 4.0"
             tableaux:
               - titre: Anatomie d'un contrat d'outil
                 entetes: ["Élément", "Ce qu'il sert", "Ce qui arrive s'il est bâclé"]
