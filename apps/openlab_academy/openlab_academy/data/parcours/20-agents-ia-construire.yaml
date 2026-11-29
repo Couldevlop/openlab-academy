@@ -1548,6 +1548,8 @@ blocs:
             figures:
               - nom: patterns-orchestration.svg
                 legende: "Les quatre patterns, et la dépendance entre étapes qui désigne chacun."
+              - nom: source-chainage-portes.png
+                legende: "Le chaînage dans sa forme publiée : chaque étape est un appel séparé, et chaque porte renvoie en arrière au lieu de laisser passer l'erreur. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1, Roitman, CC BY-SA 4.0"
             tableaux:
               - titre: Choisir le pattern sur un signe, pas sur une préférence
                 entetes: ["Pattern", "Le signe dans le besoin", "Ce qu'il coûte", "Le piège"]
@@ -1691,6 +1693,8 @@ blocs:
             figures:
               - nom: six-patrons-orchestration.svg
                 legende: "Les six patrons de référence : quatre s'écrivent cette semaine, deux attendent la séance 14"
+              - nom: source-evaluateur-optimiseur.png
+                legende: "La boucle de réflexion réduite à ses deux rôles, un générateur et un évaluateur, avec la critique qui revient. Rien n'est entraîné ici : le modèle ne change pas, seule la sortie est reprise. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.4, Roitman, CC BY-SA 4.0"
           - titre: Cinq stratégies de raisonnement, et celle que vous employez
             texte: >-
               Le patron dit comment les appels s'enchaînent. La stratégie de raisonnement dit comment un
@@ -2201,6 +2205,8 @@ blocs:
                 legende: "Derrière une clé d'API, des machines réelles et une facture réelle"
               - nom: cinq-fichiers-seance-sept.svg
                 legende: "Les cinq fichiers de la séance, et le sens des dépendances : les implémentations connaissent l'interface, jamais l'inverse"
+              - nom: source-harnais-agent.png
+                legende: "Le modèle est au dehors du harnais : il reçoit un prompt, il rend une réponse, et tout le reste, outils, mémoire, état, traces, demeure chez vous. C'est la frontière exacte que l'adaptateur de cette séance matérialise. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1, Roitman, CC BY-SA 4.0"
           - titre: Étape 1, la configuration et les secrets
             texte: >-
               Une clé d'interface est un secret. Elle ne figure jamais dans le code, jamais dans un dépôt,

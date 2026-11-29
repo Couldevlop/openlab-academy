@@ -1418,6 +1418,8 @@ blocs:
                 legende: "Un graphe d'états se lit comme un plan de ligne : nœuds, arêtes, correspondances"
               - nom: graphe-langgraph.svg
                 legende: "Le fil rouge écrit comme un graphe : nœuds, arêtes conditionnelles, sauvegarde et pause"
+              - nom: source-graphe-langgraph.png
+                legende: "Un graphe LangGraph tel qu'on le dessine une fois compilé : un départ, des nœuds, une boucle d'outils, deux arêtes conditionnelles et une seule sortie. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3, Roitman, CC BY-SA 4.0"
           - titre: Le modèle mental en cinq mots
             texte: >-
               Un état : un dictionnaire typé qui circule entre les étapes. Chaque étape reçoit l'état et
@@ -1699,6 +1701,8 @@ blocs:
             figures:
               - nom: reprise-par-fil.svg
                 legende: "Une exécution interrompue puis reprise sur le même identifiant de fil, sans une ligne de persistance écrite"
+              - nom: source-pause-validation-humaine.png
+                legende: "La pause de validation humaine, publiée : le graphe ne s'interrompt que sur le cas risqué, expose le brouillon au relecteur, puis reprend au point de sauvegarde. Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2, Pearson et al., CC BY 4.0"
           - titre: Étape 6, tester le graphe sans réseau
             texte: >-
               Les nœuds sont des fonctions : ils se testent seuls, sans cadre et sans modèle. C'est le
@@ -2310,6 +2314,8 @@ blocs:
             figures:
               - nom: paysage-cadres-2026.svg
                 legende: "Les cadres du moment, cadres indépendants et trousses de fournisseurs, et la consolidation d'avril 2026"
+              - nom: source-comparatif-cadres.png
+                legende: "Un comparatif publié des cadres d'orchestration, sur la souplesse, la complexité, la maturité en production et l'aptitude au multi-agents. Ces notes sont le jugement d'un auteur, pas une mesure ; le vôtre, en fin de séance, sera chiffré sur votre propre fil rouge. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, tableau 18.1, Roitman, CC BY-SA 4.0"
           - titre: Le comparatif, et la méthode de choix
             texte: >-
               Vous avez maintenant cinq écritures et des mesures. Le tableau ci-dessous résume ce que

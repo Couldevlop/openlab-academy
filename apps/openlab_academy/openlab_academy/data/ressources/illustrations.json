@@ -111,6 +111,27 @@
       "empreinte": "84dc4f1393a592e8f2a1f321f2e44409b4d9df648af91839fd4090da75569ce3"
     },
     {
+      "nom": "source-chainage-portes.png",
+      "auteur_court": "Roitman",
+      "origine": "arxiv",
+      "ref": "2606.24937",
+      "page": 448,
+      "zone": [
+        95,
+        400,
+        510,
+        468
+      ],
+      "zoom": 3.2,
+      "auteur": "Haggai Roitman",
+      "oeuvre": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2606.24937",
+      "sujet": "Le chaînage de prompts et ses portes de qualité : un appel par étape, et le retour en arrière quand la porte refuse",
+      "empreinte": "8d059021605a3d9a1e7cd2177a4a98b6ba27afaabec74f2b9a3c141c18c7d824",
+      "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1, Roitman, CC BY-SA 4.0"
+    },
+    {
       "nom": "source-chaine-de-pensee.png",
       "auteur_court": "Wei et al.",
       "origine": "arxiv",
@@ -143,6 +164,27 @@
       "sujet": "La chaine de livraison conteneurisee de Wikimedia, telle qu'elle est publiee",
       "empreinte": "55bfe7faf436c2fbb903c5c92eb81d7e3f8c02dae0e7140acdc29205ede0b9a8",
       "credit": "Containerized Continuous Deployment Pipeline 2018, D. Duvall (WMF), CC BY-SA 2.5"
+    },
+    {
+      "nom": "source-comparatif-cadres.png",
+      "auteur_court": "Roitman",
+      "origine": "arxiv",
+      "ref": "2606.24937",
+      "page": 405,
+      "zone": [
+        60,
+        352,
+        545,
+        502
+      ],
+      "zoom": 3.0,
+      "auteur": "Haggai Roitman",
+      "oeuvre": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, tableau 18.1",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2606.24937",
+      "sujet": "Sept façons d'orchestrer, comparées sur la souplesse, la complexité et la maturité en production",
+      "empreinte": "b2070cb3b2fe9386557e2f97455b34e6a317992e73e6f78968f3055b64430993",
+      "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, tableau 18.1, Roitman, CC BY-SA 4.0"
     },
     {
       "nom": "source-conversation-eliza.png",
@@ -179,6 +221,48 @@
       "credit": "PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail), Kawamura et al., CC BY 4.0"
     },
     {
+      "nom": "source-evaluateur-optimiseur.png",
+      "auteur_court": "Roitman",
+      "origine": "arxiv",
+      "ref": "2606.24937",
+      "page": 450,
+      "zone": [
+        100,
+        56,
+        500,
+        142
+      ],
+      "zoom": 3.2,
+      "auteur": "Haggai Roitman",
+      "oeuvre": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.4",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2606.24937",
+      "sujet": "La boucle de réflexion, générateur et évaluateur, sans aucun entraînement",
+      "empreinte": "8d8655cd45dcf825876dfe3fcdf65febd4451224632f075b3edfe70327421b94",
+      "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.4, Roitman, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-graphe-langgraph.png",
+      "auteur_court": "Roitman",
+      "origine": "arxiv",
+      "ref": "2606.24937",
+      "page": 443,
+      "zone": [
+        100,
+        55,
+        495,
+        150
+      ],
+      "zoom": 3.2,
+      "auteur": "Haggai Roitman",
+      "oeuvre": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2606.24937",
+      "sujet": "Un graphe d'exécution LangGraph : départ, nœuds, boucle d'outils, arêtes conditionnelles et sortie",
+      "empreinte": "7042fc021067e2db4a885d5117872b67c31e1e5eaa2b60c4df2f7a7833e93b27",
+      "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3, Roitman, CC BY-SA 4.0"
+    },
+    {
       "nom": "source-graphe-taches-multi-agents.png",
       "auteur_court": "Niu et al.",
       "origine": "arxiv",
@@ -198,6 +282,27 @@
       "sujet": "Des graphes de tâches candidats, celui qui est retenu, et les cinq sous-tâches réparties entre trois agents",
       "credit": "Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0",
       "empreinte": "c49fb615d68055ce2ce2bbb6140ba798a19be03f5869f16b78201649c2e1d153"
+    },
+    {
+      "nom": "source-harnais-agent.png",
+      "auteur_court": "Roitman",
+      "origine": "arxiv",
+      "ref": "2606.24937",
+      "page": 390,
+      "zone": [
+        100,
+        326,
+        500,
+        525
+      ],
+      "zoom": 2.8,
+      "auteur": "Haggai Roitman",
+      "oeuvre": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://arxiv.org/abs/2606.24937",
+      "sujet": "Le modèle au dehors, le reste au dedans : le harnais ne demande au modèle que de raisonner",
+      "empreinte": "6645b7c0c9d022dce86f3e806e43209f30c32d7ad99a53c77a9283ccde11f0d2",
+      "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1, Roitman, CC BY-SA 4.0"
     },
     {
       "nom": "source-index-hnsw.png",
@@ -245,6 +350,27 @@
       "empreinte": "0c7d8c861d6df3cd2f652ecd7daf30605889621877dc131b6fe2b083ca2463c0"
     },
     {
+      "nom": "source-pause-validation-humaine.png",
+      "auteur_court": "Pearson et al.",
+      "origine": "arxiv",
+      "ref": "2607.19297",
+      "page": 11,
+      "zone": [
+        118,
+        186,
+        495,
+        295
+      ],
+      "zoom": 3.2,
+      "auteur": "Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, Aurora Pinzón Arzola",
+      "oeuvre": "Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2607.19297",
+      "sujet": "Le graphe qui s'interrompt sur le cas risqué, attend un relecteur, puis reprend au point de sauvegarde",
+      "empreinte": "583ba23f4c192899aa0014443e229c4405d255b332d03913f760ed32ebc977d0",
+      "credit": "Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2, Pearson et al., CC BY 4.0"
+    },
+    {
       "nom": "source-plongements-cbow.png",
       "origine": "commons",
       "ref": "File:Word embeddings CBOW.svg",
@@ -288,6 +414,19 @@
       "sujet": "Les deux temps de la recherche documentaire : indexer, puis interroger",
       "empreinte": "ad2d9b4a81d867e5cd30d1a8308320e79dab45b12f155aa615fe2422850ec7d3",
       "credit": "RAG schema, Gknor, CC BY-SA 4.0"
+    },
+    {
+      "nom": "source-tableau-slo.png",
+      "auteur_court": "LToscano (WMF)",
+      "origine": "commons",
+      "ref": "File:Tone Check's SLO dashboard in Grafana.png",
+      "auteur": "LToscano (WMF)",
+      "oeuvre": "Tone Check's SLO dashboard in Grafana",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Tone_Check%27s_SLO_dashboard_in_Grafana.png",
+      "sujet": "Le tableau de bord réel d'un service d'IA en production : disponibilité, objectif, budget d'erreur épuisé",
+      "empreinte": "f2f6d2f1c52182539d2db26d6b8fde73823cd7c118f4e0514ede15fd786e1ccc",
+      "credit": "Tone Check's SLO dashboard in Grafana, LToscano (WMF), CC BY-SA 4.0"
     },
     {
       "nom": "source-taxonomie-outils.png",
