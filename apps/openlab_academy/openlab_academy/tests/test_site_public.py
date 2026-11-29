@@ -635,12 +635,13 @@ def _la_feuille() -> str:
 
 
 MARQUE_SECTION = "/* ---- Pages d'authentification"
+MARQUE_FIN = "/* ---- Fin des pages d'authentification"
 
 
 def _la_section() -> str:
     """La section d'habillage des pages d'authentification, et elle seule."""
     css = _la_feuille()
-    return css[css.index(MARQUE_SECTION):]
+    return css[css.index(MARQUE_SECTION):css.index(MARQUE_FIN)]
 
 
 def _regle_de(selecteur: str) -> str:

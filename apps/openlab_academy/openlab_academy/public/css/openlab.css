@@ -322,6 +322,22 @@ div.bg-cover.bg-center.bg-no-repeat.rounded-t-5 {
   }
 }
 
+/* Légendes des figures, rétablies en lecture.
+   Le LMS livre `.embed-tool__caption, .cdx-simple-image__caption { display: none }` dans
+   `assets/lms/frontend/assets/index-*.css`, si bien qu'aucune légende de leçon ne s'affichait :
+   ni la phrase qui explique la figure, ni le crédit que la licence des figures sourcées exige.
+   La règle ne vise que la lecture, et jamais une légende vide, dont l'éditeur afficherait
+   autrement le texte d'invite. Notre feuille est chargée après celle du LMS. */
+.cdx-simple-image__caption[contenteditable="false"]:not(:empty),
+.embed-tool__caption[contenteditable="false"]:not(:empty) {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ol-slate);
+  text-align: left;
+}
+
 /* ---- Pages d'authentification (/login, /update-password) ----------------------------------
    Les pages viennent de Frappe ; on ne les surcharge pas et on ne les recopie pas dans
    l'application. Une mise a jour de Frappe ne casse donc rien, et il n'y a aucun gabarit
@@ -553,18 +569,7 @@ body:has(.for-reset-password) main.container {
   }
 }
 
-/* Légendes des figures, rétablies en lecture.
-   Le LMS livre `.embed-tool__caption, .cdx-simple-image__caption { display: none }` dans
-   `assets/lms/frontend/assets/index-*.css`, si bien qu'aucune légende de leçon ne s'affichait :
-   ni la phrase qui explique la figure, ni le crédit que la licence des figures sourcées exige.
-   La règle ne vise que la lecture, et jamais une légende vide, dont l'éditeur afficherait
-   autrement le texte d'invite. Notre feuille est chargée après celle du LMS. */
-.cdx-simple-image__caption[contenteditable="false"]:not(:empty),
-.embed-tool__caption[contenteditable="false"]:not(:empty) {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: #4a5568;
-  text-align: left;
-}
+/* ---- Fin des pages d'authentification -----------------------------------------------------
+   La borne n'est pas decorative : le controle « aucune couleur en dur » lit la section entre
+   ces deux reperes. Sans fin, toute regle ajoutee en queue de feuille y tombait, et c'est
+   ainsi que la legende des figures l'a fait echouer. Ecrire sous cette ligne, pas au-dessus. */
