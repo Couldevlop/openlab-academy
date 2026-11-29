@@ -424,9 +424,15 @@
       "oeuvre": "Tone Check's SLO dashboard in Grafana",
       "licence": "CC BY-SA 4.0",
       "adresse": "https://commons.wikimedia.org/wiki/File:Tone_Check%27s_SLO_dashboard_in_Grafana.png",
-      "sujet": "Le tableau de bord réel d'un service d'IA en production : disponibilité, objectif, budget d'erreur épuisé",
-      "empreinte": "f2f6d2f1c52182539d2db26d6b8fde73823cd7c118f4e0514ede15fd786e1ccc",
-      "credit": "Tone Check's SLO dashboard in Grafana, LToscano (WMF), CC BY-SA 4.0"
+      "sujet": "Les trois mesures d'un service en production : disponibilité relevée, objectif annoncé, budget d'erreur restant",
+      "empreinte": "0d2425c1804226a8e96548361fd812c39b8a2d5afd7f9415a10c49e21b49d921",
+      "credit": "Tone Check's SLO dashboard in Grafana, LToscano (WMF), CC BY-SA 4.0",
+      "cadre": [
+        0.43,
+        0.048,
+        1.0,
+        0.215
+      ]
     },
     {
       "nom": "source-taxonomie-outils.png",

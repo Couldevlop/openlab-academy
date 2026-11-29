@@ -130,7 +130,30 @@ def _rendre_commons(entree: dict) -> bytes:
         raise SystemExit(f"{entree['nom']} : licence annoncée « {entree['licence']} », "
                          f"relevée « {relevee} » sur Commons. Le catalogue a vieilli : "
                          "relire la page du fichier avant de republier.")
+    if entree.get("cadre"):
+        # Le recadrage lit l'original, jamais la vignette : découper dans une image déjà réduite
+        # rendrait illisible la part qu'on garde, ce qui est précisément ce qu'on cherche à éviter.
+        return _recadrer(_lire(infos["url"], timeout=180), entree["cadre"])
     return _lire(infos.get("thumburl") or infos["url"])
+
+
+def _recadrer(octets: bytes, cadre: list) -> bytes:
+    """Garde la part utile d'une image, en fractions de sa largeur et de sa hauteur.
+
+    En fractions et non en pixels : la même entrée vaut encore si la source republie son fichier
+    dans une autre définition, ce qui arrive pour une capture d'écran. Le cas qui l'a imposé est
+    un tableau de bord de 4478 pixels de large, réduit à 450 à l'affichage d'une leçon : entier,
+    il ne se lisait plus ; recadré sur ses trois mesures, il se lit.
+    """
+    from PIL import Image
+
+    image = Image.open(io.BytesIO(octets))
+    x0, y0, x1, y1 = cadre
+    boite = (round(x0 * image.width), round(y0 * image.height),
+             round(x1 * image.width), round(y1 * image.height))
+    sortie = io.BytesIO()
+    image.crop(boite).save(sortie, format="PNG")
+    return sortie.getvalue()
 
 
 def _reduire(octets: bytes) -> bytes:
