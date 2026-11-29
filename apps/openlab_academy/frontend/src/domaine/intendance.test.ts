@@ -14,10 +14,14 @@ import {
   trier,
   validerDelai,
   validerVersement,
+  libelleMoyen,
   FILTRES_VIDES,
+  MOYENS_CONSTATES,
   type EtatLigne,
+  type MoyenConstate,
   type SaisieVersement,
 } from './intendance'
+import { formaterXof } from './paiement'
 
 const virement = (autres: Partial<SaisieVersement> = {}): SaisieVersement => ({
   moyen: 'virement',
@@ -147,6 +151,23 @@ describe('saisie d’un versement', () => {
     )
     expect(validerVersement(virement({ motif: ' ' }), AUJOURDHUI).motif).toBe('Le motif est obligatoire.')
   })
+
+  it('le moyen est l’un de ceux qu’un agent constate, et la passerelle n’en est pas', () => {
+    for (const moyen of MOYENS_CONSTATES) {
+      expect(validerVersement(virement({ moyen }), AUJOURDHUI)).toEqual({})
+    }
+    for (const moyen of ['cinetpay', '', 'especes']) {
+      expect(validerVersement(virement({ moyen: moyen as MoyenConstate }), AUJOURDHUI).moyen).toBe(
+        'Indiquez par quel moyen le versement est arrivé.',
+      )
+    }
+  })
+
+  it('chaque moyen a un libellé ; un moyen inconnu se montre tel quel', () => {
+    expect(MOYENS_CONSTATES.map(libelleMoyen)).toEqual(['Virement bancaire', 'Orange Money', 'MTN MoMo', 'Wave'])
+    expect(libelleMoyen('cinetpay')).toBe('CinetPay')
+    expect(libelleMoyen('especes')).toBe('especes')
+  })
 })
 
 describe('délai accordé', () => {
@@ -232,6 +253,16 @@ describe('journal', () => {
       }),
     ).toEqual(['Délai : 20 novembre 2026 → 5 décembre 2026'])
     expect(detailAction({ action: 'virement_enregistre', avant: [], apres: { statut: 'a_jour' } })).toEqual([])
+  })
+
+  it('un versement constaté nomme son moyen ; une ancienne ligne sans moyen n’en invente pas', () => {
+    const verse = (apres: Record<string, unknown>) =>
+      detailAction({ action: 'versement_enregistre', avant: { paye: 0 }, apres: { paye: 25000, ...apres } })
+    expect(verse({ montant: 25000, reference: 'WAVE-77', date_paiement: '2026-11-02', moyen: 'wave' })).toEqual([
+      `Wave · ${formaterXof(25000)} · réf. WAVE-77 · versé le 2 novembre 2026`,
+      `Payé : ${formaterXof(0)} → ${formaterXof(25000)}`,
+    ])
+    expect(verse({ montant: 25000, reference: 'VIR-12' })[0]).toBe(`${formaterXof(25000)} · réf. VIR-12`)
   })
 
   it('horodatage à la française, vide s’il est illisible', () => {
