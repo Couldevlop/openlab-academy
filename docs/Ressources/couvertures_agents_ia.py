@@ -97,8 +97,8 @@ COUVERTURES = [
      "PARCOURS AGENTS IA 3 / 4", ("Mémoire,", "cadres, MCP"), MOTIF_GRAPHE),
     ("couverture-agents-ia-iv.svg", "Agents IA IV, sécuriser, déployer et exploiter un agent",
      "PARCOURS AGENTS IA 4 / 4", ("Sécuriser,", "exploiter"), MOTIF_BOUCLIER),
-    ("couverture-filiere-agents-ia.svg", "Parcours Agents IA, Openlab Academy",
-     "QUATRE SOUS-PARCOURS", ("Parcours", "Agents IA"), MOTIF_QUATRE),
+    ("couverture-filiere-agents-ia.svg", "IA agentique, Openlab Academy",
+     "QUATRE SOUS-PARCOURS", ("IA", "agentique"), MOTIF_QUATRE),
 ]
 
 

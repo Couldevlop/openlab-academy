@@ -1,9 +1,11 @@
-# Le parcours Agents IA : quatre sous-parcours autonomes, pris dans cet ordre.
+# « IA agentique » : quatre sous-parcours autonomes, pris dans cet ordre.
+# Le titre est celui que portait le parcours d'un bloc, plus evocateur que « Parcours Agents IA » :
+# ce bloc a quitte le catalogue, son nom revient a la filiere qui porte desormais la meme matiere.
 # L'ordre de cette liste *est* la progression affichée. Aucun rang n'est écrit ailleurs.
 # Les séances gardent les numéros 1 à 18 de la progression entière : les renvois d'une séance à
 # l'autre restent donc vrais, et la partie II commence bien à la séance 4.
 cle: agents-ia
-titre: Parcours Agents IA
+titre: "IA agentique : comprendre, concevoir et maîtriser les agents IA"
 introduction: >-
   Quatre sous-parcours autonomes, de ce qu'un modèle de langage sait faire jusqu'à l'agent tenu en
   production. Chacun se suit seul et se certifie seul ; pris dans l'ordre, ils mènent du premier prompt

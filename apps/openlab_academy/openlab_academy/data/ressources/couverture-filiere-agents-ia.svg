@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Parcours Agents IA, Openlab Academy">
-  <title>Parcours Agents IA, Openlab Academy</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="IA agentique, Openlab Academy">
+  <title>IA agentique, Openlab Academy</title>
   <rect width="1200" height="675" fill="#001e48"/>
   <path d="M 660 0 L 1200 0 L 1200 675 L 480 675 Z" fill="#0a2a5c"/>
   <text x="90" y="186" fill="#ec7623" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="7.5">QUATRE SOUS-PARCOURS</text>
-  <text x="90" y="330" fill="#ffffff" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="64" font-weight="800">Parcours</text>
-  <text x="90" y="412" fill="#ffffff" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="64" font-weight="800">Agents IA</text>
+  <text x="90" y="330" fill="#ffffff" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="64" font-weight="800">IA</text>
+  <text x="90" y="412" fill="#ffffff" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="64" font-weight="800">agentique</text>
   <g transform="translate(90 500)">
     <g transform="scale(0.0463)"><g transform="translate(80 108)">
     <path d="M 150 24 L 158 46 Q 445 98 573 350 Q 478 62 150 24 Z" fill="#2890C8"/>
