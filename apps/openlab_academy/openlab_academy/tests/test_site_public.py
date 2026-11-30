@@ -601,6 +601,15 @@ class TestPagesDAuthentification(FrappeTestCase):
                 with self.subTest(chemin=chemin, prise=prise):
                     self.assertIn(prise.lstrip("."), page)
 
+    def test_le_titre_du_mot_de_passe_oublie_est_en_francais(self):
+        """Frappe passe ce titre en clair a son gabarit, qui le traduit : la cle existe, la
+        traduction francaise non. L'ecran affichait donc « Forgot Password » en tete d'une page
+        entierement francaise, juste au-dessus d'un bouton « Reinitialiser Mot de Passe ». La
+        traduction vit dans notre `fr.csv`, sans toucher au gabarit de Frappe."""
+        page = self._servie("/login")
+        self.assertIn("<h4>Mot de passe oublié</h4>", page)
+        self.assertNotIn("<h4>Forgot Password</h4>", page)
+
     def test_la_portee_de_la_section_est_une_section_que_la_page_porte(self):
         """Sans quoi la section habillerait, ou n'habillerait pas, au hasard."""
         css = _la_section()
