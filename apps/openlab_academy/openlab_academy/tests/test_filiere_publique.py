@@ -18,6 +18,7 @@ from frappe.tests.utils import FrappeTestCase
 from openlab_academy.domain.filiere import Filiere, Membre
 from openlab_academy.infrastructure import depot_filieres_frappe as depot
 from openlab_academy.infrastructure import domaines_frappe
+from openlab_academy.infrastructure import reglages_source_frappe as reglages_source
 from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.fabriques import parcours
@@ -54,6 +55,16 @@ class Base(FrappeTestCase):
                        teinte="Orange",
                        membres=tuple(Membre(m, m.upper(), r)
                                      for r, m in enumerate(("i", "ii"), 1)))
+
+    def _ouvrir_les_inscriptions(self) -> None:
+        """La façade ne prend aucune inscription tant que la case n'est pas cochée, et elle naît
+        décochée : sur un site neuf, aucun parcours n'est « ouvert », pas même un gratuit. Un test
+        qui compte les ouverts doit donc poser lui-même cette condition, au lieu de la tenir de
+        l'état du banc où il se trouve."""
+        reglages = frappe.get_single(reglages_source.DOCTYPE)
+        reglages.inscriptions_ouvertes = 1
+        reglages.save(ignore_permissions=True)
+        frappe.clear_document_cache(reglages_source.DOCTYPE, reglages_source.DOCTYPE)
 
     def _rendre(self, cle=CLE) -> Contexte:
         """La page, telle que Frappe l'appelle : la clé vient de l'URL, pas d'un argument."""
@@ -128,6 +139,8 @@ class TestPageTrouvee(Base):
         """`etat_de` rend « libre » pour un parcours gratuit et ouvert, « ouvert » pour un payant.
         Ne compter que « ouvert » faisait disparaître la ligne entière d'une filière de
         sous-parcours gratuits — celle d'Agents IA, justement. Fermés, ils ne comptent pas."""
+        self._ouvrir_les_inscriptions()
+
         self.assertEqual(self._rendre().ouverts, 0)
 
         frappe.db.set_value("LMS Course", self.cours[0], CHAMP_GRATUIT, 1)
