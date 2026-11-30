@@ -567,3 +567,233 @@ class TestCeQuUneCartePorte(FrappeTestCase):
                         "course": autre, "content": ""}).insert(ignore_permissions=True)
         compte = catalogue_public.seances_par_parcours([self.cours, autre])
         self.assertEqual((compte[self.cours], compte[autre]), (3, 1))
+
+
+class TestPagesDAuthentification(FrappeTestCase):
+    """`/login` et `/update-password` sont celles de Frappe, habillees en CSS seul.
+
+    Ce sont les pages que l'inscription atteint : au lien de premiere connexion, puis a chaque
+    retour. Elles sont donc habillees — mais sans surcharger le gabarit de Frappe ni le recopier
+    dans l'application : une mise a jour de Frappe ne doit rien casser, et il n'y a pas de gabarit
+    duplique a tenir.
+
+    **Le test qui compte confronte les selecteurs au HTML reellement servi.** Une feuille de style
+    dont les selecteurs ne designent rien passe tous les controles de texte et n'habille rien : la
+    premiere version de cette section visait `.login-content .page-card-head`, alors que les deux
+    classes sont sur des elements voisins, et `/update-password` n'a aucun `.login-content`.
+    """
+
+    PRISES = (".page-card", ".page-card-head", ".btn-primary")
+    PAGES = ("/login", "/update-password?key=inexistante")
+
+    @staticmethod
+    def _servie(chemin: str) -> str:
+        return _page_servie(chemin)
+
+    def test_notre_feuille_de_style_est_servie_sur_les_pages_web(self):
+        from openlab_academy import hooks
+        self.assertIn("/assets/openlab_academy/css/openlab.css", hooks.web_include_css)
+
+    def test_les_prises_de_la_feuille_existent_vraiment_dans_le_html_servi(self):
+        for chemin in self.PAGES:
+            page = self._servie(chemin)
+            for prise in self.PRISES:
+                with self.subTest(chemin=chemin, prise=prise):
+                    self.assertIn(prise.lstrip("."), page)
+
+    def test_le_titre_du_mot_de_passe_oublie_est_en_francais(self):
+        """Frappe passe ce titre en clair a son gabarit, qui le traduit : la cle existe, la
+        traduction francaise non. L'ecran affichait donc « Forgot Password » en tete d'une page
+        entierement francaise, juste au-dessus d'un bouton « Reinitialiser Mot de Passe ». La
+        traduction vit dans notre `fr.csv`, sans toucher au gabarit de Frappe."""
+        page = self._servie("/login")
+        self.assertIn("<h4>Mot de passe oublié</h4>", page)
+        self.assertNotIn("<h4>Forgot Password</h4>", page)
+
+    def test_la_portee_de_la_section_est_une_section_que_la_page_porte(self):
+        """Sans quoi la section habillerait, ou n'habillerait pas, au hasard."""
+        css = _la_section()
+        self.assertIn(".for-login ", css)
+        self.assertIn(".for-reset-password ", css)
+        self.assertIn("for-login", self._servie("/login"))
+        self.assertIn("for-reset-password", self._servie("/update-password?key=inexistante"))
+        # Et la portee de `/login` n'est pas celle de `/update-password` : chacune doit etre
+        # nommee, sinon l'une des deux pages reste en gris.
+        self.assertNotIn("for-login", self._servie("/update-password?key=inexistante"))
+
+    def test_le_bouton_n_emploie_pas_l_orange_vif_sous_du_blanc(self):
+        regle = _regle_de(".for-login .btn-login")
+        self.assertNotIn("#EC7623", regle.upper())
+        self.assertIn("--ol-orange-deep", regle)
+
+    def test_aucune_couleur_en_dur_dans_la_section(self):
+        """Les jetons de la charte, et eux seuls : une couleur en dur echappe au theme."""
+        import re
+        self.assertEqual(re.findall(r"#[0-9A-Fa-f]{3,8}", _la_section()), [])
+
+    def test_le_focus_reste_visible_dans_la_carte(self):
+        """Au clavier seul, le parcours de tabulation doit rester lisible de bout en bout."""
+        self.assertIn(":focus-visible", _la_section())
+
+
+def _la_feuille() -> str:
+    import pathlib
+    from openlab_academy import hooks
+    racine = pathlib.Path(hooks.__file__).resolve().parent
+    return (racine / "public" / "css" / "openlab.css").read_text(encoding="utf-8")
+
+
+MARQUE_SECTION = "/* ---- Pages d'authentification"
+MARQUE_FIN = "/* ---- Fin des pages d'authentification"
+
+
+def _la_section() -> str:
+    """La section d'habillage des pages d'authentification, et elle seule."""
+    css = _la_feuille()
+    return css[css.index(MARQUE_SECTION):css.index(MARQUE_FIN)]
+
+
+def _regle_de(selecteur: str) -> str:
+    section = _la_section()
+    debut = section.index(selecteur)
+    return section[debut:section.index("}", debut)]
+
+
+class TestLaBarreDeLaFacadeSaitQuiRegarde(FrappeTestCase):
+    """La barre proposait « Se connecter » a tout le monde, connectes compris.
+
+    Vu au navigateur : l'apprenant venait de se connecter, lisait la page de son parcours, et la
+    barre l'invitait encore a se connecter — le seul lien qui lui etait offert le renvoyait a une
+    page de connexion dont il n'avait plus besoin, et aucun ne menait a son espace.
+    """
+
+    @staticmethod
+    def _rendu() -> str:
+        return frappe.render_template("templates/site_public.html", {})
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+
+    def test_un_visiteur_est_invite_a_se_connecter(self):
+        frappe.set_user("Guest")
+        rendu = self._rendu()
+        self.assertIn('href="/login"', rendu)
+        self.assertNotIn("/espace", rendu)
+
+    def test_une_personne_connectee_est_menee_a_son_espace(self):
+        frappe.set_user("Administrator")
+        rendu = self._rendu()
+        self.assertIn('href="/espace"', rendu)
+        self.assertNotIn('href="/login"', rendu)
+
+    def test_aucune_page_de_la_facade_n_est_mise_en_cache(self):
+        """Frappe met le HTML en cache par **chemin et langue, sans l'utilisateur**
+        (`website/utils.py: cache_html`). La barre dependant desormais de la session, une page de la
+        facade qui se laisserait mettre en cache servirait a tout le monde la barre du premier
+        visiteur rendu : « Mon espace » a un inconnu, ou « Se connecter » a l'apprenant qui vient
+        d'entrer. Le banc ne peut pas le montrer (`developer_mode` desactive le cache), d'ou ce
+        controle sur les declarations elles-memes.
+        """
+        import pathlib
+
+        import openlab_academy
+        www = pathlib.Path(openlab_academy.__file__).parent / "www"
+        pages = [f for f in sorted(www.glob("*.html"))
+                 if "site_public.html" in f.read_text(encoding="utf-8")]
+        self.assertTrue(pages, "aucune page n'etend le gabarit : le controle ne mesure plus rien")
+        for page in pages:
+            module = www / (page.stem.replace("-", "_") + ".py")
+            with self.subTest(page=page.name):
+                self.assertTrue(module.exists(), f"{page.name} n'a pas de controleur")
+                self.assertIn("no_cache = 1", module.read_text(encoding="utf-8"))
+
+    def test_les_deux_liens_de_la_page_suivent_la_meme_regle(self):
+        """La barre du haut et le pied doivent dire la meme chose, sinon l'un contredit l'autre."""
+        frappe.set_user("Administrator")
+        rendu = self._rendu()
+        self.assertEqual(rendu.count('href="/espace"'), 2)
+
+
+class TestLeJetonCsrfDeLaFacade(FrappeTestCase):
+    """Le jeton CSRF doit etre pose sur la facade, sinon toute personne connectee est bloquee.
+
+    Ce defaut n'a ete vu qu'au navigateur, et seulement en etant connecte. Le controle de Frappe
+    (`auth.py`, `validate_csrf_token`) se laisse passer quand la session ne porte aucun jeton :
+    un visiteur anonyme ecrit donc sans encombre, et toute la recette faite en anonyme passait au
+    vert. Des qu'on s'est connecte par `/login`, la session porte un jeton, le controle s'applique,
+    le script envoie un en-tete vide et Frappe refuse par « Requete invalide ».
+    """
+
+    GABARIT = "apps/openlab_academy/openlab_academy/templates/site_public.html"
+
+    @staticmethod
+    def _base() -> str:
+        import pathlib
+
+        import openlab_academy
+        racine = pathlib.Path(openlab_academy.__file__).parent
+        return (racine / "templates" / "site_public.html").read_text(encoding="utf-8")
+
+    def test_le_gabarit_porte_le_commentaire_que_frappe_remplace(self):
+        """Frappe cherche cette chaine **litterale**, et ne pose rien si elle manque."""
+        from frappe.website.page_renderers.base_template_page import BaseTemplatePage
+        import inspect
+        source = inspect.getsource(BaseTemplatePage.add_csrf_token)
+        self.assertIn("<!-- csrf_token -->", source,
+                      "Frappe ne cherche plus cette chaine : le gabarit doit suivre")
+        self.assertIn("<!-- csrf_token -->", self._base())
+
+    def test_l_objet_frappe_existe_avant_l_injection(self):
+        """Le script injecte affecte `frappe.csrf_token` sans declarer `frappe`."""
+        base = self._base()
+        self.assertIn("window.frappe = window.frappe || {}", base)
+        self.assertLess(base.index("window.frappe = window.frappe || {}"),
+                        base.index("<!-- csrf_token -->"),
+                        "l'objet doit exister avant que Frappe n'injecte son affectation")
+
+    def test_le_commentaire_ne_parait_qu_une_fois(self):
+        """Frappe remplace **toutes** les occurrences : une seule doit exister, dans le balisage."""
+        self.assertEqual(self._base().count("<!-- csrf_token -->"), 1)
+
+    @staticmethod
+    def _script() -> str:
+        import pathlib
+
+        import openlab_academy
+        racine = pathlib.Path(openlab_academy.__file__).parent
+        return (racine / "public" / "site" / "inscription.js").read_text(encoding="utf-8")
+
+    def test_le_script_lit_le_jeton_la_ou_frappe_le_pose(self):
+        script = self._script()
+        self.assertIn("frappe.csrf_token", script)
+        self.assertIn("X-Frappe-CSRF-Token", script)
+
+    def test_le_script_tient_la_chaine_none_pour_une_absence(self):
+        """L'injecteur de Frappe ecrit « None » quand la session n'a pas encore de jeton.
+
+        Un en-tete absent n'est pas controle ; un en-tete present qui ne correspond pas est
+        refuse. Envoyer « None » serait donc pire que ne rien envoyer.
+        """
+        self.assertIn("'None'", self._script())
+
+    def test_aucune_ecriture_ne_pose_l_entete_en_dur(self):
+        """Les deux ecritures passent par la meme fabrique d'en-tetes, sinon l'une repart vide."""
+        script = self._script()
+        self.assertEqual(script.count("headers: entetes()"), 2)
+        self.assertEqual(script.count("X-Frappe-CSRF-Token"), 1,
+                         "l'en-tete ne se pose qu'a un seul endroit")
+
+
+def _page_servie(chemin: str, utilisateur: str = "Guest") -> str:
+    """Le HTML d'une vraie requete HTTP.
+
+    `frappe.website.serve.get_response_content` ne suffit pas : hors contexte de requete il rend la
+    page d'erreur, dont le `<style>` contient par hasard les noms de classes cherches — un test bati
+    sur elle passe au vert en ne mesurant rien. Un client de requete, lui, traverse le routage, les
+    droits et les gabarits comme un navigateur.
+    """
+    from werkzeug.test import Client
+    import frappe.app
+    reponse = Client(frappe.app.application).get(
+        chemin, headers={"Host": frappe.local.site})
+    return reponse.get_data(as_text=True)

@@ -37,6 +37,7 @@ def vers_domaine(doc) -> Reglages:
         parcours_pilote=doc.parcours_pilote or "", formateur=doc.formateur or "",
         places_par_cohorte=int(doc.places_par_cohorte or 0),
         ouverture_lancement=getdate(doc.ouverture_lancement) if doc.ouverture_lancement else None,
+        **({"source_pyodide": doc.source_pyodide.strip()} if doc.get("source_pyodide") else {}),
     )
 
 
@@ -85,6 +86,7 @@ def initialiser() -> None:
         "delai_exercices_minutes": d.delai_exercices_minutes,
         "heure_debut": f"{d.heure_debut}:00", "heure_fin": f"{d.heure_fin}:00", "fuseau": d.fuseau,
         "parcours_pilote": d.parcours_pilote, "formateur": d.formateur, "places_par_cohorte": d.places_par_cohorte,
+        "source_pyodide": d.source_pyodide,
         "phase_lancement": 1, **PLATEFORME_DEFAUT,
     })
     doc.set("bareme", [{"nom": c.nom, "poids": c.poids} for c in d.bareme])

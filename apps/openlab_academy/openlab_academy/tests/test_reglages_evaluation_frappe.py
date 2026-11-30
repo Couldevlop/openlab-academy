@@ -11,8 +11,8 @@ from openlab_academy.domain.reglages_evaluation import (
 from openlab_academy.entrypoints import install
 from openlab_academy.infrastructure import delegations_frappe, journal_frappe
 from openlab_academy.infrastructure import reglages_evaluation_frappe as source
-from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.patches import initialiser_reglages_evaluation, migrer_surcharges_partielles
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import cours, inscrire_sans_paiement
 
@@ -26,6 +26,7 @@ ELEVE_CORRECTEUR = "eleve.correcteur.console@example.ci"
 RESP_DELEG = "resp.delegation@example.ci"
 CORRECTEUR_LMS = "correcteur.lms@example.ci"
 ROLE = "Responsable pédagogique OpenLab"
+COHORTE = "Cohorte réglages évaluation"
 
 
 def vider():
@@ -37,14 +38,19 @@ def vider():
 
 
 def un_lot() -> str:
-    """Une cohorte de parcours payant : le parcours de lancement du site est gratuit, aucun tarif ne s'y applique."""
-    for lot in frappe.get_all("LMS Batch", pluck="name"):
-        parcours = frappe.get_all("Batch Course", {"parent": lot, "parenttype": "LMS Batch"}, pluck="course")
-        if parcours and not any(frappe.db.get_value("LMS Course", c, CHAMP_GRATUIT) for c in parcours):
-            return lot
-    # site neuf (CI) : seule la cohorte du parcours de lancement existe
+    """Une cohorte de parcours payant, posée par ces tests, et toujours la même dans un même test.
+
+    Un seul chemin, et c'est voulu : la version précédente prenait la première cohorte payante du site
+    quand il y en avait une, et n'en créait une que sur un site neuf. Le banc de développement passait
+    donc par une branche que l'intégration continue n'exerçait jamais, et les deux lisaient des données
+    différentes. Tout ce qui est créé ici tient dans la transaction du test, que `tearDown` annule, et le
+    parcours est marqué jetable : rien ne reste au catalogue.
+    """
+    deja = frappe.get_all("LMS Batch", {"title": COHORTE}, pluck="name")
+    if deja:
+        return deja[0]
     return frappe.get_doc({
-        "doctype": "LMS Batch", "title": "Cohorte réglages évaluation", "published": 1, "medium": "Online",
+        "doctype": "LMS Batch", "title": COHORTE, "published": 1, "medium": "Online",
         "start_date": "2026-11-02", "end_date": "2027-02-22", "start_time": "18:30:00", "end_time": "20:30:00",
         "timezone": "Africa/Abidjan", "description": "d", "batch_details": "d",
         "instructors": [{"instructor": "Administrator"}],
@@ -462,6 +468,14 @@ class TestEquipes(FrappeTestCase):
     def setUp(self):
         utilisateur(RESP_DELEG, ROLE)
         utilisateur(CORRECTEUR_LMS, "Course Creator")
+        # `source.equipes()` rend toutes les équipes du site, et c'est son rôle. Ces tests, eux,
+        # vérifient la liste entière : sur un site déjà exercé (jeu de démonstration, données
+        # laissées par un autre module) ils lisaient des équipes qu'ils n'avaient pas posées, et
+        # cinq d'entre eux échouaient là où l'intégration continue, partie d'un site neuf, les
+        # voyait verts. Les équipes d'avant le test sont donc écartées dans la transaction du
+        # test, que `tearDown` annule : rien n'est supprimé sur le site.
+        for nom in frappe.get_all(EQUIPE, pluck="name"):
+            frappe.delete_doc(EQUIPE, nom, ignore_permissions=True, force=True)
 
     def tearDown(self):
         frappe.db.rollback()
@@ -764,3 +778,9 @@ class TestDroitsConsole(FrappeTestCase):
         self.assertFalse(frappe.has_permission(JOURNAL, "write"))
         self.assertTrue(frappe.has_permission(EQUIPE, "read"))
         self.assertFalse(frappe.has_permission(EQUIPE, "write"))
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

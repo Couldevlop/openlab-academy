@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" aria-label="Le modèle mental de LangChain, en une phrase et un opérateur">
+<title>Le modèle mental de LangChain, en une phrase et un opérateur</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="400" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Tout est un composant : une entrée, une sortie, et la même forme pour tous.</text>
+<text x="470" y="58" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Comme ils partagent cette forme, ils se composent avec la barre verticale, celle du tube du shell, et le résultat est un composant de même forme.</text>
+<rect x="24" y="96" width="210" height="110" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="129" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s1)">Gabarit de prompt</text>
+<text x="129" y="152" text-anchor="middle" font-size="11" fill="var(--encre2)">prend un dictionnaire</text>
+<text x="129" y="174" text-anchor="middle" font-size="11" fill="var(--encre2)">rend des messages</text>
+<text x="245" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="var(--encre2)">|</text>
+<rect x="256" y="96" width="210" height="110" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="361" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s3)">Modèle</text>
+<text x="361" y="152" text-anchor="middle" font-size="11" fill="var(--encre2)">prend des messages</text>
+<text x="361" y="174" text-anchor="middle" font-size="11" fill="var(--encre2)">rend un message</text>
+<text x="477" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="var(--encre2)">|</text>
+<rect x="488" y="96" width="210" height="110" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="593" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s2)">Parseur</text>
+<text x="593" y="152" text-anchor="middle" font-size="11" fill="var(--encre2)">prend un message</text>
+<text x="593" y="174" text-anchor="middle" font-size="11" fill="var(--encre2)">rend une chaîne ou un objet validé</text>
+<text x="709" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="var(--encre2)">|</text>
+<rect x="720" y="96" width="210" height="110" rx="8" class="b-attenue" fill="var(--surface)"/>
+<text x="825" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--attenue)">Récupérateur</text>
+<text x="825" y="152" text-anchor="middle" font-size="11" fill="var(--encre2)">prend une question</text>
+<text x="825" y="174" text-anchor="middle" font-size="11" fill="var(--encre2)">rend une liste de documents</text>
+<text x="470" y="240" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Et trois façons d&#x27;appeler n&#x27;importe lequel, sans rien écrire</text>
+<rect x="24" y="260" width="282" height="70" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="165" y="288" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">une entrée à la fois</text>
+<text x="165" y="312" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le cas courant</text>
+<rect x="330" y="260" width="282" height="70" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="471" y="288" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">un lot d&#x27;entrées</text>
+<text x="471" y="312" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le traitement par lot, gratuit</text>
+<rect x="636" y="260" width="282" height="70" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="777" y="288" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">en flux</text>
+<text x="777" y="312" text-anchor="middle" font-size="10.5" fill="var(--encre2)">la réponse s&#x27;affiche au fil de sa production</text>
+<text x="470" y="368" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">C&#x27;est tout le modèle mental. Le reste de la bibliothèque est un catalogue de composants,</text>
+<text x="470" y="390" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et un catalogue se lit le jour où l&#x27;on en a besoin.</text>
+</svg>

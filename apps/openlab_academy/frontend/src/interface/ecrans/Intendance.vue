@@ -176,6 +176,21 @@ onMounted(() => {
 
       <template v-else>
         <form class="filtres carte" @submit.prevent="filtrer">
+          <div class="champ champ-reference">
+            <label for="f-reference">Référence de versement</label>
+            <input
+              id="f-reference"
+              v-model="filtres.reference"
+              name="reference_recherche"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="OL-7K4C-8V84"
+            />
+            <p class="aide-champ">
+              Collez la référence reçue par message. La casse, les espaces et les tirets n'ont pas d'importance.
+            </p>
+          </div>
           <div class="champ">
             <label for="f-parcours">Parcours</label>
             <select id="f-parcours" v-model="filtres.parcours" name="parcours">

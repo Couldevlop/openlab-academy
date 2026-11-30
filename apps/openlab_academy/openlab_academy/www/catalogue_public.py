@@ -27,7 +27,10 @@ CHAMP_GRATUIT = "parcours_gratuit"
 # comme un refus alors qu'il s'agit d'une préparation. Un visiteur qui lit « fermé » s'en va ; celui
 # qui lit « en préparation » revient. Aucun de ces libellés n'annonce de date : nous n'en tenons
 # aucune, et une date manquée coûte plus cher que l'absence de date.
-PREPARATION, BIENTOT, OUVERTE, LIBRE = "preparation", "bientot", "ouverte", "libre"
+# Les états vivent dans le domaine : le regroupement du catalogue en a besoin et doit
+# rester éprouvable sans Frappe. Réexportés ici, où le reste de la page les lit.
+from openlab_academy.domain.etats import (BIENTOT, LIBRE, OUVERTE,  # noqa: F401
+                                          PREPARATION)
 
 
 def _usage():
@@ -178,3 +181,72 @@ def familles_du_catalogue(cartes: list) -> list:
             comptes[libelle] = comptes.get(libelle, 0) + 1
     return [{"libelle": d.libelle, "teinte": d.teinte, "compte": comptes[d.libelle]}
             for d in domaines_frappe.tous() if d.libelle in comptes]
+
+
+def filieres_et_cles() -> tuple:
+    """Les filières publiées, et la table « nom de cours → clé de membre » qu'exige le regroupement.
+
+    Tout est lu en base, et rien sur disque. Une première version relisait et revalidait les dix-neuf
+    fichiers YAML du catalogue à **chaque** affichage de la page, ce qui coûtait près de deux
+    secondes et faisait dépendre une page publique de l'intégrité de fichiers qu'elle n'a pas à
+    connaître. Ce que la page doit savoir est déjà en base : la publication l'y a mis.
+
+    La « clé » d'un membre est ici le nom du cours lui-même. Le regroupement ne s'en sert que pour
+    apparier une carte à une filière : peu importe que ce soit un nom de fichier ou un identifiant,
+    pourvu que les deux côtés emploient le même.
+    """
+    from openlab_academy.domain.filiere import Filiere, FiliereInvalide, Membre
+    from openlab_academy.infrastructure import depot_filieres_frappe as depot
+
+    lignes = frappe.get_all(depot.DOCTYPE, {depot.PUBLIEE: 1},
+                            ["name", "title", depot.CLE, depot.INTRODUCTION, depot.DOMAINE,
+                             depot.TEINTE, depot.COUVERTURE],
+                            order_by="creation asc", ignore_permissions=True)
+    if not lignes:
+        return [], {}, {}
+
+    filieres, cles_par_nom = [], {}
+    for ligne in lignes:
+        cours = frappe.get_all("LMS Program Course", {"parent": ligne.name},
+                               ["course", "idx"], order_by="idx asc", ignore_permissions=True)
+        membres = tuple(Membre(cle=c.course, titre="", rang=rang)
+                        for rang, c in enumerate(cours, start=1))
+        if not membres:
+            continue
+        try:
+            filiere = Filiere(
+                cle=ligne.get(depot.CLE) or "", titre=ligne.title or "",
+                introduction=ligne.get(depot.INTRODUCTION) or "",
+                couverture=ligne.get(depot.COUVERTURE) or "",
+                domaine=ligne.get(depot.DOMAINE) or "", teinte=ligne.get(depot.TEINTE) or "",
+                membres=membres)
+        except FiliereInvalide:
+            # Une filière incomplète — saisie à la main dans l'administration, par exemple — ne doit
+            # pas rendre tout le catalogue inaccessible. Elle est ignorée, et ses sous-parcours
+            # reprennent leur place de cartes ordinaires.
+            frappe.log_error(f"filière {ligne.name} ignorée au catalogue", "openlab_academy")
+            continue
+        filieres.append(filiere)
+        for membre in membres:
+            cles_par_nom[membre.cle] = membre.cle
+
+    familles = {d.cle: (d.libelle, d.teinte) for d in domaines_frappe.tous()}
+    return filieres, cles_par_nom, familles
+
+
+def avec_couverture_de_filiere(cartes: list) -> list:
+    """Remplace le nom de fichier de couverture d'une carte de filière par son adresse publique.
+
+    La carte de filière sort du regroupement avec un nom de fichier, parce que la fonction qui la
+    fabrique ne parle pas à la base. C'est ici qu'il devient une adresse, en réutilisant le fichier
+    déjà joint au programme : la couverture n'est jointe qu'une fois, par le seed.
+    """
+    from openlab_academy.infrastructure import depot_filieres_frappe as depot
+
+    for carte in cartes:
+        if not carte.get("est_filiere"):
+            continue
+        cle = carte["name"].removeprefix("filiere-")
+        carte["image"] = frappe.db.get_value(
+            depot.DOCTYPE, {depot.CLE: cle, depot.PUBLIEE: 1}, depot.IMAGE) or ""
+    return cartes

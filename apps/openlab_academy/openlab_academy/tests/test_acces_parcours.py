@@ -14,7 +14,7 @@ TARIF = Tarif(10000, 100000, 110000, 120000)
 def enregistre(cours, paye, delai=None, dispense=False):
     echeances = (Echeance(datetime.date(2026, 11, 10), 10000, "Frais"),
                  Echeance(datetime.date(2026, 12, 10), 100000, "Solde"))
-    return DossierEnregistre(f"D-{cours}", "aya@example.ci", cours, Mode.UNE_FOIS, "", TARIF,
+    return DossierEnregistre(f"D-{cours}", "7K4C8V84", "aya@example.ci", cours, Mode.UNE_FOIS, "", TARIF,
                              datetime.date(2026, 11, 1), datetime.date(2027, 3, 1),
                              Dossier(echeances, paye, delai, dispense, frais_inscription=10000),
                              datetime.date(2026, 11, 1))

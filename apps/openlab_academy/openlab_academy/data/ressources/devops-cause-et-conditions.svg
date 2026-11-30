@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-label="Cause immédiate et conditions favorables">
+<title>Cause immédiate et conditions favorables</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="800" height="340" fill="var(--surface)"/>
+<text x="400" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Là où l&#x27;analyse s&#x27;arrête, et là où elle devrait continuer</text>
+<rect x="290" y="62" width="220" height="56" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="400" y="85" text-anchor="middle" font-size="14" font-weight="600" fill="var(--critique)">« Erreur humaine »</text>
+<text x="400" y="104" text-anchor="middle" font-size="11" fill="var(--encre2)">la cause immédiate</text>
+<text x="560" y="92" text-anchor="start" font-size="12" fill="var(--critique)">l&#x27;enquête s&#x27;arrête ici</text>
+<path d="M 400 118 L 116 158" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="30" y="162" width="172" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="116" y="190" text-anchor="middle" font-size="11" fill="var(--encre)">Deux environnements</text>
+<text x="116" y="207" text-anchor="middle" font-size="11" fill="var(--encre)">identiques à l&#x27;écran</text>
+<path d="M 400 118 L 308 158" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="222" y="162" width="172" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="308" y="190" text-anchor="middle" font-size="11" fill="var(--encre)">Commande destructrice</text>
+<text x="308" y="207" text-anchor="middle" font-size="11" fill="var(--encre)">sans confirmation</text>
+<path d="M 400 118 L 500 158" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="414" y="162" width="172" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="500" y="190" text-anchor="middle" font-size="11" fill="var(--encre)">Sauvegarde jamais</text>
+<text x="500" y="207" text-anchor="middle" font-size="11" fill="var(--encre)">testée en restauration</text>
+<path d="M 400 118 L 692 158" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="606" y="162" width="172" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="692" y="190" text-anchor="middle" font-size="11" fill="var(--encre)">Astreinte tenue</text>
+<text x="692" y="207" text-anchor="middle" font-size="11" fill="var(--encre)">par quelqu&#x27;un d&#x27;épuisé</text>
+<text x="400" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">les conditions favorables</text>
+<text x="400" y="294" text-anchor="middle" font-size="12" fill="var(--encre2)">La cause immédiate est humaine : elle se reproduira.</text>
+<text x="400" y="314" text-anchor="middle" font-size="12" fill="var(--encre2)">Les conditions, elles, se corrigent une fois pour toutes.</text>
+</svg>

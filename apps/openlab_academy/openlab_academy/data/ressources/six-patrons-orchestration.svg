@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Les six patrons d&#x27;orchestration de référence">
+<title>Les six patrons d&#x27;orchestration de référence</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="960" height="520" fill="var(--surface)"/>
+<text x="480" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Six patrons couvrent l&#x27;essentiel des besoins, et ils se combinent.</text>
+<text x="480" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Quatre s&#x27;écrivent en séance 6 ; les deux derniers supposent plusieurs agents, donc la séance 14.</text>
+<rect x="30" y="96" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="175" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">1 · Chaîne</text>
+<text x="175" y="142" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 6</text>
+<circle cx="90" cy="174" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="175" cy="174" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="260" cy="174" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<path d="M 104 174 L 159 174" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 189 174 L 244 174" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="340" y="96" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="485" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">2 · Routage</text>
+<text x="485" y="142" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 6</text>
+<circle cx="400" cy="212" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="570" cy="174" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="570" cy="250" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<path d="M 414 212 L 554 174" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 414 212 L 554 250" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="650" y="96" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="795" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">3 · Parallélisation</text>
+<text x="795" y="142" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 6</text>
+<circle cx="710" cy="212" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="795" cy="174" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="795" cy="250" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="880" cy="212" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<path d="M 724 212 L 779 174" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 724 212 L 779 250" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 809 174 L 864 212" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 809 250 L 864 212" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="30" y="296" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="175" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">4 · Orchestrateur</text>
+<text x="175" y="342" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 14</text>
+<circle cx="90" cy="412" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<circle cx="175" cy="374" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<circle cx="175" cy="450" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<path d="M 104 412 L 159 374" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<path d="M 104 412 L 159 450" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="340" y="296" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="485" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">5 · Évaluateur</text>
+<text x="485" y="342" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 6</text>
+<circle cx="400" cy="412" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="570" cy="412" r="13" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+<path d="M 414 412 L 554 412" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 570 412 L 400 412" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="650" y="296" width="290" height="176" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="795" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">6 · Hiérarchie</text>
+<text x="795" y="342" text-anchor="middle" font-size="11" fill="var(--attenue)">séance 14</text>
+<circle cx="795" cy="374" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<circle cx="710" cy="450" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<circle cx="880" cy="450" r="13" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+<path d="M 795 374 L 710 450" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<path d="M 809 374 L 864 450" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<text x="480" y="500" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Un système réel : un routage à l&#x27;entrée, une chaîne pour les cas simples, un évaluateur en sortie.</text>
+</svg>

@@ -21,6 +21,16 @@ PAS_UNE_COHORTE = {"new"}
 # le LMS garde ses documents dans le stockage du navigateur (IndexedDB), sans distinguer les utilisateurs : sur un poste
 # partagé, l'apprenant suivant verrait le rendu du précédent
 CHANGEMENT_D_UTILISATEUR = {"/api/method/login", "/api/method/logout"}
+DECONNEXION = {"/api/method/logout"}
+CONNEXION = {"/api/method/login"}
+PAGE_DE_CONNEXION = "/login"
+# Marque de courte vie posée à la déconnexion et relue au chargement suivant. Les trois sorties de
+# session ne se ressemblent pas : le bureau va de lui-même à /login, le LMS se contente de recharger
+# la page où l'on était, et la vitrine affiche une page « Logged Out ». Aucune ne peut être corrigée
+# depuis le JavaScript des deux autres, et ni le bureau ni le LMS ne nous appartiennent. Une marque
+# posée par le serveur, elle, vaut pour les trois.
+MARQUE_DECONNEXION = "ol_deconnexion"
+VIE_DE_LA_MARQUE = 60  # secondes : de quoi couvrir le chargement qui suit, et pas davantage
 
 
 def _est_page_lms(chemin: str) -> bool:
@@ -30,8 +40,20 @@ def _est_page_lms(chemin: str) -> bool:
 def after_request(response, request) -> None:
     if response is None:  # before_request a répondu (redirection) : rien à habiller
         return
+    deconnexion = request.path in DECONNEXION or request.args.get("cmd") == "web_logout"
     if request.path in CHANGEMENT_D_UTILISATEUR or request.args.get("cmd") == "web_logout":
         response.headers["Clear-Site-Data"] = '"storage"'
+    if deconnexion:
+        response.set_cookie(MARQUE_DECONNEXION, "1", max_age=VIE_DE_LA_MARQUE, path="/",
+                            httponly=True, samesite="Lax")
+    elif request.path in CONNEXION or request.path == PAGE_DE_CONNEXION:
+        # une marque oubliee renverrait a /login juste apres s'y etre connecte
+        response.delete_cookie(MARQUE_DECONNEXION, path="/")
+    if request.args.get("cmd") == "web_logout":
+        # cette reponse est la page « Logged Out » elle-meme : aucun chargement ne la suit, donc
+        # aucune marque ne sera jamais relue. C'est la reponse qu'on tourne.
+        response.status_code = 302
+        response.headers["Location"] = PAGE_DE_CONNEXION
     if response.direct_passthrough or response.mimetype != "text/html" or not _est_page_lms(request.path):
         return
     response.set_data(injecter(response.get_data(as_text=True)))
@@ -62,6 +84,21 @@ def _fixer_langue(request) -> None:
         connecte, frappe.local.lang)
 
 
+def _revient_d_une_deconnexion(request) -> bool:
+    """Premier chargement de page apres une deconnexion, d'ou qu'elle vienne.
+
+    Restreint aux pages HTML demandees en GET : une marque qui ferait devier un appel d'API ou un
+    fichier casserait la page qu'on est en train de quitter. `/login` est exclu — le bureau y va
+    deja de lui-meme, et s'y rediriger en boucle serait un piege ; la marque y est retiree par
+    `after_request`.
+    """
+    if request.method != "GET" or "text/html" not in (request.headers.get("Accept") or ""):
+        return False
+    if request.path == PAGE_DE_CONNEXION:
+        return False
+    return request.cookies.get(MARQUE_DECONNEXION) == "1"
+
+
 def before_request() -> None:
     """Langue ramenée à fr/en ; page d'un parcours fermé → 302 vers /parcours-ferme/<cours>, caché → vers le
     catalogue (idem pour la cohorte dont tous les parcours sont cachés), bloqué pour paiement → vers
@@ -70,6 +107,10 @@ def before_request() -> None:
     géré)."""
     requete = frappe.local.request
     _fixer_langue(requete)
+    if _revient_d_une_deconnexion(requete):
+        sortie = redirect(PAGE_DE_CONNEXION, 302)
+        sortie.delete_cookie(MARQUE_DECONNEXION, path="/")
+        abort(sortie)
     utilisateur = frappe.session.user
     cours = _parcours_demande(requete)
     if cours:

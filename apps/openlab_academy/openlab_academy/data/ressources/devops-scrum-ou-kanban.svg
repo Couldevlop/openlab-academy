@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" aria-label="Scrum régule le temps, Kanban régule le flux">
+<title>Scrum régule le temps, Kanban régule le flux</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="340" fill="var(--surface)"/>
+<text x="390" y="36" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Deux régulations différentes, pour deux natures de travail</text>
+<rect x="30" y="60" width="350" height="240" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="205" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Scrum — réguler le temps</text>
+<rect x="55" y="108" width="96" height="54" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="103" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Sprint 1</text>
+<text x="103" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">2 semaines</text>
+<rect x="163" y="108" width="96" height="54" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="211" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Sprint 2</text>
+<text x="211" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">2 semaines</text>
+<rect x="271" y="108" width="96" height="54" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="319" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Sprint 3</text>
+<text x="319" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">2 semaines</text>
+<text x="205" y="192" text-anchor="middle" font-size="12" fill="var(--encre2)">Durée fixe, contenu engagé,</text>
+<text x="205" y="207" text-anchor="middle" font-size="12" fill="var(--encre2)">rien n&#x27;entre en cours de route.</text>
+<text x="205" y="222" text-anchor="middle" font-size="12" fill="var(--encre2)"></text>
+<text x="205" y="237" text-anchor="middle" font-size="12" fill="var(--encre2)">Convient quand le travail arrive</text>
+<text x="205" y="252" text-anchor="middle" font-size="12" fill="var(--encre2)">par lots et se prévoit à deux semaines.</text>
+<rect x="400" y="60" width="350" height="240" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="575" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Kanban — réguler le flux</text>
+<text x="473" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">À faire</text>
+<rect x="439" y="130" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="439" y="148" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="439" y="166" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<text x="581" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">En cours</text>
+<text x="581" y="124" text-anchor="middle" font-size="11" fill="var(--critique)">max 2</text>
+<rect x="547" y="130" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="547" y="148" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<text x="689" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Fini</text>
+<rect x="655" y="130" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="655" y="148" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="655" y="166" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<rect x="655" y="184" width="68" height="14" rx="3" class="b-s2" fill="var(--surface)"/>
+<text x="575" y="210" text-anchor="middle" font-size="12" fill="var(--encre2)">Pas de durée : on limite le nombre</text>
+<text x="575" y="225" text-anchor="middle" font-size="12" fill="var(--encre2)">de tâches ouvertes à la fois.</text>
+<text x="575" y="240" text-anchor="middle" font-size="12" fill="var(--encre2)"></text>
+<text x="575" y="255" text-anchor="middle" font-size="12" fill="var(--encre2)">Convient quand le travail arrive</text>
+<text x="575" y="270" text-anchor="middle" font-size="12" fill="var(--encre2)">en continu et sans prévenir.</text>
+<text x="390" y="326" text-anchor="middle" font-size="12" fill="var(--encre2)">Beaucoup d&#x27;équipes tiennent les deux : le temps sur les projets, le flux sur l&#x27;exploitation.</text>
+</svg>

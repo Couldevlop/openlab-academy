@@ -4,6 +4,8 @@
 import * as z from 'zod/mini'
 import { ErreurDepot } from '../../application/erreurs'
 
+// methodes de Frappe lui-meme (`logout`) : aucun prefixe d'application
+export const RACINE_FRAPPE = ''
 export const RACINE_EVALUATION = 'openlab_academy.entrypoints.evaluation_api.'
 export const RACINE_PAIEMENT = 'openlab_academy.entrypoints.paiement_api.'
 

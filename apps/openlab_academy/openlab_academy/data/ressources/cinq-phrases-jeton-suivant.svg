@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-label="Cinq phrases, et ce que le modèle en fait vraiment">
+<title>Cinq phrases, et ce que le modèle en fait vraiment</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="1000" height="500" fill="var(--surface)"/>
+<text x="500" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">La même opération, cinq fois : quel jeton vient après ?</text>
+<text x="500" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Ce n&#x27;est pas la vérité qui décide, c&#x27;est ce qui suit le plus souvent dans le corpus appris.</text>
+<rect x="30" y="84" width="330" height="58" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="195" y="118" text-anchor="middle" font-size="11" fill="var(--encre)">« La capitale politique de la Côte d&#x27;Ivoire est »</text>
+<path d="M 364 113 L 408 113" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="412" y="84" width="220" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="522" y="118" text-anchor="middle" font-size="10.5" fill="var(--encre2)">suite très probable, deux candidats</text>
+<text x="648" y="102" text-anchor="start" font-size="10.5" fill="var(--encre2)">Yamoussoukro est la bonne réponse,</text>
+<text x="648" y="116" text-anchor="start" font-size="10.5" fill="var(--encre2)">Abidjan la plus écrite : la fréquence</text>
+<text x="648" y="130" text-anchor="start" font-size="10.5" fill="var(--encre2)">n&#x27;est pas la vérité</text>
+<rect x="30" y="162" width="330" height="58" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="195" y="196" text-anchor="middle" font-size="11" fill="var(--encre)">« FAC-011, FAC-012, FAC-0 »</text>
+<path d="M 364 191 L 408 191" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<rect x="412" y="162" width="220" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="522" y="196" text-anchor="middle" font-size="10.5" fill="var(--encre2)">suite de motif, pas de données</text>
+<text x="648" y="180" text-anchor="start" font-size="10.5" fill="var(--encre2)">il complétera « 13 » parce que la forme</text>
+<text x="648" y="194" text-anchor="start" font-size="10.5" fill="var(--encre2)">l&#x27;appelle, alors que le jeu de</text>
+<text x="648" y="208" text-anchor="start" font-size="10.5" fill="var(--encre2)">données s&#x27;arrête à douze factures</text>
+<rect x="30" y="240" width="330" height="58" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="195" y="274" text-anchor="middle" font-size="11" fill="var(--encre)">« Le total des cinq factures est de »</text>
+<path d="M 364 269 L 408 269" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="412" y="240" width="220" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="522" y="274" text-anchor="middle" font-size="10.5" fill="var(--encre2)">un montant bien formé, pas le bon</text>
+<text x="648" y="258" text-anchor="start" font-size="10.5" fill="var(--encre2)">7 730 000 F CFA ne sort que d&#x27;un outil</text>
+<text x="648" y="272" text-anchor="start" font-size="10.5" fill="var(--encre2)">qui additionne vraiment les lignes</text>
+<text x="648" y="286" text-anchor="start" font-size="10.5" fill="var(--encre2)">du fichier</text>
+<rect x="30" y="318" width="330" height="58" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="195" y="352" text-anchor="middle" font-size="11" fill="var(--encre)">« {&quot;client&quot;: &quot;Kouamé&quot;, &quot;montant&quot;: »</text>
+<path d="M 364 347 L 408 347" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<rect x="412" y="318" width="220" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="522" y="352" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le format appelle le format</text>
+<text x="648" y="336" text-anchor="start" font-size="10.5" fill="var(--encre2)">c&#x27;est pourquoi un schéma d&#x27;outil tient</text>
+<text x="648" y="350" text-anchor="start" font-size="10.5" fill="var(--encre2)">mieux qu&#x27;une consigne en prose :</text>
+<text x="648" y="364" text-anchor="start" font-size="10.5" fill="var(--encre2)">la suite probable devient la bonne</text>
+<rect x="30" y="396" width="330" height="58" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="195" y="430" text-anchor="middle" font-size="11" fill="var(--encre)">« Je ne connais pas ce dossier, donc »</text>
+<path d="M 364 425 L 408 425" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
+<rect x="412" y="396" width="220" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="522" y="430" text-anchor="middle" font-size="10.5" fill="var(--encre2)">il continue, avec aplomb</text>
+<text x="648" y="414" text-anchor="start" font-size="10.5" fill="var(--encre2)">rien en lui ne distingue le souvenir</text>
+<text x="648" y="428" text-anchor="start" font-size="10.5" fill="var(--encre2)">de l&#x27;invention : la borne est</text>
+<text x="648" y="442" text-anchor="start" font-size="10.5" fill="var(--encre2)">dans votre code, pas dans le prompt</text>
+<text x="500" y="480" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre2)">Aucun pourcentage ici : les distributions dépendent du modèle. Ce qui ne dépend pas du modèle, c&#x27;est la leçon de droite.</text>
+</svg>

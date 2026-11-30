@@ -8,8 +8,21 @@ import re
 from dataclasses import dataclass, field
 
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
-TITRE_LANCEMENT = "IA agentique : comprendre, concevoir et maîtriser les agents IA"
+# Le lancement porte sur la filière « Agents IA », quatre parties autonomes. Il a d'abord porté sur
+# « IA agentique », les mêmes séances d'un seul bloc ; ce parcours a quitté le catalogue, puisque la
+# filière est sa réorganisation et non un second programme. Exposer les quatre est nécessaire : avec
+# la seule partie I, un apprenant qui la finit ne verrait rien après elle.
+TITRES_LANCEMENT = (
+    "Agents IA I : comprendre et piloter un modèle de langage",
+    "Agents IA II : construire un agent sans framework",
+    "Agents IA III : mémoire, documents, cadres et interopérabilité",
+    "Agents IA IV : sécuriser, déployer et exploiter un agent",
+)
+TITRE_LANCEMENT = TITRES_LANCEMENT[0]  # le parcours pilote : celui par lequel on entre
 _HEURE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+# Pyodide, l'interpréteur Python du navigateur : version figée, servie par le CDN du projet.
+# Réglable pour une installation hors ligne ou pour figer la version d'une promotion.
+SOURCE_PYODIDE_DEFAUT = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/"
 
 
 class ReglagesInvalides(ValueError):
@@ -122,6 +135,7 @@ class Reglages:
     formateur: str = "Administrator"
     places_par_cohorte: int = 30  # sans places, le LMS n'offre pas l'inscription autonome
     ouverture_lancement: datetime.date | None = None  # ouverture du parcours de lancement (vide = date du jour)
+    source_pyodide: str = SOURCE_PYODIDE_DEFAUT  # d'où l'atelier charge son interpréteur Python
 
     def __post_init__(self):
         for champ in ("projets_par_portfolio", "heures_par_module", "questions_par_quiz", "tentatives_max",
@@ -146,6 +160,23 @@ class Reglages:
                 raise ReglagesInvalides(f"heure « {heure} » invalide (format HH:MM)")
         if self.heure_fin <= self.heure_debut:
             raise ReglagesInvalides("la séance doit finir après son début")
+        self._verifier_source_pyodide()
+
+    def _verifier_source_pyodide(self) -> None:
+        """L'atelier concatène « pyodide.js » à cette adresse et la met dans un src de script.
+
+        D'où les deux exigences : la barre finale, sans quoi rien ne charge, et une origine sûre,
+        soit une adresse https, soit un chemin du site lui-même pour une installation hors ligne.
+        Un schéma libre ici ferait de ce champ un point d'injection de script (OWASP A03), même
+        si seul un administrateur l'écrit.
+        """
+        adresse = self.source_pyodide.strip()
+        if not adresse:
+            raise ReglagesInvalides("source_pyodide manquant")
+        if not adresse.endswith("/"):
+            raise ReglagesInvalides("source_pyodide doit finir par « / »")
+        if not (adresse.startswith("https://") or adresse.startswith("/")):
+            raise ReglagesInvalides("source_pyodide doit être une adresse https ou un chemin du site")
 
     def _verifier_bareme(self) -> None:
         for critere in self.bareme:

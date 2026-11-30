@@ -90,6 +90,31 @@ class TestAtelierApi(FrappeTestCase):
             with self.assertRaises(frappe.PermissionError):
                 atelier_api.ouvrir(self.lecon)
 
+    def test_une_archive_renommee_par_la_plateforme_reste_lisible(self):
+        """Le LMS suffixe le nom d'un fichier privé quand il en écrit un autre du même nom : une
+        archive corrigée puis rejouée arrive sur la leçon sous « depot-python-j01ab12cd34.zip ».
+        Lire ce nom là dans les ressources de l'application rendait une erreur 500, et l'atelier
+        restait fermé jusqu'à la republication du parcours."""
+        fichier = frappe.get_all("File", filters={"attached_to_doctype": "Course Lesson",
+                                                  "attached_to_name": self.lecon,
+                                                  "file_name": ARCHIVE}, pluck="name")[0]
+        frappe.db.set_value("File", fichier, "file_name", "depot-python-j01ab12cd34.zip")
+
+        ouvert = atelier_api.ouvrir(self.lecon)
+
+        self.assertEqual(ouvert["archive"], ARCHIVE)
+        self.assertTrue(ouvert["fichiers"])
+
+    def test_une_archive_qui_n_est_pas_livree_avec_l_application_est_refusee(self):
+        """La tolérance au suffixe ne doit pas ouvrir la porte à un nom inventé."""
+        fichier = frappe.get_all("File", filters={"attached_to_doctype": "Course Lesson",
+                                                  "attached_to_name": self.lecon,
+                                                  "file_name": ARCHIVE}, pluck="name")[0]
+        frappe.db.set_value("File", fichier, "file_name", "archive-inventee.zip")
+
+        with self.assertRaises(frappe.DoesNotExistError):
+            atelier_api.ouvrir(self.lecon)
+
     def test_lecon_sans_depot(self):
         cours = self.depot.creer(_parcours("Parcours atelier sans depot"))
         lecon = frappe.db.get_value("Course Lesson", {"course": cours, "title": ["like", "01 ·%"]})

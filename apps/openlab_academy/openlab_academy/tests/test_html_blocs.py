@@ -85,10 +85,32 @@ class TestVersBlocs(unittest.TestCase):
         rendu = html_blocs.vers_blocs('<p><a href="javascript:alert(1)">clic</a></p>')
         self.assertEqual(rendu, [bloc("paragraph", text="clic")])
 
-    def test_lien_externe_refuse(self):
-        """Une adresse de média ou de pièce ne sort pas du site : rien d'absolu dans un contenu de leçon."""
-        rendu = html_blocs.vers_blocs('<p><a href="https://ailleurs.example/x">clic</a></p>')
+    def test_lien_externe_en_https_garde(self):
+        """Une séance cite ses sources : une adresse https survit à l'aller-retour par l'éditeur riche."""
+        rendu = html_blocs.vers_blocs('<p><a href="https://arxiv.org/abs/2210.03629">ReAct</a></p>')
+        self.assertEqual(rendu, [bloc("paragraph", text='<a href="https://arxiv.org/abs/2210.03629">ReAct</a>')])
+
+    def test_lien_vers_un_hote_nu_garde(self):
+        """Une spécification se cite parfois sans chemin : https://modelcontextprotocol.io est une source."""
+        rendu = html_blocs.vers_blocs('<p><a href="https://modelcontextprotocol.io">MCP</a></p>')
+        self.assertEqual(rendu, [bloc("paragraph", text='<a href="https://modelcontextprotocol.io">MCP</a>')])
+
+    def test_lien_externe_en_http_refuse(self):
+        """Seul https sort du site : une adresse en clair ne reste pas dans une leçon."""
+        rendu = html_blocs.vers_blocs('<p><a href="http://ailleurs.example/x">clic</a></p>')
         self.assertEqual(rendu, [bloc("paragraph", text="clic")])
+
+    def test_lien_de_schema_inconnu_refuse(self):
+        """OWASP A03 : ni data:, ni file:, ni une adresse sans schéma qui ressemble à un chemin."""
+        for adresse in ("data:text/html;base64,PHA+", "file:///etc/passwd", "ftp://ailleurs.example/x",
+                        "https:/exemple.ci/a", "http://exemple.ci/a"):
+            rendu = html_blocs.vers_blocs(f'<p><a href="{adresse}">clic</a></p>')
+            self.assertEqual(rendu, [bloc("paragraph", text="clic")], adresse)
+
+    def test_evasion_d_attribut_coupee_a_la_lecture(self):
+        """OWASP A03 : le guillemet ferme l'attribut, le reste n'est pas un attribut gardé."""
+        rendu = html_blocs.vers_blocs('<p><a href="https://exemple.ci/a"onmouseover="alert(1)">clic</a></p>')
+        self.assertEqual(rendu, [bloc("paragraph", text='<a href="https://exemple.ci/a">clic</a>')])
 
     def test_image_hors_fichiers_prives_refusee(self):
         self.assertEqual(html_blocs.vers_blocs('<img src="https://ailleurs.example/x.svg">'), [])

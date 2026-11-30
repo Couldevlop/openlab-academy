@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Git, GitLab CI et GitHub Actions
+short_introduction: >-
+  Le versionnement qu'on comprend plutôt qu'on récite, et la
+  chaîne d'intégration qui refuse ce qui ne doit pas passer.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Une chaîne d'intégration ne sert à rien si elle ne peut rien refuser, et un dépôt mal tenu rend toute automatisation fragile. Ces deux sujets forment une seule compétence : rendre vérifiable ce qui part en production.</p>
+  <p><b>Prérequis :</b> être à l'aise avec la ligne de commande, ou avoir suivi le parcours Systèmes et réseaux du parcours DevOps.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une liste de commandes à retenir. On y apprend le modèle de données de Git, après quoi les commandes se déduisent.</p>
+couverture: couverture-git-et-chaines.svg
+tags: [Git, CI/CD, GitLab, GitHub Actions, Tests]
+card_gradient: Green
+programme:
+  - titre: "Bloc 1 — Git, le modèle avant les commandes"
+    seances:
+      - "01 · Objets, références et ce qu'est vraiment un commit"
+      - "02 · Branches, fusions et rebasages : choisir en connaissance de cause"
+      - "03 · Conflits, historique réécrit et récupération de ce qu'on croit perdu"
+      - "04 · Revue de code, demandes de fusion et règles de protection"
+      - "05 · Stratégies de branches : tronc commun, versions, étiquettes"
+  - titre: "Bloc 2 — La chaîne qui refuse"
+    seances:
+      - "06 · Une première chaîne : déclencheurs, travaux, artefacts"
+      - "07 · Tests unitaires et d'intégration dans la chaîne"
+      - "08 · Analyse de qualité et de sécurité : seuils qui bloquent, seuils qui informent"
+      - "09 · Secrets, environnements et déploiement conditionnel"
+      - "10 · Projet : une chaîne complète, de la demande de fusion à la mise en service"

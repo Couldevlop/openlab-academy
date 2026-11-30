@@ -29,6 +29,29 @@ export interface Prochaine {
   montant: number
 }
 
+/** Un opérateur de mobile money que la page sait afficher. */
+export interface OperateurMobile {
+  cle: 'orange' | 'mtn' | 'wave'
+  nom: string
+}
+
+/**
+ * Par où payer de la main à la main, quand aucune passerelle en ligne n'est branchée.
+ *
+ * Tout est calculé côté serveur, y compris le lien WhatsApp : la référence et le montant doivent
+ * avoir une seule source. L'écran n'a qu'une règle, `propose`, et aucune autre à connaître.
+ */
+export interface PaiementMobile {
+  propose: boolean
+  numero: string
+  operateurs: OperateurMobile[]
+  /** Référence à rappeler avec le versement : c'est par elle qu'on rapproche, jamais par le numéro. */
+  reference: string
+  montant: number
+  /** Vide si le numéro n'est pas sur WhatsApp. */
+  lien_whatsapp: string
+}
+
 export interface DossierPaiement {
   cours: string
   titre: string
@@ -45,6 +68,7 @@ export interface DossierPaiement {
   bloque: boolean
   /** Texte brut des réglages, affiché tel quel. */
   instructions_virement: string
+  paiement_mobile: PaiementMobile
 }
 
 /** Parcours gratuit (MOOC) : ni tarif, ni échéancier, ni rappel, ni blocage ; aucun dossier de paiement. */

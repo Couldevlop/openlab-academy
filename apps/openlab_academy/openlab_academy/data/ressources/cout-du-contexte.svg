@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="Le coût caché d&#x27;un agent : l&#x27;historique renvoyé à chaque tour">
+<title>Le coût caché d&#x27;un agent : l&#x27;historique renvoyé à chaque tour</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="470" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Le prix d&#x27;un appel est proportionnel aux jetons envoyés. Le piège, c&#x27;est ce qu&#x27;on renvoie.</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">À chaque tour, l&#x27;agent renvoie tout l&#x27;historique : le total ne grandit pas en ligne droite, il s&#x27;accumule.</text>
+<rect x="90" y="281.11" width="70" height="18.89" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="90" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="125" y="271.11" text-anchor="middle" font-size="11" fill="var(--encre2)">1 500</text>
+<text x="125" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 1</text>
+<rect x="218" y="258.44" width="70" height="41.56" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="218" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="253" y="248.44" text-anchor="middle" font-size="11" fill="var(--encre2)">3 300</text>
+<text x="253" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 2</text>
+<rect x="346" y="232" width="70" height="68" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="346" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="381" y="222" text-anchor="middle" font-size="11" fill="var(--encre2)">5 400</text>
+<text x="381" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 3</text>
+<rect x="474" y="201.78" width="70" height="98.22" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="474" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="509" y="191.78" text-anchor="middle" font-size="11" fill="var(--encre2)">7 800</text>
+<text x="509" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 4</text>
+<rect x="602" y="167.78" width="70" height="132.22" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="602" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="637" y="157.78" text-anchor="middle" font-size="11" fill="var(--encre2)">10 500</text>
+<text x="637" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 5</text>
+<rect x="730" y="130" width="70" height="170" rx="4" ry="4" fill="var(--s2)"/>
+<rect x="730" y="294" width="70" height="6" fill="var(--s2)"/>
+<text x="765" y="120" text-anchor="middle" font-size="11" fill="var(--encre2)">13 500</text>
+<text x="765" y="320" text-anchor="middle" font-size="11" fill="var(--encre2)">tour 6</text>
+<text x="470" y="348" text-anchor="middle" font-size="11" fill="var(--encre2)">jetons d&#x27;entrée facturés, cumulés depuis le début de la tâche : consigne de 1 200 jetons, puis 300 de plus à chaque tour</text>
+<rect x="30" y="366" width="440" height="76" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="250" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bon)">Ce qui fait baisser la facture</text>
+<text x="250" y="410" text-anchor="middle" font-size="11" fill="var(--encre2)">un préfixe stable que le fournisseur met en cache,</text>
+<text x="250" y="425" text-anchor="middle" font-size="11" fill="var(--encre2)">et des résultats d&#x27;outils résumés avant d&#x27;entrer</text>
+<rect x="500" y="366" width="410" height="76" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="705" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="var(--critique)">Ce qui la fait exploser</text>
+<text x="705" y="410" text-anchor="middle" font-size="11" fill="var(--encre2)">un préfixe qui change à chaque appel,</text>
+<text x="705" y="425" text-anchor="middle" font-size="11" fill="var(--encre2)">et une trace d&#x27;outil recollée entière</text>
+</svg>

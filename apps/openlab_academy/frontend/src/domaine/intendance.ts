@@ -1,5 +1,5 @@
 // Paiements vus par l'intendance et l'administration : lignes de dossiers (statut et blocage calculés par le serveur),
-// fiche d'un dossier, résumé ; état affiché d'une ligne, tri, filtres et règles des saisies (virement, délai).
+// fiche d'un dossier, résumé ; état affiché d'une ligne, tri, filtres et règles des saisies (versement, délai).
 import {
   etatEcheance,
   formaterJour,
@@ -53,7 +53,7 @@ export interface VueIntendance {
 
 export interface PaiementRecu {
   montant: number
-  moyen: 'cinetpay' | 'virement'
+  moyen: MoyenPaiement
   reference: string
   statut: 'en_attente' | 'confirme' | 'echoue'
   date_paiement: string | null
@@ -127,9 +127,23 @@ export interface Filtres {
   /** Période d'inscription, AAAA-MM-JJ. */
   du: string
   au: string
+  /**
+   * Référence de versement, telle que l'apprenant l'a envoyée. Recopiée depuis un message, elle
+   * arrive avec la casse, les tirets et les confusions de caractères de la vraie vie : c'est le
+   * serveur qui la normalise, pas cet écran. On transmet donc la saisie brute.
+   */
+  reference: string
 }
 
-export const FILTRES_VIDES: Filtres = { parcours: '', cohorte: '', mode: '', statut: '', du: '', au: '' }
+export const FILTRES_VIDES: Filtres = {
+  parcours: '',
+  cohorte: '',
+  mode: '',
+  statut: '',
+  du: '',
+  au: '',
+  reference: '',
+}
 
 /** Paramètres de l'API : seules les valeurs saisies, sans blancs. */
 export function parametresFiltres(f: Filtres): Record<string, string> {
@@ -199,7 +213,26 @@ export function trier(lignes: readonly LigneIntendance[], cle: CleTri, sens: Sen
   })
 }
 
-export interface SaisieVirement {
+/** Moyens qu'un agent constate a la main : le virement bancaire et les operateurs mobile money que la
+ * page de l'apprenant annonce. `cinetpay` n'en est pas : la passerelle l'ecrit elle-meme. */
+export const MOYENS_CONSTATES = ['virement', 'orange', 'mtn', 'wave'] as const
+export type MoyenConstate = (typeof MOYENS_CONSTATES)[number]
+export type MoyenPaiement = 'cinetpay' | MoyenConstate
+
+const MOYENS: Record<MoyenPaiement, string> = {
+  cinetpay: 'CinetPay',
+  virement: 'Virement bancaire',
+  orange: 'Orange Money',
+  mtn: 'MTN MoMo',
+  wave: 'Wave',
+}
+
+export function libelleMoyen(moyen: string): string {
+  return MOYENS[moyen as MoyenPaiement] ?? moyen
+}
+
+export interface SaisieVersement {
+  moyen: MoyenConstate
   montant: string
   reference: string
   /** AAAA-MM-JJ */
@@ -224,16 +257,17 @@ export function montantSaisi(brut: string): number {
   return /^\d{1,12}$/.test(compact) ? Number(compact) : Number.NaN
 }
 
-export function validerVirement(s: SaisieVirement, aujourdhui: string): Erreurs<SaisieVirement> {
-  const erreurs: Erreurs<SaisieVirement> = {}
+export function validerVersement(s: SaisieVersement, aujourdhui: string): Erreurs<SaisieVersement> {
+  const erreurs: Erreurs<SaisieVersement> = {}
+  if (!MOYENS_CONSTATES.includes(s.moyen)) erreurs.moyen = 'Indiquez par quel moyen le versement est arrivé.'
   const montant = montantSaisi(s.montant)
   if (!s.montant.trim()) erreurs.montant = 'Indiquez le montant reçu.'
   else if (!(montant > 0)) erreurs.montant = 'Montant en francs CFA : un nombre entier positif.'
   const reference = s.reference.trim()
-  if (!reference) erreurs.reference = 'Indiquez la référence du virement.'
+  if (!reference) erreurs.reference = 'Indiquez la référence du versement.'
   else if (reference.length > REFERENCE_MAX) erreurs.reference = 'Référence trop longue : 140 caractères au plus.'
-  if (!s.date) erreurs.date = 'Indiquez la date du virement.'
-  else if (s.date > aujourdhui) erreurs.date = 'La date du virement ne peut pas être dans le futur.'
+  if (!s.date) erreurs.date = 'Indiquez la date du versement.'
+  else if (s.date > aujourdhui) erreurs.date = 'La date du versement ne peut pas être dans le futur.'
   if (!s.motif.trim()) erreurs.motif = MOTIF_OBLIGATOIRE
   return erreurs
 }
@@ -252,6 +286,8 @@ export function echeanceADecaler(f: Pick<FicheIntendance, 'echeances'>): Echeanc
 }
 
 const ACTIONS: Record<string, string> = {
+  versement_enregistre: 'Versement constaté',
+  // les lignes d'avant le mobile money portent encore ce nom : leur libelle doit rester lisible
   virement_enregistre: 'Virement enregistré',
   delai_accorde: 'Délai accordé',
   paiement_confirme: 'Paiement en ligne confirmé',
@@ -286,8 +322,9 @@ function versement(avant: Valeurs, apres: Valeurs): string[] {
     jour ? `versé le ${jour}` : '',
   ].filter(Boolean)
   const [pa, pb] = [nombre(avant.paye), nombre(apres.paye)]
+  const moyen = chaine(apres.moyen)
   return [
-    ...(tete.length ? [tete.join(' · ')] : []),
+    ...(tete.length ? [[moyen ? libelleMoyen(moyen) : '', tete.join(' · ')].filter(Boolean).join(' · ')] : []),
     ...(pa !== null && pb !== null ? [`Payé : ${formaterXof(pa)} → ${formaterXof(pb)}`] : []),
   ]
 }
@@ -297,6 +334,7 @@ function versement(avant: Valeurs, apres: Valeurs): string[] {
 export function detailAction(j: Pick<ActionJournal, 'action' | 'avant' | 'apres'>): string[] {
   const [avant, apres] = [valeurs(j.avant), valeurs(j.apres)]
   switch (j.action) {
+    case 'versement_enregistre':
     case 'virement_enregistre':
       return [...versement(avant, apres), ...changementStatut(avant, apres)]
     case 'paiement_confirme':

@@ -10,6 +10,11 @@ L'ordre est imposé par le code, pas par la mémoire de qui lance les commandes 
     2. confirmer_le_second_facteur — vérifie un premier code et valide l'inscription
     3. activer_le_second_facteur   — refuse tant que l'étape 2 n'a pas abouti
 
+`retirer_le_second_facteur_d_un_role` traite le cas particulier d'un rôle marqué hors de notre
+trace : `appliquer` ne retire que ce qu'elle a posé — asymétrie voulue, pour qu'une migration de
+routine ne désarme pas une protection qu'elle n'a pas mise. Le retrait se fait donc à la main, un
+rôle à la fois, nommé, et jamais par un balayage.
+
 En sens inverse, `eteindre_le_second_facteur` fonctionne toujours, même depuis une situation
 cassée : on doit pouvoir rouvrir la porte sans avoir à toucher la base à la main.
 """
@@ -88,3 +93,33 @@ def eteindre_le_second_facteur() -> None:
         frappe.db.set_value("Role", role, "two_factor_auth", 0)
     frappe.db.commit()
     print("\nSecond facteur éteint. Les inscriptions déjà faites sont conservées.\n")
+
+
+def retirer_le_second_facteur_d_un_role(role: str) -> None:
+    """Décoche `two_factor_auth` sur ce rôle, et sur lui seul.
+
+    Le cas qui l'exige : le rôle `All`, que tout le monde porte, apprenants compris. Marqué — par
+    une autre application, par une main dans le bureau — il impose un second facteur à chaque
+    apprenant sur un téléphone, ce que la plateforme refuse par ailleurs
+    (`domain/deuxieme_facteur.py`). `appliquer` ne le retirera pas : elle ne retire que ce qu'elle a
+    posé, et cette asymétrie reste.
+
+    **Un rôle que nous protégeons et qui serait le dernier n'est pas retirable ici.** La commande
+    éteindrait alors le second facteur par la petite porte, sans le dire. Pour l'éteindre, il y a
+    `eteindre_le_second_facteur`, qui l'annonce.
+    """
+    nom = (role or "").strip()
+    if not nom:
+        raise SystemExit("Précisez le rôle : --kwargs \"{'role': 'All'}\"")
+    if not frappe.db.exists("Role", nom):
+        raise SystemExit(f"Rôle « {nom} » introuvable.")
+    actif = bool(frappe.db.get_single_value(REGLAGES, "deuxieme_facteur"))
+    proteges = second.poses()
+    if actif and nom in proteges and len(proteges) == 1:
+        raise SystemExit(
+            f"« {nom} » est le dernier rôle que le second facteur protège, et il est actif. "
+            "Retirez-le du réglage, ou éteignez le second facteur : "
+            "openlab_academy.entrypoints.securite.eteindre_le_second_facteur")
+    frappe.db.set_value("Role", nom, "two_factor_auth", 0)
+    frappe.db.commit()
+    print(f"\nSecond facteur retiré du rôle « {nom} ». Les autres rôles ne sont pas touchés.\n")

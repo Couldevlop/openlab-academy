@@ -34,7 +34,7 @@ from cellules import AMORCE, SEANCES  # noqa: E402
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 APPLICATION = RACINE / "apps/openlab_academy/openlab_academy"
-PARCOURS = APPLICATION / "data/parcours/06-ia-agentique.yaml"
+PARCOURS = APPLICATION / "data/parcours/sources/06-ia-agentique.yaml"
 SOCLE = APPLICATION / "data/ressources/socle-ia-agentique-v0.3.0.zip"
 DESTINATION = APPLICATION / "data/ressources"
 PREFIXE_SOCLE = "openlab-academy-agentic-starter"
@@ -56,6 +56,10 @@ def _parcours() -> dict:
     # doivent produire exactement la meme archive, donc la meme empreinte
     brut = PARCOURS.read_text(encoding="utf-8").replace(chr(13) + chr(10), chr(10))
     return yaml.safe_load(brut)
+
+
+# séance où la signature du sixième outil est figée : son contrat suit le dépôt dès ce moment
+SEANCE_SIXIEME_OUTIL = 5
 
 
 def _modules(donnees: dict):
@@ -80,14 +84,20 @@ def depot(donnees: dict, jusqua: int) -> dict[str, str]:
     with zipfile.ZipFile(SOCLE) as archive:
         for chemin in DEPUIS_LE_SOCLE:
             fichiers[chemin] = archive.read(f"{PREFIXE_SOCLE}/{chemin}").decode("utf-8-sig")
-    if jusqua >= 9:
+    if jusqua >= SEANCE_SIXIEME_OUTIL:
         fichiers["contracts/contrats_outils.json"] = _contrats_complets(
             donnees, fichiers["contracts/contrats_outils.json"])
     return fichiers
 
 
 def _contrats_complets(donnees: dict, brut: str) -> str:
-    """Le sixième outil arrive en séance 9 : son contrat rejoint le fichier du socle."""
+    """Le contrat du sixième outil rejoint le fichier du socle dès que sa signature est figée.
+
+    La signature est arrêtée en séance 5, où la liste blanche et les schémas la citent déjà ;
+    l'implémentation vient en séance 9. Entre les deux, le dépôt doit rester cohérent : la
+    traduction de la liste blanche en descriptions d'outils refuse un outil sans contrat, et les
+    tests des séances 7 et 8 échouaient tant que cette entrée manquait.
+    """
     contrats = json.loads(brut)
     connus = {outil["name"] for outil in contrats["tools"]}
     for module in _modules(donnees):

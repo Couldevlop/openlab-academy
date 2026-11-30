@@ -926,14 +926,14 @@ def flux_ou_liste() -> Dessin:
     for i in range(8):
         x = 230 + i * 56
         d.boite(x, 86, 48, 34, teinte="s2")
-    d.texte(690, 108, "en mémoire", taille=11, ancre="start", couleur="encre2")
+    d.texte(676, 108, "en mémoire", taille=11, ancre="start", couleur="encre2")
     d.texte(40, 128, "les 8 valeurs existent en même temps", taille=11, ancre="start", couleur="encre2")
     d.texte(40, 194, "Générateur", taille=13, gras=True, ancre="start")
     for i in range(8):
         x = 230 + i * 56
         teinte = "s1" if i == 3 else "trait"
         d.boite(x, 180, 48, 34, teinte=teinte, tirets=i != 3)
-    d.texte(690, 202, "une à la fois", taille=11, ancre="start", couleur="encre2")
+    d.texte(676, 202, "une à la fois", taille=11, ancre="start", couleur="encre2")
     d.texte(40, 222, "yield rend la valeur, puis reprend là", taille=11, ancre="start", couleur="encre2")
     d.boite(140, 258, 480, 58, teinte="trait", tirets=True)
     d.texte(380, 282, "Un générateur ne se parcourt qu'une fois", taille=13, gras=True)

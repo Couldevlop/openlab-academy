@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Supervision, observabilité et DevSecOps
+short_introduction: >-
+  Voir ce qui se passe avant les utilisateurs, et intégrer la
+  sécurité à la chaîne plutôt qu'à la fin.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un système qu'on ne mesure pas est un système dont on apprend les pannes par téléphone. Et une sécurité ajoutée à la fin est la première chose qu'on retire pour tenir une échéance. Les deux sujets partagent la même exigence : être branchés dès le début, et refuser automatiquement ce qui ne passe pas.</p>
+  <p><b>Prérequis :</b> connaître les conteneurs et une chaîne d'intégration. Les parcours Docker et Git du parcours DevOps y préparent.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de réponse à incident ni de test d'intrusion. On y apprend à instrumenter et à durcir une chaîne, pas à conduire une investigation.</p>
+couverture: couverture-observabilite-devsecops.svg
+tags: [Prometheus, Grafana, Observabilité, DevSecOps, Sécurité]
+card_gradient: Red
+programme:
+  - titre: "Bloc 1 — Voir"
+    seances:
+      - "01 · Les quatre signaux d'or, et ce qu'on choisit de ne pas mesurer"
+      - "02 · Prometheus : instrumenter une application et collecter ses métriques"
+      - "03 · Tableaux de bord qui servent, avec Grafana"
+      - "04 · Alertes qui ne réveillent pas pour rien : seuils, durées, regroupement"
+      - "05 · Journaux centralisés et traces distribuées"
+  - titre: "Bloc 2 — Se défendre"
+    seances:
+      - "06 · Objectifs de niveau de service et budget d'erreur"
+      - "07 · Secrets : les sortir du code, les faire tourner"
+      - "08 · Analyse des dépendances et des images dans la chaîne"
+      - "09 · Durcissement : conteneurs, droits, réseau, et ce qui bloque la livraison"
+      - "10 · Projet : une application supervisée, alertée et analysée de bout en bout"

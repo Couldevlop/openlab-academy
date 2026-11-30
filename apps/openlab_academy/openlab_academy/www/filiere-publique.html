@@ -1,0 +1,72 @@
+{% extends "templates/site_public.html" %}
+
+{% block titre %}{{ titre | e }} — Openlab Academy{% endblock %}
+
+{% block contenu %}
+{#-
+  La page d'une filière : ce que l'ensemble vaut, puis ses sous-parcours dans l'ordre.
+
+  Le numéro de chaque étape est posé sur sa carte, parce que c'est la seule chose que la filière
+  ajoute à ses membres : chacun se suit seul, mais ils ont un ordre conseillé, et une page qui ne
+  le dirait pas ne servirait à rien de plus que le catalogue.
+
+  Toutes les valeurs sont échappées : l'app n'a pas l'autoéchappement de Jinja, et le titre comme
+  l'introduction viennent de la base.
+-#}
+<section class="ol-site ol-filiere">
+
+  <header class="ol-catalogue-tete ol-filiere-tete">
+    <div class="ol-filet" aria-hidden="true"></div>
+    <p class="ol-fil-ariane">
+      <a href="{{ lien_parcours }}">{{ _("Les parcours") }}</a>
+      {% if famille %}<span aria-hidden="true">·</span> {{ famille | e }}{% endif %}
+    </p>
+    <h1>{{ titre | e }}</h1>
+    {% if introduction %}<p class="ol-accroche">{{ introduction | e }}</p>{% endif %}
+
+    <ul class="ol-filiere-chiffres">
+      <li><strong>{{ nombre }}</strong> {{ _("sous-parcours") }}</li>
+      <li><strong>{{ seances }}</strong> {{ _("séances") }}</li>
+      {% if ouverts %}
+      <li><strong>{{ ouverts }}</strong> {{ _("ouverts aux inscriptions") }}</li>
+      {% endif %}
+    </ul>
+
+    <p class="ol-filiere-note">
+      {{ _("Chaque sous-parcours se suit seul et se certifie seul. Pris dans l'ordre, ils forment une progression complète.") }}
+    </p>
+  </header>
+
+  <ol class="ol-cartes">
+    {% for carte in cartes %}
+    <li class="ol-carte" data-etat="{{ carte.etat | e }}">
+      <a class="ol-carte-lien" href="{{ carte.lien | e }}">
+        <div class="ol-carte-bande{% if carte.image %} ol-carte-bande--image{% endif %}"
+             {% if carte.domaine_teinte %}style="--teinte: {{ carte.domaine_teinte | e }}"{% endif %}>
+          {% if carte.image %}
+          <img class="ol-carte-image" src="{{ carte.image | e }}" alt="" loading="lazy" decoding="async">
+          {% endif %}
+          <span class="ol-carte-famille">{{ carte.rang_lisible | e }}</span>
+          {% if carte.seances %}
+          <span class="ol-carte-taille">{{ carte.seances }}<small>{{ _("séances") }}</small></span>
+          {% endif %}
+        </div>
+        <div class="ol-carte-corps">
+          <h2 class="ol-carte-titre">{{ carte.title | e }}</h2>
+          {% if carte.short_introduction %}
+          <p class="ol-carte-dit">{{ carte.short_introduction | e }}</p>
+          {% endif %}
+        </div>
+        <div class="ol-carte-pied">
+          <span class="ol-pastille ol-pastille--{{ carte.etat | e }}">{{ carte.etat_libelle | e }}</span>
+          <span class="ol-carte-prix">
+            {%- if carte.offre and carte.offre.gratuit %}{{ _("Gratuit") }}
+            {%- elif carte.prix %}{{ carte.prix | e }}{% endif -%}
+          </span>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

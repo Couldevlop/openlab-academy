@@ -3,16 +3,21 @@
 Le test qui compte est celui qui refuse l'activation quand plus personne ne peut entrer. Un second
 facteur mal posé ne se répare pas depuis l'écran qu'il vient de fermer.
 """
+import unittest.mock
+
 import frappe
 import pyotp
 from frappe.tests.utils import FrappeTestCase
 
 from openlab_academy.domain.deuxieme_facteur import (METHODE_PAR_DEFAUT, ROLES_PAR_DEFAUT, Reglage,
                                                      SecondFacteurInvalide)
+from openlab_academy.entrypoints.securite import retirer_le_second_facteur_d_un_role
 from openlab_academy.infrastructure import deuxieme_facteur_frappe as second
 
 ROLE = "System Manager"
 AUTRE_ROLE = "Course Creator"
+# Le rôle que tout le monde porte, apprenants compris : voir le test qui le surveille.
+TOUS = "All"
 
 
 class _Socle(FrappeTestCase):
@@ -37,6 +42,18 @@ class _Socle(FrappeTestCase):
                             "roles": [{"role": role}]}).insert(ignore_permissions=True)
         self.comptes.append(courriel)
         return courriel
+
+    def role_sans_porteur(self):
+        """Un rôle que personne ne tient, créé pour le test.
+
+        Viser « System Manager » rendait ce test dépendant de la population du site : sur un banc
+        où un administrateur a vraiment inscrit son second facteur, un porteur existe, l'activation
+        passe, et le test échoue sans qu'aucun code ait changé. Le vide se fabrique donc ici.
+        """
+        nom = "Essai sans porteur OpenLab"
+        if not frappe.db.exists("Role", nom):
+            frappe.get_doc({"doctype": "Role", "role_name": nom}).insert(ignore_permissions=True)
+        return nom
 
     def inscrire(self, compte):
         """Enrôle réellement le compte : on vérifie un code produit par la même horloge."""
@@ -105,7 +122,8 @@ class TestLeVerrouALApplication(_Socle):
     def test_activer_sans_porteur_est_refuse_et_ne_touche_a_rien(self):
         avant = frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth")
         with self.assertRaises(SecondFacteurInvalide):
-            second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+            second.appliquer(Reglage(actif=True, methode="OTP App",
+                                     roles=(self.role_sans_porteur(),)))
         self.assertEqual(frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth"), avant)
 
     def test_activer_avec_un_porteur_pose_le_reglage_du_site(self):
@@ -123,6 +141,28 @@ class TestLeVerrouALApplication(_Socle):
         second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
         self.assertEqual(frappe.db.get_value("Role", AUTRE_ROLE, "two_factor_auth"), 0)
         self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)
+
+    def test_activer_ne_soumet_pas_tout_le_monde_par_le_role_All(self):
+        """Frappe marque « All » dès que le second facteur passe de éteint à allumé.
+
+        `system_settings.py` appelle `toggle_two_factor_auth(True, roles=["All"])` sur le seul
+        changement de valeur. « All », tout le monde le porte, apprenants compris : la bascule
+        imposerait donc un téléphone à chaque apprenant, ce que le domaine refuse. Le drapeau
+        vient de notre propre écriture, donc c'est à nous de le défaire.
+        """
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.SYSTEME, "enable_two_factor_auth", 0)
+        frappe.db.set_value("Role", TOUS, "two_factor_auth", 0)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+        self.assertEqual(frappe.db.get_value("Role", TOUS, "two_factor_auth"), 0)
+        self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)
+
+    def test_un_All_demande_explicitement_reste_marque(self):
+        """On ne retire que l'effet de bord, jamais un choix écrit dans le réglage."""
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.SYSTEME, "enable_two_factor_auth", 0)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE, TOUS)))
+        self.assertEqual(frappe.db.get_value("Role", TOUS, "two_factor_auth"), 1)
 
     def test_eteindre_ce_qu_on_a_pose_fonctionne_meme_sans_aucun_porteur(self):
         """On doit toujours pouvoir rouvrir, sans avoir à toucher la base à la main."""
@@ -232,3 +272,64 @@ class TestCeQuiNeNousAppartientPas(_Socle):
         second.preparer()
         self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 0)
         self.assertEqual(frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth"), 0)
+
+
+class TestLeRetraitDUnRoleMarqueHorsTrace(_Socle):
+    """Le rôle `All` porte `two_factor_auth` sans que la plateforme l'ait posé.
+
+    `appliquer` ne retire que ce qu'elle a posé, et cette asymétrie est voulue : une migration de
+    routine ne doit pas désarmer une protection qu'elle n'a pas mise. Il faut donc une commande
+    explicite, un rôle à la fois, nommé — jamais un balayage.
+
+    Le rôle `All` est porté par tout le monde, apprenants compris : marqué, il impose un second
+    facteur à chaque apprenant sur un téléphone, ce que la plateforme refuse par ailleurs.
+
+    La commande valide sa transaction — il le faut, c'est une commande de terminal. Ici elle est
+    neutralisée : sans cela, un enrôlement d'essai survivrait au `rollback` de la classe et ferait
+    échouer les tests voisins, qui comptent les porteurs.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self._sans_commit = unittest.mock.patch.object(frappe.db, "commit")
+        self._sans_commit.start()
+        self.addCleanup(self._sans_commit.stop)
+
+    def test_un_role_marque_hors_trace_se_retire_un_par_un(self):
+        frappe.db.set_value("Role", "All", "two_factor_auth", 1)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+
+    def test_un_role_deja_sans_second_facteur_est_rejouable_sans_erreur(self):
+        frappe.db.set_value("Role", "All", "two_factor_auth", 0)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+
+    def test_un_role_inconnu_est_refuse(self):
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role("Role Qui N Existe Pas")
+
+    def test_un_role_vide_est_refuse(self):
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role("")
+
+    def test_retirer_le_dernier_role_protege_est_refuse_quand_le_facteur_est_actif(self):
+        """Sinon la commande éteindrait la protection sans le dire, par la petite porte."""
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.REGLAGES, "roles_deuxieme_facteur", ROLE)
+        frappe.db.set_single_value(second.REGLAGES, "deuxieme_facteur", 1)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+        with self.assertRaises(SystemExit):
+            retirer_le_second_facteur_d_un_role(ROLE)
+        self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)
+
+    def test_un_role_hors_trace_se_retire_meme_quand_le_facteur_est_actif(self):
+        """`All` n'est pas un rôle protégé par nous : le retirer ne laisse le site sans rien."""
+        self.inscrire(self.compte)
+        frappe.db.set_single_value(second.REGLAGES, "roles_deuxieme_facteur", ROLE)
+        frappe.db.set_single_value(second.REGLAGES, "deuxieme_facteur", 1)
+        second.appliquer(Reglage(actif=True, methode="OTP App", roles=(ROLE,)))
+        frappe.db.set_value("Role", "All", "two_factor_auth", 1)
+        retirer_le_second_facteur_d_un_role("All")
+        self.assertEqual(frappe.db.get_value("Role", "All", "two_factor_auth"), 0)
+        self.assertEqual(frappe.db.get_value("Role", ROLE, "two_factor_auth"), 1)

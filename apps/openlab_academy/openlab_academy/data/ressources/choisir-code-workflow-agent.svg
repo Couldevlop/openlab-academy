@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="Choisir entre du code, un workflow et un agent">
+<title>Choisir entre du code, un workflow et un agent</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="470" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Une seule question tranche : le chemin vers le résultat peut-il s&#x27;écrire à l&#x27;avance ?</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">On monte d&#x27;un cran seulement quand le cran du dessous échoue, parce que chaque cran coûte plus cher et se teste moins bien.</text>
+<rect x="30" y="88" width="280" height="86" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="170" y="114" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Une fonction</text>
+<text x="170" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">la règle s&#x27;écrit</text>
+<text x="170" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">en une phrase exacte</text>
+<rect x="30" y="186" width="280" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="170" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">exclure les litiges,</text>
+<text x="170" y="225" text-anchor="middle" font-size="11" fill="var(--encre2)">additionner, trier, formater</text>
+<rect x="30" y="258" width="280" height="62" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="170" y="282" text-anchor="middle" font-size="11" fill="var(--encre2)">coût connu, test exact,</text>
+<text x="170" y="297" text-anchor="middle" font-size="11" fill="var(--encre2)">résultat identique à chaque fois</text>
+<path d="M 312 130 L 356 130" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="334" y="118" text-anchor="middle" font-size="10" fill="var(--encre2)">sinon</text>
+<rect x="330" y="88" width="280" height="86" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="470" y="114" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Un workflow</text>
+<text x="470" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">les étapes sont connues,</text>
+<text x="470" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">le contenu demande du jugement</text>
+<rect x="330" y="186" width="280" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">résumer, classer, rédiger,</text>
+<text x="470" y="225" text-anchor="middle" font-size="11" fill="var(--encre2)">chaque étape à sa place</text>
+<rect x="330" y="258" width="280" height="62" rx="8" class="b-s1" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="282" text-anchor="middle" font-size="11" fill="var(--encre2)">chemin fixé par votre code,</text>
+<text x="470" y="297" text-anchor="middle" font-size="11" fill="var(--encre2)">le modèle remplit les trous</text>
+<path d="M 612 130 L 656 130" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="634" y="118" text-anchor="middle" font-size="10" fill="var(--encre2)">sinon</text>
+<rect x="630" y="88" width="280" height="86" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="770" y="114" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Un agent</text>
+<text x="770" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">le chemin dépend de ce</text>
+<text x="770" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">qu&#x27;on découvre en route</text>
+<rect x="630" y="186" width="280" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="770" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">choisir l&#x27;outil suivant</text>
+<text x="770" y="225" text-anchor="middle" font-size="11" fill="var(--encre2)">selon le résultat précédent</text>
+<rect x="630" y="258" width="280" height="62" rx="8" class="b-s2" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="770" y="282" text-anchor="middle" font-size="11" fill="var(--encre2)">souple, plus cher, plus lent,</text>
+<text x="770" y="297" text-anchor="middle" font-size="11" fill="var(--encre2)">à borner et à évaluer</text>
+<rect x="30" y="344" width="880" height="60" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">L&#x27;erreur coûteuse va toujours dans le même sens</text>
+<text x="470" y="390" text-anchor="middle" font-size="11" fill="var(--encre2)">mettre un agent là où une fonction suffisait : on paie des jetons pour obtenir un résultat moins sûr qu&#x27;un if</text>
+<text x="470" y="440" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Sur le fil rouge : le filtre des litiges est du code, le brouillon de relance est un appel de modèle, l&#x27;enchaînement est un agent.</text>
+</svg>

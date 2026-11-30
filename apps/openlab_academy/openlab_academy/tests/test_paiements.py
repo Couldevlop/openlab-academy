@@ -4,13 +4,14 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 
 from openlab_academy.application.paiements import (
-    AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVirement, InitierPaiement,
+    AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVersement, InitierPaiement,
     InscriptionTardive, OperationRefusee, OuvrirDossier, PaiementIndisponible, REUTILISATION, RienADu, TarifAbsent,
     TelephoneInvalide, montant_a_payer, valider_telephone)
 from openlab_academy.application.ports_paiement import (
     Client, DossierEnregistre, PaiementEnregistre, ReferenceDejaEnregistree, ReglagesPaiement, Verification)
 from openlab_academy.domain.dossier_paiement import Dossier, Statut, bloque, statut
 from openlab_academy.domain.echeancier import Echeance, Mode, Tarif, TarifInvalide
+from openlab_academy.domain.paiement_mobile import OPERATEURS
 
 TARIF = Tarif(10000, 100000, 110000, 120000)
 DEBUT, FIN = date(2026, 11, 2), date(2027, 2, 22)
@@ -31,7 +32,7 @@ class Depot:
         nom = f"D{self.noms}"
         self.payes.setdefault(nom, 0)
         self.dossiers[(d.apprenant, d.cours)] = DossierEnregistre(
-            nom, d.apprenant, d.cours, d.mode, "", d.tarif, DEBUT, FIN,
+            nom, f"REF{self.noms:05d}", d.apprenant, d.cours, d.mode, "", d.tarif, DEBUT, FIN,
             Dossier(d.echeances, 0, frais_inscription=d.tarif.frais_inscription), d.inscription)
         self.dernier = d
         return nom
@@ -89,15 +90,16 @@ class Depot:
             if e.nom == nom:
                 self.dossiers[cle] = replace(e, dossier=replace(e.dossier, delai_jusqu_au=d))
 
-    def enregistrer_virement(self, dossier, montant, reference, date_paiement, auteur):
-        if ("virement", reference) in self.paiements:
+    def enregistrer_versement(self, dossier, montant, moyen, reference, date_paiement, auteur):
+        if (moyen, reference) in self.paiements:
             raise ReferenceDejaEnregistree(reference)
-        self.paiements[("virement", reference)] = PaiementEnregistre(f"P{len(self.paiements) + 1}", dossier, montant,
-                                                                      "confirme")
+        self.paiements[(moyen, reference)] = PaiementEnregistre(f"P{len(self.paiements) + 1}", dossier, montant,
+                                                                "confirme")
         for cle, e in self.dossiers.items():
             if e.nom == dossier:
                 self.dossiers[cle] = replace(e, dossier=replace(e.dossier, paye=e.dossier.paye + montant))
-        self.virements = getattr(self, "virements", []) + [(dossier, montant, reference, date_paiement, auteur)]
+        self.versements = getattr(self, "versements", []) + [(dossier, montant, moyen, reference, date_paiement,
+                                                              auteur)]
 
 
 class Tarifs:
@@ -578,10 +580,17 @@ def en_retard(paye=0):
     return depot_ouvert(paye)
 
 
-class TestEnregistrerVirement(unittest.TestCase):
+class TestEnregistrerVersement(unittest.TestCase):
+    """L'intendance constate un versement : virement bancaire, ou mobile money saisi a la main.
+
+    Sans passerelle en ligne, c'est le seul chemin par lequel l'argent recu ouvre l'acces. Le
+    **moyen** fait partie de la constatation : il entre dans la cle d'unicite, donc deux operateurs
+    peuvent porter la meme reference sans se gener, et le journal dit par ou l'argent est passe.
+    """
+
     def cas(self, depot, aujourd_hui=AUJOURDHUI):
         self.journal = Journal()
-        return EnregistrerVirement(depot, self.journal, lambda: aujourd_hui)
+        return EnregistrerVersement(depot, self.journal, lambda: aujourd_hui)
 
     def virer(self, depot=None, **champs):
         depot = depot or en_retard()
@@ -594,20 +603,55 @@ class TestEnregistrerVirement(unittest.TestCase):
         depot = en_retard()
         self.assertEqual(statut(depot.par_nom("D1").dossier, AUJOURDHUI), Statut.EN_RETARD)
         self.virer(depot, reference="  VIR-1  ")
-        self.assertEqual(depot.virements, [("D1", 10000, "VIR-1", date(2026, 10, 20), "int@x.ci")])
+        self.assertEqual(depot.versements, [("D1", 10000, "virement", "VIR-1", date(2026, 10, 20), "int@x.ci")])
         self.assertEqual(statut(depot.par_nom("D1").dossier, AUJOURDHUI), Statut.A_JOUR)
         d, acteur, action, avant, apres, motif = self.journal.appels[0]
-        self.assertEqual((d, acteur, action, motif), ("D1", "int@x.ci", "virement_enregistre", "Virement reçu"))
+        self.assertEqual((d, acteur, action, motif), ("D1", "int@x.ci", "versement_enregistre", "Virement reçu"))
         self.assertEqual(avant, {"paye": 0, "statut": "en_retard"})
-        self.assertEqual((apres["paye"], apres["statut"], apres["montant"], apres["reference"]),
-                         (10000, "a_jour", 10000, "VIR-1"))
+        self.assertEqual((apres["paye"], apres["statut"], apres["montant"], apres["reference"], apres["moyen"]),
+                         (10000, "a_jour", 10000, "VIR-1", "virement"))
+
+    def test_un_versement_mobile_money_est_constate_comme_un_virement(self):
+        depot = en_retard()
+        self.virer(depot, moyen="orange", reference="OM-240199")
+        self.assertEqual(depot.versements, [("D1", 10000, "orange", "OM-240199", date(2026, 10, 20), "int@x.ci")])
+        self.assertEqual(statut(depot.par_nom("D1").dossier, AUJOURDHUI), Statut.A_JOUR)
+        self.assertEqual(self.journal.appels[0][4]["moyen"], "orange")
+
+    def test_tous_les_operateurs_annonces_sur_la_page_sont_saisissables(self):
+        """La page de l'apprenant promet Orange Money, MTN MoMo et Wave : l'intendance doit pouvoir
+        constater chacun, sinon un versement annonce reste sans ecriture possible."""
+        for moyen in OPERATEURS:
+            depot = en_retard()
+            with self.subTest(moyen=moyen):
+                self.virer(depot, moyen=moyen, reference=f"REF-{moyen}")
+                self.assertEqual(depot.versements[0][2], moyen)
+
+    def test_un_moyen_inconnu_ou_non_saisissable_est_refuse(self):
+        """`cinetpay` est ecrit par la passerelle, jamais a la main : l'accepter ici permettrait de
+        fabriquer de faux paiements en ligne."""
+        for moyen in ("cinetpay", "especes", "ORANGE", "", None, 7):
+            depot = en_retard()
+            with self.subTest(moyen=moyen), self.assertRaisesRegex(OperationRefusee, "moyen"):
+                self.virer(depot, moyen=moyen)
+            self.assertFalse(hasattr(depot, "versements"))
+            self.assertEqual(self.journal.appels, [])
+
+    def test_la_meme_reference_chez_deux_operateurs_reste_acceptee(self):
+        """Les references sont celles des operateurs : rien n'interdit a Wave et a MTN d'employer le
+        meme numero de transaction, et refuser le second perdrait un versement recu."""
+        depot = en_retard()
+        self.virer(depot, moyen="mtn", reference="1234", montant=4000)
+        self.virer(depot, moyen="wave", reference="1234", montant=6000)
+        self.assertEqual([v[2] for v in depot.versements], ["mtn", "wave"])
+        self.assertEqual(statut(depot.par_nom("D1").dossier, AUJOURDHUI), Statut.A_JOUR)
 
     def test_motif_obligatoire(self):
         for motif in ("", "   ", None):
             depot = en_retard()
             with self.subTest(motif=motif), self.assertRaisesRegex(OperationRefusee, "Le motif est obligatoire."):
                 self.virer(depot, motif=motif)
-            self.assertFalse(hasattr(depot, "virements"))
+            self.assertFalse(hasattr(depot, "versements"))
         self.virer(motif="  Relevé  ")
         self.assertEqual(self.journal.appels[0][5], "Relevé")
 
@@ -619,7 +663,7 @@ class TestEnregistrerVirement(unittest.TestCase):
                                                   dossier=Dossier((), 0, dispense=True))
         with self.assertRaisesRegex(OperationRefusee, "dispensé"):
             self.virer(depot)
-        self.assertFalse(hasattr(depot, "virements"))
+        self.assertFalse(hasattr(depot, "versements"))
 
     def test_montant_entier_positif_seulement(self):
         for montant in (0, -5, 10.0, 10000.5, "10000", True, None):
@@ -632,11 +676,11 @@ class TestEnregistrerVirement(unittest.TestCase):
                 self.virer(reference=ref)
         self.virer(reference="x" * 140)
 
-    def test_reference_en_double_refusee_avec_message_clair(self):
+    def test_reference_en_double_pour_le_meme_moyen_refusee_avec_message_clair(self):
         depot = self.virer()
-        with self.assertRaisesRegex(OperationRefusee, "Cette référence de virement est déjà enregistrée."):
+        with self.assertRaisesRegex(OperationRefusee, "Cette référence de versement est déjà enregistrée."):
             self.virer(depot, reference=" VIR-1")
-        self.assertEqual(len(depot.virements), 1)
+        self.assertEqual(len(depot.versements), 1)
         self.assertEqual(len(self.journal.appels), 0)
 
     def test_date_future_ou_invalide_refusee(self):
@@ -649,16 +693,16 @@ class TestEnregistrerVirement(unittest.TestCase):
         depot = en_retard()  # une fois : 100 000 FCFA dus, rien de payé
         with self.assertRaisesRegex(OperationRefusee, r"supérieur au reste dû \(100 000 FCFA\)"):
             self.virer(depot, montant=100005)
-        self.assertFalse(hasattr(depot, "virements"))
+        self.assertFalse(hasattr(depot, "versements"))
         self.assertEqual(self.journal.appels, [])
         self.virer(depot, montant=100000)
-        self.assertEqual(depot.virements[0][1], 100000)
+        self.assertEqual(depot.versements[0][1], 100000)
 
     def test_dossier_solde_refuse_tout_virement(self):
         depot = en_retard(paye=100000)
         with self.assertRaisesRegex(OperationRefusee, r"reste dû \(0 FCFA\)"):
             self.virer(depot, montant=5)
-        self.assertFalse(hasattr(depot, "virements"))
+        self.assertFalse(hasattr(depot, "versements"))
 
     def test_motif_trop_long_refuse(self):
         with self.assertRaisesRegex(OperationRefusee, "motif"):

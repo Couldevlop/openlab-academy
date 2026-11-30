@@ -1,16 +1,16 @@
 // Cas d'usage des agents (intendant, administrateur) : consulter les dossiers filtrés et leur fiche, enregistrer un
-// virement, accorder un délai (saisies relues avant l'envoi, motif obligatoire), exporter, lire le résumé.
+// versement, accorder un délai (saisies relues avant l'envoi, motif obligatoire), exporter, lire le résumé.
 // Le serveur contrôle le rôle à chaque appel et journalise l'utilisateur de la session comme acteur.
 import {
   montantSaisi,
   parametresFiltres,
   validerDelai,
-  validerVirement,
+  validerVersement,
   type FicheIntendance,
   type Filtres,
   type ResumeFinances,
   type SaisieDelai,
-  type SaisieVirement,
+  type SaisieVersement,
   type VueIntendance,
 } from '../domaine/intendance'
 import { jourIso } from '../domaine/paiement'
@@ -56,15 +56,16 @@ function refuser(erreurs: Partial<Record<string, string>>): void {
   if (motifs.length) throw new ErreurDepot('refus', motifs)
 }
 
-export class EnregistrerVirement {
+export class EnregistrerVersement {
   constructor(
     private readonly depot: DepotIntendance,
     private readonly horloge: Horloge,
   ) {}
 
-  async executer(dossier: string, s: SaisieVirement): Promise<void> {
-    refuser(validerVirement(s, jourIso(this.horloge.maintenant())))
-    await this.depot.enregistrerVirement(dossier, {
+  async executer(dossier: string, s: SaisieVersement): Promise<void> {
+    refuser(validerVersement(s, jourIso(this.horloge.maintenant())))
+    await this.depot.enregistrerVersement(dossier, {
+      moyen: s.moyen,
       montant: montantSaisi(s.montant),
       reference: s.reference.trim(),
       date_paiement: s.date,

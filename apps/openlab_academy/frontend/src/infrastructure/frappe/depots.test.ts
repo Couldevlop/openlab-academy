@@ -17,6 +17,7 @@ import {
 } from '../../test/fabriques'
 import { ClientFrappe, type RequeteFrappe } from './client'
 import {
+  CompteFrappe,
   DepotCorrectionFrappe,
   DepotIntendanceFrappe,
   DepotPaiementFrappe,
@@ -233,6 +234,16 @@ describe('dépôt de paiement (Frappe)', () => {
   })
 })
 
+describe('sortie de session (Frappe)', () => {
+  it('appelle la méthode de Frappe elle-même, en POST et sans préfixe d’application', async () => {
+    const requete = vi.fn<RequeteFrappe>(async () => null)
+    await new CompteFrappe(new ClientFrappe(requete, '')).deconnecter()
+    // `logout` appartient a Frappe : prefixe par une racine d'application, l'appel partirait vers une
+    // methode qui n'existe pas, et la session resterait ouverte sans que l'ecran le sache
+    expect(requete.mock.calls.map(([o]) => [o.url, o.method])).toEqual([['logout', 'POST']])
+  })
+})
+
 describe('dépôt de l’intendance (Frappe)', () => {
   const RACINE_PAIEMENT = 'openlab_academy.entrypoints.paiement_api.'
 
@@ -259,7 +270,8 @@ describe('dépôt de l’intendance (Frappe)', () => {
 
   it('virement et délai en POST (jeton CSRF joint par la requête Frappe)', async () => {
     const { depot, appels } = serveurIntendance(null)
-    await depot.enregistrerVirement('DP-1', {
+    await depot.enregistrerVersement('DP-1', {
+      moyen: 'orange',
       montant: 50000,
       reference: 'VIR-1',
       date_paiement: '2026-11-02',
@@ -268,9 +280,16 @@ describe('dépôt de l’intendance (Frappe)', () => {
     await depot.accorderDelai('DP-1', '2026-11-20', 'Accord')
     expect(appels()).toEqual([
       [
-        'enregistrer_virement',
+        'enregistrer_versement',
         'POST',
-        { dossier: 'DP-1', montant: 50000, reference: 'VIR-1', date_paiement: '2026-11-02', motif: 'Relevé' },
+        {
+          dossier: 'DP-1',
+          moyen: 'orange',
+          montant: 50000,
+          reference: 'VIR-1',
+          date_paiement: '2026-11-02',
+          motif: 'Relevé',
+        },
       ],
       ['accorder_delai', 'POST', { dossier: 'DP-1', jusqu_au: '2026-11-20', motif: 'Accord' }],
     ])

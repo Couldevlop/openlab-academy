@@ -1,7 +1,15 @@
 """Adaptateur de sortie : cohortes du domaine -> doctype LMS Batch."""
+import datetime
+
 import frappe
+from frappe.utils import getdate
 
 from openlab_academy.domain.cohorte import PLACES_FENETRE, Cohorte
+
+
+def _details_fenetre(debut: datetime.date, fin: datetime.date) -> str:
+    """La phrase que l'apprenant lit sur la cohorte-fenêtre ; écrite à la création et à chaque déplacement."""
+    return f"<p>Ouvert du {debut:%d/%m/%Y} au {fin:%d/%m/%Y} inclus, à toute heure.</p>"
 
 
 def cohorte_fenetre(cours: str, champs: tuple[str, ...] = ("name",)):
@@ -28,13 +36,31 @@ class DepotCohortesFrappe:
         trouvee = cohorte_fenetre(cours)
         return trouvee.name if trouvee else None
 
+    def dates(self, cohorte: str) -> tuple[datetime.date, datetime.date] | None:
+        """Fenêtre actuelle de la cohorte, pour n'écrire que si elle doit bouger."""
+        trouvee = frappe.db.get_value("LMS Batch", cohorte, ["start_date", "end_date"], as_dict=True)
+        if not trouvee or not trouvee.start_date or not trouvee.end_date:
+            return None
+        return (getdate(trouvee.start_date), getdate(trouvee.end_date))
+
+    def redater(self, cohorte: str, debut: datetime.date, fin: datetime.date) -> None:
+        """Déplace la fenêtre, et la phrase qui l'annonce avec elle.
+
+        Les dates sont écrites deux fois dans une cohorte-fenêtre : dans les champs, et en toutes
+        lettres dans le détail que l'apprenant lit. Déplacer les unes sans l'autre laisserait la
+        page annoncer des dates que la plateforme n'applique plus.
+        """
+        frappe.db.set_value("LMS Batch", cohorte, {"start_date": debut, "end_date": fin,
+                                                   "batch_details": _details_fenetre(debut, fin)})
+        frappe.clear_document_cache("LMS Batch", cohorte)
+
     def creer(self, cohorte: Cohorte) -> str:
         cours = frappe.db.get_value("LMS Course", {"title": cohorte.cours})
         if not cours:
             raise ValueError(f"cours « {cohorte.cours} » introuvable : publiez les parcours d'abord")
         if cohorte.rythme is None:
             description = "Parcours en vidéo, à votre rythme : quiz, exercices et projet final corrigé sur la plateforme."
-            details = f"<p>Ouvert du {cohorte.debut:%d/%m/%Y} au {cohorte.fin:%d/%m/%Y} inclus, à toute heure.</p>"
+            details = _details_fenetre(cohorte.debut, cohorte.fin)
         else:
             description = "Cohorte pilote en soirée : modules hebdomadaires, semaines projet, capstone devant jury."
             details = (f"<p><b>Format {cohorte.rythme.libelle.lower()}</b> — {cohorte.rythme.descriptif}.</p>"

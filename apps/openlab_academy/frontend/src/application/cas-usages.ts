@@ -12,13 +12,15 @@ import {
   ConsulterDroits,
   ConsulterIntendance,
   ConsulterResume,
-  EnregistrerVirement,
+  EnregistrerVersement,
   LienExport,
   OuvrirFiche,
 } from './intendance'
+import { SeDeconnecter } from './compte'
 import { ChargerDossier, ChoisirMode, Payer } from './paiement'
 import { ConsulterReglagesEffectifs, ConsulterSouffrances } from './pilotage'
 import type {
+  Compte,
   DepotBrouillons,
   DepotCorrection,
   DepotIntendance,
@@ -34,6 +36,7 @@ import { ConsulterRelectures, EnvoyerRelecture, GarderBrouillon, OuvrirRelecture
 import { ConsulterAccuse, ConsulterRetour } from './retour'
 
 export interface Ports {
+  compte: Compte
   correction: DepotCorrection
   relecture: DepotRelecture
   retour: DepotRetour
@@ -66,8 +69,9 @@ export function creerCasUsages(p: Ports) {
     consulterIntendance: new ConsulterIntendance(p.intendance),
     lienExport: new LienExport(p.intendance),
     ouvrirFiche: new OuvrirFiche(p.intendance, p.horloge),
-    enregistrerVirement: new EnregistrerVirement(p.intendance, p.horloge),
+    enregistrerVersement: new EnregistrerVersement(p.intendance, p.horloge),
     accorderDelai: new AccorderDelai(p.intendance, p.horloge),
+    seDeconnecter: new SeDeconnecter(p.compte, p.navigateur),
     consulterResume: new ConsulterResume(p.intendance),
     consulterDroits: new ConsulterDroits(p.session),
     consulterSouffrances: new ConsulterSouffrances(p.pilotage),

@@ -33,7 +33,7 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils.xlsxutils import make_xlsx
 
 from openlab_academy.application.paiements import (
-    DossierAbsent, OperationRefusee, PaiementIndisponible, RienADu, TelephoneInvalide)
+    MOYEN_VIREMENT, DossierAbsent, OperationRefusee, PaiementIndisponible, RienADu, TelephoneInvalide)
 from openlab_academy.application.tableaux_paiement import FiltreInvalide, lire_filtres, tableur
 from openlab_academy.domain.echeancier import Mode
 from openlab_academy.entrypoints import paiement
@@ -134,9 +134,12 @@ def _jour(valeur) -> date | None:
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=LIMITE_AGENTS, seconds=HEURE)
 @_api
-def enregistrer_virement(dossier: str, montant, reference: str, date_paiement: str, motif: str = "") -> None:
-    paiement.enregistrer_virement(frappe.session.user, dossier, _entier(montant), reference,
-                                  _jour(date_paiement), motif)
+def enregistrer_versement(dossier: str, montant, reference: str, date_paiement: str, motif: str = "",
+                          moyen: str = MOYEN_VIREMENT) -> None:
+    """Le moyen vient du client : il entre dans la clé d'unicité du paiement, donc le cas d'usage le refuse
+    s'il n'est pas l'un des moyens qu'un agent constate."""
+    paiement.enregistrer_versement(frappe.session.user, dossier, _entier(montant), reference,
+                                   _jour(date_paiement), motif, moyen if isinstance(moyen, str) else "")
 
 
 @frappe.whitelist(methods=["POST"])
@@ -200,8 +203,9 @@ def payer(cours: str) -> dict:
 # --- intendance et administration (lecture) --------------------------------------------------------------
 @frappe.whitelist(methods=["GET"])
 @_api
-def intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None) -> dict:
-    return paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au))
+def intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None,
+               reference=None) -> dict:
+    return paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au, reference))
 
 
 @frappe.whitelist(methods=["GET"])
@@ -213,9 +217,14 @@ def fiche(dossier: str) -> dict:
 @frappe.whitelist(methods=["GET"])
 @rate_limit(limit=LIMITE_AGENTS, seconds=HEURE)
 @_api
-def export_intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None) -> None:
-    """Classeur Excel des lignes filtrées (au plus LIGNES_MAX), cellules neutralisées contre les formules."""
-    vue = paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au))
+def export_intendance(parcours=None, cohorte=None, mode=None, statut=None, du=None, au=None,
+                      reference=None) -> None:
+    """Classeur Excel des lignes filtrées (au plus LIGNES_MAX), cellules neutralisées contre les formules.
+
+    L'export prend **exactement** les filtres de l'écran, référence comprise : un export qui en
+    oublierait un rendrait silencieusement plus de lignes que ce que l'intendant a sous les yeux.
+    """
+    vue = paiement.intendance(*lire_filtres(parcours, cohorte, mode, statut, du, au, reference))
     fichier = make_xlsx(tableur(vue["lignes"]), "Intendance")
     frappe.response["filename"] = f"intendance-paiements-{paiement.jour_courant().isoformat()}.xlsx"
     frappe.response["filecontent"] = fichier.getvalue()

@@ -14,6 +14,7 @@ from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFr
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe, ReglagesPaiementFrappe, TarifsFrappe
 from openlab_academy.infrastructure.journal_paiement_frappe import journaliser
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
 
@@ -207,3 +208,8 @@ class TestChoixDuMode(Base):
         self.depot.fixer_delai(self.nom, datetime.date(2030, 1, 1))
         self.assertEqual(self.depot.charger(ELEVE, self.cours).dossier.delai_jusqu_au, datetime.date(2030, 1, 1))
 
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img" aria-label="Branche longue et intégration quotidienne">
+<title>Branche longue et intégration quotidienne</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="800" height="320" fill="var(--surface)"/>
+<text x="400" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Le même travail, deux trajectoires</text>
+<text x="400" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Branche de onze semaines</text>
+<path d="M 60 110 L 700 110" fill="none" stroke="var(--trait)" stroke-width="2"/>
+<text x="46" y="114" text-anchor="end" font-size="11" fill="var(--encre2)">tronc</text>
+<path d="M 110 110 q 40 -34 90 -34 L 620 76 q 50 0 80 34" fill="none" stroke="var(--critique)" stroke-width="2.5"/>
+<circle cx="150" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="210" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="270" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="330" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="390" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="450" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="510" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="570" cy="110" r="4" fill="var(--trait)"/>
+<circle cx="630" cy="110" r="4" fill="var(--trait)"/>
+<text x="380" y="66" text-anchor="middle" font-size="11" fill="var(--encre2)">le tronc bouge 200 fois pendant ce temps</text>
+<rect x="640" y="124" width="130" height="34" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="705" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="var(--critique)">4 jours de conflits</text>
+<text x="400" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bon)">Intégration quotidienne</text>
+<path d="M 60 240 L 700 240" fill="none" stroke="var(--trait)" stroke-width="2"/>
+<text x="46" y="244" text-anchor="end" font-size="11" fill="var(--encre2)">tronc</text>
+<path d="M 110 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="172" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 172 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="234" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 234 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="296" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 296 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="358" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 358 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="420" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 420 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="482" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 482 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="544" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 544 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="606" cy="240" r="4" fill="var(--bon)"/>
+<path d="M 606 240 q 14 -24 31 -24 q 17 0 31 24" fill="none" stroke="var(--bon)" stroke-width="2"/>
+<circle cx="668" cy="240" r="4" fill="var(--bon)"/>
+<rect x="640" y="254" width="130" height="34" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="705" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bon)">conflits : minutes</text>
+<text x="400" y="308" text-anchor="middle" font-size="12" fill="var(--encre2)">Même quantité de code. Ce qui change, c&#x27;est la quantité qui voyage ensemble.</text>
+</svg>

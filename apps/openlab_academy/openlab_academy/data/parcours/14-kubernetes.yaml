@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Kubernetes et orchestration
+short_introduction: >-
+  Déployer, mettre à l'échelle et tenir la charge, en comprenant
+  ce que l'ordonnanceur décide à votre place.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Kubernetes déroute parce qu'on l'aborde par ses objets plutôt que par sa boucle : un état désiré, un état observé, et un contrôleur qui réduit l'écart. Ce principe une fois compris, le reste s'organise.</p>
+  <p><b>Prérequis :</b> savoir construire et faire tourner des conteneurs. Le parcours Docker du parcours DevOps y prépare.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une installation de grappe en production. On y apprend à déployer sur une grappe, pas à l'administrer.</p>
+couverture: couverture-kubernetes.svg
+tags: [Kubernetes, Orchestration, Helm, Haute disponibilité]
+card_gradient: Purple
+programme:
+  - titre: "Bloc 1 — L'état désiré"
+    seances:
+      - "01 · La boucle de réconciliation : le seul concept à comprendre d'abord"
+      - "02 · Pods, déploiements et jeux de répliques"
+      - "03 · Services, entrées et la résolution de noms interne"
+      - "04 · Configurations et secrets : les séparer de l'image"
+      - "05 · Sondes, redémarrages et ce qu'un pod « prêt » signifie"
+  - titre: "Bloc 2 — Tenir la charge"
+    seances:
+      - "06 · Requêtes, limites et éviction : comment l'ordonnanceur choisit"
+      - "07 · Mise à l'échelle automatique et budgets d'interruption"
+      - "08 · Volumes persistants et applications à état"
+      - "09 · Helm et la gestion des versions déployées"
+      - "10 · Projet : une application mise à l'échelle et survivant à la perte d'un nœud"

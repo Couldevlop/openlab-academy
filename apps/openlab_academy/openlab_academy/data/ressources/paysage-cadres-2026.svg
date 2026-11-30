@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-label="Le paysage des cadres d&#x27;agents, en octobre 2026">
+<title>Le paysage des cadres d&#x27;agents, en octobre 2026</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="430" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un mouvement domine la période : la consolidation.</text>
+<text x="470" y="58" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les grands fournisseurs de modèles ont désormais leur trousse ; les cadres indépendants se distinguent par leur modèle d&#x27;orchestration.</text>
+<text x="24" y="92" text-anchor="start" font-size="10.5" fill="var(--attenue)">les cadres indépendants</text>
+<text x="24" y="196" text-anchor="start" font-size="10.5" fill="var(--attenue)">les trousses des fournisseurs de modèles</text>
+<rect x="24" y="102" width="210" height="74" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="129" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">LangGraph</text>
+<text x="129" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">graphe d&#x27;états</text>
+<rect x="256" y="102" width="210" height="74" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="361" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">CrewAI</text>
+<text x="361" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">équipes de rôles</text>
+<rect x="488" y="102" width="210" height="74" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="593" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">PydanticAI</text>
+<text x="593" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">types garantis</text>
+<rect x="720" y="102" width="210" height="74" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="825" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s1)">LlamaIndex</text>
+<text x="825" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">événements</text>
+<rect x="24" y="206" width="210" height="74" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="129" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">Microsoft Agent Framework</text>
+<text x="129" y="260" text-anchor="middle" font-size="11" fill="var(--encre2)">agents et workflows</text>
+<rect x="256" y="206" width="210" height="74" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="361" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">OpenAI Agents SDK</text>
+<text x="361" y="260" text-anchor="middle" font-size="11" fill="var(--encre2)">transferts</text>
+<rect x="488" y="206" width="210" height="74" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="593" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">Google ADK</text>
+<text x="593" y="260" text-anchor="middle" font-size="11" fill="var(--encre2)">hiérarchie</text>
+<rect x="720" y="206" width="210" height="74" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="825" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="var(--s2)">Claude Agent SDK</text>
+<text x="825" y="260" text-anchor="middle" font-size="11" fill="var(--encre2)">sous-agents, compétences</text>
+<rect x="24" y="304" width="440" height="110" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="244" y="330" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--attention)">La consolidation, datée</text>
+<text x="244" y="354" text-anchor="middle" font-size="11" fill="var(--encre2)">le 3 avril 2026, Microsoft publie Agent Framework 1.0,</text>
+<text x="244" y="372" text-anchor="middle" font-size="11" fill="var(--encre2)">qui réunit Semantic Kernel et AutoGen. Les deux</text>
+<text x="244" y="390" text-anchor="middle" font-size="11" fill="var(--encre2)">prédécesseurs ne reçoivent plus que des correctifs.</text>
+<rect x="476" y="304" width="440" height="110" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="696" y="330" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Et une famille voisine, pas concurrente</text>
+<text x="696" y="354" text-anchor="middle" font-size="11" fill="var(--encre2)">n8n, Make, Power Automate : visuel à faible code,</text>
+<text x="696" y="372" text-anchor="middle" font-size="11" fill="var(--encre2)">accessible à des non-développeurs, pour les</text>
+<text x="696" y="390" text-anchor="middle" font-size="11" fill="var(--encre2)">automatisations simples à moyennes.</text>
+</svg>

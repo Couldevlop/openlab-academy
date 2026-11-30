@@ -122,6 +122,15 @@ class TestRequete(Base):
         self.assertEqual(self.arriver("Administrator", cookie="fr"), "en")
         self.assertEqual(self.arriver("Administrator", requete_http="_lang=de"), "en")
 
+    def test_le_sujet_du_courriel_d_inscription_a_une_cohorte_est_en_francais(self):
+        """Le LMS compose ce sujet avec `_("Enrollment Confirmation for {0}")`, et n'en livre pas de
+        francais : un apprenant inscrit a une promotion recevait un courriel francais sous un titre
+        anglais. Le constat vient de la file d'envoi du banc, pas d'une relecture de gabarit."""
+        self.arriver(cookie=None)
+
+        self.assertEqual(frappe._("Enrollment Confirmation for {0}").format("Promo 1"),
+                         "Confirmation d'inscription à Promo 1")
+
     def test_traductions_lms_suivent_le_visiteur(self):
         from frappe.translate import get_all_translations
         import csv

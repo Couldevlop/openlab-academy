@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" role="img" aria-label="L&#x27;authentification par clé : ce qui circule et ce qui reste">
+<title>L&#x27;authentification par clé : ce qui circule et ce qui reste</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="320" fill="var(--surface)"/>
+<text x="390" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">La clé privée ne quitte jamais votre machine</text>
+<text x="390" y="54" text-anchor="middle" font-size="12" fill="var(--encre2)">Le serveur ne la reçoit pas, ne la voit pas, et n&#x27;en a pas besoin</text>
+<rect x="40" y="88" width="300" height="126" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="190" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Votre machine</text>
+<text x="190" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">Clé privée : id_ed25519</text>
+<text x="190" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">Elle reste ici. Toujours.</text>
+<text x="190" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">Protégée par une phrase</text>
+<text x="190" y="188" text-anchor="middle" font-size="11" fill="var(--encre2)">de passe et par ses droits 600</text>
+<rect x="440" y="88" width="300" height="126" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="590" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le serveur</text>
+<text x="590" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">Clé publique, dans</text>
+<text x="590" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">~/.ssh/authorized_keys</text>
+<text x="590" y="172" text-anchor="middle" font-size="11" fill="var(--encre2)">Elle peut être lue par</text>
+<text x="590" y="188" text-anchor="middle" font-size="11" fill="var(--encre2)">n&#x27;importe qui sans danger</text>
+<path d="M 340 128 L 440 128" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="390" y="120" text-anchor="middle" font-size="10" fill="var(--encre2)">défi</text>
+<path d="M 440 170 Q 390.2 170 340 170" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="390" y="190" text-anchor="middle" font-size="10" fill="var(--encre2)">signature</text>
+<rect x="40" y="234" width="700" height="70" rx="8" class="b-trait" fill="var(--grille)"/>
+<text x="390" y="256" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le serveur envoie un défi, votre machine le signe avec la clé privée, le serveur vérifie</text>
+<text x="390" y="271" text-anchor="middle" font-size="11.5" fill="var(--encre2)">la signature avec la clé publique. Le secret n&#x27;a pas voyagé, donc l&#x27;écoute du réseau ne</text>
+<text x="390" y="286" text-anchor="middle" font-size="11.5" fill="var(--encre2)">donne rien. C&#x27;est pourquoi on désactive ensuite l&#x27;authentification par mot de passe.</text>
+</svg>

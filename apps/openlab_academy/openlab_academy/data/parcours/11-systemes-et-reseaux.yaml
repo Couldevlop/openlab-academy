@@ -1,0 +1,2095 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Il est le socle des sept suivants : versioning, CI/CD, conteneurisation, orchestration,
+# infrastructure as code, cloud, supervision. Tout ce qu'ils automatisent se fait ici à la main,
+# une fois, parce qu'on n'automatise correctement que ce qu'on sait faire sans automate.
+domaine: systeme
+title: "Systèmes et réseaux pour l'exploitation"
+short_introduction: >-
+  La ligne de commande, les droits, le réseau et les scripts : le socle sans lequel
+  tout le reste du DevOps reste une incantation.
+description: >-
+  <p><b>Pour qui.</b> Développeur qui livre sur des serveurs qu'il ne comprend pas, futur
+  administrateur, ou technicien qui redémarre quand ça ne marche plus et aimerait savoir pourquoi
+  ça ne marchait plus.</p>
+  <p><b>Prérequis :</b> savoir se servir d'un ordinateur. Aucune expérience de Linux n'est demandée,
+  et aucune compétence en programmation : les scripts n'arrivent qu'à la neuvième séance, et
+  s'écrivent en partant de rien.</p>
+  <p><b>Ce que vous saurez faire :</b> diagnostiquer une machine qui ne répond plus sans redémarrer
+  au hasard, lire et corriger des droits sans tout ouvrir, dire pourquoi deux machines ne se voient
+  pas, situer une panne web sur l'une des sept étapes d'une requête, ouvrir un accès distant sans
+  mot de passe, et écrire un script qui s'arrête au lieu de faire des dégâts.</p>
+  <p><b>Format :</b> dix séances de six heures avec un livrable chacune, trois projets de
+  portfolio de six heures et un projet final de douze heures soutenu devant un jury.
+  Quatre-vingt-dix heures au total.</p>
+  <p><b>Place dans le parcours :</b> ce sous-parcours se suit seul et se certifie seul. Le parcours
+  DevOps en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une préparation à la certification d'un éditeur. On y
+  apprend un système, pas un questionnaire. Ce n'est pas non plus un cours d'architecture : monter
+  une infrastructure relève de Terraform et d'Ansible, qui ont leurs sous-parcours.</p>
+  <p><b>Évaluation :</b> livrables hebdomadaires 30 %, portfolio 30 %, projet final 40 %.</p>
+couverture: couverture-systemes-et-reseaux.svg
+tags: [Linux, Réseau, Administration, Bash, Diagnostic]
+card_gradient: Blue
+parametres:
+  projets_par_portfolio: 3
+  heures_par_module: 6
+  questions_par_quiz: 5
+blocs:
+  - title: "Bloc 1 — Linux I : le système sous la main (séances 1 à 5)"
+    modules:
+      - num: "01"
+        title: "Le système de fichiers, les chemins, et ce que « tout est fichier » veut dire"
+        contenu: >-
+          L'arborescence et le rôle de chaque branche, les chemins absolus et relatifs, les liens,
+          et la phrase qui explique pourquoi les mêmes outils marchent sur un disque, un port série
+          et un processus.
+        livrable: "Une carte commentée de l'arborescence d'une machine réelle, avec ce que vous y avez trouvé."
+        mise_en_situation: >-
+          Un collègue vous dit : « le serveur est plein, j'ai supprimé des fichiers dans /tmp mais
+          il reste plein ». Expliquez en cinq lignes ce qui a pu se passer, et la commande qui
+          tranche.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous vous repérez dans une machine que vous n'avez jamais
+              vue. Devant un chemin inconnu, vous savez dire à quoi sert la branche où il se trouve,
+              et donc si le fichier est une configuration, une donnée, un programme ou une vue du
+              noyau.
+
+              Vous savez aussi pourquoi cette organisation n'est pas une convention arbitraire : elle
+              décide de ce qui doit être sauvegardé, de ce qui peut être effacé sans crainte, et de
+              ce qui ne doit jamais être modifié à la main.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une équipe reprend un serveur laissé par un prestataire parti. L'application tourne,
+              personne ne sait où est sa configuration. Trois personnes cherchent pendant une
+              journée entière. Elles ouvrent des dossiers au hasard, trouvent des fichiers qui se
+              ressemblent, et finissent par modifier le mauvais : le service redémarre avec les
+              anciens réglages, et le soir venu, plus personne ne sait quel fichier fait foi.
+
+              Ce n'était pas un problème difficile. La configuration d'un service installé par le
+              gestionnaire de paquets se trouve dans /etc, ses données variables dans /var, et son
+              programme dans /usr. Une personne qui connaît ces trois branches trouve en trois
+              minutes ce que trois personnes ont cherché un jour.
+
+              La différence n'est pas l'intelligence, c'est une carte.
+            figures:
+              - nom: linux-arborescence.svg
+                legende: >-
+                  Une seule racine, et chaque branche a un rôle : savoir lequel remplace une heure
+                  de recherche par une commande
+          - titre: "La notion : une seule racine, et des rôles"
+            texte: >-
+              Un système Linux n'a pas de lecteurs. Il a une racine, notée /, et tout le reste y est
+              accroché, y compris les disques ajoutés après coup : monter un disque, c'est le
+              rendre visible à un endroit de l'arbre, pas lui donner une lettre.
+
+              Les branches principales se retiennent par leur rôle. /etc contient la configuration,
+              et seulement elle : des fichiers texte, modifiables, qu'il faut sauvegarder. /var
+              contient ce qui grossit pendant que la machine vit : les journaux, les bases, les
+              files d'attente. C'est là que le disque se remplit, et c'est donc la première branche
+              à regarder quand il est plein. /usr contient les programmes installés par le
+              gestionnaire de paquets, qu'on ne modifie jamais à la main : la mise à jour suivante
+              écraserait la modification. /home contient les fichiers des personnes. /tmp contient
+              ce qui peut disparaître au redémarrage, et il faut le traiter comme tel.
+
+              Reste /proc, qui déroute parce qu'il ne contient rien. Ce n'est pas un dossier sur le
+              disque : c'est une vue du noyau présentée comme des fichiers. Lire /proc/meminfo, c'est
+              demander au noyau l'état de la mémoire, et la réponse arrive sous forme de texte.
+
+              C'est ici que « tout est fichier » cesse d'être une formule. Un fichier texte, un
+              disque, un port série, une socket réseau et un processus s'ouvrent, se lisent et se
+              ferment avec les mêmes appels système. C'est la raison pour laquelle les mêmes outils,
+              cat, grep, redirection, fonctionnent sur tout ce que vous rencontrerez. Apprendre dix
+              commandes suffit parce qu'elles s'appliquent partout.
+            tableaux:
+              - titre: "Les branches, leur rôle, et ce qu'on en fait"
+                entetes: ["Branche", "Contient", "Sauvegarder ?", "Modifier à la main ?"]
+                lignes:
+                  - ["/etc", "la configuration des services", "oui, en priorité", "oui, c'est son usage"]
+                  - ["/var", "journaux, bases, files", "les données, pas les journaux", "rarement"]
+                  - ["/usr", "les programmes installés", "non, réinstallables", "jamais"]
+                  - ["/home", "les fichiers des personnes", "oui", "oui"]
+                  - ["/tmp", "ce qui est jetable", "non", "sans conséquence"]
+                  - ["/proc", "une vue du noyau", "impossible", "certains réglages, à chaud"]
+          - titre: "À la main : explorer une machine que vous ne connaissez pas"
+            texte: >-
+              Prenez une machine de travail, la vôtre ou celle de l'atelier. Sans rien installer,
+              répondez par des commandes aux questions suivantes, et notez la commande employée à
+              chaque fois.
+
+              Où se trouve la configuration du serveur web installé ? Quelle est la plus grosse
+              branche du disque ? Quel fichier de /etc a été modifié le plus récemment, et par
+              quoi ? Combien de processeurs la machine déclare-t-elle, selon le noyau lui-même ?
+
+              Cette dernière question se répond en lisant /proc/cpuinfo, et c'est le moment où
+              l'idée que /proc n'est pas un dossier devient concrète : la taille annoncée par
+              `ls -l` est nulle, alors que la lecture rend plusieurs milliers de caractères. Le
+              contenu n'existe pas sur un disque, il est fabriqué au moment où on le demande.
+            code:
+              - langage: bash
+                titre: "Quatre questions, quatre réponses : aucune de ces commandes ne modifie quoi que ce soit"
+                source: |
+                  # Où est la configuration d'un paquet installé ?
+                  ls /etc | head -40
+
+                  # Quelle branche pèse le plus lourd, du plus petit au plus grand ?
+                  du -sh /* 2>/dev/null | sort -h
+
+                  # Qu'est-ce qui a changé récemment dans la configuration ?
+                  ls -lt /etc | head -10
+
+                  # Le noyau, interrogé directement. La taille annoncée est nulle, et
+                  # pourtant la lecture rend du texte : le contenu est produit à la demande.
+                  grep -c ^processor /proc/cpuinfo
+                  ls -l /proc/cpuinfo
+                  wc -c < /proc/cpuinfo   # ce que la lecture rend vraiment
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le fichier supprimé dont la place ne revient pas. Sous Linux,
+              supprimer un fichier retire son nom, pas son contenu : tant qu'un processus le garde
+              ouvert, l'espace reste occupé. Un journal de dix gigaoctets supprimé pendant que le
+              service écrit dedans libère zéro octet, et df continue d'annoncer un disque plein. La
+              place revient quand le service est redémarré, ou jamais.
+
+              Le deuxième piège est le chemin relatif dans un script. Un script qui écrit dans
+              « sauvegardes/ » écrit à côté du dossier courant, lequel dépend de l'endroit d'où on
+              l'a lancé. Lancé depuis la racine par une tâche planifiée, il crée /sauvegardes. Les
+              chemins d'un script d'exploitation sont absolus, toujours.
+
+              Le troisième est la modification dans /usr. Elle fonctionne, et elle disparaît à la
+              première mise à jour du paquet, sans avertissement et au pire moment.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez une carte d'une page de l'arborescence d'une machine réelle. Pour chacune des
+              six branches principales, écrivez ce qu'elle contient sur cette machine précise, sa
+              taille, et la décision que vous prendriez : sauvegarder, ignorer, surveiller.
+
+              Ajoutez une ligne pour chaque chose que vous y avez trouvée et que vous n'attendiez
+              pas. C'est cette ligne qui a de la valeur : elle dit ce que la machine a de
+              particulier, et c'est toujours ce qui manque quand un collègue reprend le poste.
+        quiz:
+          - question: "Vous supprimez un journal de 10 Go, et `df -h` annonce toujours le disque plein. Pourquoi ?"
+            options:
+              - "La suppression doit être confirmée par une seconde commande"
+              - "Un processus garde le fichier ouvert : le nom est retiré, pas le contenu"
+              - "Le fichier est allé dans une corbeille système"
+              - "df met plusieurs heures à se rafraîchir"
+            bonnes: [2]
+            explication: >-
+              L'espace revient quand le dernier processus qui tient le fichier le relâche, donc au
+              redémarrage du service. `lsof +L1` liste ces fichiers supprimés mais encore ouverts.
+          - question: "Dans quelle branche cherchez-vous d'abord quand un disque se remplit ?"
+            options:
+              - "/usr, qui contient les programmes"
+              - "/etc, qui contient la configuration"
+              - "/proc, qui contient l'état du noyau"
+              - "/var, qui contient ce qui grossit pendant que la machine vit"
+            bonnes: [4]
+            explication: >-
+              Journaux, bases et files d'attente vivent dans /var. /usr ne grossit qu'aux
+              installations, /etc pèse quelques mégaoctets, et /proc n'occupe rien sur le disque.
+          - question: "Que signifie « tout est fichier » ?"
+            options:
+              - "Tout le contenu de la machine tient dans des fichiers texte"
+              - "Les mêmes appels système ouvrent, lisent et ferment un disque, une socket ou un processus"
+              - "Chaque programme doit écrire ses données dans un fichier"
+              - "Les dossiers sont eux-mêmes des fichiers, ce qui est une curiosité sans portée"
+            bonnes: [2]
+            explication: >-
+              C'est une interface commune, pas une métaphore. Elle explique pourquoi dix commandes
+              suffisent : elles s'appliquent à tout ce qui présente cette interface.
+          - question: "Pourquoi ne modifie-t-on jamais un fichier dans /usr à la main ?"
+            options:
+              - "La branche est en lecture seule sur toutes les distributions"
+              - "Le noyau refuse les écritures dans /usr"
+              - "La mise à jour suivante du paquet écrasera la modification sans prévenir"
+              - "Cela désactive la signature des paquets"
+            bonnes: [3]
+            explication: >-
+              L'écriture fonctionne : c'est bien le problème. La modification tient jusqu'à la
+              mise à jour, puis disparaît, et le comportement change sans que personne n'ait touché
+              au serveur ce jour-là.
+          - question: "Un script de sauvegarde planifié crée un dossier /sauvegardes à la racine. Quelle est la cause ?"
+            options:
+              - "La tâche planifiée tourne en tant qu'administrateur"
+              - "Le disque principal est monté au mauvais endroit"
+              - "Le script a été écrit sous Windows"
+              - "Il emploie un chemin relatif, et la tâche planifiée l'exécute depuis la racine"
+            bonnes: [4]
+            explication: >-
+              Un chemin relatif dépend du dossier courant, qui n'est pas celui du script. Les
+              chemins d'un script d'exploitation sont absolus.
+      - num: "02"
+        title: "Processus, signaux, et ce qui se passe quand ça ne répond plus"
+        contenu: >-
+          Les états d'un processus et ce qu'ils révèlent, l'arbre des parents et des enfants, les
+          signaux et celui qui ne se refuse pas, le tueur de mémoire et pourquoi il frappe le
+          mauvais programme.
+        livrable: "Le diagnostic écrit d'un processus bloqué, avec l'état observé et la cause retenue."
+        mise_en_situation: >-
+          Un service ne répond plus. Votre collègue propose de redémarrer la machine. Donnez en
+          cinq lignes les trois observations à faire avant, et ce que chacune permettrait de
+          conclure.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, devant un programme qui ne répond plus, vous savez dire
+              s'il calcule, s'il attend quelque chose, ou s'il est bloqué sur le matériel. Ces trois
+              cas appellent trois décisions différentes, et le redémarrage n'en règle qu'un.
+
+              Vous savez aussi pourquoi certains processus résistent à toute tentative d'arrêt, et
+              pourquoi insister avec un signal plus brutal ne sert à rien dans ce cas précis.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un serveur d'application cesse de répondre tous les mardis vers quinze heures.
+              L'équipe redémarre, le service revient, tout le monde passe à autre chose. Cela dure
+              six semaines.
+
+              Le mardi suivant, quelqu'un prend le temps de regarder avant de redémarrer. Le
+              processus n'est pas mort : il est dans l'état D, en attente ininterruptible. Il
+              attend une réponse d'un montage réseau. Le serveur de fichiers, lui, est sauvegardé
+              le mardi après-midi, et devient très lent pendant l'opération.
+
+              Six semaines de redémarrages pour une sauvegarde mal planifiée. L'information était
+              disponible dès la première minute, dans une colonne que personne n'avait regardée.
+            figures:
+              - nom: linux-vie-d-un-processus.svg
+                legende: >-
+                  Quatre états, quatre diagnostics : seul R consomme du processeur, et seul D
+                  résiste au signal le plus brutal
+          - titre: "La notion : un arbre, des états, et des signaux"
+            texte: >-
+              Tout processus a un parent, et le premier d'entre eux porte le numéro 1. Cette
+              filiation n'est pas décorative : quand un processus meurt, ses enfants sont adoptés
+              par le processus numéro 1, et c'est ainsi qu'on se retrouve avec des programmes qui
+              tournent encore alors que ce qui les avait lancés a disparu.
+
+              L'état d'un processus tient en une lettre. R veut dire qu'il est prêt ou en cours
+              d'exécution : il consomme du processeur. S veut dire qu'il dort en attendant un
+              événement, et c'est l'état normal de la grande majorité des processus d'une machine
+              en bonne santé. D veut dire qu'il attend le matériel, disque ou réseau, et qu'il ne
+              peut pas être interrompu tant que cette attente dure. Z, enfin, veut dire qu'il a
+              fini mais que son parent n'a pas lu son code de retour.
+
+              Les signaux sont la façon de parler à un processus. Le signal de terminaison, envoyé
+              par défaut, demande poliment de s'arrêter : le programme peut fermer ses fichiers,
+              finir sa transaction, prévenir ses pairs. Le signal numéro 9 ne se refuse pas et ne se
+              traite pas : le noyau arrête le processus sur-le-champ, sans lui laisser le temps de
+              ranger. C'est pourquoi l'employer sur une base de données se paie souvent d'une
+              restauration.
+
+              Reste le cas qui déroute. Un processus en D ne répond à aucun des deux, parce qu'il
+              n'est pas en état de recevoir quoi que ce soit : il attend le noyau, qui attend le
+              matériel. Un D persistant ne désigne jamais le programme. Il désigne le disque, le
+              montage réseau, ou la baie de stockage derrière.
+            tableaux:
+              - titre: "Les cinq états d'un processus, et ce que chacun vous dit de faire"
+                entetes: ["État", "Ce qu'il signifie", "Consomme", "Ce qu'on fait"]
+                lignes:
+                  - ["R", "prêt ou en cours", "du processeur", "regarder ce qu'il calcule, et pourquoi"]
+                  - ["S", "endormi, attend un événement", "rien", "normal : ne rien faire"]
+                  - ["D", "attend le matériel", "rien, mais compte dans la charge", "regarder le disque ou le réseau, pas le programme"]
+                  - ["Z", "fini, parent négligent", "une ligne de table", "corriger le parent ; des milliers de Z saturent la table"]
+                  - ["T", "arrêté par un signal", "rien", "le reprendre, ou l'arrêter pour de bon"]
+          - titre: "À la main : observer avant de redémarrer"
+            texte: >-
+              Lancez un programme qui attend, puis observez-le. Ouvrez un second terminal et
+              exercez-vous à lire son état, son parent, et ce qu'il tient ouvert. L'objectif n'est
+              pas de retenir des options, mais d'acquérir le réflexe de regarder avant d'agir.
+
+              Essayez ensuite les deux signaux sur un programme qui les intercepte, et constatez la
+              différence : avec le signal de terminaison, il écrit un message avant de partir ; avec
+              le numéro 9, il disparaît en silence.
+
+              La charge moyenne mérite un détour. Sous Linux, elle compte les processus en R et ceux
+              en D. Une machine dont la charge est à 40 avec un processeur inactif n'est pas
+              surchargée en calcul : elle attend du matériel. Beaucoup d'heures se perdent à chercher
+              un coupable côté processeur alors que le chiffre parlait d'un disque.
+            code:
+              - langage: bash
+                titre: "Observer un processus : son état, sa filiation, ce qu'il attend"
+                source: |
+                  # L'état, le parent et la commande, pour un processus donné
+                  ps -o pid,ppid,stat,wchan:20,cmd -p "$PID"
+
+                  # L'arbre, pour voir qui a lancé qui
+                  pstree -ps "$PID"
+
+                  # Ce que le processus tient ouvert : fichiers, sockets, montages
+                  ls -l /proc/"$PID"/fd | head
+
+                  # Les processus en attente ininterruptible, ceux qui gonflent la charge
+                  ps -eo stat,pid,cmd | grep -E "^D"
+
+                  # Demander poliment, puis constater
+                  kill "$PID"
+                  kill -9 "$PID"
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de lire la charge moyenne comme une charge de processeur. Sous
+              Linux, elle inclut l'attente du matériel, ce qui n'est pas le cas sur d'autres
+              systèmes. Une charge élevée avec un processeur au repos dit que le stockage souffre,
+              et non qu'il faut plus de cœurs.
+
+              Le deuxième est de commencer par le signal numéro 9. C'est le geste qui empêche un
+              programme de fermer proprement, et c'est aussi celui qui efface les informations
+              utiles : un programme arrêté poliment écrit souvent dans son journal la raison pour
+              laquelle il était bloqué.
+
+              Le troisième est d'accuser le programme qui apparaît dans la trace du tueur de
+              mémoire. Le noyau ne tue pas le coupable, il tue celui dont l'arrêt libérera le plus
+              de mémoire. Le programme nommé dans le journal est la victime, pas la cause.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le diagnostic écrit d'un processus qui ne répondait plus, réel ou provoqué
+              pendant l'atelier. Une page suffit, et elle contient quatre choses : l'état observé
+              avec la commande qui l'a montré, ce que cet état permet d'exclure, la cause retenue,
+              et la raison pour laquelle un redémarrage aurait ou n'aurait pas réglé le problème.
+
+              Cette dernière ligne est celle qui compte. Elle fait la différence entre une
+              intervention qui apprend quelque chose et une intervention qu'il faudra refaire la
+              semaine suivante.
+        quiz:
+          - question: "Un processus reste en état D malgré un signal 9. Que concluez-vous ?"
+            options:
+              - "Le processus a intercepté le signal 9"
+              - "Il faut envoyer le signal plusieurs fois de suite"
+              - "Il attend le matériel : la cause est le disque ou le montage réseau, pas le programme"
+              - "Le processus appartient à un autre utilisateur"
+            bonnes: [3]
+            explication: >-
+              Le signal 9 ne s'intercepte pas, mais un processus en sommeil ininterruptible n'est pas
+              en état de le recevoir. Regardez ce qu'il attend, pas ce qu'il est.
+          - question: "La charge moyenne est à 40 et le processeur est inactif. Que se passe-t-il ?"
+            options:
+              - "La machine manque de cœurs"
+              - "La mesure est erronée et doit être ignorée"
+              - "Des processus attendent le matériel : sous Linux, la charge les compte"
+              - "Un processus consomme toute la mémoire"
+            bonnes: [3]
+            explication: >-
+              La charge Linux additionne les processus prêts et ceux en attente ininterruptible.
+              Ajouter des processeurs à une machine qui attend son stockage ne change rien.
+          - question: "Quelle est la différence entre le signal de terminaison et le signal 9 ?"
+            options:
+              - "Le premier est plus lent mais identique sur le fond"
+              - "Le second ferme les fichiers avant d'arrêter le programme"
+              - "Le premier ne fonctionne que sur ses propres processus"
+              - "Le premier demande l'arrêt et laisse le programme ranger ; le second est appliqué par le noyau sans délai"
+            bonnes: [4]
+            explication: >-
+              C'est pourquoi on commence toujours par le signal poli : une base arrêtée brutalement
+              se paie souvent d'une restauration.
+          - question: "Le journal du tueur de mémoire nomme votre service applicatif. Qu'en déduisez-vous ?"
+            options:
+              - "Qu'il contient forcément une fuite de mémoire"
+              - "Qu'il faut augmenter sa limite de mémoire"
+              - "Qu'il était la plus grosse victime disponible, pas nécessairement la cause"
+              - "Qu'il a été attaqué"
+            bonnes: [3]
+            explication: >-
+              Le noyau choisit la victime dont l'arrêt libère le plus de mémoire. La cause est
+              ailleurs, et se cherche dans ce qui a consommé juste avant.
+          - question: "Des milliers de processus en état Z apparaissent. Quel est le problème ?"
+            options:
+              - "La mémoire est saturée par ces processus"
+              - "Le disque est plein"
+              - "Un processus parent ne lit pas le code de retour de ses enfants"
+              - "Le noyau doit être mis à jour"
+            bonnes: [3]
+            explication: >-
+              Un zombie ne consomme rien sauf une entrée de table. C'est le parent qu'il faut
+              corriger ; en tuer un n'a aucun effet, il est déjà mort.
+      - num: "03"
+        title: "Utilisateurs, groupes et droits : lire une permission sans deviner"
+        contenu: >-
+          Les dix caractères d'une permission et leur traduction en chiffres, le sens différent des
+          mêmes lettres sur un dossier, les groupes comme seul bon outil du partage, et les droits
+          élevés accordés par exception plutôt que par habitude.
+        livrable: "L'audit des droits d'un dossier partagé, avec les corrections proposées et leur justification."
+        mise_en_situation: >-
+          Un collègue n'arrive pas à lire un fichier. Il propose de mettre le dossier en 777.
+          Répondez en cinq lignes : ce que cela ouvrirait réellement, et la correction juste.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous lisez une ligne de permissions sans hésiter et vous
+              la corrigez sans ouvrir en grand. Devant un accès refusé, vous savez distinguer les
+              trois causes possibles : le fichier, le dossier qui le contient, ou l'appartenance
+              aux groupes.
+
+              Vous savez aussi pourquoi la réponse réflexe, donner tous les droits à tout le monde,
+              règle le symptôme en créant un problème que personne ne remarquera avant l'audit.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un prestataire installe une application de gestion sur un serveur partagé. Un
+              utilisateur ne parvient pas à déposer un fichier. Le prestataire, pressé, applique
+              des droits complets sur le dossier de travail, et sur tout ce qu'il contient.
+              L'utilisateur peut déposer son fichier. L'affaire est close.
+
+              Quatorze mois plus tard, un audit relève que le dossier contient les exports
+              comptables mensuels, et que n'importe quel compte de la machine, y compris celui du
+              serveur web exposé sur Internet, peut les lire et les modifier.
+
+              Le correctif juste tenait en deux commandes : créer un groupe, y mettre la personne.
+              Il aurait pris trois minutes. L'autre a pris quatorze mois à se voir.
+            figures:
+              - nom: linux-anatomie-des-droits.svg
+                legende: >-
+                  Dix caractères, quatre groupes : un pour le type, puis trois fois trois bits,
+                  qui se résument en trois chiffres
+          - titre: "La notion : trois acteurs, trois droits, et un piège sur les dossiers"
+            texte: >-
+              Une permission répond à deux questions : qui, et quoi. Le qui se décline en trois
+              acteurs : le propriétaire du fichier, le groupe auquel le fichier appartient, et tous
+              les autres. Le quoi se décline en trois droits : lire, écrire, exécuter. Trois fois
+              trois font neuf bits, et c'est tout ce qu'il y a à retenir.
+
+              La traduction en chiffres se déduit : lire vaut 4, écrire vaut 2, exécuter vaut 1. Le
+              propriétaire qui a tout fait 7, le groupe qui lit et exécute fait 5, les autres qui
+              n'ont rien font 0. Donc 750. Aucune table à mémoriser.
+
+              Le piège est ailleurs. Sur un dossier, les trois mêmes lettres changent de sens, et
+              c'est l'erreur la plus fréquente du métier. Sur un dossier, lire permet de lister les
+              noms qu'il contient. Écrire permet d'y créer ou d'y supprimer des entrées, ce qui veut
+              dire que le droit d'effacer un fichier ne dépend pas du fichier mais du dossier.
+              Exécuter permet d'entrer dans le dossier, donc d'atteindre ce qu'il contient.
+
+              Les conséquences surprennent. Un dossier en r-- se liste mais ne s'ouvre pas : on voit
+              les noms, on n'accède à rien. Un dossier en --x s'ouvre sans se lister : on accède à
+              un fichier si on connaît son nom exact, sans pouvoir découvrir ce qui existe. Et un
+              fichier en lecture seule reste supprimable par quiconque peut écrire dans son dossier.
+
+              Le partage, enfin, ne se règle jamais en ouvrant aux autres. Il se règle par un
+              groupe : on crée le groupe, on y met les personnes, on donne le dossier à ce groupe.
+              C'est plus long d'une commande, et cela reste juste quand l'équipe change.
+            tableaux:
+              - titre: "Les mêmes lettres, deux sens selon la cible"
+                entetes: ["Droit", "Sur un fichier", "Sur un dossier", "Ce qui surprend"]
+                lignes:
+                  - ["r (4)", "lire le contenu", "lister les noms", "lister n'est pas accéder"]
+                  - ["w (2)", "modifier le contenu", "créer et supprimer des entrées", "on efface un fichier sans droit sur lui"]
+                  - ["x (1)", "exécuter le programme", "entrer dans le dossier", "sans x, le contenu est inatteignable"]
+                  - ["r-x (5)", "lire et exécuter", "lister et entrer : le cas normal", "le dossier consultable type"]
+                  - ["rwx (7)", "tout", "tout, y compris effacer le travail des autres", "à réserver au propriétaire"]
+          - titre: "À la main : diagnostiquer un accès refusé"
+            texte: >-
+              Un accès refusé a trois causes possibles, et elles se testent dans l'ordre. La
+              première est le fichier lui-même. La deuxième est le chemin pour y arriver : il
+              suffit qu'un seul dossier de la chaîne manque du droit d'entrée pour que tout soit
+              inatteignable, même si le fichier est ouvert à tous. La troisième est
+              l'appartenance aux groupes, et elle réserve une surprise : ajouter quelqu'un à un
+              groupe ne change rien à ses sessions déjà ouvertes.
+
+              Cette dernière cause fait perdre des heures. La personne est bien dans le groupe, la
+              commande qui l'affiche le confirme, et pourtant l'accès reste refusé. C'est que les
+              groupes sont attachés à la session au moment de l'ouverture. Il faut se reconnecter.
+            code:
+              - langage: bash
+                titre: "Trois causes, trois vérifications, dans cet ordre"
+                source: |
+                  # 1. Le fichier : propriétaire, groupe, permissions
+                  ls -l /var/donnees/export.csv
+
+                  # 2. Le chemin entier : un seul dossier sans droit d'entrée bloque tout
+                  namei -l /var/donnees/export.csv
+
+                  # 3. Les groupes, tels que la session les connaît
+                  id
+                  id autre_utilisateur
+
+                  # Le partage juste : un groupe, pas une ouverture à tous
+                  sudo groupadd comptabilite
+                  sudo usermod -aG comptabilite awa
+                  sudo chgrp -R comptabilite /var/donnees
+                  # Les dossiers ont besoin du droit d entree, les fichiers non : deux
+                  # commandes, parce qu une seule recursion rendrait les donnees executables.
+                  sudo find /var/donnees -type d -exec chmod 2770 {} +
+                  sudo find /var/donnees -type f -exec chmod 660 {} +
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le recours aux droits complets pour tous. Il règle tous les
+              symptômes et ouvre tout à tout le monde, y compris aux comptes de service exposés sur
+              le réseau. Un dossier dans cet état est un incident qui attend son audit.
+
+              Le deuxième est la récursion appliquée sans discernement. Donner le droit d'exécution
+              récursivement à un arbre entier rend exécutables tous les fichiers de données qu'il
+              contient. Les dossiers ont besoin du droit d'entrée, les fichiers ordinaires n'ont pas
+              besoin du droit d'exécution, et une seule commande ne peut pas traiter les deux cas
+              correctement.
+
+              Le troisième est le groupe ajouté sans reconnexion. L'appartenance est figée à
+              l'ouverture de session : tant que la personne ne s'est pas reconnectée, elle n'a pas
+              les droits qu'on vient de lui donner, et la commande qui liste ses groupes peut
+              pourtant les afficher.
+
+              Le quatrième touche aux droits élevés. Les accorder sans restriction revient à
+              donner le mot de passe administrateur, en gardant seulement une trace de qui l'a
+              utilisé. Un droit élevé se donne sur une commande précise, jamais sur toutes.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez l'audit des droits d'un dossier partagé, réel ou fourni en atelier. Pour chaque
+              anomalie relevée, écrivez trois choses : ce que l'état actuel permet à qui, ce que vous
+              proposez, et ce que votre correction empêche désormais.
+
+              Terminez par la question qui fait la différence en entretien comme en poste : parmi les
+              comptes de cette machine, lesquels n'avaient aucune raison d'accéder à ce dossier, et y
+              accédaient quand même ?
+        quiz:
+          - question: "Un fichier est en lecture seule, mais un utilisateur parvient à le supprimer. Pourquoi ?"
+            options:
+              - "Supprimer dépend du droit d'écriture sur le dossier, pas sur le fichier"
+              - "La lecture seule ne s'applique qu'au propriétaire"
+              - "Le fichier était ouvert par un autre processus"
+              - "Le système de fichiers ignore les permissions à la suppression"
+            bonnes: [1]
+            explication: >-
+              Effacer une entrée, c'est modifier le dossier. C'est pourquoi un dossier partagé en
+              écriture permet à chacun d'effacer le travail des autres, sauf à poser le bit collant.
+          - question: "Que signifie 750 sur un dossier ?"
+            options:
+              - "Le propriétaire fait tout, le groupe liste et entre, les autres n'ont rien"
+              - "Tout le monde peut lire, seul le propriétaire peut écrire"
+              - "Le propriétaire et le groupe ont les mêmes droits"
+              - "Le dossier est exécutable par tous"
+            bonnes: [1]
+            explication: >-
+              7 vaut 4+2+1, 5 vaut 4+1, 0 ne vaut rien. Sur un dossier, 5 signifie lister et entrer :
+              c'est le réglage normal d'un dossier consultable.
+          - question: "Vous ajoutez un utilisateur à un groupe, et l'accès reste refusé. Pourquoi ?"
+            options:
+              - "L'appartenance est figée à l'ouverture de session : il doit se reconnecter"
+              - "La modification doit être validée par l'administrateur"
+              - "Le groupe doit être recréé"
+              - "Il faut redémarrer la machine"
+            bonnes: [1]
+            explication: >-
+              Les groupes sont attachés à la session. Tant qu'elle n'est pas rouverte, les anciens
+              droits s'appliquent, même si la configuration affiche déjà le nouveau groupe.
+          - question: "Un fichier est accessible à tous, mais personne n'y accède. Que vérifiez-vous ?"
+            options:
+              - "La taille du fichier"
+              - "Le propriétaire du fichier"
+              - "L'espace disque restant"
+              - "Le droit d'entrée sur chaque dossier du chemin qui y mène"
+            bonnes: [4]
+            explication: >-
+              Il suffit qu'un seul dossier du chemin manque du droit d'entrée pour rendre le fichier
+              inatteignable. `namei -l` montre la chaîne entière d'un coup.
+          - question: "Pourquoi éviter d'accorder les droits élevés sans restriction ?"
+            options:
+              - "Cela ralentit l'exécution des commandes"
+              - "Cela empêche l'utilisateur de lire ses propres fichiers"
+              - "Cela désactive la journalisation"
+              - "C'est donner le mot de passe administrateur en gardant seulement une trace"
+            bonnes: [4]
+            explication: >-
+              Un droit élevé se donne sur une commande précise, avec ses arguments si possible. Une
+              autorisation totale ne protège de rien, elle documente.
+      - num: "04"
+        title: "Paquets, services et démarrage : systemd en pratique"
+        contenu: >-
+          Installer et mettre à jour par le gestionnaire de paquets, écrire une unité de service,
+          distinguer l'ordre de la dépendance, et comprendre pourquoi une relance automatique peut
+          masquer une panne au lieu de la réparer.
+        livrable: "Une unité de service écrite, démarrée au bon moment, avec sa justification de dépendances."
+        mise_en_situation: >-
+          Votre application démarre avant la base de données et échoue une fois sur deux au
+          redémarrage. En cinq lignes, dites quelles directives vous ajoutez et pourquoi l'une
+          d'elles ne suffit pas seule.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous installez un logiciel sans aller chercher une archive
+              sur un site, vous écrivez l'unité qui fait tourner votre application comme un service
+              du système, et vous savez lui dire d'attendre ce dont elle dépend.
+
+              Vous savez aussi reconnaître la configuration qui transforme une panne visible en
+              panne silencieuse : un service qui redémarre en boucle paraît vivant sur un tableau de
+              bord, et ne rend aucun service.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une application métier est installée par copie d'une archive, et lancée à la main dans
+              une session de terminal. Elle tourne bien. Un soir, la personne qui l'avait lancée
+              ferme son terminal depuis chez elle : l'application s'arrête avec la session.
+
+              L'équipe apprend, et décide de la lancer en tâche de fond. Deux mois plus tard, le
+              serveur redémarre pour une mise à jour de sécurité. L'application ne revient pas :
+              rien n'était prévu pour la relancer au démarrage. Personne ne s'en aperçoit avant
+              l'ouverture des bureaux, trois heures plus tard.
+
+              Un service déclaré au système aurait survécu aux deux. Ce n'est pas une question
+              d'outil moderne : c'est la différence entre un programme lancé par une personne et un
+              programme confié à la machine.
+            figures:
+              - nom: linux-demarrage-systemd.svg
+                legende: >-
+                  Votre service est le dernier maillon : savoir où il s'accroche explique pourquoi
+                  il démarre trop tôt, ou pas du tout
+          - titre: "La notion : le gestionnaire de paquets, puis les unités"
+            texte: >-
+              Un logiciel s'installe par le gestionnaire de paquets de la distribution, et pas
+              autrement. La raison est pratique : le gestionnaire connaît les dépendances, sait
+              désinstaller, sait mettre à jour, et surtout il vous dira un jour quelle version est
+              installée et d'où elle vient. Une archive décompressée à la main ne sait rien faire de
+              tout cela, et personne ne se souviendra dans deux ans de l'endroit d'où elle venait.
+
+              Un service, lui, se déclare dans une unité : un fichier texte qui dit comment lancer
+              le programme, sous quelle identité, et à quelles conditions. Trois parties le
+              composent. La première décrit le service et ses relations aux autres. La deuxième dit
+              comment l'exécuter. La troisième dit à quel moment du démarrage il doit être activé.
+
+              Deux directives se confondent, et la confusion coûte cher. L'ordre dit « ne me lance
+              pas avant celui-là », mais ne promet rien sur sa réussite : si la base de données
+              échoue, votre application démarre quand même, et échoue à son tour pour une raison qui
+              n'est pas la vraie. La dépendance, elle, dit « si celui-là n'est pas là, ne me lance
+              pas du tout ». La plupart des cas réels demandent les deux.
+
+              Il existe un troisième piège, plus subtil encore. Qu'un service soit déclaré démarré
+              ne veut pas dire qu'il est prêt à répondre. Un serveur de base de données annonce son
+              démarrage bien avant d'accepter la première connexion. L'ordre et la dépendance ne
+              règlent donc pas tout : l'application doit savoir réessayer.
+            tableaux:
+              - titre: "Les directives qui comptent, et ce qu'elles promettent vraiment"
+                entetes: ["Directive", "Ce qu'elle dit", "Ce qu'elle ne dit pas"]
+                lignes:
+                  - ["After=", "démarre après l'autre", "rien sur sa réussite : vous démarrez même s'il a échoué"]
+                  - ["Requires=", "si l'autre échoue, n'existe pas", "rien sur l'ordre : il faut aussi After"]
+                  - ["Wants=", "démarre-le si possible", "votre service vit sans lui"]
+                  - ["Restart=always", "relance à chaque arrêt", "rien sur la cause : une erreur de configuration boucle"]
+                  - ["Type=notify", "le service dira lui-même qu'il est prêt", "n'est utilisable que si le programme le sait"]
+          - titre: "À la main : écrire une unité et la mettre en défaut"
+            texte: >-
+              Écrivez l'unité d'un petit programme, démarrez-la, arrêtez-la, activez-la au
+              démarrage. Puis faites délibérément les trois erreurs, et observez ce que le système
+              en dit : oubliez l'ordre et regardez l'application échouer au redémarrage ; mettez une
+              relance systématique sur un programme dont la configuration est fausse, et regardez le
+              journal se remplir ; oubliez l'identité d'exécution, et constatez que le service tourne
+              avec tous les droits.
+
+              C'est en provoquant ces trois situations une fois que l'on cesse de les écrire par
+              distraction.
+            code:
+              - langage: bash
+                titre: "Une unité minimale mais juste, puis les commandes qui comptent"
+                source: |
+                  # /etc/systemd/system/facturation.service
+                  #
+                  # [Unit]
+                  # Description=Service de facturation
+                  # After=network-online.target postgresql.service
+                  # Requires=postgresql.service
+                  #
+                  # [Service]
+                  # Type=simple
+                  # User=facturation
+                  # WorkingDirectory=/opt/facturation
+                  # ExecStart=/opt/facturation/bin/serveur --port 8080
+                  # Restart=on-failure
+                  # RestartSec=5s
+                  # StartLimitBurst=3
+                  #
+                  # [Install]
+                  # WantedBy=multi-user.target
+
+                  sudo systemctl daemon-reload
+                  sudo systemctl enable --now facturation
+
+                  systemctl status facturation
+                  journalctl -u facturation -n 50 --no-pager
+                  systemctl list-dependencies facturation
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est la relance systématique posée par réflexe. Sur un service dont la
+              configuration est erronée, elle produit une boucle : le service meurt, repart, meurt.
+              Le tableau de bord le voit vivant une seconde sur deux, le journal grossit, et la
+              panne reste. Une relance limitée en nombre d'essais finit par laisser le service en
+              échec, ce qui est précisément le but : un échec visible vaut mieux qu'une agitation.
+
+              Le deuxième est l'ordre sans la dépendance. Il laisse votre service démarrer après une
+              base absente, et l'erreur qu'il affiche parle de connexion refusée, pas de base
+              manquante. Le diagnostic part dans la mauvaise direction.
+
+              Le troisième est l'unité modifiée sans rechargement. Le système garde en mémoire la
+              version lue au démarrage, et il faut lui demander explicitement de relire les
+              fichiers. Sans cela, on modifie et on teste l'ancienne version, parfois longtemps.
+
+              Le quatrième est le service qui tourne avec tous les droits parce que l'identité
+              d'exécution n'a pas été précisée. C'est le réglage par défaut, et il est le plus
+              dangereux de tous : une faille dans l'application devient une faille sur la machine
+              entière.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez une unité de service pour un programme de votre choix, accompagnée d'une demi-page
+              de justification. Chaque directive que vous avez écrite doit y avoir sa raison, et
+              surtout : dites ce qui se passerait si vous l'enleviez.
+
+              Ajoutez le résultat d'un essai réel de redémarrage de la machine, ou de simulation de
+              panne de la dépendance. Une unité qu'on n'a pas vue survivre à un redémarrage est une
+              hypothèse, pas un livrable.
+        quiz:
+          - question: "Quelle est la différence entre After= et Requires= ?"
+            options:
+              - "Les deux sont équivalents, Requires est plus récent"
+              - "After vérifie que l'autre a réussi, Requires non"
+              - "After donne l'ordre, Requires donne la dépendance : il faut souvent les deux"
+              - "Requires concerne les cibles, After les services"
+            bonnes: [3]
+            explication: >-
+              After sans Requires démarre votre service même si la dépendance a échoué, et l'erreur
+              affichée parle alors de connexion refusée plutôt que de base absente.
+          - question: "Un service redémarre en boucle toutes les deux secondes. Quelle est la cause la plus probable ?"
+            options:
+              - "Une saturation mémoire"
+              - "Un conflit de ports entre deux instances"
+              - "Un disque défaillant"
+              - "Une relance systématique sur un service qui échoue au démarrage, par exemple à cause de sa configuration"
+            bonnes: [4]
+            explication: >-
+              La relance illimitée transforme une panne visible en agitation permanente. Limiter le
+              nombre d'essais laisse le service en échec, ce qui est le comportement souhaitable.
+          - question: "Vous modifiez une unité et le changement n'a aucun effet. Pourquoi ?"
+            options:
+              - "L'unité doit être recréée depuis zéro"
+              - "Seul l'administrateur peut modifier une unité"
+              - "Le système garde en mémoire la version lue précédemment : il faut lui demander de relire"
+              - "Le fichier doit être placé ailleurs"
+            bonnes: [3]
+            explication: >-
+              Sans rechargement explicite, on teste l'ancienne version. C'est une source classique
+              d'heures perdues sur une modification pourtant correcte.
+          - question: "Pourquoi installer par le gestionnaire de paquets plutôt que par une archive ?"
+            options:
+              - "Il installe plus rapidement"
+              - "Les archives ne fonctionnent pas sous Linux"
+              - "Il compresse mieux les fichiers"
+              - "Il connaît les dépendances, sait désinstaller, mettre à jour, et dire quelle version est en place"
+            bonnes: [4]
+            explication: >-
+              La question qui compte arrive deux ans plus tard : quelle version tourne, et d'où
+              vient-elle ? Une archive décompressée à la main ne répond pas.
+          - question: "Un service déclaré démarré refuse les connexions. Qu'est-ce que cela montre ?"
+            options:
+              - "Démarré ne veut pas dire prêt : l'application doit savoir réessayer"
+              - "Que le service a échoué sans le signaler"
+              - "Que le port est filtré par le pare-feu"
+              - "Que l'unité est mal écrite"
+            bonnes: [1]
+            explication: >-
+              Beaucoup de serveurs annoncent leur démarrage avant d'accepter la première connexion.
+              Les directives d'ordre ne suffisent pas ; la reprise sur erreur appartient au client.
+      - num: "05"
+        title: "Journaux, disques et mémoire : les quatre commandes du diagnostic"
+        contenu: >-
+          L'ordre dans lequel on interroge une machine qui va mal, les trois causes d'un disque
+          plein dont une seule est visible, la mémoire qui paraît saturée sans l'être, et le
+          journal qui contenait la réponse depuis le début.
+        livrable: "Le compte rendu d'un diagnostic, avec la commande qui a tranché et ce qu'elle a éliminé."
+        mise_en_situation: >-
+          Une machine est lente, et la supervision n'alerte sur rien. En cinq lignes, donnez les
+          quatre commandes que vous lancez, dans l'ordre, et ce que chacune permettrait d'exclure.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous avez une méthode plutôt qu'un réflexe. Devant une
+              machine qui va mal, vous posez quatre questions dans un ordre fixe, et chaque réponse
+              élimine une famille de causes.
+
+              Vous savez aussi lire deux chiffres qui trompent presque tout le monde : une mémoire
+              qui paraît pleine alors qu'elle est disponible, et un disque qui paraît avoir de la
+              place alors qu'on ne peut plus y créer un seul fichier.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un site de commerce ralentit, puis renvoie des erreurs. L'équipe soupçonne la base de
+              données, l'examine pendant deux heures, ajoute de la mémoire, redémarre. Rien ne
+              change. Quelqu'un finit par regarder l'espace disque : il reste dix-huit gigaoctets
+              libres. La piste est écartée.
+
+              Trois heures plus tard, un stagiaire lance la commande qui compte les inodes. Il n'en
+              reste aucun. Le cache applicatif avait créé onze millions de fichiers minuscules : de
+              la place, il y en avait ; des emplacements pour inscrire un nouveau nom de fichier,
+              plus un seul.
+
+              La commande qui donnait la réponse prend deux secondes. Elle n'est pas dans les
+              réflexes, parce que le chiffre qu'elle montre n'apparaît jamais sur les tableaux de
+              bord.
+            figures:
+              - nom: linux-quatre-commandes.svg
+                legende: >-
+                  Quatre questions dans un ordre fixe : chacune élimine une famille de causes, et
+                  les sauter fait perdre des heures
+          - titre: "La notion : quatre questions, dans cet ordre"
+            texte: >-
+              La première question est l'espace disque, et elle vient en premier parce qu'un disque
+              plein se présente comme une panne applicative. La base refuse d'écrire, le service web
+              renvoie des erreurs, le journal ne s'écrit plus : rien de tout cela ne dit « disque
+              plein », et pourtant c'est la cause la plus fréquente des pannes que personne
+              n'explique.
+
+              La deuxième est la mémoire, et elle demande de savoir lire. Linux emploie la mémoire
+              libre comme cache de disque : une machine en bonne santé affiche donc presque toute sa
+              mémoire utilisée. Ce chiffre ne veut rien dire. Celui qui compte est la mémoire
+              disponible, qui tient compte de ce que le cache rendra immédiatement si un programme
+              en a besoin. Des équipes achètent de la mémoire pour un problème qui n'existe pas,
+              parce qu'elles ont lu la mauvaise colonne.
+
+              La troisième est la consommation, et elle distingue deux mondes : un processus qui
+              calcule, et un processus qui attend. Le premier se voit au temps processeur, le second
+              au temps d'attente du disque. Ce sont deux pannes différentes, et deux corrections
+              différentes.
+
+              La quatrième est le journal, et c'est celle qu'on oublie. Dans la majorité des
+              incidents, la cause y est écrite en clair, horodatée, quelques minutes avant les
+              premiers symptômes. Le filtrer par niveau d'erreur et par fenêtre de temps prend
+              quelques secondes et remplace souvent tout le reste.
+            tableaux:
+              - titre: "Quatre visages d'un disque plein, et la commande qui tranche"
+                entetes: ["Ce que vous voyez", "Cause possible", "Commande qui tranche", "Correction"]
+                lignes:
+                  - ["Plus de place, des fichiers volumineux", "des données ou des journaux", "du -sh /* | sort -h", "rotation des journaux, archivage"]
+                  - ["Plus de place, rien de visible", "fichier supprimé encore ouvert", "lsof +L1", "redémarrer le service qui le tient"]
+                  - ["De la place, mais rien ne s'écrit", "plus d'inodes", "df -i", "supprimer les petits fichiers, revoir le cache"]
+                  - ["De la place sur /, plein ailleurs", "un montage distinct saturé", "df -h et lire la colonne du point de montage", "traiter le bon système de fichiers"]
+          - titre: "À la main : la séquence, sur une machine en bonne santé"
+            texte: >-
+              La séquence s'apprend quand tout va bien, parce qu'en situation de panne on n'apprend
+              plus, on applique. Lancez les quatre commandes sur une machine saine et notez les
+              valeurs : vous venez d'établir une référence, et c'est elle qui rendra une valeur
+              anormale visible le jour venu.
+
+              Provoquez ensuite les deux pièges. Créez un gros fichier, supprimez-le pendant qu'un
+              processus le garde ouvert, et constatez que la place ne revient pas. Puis créez
+              beaucoup de petits fichiers dans un système de fichiers de test et regardez le
+              compteur d'inodes descendre alors que l'espace reste disponible.
+
+              Ces deux manipulations prennent dix minutes et font gagner des heures une fois dans
+              une carrière, souvent un dimanche.
+            figures:
+              - nom: linux-ou-part-la-place.svg
+                legende: >-
+                  Un disque plein a trois causes, et la commande habituelle n'en montre qu'une
+            code:
+              - langage: bash
+                titre: "La séquence complète, et les deux chiffres que presque personne ne lit"
+                source: |
+                  # 1. La place, puis les emplacements de noms de fichiers
+                  df -h
+                  df -i
+
+                  # 2. La mémoire : seule la colonne « disponible » veut dire quelque chose
+                  free -h
+
+                  # 3. Qui consomme, et surtout : calcule-t-il ou attend-il ?
+                  top -b -n 1 | head -15
+                  vmstat 1 5
+
+                  # 4. Ce que le système a dit, pendant la bonne fenêtre de temps
+                  journalctl -p err --since "2 hours ago" --no-pager | tail -40
+
+                  # Le fichier supprimé qui retient la place
+                  sudo lsof +L1 | head
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de lire la mémoire utilisée au lieu de la mémoire disponible.
+              Une machine saine utilise presque toute sa mémoire, parce que ce qui ne sert pas est
+              employé comme cache. Acheter de la mémoire sur ce chiffre revient à acheter pour rien.
+
+              Le deuxième est de conclure qu'il reste de la place sans avoir regardé les inodes.
+              Les deux compteurs sont indépendants, et le second n'apparaît sur aucun tableau de
+              bord par défaut.
+
+              Le troisième est de regarder la racine en oubliant les autres points de montage. Sur
+              un serveur sérieux, les données et les journaux vivent sur des systèmes de fichiers
+              distincts, et la racine peut être vide pendant que le disque des journaux est plein.
+
+              Le quatrième est de lire le journal sans fenêtre de temps. Des milliers de lignes
+              défilent, on renonce, alors que filtrer sur les deux heures précédant l'incident et
+              sur le niveau d'erreur réduit souvent à une dizaine de lignes, dont une porte la
+              réponse.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le compte rendu d'un diagnostic, réel ou provoqué en atelier. Il tient en une
+              page et suit la séquence : pour chacune des quatre questions, la commande lancée, la
+              valeur obtenue, et ce que cette valeur permet d'exclure.
+
+              Terminez par la commande qui a tranché, et par la durée totale du diagnostic. Noter
+              cette durée a une vertu : la fois suivante, on sait ce qu'on cherche à réduire, et
+              c'est ainsi qu'une méthode remplace un réflexe.
+        quiz:
+          - question: "`df -h` montre 18 Go libres, mais rien ne peut être écrit. Que vérifiez-vous ?"
+            options:
+              - "La mémoire disponible"
+              - "Les droits du dossier"
+              - "La charge du processeur"
+              - "Le nombre d'inodes restants, avec df -i"
+            bonnes: [4]
+            explication: >-
+              Espace et inodes sont deux compteurs indépendants. Des millions de fichiers minuscules
+              épuisent le second en laissant le premier intact.
+          - question: "`free -h` montre presque toute la mémoire utilisée. Faut-il s'inquiéter ?"
+            options:
+              - "Oui, il faut ajouter de la mémoire"
+              - "Non : Linux emploie la mémoire libre comme cache. Seule la colonne « disponible » compte"
+              - "Oui, un programme fuit nécessairement"
+              - "Il faut vider le cache manuellement"
+            bonnes: [2]
+            explication: >-
+              Le cache est rendu immédiatement si un programme réclame de la mémoire. Une machine
+              saine affiche presque toute sa mémoire utilisée.
+          - question: "Dans quel ordre interrogez-vous une machine qui va mal ?"
+            options:
+              - "Journal, processeur, réseau, disque"
+              - "Disque, mémoire, consommation, journal"
+              - "Processeur d'abord, c'est le plus fréquent"
+              - "Peu importe, les quatre sont indépendantes"
+            bonnes: [2]
+            explication: >-
+              L'ordre élimine les causes les plus fréquentes et les moins coûteuses à vérifier en
+              premier. Un disque plein se présente comme une panne applicative.
+          - question: "Pourquoi un fichier supprimé ne libère-t-il pas toujours sa place ?"
+            options:
+              - "Le système de fichiers doit être défragmenté"
+              - "Il faut vider la corbeille"
+              - "Un processus le tient ouvert : la place revient quand il le relâche"
+              - "La suppression est différée d'une heure"
+            bonnes: [3]
+            explication: >-
+              Supprimer retire le nom, pas le contenu. `lsof +L1` liste ces fichiers, et le
+              redémarrage du service qui les tient libère la place.
+          - question: "La racine a de la place mais l'application n'écrit plus. Quelle piste ?"
+            options:
+              - "Un autre point de montage, celui des données ou des journaux, est saturé"
+              - "Le disque est en panne matérielle"
+              - "Le système de fichiers est en lecture seule par défaut"
+              - "La mémoire est insuffisante"
+            bonnes: [1]
+            explication: >-
+              Sur un serveur, données et journaux vivent souvent sur des systèmes de fichiers
+              distincts. Il faut lire la colonne du point de montage, pas la première ligne.
+  - title: "Bloc 2 — Linux II et réseau (séances 6 à 10)"
+    modules:
+      - num: "06"
+        title: "TCP/IP sans mystère : adresses, masques, routes et ports"
+        contenu: >-
+          Ce qu'un masque découpe, pourquoi deux machines du même commutateur ne se voient pas,
+          comment la table de routage décide, et ce qu'un port dit de ce qui écoute.
+        livrable: "Le plan d'adressage d'un réseau réel, avec la table de routage expliquée ligne à ligne."
+        mise_en_situation: >-
+          Deux machines sont branchées au même commutateur et ne se voient pas. Donnez en cinq
+          lignes les deux causes les plus probables et la commande qui les départage.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, devant deux machines qui ne communiquent pas, vous savez
+              dire si c'est une affaire d'adressage, de routage, ou de service absent. Ces trois
+              causes se confondent pour qui ne les a jamais séparées, et se distinguent en trois
+              commandes pour qui sait lesquelles.
+
+              Vous savez aussi lire une table de routage, qui n'est pas une liste mais une règle de
+              décision : la ligne la plus précise gagne, et la route par défaut n'est que la ligne
+              la moins précise de toutes.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Dans un atelier, deux machines sont branchées au même commutateur. L'une est en
+              192.168.1.10 avec un masque /24, l'autre en 192.168.1.200 avec un masque /25. Elles ne
+              se voient pas, et dans un seul sens.
+
+              Le câble est bon, le commutateur fonctionne, les deux machines ont une adresse. Un
+              formateur passe une heure à changer de câbles et de ports. Puis quelqu'un compare les
+              masques. En /25, la seconde machine appartient au réseau 192.168.1.128, qui ne
+              contient pas la première : elle la croit distante et cherche une passerelle. La
+              première, en /24, voit au contraire la seconde comme locale et lui parle
+              directement. Ses paquets arrivent, les réponses ne reviennent pas.
+
+              Une communication a besoin que les deux extrémités soient d'accord sur ce qui est
+              local. Un masque différent, et elles ne le sont pas.
+            figures:
+              - nom: linux-adresse-et-masque.svg
+                legende: >-
+                  Le masque dit où s'arrête le réseau : deux machines se parlent directement si, et
+                  seulement si, leur partie réseau est identique
+          - titre: "La notion : l'adresse dit où, le masque dit jusqu'où"
+            texte: >-
+              Une adresse ne suffit jamais. Elle est toujours accompagnée d'un masque, et c'est le
+              masque qui décide de tout : il indique combien de bits, en partant de la gauche,
+              désignent le réseau. Ce qui reste désigne la machine dans ce réseau.
+
+              De là découle la seule règle à retenir. Pour joindre une adresse, la machine compare
+              la partie réseau de sa propre adresse à celle de la destination. Si elles sont
+              identiques, elle émet directement sur le réseau local. Si elles diffèrent, elle confie
+              le paquet à sa passerelle. S'il n'y a pas de passerelle, le paquet ne part pas, et le
+              message d'erreur parle de réseau inaccessible.
+
+              La table de routage applique cette comparaison à l'échelle de toutes les destinations
+              possibles. Ce n'est pas une liste que l'on parcourt dans l'ordre, c'est un choix par
+              précision : la route dont le masque est le plus long, donc la plus spécifique,
+              l'emporte. La route par défaut est simplement celle dont le masque est nul : elle
+              correspond à tout, et ne gagne donc que si aucune autre ne correspond.
+
+              Les ports, enfin, répondent à une autre question. L'adresse désigne la machine, le
+              port désigne le programme qui écoute sur cette machine. Un port fermé n'est pas une
+              machine injoignable, et c'est une distinction qui change le diagnostic du tout au
+              tout : si la machine répond et que le port refuse, le réseau fonctionne et c'est le
+              service qui manque.
+            tableaux:
+              - titre: "Quatre symptômes, leur cause, et la commande qui les départage"
+                entetes: ["Ce que vous observez", "Cause probable", "Commande", "Ce que cela prouve"]
+                lignes:
+                  - ["Réseau inaccessible, immédiat", "pas de route vers cette destination", "ip route get ADRESSE", "la machine ne sait pas par où sortir"]
+                  - ["Aucune réponse, longue attente", "le paquet part et se perd, ou un filtre le jette", "ping, puis traceroute", "où le chemin s'arrête"]
+                  - ["Connexion refusée, immédiat", "la machine répond, rien n'écoute sur ce port", "nc -vz HÔTE PORT", "le réseau va bien, le service manque"]
+                  - ["Ça marche d'un côté seulement", "masques différents aux deux bouts", "ip -br addr sur les deux", "les deux ne s'accordent pas sur le local"]
+          - titre: "À la main : lire sa propre machine, puis se mettre en défaut"
+            texte: >-
+              Commencez par décrire votre propre machine sans rien changer : ses interfaces, ses
+              adresses avec leur masque, sa table de routage, et la liste de ce qui écoute. Écrivez
+              ensuite, pour trois destinations différentes, par quelle interface et quelle
+              passerelle le paquet partira, puis vérifiez votre prédiction avec la commande qui
+              interroge la table.
+
+              Prédire avant de vérifier n'est pas un exercice de style : c'est la seule façon de
+              savoir si l'on a compris la règle ou si l'on lit simplement une sortie de commande.
+
+              Provoquez ensuite la panne de l'atelier. Donnez à une machine une adresse au-delà de
+              192.168.1.127 avec un masque /25, laissez l'autre en /24, et constatez ce qui cesse
+              de fonctionner, dans quel sens, et avec quel message. Le choix de l'adresse est le
+              cœur de l'exercice : en deçà de .128, les deux machines restent dans le même réseau
+              des deux côtés, et il ne se passe rien.
+            code:
+              - langage: bash
+                titre: "Décrire sa machine, puis prédire et vérifier le chemin d'un paquet"
+                source: |
+                  # Les interfaces et leurs adresses, en une ligne chacune
+                  ip -br addr
+
+                  # La table de routage : la ligne la plus précise gagne
+                  ip route
+
+                  # La réponse directe : par où partira ce paquet, et via quelle passerelle ?
+                  ip route get 8.8.8.8
+                  ip route get 192.168.1.200
+
+                  # Ce qui écoute sur la machine, et sur quelle adresse
+                  ss -tulpn
+
+                  # Le port répond-il ? Refus immédiat ou attente : les deux ne disent pas la même chose
+                  nc -vz 192.168.1.200 5432
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le masque différent aux deux extrémités. La panne est asymétrique,
+              ce qui déroute : une machine joint l'autre, et pas l'inverse. Comparer les masques
+              avant les câbles économise des heures.
+
+              Le deuxième est de confondre « la machine ne répond pas » et « le port est fermé ».
+              Un refus immédiat prouve que le réseau fonctionne de bout en bout et que la machine a
+              répondu : le problème est le service. Une attente qui expire désigne un filtre ou un
+              chemin coupé. Le délai est le diagnostic.
+
+              Le troisième est le service qui n'écoute que sur l'adresse locale. Il fonctionne
+              parfaitement depuis la machine elle-même, et reste invisible du réseau. La liste de ce
+              qui écoute le montre dans sa première colonne, et c'est une cause très fréquente de
+              « ça marche chez moi ».
+
+              Le quatrième est de croire qu'une absence de réponse à un ping prouve qu'une machine
+              est éteinte. Beaucoup d'équipements et de pare-feux ignorent ces paquets par
+              configuration, tout en servant normalement leurs services.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le plan d'adressage d'un réseau réel, celui de l'atelier ou de votre travail.
+              Il contient les interfaces, les adresses et leurs masques, les passerelles, et la
+              table de routage expliquée ligne à ligne : pour chaque ligne, quelles destinations
+              elle attrape, et pourquoi elle l'emporte ou non sur les autres.
+
+              Ajoutez la liste de ce qui écoute, en séparant ce qui est joignable depuis le réseau
+              de ce qui ne l'est que localement. Cette séparation est le premier audit de sécurité
+              qu'on puisse faire sur une machine, et il ne coûte qu'une commande.
+        quiz:
+          - question: "Deux machines au même commutateur, l'une en /24 et l'autre en /25, ne se voient pas. Pourquoi ?"
+            options:
+              - "Elles ne s'accordent pas sur ce qui est local : l'une route, l'autre émet directement"
+              - "Un /25 est incompatible avec un commutateur"
+              - "Les adresses se recouvrent"
+              - "Le câble ne supporte pas deux masques"
+            bonnes: [1]
+            explication: >-
+              La communication exige que les deux extrémités s'accordent sur la frontière du réseau
+              local. La panne est asymétrique, ce qui rend le symptôme déroutant.
+          - question: "Une connexion est refusée immédiatement. Qu'est-ce que cela prouve ?"
+            options:
+              - "Que la machine est éteinte"
+              - "Qu'un pare-feu jette les paquets"
+              - "Que le nom ne se résout pas"
+              - "Que le réseau fonctionne et que rien n'écoute sur ce port"
+            bonnes: [4]
+            explication: >-
+              Le refus est une réponse : elle a traversé le réseau. Un filtre qui jette produit au
+              contraire une attente qui expire. Le délai est le diagnostic.
+          - question: "Comment la table de routage choisit-elle une ligne ?"
+            options:
+              - "La première ligne du fichier"
+              - "La route la plus spécifique, c'est-à-dire au masque le plus long, l'emporte"
+              - "La dernière route ajoutée"
+              - "La route par défaut, puis les autres"
+            bonnes: [2]
+            explication: >-
+              La route par défaut n'est que la moins spécifique de toutes : elle correspond à tout,
+              donc elle ne gagne que si aucune autre ne correspond.
+          - question: "Un service fonctionne en local mais reste invisible du réseau. Que vérifiez-vous ?"
+            options:
+              - "L'adresse d'écoute : il n'écoute probablement que sur l'adresse locale"
+              - "La mémoire disponible"
+              - "Les droits du fichier de configuration"
+              - "La version du noyau"
+            bonnes: [1]
+            explication: >-
+              La première colonne de la liste des sockets en écoute le montre. C'est une cause très
+              fréquente de « ça marche chez moi ».
+          - question: "Un ping reste sans réponse. La machine est-elle éteinte ?"
+            options:
+              - "Pas nécessairement : beaucoup d'équipements ignorent ces paquets par configuration"
+              - "Oui, c'est la preuve qu'elle ne répond plus"
+              - "Oui, sauf si le câble est débranché"
+              - "Non, le ping est toujours bloqué par défaut"
+            bonnes: [1]
+            explication: >-
+              Tester le port du service renseigne mieux que tester la machine : c'est le service qui
+              vous intéresse, pas la politesse de l'équipement.
+      - num: "07"
+        title: "DNS et HTTP : suivre une requête de bout en bout"
+        contenu: >-
+          La résolution de noms et son cache qui trompe, les sept étapes d'une requête web, les
+          codes de réponse qui désignent le fautif, et le certificat qui n'expire jamais au bon
+          moment.
+        livrable: "Le compte rendu d'une panne web, situant la rupture sur l'une des sept étapes."
+        mise_en_situation: >-
+          Un site est inaccessible pour une partie des utilisateurs seulement. En cinq lignes,
+          dites quelle étape vous soupçonnez et la commande qui le confirmerait.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, devant un site qui ne répond pas, vous ne dites plus
+              « Internet est cassé ». Vous situez la rupture sur l'une des sept étapes d'une requête,
+              et chaque étape a sa commande et son message d'erreur caractéristique.
+
+              Vous savez aussi lire un code de réponse comme une accusation : il désigne qui est en
+              faute, le client ou le serveur, et cette seule information oriente le diagnostic du
+              bon côté dès la première minute.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une entreprise change d'hébergeur un vendredi soir. Le site bascule, et le lundi
+              matin la moitié des salariés y accède normalement, l'autre moitié voit l'ancien site.
+              Le service informatique vérifie le nouveau serveur : il fonctionne. Il vérifie le
+              nouvel enregistrement de nom : il est correct.
+
+              L'explication est la durée de vie de l'enregistrement, qui avait été laissée à
+              vingt-quatre heures. Chaque résolveur garde l'ancienne réponse jusqu'à expiration, et
+              la bascule se fait donc poste par poste, sur une journée entière.
+
+              La bonne pratique tenait en une ligne : abaisser cette durée à cinq minutes quelques
+              jours avant la migration, puis la remonter après. Personne n'y avait pensé, parce que
+              personne ne savait que ce réglage existait.
+            figures:
+              - nom: linux-trajet-d-une-requete.svg
+                legende: >-
+                  Sept étapes entre l'adresse tapée et la page affichée : savoir laquelle a échoué,
+                  c'est savoir quelle commande lancer
+          - titre: "La notion : sept étapes, sept erreurs différentes"
+            texte: >-
+              Tout commence par la résolution du nom. Le nom n'est pas une adresse : il faut le
+              traduire, et cette traduction est mise en cache à plusieurs niveaux, par le
+              navigateur, par le système, par le résolveur du fournisseur d'accès. Un changement de
+              serveur se propage donc lentement, et la durée de vie déclarée sur l'enregistrement
+              fixe la lenteur. C'est la source de la moitié des pannes qui ne touchent qu'une partie
+              des utilisateurs.
+
+              Vient ensuite le choix de la route, puis la connexion, qui demande trois paquets avant
+              d'échanger la moindre donnée. Si le port n'écoute pas, le refus est immédiat ; si un
+              filtre jette les paquets, l'attente expire. Les deux cas ne se ressemblent pas.
+
+              La poignée de main chiffrée suit, et c'est là que les certificats se rappellent à
+              vous. Un certificat expiré rend le site inaccessible pour tout le monde en même temps,
+              avec un message que les utilisateurs rapportent mal. Un certificat dont la chaîne est
+              incomplète réussit sur certains clients et échoue sur d'autres, ce qui est bien plus
+              déroutant.
+
+              La requête part enfin, et la réponse revient avec un code. Les codes commençant par 4
+              accusent la requête : la ressource n'existe pas, l'authentification manque, la demande
+              est mal formée. Ceux commençant par 5 accusent le serveur : il a échoué, ou la
+              passerelle n'a pas obtenu de réponse de ce qui est derrière. Cette distinction oriente
+              le diagnostic du bon côté, et c'est pour cela qu'elle est la première chose à lire.
+            tableaux:
+              - titre: "Les codes qu'on rencontre, et ce qu'ils accusent"
+                entetes: ["Code", "Qui est en faute", "Cause la plus fréquente", "Où regarder"]
+                lignes:
+                  - ["301 ou 302", "personne", "redirection, parfois en boucle", "la chaîne de redirections, en suivant les sauts"]
+                  - ["401 ou 403", "le client", "authentification absente, ou droits insuffisants", "le jeton, puis les droits côté serveur"]
+                  - ["404", "le client", "mauvaise adresse, ou route non déclarée", "la configuration du serveur web"]
+                  - ["500", "le serveur", "l'application a échoué", "le journal applicatif, pas le serveur web"]
+                  - ["502 ou 504", "le serveur", "la passerelle n'obtient rien de ce qui est derrière", "le service applicatif, et son délai"]
+          - titre: "À la main : suivre une requête étape par étape"
+            texte: >-
+              Prenez une adresse, et parcourez les sept étapes dans l'ordre, chacune avec sa
+              commande. Vous verrez que la résolution, la connexion, le chiffrement et la réponse
+              sont quatre choses séparées, qu'on peut tester indépendamment, alors qu'un navigateur
+              les présente comme un seul événement qui réussit ou échoue.
+
+              Cette séparation est tout l'intérêt de la séance. Un utilisateur dit que le site ne
+              marche pas ; vous, vous dites que la résolution donne la bonne adresse, que le port
+              répond, que le certificat est valide, et que le serveur renvoie 502, ce qui désigne un
+              service applicatif en panne derrière une passerelle qui fonctionne.
+
+              Testez aussi le cache de résolution : interrogez d'abord votre résolveur habituel,
+              puis un résolveur public, et comparez. Deux réponses différentes pour le même nom
+              signalent une propagation en cours, et expliquent qu'une partie des utilisateurs
+              seulement soit touchée.
+            code:
+              - langage: bash
+                titre: "Les sept étapes, une par une, sans navigateur"
+                source: |
+                  # 1. La résolution : votre résolveur, puis un résolveur public
+                  dig +short exemple.fr
+                  dig +short @1.1.1.1 exemple.fr
+                  dig exemple.fr | grep -A1 "ANSWER SECTION"
+
+                  # 2 et 3. La route, puis le port
+                  ip route get 93.184.216.34
+                  nc -vz exemple.fr 443
+
+                  # 4. Le certificat : validité, chaîne, nom couvert
+                  echo | openssl s_client -connect exemple.fr:443 -servername exemple.fr |
+                    openssl x509 -noout -dates -subject -issuer
+
+                  # 5 et 6. La requête, la réponse, et le temps de chaque phase
+                  curl -s -o /dev/null -w "dns %{time_namelookup} tls %{time_appconnect} total %{time_total} code %{http_code}" https://exemple.fr
+                  curl -IL https://exemple.fr
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est la durée de vie laissée trop longue avant une migration. La
+              bascule s'étale alors sur toute cette durée, et les symptômes sont incompréhensibles :
+              certains voient le nouveau site, d'autres l'ancien, et cela change selon le poste et
+              l'heure. On abaisse cette durée quelques jours avant, et on la remonte après.
+
+              Le deuxième est le cache local qu'on oublie. Le navigateur a le sien, le système a le
+              sien, et ils peuvent contredire ce que la commande de résolution affiche. Un test
+              depuis un autre réseau, ou avec un résolveur public, tranche en quelques secondes.
+
+              Le troisième est le certificat valide dont la chaîne est incomplète. Il réussit dans
+              un navigateur, qui complète la chaîne de son côté, et échoue depuis un script ou un
+              autre service, qui ne la complète pas. Le symptôme est alors que le site marche mais
+              que l'application ne s'y connecte pas, et la cause est invisible depuis un navigateur.
+
+              Le quatrième est de confondre 502 et 504. Le premier dit que ce qui est derrière a
+              refusé la connexion, donc qu'il est probablement arrêté. Le second dit qu'il a accepté
+              mais n'a pas répondu à temps, donc qu'il est probablement très lent. Deux pannes, deux
+              corrections.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le compte rendu d'une panne web, réelle ou provoquée en atelier. Il suit les
+              sept étapes : pour chacune, ce que vous avez observé, et la conclusion. L'étape où la
+              chaîne se rompt est votre diagnostic.
+
+              Ajoutez le temps passé sur chaque phase, que la commande de mesure vous donne
+              directement. Un site lent sans erreur est un cas fréquent, et ces chiffres disent
+              aussitôt si la lenteur vient de la résolution, du chiffrement, ou de l'application.
+        quiz:
+          - question: "Après une migration, la moitié des utilisateurs voit l'ancien site. Pourquoi ?"
+            options:
+              - "Le nouveau serveur est mal configuré"
+              - "Le certificat n'est pas valide pour tous les clients"
+              - "Un pare-feu filtre une partie du trafic"
+              - "La durée de vie de l'enregistrement maintient l'ancienne réponse dans les caches"
+            bonnes: [4]
+            explication: >-
+              Chaque résolveur garde sa réponse jusqu'à expiration. On abaisse cette durée quelques
+              jours avant la migration, puis on la remonte.
+          - question: "Un serveur renvoie 502. Où cherchez-vous ?"
+            options:
+              - "Dans la configuration du serveur web, qui est en faute"
+              - "Dans le certificat, qui doit être expiré"
+              - "Dans la résolution du nom"
+              - "Du côté du service applicatif derrière la passerelle : il ne répond pas"
+            bonnes: [4]
+            explication: >-
+              La passerelle fonctionne, puisqu'elle a répondu. 502 dit que ce qui est derrière a
+              refusé la connexion ; 504 dirait qu'il a accepté sans répondre à temps.
+          - question: "Un site fonctionne dans le navigateur, mais une application n'arrive pas à s'y connecter en TLS. Quelle cause ?"
+            options:
+              - "Le certificat est expiré"
+              - "Une chaîne de certificats incomplète, que le navigateur complète et qu'un script ne complète pas"
+              - "Le port 443 est fermé"
+              - "Le nom ne se résout pas"
+            bonnes: [2]
+            explication: >-
+              C'est une panne invisible depuis un navigateur, et donc souvent longue à trouver. La
+              vérification de la chaîne depuis la ligne de commande la montre immédiatement.
+          - question: "Que distingue un refus de connexion immédiat d'une attente qui expire ?"
+            options:
+              - "Rien, les deux signifient que le service est arrêté"
+              - "Le refus prouve que la machine a répondu ; l'attente désigne un filtre ou un chemin coupé"
+              - "Le refus vient du client, l'attente du serveur"
+              - "L'attente indique toujours une surcharge"
+            bonnes: [2]
+            explication: >-
+              Le délai est le diagnostic. Cette distinction s'applique au réseau comme au web, et
+              elle s'obtient sans aucun outil spécialisé.
+          - question: "Un code 404 accuse qui ?"
+            options:
+              - "La requête : mauvaise adresse, ou route non déclarée côté serveur"
+              - "Le serveur, qui a échoué"
+              - "Le réseau, qui a perdu le paquet"
+              - "Le certificat, qui ne couvre pas le nom"
+            bonnes: [1]
+            explication: >-
+              Les codes en 4 accusent la requête, ceux en 5 accusent le serveur. Lire ce premier
+              chiffre oriente le diagnostic du bon côté dès la première minute.
+      - num: "08"
+        title: "Pare-feu, SSH et accès distant tenable"
+        contenu: >-
+          Le filtrage par défaut et les quatre règles qui suffisent, l'authentification par clé et
+          ce qui ne quitte jamais votre machine, le durcissement d'un accès distant, et les
+          sessions qui survivent à une coupure de réseau.
+        livrable: "Un accès distant durci, avec la liste des règles et ce que chacune empêche."
+        mise_en_situation: >-
+          Un serveur est exposé sur Internet avec un accès administrateur par mot de passe. En cinq
+          lignes, donnez les trois changements à faire en premier, et dans quel ordre.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous ouvrez un accès distant à une machine sans mot de
+              passe, et vous fermez tout le reste. Vous savez dire, règle par règle, ce que votre
+              filtrage autorise et ce qu'il empêche, ce qui est l'inverse de recopier une
+              configuration trouvée en ligne.
+
+              Vous savez aussi travailler à distance sans perdre votre travail quand le réseau
+              lâche, ce qui n'est pas un confort : c'est ce qui évite d'interrompre une migration
+              au milieu.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un serveur de test est mis en ligne pour une démonstration, avec un accès
+              administrateur par mot de passe et un mot de passe court, « le temps du projet ». Il
+              n'est pas déclaré à l'inventaire, donc personne ne le supervise.
+
+              Les journaux, relus trois mois plus tard, montrent des tentatives de connexion dès la
+              quarantième minute suivant la mise en ligne, puis plusieurs milliers par jour. Un
+              robot a fini par trouver le mot de passe. La machine servait à envoyer des courriels
+              indésirables, ce qui a fait inscrire l'adresse de l'entreprise sur des listes de
+              blocage, et c'est ce qui a permis de découvrir l'intrusion.
+
+              Rien d'ambitieux n'était nécessaire. Une clé au lieu d'un mot de passe, un filtrage
+              qui refuse par défaut, et la machine aurait tenu. La quarantième minute est le chiffre
+              à retenir : il n'y a pas de fenêtre de tranquillité pendant laquelle on remettrait le
+              durcissement à plus tard.
+            figures:
+              - nom: linux-filtrage-et-ports.svg
+                legende: >-
+                  Refuser par défaut, ouvrir ce qui sert, et accepter ce qui est déjà établi : la
+                  règle qu'on oublie est la troisième
+          - titre: "La notion : refuser par défaut, et prouver sans transmettre"
+            texte: >-
+              Un filtrage se construit dans un seul sens : on refuse tout, puis on ouvre ce qui
+              sert. L'inverse, autoriser tout puis fermer ce qui est dangereux, demande de connaître
+              la liste complète de ce qui est dangereux, et cette liste n'existe pas.
+
+              Quatre règles suffisent à l'immense majorité des serveurs. La première accepte ce qui
+              arrive sur l'interface locale de la machine. La deuxième accepte les connexions déjà
+              établies, et c'est celle qu'on oublie : sans elle, vos propres requêtes sortantes
+              partent et leurs réponses sont jetées, ce qui donne une machine qui ne peut plus rien
+              télécharger. La troisième ouvre les ports des services que vous rendez. La quatrième
+              refuse le reste.
+
+              L'accès distant, lui, repose sur une idée qui mérite d'être comprise plutôt que
+              recopiée. Avec une clé, votre machine garde un secret qu'elle ne transmet jamais. Le
+              serveur envoie un défi, votre machine le signe, le serveur vérifie la signature avec
+              la partie publique de la clé, qu'il peut détenir sans danger. Rien de secret n'a
+              voyagé : écouter le réseau ne donne donc rien, et c'est pourquoi on désactive ensuite
+              l'authentification par mot de passe, qui serait le point faible restant.
+
+              Reste une question pratique que les cours oublient. Une session distante meurt avec la
+              connexion, et avec elle tout ce qui tournait dedans. Une mise à jour lancée depuis un
+              train s'interrompt au tunnel, parfois à un moment où l'interruption laisse le système
+              dans un état intermédiaire. Un multiplexeur de terminal détache la session de la
+              connexion : le réseau tombe, le travail continue, on se rattache ensuite.
+            tableaux:
+              - titre: "Les quatre règles, dans cet ordre"
+                entetes: ["Règle", "Ce qu'elle autorise", "Ce qui casse si elle manque"]
+                lignes:
+                  - ["accepter l'interface locale", "les échanges internes à la machine", "des services qui se parlent entre eux cessent de fonctionner"]
+                  - ["accepter l'établi", "les réponses à vos propres requêtes", "la machine ne peut plus rien télécharger, ni résoudre un nom"]
+                  - ["ouvrir les services rendus", "l'administration, et le service public", "le service est injoignable, avec une attente qui expire"]
+                  - ["refuser le reste", "rien, et c'est le but", "tout port ouvert par erreur devient exposé"]
+          - titre: "À la main : durcir un accès, dans le bon ordre"
+            texte: >-
+              L'ordre des opérations compte, parce qu'une erreur peut vous enfermer dehors. On crée
+              la clé et on l'installe, on vérifie qu'elle fonctionne dans une seconde session ouverte
+              en parallèle, et seulement ensuite on désactive le mot de passe. La session déjà
+              ouverte est le filet : elle reste utilisable si la nouvelle configuration est fausse.
+
+              Le même principe s'applique au filtrage. Avant d'appliquer une règle qui refuse par
+              défaut, on s'assure que la règle d'acceptation du port d'administration est bien
+              présente, et on garde une console de secours ouverte. Sur une machine distante, un
+              filtrage mal ordonné coupe votre propre accès, et la correction demande alors une
+              intervention physique ou une console de l'hébergeur.
+            figures:
+              - nom: linux-ssh-sans-mot-de-passe.svg
+                legende: >-
+                  Le défi, la signature, la vérification : le secret ne voyage jamais, donc écouter
+                  le réseau ne donne rien
+            code:
+              - langage: bash
+                titre: "La séquence complète, avec le filet de sécurité à chaque étape"
+                source: |
+                  # 1. Créer la clé, sur VOTRE machine, avec une phrase de passe
+                  ssh-keygen -t ed25519 -C "poste-de-travail"
+
+                  # 2. L'installer sur le serveur, en gardant la session actuelle ouverte
+                  ssh-copy-id -i ~/.ssh/id_ed25519.pub awa@serveur
+
+                  # 3. Vérifier dans une SECONDE session avant de rien désactiver
+                  ssh -o PreferredAuthentications=publickey awa@serveur "echo ok"
+
+                  # 4. Alors seulement, durcir : dans /etc/ssh/sshd_config
+                  #    PasswordAuthentication no
+                  #    PermitRootLogin no
+                  #    AllowUsers awa
+                  sudo sshd -t && sudo systemctl reload ssh
+
+                  # 5. Le filtrage : l'établi d'abord, le refus en dernier
+                  sudo ufw default deny incoming
+                  sudo ufw default allow outgoing
+                  sudo ufw allow 22/tcp
+                  sudo ufw allow 443/tcp
+                  sudo ufw enable
+                  sudo ufw status numbered
+
+                  # Travailler sans craindre la coupure
+                  tmux new -s migration
+                  tmux attach -t migration
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est la règle d'acceptation des connexions établies, oubliée. La
+              machine devient muette vers l'extérieur : plus de mise à jour, plus de résolution de
+              noms, et le symptôme ressemble à une panne réseau alors que c'est votre propre
+              filtrage.
+
+              Le deuxième est le mot de passe désactivé avant d'avoir vérifié la clé. Sur une
+              machine distante, cela vous enferme dehors, et la sortie passe par la console de
+              l'hébergeur quand il y en a une. La session parallèle laissée ouverte est le seul
+              filet qui coûte zéro.
+
+              Le troisième est la clé privée copiée sur le serveur. Elle n'a rien à y faire : seule
+              la partie publique s'installe. Une clé privée qui traîne sur une machine exposée
+              transforme une intrusion sur ce serveur en intrusion sur tous les autres.
+
+              Le quatrième est le port d'administration déplacé en croyant se protéger. Cela réduit
+              le bruit dans les journaux, et ne protège de rien : un balayage de ports trouve le
+              nouveau port en quelques secondes. Ce n'est pas une mesure de sécurité, c'est une
+              mesure de confort, et il faut savoir laquelle on prend.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez un accès distant durci, avec la liste de vos règles de filtrage. Pour chacune,
+              une ligne : ce qu'elle autorise, et ce qui cesserait de fonctionner si vous
+              l'enleviez. C'est cette seconde partie qui prouve que vous avez compris plutôt que
+              recopié.
+
+              Ajoutez la preuve que l'authentification par mot de passe est bien refusée, et le
+              nombre de tentatives de connexion que les journaux de la machine ont enregistrées
+              depuis sa mise en ligne. Ce chiffre vaut tous les discours sur l'urgence du
+              durcissement.
+        quiz:
+          - question: "Après avoir activé un filtrage, la machine ne peut plus rien télécharger. Quelle règle manque ?"
+            options:
+              - "Celle qui ouvre le port 80"
+              - "Celle qui accepte les connexions déjà établies : les réponses à vos requêtes sont jetées"
+              - "Celle qui accepte le trafic sortant vers le DNS uniquement"
+              - "Celle qui autorise le ping"
+            bonnes: [2]
+            explication: >-
+              Sans cette règle, vos requêtes partent et leurs réponses n'entrent pas. Le symptôme
+              ressemble à une panne réseau alors que la cause est votre propre configuration.
+          - question: "Que transmet votre machine au serveur lors d'une authentification par clé ?"
+            options:
+              - "Une signature du défi reçu : la clé privée ne quitte jamais la machine"
+              - "La clé privée, chiffrée par la phrase de passe"
+              - "Le mot de passe, sous forme de hachage"
+              - "La clé publique et la clé privée, pour comparaison"
+            bonnes: [1]
+            explication: >-
+              Rien de secret ne voyage, donc écouter le réseau ne donne rien. C'est ce qui permet de
+              désactiver ensuite l'authentification par mot de passe.
+          - question: "Dans quel ordre durcit-on un accès distant ?"
+            options:
+              - "Installer la clé, la vérifier dans une seconde session, puis désactiver le mot de passe"
+              - "Désactiver le mot de passe, puis installer la clé"
+              - "Changer le port, puis installer la clé"
+              - "Activer le filtrage, puis créer la clé"
+            bonnes: [1]
+            explication: >-
+              La session déjà ouverte est le filet. Désactiver avant de vérifier vous enferme
+              dehors, et la sortie dépend alors de la console de l'hébergeur.
+          - question: "Déplacer le port d'administration protège-t-il le serveur ?"
+            options:
+              - "Oui, c'est la mesure la plus efficace"
+              - "Oui, si le nouveau port est supérieur à 10000"
+              - "Non : cela réduit le bruit dans les journaux, mais un balayage trouve le port en quelques secondes"
+              - "Non, cela ne change rien du tout"
+            bonnes: [3]
+            explication: >-
+              C'est une mesure de confort, pas de sécurité. Il est utile de savoir laquelle on
+              prend, pour ne pas croire la machine protégée alors qu'elle ne l'est pas.
+          - question: "Pourquoi lancer une longue opération distante dans un multiplexeur de terminal ?"
+            options:
+              - "Cela accélère l'exécution"
+              - "Cela journalise automatiquement les commandes"
+              - "La session se détache de la connexion : une coupure réseau n'interrompt pas le travail"
+              - "Cela évite d'avoir à saisir la phrase de passe"
+            bonnes: [3]
+            explication: >-
+              Une mise à jour interrompue en son milieu peut laisser le système dans un état
+              intermédiaire. Le détachement n'est pas un confort, c'est une précaution.
+      - num: "09"
+        title: "Scripts Bash qui survivent : arguments, erreurs, journalisation"
+        contenu: >-
+          Les quatre lignes qui empêchent un script de faire des dégâts, la vérification des
+          arguments, le code de retour qui permet à une machine de décider, et la journalisation
+          qui rend un script exploitable par quelqu'un d'autre.
+        livrable: "Un script de sauvegarde qui refuse de partir sans ses paramètres, et son journal."
+        mise_en_situation: >-
+          Un script de nettoyage a effacé un dossier de production parce qu'une variable était
+          vide. En cinq lignes, dites quelles lignes vous ajoutez en tête de ce script et ce que
+          chacune empêche.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous écrivez des scripts qui s'arrêtent au lieu de
+              continuer sur une erreur, qui refusent de démarrer sans leurs paramètres, et qui
+              laissent derrière eux de quoi comprendre ce qui s'est passé.
+
+              Vous savez aussi pourquoi cela compte au-delà de l'élégance : un script
+              d'exploitation est lancé par une machine, la nuit, sans personne pour lire ses
+              messages. Son code de retour est la seule chose que la machine comprenne, et son
+              journal la seule chose qu'une personne pourra relire.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un script de nettoyage supprime le contenu d'un dossier temporaire dont le chemin est
+              passé en paramètre. Il tourne chaque nuit depuis deux ans. Une nuit, la tâche
+              planifiée est modifiée et le paramètre disparaît.
+
+              La variable est alors vide. Le chemin construit devient la racine, et la commande de
+              suppression part depuis la racine avec les droits de l'administrateur. Elle travaille
+              pendant quarante minutes avant que la machine ne cesse de répondre.
+
+              Deux lignes auraient suffi. Une pour refuser de démarrer sans paramètre, une pour
+              refuser d'utiliser une variable non définie. Elles tiennent sur une seule ligne en
+              réalité, et c'est la raison pour laquelle cette séance existe.
+            figures:
+              - nom: linux-script-qui-survit.svg
+                legende: >-
+                  Quatre décisions prises une fois : sans elles, un script continue après une
+                  erreur et détruit ce qu'il devait sauver
+          - titre: "La notion : quatre garde-fous, puis un contrat"
+            texte: >-
+              Un script, par défaut, continue après une erreur. C'est le comportement le plus
+              dangereux du métier : une commande échoue, le script passe à la suivante comme si
+              rien ne s'était produit, et la dernière commande détruit ce que la première devait
+              préserver. Le réglage qui arrête le script à la première erreur tient en un mot.
+
+              Le deuxième garde-fou concerne les variables non définies. Sans lui, une variable mal
+              orthographiée vaut la chaîne vide, et un chemin construit à partir d'elle désigne la
+              racine. Avec lui, le script s'arrête en nommant la variable fautive.
+
+              Le troisième est le plus méconnu et mérite son propre paragraphe. Dans un
+              enchaînement de commandes reliées par un tube, seul le code de retour du dernier
+              maillon compte. Un script de sauvegarde qui extrait puis compresse peut donc produire
+              une archive vide en signalant un succès, parce que la compression d'un flux vide
+              réussit parfaitement. Le réglage qui fait remonter l'échec de n'importe quel maillon
+              est celui qui transforme une sauvegarde apparemment bonne en alerte.
+
+              Le quatrième est le séparateur de champs, qu'on restreint pour que les espaces dans
+              les noms de fichiers cessent de découper les chemins en morceaux.
+
+              Au-delà des garde-fous vient le contrat. Un script d'exploitation vérifie ses
+              arguments et refuse de partir s'ils manquent, en disant comment l'appeler. Il rend un
+              code de retour distinct selon ce qui a échoué, parce que c'est la seule chose qu'un
+              ordonnanceur ou une supervision sache lire. Et il journalise avec l'heure, parce que
+              personne ne sera devant l'écran la nuit où il échouera.
+            tableaux:
+              - titre: "Les garde-fous, et la panne que chacun évite"
+                entetes: ["Réglage", "Ce qu'il fait", "La panne qu'il évite"]
+                lignes:
+                  - ["set -e", "arrête à la première commande en échec", "le script continue et détruit ce qu'il devait sauver"]
+                  - ["set -u", "refuse une variable non définie", "un chemin vide qui devient la racine"]
+                  - ["set -o pipefail", "fait remonter l'échec de tout maillon d'un tube", "une archive vide signalée comme un succès"]
+                  - ["IFS=$'\\n\\t'", "restreint le découpage des champs", "un nom de fichier avec espace découpé en plusieurs chemins"]
+                  - ["trap ... EXIT", "nettoie quoi qu'il arrive", "des fichiers temporaires qui s'accumulent après chaque échec"]
+          - titre: "À la main : écrire un script qu'on oserait planifier"
+            texte: >-
+              Écrivez un script de sauvegarde qui prend une source et une destination, et faites-le
+              échouer de quatre façons : sans argument, avec une source inexistante, avec une
+              destination non inscriptible, et avec une commande intermédiaire qui échoue. À chaque
+              fois, le script doit s'arrêter, dire clairement pourquoi, et rendre un code de retour
+              différent.
+
+              Vérifiez ensuite le code de retour, parce que c'est lui qui compte : une tâche
+              planifiée ne lit pas vos messages, elle lit ce chiffre. Un script qui affiche une
+              erreur et rend un code de succès est pire qu'un script muet, puisqu'il désactive
+              silencieusement toute alerte.
+
+              Terminez par le nettoyage automatique. Un piège posé à la sortie supprime le fichier
+              temporaire même quand le script s'arrête en erreur, ce qui évite qu'un échec répété
+              finisse par remplir le disque, et vous ramène à la séance 5.
+            code:
+              - langage: bash
+                titre: "Le squelette d'un script d'exploitation, vérifiable de bout en bout"
+                source: |
+                  #!/usr/bin/env bash
+                  set -euo pipefail
+                  IFS=$'\n\t'
+
+                  readonly SOURCE="${1:-}"
+                  readonly DESTINATION="${2:-}"
+                  readonly JOURNAL="/var/log/sauvegarde.log"
+
+                  journaliser() {
+                    printf '%s [%s] %s\n' "$(date -Is)" "$$" "$*" >> "$JOURNAL"
+                  }
+
+                  if [[ -z "$SOURCE" || -z "$DESTINATION" ]]; then
+                    echo "usage: $(basename "$0") SOURCE DESTINATION" >&2
+                    exit 2
+                  fi
+                  [[ -d "$SOURCE" ]] || { journaliser "source absente: $SOURCE"; exit 3; }
+                  [[ -w "$DESTINATION" ]] || { journaliser "destination non inscriptible"; exit 4; }
+
+                  readonly TEMPORAIRE="$(mktemp)"
+                  trap 'rm -f "$TEMPORAIRE"' EXIT
+
+                  journaliser "debut: $SOURCE vers $DESTINATION"
+                  tar -czf "$DESTINATION/archive-$(date +%F).tar.gz" -C "$SOURCE" .
+                  journaliser "fin: succes"
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de poser les garde-fous sans comprendre leur effet de bord.
+              L'arrêt à la première erreur rend fatale une commande dont l'échec était prévu, par
+              exemple une recherche qui ne trouve rien. On traite ce cas explicitement, en
+              neutralisant le code de retour sur cette commande précise, et non en retirant le
+              garde-fou pour le script entier.
+
+              Le deuxième est le chemin relatif, déjà rencontré en séance 1 et qui revient ici avec
+              des conséquences : une tâche planifiée s'exécute depuis la racine, pas depuis le
+              dossier du script.
+
+              Le troisième est le script qui écrit son journal sur la sortie standard et rien
+              d'autre. Lancé par un ordonnanceur, ce flux part dans un courriel que personne ne lit,
+              ou nulle part. Un fichier horodaté, lui, se relit trois mois plus tard.
+
+              Le quatrième est l'absence de code de retour distinct. Un script qui rend toujours le
+              même chiffre empêche toute supervision de distinguer « la source a disparu » de « le
+              disque est plein », alors que ces deux alertes ne réveillent pas les mêmes personnes.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez un script de sauvegarde accompagné de son tableau d'essais : les quatre façons
+              de le faire échouer, le message produit et le code rendu à chaque fois. Un script sans
+              ce tableau est une intention ; avec lui, c'est un livrable.
+
+              Ajoutez un extrait de son journal, lignes horodatées comprises. C'est ce qu'un collègue
+              lira le jour où il prendra l'astreinte à votre place, et c'est le seul test qui
+              compte : votre script est-il exploitable par quelqu'un qui ne vous a pas au téléphone ?
+        quiz:
+          - question: "Que fait `set -o pipefail` que `set -e` ne fait pas ?"
+            options:
+              - "Il arrête le script à la première erreur"
+              - "Il refuse les variables non définies"
+              - "Il journalise les commandes exécutées"
+              - "Il fait remonter l'échec de n'importe quel maillon d'un tube, pas seulement du dernier"
+            bonnes: [4]
+            explication: >-
+              Sans lui, une extraction qui échoue suivie d'une compression qui réussit produit une
+              archive vide signalée comme un succès.
+          - question: "Un script efface la racine parce qu'une variable était vide. Quel réglage l'aurait empêché ?"
+            options:
+              - "set -u, qui refuse une variable non définie et nomme la fautive"
+              - "set -e, qui arrête à la première erreur"
+              - "IFS restreint, qui empêche le découpage des chemins"
+              - "Un piège posé à la sortie"
+            bonnes: [1]
+            explication: >-
+              Associé à une vérification explicite des arguments, c'est la protection la moins chère
+              et la plus efficace d'un script d'exploitation.
+          - question: "Pourquoi un script doit-il rendre des codes de retour distincts ?"
+            options:
+              - "C'est la seule chose qu'un ordonnanceur ou une supervision sache lire"
+              - "Pour faciliter la lecture du code source"
+              - "Pour accélérer l'exécution"
+              - "C'est une obligation du langage"
+            bonnes: [1]
+            explication: >-
+              Un chiffre unique empêche de distinguer une source disparue d'un disque plein, alors
+              que ces deux alertes ne concernent pas les mêmes personnes.
+          - question: "`set -e` rend fatale une commande dont l'échec était prévu. Que faites-vous ?"
+            options:
+              - "Vous retirez set -e du script"
+              - "Vous neutralisez le code de retour sur cette commande précise"
+              - "Vous ignorez le problème, l'échec est rare"
+              - "Vous placez cette commande dans un second script"
+            bonnes: [2]
+            explication: >-
+              Le garde-fou se traite localement, jamais en le désactivant pour l'ensemble du script :
+              ce serait échanger une gêne contre le risque initial.
+          - question: "Pourquoi journaliser dans un fichier plutôt que sur la sortie standard ?"
+            options:
+              - "Lancé par un ordonnanceur, ce flux part dans un courriel que personne ne lit, ou nulle part"
+              - "La sortie standard est plus lente"
+              - "Un fichier est chiffré par défaut"
+              - "La sortie standard ne supporte pas les accents"
+            bonnes: [1]
+            explication: >-
+              Un script d'exploitation échoue la nuit, sans personne devant l'écran. Un fichier
+              horodaté se relit trois mois plus tard.
+      - num: "10"
+        title: "Projet : un script de diagnostic et sa documentation d'exploitation"
+        contenu: >-
+          Rassembler les neuf séances en un outil : un script qui pose les quatre questions du
+          diagnostic, vérifie l'accès distant et le filtrage, rend un code de retour exploitable,
+          et une documentation qu'un collègue suit sans vous appeler.
+        livrable: "L'outil de diagnostic, sa documentation d'exploitation, et la démonstration sur une machine en panne."
+        mise_en_situation: >-
+          Vous partez en congés. En cinq lignes, dites ce que votre documentation doit contenir
+          pour que votre remplaçant tienne l'astreinte sans vous téléphoner.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous livrez un outil et non un script. La différence est
+              entière : un script fait quelque chose, un outil est documenté, rend des codes
+              exploitables, se trompe de façon prévisible, et quelqu'un d'autre peut s'en servir
+              sans vous.
+
+              C'est aussi la semaine où vous constatez que les neuf précédentes forment un tout.
+              Les quatre questions du diagnostic, les droits, le réseau, l'accès distant et les
+              garde-fous de script ne sont pas neuf sujets : ce sont les parties d'un même geste
+              professionnel.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Dans une équipe de trois personnes, une seule sait diagnostiquer les serveurs. Elle a
+              ses commandes, son ordre, ses réflexes, et tout cela est dans sa tête. Quand elle part
+              deux semaines, les deux autres redémarrent les machines, parce que c'est la seule
+              action dont elles sont sûres.
+
+              Elle écrit alors un script qui rassemble ses commandes. L'équipe s'en sert, et le
+              problème se déplace : le script affiche trente lignes de chiffres, et personne ne sait
+              lesquels sont anormaux. Il manquait les seuils, et la phrase qui dit quoi faire pour
+              chaque cas.
+
+              La version qui a fonctionné tenait en deux choses : un script qui conclut au lieu de
+              décrire, et une page qui dit, pour chaque conclusion, l'action suivante. C'est le
+              projet de cette séance.
+            figures:
+              - nom: linux-ce-que-vous-saurez-faire.svg
+                legende: >-
+                  Les dix séances et ce que chacune rend possible : le projet les rassemble en un
+                  seul outil
+          - titre: "La notion : un outil conclut, un script décrit"
+            texte: >-
+              Un script de diagnostic qui affiche des valeurs laisse tout le travail à son lecteur.
+              Il faut connaître les seuils, savoir quelle valeur est anormale sur cette machine-là,
+              et savoir quoi faire ensuite. Autrement dit, il ne sert qu'à celui qui l'a écrit.
+
+              Un outil conclut. Pour chaque vérification, il compare à un seuil et rend un verdict
+              en trois états : normal, à surveiller, à traiter. Ces trois états suffisent, et un
+              quatrième brouillerait la lecture. Le verdict global est le pire des verdicts
+              individuels, et il devient le code de retour, ce qui rend l'outil utilisable par une
+              supervision autant que par une personne.
+
+              La documentation qui l'accompagne n'est pas un manuel. Elle répond à quatre questions,
+              et elle tient en une page. Comment l'appeler, et avec quels droits. Ce que signifie
+              chaque code de retour. Pour chaque alerte possible, l'action suivante, écrite comme un
+              ordre et non comme une suggestion. Et à qui s'adresser quand l'action ne suffit pas.
+
+              Cette dernière ligne est celle que les documentations oublient, et c'est celle qui
+              compte à trois heures du matin.
+            tableaux:
+              - titre: "Les vérifications attendues, leurs seuils, et l'action qui suit"
+                entetes: ["Vérification", "À surveiller", "À traiter", "Action immédiate"]
+                lignes:
+                  - ["espace disque", "au-dessus de 80 %", "au-dessus de 90 %", "trouver le plus gros poste, vérifier les fichiers supprimés encore ouverts"]
+                  - ["inodes", "au-dessus de 80 %", "au-dessus de 90 %", "chercher les dossiers à très nombreux fichiers, revoir le cache"]
+                  - ["mémoire disponible", "moins de 20 %", "moins de 10 %", "identifier le consommateur, vérifier les traces du tueur de mémoire"]
+                  - ["processus en attente ininterruptible", "un ou plus", "trois ou plus pendant une minute", "regarder le stockage et les montages, pas les programmes"]
+                  - ["services en échec", "aucun toléré", "un ou plus", "lire le journal du service sur la fenêtre de l'incident"]
+                  - ["erreurs du journal système", "plus de 10 par heure", "plus de 100 par heure", "lire les dix premières, chercher la cause commune"]
+                  - ["accès distant", "mot de passe encore accepté", "connexion administrateur autorisée", "durcir dans l'ordre vu en séance 8"]
+          - titre: "À la main : construire, puis éprouver sur une panne"
+            texte: >-
+              Construisez l'outil par vérifications successives, en ajoutant chaque fois son seuil
+              et son verdict. Un outil de diagnostic ne se teste pas sur une machine saine : il
+              faut provoquer les pannes et vérifier qu'il les voit. C'est l'exercice de la séance,
+              et il demande de reprendre les manipulations des semaines 2, 3 et 5.
+
+              Remplissez un disque de test avec un gros fichier, et vérifiez le verdict. Supprimez
+              ce fichier en le gardant ouvert, et vérifiez que l'outil signale la place retenue.
+              Créez un grand nombre de petits fichiers, et vérifiez que les inodes sont vus. Arrêtez
+              un service, et vérifiez qu'il est compté comme en échec.
+
+              Une vérification qui n'a jamais vu la panne qu'elle cherche n'est pas une
+              vérification, c'est une intention. C'est vrai de cet outil comme de toute supervision.
+            code:
+              - langage: bash
+                titre: "La forme attendue : chaque contrôle conclut, et le pire verdict devient le code de retour"
+                source: |
+                  #!/usr/bin/env bash
+                  set -euo pipefail
+
+                  verdict=0   # 0 normal, 1 a surveiller, 2 a traiter
+
+                  conclure() {
+                    local niveau="$1" sujet="$2" detail="$3"
+                    printf '%-6s %-22s %s\n' "$niveau" "$sujet" "$detail"
+                    case "$niveau" in
+                      TRAITER) verdict=2 ;;
+                      # Un if, et non `[[ ... ]] && ...` : sous set -e, une condition fausse
+                      # en derniere commande d une fonction arrete le script. C est le piege
+                      # de la seance 9, et il se paie ici.
+                      SURVEIL) if [[ $verdict -lt 1 ]]; then verdict=1; fi ;;
+                    esac
+                  }
+
+                  controler_disque() {
+                    local usage
+                    usage="$(df --output=pcent / | tail -1 | tr -dc '0-9')"
+                    if   [[ "$usage" -ge 90 ]]; then conclure TRAITER disque "$usage % : liberer maintenant"
+                    elif [[ "$usage" -ge 80 ]]; then conclure SURVEIL disque "$usage % : prevoir"
+                    else conclure NORMAL disque "$usage %"
+                    fi
+                  }
+
+                  controler_disque
+                  # ... les six autres controles, sur le meme modele
+
+                  exit "$verdict"
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est l'outil qui décrit sans conclure. Il est plus rapide à écrire, et
+              il ne sert qu'à son auteur. La question à se poser est simple : un collègue qui lit la
+              sortie sait-il quoi faire ensuite, sans vous ?
+
+              Le deuxième est le seuil universel. Un disque à 85 % est normal sur une machine de
+              journaux et inquiétant sur une base de données. Les seuils se posent par machine, et
+              se justifient dans la documentation : un seuil non justifié sera désactivé au premier
+              faux positif.
+
+              Le troisième est l'outil qui rend toujours un code de succès. Branché sur une
+              supervision, il ne déclenchera jamais rien, et son existence donnera le sentiment
+              trompeur d'être couvert.
+
+              Le quatrième est la documentation écrite comme un cours. Elle sera lue dans l'urgence,
+              par quelqu'un qui n'a pas le contexte. Des ordres courts, dans l'ordre d'exécution, et
+              un nom de personne à la fin.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez trois choses. L'outil, qui conclut pour chacune des sept vérifications et rend
+              un code de retour. Sa documentation d'une page, avec les quatre réponses attendues et
+              les seuils justifiés. Et la démonstration : la sortie de l'outil sur une machine saine,
+              puis sur la même machine après que vous avez provoqué trois pannes différentes.
+
+              Cette troisième partie est l'évaluation réelle. Un outil qu'on n'a pas vu détecter une
+              panne qu'on avait soi-même provoquée n'a rien prouvé, et c'est précisément la situation
+              de la plupart des supervisions en production.
+        quiz:
+          - question: "Qu'est-ce qui distingue un outil de diagnostic d'un script de diagnostic ?"
+            options:
+              - "L'outil est écrit dans un langage compilé"
+              - "L'outil s'exécute plus rapidement"
+              - "L'outil conclut pour chaque contrôle ; le script se contente d'afficher des valeurs"
+              - "L'outil ne demande aucun droit particulier"
+            bonnes: [3]
+            explication: >-
+              Un script qui affiche des chiffres ne sert qu'à celui qui connaît les seuils. Un outil
+              rend un verdict, et donc se transmet.
+          - question: "Pourquoi le verdict global devient-il le code de retour ?"
+            options:
+              - "Pour accélérer l'exécution du script"
+              - "C'est imposé par la norme POSIX"
+              - "C'est la seule chose qu'une supervision sache lire pour déclencher une alerte"
+              - "Pour éviter d'avoir à écrire des messages"
+            bonnes: [3]
+            explication: >-
+              Un outil qui rend toujours un succès ne déclenchera jamais rien, tout en donnant le
+              sentiment trompeur d'être couvert.
+          - question: "Pourquoi un seuil doit-il être justifié dans la documentation ?"
+            options:
+              - "C'est une exigence réglementaire"
+              - "Les seuils changent à chaque version du noyau"
+              - "Un seuil non justifié sera désactivé au premier faux positif"
+              - "Pour permettre de les calculer automatiquement"
+            bonnes: [3]
+            explication: >-
+              Un disque à 85 % est normal sur une machine de journaux et inquiétant sur une base. Le
+              seuil se pose par machine, et s'explique.
+          - question: "Comment éprouve-t-on une vérification de diagnostic ?"
+            options:
+              - "En la lançant sur une machine saine et en lisant la sortie"
+              - "En provoquant la panne qu'elle cherche et en vérifiant qu'elle la voit"
+              - "En comparant ses valeurs à celles d'une autre machine"
+              - "En relisant son code attentivement"
+            bonnes: [2]
+            explication: >-
+              Une vérification qui n'a jamais vu sa panne est une intention. C'est vrai de cet outil
+              comme de toute supervision en production.
+          - question: "Que doit contenir la documentation d'exploitation, en plus de l'usage et des codes ?"
+            options:
+              - "Le code source commenté ligne à ligne"
+              - "L'historique des versions de l'outil"
+              - "La liste des bibliothèques utilisées"
+              - "Pour chaque alerte, l'action immédiate, et à qui s'adresser quand elle ne suffit pas"
+            bonnes: [4]
+            explication: >-
+              Elle sera lue dans l'urgence par quelqu'un sans contexte. La ligne « à qui
+              s'adresser » est celle que les documentations oublient et celle qui compte à trois
+              heures du matin.
+portfolio:
+  - titre: "La carte d'exploitation d'une machine reprise"
+    apres_module: "03"
+    niveau: guide
+    duree_h: 6
+    contexte: >-
+      Vous héritez d'une machine dont personne ne connaît plus le contenu : le prestataire qui
+      l'avait installée est parti et aucune documentation n'a été laissée. Avant de toucher quoi
+      que ce soit, il faut savoir ce qu'elle porte, ce qui doit être sauvegardé, et qui peut
+      accéder à quoi. C'est le premier travail d'une reprise, et c'est celui qu'on saute presque
+      toujours.
+    objectifs:
+      - "Décrire une machine inconnue par des commandes, sans rien modifier"
+      - "Distinguer ce qui doit être sauvegardé de ce qui est réinstallable"
+      - "Relever les accès qui n'ont plus de raison d'être"
+    fonctionnalites:
+      - "Une carte des six branches principales, avec leur taille et leur rôle sur cette machine"
+      - "La liste des services installés, avec ceux qui démarrent au boot et ceux qui ne démarrent pas"
+      - "Le relevé des comptes et des groupes, et pour chacun ce à quoi il accède réellement"
+      - "La liste des anomalies de droits, classées par ce qu'elles exposent"
+    livrables:
+      - "La carte d'exploitation, trois pages au plus"
+      - "Le tableau des anomalies de droits, avec la correction proposée pour chacune"
+    criteres_acceptation:
+      - "Chaque affirmation de la carte est appuyée sur une commande citée"
+      - "La décision de sauvegarde est prise pour chacune des six branches, sans exception"
+      - "Chaque anomalie de droits dit ce qu'elle expose, à qui, et ce que la correction empêche"
+      - "Aucune modification n'a été faite sur la machine pendant le relevé"
+    exigences_specifiques:
+      - "Lecture seule : aucune commande du relevé ne doit modifier l'état de la machine"
+      - "Les corrections sont proposées, pas appliquées : la décision appartient au responsable"
+      - "Une ligne par chose trouvée qui n'était pas attendue, car c'est elle qui a de la valeur"
+    stack:
+      - "Une machine Linux réelle ou une machine virtuelle préparée en atelier"
+      - "Un tableur ou un fichier texte pour les deux tableaux"
+  - titre: "Le diagnostic d'une panne qu'on vous a préparée"
+    apres_module: "07"
+    niveau: guide
+    duree_h: 6
+    contexte: >-
+      Le formateur casse une machine, puis vous la confie sans vous dire ce qu'il a fait. La panne
+      est choisie parmi celles des séances 2, 5, 6 et 7 : un disque saturé d'une des trois façons,
+      un service qui ne démarre pas, un masque incohérent, un service qui n'écoute que localement,
+      une résolution de nom qui pointe ailleurs. Vous avez deux heures pour rendre un diagnostic,
+      et l'intérêt du projet est autant dans la méthode que dans la réponse.
+    objectifs:
+      - "Appliquer la séquence de diagnostic sans sauter d'étape, même quand on croit savoir"
+      - "Écrire ce qu'une observation permet d'exclure, et pas seulement ce qu'elle montre"
+      - "Rendre un diagnostic qu'un collègue peut rejouer à l'identique"
+    fonctionnalites:
+      - "Le journal horodaté de vos observations, dans l'ordre où vous les avez faites"
+      - "Pour chaque observation, la commande, la valeur, et la famille de causes éliminée"
+      - "La cause retenue, et la preuve qui la distingue des causes voisines"
+      - "La correction proposée, et ce qui aurait empêché la panne d'arriver"
+    livrables:
+      - "Le compte rendu de diagnostic, deux pages"
+      - "La liste ordonnée des commandes, rejouable telle quelle par un tiers"
+    criteres_acceptation:
+      - "La séquence des quatre questions apparaît dans l'ordre, chacune avec sa valeur relevée"
+      - "La cause retenue est distinguée explicitement d'au moins une cause voisine écartée"
+      - "Le temps total du diagnostic est noté, du premier accès à la conclusion"
+      - "Un tiers peut rejouer la liste de commandes sans vous poser de question"
+    exigences_specifiques:
+      - "Aucune correction appliquée avant d'avoir écrit le diagnostic : on observe, puis on conclut"
+      - "Les redémarrages sont interdits pendant la phase d'observation"
+      - "Une panne trouvée par hasard doit être signalée comme telle, ce qui est plus honnête et plus utile"
+    stack:
+      - "Une machine préparée par le formateur, accessible à distance"
+      - "Aucun outil installé : tout se fait avec ce que la machine porte déjà"
+  - titre: "L'accès distant durci, et la preuve qu'il tient"
+    apres_module: "09"
+    niveau: semi-guide
+    duree_h: 6
+    contexte: >-
+      Une machine est exposée sur un réseau, avec un accès administrateur par mot de passe. Vous
+      devez la durcir sans perdre votre propre accès, puis démontrer que le durcissement tient.
+      Le travail est court ; sa valeur est dans l'ordre des opérations et dans la preuve, car
+      c'est un geste qui se rate une fois et coûte une intervention physique.
+    objectifs:
+      - "Durcir un accès distant dans un ordre qui ne vous enferme jamais dehors"
+      - "Construire un filtrage par refus par défaut, et savoir dire ce que chaque règle empêche"
+      - "Automatiser la vérification de l'état durci, pour qu'elle se rejoue sans vous"
+    fonctionnalites:
+      - "L'authentification par clé en place, et le mot de passe refusé"
+      - "Les quatre règles de filtrage, appliquées dans l'ordre sûr"
+      - "Un script de vérification qui conclut, rend un code de retour, et refuse de partir sans ses paramètres"
+      - "Le relevé des tentatives de connexion enregistrées par la machine"
+    livrables:
+      - "La configuration d'accès et la liste des règles, avec une ligne d'explication par règle"
+      - "Le script de vérification, avec son tableau d'essais en échec"
+      - "La preuve que le mot de passe est refusé, et le nombre de tentatives relevées"
+    criteres_acceptation:
+      - "La clé a été vérifiée dans une seconde session avant toute désactivation"
+      - "Chaque règle de filtrage dit ce qu'elle autorise et ce qui casserait sans elle"
+      - "Le script rend des codes de retour distincts selon ce qui a échoué, et ne rend jamais zéro en cas d'échec"
+      - "Le script est éprouvé sur un état non durci, où il doit échouer, et pas seulement sur l'état durci"
+    exigences_specifiques:
+      - "Aucune clé privée sur le serveur : seule la partie publique s'y installe"
+      - "Le script porte les quatre garde-fous de la séance 9, sans exception"
+      - "Le déplacement du port d'administration, s'il est fait, est présenté comme un confort et non comme une protection"
+    stack:
+      - "Une machine virtuelle jetable, accessible par le réseau de l'atelier"
+      - "Une console de secours ouverte pendant toute la manipulation"
+capstone:
+  titre: "L'outil de diagnostic d'un parc, soutenu devant un jury"
+  niveau: autonome
+  duree_h: 12
+  contexte: >-
+    Vous présentez à un jury, dans le rôle de l'équipe qui prendra l'astreinte après vous, un
+    outil de diagnostic destiné à trois machines aux usages différents : un serveur
+    d'application, une machine de journaux, une base de données. Le jury ne juge pas la beauté du
+    script. Il juge si, à trois heures du matin, une personne qui ne vous connaît pas peut s'en
+    servir et savoir quoi faire de sa sortie.
+  objectifs:
+    - "Rassembler en un outil les méthodes établies pendant les dix séances"
+    - "Justifier des seuils par l'usage de chaque machine, et non par une valeur générique"
+    - "Démontrer la détection sur des pannes réellement provoquées"
+    - "Écrire une documentation d'exploitation lisible dans l'urgence"
+  fonctionnalites:
+    - "Les sept vérifications de la séance 10, chacune concluant en trois états"
+    - "Des seuils distincts par machine, portés par un fichier de configuration et non par le code"
+    - "Un code de retour global, égal au pire des verdicts individuels"
+    - "Les garde-fous de script : arrêt sur erreur, variables définies, tubes surveillés, nettoyage à la sortie"
+    - "Une journalisation horodatée, dans un fichier, exploitable trois mois plus tard"
+    - "La documentation d'exploitation d'une page, avec l'action immédiate pour chaque alerte"
+  livrables:
+    - "L'outil et son fichier de seuils par machine"
+    - "La documentation d'exploitation, une page"
+    - "Le dossier de démonstration : la sortie sur machine saine, puis sur cinq pannes provoquées"
+    - "Le support de soutenance, quinze minutes"
+  criteres_acceptation:
+    - "Les sept vérifications concluent toutes, et aucune ne se contente d'afficher une valeur"
+    - "Chaque seuil est justifié par l'usage de la machine, en une ligne, dans la documentation"
+    - "Cinq pannes au moins ont été provoquées et détectées, dont le fichier supprimé encore ouvert et la saturation d'inodes"
+    - "Le code de retour vaut deux sur une panne à traiter, un sur une alerte à surveiller, zéro sinon, et c'est démontré"
+    - "L'outil est éprouvé sur une machine où rien n'est en panne, et n'y produit aucune fausse alerte"
+    - "La documentation nomme, pour chaque alerte, l'action immédiate puis à qui s'adresser si elle ne suffit pas"
+  exigences_specifiques:
+    - "Aucune dépendance à installer : l'outil tourne avec ce qu'une machine Linux porte déjà"
+    - "Aucun seuil écrit en dur dans le code, car il sera changé par quelqu'un d'autre que vous"
+    - "L'outil ne modifie jamais l'état de la machine qu'il observe, en aucune circonstance"
+    - "La documentation est écrite en ordres courts, dans l'ordre d'exécution, et tient sur une page"
+  stack:
+    - "Trois machines virtuelles aux usages distincts, préparées pendant le parcours"
+    - "Les seuls outils présents sur une installation Linux ordinaire"
+    - "Un support de présentation de quinze minutes"

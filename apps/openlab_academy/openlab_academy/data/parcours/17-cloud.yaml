@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Cloud computing et services managés
+short_introduction: >-
+  Ce qu'on délègue à un fournisseur, ce qu'on garde, et ce que
+  cela coûte vraiment une fois la facture arrivée.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Les trois grands fournisseurs vendent les mêmes briques sous des noms différents. Les apprendre par leurs écrans revient à tout réapprendre au changement de fournisseur ; les apprendre par leurs principes rend le passage d'un à l'autre une question de vocabulaire. Et une architecture cloud qu'on ne sait pas chiffrer est une architecture qu'on découvre à la facture.</p>
+  <p><b>Prérequis :</b> connaître les bases du réseau et des systèmes. Le parcours Systèmes et réseaux du parcours DevOps y prépare.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une préparation à la certification d'un fournisseur. Les trois sont abordés par leurs principes communs, pas par leurs interfaces.</p>
+couverture: couverture-cloud.svg
+tags: [Cloud, AWS, Azure, GCP, Coûts]
+card_gradient: Blue
+programme:
+  - titre: "Bloc 1 — Les briques et leurs principes"
+    seances:
+      - "01 · Responsabilités partagées : ce qu'on délègue, ce qui reste à soi"
+      - "02 · Calcul : machines, conteneurs managés et fonctions sans serveur"
+      - "03 · Stockage objet, bloc et fichier : choisir sans se tromper"
+      - "04 · Réseau cloud : réseaux privés, sous-réseaux, passerelles"
+      - "05 · Identités, rôles et moindre privilège"
+  - titre: "Bloc 2 — Architecturer et payer"
+    seances:
+      - "06 · Bases de données managées : ce qu'on gagne, ce qu'on perd"
+      - "07 · Files, événements et découplage des services"
+      - "08 · Haute disponibilité : zones, régions et reprise après sinistre"
+      - "09 · Coût unitaire, quotas, étiquetage et alertes de dépense"
+      - "10 · Projet : une architecture cloud chiffrée et justifiée"

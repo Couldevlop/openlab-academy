@@ -119,7 +119,9 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="600" y="354" width="16.8" height="6" fill="var(--attenue)"/>
 <text x="594" y="358" text-anchor="end" font-size="10" fill="var(--encre2)">grand</text>
 <text x="622.8" y="358" text-anchor="start" font-size="10" fill="var(--encre2)">4 %</text>
-<text x="740" y="404" text-anchor="middle" font-size="11" fill="var(--encre2)">Aucune règle de grammaire ne dit que « il » désigne le trophée :</text>
-<text x="740" y="422" text-anchor="middle" font-size="11" fill="var(--encre2)">le modèle l&#x27;a appris, et son attention le montre.</text>
+<text x="740" y="396" text-anchor="middle" font-size="11" fill="var(--encre2)">Aucune règle de grammaire ne dit que « il » désigne le trophée :</text>
+<text x="740" y="414" text-anchor="middle" font-size="11" fill="var(--encre2)">le modèle l&#x27;a appris, et son attention le montre.</text>
+<text x="740" y="436" text-anchor="middle" font-size="10" fill="var(--attenue)">Répartition illustrative, pas une mesure : elle change</text>
+<text x="740" y="450" text-anchor="middle" font-size="10" fill="var(--attenue)">d&#x27;un modèle, d&#x27;une couche et d&#x27;une tête à l&#x27;autre.</text>
 <text x="470" y="464" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre2)">La phrase entière est traitée d&#x27;un bloc : l&#x27;entraînement se parallélise, et deux jetons distants se lient directement.</text>
 </svg>

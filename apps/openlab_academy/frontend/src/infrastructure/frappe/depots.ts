@@ -1,12 +1,13 @@
 // Dépôts sur les API de Frappe (évaluation, paiement) : un point d'API par opération, réponse validée par son schéma.
 import type {
+  Compte,
   DepotCorrection,
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
   DepotRelecture,
   DepotRetour,
-  Virement,
+  Versement,
 } from '../../application/ports'
 import type { ChargeCorrection } from '../../domaine/correction'
 import type { Mode } from '../../domaine/paiement'
@@ -33,6 +34,14 @@ import {
   schemaSouffrances,
   schemaVersionTexte,
 } from './schemas'
+
+export class CompteFrappe implements Compte {
+  constructor(private readonly client: ClientFrappe) {}
+
+  async deconnecter() {
+    await this.client.ecrire('logout', undefined, sansResultat)
+  }
+}
 
 export class DepotCorrectionFrappe implements DepotCorrection {
   constructor(private readonly client: ClientFrappe) {}
@@ -134,8 +143,8 @@ export class DepotIntendanceFrappe implements DepotIntendance {
     return this.client.lire('fiche', { dossier }, schemaFicheIntendance)
   }
 
-  async enregistrerVirement(dossier: string, v: Virement) {
-    await this.client.ecrire('enregistrer_virement', { dossier, ...v }, schemaSansRetour)
+  async enregistrerVersement(dossier: string, v: Versement) {
+    await this.client.ecrire('enregistrer_versement', { dossier, ...v }, schemaSansRetour)
   }
 
   async accorderDelai(dossier: string, jusquau: string, motif: string) {

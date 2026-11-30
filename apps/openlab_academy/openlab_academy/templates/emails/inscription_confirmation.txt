@@ -1,0 +1,12 @@
+Bonjour,
+
+Nous avons reçu une demande d'inscription au parcours {{ texte_titre }} avec cette adresse.
+
+Ouvrez cette adresse pour confirmer que cette boîte est bien la vôtre, et ouvrir votre accès :
+
+{{ texte_lien }}
+
+Vous n'avez rien demandé  ? Ignorez simplement ce message : sans ce clic, rien n'est créé et aucun accès n'est ouvert. Ce lien ne sert qu'une fois, et il expire au bout de trente jours.
+
+OpenLab Academy, Division Formation d'OpenLab Consulting
+https://www.openlabconsulting.com

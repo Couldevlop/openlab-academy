@@ -583,3 +583,63 @@
 /* --- page « parcours fermé » ---------------------------------------------- */
 
 .ol-parcours-ferme { max-width: 40rem; margin: 4rem auto; padding: 0 1.25rem; }
+
+/* ------------------------------------------------------------------ *
+ * Page d'une filière : /filiere/<clé>
+ *
+ * Elle reprend l'en-tête et les cartes du catalogue, et n'ajoute que ce
+ * qui lui est propre : le fil d'Ariane qui ramène au catalogue, les
+ * chiffres de l'ensemble, et la note qui dit que chaque sous-parcours
+ * se suit seul — c'est la question que pose un visiteur devant neuf
+ * cartes numérotées, et y répondre sur la page évite un clic.
+ * ------------------------------------------------------------------ */
+
+.ol-fil-ariane {
+  font-family: var(--ol-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ol-slate);
+  margin: 0 0 0.6rem;
+}
+.ol-fil-ariane a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+.ol-fil-ariane a:hover { color: var(--ol-orange); }
+.ol-fil-ariane span { margin: 0 0.35rem; opacity: 0.6; }
+
+.ol-filiere-chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+.ol-filiere-chiffres li {
+  font-family: var(--ol-font-body);
+  font-size: 0.82rem;
+  color: var(--ol-slate);
+  text-transform: lowercase;
+}
+.ol-filiere-chiffres strong {
+  display: block;
+  font-family: var(--ol-font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ol-navy);
+}
+
+.ol-filiere-note {
+  margin: 1.3rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--ol-orange);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ol-graphite);
+  max-width: 46rem;
+}
+
+/* Les cartes de la filière sont numérotées : la liste est ordonnée, et son
+   numéro automatique ferait double emploi avec le « N sur 9 » de la bande. */
+.ol-filiere .ol-cartes { list-style: none; }

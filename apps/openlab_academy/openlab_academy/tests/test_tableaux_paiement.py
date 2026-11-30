@@ -83,9 +83,14 @@ class TestFiltres(unittest.TestCase):
                 lire_filtres(**c)
 
 
+from urllib.parse import unquote  # noqa: E402
+
+from openlab_academy.domain.paiement_mobile import PaiementMobile  # noqa: E402
+
+
 class TestVueApprenant(unittest.TestCase):
     def enregistre(self, paye=0, **dossier):
-        return DossierEnregistre("D-A", "a@x.ci", "C1", Mode.DEUX_TRANCHES, "+2250700000000", TARIF,
+        return DossierEnregistre("D-A", "7K4C8V84", "a@x.ci", "C1", Mode.DEUX_TRANCHES, "+2250700000000", TARIF,
                                  date(2026, 11, 2), date(2027, 2, 22),
                                  Dossier(ECHEANCES, paye, frais_inscription=10000, **dossier), date(2026, 10, 15))
 
@@ -100,7 +105,22 @@ class TestVueApprenant(unittest.TestCase):
                 {"date_limite": "2026-12-10", "montant": 45000, "libelle": "Échéance", "couverte": False}],
             "paye": 0, "reste": 100000, "statut": "en_retard",
             "prochaine": {"date_limite": "2026-10-15", "montant": 10000}, "paiement_en_ligne": True,
-            "bloque": True, "instructions_virement": ""})
+            "bloque": True, "instructions_virement": "",
+            # sans reglage mobile, le bloc ne propose rien : la page n'a aucune regle a connaitre
+            "paiement_mobile": {"propose": False, "numero": "", "operateurs": [], "reference": "",
+                                "montant": 0, "lien_whatsapp": ""}})
+
+    def test_le_paiement_mobile_propose_le_reste_du_et_la_reference_du_dossier(self):
+        """Le montant est le reste du, pas l'echeance du moment : solder d'un coup ne doit rien faire recalculer."""
+        mobile = PaiementMobile("+225 07 49 43 92 03", ("orange", "wave"), whatsapp=True)
+        v = vue_apprenant(self.enregistre(), "Titre C1", AUJOURDHUI, False, "", mobile)
+        m = v["paiement_mobile"]
+        self.assertTrue(m["propose"])
+        self.assertEqual(m["montant"], v["reste"])
+        self.assertEqual(m["reference"], "OL-7K4C-8V84")
+        self.assertEqual([o["cle"] for o in m["operateurs"]], ["orange", "wave"])
+        self.assertIn("OL-7K4C-8V84", unquote(m["lien_whatsapp"]))
+        self.assertTrue(m["lien_whatsapp"].startswith("https://wa.me/2250749439203?"))
 
     def test_instructions_de_virement_rendues_et_blocage_selon_le_domaine(self):
         v = vue_apprenant(self.enregistre(55000), "T", AUJOURDHUI, False, "Banque X\nIBAN CI00 0000")
@@ -204,7 +224,7 @@ class Depot:
 
 class TestFiche(unittest.TestCase):
     def test_fiche_complete(self):
-        d = DossierEnregistre("D-B", "b", "C2", Mode.MENSUEL, "+2250700000000", TARIF, date(2026, 11, 2),
+        d = DossierEnregistre("D-B", "B2B2B2B2", "b", "C2", Mode.MENSUEL, "+2250700000000", TARIF, date(2026, 11, 2),
                               date(2027, 2, 22), EN_RETARD.dossier, date(2026, 10, 15))
         t = Tableaux()
         v = Fiche(Depot(d), t, lambda: AUJOURDHUI).executer("D-B")
@@ -221,7 +241,7 @@ class TestFiche(unittest.TestCase):
         self.assertEqual(t.journaux, [("D-B", 200)])
 
     def test_delai_affiche(self):
-        d = DossierEnregistre("D-B", "b", "C2", Mode.MENSUEL, "", TARIF, date(2026, 11, 2), date(2027, 2, 22),
+        d = DossierEnregistre("D-B", "B2B2B2B2", "b", "C2", Mode.MENSUEL, "", TARIF, date(2026, 11, 2), date(2027, 2, 22),
                               replace(EN_RETARD.dossier, delai_jusqu_au=date(2026, 11, 30)), date(2026, 10, 15))
         v = Fiche(Depot(d), Tableaux(), lambda: AUJOURDHUI).executer("D-B")
         self.assertEqual((v["delai_jusqu_au"], v["statut"], v["bloque"]), ("2026-11-30", "a_jour", False))
@@ -229,7 +249,7 @@ class TestFiche(unittest.TestCase):
     def test_dossier_inconnu(self):
         with self.assertRaises(DossierAbsent):
             Fiche(Depot(None), Tableaux(), lambda: AUJOURDHUI).executer("D-X")
-        d = DossierEnregistre("D-Z", "z", "C2", Mode.MENSUEL, "", TARIF, AUJOURDHUI, AUJOURDHUI,
+        d = DossierEnregistre("D-Z", "Z9Z9Z9Z9", "z", "C2", Mode.MENSUEL, "", TARIF, AUJOURDHUI, AUJOURDHUI,
                               EN_RETARD.dossier, AUJOURDHUI)
         with self.assertRaises(DossierAbsent):  # dossier supprimé entre les deux lectures
             Fiche(Depot(d), Tableaux(), lambda: AUJOURDHUI).executer("D-Z")
@@ -293,3 +313,37 @@ class TestTableur(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFiltreParReference(unittest.TestCase):
+    """La recherche qui rend la référence utile : sans elle, un versement reçu n'est rattachable à rien."""
+
+    def _reference(self, saisie):
+        return lire_filtres(reference=saisie)[0].reference
+
+    def test_la_saisie_est_normalisee_avant_d_atteindre_la_base(self):
+        for saisie in ("OL-7K4C-8V84", "ol 7k4c 8v84", "7K4C8V84", "  OL7K4C8V84  "):
+            with self.subTest(saisie=saisie):
+                self.assertEqual(self._reference(saisie), "7K4C8V84")
+
+    def test_les_confusions_de_caracteres_sont_rattrapees(self):
+        """L'intendant recopie ce qu'on lui a envoyé, pas ce qui est en base."""
+        self.assertEqual(self._reference("OL-O0I1-L1VU"), "001111VV")
+
+    def test_pas_de_saisie_pas_de_filtre(self):
+        for vide in (None, "", "   "):
+            with self.subTest(vide=vide):
+                self.assertIsNone(self._reference(vide))
+
+    def test_une_saisie_qui_n_est_pas_une_reference_ne_rend_rien(self):
+        """Le piège à éviter : un filtre illisible ignoré, donc toute la liste rendue comme si de
+        rien n'était. On préfère une recherche qui ne trouve rien à une recherche qui trouve tout."""
+        for saisie in ("inconnu", "OL-7K4C", "???", "7K4C8V8456"):
+            with self.subTest(saisie=saisie):
+                trouve = self._reference(saisie)
+                self.assertTrue(trouve)
+                self.assertNotEqual(trouve, "7K4C8V84")
+
+    def test_les_autres_filtres_restent_intacts(self):
+        f, _ = lire_filtres(parcours="python", reference="OL-7K4C-8V84")
+        self.assertEqual((f.parcours, f.reference), ("python", "7K4C8V84"))

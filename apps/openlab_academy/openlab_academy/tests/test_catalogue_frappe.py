@@ -20,6 +20,7 @@ from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFr
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.infrastructure.visibilite_frappe import CHAMP_LIMITE
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.sans_lancement import sans_parcours_limites
 from openlab_academy.tests.test_blocage_frappe import suivre, utilisateur
 from openlab_academy.tests.test_exercices_frappe import module
 
@@ -62,7 +63,8 @@ class Base(FrappeTestCase):
         self.phase.return_value = PhaseLancement(True, frozenset(self.visibles if visibles is None else visibles))
 
     def decocher(self):
-        lms.vider_cache()
+        """Phase décochée *et* aucun parcours limité : plus rien n'est refusé à personne."""
+        sans_parcours_limites(self)
         self.phase.return_value = PhaseLancement(False)
 
     def creer_cache(self, titre):

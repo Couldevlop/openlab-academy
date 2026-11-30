@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Terraform et infrastructure as code
+short_introduction: >-
+  Décrire une infrastructure dans un fichier, et savoir
+  exactement ce qui sera détruit avant de valider.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Une infrastructure montée à la main n'est reproductible par personne et ne se relit nulle part. Le passage au code change surtout une chose : l'écart entre ce qu'on croit avoir déployé et ce qui tourne devient visible, et donc corrigeable.</p>
+  <p><b>Prérequis :</b> connaître les bases du réseau et des systèmes. Une expérience d'un fournisseur cloud aide, sans être nécessaire.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de configuration de serveurs. Installer et régler des logiciels relève d'Ansible, qui a son propre parcours dans le parcours DevOps.</p>
+couverture: couverture-terraform.svg
+tags: [Terraform, OpenTofu, IaC, Infrastructure]
+card_gradient: Orange
+programme:
+  - titre: "Bloc 1 — Décrire et appliquer"
+    seances:
+      - "01 · Ressources, fournisseurs et le graphe de dépendances"
+      - "02 · L'état : ce qu'il contient, où il vit, pourquoi il se verrouille"
+      - "03 · Lire un plan : créations, modifications et ce qui sera détruit"
+      - "04 · Variables, sorties et valeurs calculées"
+      - "05 · Importer l'existant sans tout reconstruire"
+  - titre: "Bloc 2 — Tenir dans la durée"
+    seances:
+      - "06 · Modules : factoriser sans rendre illisible"
+      - "07 · Environnements multiples et espaces de travail"
+      - "08 · Secrets, droits d'exécution et ce qu'on ne met jamais dans le code"
+      - "09 · Terraform dans une chaîne d'intégration : plan en revue, application contrôlée"
+      - "10 · Projet : une infrastructure complète décrite, revue et appliquée"

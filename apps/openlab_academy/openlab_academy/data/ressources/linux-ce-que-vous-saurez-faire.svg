@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img" aria-label="Les dix séances du sous-parcours et ce que chacune rend possible">
+<title>Les dix séances du sous-parcours et ce que chacune rend possible</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="400" fill="var(--surface)"/>
+<text x="390" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Dix séances, et ce que vous saurez faire après chacune</text>
+<text x="390" y="54" text-anchor="middle" font-size="12" fill="var(--encre2)">Chaque ligne est une compétence vérifiable, pas un chapitre lu</text>
+<rect x="40" y="82" width="34" height="26" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="57" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">01</text>
+<text x="88" y="100" text-anchor="start" font-size="11.5" fill="var(--encre)">Se repérer dans l&#x27;arborescence et retrouver un fichier par son rôle</text>
+<rect x="40" y="112" width="34" height="26" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="57" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">02</text>
+<text x="88" y="130" text-anchor="start" font-size="11.5" fill="var(--encre)">Dire si un processus calcule, attend, ou bloque sur le matériel</text>
+<rect x="40" y="142" width="34" height="26" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="57" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">03</text>
+<text x="88" y="160" text-anchor="start" font-size="11.5" fill="var(--encre)">Lire une permission et la corriger sans ouvrir en grand</text>
+<rect x="40" y="172" width="34" height="26" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="57" y="190" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">04</text>
+<text x="88" y="190" text-anchor="start" font-size="11.5" fill="var(--encre)">Démarrer un service au bon moment et lire pourquoi il a échoué</text>
+<rect x="40" y="202" width="34" height="26" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="57" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">05</text>
+<text x="88" y="220" text-anchor="start" font-size="11.5" fill="var(--encre)">Trouver la cause d&#x27;une saturation en quatre commandes</text>
+<rect x="40" y="232" width="34" height="26" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="57" y="250" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">06</text>
+<text x="88" y="250" text-anchor="start" font-size="11.5" fill="var(--encre)">Dire pourquoi deux machines ne se voient pas</text>
+<rect x="40" y="262" width="34" height="26" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="57" y="280" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">07</text>
+<text x="88" y="280" text-anchor="start" font-size="11.5" fill="var(--encre)">Situer une panne web sur l&#x27;une des sept étapes</text>
+<rect x="40" y="292" width="34" height="26" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="57" y="310" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">08</text>
+<text x="88" y="310" text-anchor="start" font-size="11.5" fill="var(--encre)">Ouvrir un accès distant sans mot de passe et fermer le reste</text>
+<rect x="40" y="322" width="34" height="26" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="57" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">09</text>
+<text x="88" y="340" text-anchor="start" font-size="11.5" fill="var(--encre)">Écrire un script qui s&#x27;arrête au lieu de faire des dégâts</text>
+<rect x="40" y="352" width="34" height="26" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="57" y="370" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">10</text>
+<text x="88" y="370" text-anchor="start" font-size="11.5" fill="var(--encre)">Livrer un diagnostic qu&#x27;un collègue peut rejouer sans vous</text>
+</svg>

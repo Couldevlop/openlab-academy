@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Ansible, configuration et architecture
+short_introduction: >-
+  Installer et configurer des machines par le code, de façon
+  idempotente, et concevoir l'architecture qui va avec.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Provisionner une machine ne suffit pas : il faut encore installer, configurer et maintenir ce qui tourne dessus. L'idempotence, c'est-à-dire la propriété de pouvoir rejouer sans rien casser, est ce qui sépare l'automatisation d'un script qu'on n'ose lancer qu'une fois.</p>
+  <p><b>Prérequis :</b> être à l'aise avec Linux et SSH. Le parcours Systèmes et réseaux du parcours DevOps y prépare.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de provisionnement. Créer des serveurs et des réseaux relève de Terraform, qui a son propre parcours dans le parcours DevOps.</p>
+couverture: couverture-ansible.svg
+tags: [Ansible, Configuration, Automatisation, Architecture]
+card_gradient: Green
+programme:
+  - titre: "Bloc 1 — Configurer sans surprise"
+    seances:
+      - "01 · Inventaire, connexion et première exécution"
+      - "02 · Modules et idempotence : rejouer sans rien casser"
+      - "03 · Variables, faits et priorités de résolution"
+      - "04 · Rôles : structurer ce qui va être réutilisé"
+      - "05 · Gabarits et fichiers de configuration engendrés"
+  - titre: "Bloc 2 — Architecture et exploitation"
+    seances:
+      - "06 · Secrets chiffrés et séparation des environnements"
+      - "07 · Stratégies d'exécution : séquentiel, par vagues, en cas de panne"
+      - "08 · Concevoir une architecture : couches, points de défaillance, redondance"
+      - "09 · Ansible et Terraform ensemble : qui crée, qui configure"
+      - "10 · Projet : une architecture à trois couches, décrite et déployée"

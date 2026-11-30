@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Une trace ReAct, tour par tour">
+<title>Une trace ReAct, tour par tour</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="920" height="470" fill="var(--surface)"/>
+<text x="460" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Pensée, action, observation : trois lignes par tour, et rien d&#x27;autre.</text>
+<text x="460" y="60" text-anchor="middle" font-size="12" fill="var(--encre2)">C&#x27;est la forme que vous reconnaîtrez dans la documentation de n&#x27;importe quel outil agentique.</text>
+<text x="155" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">Pensée</text>
+<text x="460" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s3)">Action</text>
+<text x="765" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s2)">Observation</text>
+<rect x="30" y="112" width="250" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="155" y="142" text-anchor="middle" font-size="11" fill="var(--encre)">quelles factures dépassent</text>
+<text x="155" y="157" text-anchor="middle" font-size="11" fill="var(--encre)">trente jours de retard ?</text>
+<rect x="335" y="112" width="250" height="70" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="460" y="136" text-anchor="middle" font-size="11" fill="var(--encre)">lister_factures_impayees</text>
+<text x="460" y="151" text-anchor="middle" font-size="11" fill="var(--encre)">(age_min_jours=30,</text>
+<text x="460" y="166" text-anchor="middle" font-size="11" fill="var(--encre)">exclure_litiges=True)</text>
+<rect x="640" y="112" width="250" height="70" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="765" y="142" text-anchor="middle" font-size="11" fill="var(--encre)">cinq relançables sur douze,</text>
+<text x="765" y="157" text-anchor="middle" font-size="11" fill="var(--encre)">7 730 000 F CFA</text>
+<path d="M 280 147 L 333 147" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 585 147 L 638 147" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<path d="M 890 182 L 890 196 L 155 196 L 155 204" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<text x="14" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="var(--attenue)">1</text>
+<rect x="30" y="204" width="250" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="155" y="234" text-anchor="middle" font-size="11" fill="var(--encre)">je commence par la plus</text>
+<text x="155" y="249" text-anchor="middle" font-size="11" fill="var(--encre)">ancienne, FAC-001</text>
+<rect x="335" y="204" width="250" height="70" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="460" y="234" text-anchor="middle" font-size="11" fill="var(--encre)">preparer_brouillon_relance</text>
+<text x="460" y="249" text-anchor="middle" font-size="11" fill="var(--encre)">(facture=&quot;FAC-001&quot;)</text>
+<rect x="640" y="204" width="250" height="70" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="765" y="234" text-anchor="middle" font-size="11" fill="var(--encre)">brouillon prêt,</text>
+<text x="765" y="249" text-anchor="middle" font-size="11" fill="var(--encre)">rien n&#x27;est envoyé</text>
+<path d="M 280 239 L 333 239" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 585 239 L 638 239" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<path d="M 890 274 L 890 288 L 155 288 L 155 296" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<text x="14" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="var(--attenue)">2</text>
+<rect x="30" y="296" width="250" height="70" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="155" y="326" text-anchor="middle" font-size="11" fill="var(--encre)">aucune relance ne sort</text>
+<text x="155" y="341" text-anchor="middle" font-size="11" fill="var(--encre)">sans accord humain</text>
+<rect x="335" y="296" width="250" height="70" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="460" y="326" text-anchor="middle" font-size="11" fill="var(--encre)">enregistrer_relance_simulee</text>
+<text x="460" y="341" text-anchor="middle" font-size="11" fill="var(--encre)">(brouillon)</text>
+<rect x="640" y="296" width="250" height="70" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="765" y="326" text-anchor="middle" font-size="11" fill="var(--encre)">accord donné,</text>
+<text x="765" y="341" text-anchor="middle" font-size="11" fill="var(--encre)">simulation enregistrée</text>
+<path d="M 280 331 L 333 331" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 585 331 L 638 331" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<text x="14" y="336" text-anchor="middle" font-size="13" font-weight="600" fill="var(--attenue)">3</text>
+<rect x="230" y="396" width="460" height="48" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="460" y="416" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bon)">Réponse rendue à l&#x27;humain</text>
+<text x="460" y="434" text-anchor="middle" font-size="11" fill="var(--encre2)">cinq brouillons proposés, enregistrés en simulation après accord</text>
+<text x="460" y="462" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Aucun courriel ne part : l&#x27;agent propose, vous décidez, le dépôt garde la trace.</text>
+</svg>

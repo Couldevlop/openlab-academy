@@ -242,7 +242,7 @@ describe('Fiche d’un dossier', () => {
     const { w } = await afficher(ports)
     await ouvrirFiche(w)
     expect(w.find('[role="dialog"]').text()).toContain('Dossier dispensé de paiement.')
-    expect(w.find('button.vers-virement').exists()).toBe(false)
+    expect(w.find('button.vers-versement').exists()).toBe(false)
     expect(w.find('button.vers-delai').exists()).toBe(false)
     const etats = w.findAll('.echeancier li')
     expect(etats.map((e) => e.find('.etat').text())).toEqual(['Réglée', 'Dispensée', 'Dispensée'])
@@ -293,11 +293,11 @@ describe('Fiche d’un dossier', () => {
     expect(document.activeElement).toBe(dialogue.find('button.fermer').element)
   })
 
-  it('après un virement enregistré : focus sur le message, Tab piégé et Échap ferme encore', async () => {
+  it('après un versement constaté : focus sur le message, Tab piégé et Échap ferme encore', async () => {
     const { w } = await afficher()
     await ouvrirFiche(w)
-    await w.find('button.vers-virement').trigger('click')
-    const form = w.find('form.virement')
+    await w.find('button.vers-versement').trigger('click')
+    const form = w.find('form.versement')
     await form.find('input[name="montant"]').setValue('50000')
     await form.find('input[name="reference"]').setValue('VIR-2026-003')
     await form.find('input[name="motif"]').setValue('Relevé')
@@ -328,26 +328,26 @@ describe('Fiche d’un dossier', () => {
     expect(document.activeElement).toBe(w.find('#titre-liste').element)
   })
 
-  it('virement : montant vide et référence manquante refusés, sans appel', async () => {
+  it('versement : montant vide et référence manquante refusés, sans appel', async () => {
     const { w, ports } = await afficher()
     await ouvrirFiche(w)
-    await w.find('button.vers-virement').trigger('click')
-    const form = w.find('form.virement')
+    await w.find('button.vers-versement').trigger('click')
+    const form = w.find('form.versement')
     await form.find('input[name="motif"]').setValue('Relevé')
     await form.trigger('submit')
     await flushPromises()
-    expect(form.find('#virement-montant-erreur').text()).toBe('Indiquez le montant reçu.')
-    expect(form.find('#virement-reference-erreur').text()).toBe('Indiquez la référence du virement.')
+    expect(form.find('#versement-montant-erreur').text()).toBe('Indiquez le montant reçu.')
+    expect(form.find('#versement-reference-erreur').text()).toBe('Indiquez la référence du versement.')
     expect(form.find('input[name="montant"]').attributes('aria-invalid')).toBe('true')
     expect(document.activeElement).toBe(form.find('input[name="montant"]').element)
-    expect(ports.intendance.enregistrerVirement).not.toHaveBeenCalled()
+    expect(ports.intendance.enregistrerVersement).not.toHaveBeenCalled()
   })
 
-  it('virement enregistré : envoi, message, liste et fiche rafraîchies', async () => {
+  it('versement constaté : envoi, message, liste et fiche rafraîchies', async () => {
     const { w, ports } = await afficher()
     await ouvrirFiche(w)
-    await w.find('button.vers-virement').trigger('click')
-    const form = w.find('form.virement')
+    await w.find('button.vers-versement').trigger('click')
+    const form = w.find('form.versement')
     expect((form.find('input[name="date"]').element as HTMLInputElement).value).toBe('2026-11-02')
     await form.find('input[name="montant"]').setValue('50 000')
     await form.find('input[name="reference"]').setValue('VIR-2026-002')
@@ -355,33 +355,34 @@ describe('Fiche d’un dossier', () => {
     ports.intendance.fiche.mockResolvedValue(ficheIntendance({ paye: 60000 }))
     await form.trigger('submit')
     await flushPromises()
-    expect(ports.intendance.enregistrerVirement).toHaveBeenCalledWith('DP-0001', {
+    expect(ports.intendance.enregistrerVersement).toHaveBeenCalledWith('DP-0001', {
+      moyen: 'virement',
       montant: 50000,
       reference: 'VIR-2026-002',
       date_paiement: '2026-11-02',
       motif: 'Relevé du 2 novembre',
     })
-    expect(w.find('[role="status"].succes').text()).toBe('Virement enregistré.')
+    expect(w.find('[role="status"].succes').text()).toBe('Versement enregistré.')
     expect(ports.intendance.intendance).toHaveBeenCalledTimes(2)
     expect(ports.intendance.fiche).toHaveBeenCalledTimes(2)
-    expect(w.find('form.virement').exists()).toBe(false)
+    expect(w.find('form.versement').exists()).toBe(false)
   })
 
   it('refus du serveur affiché en texte, saisie conservée', async () => {
     const { w, ports } = await afficher()
     await ouvrirFiche(w)
-    await w.find('button.vers-virement').trigger('click')
-    const form = w.find('form.virement')
+    await w.find('button.vers-versement').trigger('click')
+    const form = w.find('form.versement')
     await form.find('input[name="montant"]').setValue('50000')
     await form.find('input[name="reference"]').setValue('VIR-2026-001')
     await form.find('input[name="motif"]').setValue('Relevé')
-    ports.intendance.enregistrerVirement.mockRejectedValue(
-      new ErreurDepot('refus', ['Cette référence de virement est déjà enregistrée.']),
+    ports.intendance.enregistrerVersement.mockRejectedValue(
+      new ErreurDepot('refus', ['Cette référence de versement est déjà enregistrée.']),
     )
     await form.trigger('submit')
     await flushPromises()
-    expect(w.find('form.virement [role="alert"]').text()).toBe('Cette référence de virement est déjà enregistrée.')
-    expect((w.find('input[name="reference"]').element as HTMLInputElement).value).toBe('VIR-2026-001')
+    expect(w.find('form.versement [role="alert"]').text()).toBe('Cette référence de versement est déjà enregistrée.')
+    expect((w.find('form.versement input[name="reference"]').element as HTMLInputElement).value).toBe('VIR-2026-001')
   })
 
   it('délai : échéance concernée, date après aujourd’hui et motif obligatoires, puis envoi', async () => {

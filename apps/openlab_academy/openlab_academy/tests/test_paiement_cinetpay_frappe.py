@@ -14,6 +14,7 @@ from openlab_academy.entrypoints import paiement, paiement_api
 from openlab_academy.infrastructure.cinetpay import CHAMPS_JETON
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe
 from openlab_academy.tests.http_simule import Reponse
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
 from openlab_academy.tests.test_paiement_inscription_frappe import cohorte, dossier_de, inscrire
@@ -393,3 +394,9 @@ class TestReconciliationAuRetour(TestRetourEtExposition):
         self.assertEqual(self.revenir(simule, utilisateur=autre)[0], f"/espace/paiement/{self.cours}")
         self.assertEqual(simule.appels, [])
         self.assertEqual(self.statut_paiement(), (10000, "en_attente"))
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

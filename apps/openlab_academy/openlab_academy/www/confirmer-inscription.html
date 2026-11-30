@@ -1,0 +1,56 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Confirmer mon inscription") }}{% endblock %}
+
+{% block page_content %}
+<main class="ol-confirmation">
+  <div class="ol-filet"></div>
+  <h1 class="text-3xl">{{ _("Confirmer mon inscription") }}</h1>
+
+  {% if jeton %}
+  <p>{{ _("Un dernier geste : confirmez que cette boîte est bien la vôtre, et votre accès s'ouvre.") }}</p>
+  <p>
+    <button class="ol-bouton" type="button" data-role="confirmer" data-jeton="{{ jeton | e }}"
+            data-refus="{{ _("Ce lien de confirmation n’est plus valable. Redemandez votre inscription depuis la fiche du parcours.") | e }}">
+      {{ _("Je confirme mon inscription") }}
+    </button>
+  </p>
+  <p class="ol-confirmation-etat" data-role="etat" role="status" aria-live="polite"></p>
+  {% else %}
+  <p>{{ _("Ce lien est incomplet. Reprenez-le dans le courriel reçu, ou redemandez votre inscription depuis la fiche du parcours.") }}</p>
+  <p><a class="ol-bouton" href="{{ lien_catalogue }}">{{ _("Voir le catalogue") }}</a></p>
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block script %}
+<script>
+// Le clic, et lui seul, confirme. Le chargement de la page n'écrit rien : un client de messagerie
+// qui précharge le lien, ou un antivirus de passerelle qui l'inspecte, ne consomment pas le jeton.
+(function () {
+  var bouton = document.querySelector('[data-role="confirmer"]');
+  if (!bouton) { return; }
+  var etat = document.querySelector('[data-role="etat"]');
+  var messageRefus = bouton.dataset.refus;
+  bouton.addEventListener("click", function () {
+    bouton.disabled = true;
+    etat.textContent = "{{ _("Confirmation en cours…") }}";
+    frappe.call({
+      method: "openlab_academy.entrypoints.site_api.confirmer_demande",
+      type: "POST",
+      args: { jeton: bouton.dataset.jeton },
+      callback: function (reponse) {
+        var destination = (reponse && reponse.message && reponse.message.destination) || "/login";
+        window.location.href = destination;
+      },
+      error: function () {
+        bouton.disabled = false;
+        // Le message vient du gabarit par un attribut, et non d'un littéral Jinja : une
+        // apostrophe française y refermerait la chaîne, et la page tomberait en 500.
+        etat.textContent = messageRefus;
+      }
+    });
+  });
+})();
+</script>
+{% endblock %}

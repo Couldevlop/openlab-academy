@@ -1,0 +1,1438 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les six suivants : fondamentaux systèmes et versioning, CI/CD, conteneurisation et orchestration,
+# infrastructure as code, cloud, puis monitoring et DevSecOps. Un capstone traverse le parcours entier ;
+# celui de ce fichier lui est propre et n'engage que ce sous-parcours.
+domaine: systeme
+title: "Culture DevOps et méthodes agiles"
+short_introduction: >-
+  Pourquoi les équipes qui livrent dix fois par jour tombent
+  moins souvent en panne que celles qui livrent deux fois par an, et comment on mesure ce qui sépare
+  les deux.
+description: >-
+  <p><b>Pour qui.</b> Développeur, administrateur système, chef de projet ou responsable technique qui
+  vit la livraison comme une épreuve : des mises en production le vendredi soir, des correctifs qui en
+  cassent d'autres, et deux équipes qui se renvoient la responsabilité des pannes.</p>
+  <p><b>Prérequis :</b> avoir participé à la livraison d'un logiciel, à n'importe quel poste. Aucune
+  compétence en programmation n'est exigée : ce sous-parcours porte sur l'organisation du travail, pas
+  sur un outil.</p>
+  <p><b>Ce que vous saurez faire :</b> mesurer la performance de livraison de votre équipe avec les
+  quatre indicateurs DORA, cartographier votre flux de valeur et nommer ses goulots, conduire une
+  rétrospective et un post-mortem sans blâme, et défendre un plan de changement devant une direction
+  qui finance des outils plutôt que des pratiques.</p>
+  <p><b>Format :</b> huit séances de six heures, un livrable par séance, trois projets de portfolio et
+  un projet final soutenu devant un jury.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une formation à Docker, Kubernetes, Jenkins ou Terraform.
+  Ces outils ont leurs sous-parcours dans le parcours DevOps. Ici, on apprend à décider lesquels installer, et
+  pourquoi la plupart des transformations DevOps échouent en ayant tout installé.</p>
+  <p><b>Évaluation :</b> livrables hebdomadaires 30 %, portfolio 30 %, projet final 40 %.</p>
+couverture: couverture-culture-devops.svg
+tags: [DevOps, Agilité, Organisation, Lean, DORA]
+card_gradient: Orange
+parametres:
+  projets_par_portfolio: 3
+  heures_par_module: 6
+  questions_par_quiz: 5
+blocs:
+  - title: "Bloc 1 — D'où vient le mur, et ce qu'il coûte (séances 1 à 3)"
+    modules:
+      - num: "01"
+        title: "Le mur entre ceux qui construisent et ceux qui exploitent"
+        contenu: >-
+          L'origine du cloisonnement, ce qu'il coûte en argent et en nuits blanches, et pourquoi
+          l'automatisation seule ne le fait pas tomber. Les trois voies de Gene Kim : le flux, le
+          retour, l'expérimentation.
+        livrable: "Le récit chiffré d'un incident vécu, avec la part du cloisonnement dans sa durée."
+        mise_en_situation: >-
+          Une direction vous annonce : « nous passons à DevOps, nous avons acheté des licences
+          Jenkins et recruté deux ingénieurs DevOps ». Expliquez en dix lignes pourquoi cette phrase
+          contient trois erreurs, et ce que vous proposez à la place.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez expliquer d'où vient la séparation entre
+              développement et exploitation, nommer ce qu'elle coûte en chiffres plutôt qu'en
+              impressions, et reconnaître les trois pratiques qui la font tomber.
+
+              Vous savez aussi répondre à la confusion la plus répandue du domaine : DevOps n'est ni un
+              métier, ni un outil, ni une équipe. C'est une façon d'organiser le travail entre des gens
+              qui ont des primes opposées.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une fintech d'Abidjan livre sa nouvelle application de transfert d'argent un jeudi soir.
+              À vingt-deux heures, les paiements échouent un sur cinq. L'équipe de développement dit
+              que le code fonctionne sur son poste. L'équipe d'exploitation dit que rien n'a changé sur
+              les serveurs. Personne ne ment.
+
+              Il faudra onze heures pour découvrir que la version de la bibliothèque de chiffrement
+              installée en production datait de huit mois, et que personne n'avait de raison de le
+              savoir : les développeurs ne voyaient pas les serveurs, les exploitants ne lisaient pas
+              les dépendances.
+
+              Onze heures. Pas pour corriger : la correction prendra quatre minutes. Onze heures pour
+              que l'information traverse un mur que l'organigramme avait construit.
+            figures:
+              - nom: devops-anatomie-incident.svg
+                legende: >-
+                  Le temps d'un incident ne part pas dans la technique : la barre verte est le
+                  correctif, tout le reste est de la circulation d'information
+          - titre: "La notion : pourquoi le mur existe, et à qui il profite"
+            texte: >-
+              Le cloisonnement n'est pas une négligence, c'est une conséquence. On a longtemps mesuré
+              les développeurs sur le nombre de fonctionnalités livrées, et les exploitants sur la
+              disponibilité du service. Ces deux primes sont contraires : toute livraison est un risque
+              pour celui qui tient la disponibilité, et toute prudence est un retard pour celui qui
+              tient le rythme.
+
+              Tant que les deux équipes sont évaluées sur des grandeurs opposées, aucun outil ne les
+              réconcilie. On a vu des organisations installer une chaîne d'intégration complète et
+              garder trois semaines de délai avant une mise en production, parce que le comité de
+              validation du jeudi n'avait pas changé.
+
+              Gene Kim résume les pratiques qui défont ce nœud en trois voies. La première est le flux :
+              rendre visible le chemin complet d'une idée jusqu'à l'utilisateur, et raccourcir ce
+              chemin. La deuxième est le retour : faire remonter l'information d'aval en amont, vite et
+              sans punition. La troisième est l'expérimentation : accepter que l'on apprenne en
+              produisant des erreurs petites et fréquentes plutôt que rares et énormes.
+
+              Les trois sont des règles d'organisation. Aucune ne nomme un logiciel.
+            figures:
+              - nom: devops-trois-voies.svg
+                legende: >-
+                  Les trois voies se renforcent : sans flux visible, pas de retour utile ; sans
+                  retour sans punition, aucune expérimentation n'est tentée
+            tableaux:
+              - titre: "Deux primes contraires, et ce qu'elles produisent"
+                entetes: ["", "Développement", "Exploitation"]
+                lignes:
+                  - ["Mesuré sur", "les fonctionnalités livrées", "la disponibilité du service"]
+                  - ["Donc toute livraison est", "un succès à inscrire", "un risque à contenir"]
+                  - ["Donc toute prudence est", "un retard imposé", "une précaution normale"]
+                  - ["Réaction à un incident", "« le code marche chez moi »", "« rien n'a changé ici »"]
+                  - ["Ce que l'outil change", "rien, tant que les primes tiennent", "rien, tant que les primes tiennent"]
+          - titre: "À la main : chiffrer un incident que vous avez vécu"
+            texte: >-
+              Prenez un incident réel auquel vous avez participé. Reconstituez sa chronologie minute par
+              minute : l'heure du premier symptôme, l'heure où quelqu'un l'a su, l'heure où la bonne
+              personne l'a su, l'heure du diagnostic, l'heure du correctif, l'heure du retour à la
+              normale.
+
+              Marquez ensuite, pour chaque intervalle, ce qui a consommé le temps : le diagnostic
+              technique, l'attente d'une autorisation, la recherche de la personne qui savait, ou le
+              correctif lui-même. Dans la plupart des récits que vous écrirez, le correctif occupe moins
+              de cinq pour cent du total.
+
+              C'est ce rapport qui fait comprendre DevOps à une direction, et aucune présentation ne le
+              remplace.
+            tableaux:
+              - titre: "La trame de votre chronologie : une ligne par intervalle"
+                entetes: [Intervalle, Ce qu'on note, Ce qui a consommé le temps]
+                lignes:
+                  - ["Panne → premier symptôme visible", "heure exacte, source du signal", "détection automatique, ou un client qui appelle ?"]
+                  - ["Symptôme → quelqu'un le sait", "heure, et qui", "surveillance absente, alerte ignorée, mauvais destinataire"]
+                  - ["→ la bonne personne le sait", "heure, et comment", "recherche de qui sait, astreinte mal définie"]
+                  - ["→ diagnostic établi", "heure, et ce qui a servi", "accès manquant, traces absentes, environnement inconnu"]
+                  - ["→ correctif prêt", "heure", "la seule ligne vraiment technique"]
+                  - ["→ correctif en production", "heure", "attente d'autorisation, fenêtre de déploiement"]
+                  - ["→ retour à la normale", "heure, et qui l'a confirmé", "vérification manuelle, absence d'indicateur"]
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de créer une « équipe DevOps ». On ajoute alors un troisième mur au
+              lieu d'en retirer un, et les deux équipes d'origine délèguent à la nouvelle le soin de se
+              parler.
+
+              Le deuxième est de confondre vitesse et précipitation. Les équipes qui livrent souvent
+              tombent moins en panne, mais pas parce qu'elles vont vite : parce qu'elles livrent de
+              petits changements qu'on sait annuler.
+
+              Le troisième est de chercher un coupable après un incident. Une organisation qui punit
+              apprend seulement à cacher, et le prochain incident durera plus longtemps que celui-ci.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le récit chiffré d'un incident vécu, en deux pages au plus : la chronologie
+              minutée, la répartition du temps par cause, et la part imputable au cloisonnement plutôt
+              qu'à la difficulté technique.
+
+              Terminez par une phrase : ce que cet incident aurait coûté si l'information avait circulé
+              immédiatement. C'est le chiffre que vous réutiliserez à la séance 8 pour défendre un plan
+              de changement.
+        quiz:
+          - question: "DevOps désigne avant tout :"
+            options:
+              - "une façon d'organiser le travail entre développement et exploitation"
+              - "un métier d'ingénieur spécialisé"
+              - "une chaîne d'outils d'automatisation"
+              - "une équipe dédiée aux mises en production"
+            bonnes: [1]
+            explication: >-
+              Les outils et les rôles en découlent, ils ne le définissent pas. Créer une « équipe
+              DevOps » ajoute souvent un mur au lieu d'en retirer un.
+          - question: "Pourquoi le cloisonnement entre les deux équipes persiste-t-il malgré l'automatisation ?"
+            options:
+              - "Parce que les deux équipes sont évaluées sur des grandeurs opposées"
+              - "Parce que les outils sont trop complexes"
+              - "Parce que les développeurs refusent d'apprendre"
+              - "Parce que les serveurs sont mal configurés"
+            bonnes: [1]
+            explication: >-
+              Tant que livrer vite et rester disponible restent deux primes contraires, aucun outil ne
+              réconcilie les deux équipes.
+          - question: "Les trois voies de Gene Kim sont :"
+            options:
+              - "le flux, le retour, l'expérimentation"
+              - "le code, le test, le déploiement"
+              - "planifier, construire, exploiter"
+              - "la vitesse, la qualité, le coût"
+            bonnes: [1]
+            explication: >-
+              Rendre le chemin visible et court, faire remonter l'information sans punition, et
+              apprendre par des erreurs petites et fréquentes.
+          - question: "Dans un incident typique, le temps de correction représente généralement :"
+            options:
+              - "une part faible du temps total de l'incident"
+              - "la majorité du temps total"
+              - "exactement la moitié du temps total"
+              - "la totalité du temps, par définition"
+            bonnes: [1]
+            explication: >-
+              L'essentiel du temps part en détection, en recherche de la bonne personne et en attente
+              d'autorisation. C'est là que se gagne la disponibilité.
+          - question: "Chercher un responsable après un incident produit surtout :"
+            options:
+              - "une organisation qui apprend à cacher ses incidents"
+              - "une baisse durable du nombre d'incidents"
+              - "une meilleure documentation technique"
+              - "une accélération des correctifs"
+            bonnes: [1]
+            explication: >-
+              La punition supprime l'information, pas la cause. Le prochain incident durera plus
+              longtemps parce qu'il sera signalé plus tard.
+      - num: "02"
+        title: "Agile, Scrum, Kanban : ce que chacun résout, et ce qu'il ne résout pas"
+        contenu: >-
+          Le manifeste agile lu dans le texte, Scrum et Kanban comparés sur ce qu'ils régulent
+          vraiment, et le « Scrum d'apparence » : les cérémonies tenues, les principes abandonnés.
+        livrable: "Le diagnostic écrit du mode de travail actuel de votre équipe, avec trois écarts nommés."
+        mise_en_situation: >-
+          Une équipe tient ses mêlées quotidiennes, ses revues et ses rétrospectives depuis deux ans,
+          et livre toujours deux fois par an. Nommez ce qui ne fonctionne pas, et dites par quoi vous
+          commenceriez.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez lire le manifeste agile sans le confondre avec
+              Scrum, choisir entre Scrum et Kanban selon la nature du travail de votre équipe, et
+              reconnaître les signes d'une méthode appliquée dans la forme et vidée dans le fond.
+
+              Vous savez surtout dire ce que l'agilité ne résout pas. C'est ce qui vous évitera de
+              promettre à une direction un résultat qui ne viendra pas.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une équipe de dix personnes dans une société de services d'Abidjan applique Scrum depuis
+              deux ans. Elle tient la mêlée tous les matins à neuf heures, planifie des sprints de deux
+              semaines, fait une revue le vendredi et une rétrospective dans la foulée. Tout le rituel
+              est là.
+
+              Pourtant le client reçoit une version deux fois par an, les sprints se terminent
+              systématiquement avec un tiers des tâches non finies, et la rétrospective produit chaque
+              fois les trois mêmes constats, qu'on recopie d'une fois sur l'autre.
+
+              Rien ici n'est un défaut d'application de Scrum. Tout est un défaut de ce que Scrum
+              suppose : que l'équipe puisse livrer à la fin du sprint. Si la mise en production demande
+              une validation d'un comité mensuel, le sprint de deux semaines est une fiction.
+          - titre: "La notion : réguler le temps ou réguler le flux"
+            texte: >-
+              Le manifeste agile de 2001 tient en quatre phrases qui opposent des valeurs à d'autres
+              valeurs, sans jamais les interdire : les personnes et leurs interactions plus que les
+              processus et les outils, un logiciel qui fonctionne plus qu'une documentation exhaustive,
+              la collaboration avec le client plus que la négociation contractuelle, l'adaptation au
+              changement plus que le suivi d'un plan. Ce n'est pas une méthode, c'est un arbitrage.
+
+              Scrum régule le temps. Il découpe le travail en sprints de durée fixe, engage un contenu
+              pour chaque sprint, et interdit d'y ajouter en cours de route. C'est efficace quand on
+              peut prévoir à deux semaines et quand le travail arrive par lots. C'est inopérant quand
+              l'urgence entre tous les jours, ce qui est la condition normale d'une équipe
+              d'exploitation.
+
+              Kanban régule le flux. Il ne fixe pas de durée : il limite le nombre de tâches en cours,
+              rend le travail visible sur un tableau à colonnes, et mesure le temps qu'une tâche met à
+              traverser. Il convient là où le travail arrive de façon continue et imprévisible.
+
+              La limite de travail en cours est la mécanique la moins intuitive et la plus efficace des
+              deux. Une équipe qui commence dix choses et n'en finit aucune livre moins vite qu'une
+              équipe qui s'interdit d'en avoir plus de trois ouvertes, non par discipline morale, mais
+              parce que chaque tâche commencée immobilise du travail déjà payé qui ne rapporte rien
+              tant qu'il n'est pas fini.
+            figures:
+              - nom: devops-scrum-ou-kanban.svg
+                legende: >-
+                  Scrum fixe la durée et engage le contenu ; Kanban ne fixe aucune durée mais limite
+                  le nombre de tâches ouvertes
+              - nom: devops-limite-travail-en-cours.svg
+                legende: >-
+                  Même capacité, même durée, même effort : seule la limite de tâches ouvertes change,
+                  et elle décide de ce qui est réellement livré
+            tableaux:
+              - titre: "Choisir selon la nature du travail, pas selon la mode"
+                entetes: [Ce que vit votre équipe, Régulation qui convient, Pourquoi]
+                lignes:
+                  - ["Le travail arrive par lots, prévisible à deux semaines", "Scrum", "l'engagement de sprint a un sens"]
+                  - ["L'urgence entre tous les jours", "Kanban", "un sprint interrompu chaque jour n'engage rien"]
+                  - ["Exploitation et astreinte", "Kanban", "le flux est subi, pas planifié"]
+                  - ["Projet neuf avec une échéance", "Scrum", "le rythme fixe cadence la décision"]
+                  - ["Les deux à la fois", "deux tableaux distincts", "une équipe peut réguler le temps sur un flux et le flux sur l'autre"]
+          - titre: "À la main : le diagnostic de votre équipe"
+            texte: >-
+              Répondez par écrit à six questions sur votre équipe actuelle. Combien de choses sont
+              commencées et non finies en ce moment ? Combien de temps s'écoule entre le moment où une
+              demande arrive et celui où l'utilisateur en profite ? Qui a le droit d'arrêter la chaîne
+              quand quelque chose ne va pas ? Que décide-t-on réellement en rétrospective, et qu'en
+              reste-t-il un mois après ? Combien de validations une livraison traverse-t-elle ? Qui
+              peut mettre en production sans demander la permission ?
+
+              Les trois dernières questions révèlent presque toujours l'écart le plus large entre la
+              méthode affichée et le travail réel.
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le Scrum d'apparence : toutes les cérémonies, aucun des principes.
+              On le reconnaît à une rétrospective qui ne change jamais rien, et à un sprint qui se
+              termine sans que rien ne soit livrable.
+
+              Le deuxième est de croire qu'il faut choisir entre Scrum et Kanban une fois pour toutes.
+              Beaucoup d'équipes régulent le temps sur les projets et le flux sur l'exploitation, avec
+              deux tableaux distincts.
+
+              Le troisième est d'attendre de l'agilité qu'elle règle un problème de livraison. Une
+              équipe parfaitement agile qui doit attendre un comité mensuel pour mettre en production
+              reste bloquée à une livraison par mois. C'est précisément ce que les sous-parcours
+              suivants du parcours viennent débloquer.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le diagnostic de votre équipe en deux pages : les réponses aux six questions, puis
+              trois écarts nommés entre la méthode affichée et le travail réel.
+
+              Pour chaque écart, dites ce qui le cause et quelle serait la plus petite action qui le
+              réduirait. Pas un plan de transformation : la plus petite action.
+        quiz:
+          - question: "Le manifeste agile énonce avant tout :"
+            options:
+              - "des arbitrages entre valeurs, sans interdire celles de droite"
+              - "une méthode de gestion de projet détaillée"
+              - "les règles des sprints et des mêlées"
+              - "une liste d'outils recommandés"
+            bonnes: [1]
+            explication: >-
+              Chaque phrase dit « plus que », jamais « au lieu de ». La documentation et les contrats
+              gardent leur place, au second rang.
+          - question: "La différence principale entre Scrum et Kanban est que :"
+            options:
+              - "Scrum régule le temps, Kanban régule le flux"
+              - "Scrum est agile, Kanban ne l'est pas"
+              - "Scrum s'applique au code, Kanban à l'infrastructure"
+              - "Kanban impose des sprints plus courts"
+            bonnes: [1]
+            explication: >-
+              Scrum fixe des itérations de durée constante ; Kanban ne fixe pas de durée mais limite le
+              travail en cours et mesure le temps de traversée.
+          - question: "Limiter le travail en cours accélère la livraison parce que :"
+            options:
+              - "le travail commencé et non fini immobilise un coût qui ne rapporte rien"
+              - "les équipes travaillent plus vite sous contrainte"
+              - "cela réduit le nombre de demandes reçues"
+              - "cela supprime les réunions"
+            bonnes: [1]
+            explication: >-
+              Dix tâches ouvertes et aucune finie ne produisent aucune valeur ; trois ouvertes et
+              terminées en produisent trois.
+          - question: "Un « Scrum d'apparence » se reconnaît surtout à :"
+            options:
+              - "des rétrospectives qui ne changent jamais rien"
+              - "des sprints de deux semaines"
+              - "l'absence de chef de projet"
+              - "l'usage d'un tableau physique"
+            bonnes: [1]
+            explication: >-
+              Les cérémonies sont tenues, les principes abandonnés. La rétrospective stérile en est le
+              signe le plus fiable.
+          - question: "Une équipe agile qui attend un comité mensuel pour mettre en production :"
+            options:
+              - "reste limitée à une livraison par mois, quelle que soit sa méthode"
+              - "devient automatiquement plus rapide"
+              - "n'applique pas correctement les mêlées"
+              - "doit passer de Scrum à Kanban"
+            bonnes: [1]
+            explication: >-
+              L'agilité de l'équipe ne déplace pas un goulot situé hors de l'équipe. C'est un problème
+              de chaîne de livraison, pas de méthode.
+      - num: "03"
+        title: "Cartographier le flux de valeur, et trouver le goulot"
+        contenu: >-
+          La cartographie du flux de valeur : temps de traitement contre temps d'attente, taux de
+          passage du premier coup, et et la règle de la contrainte : toute amélioration hors du goulot
+          est une illusion.
+        livrable: "La carte du flux de valeur de votre équipe, du besoin exprimé à l'utilisateur servi."
+        mise_en_situation: >-
+          On vous propose d'investir dans des serveurs de compilation deux fois plus rapides, ce qui
+          ferait passer la compilation de huit à quatre minutes. La validation métier, elle, prend
+          onze jours. Répondez à la proposition, chiffres à l'appui.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez dessiner le chemin complet d'une demande, de son
+              expression jusqu'à l'utilisateur servi, en distinguant à chaque étape le temps où l'on
+              travaille du temps où l'on attend.
+
+              Vous savez aussi identifier la contrainte du système, et expliquer pourquoi améliorer
+              n'importe quoi d'autre ne change rien au résultat.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une équipe se plaint de la lenteur de ses livraisons. On l'écoute, et on entend parler de
+              compilation : huit minutes, c'est trop, il faudrait des machines plus puissantes. Le devis
+              est de quatre millions de francs.
+
+              On dessine alors le chemin complet d'une demande. Expression du besoin : deux jours
+              d'attente avant la première réponse. Spécification : un jour de travail, six jours
+              d'attente de validation. Développement : trois jours de travail. Revue de code : quinze
+              minutes de travail, deux jours d'attente. Compilation et tests : huit minutes.
+              Validation métier : onze jours d'attente. Mise en production : deux heures, le jeudi
+              suivant.
+
+              Total : vingt-six jours, dont quatre jours de travail réel. La compilation pèse huit
+              minutes sur vingt-six jours. Les quatre millions achèteraient quatre minutes.
+            figures:
+              - nom: devops-carte-flux-valeur.svg
+                legende: >-
+                  La même demande, étape par étape : en vert le temps où quelqu'un agit, en rouge la
+                  contrainte qui décide à elle seule du débit
+          - titre: "La notion : temps de traversée, temps de travail, et contrainte"
+            texte: >-
+              Une cartographie de flux de valeur note, pour chaque étape, deux durées distinctes : le
+              temps de traitement, pendant lequel quelqu'un agit, et le temps d'attente, pendant lequel
+              le travail dort dans une file. Leur somme est le temps de traversée. Le rapport entre le
+              temps de travail et le temps de traversée s'appelle l'efficacité du flux ; dans la
+              plupart des organisations qui n'ont jamais mesuré, il se situe entre cinq et quinze pour
+              cent.
+
+              On note aussi, à chaque étape, le taux de passage du premier coup : la proportion de
+              travaux qui franchissent l'étape sans revenir en arrière. Une revue qui renvoie la moitié
+              des demandes double le trafic de toutes les étapes en amont.
+
+              La contrainte, ou goulot, est l'étape qui limite le débit de l'ensemble. La règle est
+              sévère et contre-intuitive : toute amélioration apportée ailleurs qu'au goulot
+              n'améliore rien. Elle produit seulement du stock en attente devant le goulot. C'est
+              pourquoi on commence toujours par le trouver, et jamais par optimiser ce qu'on sait
+              optimiser.
+            tableaux:
+              - titre: "Les trois mesures d'une étape, et ce que chacune révèle"
+                entetes: [Mesure, Définition, Ce qu'elle révèle quand elle est mauvaise]
+                lignes:
+                  - ["Temps de traitement", "durée pendant laquelle quelqu'un agit", "un manque de compétence ou d'outil, et c'est le cas le plus rare"]
+                  - ["Temps d'attente", "durée pendant laquelle le travail dort dans une file", "une file, une autorisation, une personne unique, et c'est presque toujours là"]
+                  - ["Taux de passage du premier coup", "part des travaux qui ne reviennent pas en arrière", "une spécification floue en amont ; chaque retour double le trafic amont"]
+                  - ["Efficacité du flux", "temps de travail ÷ temps de traversée", "entre 5 et 15 % dans une organisation qui n'a jamais mesuré"]
+          - titre: "À la main : dessiner votre flux"
+            texte: >-
+              Prenez une demande réelle, achevée et récente, et remontez sa trace dans vos outils :
+              billet, dépôt, messagerie, courriels. Notez les horodatages. Dessinez une bande par étape,
+              avec le temps de traitement au-dessus et le temps d'attente en dessous.
+
+              Calculez l'efficacité du flux, puis entourez l'étape qui porte le plus grand temps
+              d'attente. Posez-vous enfin la seule question utile : qu'est-ce qui, exactement, retient
+              le travail à cet endroit ? Une personne indisponible, une autorisation, un environnement
+              partagé, une compétence que seul quelqu'un possède ?
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de cartographier le processus officiel plutôt que le chemin réel.
+              La carte doit sortir des horodatages, pas d'une réunion.
+
+              Le deuxième est de mesurer une demande exemplaire. Prenez-en trois, dont une qui s'est
+              mal passée : la moyenne ment moins que l'anecdote, et la queue de distribution dit plus
+              que la moyenne.
+
+              Le troisième est d'optimiser ce qu'on sait faire. La compilation se mesure facilement et
+              s'améliore avec un chèque ; une validation métier de onze jours demande une conversation
+              difficile avec quelqu'un qui ne dépend pas de vous. C'est précisément pour cela que
+              presque tout le monde achète des serveurs.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez la carte du flux de valeur de votre équipe, établie sur trois demandes réelles :
+              les étapes, les deux durées de chacune, les taux de passage du premier coup, l'efficacité
+              du flux calculée, et la contrainte entourée.
+
+              Ajoutez une ligne : ce que coûterait de desserrer la contrainte, et ce que cela ferait
+              gagner sur le temps de traversée total.
+        quiz:
+          - question: "L'efficacité du flux se calcule comme :"
+            options:
+              - "le temps de travail réel divisé par le temps de traversée total"
+              - "le nombre de livraisons par mois"
+              - "le temps de compilation divisé par le temps de test"
+              - "la part des demandes acceptées du premier coup"
+            bonnes: [1]
+            explication: >-
+              Elle mesure la part du temps où quelqu'un agit réellement. Sans mesure, elle se situe
+              souvent entre cinq et quinze pour cent.
+          - question: "Améliorer une étape qui n'est pas le goulot produit :"
+            options:
+              - "du stock en attente devant le goulot, sans gain de débit"
+              - "un gain proportionnel sur le temps total"
+              - "une amélioration du taux de qualité"
+              - "une réduction du nombre d'étapes"
+            bonnes: [1]
+            explication: >-
+              Le débit d'une chaîne est celui de sa contrainte. Accélérer ailleurs ne fait qu'alimenter
+              la file plus vite.
+          - question: "Le taux de passage du premier coup mesure :"
+            options:
+              - "la proportion de travaux qui franchissent une étape sans revenir en arrière"
+              - "la vitesse de traitement d'une étape"
+              - "le nombre de personnes affectées à une étape"
+              - "la durée d'attente moyenne"
+            bonnes: [1]
+            explication: >-
+              Une étape qui renvoie la moitié des travaux double le trafic de toutes celles qui la
+              précèdent.
+          - question: "Une carte de flux de valeur doit être établie à partir :"
+            options:
+              - "des horodatages réels de demandes achevées"
+              - "du processus décrit dans la procédure qualité"
+              - "d'un atelier avec les responsables d'équipe"
+              - "des estimations faites en début de projet"
+            bonnes: [1]
+            explication: >-
+              Le processus officiel décrit ce qui devrait se passer ; les horodatages disent ce qui
+              s'est passé. L'écart entre les deux est souvent l'essentiel du sujet.
+          - question: "Face à une compilation de huit minutes dans un flux de vingt-six jours, la priorité est :"
+            options:
+              - "de traiter l'étape qui porte le plus grand temps d'attente"
+              - "d'acheter des serveurs de compilation plus rapides"
+              - "de paralléliser les tests"
+              - "de réduire le nombre de développeurs"
+            bonnes: [1]
+            explication: >-
+              Huit minutes sur vingt-six jours ne pèsent rien. La contrainte est ailleurs, et c'est
+              elle seule qui décide du débit.
+  - title: "Bloc 2 — Les cinq piliers, et ce qu'on mesure (séances 4 à 6)"
+    modules:
+      - num: "04"
+        title: "CALMS : culture, automatisation, lean, mesure, partage"
+        contenu: >-
+          Les cinq piliers du modèle CALMS, l'ordre dans lequel ils tiennent, et pourquoi la plupart
+          des transformations commencent par l'automatisation et échouent faute de culture.
+        livrable: "L'auto-évaluation de votre organisation sur les cinq piliers, chiffrée et justifiée."
+        mise_en_situation: >-
+          Une entreprise a installé GitLab CI, Docker et un tableau de bord Grafana en six mois. Les
+          délais de livraison n'ont pas bougé. Diagnostiquez avec le modèle CALMS, et dites quel
+          pilier vous traiteriez en premier.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez évaluer une organisation sur les cinq piliers
+              CALMS, nommer celui qui manque, et expliquer pourquoi l'ordre dans lequel on les
+              aborde décide de la réussite.
+
+              Vous savez surtout répondre à la question qui revient dans toutes les directions : par
+              quoi commence-t-on ? La réponse n'est pas celle que le budget attend.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une entreprise de services financiers investit six mois et un budget conséquent. Elle
+              installe une chaîne d'intégration, conteneurise ses applications, monte un tableau de
+              bord. Techniquement, tout fonctionne : la chaîne compile en huit minutes, les
+              conteneurs se déploient d'une commande, les courbes sont belles.
+
+              Au bout de six mois, le délai entre une demande métier et sa mise en service n'a pas
+              bougé d'un jour. Les déploiements sont toujours mensuels, décidés par le même comité,
+              et l'équipe d'exploitation refuse toujours les livraisons du vendredi.
+
+              Rien n'a échoué techniquement. Ce qui a échoué, c'est l'idée qu'on pouvait acheter un
+              changement d'organisation.
+          - titre: "La notion : cinq piliers, et un seul ordre qui tient"
+            texte: >-
+              Le modèle CALMS nomme cinq conditions. La culture, d'abord : la responsabilité du
+              service rendu est partagée, et l'erreur est traitée comme une information plutôt que
+              comme une faute. L'automatisation ensuite : tout geste répété et faillible est confié à
+              une machine. Le lean, c'est-à-dire les petits lots, le flux tiré et la chasse aux
+              attentes. La mesure : on décide sur des chiffres, et l'on choisit des chiffres qu'on ne
+              peut pas truquer sans améliorer quelque chose. Le partage enfin : le savoir circule, les
+              incidents s'écrivent, et personne ne détient seul une procédure.
+
+              Les cinq ne sont pas indépendants, et surtout ils ne se traitent pas dans n'importe quel
+              ordre. Automatiser un processus cassé ne fait qu'accélérer la casse : on obtient les
+              mêmes décisions, plus vite, avec une facture d'outillage en plus. Mesurer sans culture
+              produit de la surveillance, et la surveillance produit des chiffres arrangés. Partager
+              sans sécurité psychologique produit des comptes rendus où il ne s'est jamais rien passé.
+
+              La culture n'est pas le pilier mou de la liste, celui qu'on met pour faire bien. C'est
+              celui qui conditionne l'effet de tous les autres, et c'est pour cela qu'il figure en
+              premier.
+            figures:
+              - nom: devops-piliers-calms.svg
+                legende: >-
+                  Presque toutes les transformations commencent par l'automatisation parce qu'elle
+                  s'achète, et échouent faute de culture parce qu'elle se construit
+          - titre: "À la main : évaluer votre organisation"
+            texte: >-
+              Notez votre organisation de zéro à quatre sur chacun des cinq piliers, en vous appuyant
+              sur la grille ci-dessous. La règle est de ne jamais noter une intention : seule une
+              pratique observable compte, et vous devez pouvoir citer un fait à l'appui de chaque
+              note.
+
+              Classez ensuite les cinq notes. La plus basse n'est pas forcément celle à traiter
+              d'abord : si la culture est à un et l'automatisation à trois, c'est la culture qui
+              bloque le rendement de tout le reste.
+            tableaux:
+              - titre: "Grille d'auto-évaluation : ce qu'on observe, pas ce qu'on déclare"
+                entetes: [Pilier, "Niveau 0 : absent", "Niveau 2 : partiel", "Niveau 4 : installé"]
+                lignes:
+                  - ["Culture", "on cherche un responsable après chaque incident", "les post-mortems existent mais nomment des personnes", "l'erreur est une information ; les quasi-accidents s'écrivent"]
+                  - ["Automatisation", "chaque déploiement est une suite de gestes manuels", "la compilation est automatique, le déploiement non", "aucun geste répété n'est fait à la main"]
+                  - ["Lean", "les livraisons regroupent des mois de travail", "des lots plus petits, mais des branches de plusieurs semaines", "intégration quotidienne, lots d'une journée"]
+                  - ["Mesure", "aucun chiffre, ou des chiffres par personne", "des chiffres techniques sans lien avec la livraison", "les quatre indicateurs DORA, suivis par l'équipe"]
+                  - ["Partage", "une procédure par personne, dans sa tête", "une documentation écrite mais jamais relue", "le savoir circule, l'astreinte est tenable par plusieurs"]
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de traiter CALMS comme une liste de courses, où chaque pilier
+              s'achèterait séparément. Les cinq se conditionnent, et l'ordre compte.
+
+              Le deuxième est de confondre culture et discours. Une organisation dont la culture est
+              installée se reconnaît à un fait vérifiable : quelqu'un a signalé une erreur qu'il avait
+              commise, et il ne lui est rien arrivé. Tant que ce fait n'existe pas, l'affiche sur le
+              mur ne vaut rien.
+
+              Le troisième est de s'évaluer soi-même avec bienveillance. Notez sur des faits, citez-les,
+              et faites relire votre grille par quelqu'un d'une autre équipe.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez l'auto-évaluation de votre organisation sur les cinq piliers : une note de zéro à
+              quatre par pilier, et pour chacune un fait observable qui la justifie, et non une
+              impression, un fait daté.
+
+              Terminez par le pilier que vous traiteriez en premier et l'argument qui le soutient. Si
+              ce pilier n'est pas le moins bien noté, expliquez pourquoi.
+        quiz:
+          - question: "Les cinq piliers du modèle CALMS sont :"
+            options:
+              - "culture, automatisation, lean, mesure, partage"
+              - "code, architecture, livraison, maintenance, sécurité"
+              - "collaboration, agilité, livraison, méthode, supervision"
+              - "conteneurs, automatisation, logs, monitoring, scalabilité"
+            bonnes: [1]
+            explication: >-
+              Cinq conditions d'organisation, dont une seule, l'automatisation, s'achète. Les quatre
+              autres se construisent.
+          - question: "Automatiser un processus cassé produit :"
+            options:
+              - "les mêmes décisions, plus vite, avec une facture d'outillage en plus"
+              - "une amélioration proportionnelle du délai de livraison"
+              - "une correction progressive du processus"
+              - "une réduction du nombre d'incidents"
+            bonnes: [1]
+            explication: >-
+              L'automatisation accélère ce qui existe. Si ce qui existe est mauvais, elle en accélère
+              les effets.
+          - question: "Mesurer sans culture de sécurité psychologique produit surtout :"
+            options:
+              - "de la surveillance, et donc des chiffres arrangés"
+              - "une meilleure connaissance du système"
+              - "une baisse du taux d'échec"
+              - "une adhésion rapide des équipes"
+            bonnes: [1]
+            explication: >-
+              Un chiffre qui peut punir devient un chiffre qu'on protège. L'information disparaît
+              avant le problème.
+          - question: "Une culture installée se reconnaît à :"
+            options:
+              - "quelqu'un a signalé sa propre erreur, et il ne lui est rien arrivé"
+              - "une charte affichée dans les bureaux"
+              - "la présence d'une équipe dédiée"
+              - "des réunions d'équipe quotidiennes"
+            bonnes: [1]
+            explication: >-
+              C'est un fait vérifiable, pas une déclaration. Tant qu'il n'existe pas, le discours ne
+              vaut rien.
+          - question: "Si la culture est notée 1 et l'automatisation 3, il faut traiter en priorité :"
+            options:
+              - "la culture, car elle conditionne le rendement de tous les autres piliers"
+              - "l'automatisation, car elle est déjà la plus avancée"
+              - "la mesure, pour objectiver la situation"
+              - "le pilier le moins coûteux à améliorer"
+            bonnes: [1]
+            explication: >-
+              Le pilier à traiter n'est pas toujours le moins bien noté dans l'absolu, mais celui qui
+              bloque l'effet des autres.
+      - num: "05"
+        title: "Les quatre indicateurs DORA, et comment les mesurer chez soi"
+        contenu: >-
+          Fréquence de déploiement, délai de livraison, taux d'échec des changements, temps de
+          rétablissement. D'où viennent ces quatre mesures, comment les extraire de ses propres
+          outils, et pourquoi elles ne s'opposent pas deux à deux.
+        livrable: "Les quatre indicateurs de votre équipe, calculés sur trois mois de données réelles."
+        mise_en_situation: >-
+          Votre direction veut un tableau de bord et propose de suivre le nombre de lignes de code
+          écrites par développeur et le nombre de tickets fermés par semaine. Expliquez ce que ces
+          deux mesures produiront comme comportement, et proposez autre chose.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez extraire les quatre indicateurs DORA de vos propres
+              outils, situer votre équipe par rapport aux repères publiés, et expliquer pourquoi ces
+              quatre-là et pas d'autres.
+
+              Vous savez aussi refuser une mesure toxique en disant précisément quel comportement elle
+              va produire.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un directeur technique demande un tableau de bord. Il propose deux mesures qui lui
+              paraissent évidentes : le nombre de tickets fermés par semaine et par personne, et le
+              nombre de lignes de code écrites.
+
+              Six semaines plus tard, le nombre de tickets fermés a doublé. Les développeurs ont appris
+              à découper chaque demande en cinq tickets. Le code a grossi d'un tiers, parce que
+              personne n'a plus intérêt à supprimer quoi que ce soit. Et les pannes, elles, n'ont pas
+              bougé.
+
+              Toute mesure devient une cible, et toute cible déforme le comportement qu'elle mesure.
+              La seule question qui vaille avant d'installer un indicateur est donc : si quelqu'un
+              cherchait à le maximiser sans rien améliorer, que ferait-il ?
+            tableaux:
+              - titre: "Ce que produit une mesure mal choisie"
+                entetes: [Mesure installée, Ce qu'on espérait, Ce qu'on obtient]
+                lignes:
+                  - ["Tickets fermés par personne", "plus de travail abouti", "des demandes découpées en cinq tickets"]
+                  - ["Lignes de code écrites", "plus de production", "du code qu'on n'ose plus supprimer"]
+                  - ["Taux de couverture de tests", "des tests utiles", "des tests qui n'affirment rien"]
+                  - ["Nombre de déploiements, seul", "un rythme soutenu", "des déploiements vides"]
+                  - ["Temps passé par ticket", "une meilleure estimation", "des estimations gonflées par prudence"]
+          - titre: "La notion : quatre mesures qui ne se contredisent pas"
+            texte: >-
+              Le programme de recherche DORA a suivi des milliers d'équipes pendant plusieurs années
+              pour chercher ce qui distingue celles qui livrent bien. Il en a tiré quatre mesures, deux
+              de rythme et deux de stabilité.
+
+              Les deux mesures de rythme sont la fréquence de déploiement, c'est-à-dire le nombre de
+              mises en production par unité de temps, et le délai de livraison, c'est-à-dire le temps
+              entre la validation d'un changement dans le dépôt et son arrivée en production.
+
+              Les deux mesures de stabilité sont le taux d'échec des changements, soit la proportion de
+              déploiements qui provoquent une dégradation, et le temps de rétablissement, soit la durée
+              entre le début d'un incident et le retour au service normal.
+
+              Le résultat contre-intuitif du programme est que ces deux couples ne s'opposent pas. Les
+              équipes qui déploient le plus souvent sont aussi celles qui échouent le moins et se
+              rétablissent le plus vite. L'explication tient au lot : une équipe qui déploie cinquante
+              fois par jour déploie de tout petits changements, dont la cause est immédiatement
+              identifiable et l'annulation triviale. Une équipe qui déploie deux fois par an déploie
+              six mois de travail d'un coup, et ne sait plus lequel des quatre cents changements a
+              cassé le service.
+
+              La conséquence pratique est qu'il ne faut jamais arbitrer entre rythme et stabilité. Qui
+              arbitre a mal posé le problème.
+            figures:
+              - nom: devops-quatre-indicateurs-dora.svg
+                legende: >-
+                  Les quatre indicateurs par niveau de performance : les équipes les plus rapides sont
+                  aussi les plus stables, et l'écart se joue sur la taille des lots
+          - titre: "À la main : extraire vos quatre chiffres"
+            texte: >-
+              La fréquence de déploiement se compte dans l'historique de votre outil de déploiement, ou
+              à défaut dans les étiquettes de version du dépôt. Le délai de livraison se calcule en
+              appariant la date de fusion d'un changement et la date du déploiement qui l'a embarqué.
+
+              Le taux d'échec se lit dans le registre d'incidents, à condition de l'avoir tenu : comptez
+              les déploiements suivis d'un correctif urgent ou d'un retour arrière. Le temps de
+              rétablissement se lit dans le même registre, entre l'ouverture et la clôture.
+
+              Si deux de ces chiffres sont inaccessibles, notez-le : l'incapacité à les calculer est
+              elle-même un résultat, et c'est souvent le premier à corriger.
+            tableaux:
+              - titre: "Où trouver chaque chiffre, et ce qui empêche souvent de le calculer"
+                entetes: [Indicateur, Source habituelle, Ce qui manque le plus souvent]
+                lignes:
+                  - ["Fréquence de déploiement", "historique de l'outil de déploiement, étiquettes du dépôt", "les déploiements manuels ne laissent aucune trace"]
+                  - ["Délai de livraison", "date de fusion appariée à la date de déploiement", "on ne sait pas quel déploiement a embarqué quel changement"]
+                  - ["Taux d'échec des changements", "registre d'incidents, retours arrière, correctifs urgents", "le registre n'existe pas, ou s'arrête aux incidents majeurs"]
+                  - ["Temps de rétablissement", "ouverture et clôture dans le registre d'incidents", "l'heure d'ouverture est celle du signalement, pas celle de la panne"]
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de comparer son équipe à une autre. Les repères servent à situer une
+              trajectoire, pas à classer des gens. Une équipe qui passe de deux à huit déploiements par
+              mois progresse plus que celle qui en fait cent et stagne.
+
+              Le deuxième est de mesurer par personne. Les quatre indicateurs décrivent un système de
+              livraison, jamais un individu. Les décliner par développeur les transforme en outil de
+              surveillance et détruit l'information qu'ils portaient.
+
+              Le troisième est d'oublier la stabilité. On peut faire grimper la fréquence de
+              déploiement en une semaine en déployant du vide ; les deux mesures de stabilité sont là
+              pour que ce mensonge se voie.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez les quatre indicateurs de votre équipe, calculés sur trois mois de données réelles,
+              avec pour chacun la source exacte dont il sort et la méthode de calcul.
+
+              Pour tout indicateur que vous n'avez pas pu calculer, expliquez ce qui manque et ce qu'il
+              faudrait instrumenter. Terminez par la mesure que vous surveilleriez en premier, et
+              pourquoi celle-là.
+        quiz:
+          - question: "Les quatre indicateurs DORA couvrent :"
+            options:
+              - "deux mesures de rythme et deux mesures de stabilité"
+              - "la productivité individuelle des développeurs"
+              - "le coût et la qualité du code"
+              - "la satisfaction des utilisateurs et le chiffre d'affaires"
+            bonnes: [1]
+            explication: >-
+              Fréquence de déploiement et délai de livraison pour le rythme ; taux d'échec des
+              changements et temps de rétablissement pour la stabilité.
+          - question: "Les équipes qui déploient le plus souvent :"
+            options:
+              - "échouent moins souvent et se rétablissent plus vite"
+              - "échouent plus souvent, c'est le prix de la vitesse"
+              - "ont les mêmes résultats de stabilité que les autres"
+              - "ne peuvent pas mesurer leur stabilité"
+            bonnes: [1]
+            explication: >-
+              Elles déploient de petits lots, dont la cause d'une panne est identifiable et
+              l'annulation triviale. Rythme et stabilité ne s'arbitrent pas.
+          - question: "Mesurer le nombre de tickets fermés par personne produit surtout :"
+            options:
+              - "un découpage artificiel des demandes en tickets plus nombreux"
+              - "une amélioration réelle du débit"
+              - "une meilleure qualité de code"
+              - "une réduction du nombre d'incidents"
+            bonnes: [1]
+            explication: >-
+              Toute mesure devient une cible. Avant d'installer un indicateur, il faut se demander ce
+              que ferait quelqu'un qui chercherait à le maximiser sans rien améliorer.
+          - question: "Le délai de livraison, au sens de DORA, se mesure entre :"
+            options:
+              - "la validation du changement dans le dépôt et son arrivée en production"
+              - "l'expression du besoin et la livraison"
+              - "le début et la fin du développement"
+              - "deux déploiements successifs"
+            bonnes: [1]
+            explication: >-
+              C'est le délai de la chaîne technique de livraison. Le délai vu du métier est plus long et
+              se lit sur la carte du flux de valeur.
+          - question: "Décliner les quatre indicateurs par développeur :"
+            options:
+              - "les transforme en outil de surveillance et détruit leur information"
+              - "permet d'identifier les besoins de formation"
+              - "est recommandé pour les grandes équipes"
+              - "n'a aucun effet sur les comportements"
+            bonnes: [1]
+            explication: >-
+              Ils décrivent un système de livraison, pas une personne. Un système ne s'améliore pas en
+              notant ceux qui le subissent.
+      - num: "06"
+        title: "Rétrospective et post-mortem : apprendre sans chercher de coupable"
+        contenu: >-
+          La rétrospective qui change quelque chose, le post-mortem sans blâme et son hypothèse de
+          départ, la distinction entre cause immédiate et conditions favorables, et ce qu'on fait des
+          actions décidées.
+        livrable: "Le post-mortem écrit d'un incident réel, conduit sans nommer de responsable."
+        mise_en_situation: >-
+          Un stagiaire a lancé une commande qui a effacé la base de production. On vous demande de
+          conduire l'analyse. Dites ce que vous écrivez dans le rapport, et ce que vous refusez d'y
+          écrire.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez conduire un post-mortem qui produit des
+              changements de système plutôt que des rappels à l'ordre, et animer une rétrospective
+              dont les décisions survivent au-delà d'une semaine.
+
+              Vous savez aussi reconnaître une analyse qui s'est arrêtée trop tôt : celle qui se
+              termine par le nom de quelqu'un.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Un stagiaire lance une commande de maintenance sur ce qu'il croit être l'environnement de
+              test. C'était la production. Quarante minutes de données sont perdues, la restauration en
+              prend trois.
+
+              Le rapport d'incident tient en une ligne : erreur humaine, le stagiaire a confondu les
+              environnements. Mesure corrective : rappeler les consignes et retirer les accès au
+              stagiaire.
+
+              Six mois plus tard, un ingénieur confirmé fait exactement la même chose. Le rapport, lui,
+              n'a jamais posé la seule question utile : pourquoi deux environnements dont la confusion
+              détruit des données se ressemblaient-ils au point d'être confondus, et pourquoi une
+              commande destructrice s'exécutait-elle sans confirmation ?
+          - titre: "La notion : l'hypothèse de bonne foi, et ce qu'elle change"
+            texte: >-
+              Le post-mortem sans blâme repose sur une hypothèse explicite : chacun a agi de façon
+              raisonnable compte tenu de ce qu'il savait, des outils qu'il avait et des contraintes qui
+              pesaient sur lui au moment d'agir. Cette hypothèse n'est pas de la bienveillance
+              décorative, c'est un instrument. Tant qu'on cherche une faute, on s'arrête au premier
+              nom trouvé ; dès qu'on la pose, on est forcé de continuer jusqu'aux conditions qui ont
+              rendu l'erreur possible et même probable.
+
+              On distingue la cause immédiate, qui est le dernier geste avant la panne, des conditions
+              favorables, qui sont tout ce qui a rendu ce geste dangereux : deux environnements
+              identiques à l'écran, une commande sans confirmation, une sauvegarde jamais testée, une
+              astreinte tenue par quelqu'un qui n'avait pas dormi.
+
+              Les conditions favorables sont les seules choses sur lesquelles on peut agir. La cause
+              immédiate, elle, se reproduira : elle est le fait d'êtres humains, et il y en aura
+              toujours.
+
+              Un corollaire désagréable : une organisation qui sanctionne après incident n'obtient pas
+              moins d'incidents, elle obtient moins de signalements. Le délai de détection s'allonge, et
+              c'est lui qui coûte le plus cher.
+            figures:
+              - nom: devops-cause-et-conditions.svg
+                legende: >-
+                  « Erreur humaine » est l'endroit où l'enquête s'est arrêtée ; les conditions
+                  favorables sont les seules choses qu'une organisation peut réellement corriger
+          - titre: "À la main : conduire le post-mortem"
+            texte: >-
+              Prenez un incident réel. Écrivez d'abord la chronologie au présent, sans adjectif et sans
+              jugement : qui savait quoi, à quel moment, et sur quelle information il a décidé.
+
+              Listez ensuite les conditions favorables, en visant au moins cinq. Pour chacune, posez la
+              question : si elle n'avait pas été là, l'incident aurait-il eu lieu ?
+
+              Terminez par trois actions au plus, chacune avec un responsable nommé et une date. Trois,
+              pas douze : une liste de douze actions est une liste que personne ne reprendra.
+            tableaux:
+              - titre: "Reformuler : de la phrase qui accuse à la phrase qui corrige"
+                entetes: ["Ce qu'on écrit d'habitude", "Ce que ça empêche de voir", "Ce qu'on écrit à la place"]
+                lignes:
+                  - ["Le stagiaire s'est trompé d'environnement", "que rien ne les distinguait à l'écran", "les deux environnements sont visuellement identiques"]
+                  - ["L'équipe a oublié de prévenir", "qu'aucune alerte automatique n'existait", "la détection reposait sur une vigilance humaine"]
+                  - ["La sauvegarde n'a pas fonctionné", "qu'elle n'avait jamais été restaurée pour de bon", "la restauration n'était testée par personne"]
+                  - ["La procédure n'a pas été suivie", "qu'elle était introuvable à trois heures du matin", "la procédure n'était pas accessible pendant l'astreinte"]
+                  - ["Manque de vigilance", "tout", "une commande destructrice s'exécutait sans confirmation"]
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le rapport qui se termine par « erreur humaine ». Ce n'est pas une
+              conclusion, c'est l'endroit où l'analyse s'est arrêtée.
+
+              Le deuxième est la rétrospective sans mémoire : on recommence chaque fois à zéro, on
+              redécouvre les mêmes constats, et personne ne relit les décisions du mois précédent.
+              Ouvrir la séance par la revue des actions passées suffit souvent à tout changer.
+
+              Le troisième est le post-mortem réservé aux grands incidents. Les signaux les plus utiles
+              viennent des quasi-accidents, ceux qui n'ont rien cassé. Ils sont gratuits, et personne
+              ne les écrit.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le post-mortem écrit d'un incident réel : la chronologie factuelle, au moins cinq
+              conditions favorables, et trois actions au plus avec un responsable et une date.
+
+              Aucun nom de personne ne doit apparaître dans la partie « causes ». S'il vous est
+              impossible d'écrire le rapport sans en nommer un, dites-le et expliquez ce que cela révèle
+              de l'organisation.
+        quiz:
+          - question: "L'hypothèse de départ d'un post-mortem sans blâme est que :"
+            options:
+              - "chacun a agi raisonnablement compte tenu de ce qu'il savait à ce moment-là"
+              - "personne n'est jamais responsable de rien"
+              - "les incidents sont toujours d'origine technique"
+              - "les erreurs humaines sont évitables par la formation"
+            bonnes: [1]
+            explication: >-
+              C'est un instrument d'analyse : sans cette hypothèse, l'enquête s'arrête au premier nom et
+              ne touche jamais aux conditions qui ont rendu l'erreur probable.
+          - question: "Sur quoi une organisation peut-elle réellement agir après un incident ?"
+            options:
+              - "sur les conditions qui ont rendu l'erreur possible"
+              - "sur la cause immédiate, c'est-à-dire le dernier geste"
+              - "sur la motivation des personnes impliquées"
+              - "sur la fréquence des rappels de consignes"
+            bonnes: [1]
+            explication: >-
+              La cause immédiate se reproduira : elle est humaine. Les conditions favorables, elles, se
+              corrigent une fois pour toutes.
+          - question: "Sanctionner après un incident produit généralement :"
+            options:
+              - "moins de signalements, et donc des détections plus tardives"
+              - "une baisse durable du nombre d'incidents"
+              - "une meilleure discipline opérationnelle"
+              - "des post-mortems plus complets"
+            bonnes: [1]
+            explication: >-
+              L'information disparaît avant la cause. Le délai de détection s'allonge, et c'est lui qui
+              coûte le plus cher.
+          - question: "Un rapport qui conclut à « l'erreur humaine » indique le plus souvent :"
+            options:
+              - "que l'analyse s'est arrêtée trop tôt"
+              - "que la cause a été correctement identifiée"
+              - "qu'une formation est nécessaire"
+              - "que l'incident était imprévisible"
+            bonnes: [1]
+            explication: >-
+              C'est le point où l'enquête a cessé, pas sa conclusion. Les questions utiles commencent
+              juste après.
+          - question: "Les quasi-accidents, ceux qui n'ont rien cassé :"
+            options:
+              - "portent les signaux les plus utiles, et sont rarement écrits"
+              - "ne méritent pas d'analyse"
+              - "doivent être traités comme des incidents majeurs"
+              - "sont impossibles à détecter"
+            bonnes: [1]
+            explication: >-
+              Ils donnent la même information qu'un incident, sans en payer le prix. C'est le
+              renseignement le moins cher et le plus négligé.
+  - title: "Bloc 3 — Changer pour de bon (séances 7 et 8)"
+    modules:
+      - num: "07"
+        title: "Le petit lot : branches courtes, intégration continue, bascules"
+        contenu: >-
+          Pourquoi la taille du lot décide de presque tout, le coût réel des branches longues,
+          l'intégration sur le tronc, et les bascules de fonctionnalité qui séparent le déploiement
+          de la mise à disposition.
+        livrable: "La mesure de la durée de vie des branches de votre dépôt, et un plan de réduction."
+        mise_en_situation: >-
+          Une équipe travaille sur une branche de fonctionnalité depuis onze semaines. La fusion est
+          prévue vendredi. Dites ce que vous anticipez, et ce que vous proposez pour les trois mois
+          suivants.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez expliquer pourquoi la taille des lots gouverne à la
+              fois le rythme et la stabilité, mesurer la durée de vie des branches de votre dépôt, et
+              proposer une trajectoire vers des intégrations quotidiennes.
+
+              Vous savez aussi distinguer deux gestes que presque tout le monde confond : déployer du
+              code, et le mettre à disposition des utilisateurs.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Une équipe développe une refonte du module de facturation sur une branche dédiée. Onze
+              semaines de travail. La fusion est prévue un vendredi.
+
+              Elle prendra quatre jours. Pendant onze semaines, le tronc a bougé : deux cents
+              changements, dont une migration de la base de données et un changement de bibliothèque de
+              dates. Chaque conflit se résout en devinant l'intention de quelqu'un qui n'est plus
+              disponible.
+
+              Le lundi suivant, la production tombe. Personne ne sait lequel des onze semaines de
+              changements est en cause, parce qu'ils sont tous arrivés ensemble. Le retour arrière
+              annulerait aussi les correctifs faits entre-temps.
+
+              Aucune de ces difficultés n'existe si la même quantité de travail est arrivée par petits
+              morceaux quotidiens.
+            figures:
+              - nom: devops-tronc-contre-branches.svg
+                legende: >-
+                  Même quantité de code, deux trajectoires : ce qui change n'est pas le volume écrit
+                  mais le volume qui voyage ensemble
+          - titre: "La notion : le lot gouverne le reste"
+            texte: >-
+              La taille du lot est la quantité de changement qui voyage ensemble. Elle décide de presque
+              tout le reste, et par un mécanisme simple : le risque d'un lot ne croît pas
+              proportionnellement à sa taille, il croît plus vite. Deux fois plus de changements, ce
+              n'est pas deux fois plus de risque, c'est le produit des interactions possibles entre
+              eux.
+
+              L'intégration continue, au sens d'origine, ne désigne pas un serveur de compilation. Elle
+              désigne une pratique : chaque personne verse son travail sur le tronc commun au moins une
+              fois par jour, et l'ensemble reste en état de marche. Le serveur n'est que l'outil qui
+              vérifie que c'est vrai.
+
+              L'objection immédiate est juste : on ne peut pas verser une fonctionnalité incomplète
+              dans un tronc qui part en production. La réponse est de séparer deux gestes qu'on
+              confond. Déployer, c'est mettre le code sur les serveurs. Mettre à disposition, c'est
+              décider que les utilisateurs le voient. Une bascule de fonctionnalité tient le second
+              geste à part : le code incomplet voyage, s'intègre, se teste, et reste éteint jusqu'à ce
+              qu'on l'allume.
+
+              Une bascule a un coût : c'est une branche conditionnelle dans le code, et deux chemins à
+              maintenir. On la retire dès qu'elle a servi. Une base de code qui accumule cent bascules
+              oubliées a échangé un problème contre un autre.
+            figures:
+              - nom: devops-taille-du-lot.svg
+                legende: >-
+                  Le risque ne suit pas la taille du lot : il suit le nombre d'interactions possibles
+                  entre les changements, qui croît bien plus vite
+              - nom: devops-deployer-ou-disposer.svg
+                legende: >-
+                  Déployer est une décision technique et réversible ; mettre à disposition est une
+                  décision produit ; les séparer est ce qui rend l'intégration quotidienne possible
+          - titre: "À la main : mesurer vos branches"
+            texte: >-
+              Sur votre dépôt, listez les branches fusionnées des trois derniers mois et calculez pour
+              chacune sa durée de vie, de sa création à sa fusion. Classez-les et regardez la médiane,
+              puis la plus longue.
+
+              Comptez ensuite le nombre de fichiers touchés par chaque fusion. Les deux chiffres sont
+              corrélés, et c'est le second qui prédit le mieux les conflits.
+
+              Choisissez enfin la prochaine fonctionnalité à développer et découpez-la par écrit en
+              morceaux livrables en une journée chacun, qui laissent le produit en état de marche.
+              C'est un exercice de conception, pas de gestion : il se fait avant de coder.
+            code:
+              - titre: "Mesurer la durée de vie des branches fusionnées des trois derniers mois"
+                langage: bash
+                source: |
+                  # Pour chaque fusion, l'ecart entre le premier commit de la branche et la fusion.
+                  # On lit l'historique, on n'ecrit rien : la commande est sans risque sur un depot reel.
+                  git log --merges --since="3 months ago" --format="%H %ct %s" |
+                  while read fusion date_fusion sujet; do
+                      # Le second parent est la pointe de la branche fusionnee
+                      branche=$(git rev-parse "$fusion^2" 2>/dev/null) || continue
+                      base=$(git merge-base "$fusion^1" "$branche")
+                      debut=$(git log -1 --format=%ct "$base")
+                      jours=$(( (date_fusion - debut) / 86400 ))
+                      fichiers=$(git diff --name-only "$base" "$branche" | wc -l)
+                      printf '%4d j  %4d fichiers  %s\n' "$jours" "$fichiers" "$sujet"
+                  done | sort -rn
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est de croire qu'intégration continue signifie serveur d'intégration.
+              Une équipe peut avoir un serveur qui compile vingt fois par jour et des branches de six
+              semaines : elle n'intègre rien du tout.
+
+              Le deuxième est d'accumuler les bascules. Elles sont faites pour être retirées ; une
+              bascule qui dépasse le trimestre est une dette, pas une pratique.
+
+              Le troisième est de découper le travail en tranches techniques plutôt qu'en tranches de
+              valeur. Trois jours de base de données, puis trois jours d'interface, cela reste un lot
+              de six jours : rien n'est livrable avant la fin.
+            tableaux:
+              - titre: "Découper une fonctionnalité : deux façons, un seul résultat utile"
+                entetes: [Découpage, "Ce qu'on obtient après 3 jours", "Livrable ?"]
+                lignes:
+                  - ["Par tranche technique : base, puis API, puis écran", "une table et rien pour s'en servir", "non"]
+                  - ["Par tranche de valeur : un cas d'usage complet, minimal", "un parcours utilisateur qui fonctionne de bout en bout", "oui"]
+                  - ["Par équipe : l'équipe A fait sa part, l'équipe B la sienne", "deux moitiés qui ne se rencontrent qu'à la fin", "non"]
+                  - ["Par risque : d'abord ce qu'on ne sait pas faire", "la réponse à la question qui pouvait tout arrêter", "oui, l'information l'est"]
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez la mesure de votre dépôt : durée de vie des branches fusionnées sur trois mois,
+              médiane et maximum, nombre de fichiers touchés par fusion.
+
+              Ajoutez le découpage écrit d'une fonctionnalité réelle en morceaux d'une journée, et la
+              liste des bascules que ce découpage exigerait, avec pour chacune la date à laquelle
+              vous vous engagez à la retirer.
+        quiz:
+          - question: "Le risque porté par un lot de changements :"
+            options:
+              - "croît plus vite que sa taille, à cause des interactions entre changements"
+              - "croît proportionnellement à sa taille"
+              - "est indépendant de sa taille"
+              - "diminue quand le lot grossit, car il est mieux testé"
+            bonnes: [1]
+            explication: >-
+              Ce sont les interactions possibles entre changements qui coûtent, et leur nombre croît
+              bien plus vite que le nombre de changements.
+          - question: "L'intégration continue désigne d'abord :"
+            options:
+              - "le fait que chacun verse son travail sur le tronc au moins une fois par jour"
+              - "un serveur qui compile et teste automatiquement"
+              - "le déploiement automatique en production"
+              - "la relecture systématique du code par un pair"
+            bonnes: [1]
+            explication: >-
+              Le serveur vérifie la pratique, il ne la remplace pas. Un serveur d'intégration avec des
+              branches de six semaines n'intègre rien.
+          - question: "Une bascule de fonctionnalité sert à :"
+            options:
+              - "séparer le déploiement du code de sa mise à disposition aux utilisateurs"
+              - "accélérer la compilation"
+              - "remplacer les branches de version"
+              - "éviter d'écrire des tests"
+            bonnes: [1]
+            explication: >-
+              Le code incomplet peut ainsi voyager sur le tronc, s'intégrer et se tester en restant
+              éteint pour les utilisateurs.
+          - question: "Une bascule de fonctionnalité qui reste en place plusieurs trimestres :"
+            options:
+              - "devient une dette : deux chemins à maintenir dans le code"
+              - "prouve la robustesse de la pratique"
+              - "n'a aucun coût une fois écrite"
+              - "doit être documentée puis conservée définitivement"
+            bonnes: [1]
+            explication: >-
+              Une bascule est faite pour être retirée dès qu'elle a servi. Cent bascules oubliées, c'est
+              un problème échangé contre un autre.
+          - question: "Découper une fonctionnalité en « trois jours de base puis trois jours d'interface » :"
+            options:
+              - "reste un lot de six jours, car rien n'est livrable avant la fin"
+              - "réduit la taille du lot de moitié"
+              - "est la bonne façon de procéder par petits lots"
+              - "supprime le besoin de bascules"
+            bonnes: [1]
+            explication: >-
+              Un découpage par tranches techniques ne produit rien d'utilisable en chemin. Il faut
+              découper en tranches de valeur, chacune livrable.
+      - num: "08"
+        title: "Conduire le changement dans une organisation qui n'en veut pas"
+        contenu: >-
+          Par qui commencer, comment choisir le premier périmètre, quoi mesurer avant et après, et
+          comment présenter un résultat à une direction qui finance des outils plutôt que des
+          pratiques.
+        livrable: "Le dossier de transformation : périmètre pilote, mesures avant, plan de 90 jours."
+        mise_en_situation: >-
+          Le responsable de l'exploitation vous dit : « vos histoires de déploiement quotidien, c'est
+          bon pour les start-up, pas pour une banque ». Répondez-lui, sans lui donner tort sur ce qui
+          le préoccupe réellement.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de la semaine"
+            texte: >-
+              À la fin de cette semaine, vous savez choisir un premier périmètre, recruter une équipe
+              pilote, établir une mesure de départ, et construire un plan de quatre-vingt-dix jours qui
+              produit une preuve chiffrée plutôt qu'un rapport d'étape.
+
+              Vous savez aussi entendre une objection sans la balayer : derrière « ça ne marche pas
+              chez nous » il y a presque toujours une contrainte réelle, et c'est elle qu'il faut
+              traiter.
+          - titre: "Le problème d'abord"
+            texte: >-
+              Vous revenez de formation avec quatre indicateurs, une carte de flux de valeur et une
+              conviction. Vous présentez en comité. Le responsable de l'exploitation répond que vos
+              histoires de déploiement quotidien sont bonnes pour les start-up, pas pour une banque
+              soumise à la supervision bancaire régionale.
+
+              Il a tort sur la conclusion et raison sur la prémisse. Il existe bien une contrainte de
+              traçabilité : chaque changement doit être approuvé, horodaté et auditable. Ce qu'il n'a
+              pas vu, c'est qu'une chaîne automatisée trace mieux qu'un comité du jeudi, et qu'elle
+              produit exactement la preuve que l'auditeur réclame.
+
+              Si vous commencez par lui dire qu'il a tort, vous perdez. Si vous commencez par chiffrer
+              ce que coûte son comité et par lui montrer une traçabilité meilleure que la sienne, vous
+              avez une conversation.
+          - titre: "La notion : on ne convainc pas les opposants, on convainc les attentistes"
+            texte: >-
+              Dans toute organisation, les gens se répartissent en cinq groupes face à un changement :
+              ceux qui le demandaient déjà, ceux qui suivront si ça marche, ceux qui attendent une
+              preuve, ceux qui suivront la majorité, et ceux qui sont convaincus du contraire.
+
+              L'erreur presque universelle est de consacrer son énergie au dernier groupe. C'est
+              compréhensible, puisqu'il parle fort et qu'il parle en réunion, mais c'est le plus mauvais
+              investissement possible : il est le moins nombreux et le plus coûteux à retourner.
+
+              La majorité silencieuse, elle, ne se convainc pas par un argumentaire. Elle se convainc
+              par une réussite visible chez des gens qu'elle connaît, dans des conditions qu'elle
+              reconnaît comme les siennes. D'où la méthode : choisir un périmètre assez petit pour
+              réussir et assez réel pour compter, mesurer avant, agir, mesurer après, et montrer
+              l'écart.
+
+              Le choix du premier périmètre obéit à trois critères simultanés : une équipe volontaire,
+              un service qui compte pour quelqu'un, et un cycle assez court pour qu'un résultat soit
+              visible en trois mois. Un système critique et figé ne remplit pas le troisième. Un outil
+              interne que personne n'utilise ne remplit pas le deuxième.
+            figures:
+              - nom: devops-adoption-du-changement.svg
+                legende: >-
+                  L'énergie dépensée sur les opposants est le plus mauvais investissement possible :
+                  c'est la majorité attentiste qui décide, et elle ne bouge que devant une preuve
+          - titre: "À la main : le dossier de transformation"
+            texte: >-
+              Choisissez un périmètre pilote et justifiez-le par les trois critères. Relevez ensuite la
+              mesure de départ : les quatre indicateurs de la séance 5, l'efficacité du flux de la
+              séance 3, et la grille CALMS de la séance 4. Datez ce relevé : il n'aura de valeur que
+              comparé.
+
+              Écrivez enfin un plan en trois temps de trente jours, où chaque temps se termine par un
+              chiffre et non par une réunion. Le premier rend visible, le deuxième réduit une attente,
+              le troisième raccourcit la boucle.
+
+              Préparez pour finir la réponse aux trois objections que vous savez recevoir. Pour chacune :
+              ce qu'elle a de vrai, ce qu'elle a de faux, et le chiffre qui tranche.
+            tableaux:
+              - titre: "Les objections les plus fréquentes, et ce qu'elles cachent de légitime"
+                entetes: [L'objection, Ce qu'elle a de vrai, Ce qui la lève]
+                lignes:
+                  - ["« Notre secteur est régulé »", "la traçabilité de chaque changement est obligatoire", "une chaîne automatisée trace mieux et plus complètement qu'un comité"]
+                  - ["« Nos systèmes sont trop anciens »", "on ne conteneurise pas un progiciel du jour au lendemain", "le flux de valeur et les boucles de retour ne dépendent d'aucune technologie"]
+                  - ["« On n'a pas le temps »", "l'équipe est effectivement saturée", "elle est saturée par la reprise d'incidents, que le changement réduit"]
+                  - ["« On a déjà essayé »", "une tentative a échoué, souvent par le pilier A seul", "montrer ce qui a manqué la fois précédente, pas promettre mieux"]
+                  - ["« C'est bon pour les start-up »", "les contextes diffèrent réellement", "les repères DORA couvrent banques, assurances et administrations"]
+          - titre: "Les pièges de la semaine"
+            texte: >-
+              Le premier piège est le périmètre trop ambitieux. Une transformation annoncée à toute
+              l'entreprise dès le premier jour produit une résistance générale avant d'avoir produit
+              une seule preuve.
+
+              Le deuxième est de ne pas mesurer avant. Sans relevé de départ daté, le résultat est
+              invérifiable, et toute amélioration sera attribuée à autre chose par ceux qui ne
+              voulaient pas y croire.
+
+              Le troisième est de faire du changement une affaire personnelle. Si la transformation
+              repose sur votre énergie, elle s'arrête le jour de votre départ. Ce qui doit rester, ce
+              sont des mesures publiées, des boucles de retour installées et des pratiques que d'autres
+              savent tenir.
+          - titre: "Le livrable de la semaine"
+            texte: >-
+              Rendez le dossier de transformation : le périmètre pilote et sa justification par les
+              trois critères, le relevé de départ daté (quatre indicateurs, efficacité du flux, grille
+              CALMS), un plan de quatre-vingt-dix jours en trois temps dont chacun se termine par un
+              chiffre, et la réponse préparée à trois objections.
+
+              Ce dossier est la matière de votre projet final : il en constitue la première partie.
+        quiz:
+          - question: "L'énergie d'une transformation doit porter en priorité sur :"
+            options:
+              - "les attentistes, qui se convainquent par une preuve chiffrée"
+              - "les opposants déclarés, qui bloquent le projet"
+              - "la direction générale, qui finance"
+              - "les équipes les plus en difficulté"
+            bonnes: [1]
+            explication: >-
+              Les opposants sont les moins nombreux et les plus coûteux à retourner. La majorité
+              attentiste décide, et elle suit une réussite visible.
+          - question: "Le premier périmètre pilote doit réunir :"
+            options:
+              - "une équipe volontaire, un service qui compte, un cycle court"
+              - "le système le plus critique de l'entreprise"
+              - "l'équipe la plus résistante, pour prouver que ça marche"
+              - "un outil interne sans utilisateur, pour limiter le risque"
+            bonnes: [1]
+            explication: >-
+              Assez petit pour réussir, assez réel pour compter, assez court pour qu'un résultat soit
+              visible en trois mois.
+          - question: "Ne pas relever de mesure de départ avant d'agir :"
+            options:
+              - "rend le résultat invérifiable et attribuable à autre chose"
+              - "permet de rester souple sur les objectifs"
+              - "évite de braquer les équipes"
+              - "n'a pas d'importance si l'amélioration est nette"
+            bonnes: [1]
+            explication: >-
+              Sans relevé daté, ceux qui ne voulaient pas y croire attribueront l'amélioration à
+              n'importe quelle autre cause.
+          - question: "Face à « notre secteur est régulé, on ne peut pas déployer souvent » :"
+            options:
+              - "une chaîne automatisée trace mieux et plus complètement qu'un comité"
+              - "il faut effectivement renoncer au déploiement fréquent"
+              - "la régulation ne concerne pas la livraison logicielle"
+              - "il faut obtenir une dérogation du régulateur"
+            bonnes: [1]
+            explication: >-
+              La contrainte de traçabilité est réelle, et c'est justement ce qu'une chaîne automatisée
+              produit : horodaté, complet et auditable.
+          - question: "Une transformation qui repose sur l'énergie d'une seule personne :"
+            options:
+              - "s'arrête le jour de son départ"
+              - "progresse plus vite qu'une transformation collective"
+              - "est la configuration recommandée pour démarrer"
+              - "résiste mieux aux changements de direction"
+            bonnes: [1]
+            explication: >-
+              Ce qui doit rester, ce sont des mesures publiées, des boucles installées et des pratiques
+              que d'autres savent tenir.
+portfolio:
+  - titre: "Le récit chiffré d'un incident"
+    duree_h: 6
+    niveau: guide
+    apres_module: "01"
+    contexte: >-
+      Votre organisation a connu un incident dont tout le monde garde un souvenir différent. Vous
+      allez en établir la version chiffrée, celle qui se discute en comité sans que personne ne puisse
+      la contester.
+    objectifs:
+      - Reconstituer une chronologie à partir de traces et non de souvenirs
+      - Séparer le temps technique du temps de circulation de l'information
+      - Produire un chiffre utilisable dans une discussion de budget
+    fonctionnalites:
+      - Une chronologie minutée, chaque heure appuyée sur une trace datée
+      - La répartition du temps par cause, en minutes et en pourcentage
+      - L'estimation du coût de l'incident, en service indisponible et en heures mobilisées
+    stack:
+      - Les outils de suivi de votre organisation (billets, dépôt, messagerie)
+      - Un tableur pour la répartition du temps
+    criteres_acceptation:
+      - Chaque heure de la chronologie renvoie à une trace vérifiable
+      - La part du correctif technique est isolée des autres postes
+      - Aucune personne n'est nommée dans l'analyse des causes
+    exigences_specifiques:
+      - "Deux pages au plus : ce document doit se lire en comité"
+      - Si une trace manque, le dire explicitement plutôt que de l'estimer
+    livrables:
+      - Le récit chiffré, en deux pages
+      - Le tableau de répartition du temps par cause
+  - titre: "La carte du flux de valeur et son goulot"
+    duree_h: 8
+    niveau: semi-guide
+    apres_module: "03"
+    contexte: >-
+      Votre équipe pense savoir où elle perd du temps. Vous allez le mesurer sur trois demandes
+      réelles, et découvrir, dans le cas le plus fréquent, que la contrainte n'est pas là où on la
+      croyait.
+    objectifs:
+      - Établir une carte de flux à partir d'horodatages, pas d'un atelier
+      - Calculer l'efficacité du flux et la situer
+      - Désigner la contrainte et chiffrer ce que coûterait de la desserrer
+    fonctionnalites:
+      - Une carte par demande, avec temps de traitement et temps d'attente par étape
+      - Les taux de passage du premier coup aux étapes de validation
+      - Une synthèse des trois cartes, avec la contrainte commune
+    stack:
+      - Les outils de suivi de votre organisation
+      - Un tableur ou un schéma vectoriel pour la carte
+    criteres_acceptation:
+      - Les trois demandes sont réelles, achevées, et l'une d'elles s'est mal passée
+      - L'efficacité du flux est calculée et explicitée
+      - La contrainte désignée est justifiée par les chiffres et non par une opinion
+    exigences_specifiques:
+      - "Aucune donnée nominative dans la carte : on mesure un système, pas des gens"
+      - Si une étape est invisible dans les outils, la signaler comme un angle mort
+    livrables:
+      - Les trois cartes de flux de valeur
+      - La synthèse d'une page, avec la contrainte et son coût
+  - titre: "Le relevé de départ : quatre indicateurs et grille CALMS"
+    duree_h: 8
+    niveau: semi-guide
+    apres_module: "05"
+    contexte: >-
+      Avant de changer quoi que ce soit, il faut savoir d'où l'on part. Ce relevé daté est ce qui
+      rendra votre transformation démontrable dans trois mois, et il perd toute valeur s'il est
+      établi après.
+    objectifs:
+      - Extraire les quatre indicateurs DORA de vos propres outils
+      - Évaluer l'organisation sur les cinq piliers, sur des faits
+      - Produire un document daté qui servira de point de comparaison
+    fonctionnalites:
+      - Les quatre indicateurs, avec leur source et leur méthode de calcul
+      - La grille CALMS notée de 0 à 4, chaque note appuyée sur un fait daté
+      - La liste de ce qui n'a pas pu être mesuré, et de ce qu'il faudrait instrumenter
+    stack:
+      - L'historique du dépôt et de la chaîne de déploiement
+      - Le registre d'incidents, s'il existe
+    criteres_acceptation:
+      - Chaque indicateur porte sa source exacte et sa période
+      - Chaque note CALMS cite un fait observable, pas une impression
+      - Les indicateurs non calculables sont déclarés, avec la raison
+    exigences_specifiques:
+      - Aucun indicateur décliné par personne
+      - Le document porte une date de relevé, et elle est antérieure à toute action
+    livrables:
+      - Le relevé des quatre indicateurs
+      - La grille CALMS complétée et justifiée
+capstone:
+  titre: "Le plan de transformation de votre organisation, soutenu devant un jury"
+  duree_h: 14
+  niveau: autonome
+  contexte: >-
+    Vous présentez à un jury, dans le rôle d'un comité de direction, le plan de transformation d'un
+    périmètre réel de votre organisation. Le jury n'attend ni un exposé théorique ni une liste
+    d'outils : il attend des chiffres de départ, un périmètre défendable, un plan de quatre-vingt-dix
+    jours dont chaque étape se termine par une mesure, et des réponses tenues aux objections qu'il
+    vous opposera.
+  objectifs:
+    - Rassembler en un dossier cohérent les mesures établies pendant le parcours
+    - Défendre un choix de périmètre par des critères, pas par une préférence
+    - Répondre à une objection sans la balayer, en reconnaissant ce qu'elle a de juste
+    - Présenter un plan dont la réussite ou l'échec sera constatable par un tiers
+  fonctionnalites:
+    - "Un relevé de départ daté : quatre indicateurs, efficacité du flux, grille CALMS"
+    - Un périmètre pilote justifié par les trois critères
+    - Un plan en trois temps de trente jours, chacun conclu par un chiffre
+    - Une réponse préparée à cinq objections, chacune avec ce qu'elle a de vrai
+  stack:
+    - Les outils de suivi et le dépôt de votre organisation
+    - Un support de présentation de quinze minutes
+  criteres_acceptation:
+    - Le relevé de départ est daté et chacune de ses valeurs porte sa source
+    - Le périmètre est justifié par les trois critères, et un périmètre écarté est expliqué
+    - Chaque étape du plan se termine par une mesure, jamais par une réunion
+    - Les cinq objections sont traitées sans être balayées
+  exigences_specifiques:
+    - Aucune mesure déclinée par personne, nulle part dans le dossier
+    - Le plan ne doit dépendre de la présence d'aucune personne en particulier, vous compris
+    - Les outils peuvent être cités, mais aucun ne peut constituer une étape à lui seul
+  livrables:
+    - Le dossier de transformation complet
+    - Le support de soutenance, quinze minutes
+    - "La note d'une page remise au jury : ce qui sera vrai dans quatre-vingt-dix jours si le plan réussit"

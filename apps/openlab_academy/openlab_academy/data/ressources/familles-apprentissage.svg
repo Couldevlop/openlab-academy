@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450" role="img" aria-label="Quatre façons d&#x27;apprendre, et celle qui produit un modèle de langage">
+<title>Quatre façons d&#x27;apprendre, et celle qui produit un modèle de langage</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="450" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Ce qui change d&#x27;une famille à l&#x27;autre, c&#x27;est d&#x27;où vient la correction.</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Un modèle de langage est auto-supervisé : le texte se corrige lui-même, puisque la réponse est le mot suivant.</text>
+<rect x="24" y="86" width="212" height="104" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="130" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Supervisé</text>
+<text x="130" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">des exemples étiquetés</text>
+<text x="130" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">entrée → bonne réponse</text>
+<path d="M 130 190 L 130 218" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="24" y="220" width="212" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="130" y="244" text-anchor="middle" font-size="11" fill="var(--encre2)">Facture en litige : oui ou non</text>
+<text x="130" y="259" text-anchor="middle" font-size="11" fill="var(--encre2)">2 000 exemples annotés à la main</text>
+<rect x="256" y="86" width="212" height="104" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="362" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Non supervisé</text>
+<text x="362" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">des données sans étiquette</text>
+<text x="362" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">le système cherche la structure</text>
+<path d="M 362 190 L 362 218" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
+<rect x="256" y="220" width="212" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="362" y="244" text-anchor="middle" font-size="11" fill="var(--encre2)">Regrouper les clients</text>
+<text x="362" y="259" text-anchor="middle" font-size="11" fill="var(--encre2)">par comportement de paiement</text>
+<rect x="488" y="86" width="212" height="104" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="594" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Auto-supervisé</text>
+<text x="594" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;étiquette est dans la donnée</text>
+<text x="594" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">le mot suivant est la réponse</text>
+<path d="M 594 190 L 594 218" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<rect x="488" y="220" width="212" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="594" y="244" text-anchor="middle" font-size="11" fill="var(--encre2)">Le pré-entraînement</text>
+<text x="594" y="259" text-anchor="middle" font-size="11" fill="var(--encre2)">d&#x27;un modèle de langage</text>
+<rect x="720" y="86" width="212" height="104" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="826" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Renforcement</text>
+<text x="826" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">pas d&#x27;exemple, un signal</text>
+<text x="826" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">récompense après coup</text>
+<path d="M 826 190 L 826 218" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="720" y="220" width="212" height="62" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="826" y="244" text-anchor="middle" font-size="11" fill="var(--encre2)">L&#x27;alignement sur des</text>
+<text x="826" y="259" text-anchor="middle" font-size="11" fill="var(--encre2)">retours humains, après coup</text>
+<rect x="24" y="304" width="892" height="64" rx="8" class="b-s1" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="328" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">Les trois temps d&#x27;un modèle que vous appelez</text>
+<text x="470" y="350" text-anchor="middle" font-size="11" fill="var(--encre2)">pré-entraînement auto-supervisé, puis réglage supervisé sur des démonstrations, puis alignement par renforcement</text>
+<text x="470" y="404" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Votre jeu d&#x27;évaluation, lui, est supervisé : c&#x27;est vous qui écrivez la bonne réponse attendue, cas par cas.</text>
+<text x="470" y="428" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Sans lui, vous n&#x27;avez pas une qualité, vous avez une impression.</text>
+</svg>

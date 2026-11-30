@@ -101,11 +101,15 @@ class TestLActivationAuTerminal(_Socle):
         """Le cas qui compte : activer sans porteur fermerait la porte sur tout le monde."""
         for compte in second.porteurs((ROLE,)):
             second.oublier(compte)
+        # Relevé avant, et non comparé à zéro : sur un banc où le second facteur est vraiment en
+        # service, le réglage du site vaut déjà un. Ce que ce test surveille, c'est que le refus
+        # ne touche à rien — pas que le site soit neuf.
+        avant = frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth")
         with self.assertRaises(SystemExit) as arret:
             securite.activer_le_second_facteur(roles=ROLE)
         self.assertIn("Activation refusée", str(arret.exception))
         self.assertEqual(frappe.db.get_single_value(securite.REGLAGES, "deuxieme_facteur"), 0)
-        self.assertEqual(frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth"), 0)
+        self.assertEqual(frappe.db.get_single_value(second.SYSTEME, "enable_two_factor_auth"), avant)
 
     def test_l_activation_passe_une_fois_un_porteur_inscrit(self):
         self.inscrire(self.compte)

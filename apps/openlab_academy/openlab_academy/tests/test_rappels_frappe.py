@@ -17,6 +17,7 @@ from openlab_academy.infrastructure.canaux import CanalEmail, CanalSms, CanalWha
 from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFrappe, ReglagesPaiementFrappe
 from openlab_academy.infrastructure.rappels_frappe import DepotRappelsFrappe, RegistreRappelsFrappe
 from openlab_academy.tests.http_simule import Reponse
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, dossier, utilisateur
 
 RAPPEL = "Rappel Paiement OpenLab"
@@ -400,3 +401,9 @@ class TestReglagesSms(FrappeTestCase):
         for url in ("", "https://api.orange.com/oauth/v3/token"):
             self.regler(url)
         self.assertEqual(frappe.db.get_single_value(REGLAGES, "sms_url_jeton"), "https://api.orange.com/oauth/v3/token")
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

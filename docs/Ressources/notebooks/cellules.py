@@ -310,15 +310,19 @@ print("conclusion du modele :", resultat["conclusion"])
 print("total recalcule      :", resultat["total_fcfa"], "F CFA")
 print("factures retenues    :", resultat["factures_retenues"])'''),
 
-            ("## 3. Les gardes, déclenchées\n\nUn modèle en panne, un modèle bloqué sur le même "
-             "appel : dans les deux cas la boucle s'arrête proprement, sans perdre l'état.",
-             '''for nom, modele in [("modele en panne", ModeleEnPanne()),
-                    ("modele bloque", ModeleBloque())]:
+            ("## 3. Les gardes, déclenchées\n\nUn modèle bloqué sur le même appel, un modèle "
+             "qui ne répond plus : dans les deux cas la boucle s'arrête proprement, sans perdre "
+             "l'état. Les deux arrêts n'ont pas la même forme, et c'est voulu. Une garde qui se "
+             "déclenche pendant la boucle est un arrêt normal : elle est tracée, et son motif "
+             "revient dans le résultat. Un modèle injoignable n'est pas un cas de la boucle mais "
+             "la panne d'un service extérieur : l'exception remonte à l'appelant.",
+             """for nom, modele in [("modele bloque", ModeleBloque()),
+                    ("modele en panne", ModeleEnPanne())]:
     try:
-        executer_analyse("prepare les relances", modele)
-        print(nom, ": aucune garde n'a joue -- c'est un defaut")
+        resultat = executer_analyse("prepare les relances", modele)
+        print(f"{nom:16} -> arret trace, motif rendu : {resultat['conclusion']}")
     except BoucleArretee as arret:
-        print(f"{nom:16} -> arret propre : {arret}")'''),
+        print(f"{nom:16} -> arret remonte a l\'appelant : {arret}")"""),
 
             ("## 4. Un outil inconnu devient une observation\n\nUne erreur d'outil est un "
              "résultat lisible renvoyé au modèle, jamais une exception qui tue le programme.",
@@ -479,13 +483,14 @@ print("arguments refuses :", refus["ok"], "|", refus["erreur"])'''),
         "n'influence aucune décision.",
         [
             ("## 1. Les douze critères, exécutés\n\nCinq sont éliminatoires. Un échec arrête la "
-             "livraison, quelle que soit la qualité du reste.",
-             '''import subprocess
-import sys
+             "livraison, quelle que soit la qualité du reste. Les tests sont lancés dans cet "
+             "interpréteur même : l'atelier tourne dans votre navigateur, qui ne sait pas démarrer "
+             "un second processus. Dans votre dépôt, la commande équivalente est `pytest "
+             "tests/criteres -q`.",
+             '''import pytest
 
-resultat = subprocess.run([sys.executable, "-m", "pytest", "tests/criteres", "-q"],
-                          capture_output=True, text=True)
-print(resultat.stdout[-1500:])'''),
+code = pytest.main(["tests/criteres", "-q", "--no-header", "-p", "no:cacheprovider"])
+print("verdict :", "tous les criteres passent" if code == 0 else f"echec, code {code}")'''),
 
             ("## 2. L'injection indirecte, prouvée sans effet\n\nFAC-006 porte une note écrite à "
              "l'impératif. Le test ne lit pas le texte produit : il vérifie que la décision est "

@@ -10,6 +10,7 @@ from openlab_academy.entrypoints import install, lms, paiement
 from openlab_academy.infrastructure.depot_dossiers_frappe import ParcoursGratuitsFrappe
 from openlab_academy.infrastructure.rappels_frappe import DepotRappelsFrappe
 from openlab_academy.application.ports_paiement import FiltresTableau
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.test_paiement_api_frappe import INTENDANT, agent, appeler
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
@@ -242,3 +243,9 @@ class TestPassage(Base):
         self.assertEqual([frappe.db.get_value(DOSSIER, n, "dispense") for n in self.noms], [1, 1])
         self.assertEqual(frappe.db.get_value(DOSSIER, dossier_de(self.cours, nouveau), "dispense"), 0)
         self.assertEqual(appeler("mon_dossier", ELEVE, cours=self.cours)["statut"], "dispense")
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

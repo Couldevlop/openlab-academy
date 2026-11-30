@@ -114,10 +114,24 @@ jobs:
         with:
           python-version: "3.11"
 
+      # les refus de la trousse de dessin, éprouvés un par un. Ses défauts sont muets : une flèche
+      # sans pointe, un texte hors du cadre ou une valeur de graphique qui déborde se construisent
+      # sans erreur et ne se voient qu'à l'écran de l'apprenant. Un garde sans test est une intention.
+      - name: Gardes de la trousse de dessin
+        run: |
+          pip install --quiet pytest
+          python -m pytest docs/Ressources/schemas/test_trousse.py -q
+
       # les schémas livrés doivent être ceux que le script rend : une figure corrigée dans le code et
       # oubliée dans le dépôt se verrait sinon seulement à la relecture de la leçon
       - name: Schémas SVG à jour
         run: python docs/Ressources/construire_schemas.py --verifier
+
+      # les illustrations rapportées du web : présentes, entières, et toutes créditées. Le
+      # téléchargement n'est pas rejoué ici (il sort du réseau) ; ce qui est vérifié, c'est que
+      # le dépôt ne livre pas une figure sans la licence et l'auteur qui vont avec.
+      - name: Illustrations sourcées complètes et créditées
+        run: python docs/Ressources/illustrations.py --verifier
 
       # même règle pour les archives du fil rouge : l'archive livrée doit être celle que le
       # script rend à partir du parcours, sinon un carnet servirait du code déjà corrigé

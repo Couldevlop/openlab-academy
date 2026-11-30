@@ -8,7 +8,8 @@
 <link rel="icon" href="/assets/openlab_academy/images/logo.svg">
 <link rel="stylesheet" href="/assets/openlab_academy/atelier/atelier.css?v={{ version }}">
 <script>window.csrf_token = {{ csrf_token | tojson }};
-window.atelier_lecon = {{ lecon | tojson }};</script>
+window.atelier_lecon = {{ lecon | tojson }};
+window.atelier_pyodide = {{ source_pyodide | tojson }};</script>
 <script defer src="/assets/openlab_academy/atelier/carnet.js?v={{ version }}"></script>
 <script defer src="/assets/openlab_academy/atelier/atelier.js?v={{ version }}"></script>
 </head>

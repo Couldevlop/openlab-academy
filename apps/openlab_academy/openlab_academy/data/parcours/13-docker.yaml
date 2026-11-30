@@ -1,0 +1,35 @@
+# Sous-parcours du parcours DevOps. Se suit seul et se certifie seul.
+# Son rang est porté par data/filieres/devops.yaml, et par lui seul.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: systeme
+title: Docker et conteneurisation
+short_introduction: >-
+  Construire des images qu'on peut défendre : petites,
+  reproductibles, sans secret et sans surprise au démarrage.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un conteneur n'est pas une machine virtuelle légère, et les ennuis commencent précisément là où l'on croit que si. Comprendre les couches, les espaces de noms et les limites de ressources sépare une image de production d'une image qui tient par chance.</p>
+  <p><b>Prérequis :</b> connaître les bases de Linux : processus, droits, réseau. Le parcours Systèmes et réseaux du parcours DevOps y prépare.</p>
+  <p><b>Format :</b> dix séances de huit heures, un livrable par séance, portfolio et
+  projet final soutenu. Quatre-vingts heures encadrées.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours DevOps
+  en compte neuf, et un projet final commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours sur Kubernetes. L'orchestration a son propre parcours dans le parcours DevOps.</p>
+couverture: couverture-docker.svg
+tags: [Docker, Conteneurs, Images, Compose, DevOps]
+card_gradient: Blue
+programme:
+  - titre: "Bloc 1 — L'image et ce qu'elle contient"
+    seances:
+      - "01 · Espaces de noms, groupes de contrôle : ce qu'un conteneur isole vraiment"
+      - "02 · Couches, cache et taille : écrire un fichier de construction qui tient"
+      - "03 · Constructions en plusieurs étapes et images minimales"
+      - "04 · Utilisateur non privilégié, secrets et surface d'attaque"
+      - "05 · Registres, étiquettes et empreintes : savoir ce qui tourne"
+  - titre: "Bloc 2 — Faire tourner plusieurs services"
+    seances:
+      - "06 · Réseaux, volumes et persistance des données"
+      - "07 · Compose : décrire une pile complète et la rejouer"
+      - "08 · Journaux, sondes de vie et arrêt propre"
+      - "09 · Limites de mémoire et de processeur : ce qui se passe quand on les atteint"
+      - "10 · Projet : une application à trois services, construite et documentée"

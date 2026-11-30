@@ -10,6 +10,7 @@ from openlab_academy import hooks
 from openlab_academy.entrypoints import catalogue, install, lancement, lms
 from openlab_academy.infrastructure.visibilite_frappe import SourceVisibiliteFrappe
 from openlab_academy.tests import test_visibilite_frappe as vis
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.test_blocage_frappe import suivre
 
 COURS = "LMS Course"
@@ -27,8 +28,15 @@ class TestRetrait(vis.Base):
         super().setUp()
         for cours in (self.l, self.a):
             frappe.db.set_value(COURS, cours, "published", 1)
-        for autre in frappe.get_all(COURS, {"acces_limite_cohorte": 1, "name": ["!=", self.l]}, pluck="name"):
-            frappe.db.set_value(COURS, autre, "published", 0)  # le parcours de lancement du site, fenêtre propre
+        # Ces tests déplacent la date du site de plusieurs mois : le parcours de lancement, dont la
+        # fenêtre est bien vivante aujourd'hui, devient échu pour la tâche, qui le dépublierait. Il
+        # était donc retiré du catalogue en `setUp`, sur le site réel, en comptant sur l'annulation
+        # de la transaction — c'est ainsi que le parcours de lancement a disparu de la vitrine.
+        # La tâche ne voit plus désormais que les parcours que ce test a posés : la requête reste
+        # la vraie, seul son résultat est restreint à ce qui appartient au test.
+        candidats = SourceVisibiliteFrappe.cours_limites_publies
+        mock.patch.object(SourceVisibiliteFrappe, "cours_limites_publies",
+                          lambda source: tuple(c for c in candidats(source) if c in (self.l, self.a))).start()
 
     def test_parcours_echu_depublie(self):
         self.jour(vis.LENDEMAIN)
@@ -147,3 +155,8 @@ class TestRetrait(vis.Base):
     def test_tache_non_exposee_a_l_api(self):
         with self.assertRaises(frappe.PermissionError):
             frappe.is_whitelisted(lancement.retirer_parcours_echus)
+
+
+def tearDownModule():
+    """Les parcours d'essai de ce module traversent `after_migrate` : ils ne survivent pas au module."""
+    effacer_jetables()

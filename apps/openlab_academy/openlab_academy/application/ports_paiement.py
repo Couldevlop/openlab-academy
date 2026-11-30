@@ -28,6 +28,9 @@ class NouveauDossier:
 @dataclass(frozen=True)
 class DossierEnregistre:
     nom: str
+    # la reference publique, recopiee par l'apprenant avec son versement ; vide pour un dossier
+    # d'avant son introduction, que le correctif de migration rattrape
+    reference: str
     apprenant: str
     cours: str
     mode: Mode
@@ -82,9 +85,10 @@ class DepotDossiers(Protocol):
     def confirmer_paiement(self, moyen: str, reference: str, montant: int) -> bool:
         """Passe le paiement à `confirme` au montant donné, sous verrou ; False s'il l'était déjà (ou inconnu)."""
 
-    def enregistrer_virement(self, dossier: str, montant: int, reference: str, date_paiement: date,
-                             auteur: str) -> None:
-        """Paiement `virement` confirmé ; lève ReferenceDejaEnregistree si la référence existe déjà."""
+    def enregistrer_versement(self, dossier: str, montant: int, moyen: str, reference: str, date_paiement: date,
+                              auteur: str) -> None:
+        """Versement constaté par un agent, confirmé d'office ; lève ReferenceDejaEnregistree si ce moyen porte
+        déjà cette référence."""
 
     def marquer_echoue(self, moyen: str, reference: str) -> None: ...
 
@@ -124,6 +128,9 @@ class FiltresTableau:
     mode: Mode | None = None
     du: date | None = None
     au: date | None = None
+    # référence de versement, sous sa forme nue (déjà normalisée) : une saisie qui n'en est pas une
+    # vaut None, pour que la recherche ne rende rien plutôt que tout
+    reference: str | None = None
 
 
 @dataclass(frozen=True)
