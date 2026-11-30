@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" role="img" aria-label="Un port, trois ERP, et le piège qui les guette tous les trois">
+<title>Un port, trois ERP, et le piège qui les guette tous les trois</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="440" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">C&#x27;est en écrivant le deuxième adaptateur qu&#x27;on découvre si le port était bon.</text>
+<rect x="270" y="62" width="400" height="140" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="470" y="90" text-anchor="middle" font-size="15" font-weight="600" fill="var(--s3)">port_si.py</text>
+<text x="470" y="114" text-anchor="middle" font-size="11" fill="var(--encre2)">ce dont le domaine a besoin, dans son vocabulaire à lui</text>
+<text x="470" y="146" text-anchor="middle" font-size="10.5" fill="var(--attenue)">si vous devez le modifier pour faire entrer le deuxième,</text>
+<text x="470" y="163" text-anchor="middle" font-size="10.5" fill="var(--attenue)">du vocabulaire du premier avait filtré dans le domaine</text>
+<text x="470" y="190" text-anchor="middle" font-size="10.5" fill="var(--attenue)">et la santé s&#x27;y demande aussi : la sonde de la séance 16 en dépend</text>
+<path d="M 165 248 L 340 206" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="24" y="252" width="282" height="104" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="165" y="282" text-anchor="middle" font-size="15" font-weight="600" fill="var(--s1)">Odoo</text>
+<text x="165" y="308" text-anchor="middle" font-size="12" fill="var(--encre)">JSON-RPC</text>
+<text x="165" y="332" text-anchor="middle" font-size="10.5" fill="var(--encre2)">un point /jsonrpc</text>
+<path d="M 471 248 L 470 206" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="330" y="252" width="282" height="104" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="471" y="282" text-anchor="middle" font-size="15" font-weight="600" fill="var(--s1)">Dolibarr</text>
+<text x="471" y="308" text-anchor="middle" font-size="12" fill="var(--encre)">REST</text>
+<text x="471" y="332" text-anchor="middle" font-size="10.5" fill="var(--encre2)">clé d&#x27;API dans DOLAPIKEY</text>
+<path d="M 777 248 L 600 206" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<rect x="636" y="252" width="282" height="104" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="777" y="282" text-anchor="middle" font-size="15" font-weight="600" fill="var(--s1)">ERPNext</text>
+<text x="777" y="308" text-anchor="middle" font-size="12" fill="var(--encre)">REST</text>
+<text x="777" y="332" text-anchor="middle" font-size="10.5" fill="var(--encre2)">un couple de jetons</text>
+<rect x="24" y="376" width="892" height="56" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="400" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">La pagination piège tout le monde</text>
+<text x="470" y="422" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les trois limitent le nombre de lignes renvoyées, avec des valeurs par défaut différentes : un adaptateur qui l&#x27;ignore perd des données en silence.</text>
+</svg>

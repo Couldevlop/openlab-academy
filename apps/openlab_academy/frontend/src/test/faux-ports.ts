@@ -10,6 +10,7 @@ import type {
   DepotRelecture,
   DepotRetour,
   Horloge,
+  Compte,
   Navigateur,
   Session,
 } from '../application/ports'
@@ -55,7 +56,7 @@ export function fauxDepotIntendance() {
   return {
     intendance: vi.fn<DepotIntendance['intendance']>(),
     fiche: vi.fn<DepotIntendance['fiche']>(),
-    enregistrerVirement: vi.fn<DepotIntendance['enregistrerVirement']>(async () => undefined),
+    enregistrerVersement: vi.fn<DepotIntendance['enregistrerVersement']>(async () => undefined),
     accorderDelai: vi.fn<DepotIntendance['accorderDelai']>(async () => undefined),
     lienExport: vi.fn<DepotIntendance['lienExport']>(() => '/export'),
     resume: vi.fn<DepotIntendance['resume']>(),
@@ -74,6 +75,11 @@ export function fausseSession() {
   return {
     droits: vi.fn<Session['droits']>(() => ({ intendance: false, finances: false, pilotage: false })),
   } satisfies Session
+}
+
+/** Compte de la session : la sortie, retenue au lieu d'être faite. */
+export function fauxCompte() {
+  return { deconnecter: vi.fn<Compte['deconnecter']>(async () => undefined) } satisfies Compte
 }
 
 /** Navigation retenue au lieu d'être suivie. */
@@ -108,6 +114,7 @@ export function fauxPorts() {
     paiement: fauxDepotPaiement(),
     intendance: fauxDepotIntendance(),
     pilotage: fauxDepotPilotage(),
+    compte: fauxCompte(),
     session: fausseSession(),
     navigateur: fauxNavigateur(),
     brouillons: new FauxBrouillons(),

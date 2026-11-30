@@ -13,6 +13,7 @@ from openlab_academy.domain.parcours import (Annonce, BlocAnnonce, Chapitre, Mod
 from openlab_academy.domain.reglages import Reglages, ReglagesExercices
 from openlab_academy.domain.reglages_evaluation import Chaine, ReglagesEvaluation, TypeExercice
 from openlab_academy.infrastructure import domaines_frappe
+from openlab_academy.infrastructure import gratuite_administree_frappe
 from openlab_academy.infrastructure import (depot_copies_frappe, editorjs, parties_frappe, ressources_frappe,
                                             retouches_frappe, videos_frappe)
 from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
@@ -37,13 +38,25 @@ class DepotFrappe:
     def a_des_inscrits(self, cours_id: str) -> bool:
         return bool(frappe.db.count("LMS Enrollment", {"course": cours_id}))
 
+    def a_des_travaux(self, cours_id: str) -> bool:
+        """Dit si des apprenants ont déjà produit quelque chose sur ce parcours.
+
+        Une inscription ne suffit pas : c'est une porte ouverte, pas du travail. Ce qu'une
+        republication forcée détruirait, ce sont les leçons, les quiz et les devoirs, donc ce qui
+        s'y rattache : une progression, une copie de quiz, une copie de devoir. Les trois doctypes
+        portent le cours, la question se pose donc en trois comptages.
+        """
+        return any(frappe.db.count(doctype, {"course": cours_id})
+                   for doctype in ("LMS Course Progress", "LMS Quiz Submission",
+                                   "LMS Assignment Submission"))
+
     def creer(self, parcours: Parcours | Annonce) -> str:
         with retouches_frappe.publication():
             return self._creer(parcours)
 
     def _creer(self, parcours: Parcours | Annonce) -> str:
         cours = frappe.get_doc({"doctype": "LMS Course", "instructors": [{"instructor": self._reglages.formateur}],
-                                **self._champs(parcours)}).insert(ignore_permissions=True)
+                                **self._champs(parcours, None)}).insert(ignore_permissions=True)
         self._couverture(cours.name, parcours)
         if isinstance(parcours, Parcours):
             self._ecrire_chapitres(cours.name, parcours)
@@ -68,7 +81,7 @@ class DepotFrappe:
         # lecture verrouillante : l'instantané de la transaction date d'avant la purge et ne voit pas le `modified`
         # qu'une tâche planifiée du LMS (statistiques horaires) a validé entre-temps ; le verrou la fait attendre
         cours = frappe.get_doc("LMS Course", cours_id, for_update=True)
-        cours.update(retouches_frappe.champs_du_parcours(cours_id, self._champs(parcours)))
+        cours.update(retouches_frappe.champs_du_parcours(cours_id, self._champs(parcours, cours_id)))
         cours.set("chapters", [])
         cours.save(ignore_permissions=True)
         self._couverture(cours_id, parcours)
@@ -110,7 +123,7 @@ class DepotFrappe:
 
     # --- détails -------------------------------------------------------------
     @staticmethod
-    def _champs(p: Parcours | Annonce) -> dict:
+    def _champs(p: Parcours | Annonce, cours_id: str | None) -> dict:
         champs = {"title": p.title, "short_introduction": p.short_introduction, "description": p.description,
                   "tags": ",".join(p.tags), "card_gradient": p.card_gradient,
                   "published": 1, "enable_certification": 1, "upcoming": int(isinstance(p, Annonce))}
@@ -119,16 +132,20 @@ class DepotFrappe:
         if p.domaine:
             champs[domaines_frappe.CHAMP] = domaines_frappe.exiger(p.domaine)
         if isinstance(p, Parcours):
-            champs.update(DepotFrappe._drapeaux(p))
+            champs.update(DepotFrappe._drapeaux(p, cours_id))
         return champs
 
     @staticmethod
-    def _drapeaux(p: Parcours) -> dict:
+    def _drapeaux(p: Parcours, cours_id: str | None) -> dict:
         """Accès limité, délai des exercices et progression séquentielle toujours écrits ; gratuit et mise en avant seulement s'ils sont
-        demandés : absents, la décision de l'administrateur n'est pas écrasée."""
+        demandés : absents, la décision de l'administrateur n'est pas écrasée.
+
+        La gratuité se décide par ailleurs dans l'administration : quand elle y a été décidée, le fichier
+        ne la repose plus, même s'il la demande (`gratuite_administree_frappe`). Un parcours qui vient de
+        naître n'a pas d'identifiant, donc rien à respecter : son fichier fait foi."""
         drapeaux = {CHAMP_LIMITE: int(p.acces_limite_a_la_cohorte), CHAMP_DELAI: p.exercices.delai_minutes,
                     CHAMP_SEQUENTIEL: int(p.progression_sequentielle)}
-        if p.gratuit:
+        if p.gratuit and not (cours_id and gratuite_administree_frappe.decidee(cours_id)):
             drapeaux[CHAMP_GRATUIT] = 1
         if p.mise_en_avant:
             drapeaux["featured"] = 1
@@ -246,7 +263,7 @@ class DepotFrappe:
         self._domaine(cours_id, parcours)
         if isinstance(parcours, Annonce):
             return
-        frappe.db.set_value("LMS Course", cours_id, self._drapeaux(parcours))
+        frappe.db.set_value("LMS Course", cours_id, self._drapeaux(parcours, cours_id))
         for titre, type_exercice, projet, grille, chaine in self._exercices(parcours):
             nom = frappe.db.get_value("LMS Assignment", {"course": cours_id, "title": titre})
             if nom and not depot_copies_frappe.a_une_grille(nom):

@@ -1,0 +1,21 @@
+# Le parcours DevOps : neuf sous-parcours autonomes, pris dans cet ordre.
+# L'ordre de cette liste *est* la progression affichée. Aucun rang n'est écrit ailleurs.
+cle: devops
+titre: Parcours DevOps
+introduction: >-
+  Neuf sous-parcours autonomes, de la culture d'équipe à la supervision en production. Chacun se
+  suit seul et se certifie seul ; pris dans l'ordre, ils mènent du premier incident compris au
+  système que l'on sait tenir. Un projet final commun traverse le parcours.
+couverture: couverture-filiere-devops.svg
+domaine: systeme
+teinte: Orange
+membres:
+  - 10-culture-devops-et-agilite
+  - 11-systemes-et-reseaux
+  - 12-git-et-chaines
+  - 13-docker
+  - 14-kubernetes
+  - 15-terraform
+  - 16-ansible
+  - 17-cloud
+  - 18-observabilite-devsecops

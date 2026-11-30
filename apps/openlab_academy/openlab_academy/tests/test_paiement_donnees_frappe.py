@@ -10,9 +10,11 @@ from openlab_academy.entrypoints import install
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.patches import dispenser_inscriptions_existantes
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.menage import effacer_jetables, jetable
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 
 ELEVE = "eleve.paiement@example.ci"
+DOSSIER_PAIEMENT = "Dossier Paiement OpenLab"
 
 
 def utilisateur(email=ELEVE):
@@ -23,7 +25,8 @@ def utilisateur(email=ELEVE):
 
 
 def cours(titre="Parcours paiement test"):
-    return DepotFrappe(commit=False, reglages=Reglages()).creer(parcours(title=titre))
+    """Jetable : un point d'entrée qui valide ferait survivre ce parcours au rollback du tearDown."""
+    return jetable(DepotFrappe(commit=False, reglages=Reglages()).creer(parcours(title=titre)))
 
 
 def tarif(c, **autres):
@@ -319,3 +322,81 @@ class TestPatchDispense(FrappeTestCase):
         frappe.db.delete("Batch Course", {"parent": self.cohorte})
         dispenser_inscriptions_existantes.execute()
         self.assertEqual(self.dossiers(), [])
+
+
+class TestReferenceDeVersement(FrappeTestCase):
+    """La couture entre le domaine et la base : attribution à l'insertion, recherche, migration."""
+
+    def setUp(self):
+        sans_phase_de_lancement(self)
+        self.cours = cours()
+
+    def tearDown(self):
+        frappe.db.rollback()
+
+    def test_un_dossier_neuf_recoit_une_reference_lisible(self):
+        from openlab_academy.domain.reference_paiement import ALPHABET, LONGUEUR
+
+        d = dossier(self.cours).insert(ignore_permissions=True)
+        self.assertEqual(len(d.reference), LONGUEUR)
+        self.assertTrue(set(d.reference) <= set(ALPHABET), d.reference)
+
+    def test_la_reference_ne_change_plus_apres_coup(self):
+        """Elle voyage avec l'argent : la changer casserait tout versement déjà annoncé sous l'ancienne."""
+        d = dossier(self.cours).insert(ignore_permissions=True)
+        posee = d.reference
+        d.telephone = "+2250700000000"
+        d.save(ignore_permissions=True)
+        self.assertEqual(frappe.db.get_value(DOSSIER_PAIEMENT, d.name, "reference"), posee)
+
+    def test_deux_dossiers_ne_partagent_pas_une_reference(self):
+        a = dossier(self.cours).insert(ignore_permissions=True)
+        b = dossier(cours("Autre parcours reference")).insert(ignore_permissions=True)
+        self.assertNotEqual(a.reference, b.reference)
+
+    def test_la_recherche_trouve_le_dossier_quelle_que_soit_la_saisie(self):
+        """Le cœur du dispositif : l'intendant recopie ce qu'on lui a envoyé par message."""
+        from openlab_academy.application.tableaux_paiement import lire_filtres
+        from openlab_academy.domain.reference_paiement import formater
+        from openlab_academy.infrastructure.tableaux_paiement_frappe import TableauxPaiementFrappe
+
+        d = dossier(self.cours).insert(ignore_permissions=True)
+        montree = formater(d.reference)
+        for saisie in (montree, montree.lower(), montree.replace("-", ""), f"  {montree}  ",
+                       montree.replace("OL-", "")):
+            with self.subTest(saisie=saisie):
+                f, _ = lire_filtres(reference=saisie)
+                noms = [l.nom for l in TableauxPaiementFrappe().dossiers(f)]
+                self.assertEqual(noms, [d.name], saisie)
+
+    def test_une_saisie_qui_n_est_pas_une_reference_ne_rend_aucune_ligne(self):
+        """Le piège : un filtre illisible ignoré, donc toute la liste rendue comme si de rien n'était."""
+        from openlab_academy.application.tableaux_paiement import lire_filtres
+        from openlab_academy.infrastructure.tableaux_paiement_frappe import TableauxPaiementFrappe
+
+        dossier(self.cours).insert(ignore_permissions=True)
+        for saisie in ("inconnu", "OL-ZZZZ-ZZZZ", "???"):
+            with self.subTest(saisie=saisie):
+                f, _ = lire_filtres(reference=saisie)
+                self.assertEqual(TableauxPaiementFrappe().dossiers(f), ())
+
+    def test_le_correctif_rattrape_un_dossier_sans_reference(self):
+        """Les dossiers nés avant le champ : sans référence, la page ne proposerait aucun versement."""
+        from openlab_academy.domain.reference_paiement import ALPHABET, LONGUEUR
+        from openlab_academy.patches import attribuer_references_paiement
+
+        d = dossier(self.cours).insert(ignore_permissions=True)
+        frappe.db.set_value(DOSSIER_PAIEMENT, d.name, "reference", None, update_modified=False)
+        self.assertIsNone(frappe.db.get_value(DOSSIER_PAIEMENT, d.name, "reference"))
+
+        attribuer_references_paiement.execute()
+
+        rattrapee = frappe.db.get_value(DOSSIER_PAIEMENT, d.name, "reference")
+        self.assertEqual(len(rattrapee or ""), LONGUEUR)
+        self.assertTrue(set(rattrapee) <= set(ALPHABET), rattrapee)
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

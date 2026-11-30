@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" aria-label="Les trois voies : flux, retour, expérimentation">
+<title>Les trois voies : flux, retour, expérimentation</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="300" fill="var(--surface)"/>
+<text x="390" y="36" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Trois règles d&#x27;organisation. Aucune ne nomme un logiciel.</text>
+<rect x="30" y="62" width="230" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="145" y="90" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Le flux</text>
+<text x="145" y="118" text-anchor="middle" font-size="12" fill="var(--encre2)">Rendre visible le chemin</text>
+<text x="145" y="133" text-anchor="middle" font-size="12" fill="var(--encre2)">complet d&#x27;une idée</text>
+<text x="145" y="148" text-anchor="middle" font-size="12" fill="var(--encre2)">jusqu&#x27;à l&#x27;utilisateur,</text>
+<text x="145" y="163" text-anchor="middle" font-size="12" fill="var(--encre2)">et le raccourcir.</text>
+<rect x="280" y="62" width="230" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="395" y="90" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Le retour</text>
+<text x="395" y="118" text-anchor="middle" font-size="12" fill="var(--encre2)">Faire remonter</text>
+<text x="395" y="133" text-anchor="middle" font-size="12" fill="var(--encre2)">l&#x27;information d&#x27;aval</text>
+<text x="395" y="148" text-anchor="middle" font-size="12" fill="var(--encre2)">en amont, vite</text>
+<text x="395" y="163" text-anchor="middle" font-size="12" fill="var(--encre2)">et sans punition.</text>
+<rect x="530" y="62" width="230" height="150" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="645" y="90" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">L&#x27;expérimentation</text>
+<text x="645" y="118" text-anchor="middle" font-size="12" fill="var(--encre2)">Apprendre par des erreurs</text>
+<text x="645" y="133" text-anchor="middle" font-size="12" fill="var(--encre2)">petites et fréquentes</text>
+<text x="645" y="148" text-anchor="middle" font-size="12" fill="var(--encre2)">plutôt que rares</text>
+<text x="645" y="163" text-anchor="middle" font-size="12" fill="var(--encre2)">et énormes.</text>
+<path d="M 265 137 L 275 137" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 515 137 L 525 137" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="390" y="248" text-anchor="middle" font-size="12" fill="var(--encre2)">Les trois se renforcent : sans flux visible, pas de retour utile ;</text>
+<text x="390" y="268" text-anchor="middle" font-size="12" fill="var(--encre2)">sans retour sans punition, aucune expérimentation n&#x27;est tentée.</text>
+</svg>

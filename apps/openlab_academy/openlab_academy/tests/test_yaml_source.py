@@ -6,8 +6,8 @@ import yaml
 
 from openlab_academy.domain.parcours import Annonce, Niveau, Parcours
 from openlab_academy.domain.reglages import Reglages
-from openlab_academy.infrastructure.yaml_source import (PARCOURS_DIR, FormatInvalide, _Lecteur, charger_dossier,
-                                                       depuis_dict)
+from openlab_academy.infrastructure.yaml_source import (PARCOURS_DIR, FormatInvalide, _Lecteur, _SansDoublon,
+                                                       charger_dossier, depuis_dict)
 from openlab_academy.tests.fabriques import parcours_brut
 
 
@@ -200,6 +200,19 @@ class TestChargementDossier(unittest.TestCase):
         lot = self._charger(**{"02-b.yaml": yaml.safe_dump(b), "01-a.yaml": yaml.safe_dump(a), "notes.txt": "x"})
         self.assertEqual([p.title for p in lot], ["A", "B"])
 
+    def test_tag_python_jamais_execute_avec_un_chemin_posix(self):
+        """OWASP A08, sur le chemin que la CI voit : le conteneur n'est pas Windows.
+
+        Le cas Windows ci dessous échoue plus tôt, au scanner : le chemin de son dossier
+        temporaire ouvre une séquence d'échappement invalide dans une chaîne entre
+        guillemets, et le document ne se lit même pas jusqu'au tag. Il ne prouve donc
+        rien du refus de désérialisation lui même, et le garde des clés en double a failli
+        passer dessus : il attrapait aussi le tag non sûr, qui aurait alors été annoncé comme
+        une faute de frappe. Ce test là atteint le constructeur pour de bon.
+        """
+        with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide ou non sûr"):
+            self._charger(**{"x.yaml": '!!python/object/apply:os.system ["touch /tmp/openlab"]'})
+
     def test_tag_python_jamais_execute(self):
         """OWASP A08 : désérialisation non sûre refusée."""
         temoin = pathlib.Path(tempfile.gettempdir(), "openlab_pwned")
@@ -207,6 +220,33 @@ class TestChargementDossier(unittest.TestCase):
         with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide ou non sûr"):
             self._charger(**{"x.yaml": f'!!python/object/apply:os.system ["touch {temoin}"]'})
         self.assertFalse(temoin.exists())
+
+    def test_une_cle_declaree_deux_fois_est_refusee(self):
+        """YAML garde silencieusement la dernière : une figure posée au mauvais endroit disparaît.
+
+        Le cas s'est produit : une section portait déjà `figures`, un second bloc `figures` a été
+        ajouté au dessus de son texte, et c'est le premier qui a été perdu, sans un mot. Rien dans
+        le rendu ne le signalait, et le compte de figures de la séance restait juste par ailleurs.
+        """
+        with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: la clé « figures » est déclarée"):
+            self._charger(**{"x.yaml": "title: T\nfigures: [a]\nfigures: [b]\n"})
+
+    def test_une_cle_de_fusion_reste_acceptee(self):
+        """`<<` n'est pas une clé en double : PyYAML l'aplatit avant de construire le bloc.
+
+        Le garde des doublons a d'abord lu le bloc brut, et refusait alors tout document portant
+        une ancre fusionnée, ce que PyYAML accepte depuis toujours. Aucun parcours livré n'en
+        porte, et rien ne l'aurait dit.
+        """
+        fusion = "commun: &c {title: T, duree: 3}\nparcours: {<<: *c, title: U}\n"
+        self.assertEqual(yaml.load(fusion, Loader=_SansDoublon)["parcours"],
+                         {"title": "U", "duree": 3})
+
+    def test_une_cle_non_hachable_reste_une_erreur_de_format(self):
+        """Une clé composite sort en FormatInvalide, et non en TypeError brute."""
+        composite = "? [a, b]\n: c\n"
+        with self.assertRaises(FormatInvalide):
+            self._charger(**{"x.yaml": composite})
 
     def test_yaml_malforme(self):
         with self.assertRaisesRegex(FormatInvalide, r"x\.yaml: YAML invalide"):
@@ -227,14 +267,32 @@ class TestChargementDossier(unittest.TestCase):
         lot = charger_dossier(PARCOURS_DIR)
         self.assertTrue(lot)
         complets = [p for p in lot if isinstance(p, Parcours)]
-        self.assertEqual(len(complets), 7)
+        # neuf parcours entiers, plus les quatre parties du parcours Agents IA. Le parcours
+        # d'un bloc dont ces quatre parties sont tirées n'est plus là : il vit dans `sources/`,
+        # que ce `glob` ne descend pas, pour que le catalogue ne porte pas deux fois la même
+        # matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
+        self.assertEqual(len(complets), 12)
         for p in complets:
-            # le parcours de lancement et le parcours quotidien ne passent pas par le portfolio hebdomadaire
-            attendus = 0 if p.projets_attendus == 0 else 10
-            self.assertEqual(len(p.portfolio), attendus, p.title)
+            # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
+            # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,
+            # proportionné à ses huit séances. Dans les trois cas, le portfolio livré doit être
+            # exactement celui que le parcours annonce : c'est le compte annoncé qui fait foi, et un
+            # écart signifie qu'une fiche promet un travail qui n'existe pas.
+            self.assertEqual(len(p.portfolio), p.projets_attendus, p.title)
+            self.assertIn(p.projets_attendus, (0, 3, 10), p.title)
         annonces = {p.title: p for p in lot if isinstance(p, Annonce)}
-        self.assertEqual(sorted(annonces), ["Ingénieur Cybersécurité I", "Ingénieur Cybersécurité II",
-                                            "Rust pour l'infrastructure de l'IA"])
+        self.assertEqual(sorted(annonces), [
+            "Ansible, configuration et architecture",
+            "Cloud computing et services managés",
+            "Docker et conteneurisation",
+            "Git, GitLab CI et GitHub Actions",
+            "Ingénieur Cybersécurité I",
+            "Ingénieur Cybersécurité II",
+            "Kubernetes et orchestration",
+            "Rust pour l'infrastructure de l'IA",
+            "Supervision, observabilité et DevSecOps",
+            "Terraform et infrastructure as code",
+        ])
         # Le plan annoncé est facultatif, mais quand il existe il doit être entier : une fiche qui
         # montre trois blocs sur cinq laisse croire à un parcours trois fois plus court qu'il n'est,
         # et c'est le gros chiffre de la carte du catalogue qui porte le mensonge.
@@ -406,3 +464,22 @@ class TestAtelier(unittest.TestCase):
         with self.assertRaises(FormatInvalide):
             self._module(archive="depot.zip", atelier="oui")
 
+class TestSectionsDeCours(unittest.TestCase):
+    """Une clé mal nommée dans une section faisait disparaître son contenu sans rien dire."""
+
+    def _brut_avec_section(self, section: dict) -> dict:
+        brut = parcours_brut()
+        brut["blocs"][0]["modules"][0]["cours"] = [section]
+        return brut
+
+    def test_un_extrait_de_code_se_declare_sous_la_cle_code(self):
+        p = depuis_dict(self._brut_avec_section(
+            {"titre": "t", "texte": "p",
+             "code": [{"titre": "c", "langage": "python", "source": "x = 1"}]}), "t.yaml")
+        extrait = p.blocs[0].modules[0].cours[0].extraits[0]
+        self.assertEqual((extrait.titre, extrait.langage, extrait.code), ("c", "python", "x = 1"))
+
+    def test_une_cle_inconnue_dans_une_section_est_refusee(self):
+        with self.assertRaises(FormatInvalide) as e:
+            depuis_dict(self._brut_avec_section({"titre": "t", "texte": "p", "extraits": []}), "t.yaml")
+        self.assertIn("extraits", str(e.exception))

@@ -1,6 +1,6 @@
 # Origine des illustrations
 
-Trois origines, qu'il ne faut pas confondre :
+Quatre origines, qu'il ne faut pas confondre :
 
 - Les schémas (`*.svg`) sont construits par `docs/Ressources/construire_schemas.py`.
 - Les **couvertures** (`couverture-*.jpg`) sont dessinées par
@@ -8,7 +8,12 @@ Trois origines, qu'il ne faut pas confondre :
   vient d'une banque d'images, et aucune n'a donc à être créditée ici.
 - Les photographies de corps de leçon (`corps-*.jpg`) proviennent d'Unsplash, sous
   licence Unsplash : usage gratuit, y compris commercial, sans autorisation ni
-  attribution obligatoire. L'attribution est donnée ci-dessous par courtoisie et pour
+  attribution obligatoire.
+- Les **figures sourcées** (`source-*.png`) sont de vraies figures publiées, rapportées
+  d'articles et de Wikimedia Commons par `docs/Ressources/illustrations.py`, qui refuse
+  toute licence hors de sa liste. Celles-là portent une attribution **obligatoire** :
+  elle est reprise à la fin de la légende de la figure, là où l'apprenant la lit, et
+  `test_illustrations_sourcees` échoue si elle disparaît. L'attribution est donnée ci-dessous par courtoisie et pour
   la traçabilité.
 
 Licence : https://unsplash.com/license
@@ -133,3 +138,43 @@ licences CC BY et CC BY-SA l'exigent.
 Chaque image de leçon est servie en fichier privé : elle suit le contrôle d'accès du parcours.
 L'image de couverture fait exception : elle est publique, puisque la vignette s'affiche au catalogue,
 donc avant toute inscription.
+
+<!-- illustrations-sourcees:debut -->
+
+## Figures rapportées du web, sous licence vérifiée
+
+Rapportées et vérifiées par `docs/Ressources/illustrations.py`, qui refuse toute
+licence absente de sa liste. Les figures d'articles sont découpées de l'article
+publié, sans retouche ; les fichiers de Commons sont rendus en PNG, jamais servis
+en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le lit.
+
+| Fichier | Œuvre | Auteur | Licence | Origine |
+|---|---|---|---|---|
+| `source-agent-generatif.png` | GenAI Agent | Marxav | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:GenAI_Agent.png |
+| `source-arbre-de-pensees.png` | Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1 | Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, Karthik Narasimhan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2305.10601 |
+| `source-architecture-agent.png` | A Survey on Large Language Model based Autonomous Agents, figure 2 (détail) | Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, Ji-Rong Wen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2308.11432 |
+| `source-attention-multi-tetes.png` | Multiheaded attention, block diagram | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Multiheaded_attention,_block_diagram.png |
+| `source-base-vectorielle.png` | Vector database diagram | Jonas R L Goncalves | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Vector_database_diagram.png |
+| `source-boucle-react.png` | ReAct: Synergizing Reasoning and Acting in Language Models, figure 1 | Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2210.03629 |
+| `source-chainage-portes.png` | The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1 | Haggai Roitman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2606.24937 |
+| `source-chaine-de-pensee.png` | Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1 | Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, Denny Zhou | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2201.11903 |
+| `source-chaine-livraison-conteneurs.png` | Containerized Continuous Deployment Pipeline 2018 | User:DDuvall (WMF), Wikimedia Foundation Release Engineering | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | https://commons.wikimedia.org/wiki/File:Containerized_Continuous_Deployment_Pipeline_2018.png |
+| `source-comparatif-cadres.png` | The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, tableau 18.1 | Haggai Roitman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2606.24937 |
+| `source-conversation-eliza.png` | ELIZA conversation | Auteur inconnu | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png |
+| `source-etats-noeuds-workflow.png` | PROTEA: Offline Evaluation and Iterative Refinement for Multi-Agent LLM Workflows, figure 2 (détail) | Kazuki Kawamura, Satoshi Waki, Kei Tateno | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2605.18032 |
+| `source-evaluateur-optimiseur.png` | The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.4 | Haggai Roitman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2606.24937 |
+| `source-graphe-langgraph.png` | The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3 | Haggai Roitman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2606.24937 |
+| `source-graphe-taches-multi-agents.png` | Flow: Modularized Agentic Workflow Automation, figure 2 (détail) | Boye Niu, Yiliao Song, Kai Lian, Yifan Shen, Yu Yao, Kun Zhang, Tongliang Liu | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2501.07834 |
+| `source-harnais-agent.png` | The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1 | Haggai Roitman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2606.24937 |
+| `source-index-hnsw.png` | Hierarchical Navigable Small World (HNSW) | Rose electric | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Hierarchical_Navigable_Small_World_(HNSW).png |
+| `source-modules-erp.png` | ERP Modules | Shing Hin Yeung | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:ERP_Modules.png |
+| `source-n-fois-m-mcp.png` | The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3 | Andreas Schlapbach | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://arxiv.org/abs/2602.18764 |
+| `source-pause-validation-humaine.png` | Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2 | Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, Aurora Pinzón Arzola | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2607.19297 |
+| `source-plongements-cbow.png` | Word embeddings CBOW | Jeran Renz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Word_embeddings_CBOW.svg |
+| `source-reflexion-reprise.png` | Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2 | Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2303.11366 |
+| `source-schema-rag.png` | RAG schema | Gknor | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:RAG_schema.svg |
+| `source-tableau-slo.png` | Tone Check's SLO dashboard in Grafana | LToscano (WMF) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Tone_Check%27s_SLO_dashboard_in_Grafana.png |
+| `source-taxonomie-outils.png` | LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios, figure 2 | Bingxi Zhao, Lin Geng Foo, Ping Hu, Christian Theobalt, Hossein Rahmani, Jun Liu | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2508.17692 |
+| `source-transformeur-complet.png` | Transformer, full architecture | dvgodoy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png |
+
+<!-- illustrations-sourcees:fin -->

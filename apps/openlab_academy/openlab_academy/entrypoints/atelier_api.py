@@ -49,7 +49,11 @@ def _archive_de(lecon: str) -> str:
                                            "file_name": ["like", "%.zip"]}, pluck="file_name")
     if not noms:
         frappe.throw(_("Cette leçon n'a pas de dépôt du jour."), frappe.DoesNotExistError)
-    return noms[0]
+    try:
+        return ressources_frappe.nom_livre(noms[0])
+    except ressources_frappe.RessourceInconnue:
+        frappe.throw(_("Le dépôt de cette leçon n'est pas livré avec l'application."),
+                     frappe.DoesNotExistError)
 
 
 def _ecarte(nom: str) -> bool:

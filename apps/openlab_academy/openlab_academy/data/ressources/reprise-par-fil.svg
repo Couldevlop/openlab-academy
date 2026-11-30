@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" aria-label="La reprise par identifiant de fil, et ce qu&#x27;elle remplace">
+<title>La reprise par identifiant de fil, et ce qu&#x27;elle remplace</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="400" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Deux invocations avec le même identifiant de fil reprennent le même état.</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">C&#x27;est le travail de la séance 8, fait à la main, et vous mesurez ici ce que le cadre économise.</text>
+<rect x="24" y="96" width="282" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="165" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s1)">Première invocation</text>
+<text x="165" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le fil passé en argument, « demo »</text>
+<text x="165" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">par défaut, et une entrée réelle :</text>
+<text x="165" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le graphe avance jusqu&#x27;à la pause</text>
+<text x="165" y="228" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--encre2)">une trace par fil, .local/trace-demo.jsonl</text>
+<rect x="330" y="96" width="282" height="150" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="471" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--attention)">L&#x27;exécution s&#x27;arrête</text>
+<text x="471" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">pause avant « valider »,</text>
+<text x="471" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">ou coupure du programme :</text>
+<text x="471" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">c&#x27;est le même cas pour le cadre</text>
+<text x="471" y="222" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le nœud « valider » n&#x27;a pas tourné :</text>
+<text x="471" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--encre2)">c&#x27;est instantane.next qui le dit</text>
+<rect x="636" y="96" width="282" height="150" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="777" y="124" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--s3)">Seconde invocation</text>
+<text x="777" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le même identifiant de fil,</text>
+<text x="777" y="167" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et None à la place de l&#x27;entrée :</text>
+<text x="777" y="182" text-anchor="middle" font-size="11.5" fill="var(--encre2)">continuer, non recommencer</text>
+<text x="777" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre2)">aucun brouillon en double</text>
+<path d="M 306 170 L 328 170" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 612 170 L 634 170" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="24" y="272" width="892" height="106" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="470" y="298" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Testez l&#x27;interruption pour de bon</text>
+<text x="470" y="324" text-anchor="middle" font-size="11.5" fill="var(--encre2)">lancez, coupez le programme pendant l&#x27;exécution, relancez avec le même identifiant.</text>
+<text x="470" y="343" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Vous devez retrouver l&#x27;état, et ne pas produire de brouillon en double. La limite de récursion,</text>
+<text x="470" y="362" text-anchor="middle" font-size="11.5" fill="var(--encre2)">elle, remplace votre plafond de tours : sans elle, un graphe qui boucle tourne jusqu&#x27;à épuisement.</text>
+</svg>

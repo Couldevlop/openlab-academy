@@ -23,7 +23,8 @@ from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFr
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.fabriques import parcours
 from openlab_academy.tests.test_exercices_frappe import module
-from openlab_academy.tests.sans_lancement import inscription_libre, sans_phase_de_lancement
+from openlab_academy.tests.sans_lancement import (inscription_libre, sans_parcours_limites,
+                                                   sans_phase_de_lancement)
 from openlab_academy.tests.test_paiement_donnees_frappe import tarif
 from openlab_academy.tests.test_paiement_inscription_frappe import cohorte, inscrire
 
@@ -58,6 +59,7 @@ class Base(FrappeTestCase):
     def setUp(self):
         self.requete_initiale = getattr(frappe.local, "request", None)
         sans_phase_de_lancement(self)
+        sans_parcours_limites(self)
         lms.vider_cache()
         depot = DepotFrappe(commit=False, reglages=Reglages())
         self.a = depot.creer(parcours(title="Parcours bloqué test", questions_par_quiz=5,

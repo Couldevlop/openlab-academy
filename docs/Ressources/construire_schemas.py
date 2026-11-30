@@ -14,6 +14,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "schemas"))
 
 from figures import FIGURES  # noqa: E402  (le chemin doit être posé avant l'import)
+from figures_devops import FIGURES_DEVOPS  # noqa: E402
+from figures_linux import FIGURES_LINUX  # noqa: E402
 from figures_python import FIGURES_PYTHON  # noqa: E402
 
 DESTINATION = (pathlib.Path(__file__).resolve().parents[2]
@@ -21,7 +23,8 @@ DESTINATION = (pathlib.Path(__file__).resolve().parents[2]
 
 
 def construire() -> dict[str, str]:
-    return {nom: fabrique().rendre() for nom, fabrique in sorted({**FIGURES, **FIGURES_PYTHON}.items())}
+    toutes = {**FIGURES, **FIGURES_PYTHON, **FIGURES_DEVOPS, **FIGURES_LINUX}
+    return {nom: fabrique().rendre() for nom, fabrique in sorted(toutes.items())}
 
 
 def main() -> int:

@@ -1,0 +1,14 @@
+Bonjour,
+
+Votre inscription au parcours {{ texte_titre }} est enregistrée.
+{% if compte_existant %}
+Cette adresse a déjà un compte sur OpenLab Academy : connectez-vous comme d'habitude, le parcours vous attend dans votre espace.
+{% else %}
+Votre compte est ouvert. Il ne reste qu'une étape : choisir votre clé d'accès personnelle.
+{% endif %}
+{{ texte_lien }}
+
+Ce lien ne sert qu'une fois, et il expire au bout de trois jours. Passé ce délai, la page de connexion sait en renvoyer un autre. Une question : répondez simplement à cet e-mail.
+
+OpenLab Academy, Division Formation d'OpenLab Consulting
+https://www.openlabconsulting.com

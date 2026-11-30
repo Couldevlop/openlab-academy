@@ -24,6 +24,7 @@ from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFr
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.infrastructure.visibilite_frappe import SourceVisibiliteFrappe
 from openlab_academy.tests.fabriques import parcours
+from openlab_academy.tests.menage import effacer_jetables, jetable
 from openlab_academy.tests.test_blocage_frappe import requete, suivre, utilisateur
 from openlab_academy.tests.test_exercices_frappe import module
 
@@ -37,8 +38,8 @@ REGLAGES = "Reglages OpenLab Academy"
 
 
 def creer_parcours(titre, limite=False):
-    return DepotFrappe(commit=False, reglages=Reglages()).creer(
-        parcours(title=titre, questions_par_quiz=5, blocs=(Bloc("B1", (module(),)),), acces_limite_a_la_cohorte=limite))
+    return jetable(DepotFrappe(commit=False, reglages=Reglages()).creer(
+        parcours(title=titre, questions_par_quiz=5, blocs=(Bloc("B1", (module(),)),), acces_limite_a_la_cohorte=limite)))
 
 
 class Base(FrappeTestCase):
@@ -689,3 +690,9 @@ class TestHooks(FrappeTestCase):
         self.assertEqual(hooks.has_permission["Course Lesson"], "openlab_academy.entrypoints.lms.lecture_permise")
         self.assertEqual(hooks.permission_query_conditions["Course Lesson"],
                          "openlab_academy.entrypoints.lms.conditions_lecons")
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

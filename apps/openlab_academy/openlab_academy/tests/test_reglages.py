@@ -118,6 +118,36 @@ class TestInvariantsReglages(unittest.TestCase):
                 Reglages(**{champ: ""})
 
 
+class TestSourcePyodide(unittest.TestCase):
+    """L'atelier de code charge son interpréteur Python depuis une adresse réglable.
+
+    Un établissement sans accès au CDN, ou qui veut figer la version pour une promotion entière,
+    doit pouvoir servir Pyodide depuis son propre domaine sans toucher au code.
+    """
+
+    def test_valeur_par_defaut(self):
+        self.assertTrue(Reglages().source_pyodide.startswith("https://"))
+        self.assertTrue(Reglages().source_pyodide.endswith("/"))
+
+    def test_une_adresse_locale_est_acceptee(self):
+        adresse = "/assets/openlab_academy/pyodide/"
+        self.assertEqual(Reglages(source_pyodide=adresse).source_pyodide, adresse)
+
+    def test_une_adresse_sans_barre_finale_est_refusee(self):
+        """Le code concatène « pyodide.js » : sans la barre, le chargement échoue à l'ouverture."""
+        with self.assertRaisesRegex(ReglagesInvalides, "source_pyodide"):
+            Reglages(source_pyodide="https://exemple.test/pyodide/v0.28.3/full")
+
+    def test_une_adresse_sans_schema_sur_est_refusee(self):
+        for adresse in ("http://exemple.test/pyodide/", "javascript:alert(1)/", "ftp://x/y/"):
+            with self.subTest(adresse=adresse), self.assertRaisesRegex(ReglagesInvalides, "source_pyodide"):
+                Reglages(source_pyodide=adresse)
+
+    def test_une_adresse_vide_est_refusee(self):
+        with self.assertRaisesRegex(ReglagesInvalides, "source_pyodide"):
+            Reglages(source_pyodide="   ")
+
+
 class TestRechercheRythme(unittest.TestCase):
     def test_par_code(self):
         self.assertEqual(Reglages().rythme("intensif").heures, 16)

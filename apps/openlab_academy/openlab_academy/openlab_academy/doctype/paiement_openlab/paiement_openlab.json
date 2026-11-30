@@ -34,7 +34,7 @@
    "fieldname": "moyen",
    "fieldtype": "Select",
    "label": "Moyen",
-   "options": "cinetpay\nvirement",
+   "options": "cinetpay\nvirement\norange\nmtn\nwave",
    "reqd": 1,
    "in_list_view": 1
   },

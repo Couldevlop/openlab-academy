@@ -11,7 +11,7 @@ from openlab_academy.domain.echeancier import Echeance, Mode, Tarif
 
 DOSSIER = "Dossier Paiement OpenLab"
 PAIEMENT = "Paiement OpenLab"
-POINT = "enregistrer_virement"
+POINT = "enregistrer_versement"
 REVERIFICATION_MAX = 500  # paiements revérifiés au plus par passage de la tâche quotidienne
 
 
@@ -41,7 +41,7 @@ class DepotDossiersFrappe:
         inscription = getdate(d.date_inscription or d.creation)  # repli si la cohorte a été supprimée
         tarif = Tarif(d.frais_inscription, d.prix_une_fois, d.prix_deux_tranches, d.prix_mensuel)
         dossier = vers_dossier(d.echeances, self.paye(nom), d.delai_jusqu_au, d.dispense, d.frais_inscription)
-        return DossierEnregistre(nom, d.apprenant, d.cours, Mode(d.mode or Mode.UNE_FOIS), d.telephone or "", tarif,
+        return DossierEnregistre(nom, d.reference or "", d.apprenant, d.cours, Mode(d.mode or Mode.UNE_FOIS), d.telephone or "", tarif,
                                  getdate(lot.start_date) if lot else inscription,
                                  getdate(lot.end_date) if lot else inscription, dossier, inscription)
 
@@ -86,13 +86,14 @@ class DepotDossiersFrappe:
         return frappe.get_doc({"doctype": PAIEMENT, "dossier": dossier, "montant": montant, "moyen": moyen,
                                "reference": reference, "statut": statut}).insert(ignore_permissions=True).name
 
-    def enregistrer_virement(self, dossier: str, montant: int, reference: str, date_paiement, auteur: str) -> None:
-        if frappe.db.exists(PAIEMENT, {"cle": f"virement|{reference}"}):
+    def enregistrer_versement(self, dossier: str, montant: int, moyen: str, reference: str, date_paiement,
+                              auteur: str) -> None:
+        if frappe.db.exists(PAIEMENT, {"cle": f"{moyen}|{reference}"}):
             raise ReferenceDejaEnregistree(reference)
         messages = len(frappe.local.message_log)
         frappe.db.savepoint(POINT)
         try:
-            frappe.get_doc({"doctype": PAIEMENT, "dossier": dossier, "montant": montant, "moyen": "virement",
+            frappe.get_doc({"doctype": PAIEMENT, "dossier": dossier, "montant": montant, "moyen": moyen,
                             "reference": reference, "statut": "confirme", "auteur": auteur,
                             "date_paiement": datetime.datetime.combine(date_paiement, datetime.time())}
                            ).insert(ignore_permissions=True)

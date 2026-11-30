@@ -13,13 +13,18 @@ import {
   parametresFiltres,
   trier,
   validerDelai,
-  validerVirement,
+  validerVersement,
+  libelleMoyen,
   FILTRES_VIDES,
+  MOYENS_CONSTATES,
   type EtatLigne,
-  type SaisieVirement,
+  type MoyenConstate,
+  type SaisieVersement,
 } from './intendance'
+import { formaterXof } from './paiement'
 
-const virement = (autres: Partial<SaisieVirement> = {}): SaisieVirement => ({
+const virement = (autres: Partial<SaisieVersement> = {}): SaisieVersement => ({
+  moyen: 'virement',
   montant: '50000',
   reference: 'VIR-2026-001',
   date: '2026-11-02',
@@ -47,6 +52,10 @@ describe('état d’une ligne (statut du serveur, blocage, rappel)', () => {
 describe('filtres', () => {
   it('seules les valeurs saisies partent, sans blancs', () => {
     expect(parametresFiltres(FILTRES_VIDES)).toEqual({})
+    // la référence part telle qu'elle a été collée : c'est le serveur qui la normalise, pas l'écran
+    expect(parametresFiltres({ ...FILTRES_VIDES, reference: ' ol-7k4c-8v84 ' })).toEqual({
+      reference: 'ol-7k4c-8v84',
+    })
     expect(parametresFiltres({ ...FILTRES_VIDES, statut: 'bloque' })).toEqual({ statut: 'bloque' })
     expect(
       parametresFiltres({
@@ -109,38 +118,55 @@ describe('tri du tableau', () => {
   })
 })
 
-describe('saisie d’un virement', () => {
+describe('saisie d’un versement', () => {
   const AUJOURDHUI = '2026-11-02'
 
   it('saisie complète : aucune erreur, montant lu sans espaces', () => {
-    expect(validerVirement(virement({ montant: '50 000' }), AUJOURDHUI)).toEqual({})
+    expect(validerVersement(virement({ montant: '50 000' }), AUJOURDHUI)).toEqual({})
     expect(montantSaisi('50 000')).toBe(50000)
   })
 
   it('montant vide, nul, décimal ou négatif refusé', () => {
-    expect(validerVirement(virement({ montant: '' }), AUJOURDHUI).montant).toBe('Indiquez le montant reçu.')
+    expect(validerVersement(virement({ montant: '' }), AUJOURDHUI).montant).toBe('Indiquez le montant reçu.')
     for (const m of ['0', '12,5', '-100', 'abc', '1e5']) {
-      expect(validerVirement(virement({ montant: m }), AUJOURDHUI).montant).toBe(
+      expect(validerVersement(virement({ montant: m }), AUJOURDHUI).montant).toBe(
         'Montant en francs CFA : un nombre entier positif.',
       )
     }
   })
 
   it('référence obligatoire (blancs compris), 140 caractères au plus', () => {
-    expect(validerVirement(virement({ reference: '  ' }), AUJOURDHUI).reference).toBe(
-      'Indiquez la référence du virement.',
+    expect(validerVersement(virement({ reference: '  ' }), AUJOURDHUI).reference).toBe(
+      'Indiquez la référence du versement.',
     )
-    expect(validerVirement(virement({ reference: 'x'.repeat(141) }), AUJOURDHUI).reference).toBe(
+    expect(validerVersement(virement({ reference: 'x'.repeat(141) }), AUJOURDHUI).reference).toBe(
       'Référence trop longue : 140 caractères au plus.',
     )
   })
 
   it('date requise et jamais dans le futur ; motif obligatoire', () => {
-    expect(validerVirement(virement({ date: '' }), AUJOURDHUI).date).toBe('Indiquez la date du virement.')
-    expect(validerVirement(virement({ date: '2026-11-03' }), AUJOURDHUI).date).toBe(
-      'La date du virement ne peut pas être dans le futur.',
+    expect(validerVersement(virement({ date: '' }), AUJOURDHUI).date).toBe('Indiquez la date du versement.')
+    expect(validerVersement(virement({ date: '2026-11-03' }), AUJOURDHUI).date).toBe(
+      'La date du versement ne peut pas être dans le futur.',
     )
-    expect(validerVirement(virement({ motif: ' ' }), AUJOURDHUI).motif).toBe('Le motif est obligatoire.')
+    expect(validerVersement(virement({ motif: ' ' }), AUJOURDHUI).motif).toBe('Le motif est obligatoire.')
+  })
+
+  it('le moyen est l’un de ceux qu’un agent constate, et la passerelle n’en est pas', () => {
+    for (const moyen of MOYENS_CONSTATES) {
+      expect(validerVersement(virement({ moyen }), AUJOURDHUI)).toEqual({})
+    }
+    for (const moyen of ['cinetpay', '', 'especes']) {
+      expect(validerVersement(virement({ moyen: moyen as MoyenConstate }), AUJOURDHUI).moyen).toBe(
+        'Indiquez par quel moyen le versement est arrivé.',
+      )
+    }
+  })
+
+  it('chaque moyen a un libellé ; un moyen inconnu se montre tel quel', () => {
+    expect(MOYENS_CONSTATES.map(libelleMoyen)).toEqual(['Virement bancaire', 'Orange Money', 'MTN MoMo', 'Wave'])
+    expect(libelleMoyen('cinetpay')).toBe('CinetPay')
+    expect(libelleMoyen('especes')).toBe('especes')
   })
 })
 
@@ -227,6 +253,16 @@ describe('journal', () => {
       }),
     ).toEqual(['Délai : 20 novembre 2026 → 5 décembre 2026'])
     expect(detailAction({ action: 'virement_enregistre', avant: [], apres: { statut: 'a_jour' } })).toEqual([])
+  })
+
+  it('un versement constaté nomme son moyen ; une ancienne ligne sans moyen n’en invente pas', () => {
+    const verse = (apres: Record<string, unknown>) =>
+      detailAction({ action: 'versement_enregistre', avant: { paye: 0 }, apres: { paye: 25000, ...apres } })
+    expect(verse({ montant: 25000, reference: 'WAVE-77', date_paiement: '2026-11-02', moyen: 'wave' })).toEqual([
+      `Wave · ${formaterXof(25000)} · réf. WAVE-77 · versé le 2 novembre 2026`,
+      `Payé : ${formaterXof(0)} → ${formaterXof(25000)}`,
+    ])
+    expect(verse({ montant: 25000, reference: 'VIR-12' })[0]).toBe(`${formaterXof(25000)} · réf. VIR-12`)
   })
 
   it('horodatage à la française, vide s’il est illisible', () => {

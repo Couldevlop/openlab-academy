@@ -2,10 +2,13 @@
 parcours, passage au parcours de lancement et sa cohorte."""
 import frappe
 
-from openlab_academy.domain.reglages import TITRE_LANCEMENT
+from openlab_academy.domain.reglages import TITRE_LANCEMENT, TITRES_LANCEMENT
 from openlab_academy.entrypoints import cohorte, lancement, seed
+from openlab_academy.infrastructure import depot_filieres_frappe
+from openlab_academy.infrastructure import comptes_frappe
 from openlab_academy.infrastructure import deuxieme_facteur_frappe
 from openlab_academy.infrastructure.champs_frappe import champ_personnalise
+from openlab_academy.infrastructure import gratuite_administree_frappe
 from openlab_academy.infrastructure import (domaines_frappe, parties_frappe, reglages_evaluation_frappe,
                                             reglages_frappe, reglages_source_frappe)
 from openlab_academy.infrastructure.retouches_frappe import CHAMP as CHAMP_RETOUCHE
@@ -50,20 +53,17 @@ def preparer_parcours_gratuits() -> None:
     """Case « Parcours gratuit (MOOC) » du formulaire des parcours, en tête de la section des prix, réservée à
     l'administrateur (niveau 1) : ni le créateur du parcours, ni le modérateur, ni l'intendant ne la modifient.
     Propriétés remises à jour sur un site où la case existe déjà."""
-    from frappe.custom.doctype.custom_field.custom_field import create_custom_field
     from frappe.permissions import setup_custom_perms
 
-    proprietes = {"fieldtype": "Check", "label": "Parcours gratuit (MOOC)", "default": "0",
-                  "insert_after": "pricing_section", "permlevel": NIVEAU_GRATUIT,
-                  "description": "Aucun paiement : ni tarif, ni échéancier, ni rappel, ni blocage."}
-    existant = frappe.db.get_value("Custom Field", {"dt": PARCOURS, "fieldname": CHAMP_GRATUIT})
-    if existant:
-        champ = frappe.get_doc("Custom Field", existant)
-        if any(str(champ.get(k)) != str(v) for k, v in proprietes.items()):
-            champ.update(proprietes)
-            champ.save(ignore_permissions=True)
-    else:
-        create_custom_field(PARCOURS, {"fieldname": CHAMP_GRATUIT, **proprietes})
+    champ_personnalise(PARCOURS, CHAMP_GRATUIT, {
+        "fieldtype": "Check", "label": "Parcours gratuit (MOOC)", "default": "0",
+        "insert_after": "pricing_section", "permlevel": NIVEAU_GRATUIT,
+        "description": "Aucun paiement : ni tarif, ni échéancier, ni rappel, ni blocage."})
+    champ_personnalise(PARCOURS, gratuite_administree_frappe.CHAMP, {
+        "fieldtype": "Check", "label": "Gratuité décidée ici", "default": "0",
+        "insert_after": CHAMP_GRATUIT, "permlevel": NIVEAU_GRATUIT,
+        "description": "Cochée dès que la case ci-dessus change ici : la publication du fichier du parcours "
+                       "ne la touche plus. Décochez-la pour que le fichier reprenne la main."})
     if not frappe.db.exists("Custom DocPerm", {"parent": PARCOURS, "role": ADMINISTRATEUR,
                                                "permlevel": NIVEAU_GRATUIT}):
         setup_custom_perms(PARCOURS)
@@ -79,7 +79,7 @@ def preparer_champs_lancement() -> None:
     à l'affichage."""
     champ_personnalise(PARCOURS, CHAMP_LIMITE, {
         "fieldtype": "Check", "label": "Accès limité aux dates de la cohorte", "default": "0",
-        "insert_after": CHAMP_GRATUIT, "permlevel": NIVEAU_GRATUIT})
+        "insert_after": gratuite_administree_frappe.CHAMP, "permlevel": NIVEAU_GRATUIT})
     champ_personnalise(PARCOURS, CHAMP_DELAI, {
         "fieldtype": "Int", "label": "Délai avant les exercices (minutes)", "default": "-1",
         "insert_after": CHAMP_LIMITE, "permlevel": NIVEAU_GRATUIT,
@@ -108,10 +108,36 @@ def preparer_lancement(commit: bool = True) -> None:
     if doc.lancement_initialise:
         return
     doc.update({"parcours_pilote": TITRE_LANCEMENT, "phase_lancement": 1, "lancement_initialise": 1})
-    cours = frappe.db.get_value("LMS Course", {"title": TITRE_LANCEMENT})
-    doc.set("parcours_lancement", [{"cours": cours}] if cours else [])
+    # Les quatre parties de la filière, et non le seul pilote : la phase de lancement cache tout ce
+    # qu'elle n'énumère pas, et un apprenant qui finit la partie I doit voir la suivante.
+    noms = [n for n in (frappe.db.get_value("LMS Course", {"title": t}) for t in TITRES_LANCEMENT)
+            if n]
+    doc.set("parcours_lancement", [{"cours": n} for n in noms])
     doc.save(ignore_permissions=True)
     cohorte.ouvrir_pilote(commit=commit)
+
+
+LECON = "Course Lesson"
+
+
+def preparer_contenu_long() -> None:
+    """Élargit la colonne du contenu des leçons, que l'application LMS déclare en Text, donc 65 535 octets.
+
+    Une séance de ce parcours, avec ses tableaux, ses figures et ses extraits de code, dépasse cette limite :
+    MariaDB refuse l'insertion (« Data too long for column 'content' ») et c'est tout le parcours qui échoue
+    à la publication, sans que rien ne le laisse prévoir au moment de la rédaction. Le type est changé par un
+    « Property Setter », le mécanisme prévu par Frappe pour personnaliser le champ d'une application tierce :
+    la migration le respecte, là où un ALTER TABLE à la main serait défait au prochain `bench migrate`.
+    """
+    from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+    champ = frappe.get_meta(LECON).get_field("content")
+    if champ is None or champ.fieldtype == "Long Text":
+        return
+    make_property_setter(LECON, "content", "fieldtype", "Long Text", "Select",
+                         for_doctype=False, validate_fields_for_doctype=False)
+    frappe.clear_cache(doctype=LECON)
+    frappe.db.updatedb(LECON)
 
 
 def after_install(commit: bool = True) -> None:
@@ -119,10 +145,15 @@ def after_install(commit: bool = True) -> None:
     reglages_evaluation_frappe.preparer()
     preparer_roles()
     deuxieme_facteur_frappe.preparer()
+    comptes_frappe.preparer()
     preparer_parcours_gratuits()
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    preparer_contenu_long()
+    # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
+    # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
+    depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont
@@ -140,10 +171,15 @@ def after_migrate(commit: bool = True) -> None:
     reglages_evaluation_frappe.preparer()
     preparer_roles()
     deuxieme_facteur_frappe.preparer()
+    comptes_frappe.preparer()
     preparer_parcours_gratuits()
     domaines_frappe.preparer()
     domaines_frappe.preparer_champ()
     preparer_champs_lancement()
+    preparer_contenu_long()
+    # Les champs de la filière avant le seed, qui les écrit : un site non migré répondrait sinon
+    # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
+    depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont

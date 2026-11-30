@@ -9,6 +9,7 @@ from openlab_academy.application.ports_paiement import (
     Reglages, Tarifs)
 from openlab_academy.domain.dossier_paiement import Dossier, en_souffrance, reste_du, statut
 from openlab_academy.domain.echeancier import Echeance, Mode, Tarif, echeancier, inscription_permise, replanifier
+from openlab_academy.domain.paiement_mobile import OPERATEURS
 
 LIBELLE_FRAIS = "Frais d'inscription"
 _CI = re.compile(r"\+225\d{10}")
@@ -285,6 +286,10 @@ class ReverifierPaiements:
 REFERENCE_MAX = 140
 MOTIF_MAX = 500
 MOYEN_VIREMENT = "virement"
+# Les moyens qu un agent peut constater a la main. `cinetpay` n y est pas : il est ecrit par la
+# passerelle apres verification aupres d elle, et l accepter ici permettrait de fabriquer de faux
+# paiements en ligne. Les operateurs sont exactement ceux que la page de l apprenant annonce.
+MOYENS_CONSTATES = (MOYEN_VIREMENT, *OPERATEURS)
 
 
 class OperationRefusee(ValueError):
@@ -325,9 +330,17 @@ def _charger_actif(depot: DepotDossiers, nom: str):
     return d
 
 
-class EnregistrerVirement:
-    """Enregistre un virement reçu (confirmé d'office, auteur = l'agent), au plus le reste dû ; référence unique,
-    motif obligatoire, journalisé."""
+class EnregistrerVersement:
+    """Constate un versement reçu — virement bancaire ou mobile money (confirmé d'office, auteur = l'agent), au plus
+    le reste dû ; référence unique pour ce moyen, motif obligatoire, journalisé.
+
+    C'est ce geste, et lui seul, qui ouvre l'accès quand il n'y a pas de passerelle en ligne : la capture d'écran
+    d'un apprenant ne prouve rien, et le versement n'existe pour l'application qu'une fois constaté ici.
+
+    La référence attendue est celle **de l'opérateur** (le numéro de la transaction), pas celle du dossier : un
+    dossier mensuel reçoit plusieurs versements, et la référence du dossier, unique par moyen, ne pourrait servir
+    qu'une fois.
+    """
 
     def __init__(self, depot: DepotDossiers, journal: Journal, aujourd_hui: Callable[[], date]):
         self._depot = depot
@@ -335,27 +348,30 @@ class EnregistrerVirement:
         self._aujourd_hui = aujourd_hui
 
     def executer(self, acteur: str, dossier: str, montant: int, reference: str, date_paiement: date,
-                 motif: str = "") -> None:
+                 motif: str = "", moyen: str = MOYEN_VIREMENT) -> None:
+        if moyen not in MOYENS_CONSTATES:
+            raise OperationRefusee("Ce moyen de versement ne se constate pas à la main.")
         if type(montant) is not int or montant <= 0:
             raise OperationRefusee("Le montant doit être un nombre entier positif de francs CFA.")
         if not isinstance(reference, str) or not 1 <= len(reference := reference.strip()) <= REFERENCE_MAX:
-            raise OperationRefusee(f"La référence du virement est obligatoire ({REFERENCE_MAX} caractères au plus).")
+            raise OperationRefusee(f"La référence du versement est obligatoire ({REFERENCE_MAX} caractères au plus).")
         aujourd_hui = self._aujourd_hui()
         if not _jour(date_paiement) or date_paiement > aujourd_hui:
-            raise OperationRefusee("La date du virement est invalide ou dans le futur.")
+            raise OperationRefusee("La date du versement est invalide ou dans le futur.")
         motif = _motif(motif)
         d = _charger_actif(self._depot, dossier)
         if montant > (reste := reste_du(d.dossier)):  # aucun geste d'annulation : une saisie en trop serait définitive
             raise OperationRefusee(f"Le montant est supérieur au reste dû ({_fcfa(reste)} FCFA).")
         avant = {"paye": d.dossier.paye, "statut": statut(d.dossier, aujourd_hui).value}
         try:
-            self._depot.enregistrer_virement(d.nom, montant, reference, date_paiement, acteur)
+            self._depot.enregistrer_versement(d.nom, montant, moyen, reference, date_paiement, acteur)
         except ReferenceDejaEnregistree:
-            raise OperationRefusee("Cette référence de virement est déjà enregistrée.") from None
+            raise OperationRefusee("Cette référence de versement est déjà enregistrée.") from None
         apres = self._depot.par_nom(d.nom).dossier
-        self._journal(d.nom, acteur, "virement_enregistre", avant,
+        self._journal(d.nom, acteur, "versement_enregistre", avant,
                       {"paye": apres.paye, "statut": statut(apres, aujourd_hui).value, "montant": montant,
-                       "reference": reference, "date_paiement": date_paiement.isoformat()}, motif)
+                       "reference": reference, "moyen": moyen,
+                       "date_paiement": date_paiement.isoformat()}, motif)
 
 
 class AccorderDelai:

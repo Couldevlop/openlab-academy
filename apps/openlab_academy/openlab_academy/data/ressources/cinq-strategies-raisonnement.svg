@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450" role="img" aria-label="Cinq stratégies de raisonnement, et celle que votre boucle emploie">
+<title>Cinq stratégies de raisonnement, et celle que votre boucle emploie</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="940" height="450" fill="var(--surface)"/>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Le patron dit comment les appels s&#x27;enchaînent. La stratégie dit comment un appel produit une décision.</text>
+<text x="470" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Aucune ne remplace les autres partout, et ce sont les combinaisons qui tiennent en production.</text>
+<rect x="24" y="92" width="892" height="54" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="42" y="115" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--s1)">ReAct</text>
+<text x="42" y="135" text-anchor="start" font-size="11.5" fill="var(--encre2)">Pensée, action, observation, en boucle</text>
+<text x="560" y="124" text-anchor="start" font-size="11.5" fill="var(--encre2)">Peut tourner en rond sur les tâches longues</text>
+<text x="900" y="115" text-anchor="end" font-size="11" font-weight="600" fill="var(--s1)">votre boucle</text>
+<rect x="24" y="156" width="892" height="54" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="42" y="179" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--s3)">Plan puis exécution</text>
+<text x="42" y="199" text-anchor="start" font-size="11.5" fill="var(--encre2)">Un plan complet d&#x27;abord, puis les étapes</text>
+<text x="560" y="188" text-anchor="start" font-size="11.5" fill="var(--encre2)">Plan rigide si la réalité diffère</text>
+<rect x="24" y="220" width="892" height="54" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="42" y="243" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--s3)">Réflexion</text>
+<text x="42" y="263" text-anchor="start" font-size="11.5" fill="var(--encre2)">L&#x27;agent relit son travail et se corrige</text>
+<text x="560" y="252" text-anchor="start" font-size="11.5" fill="var(--encre2)">Coût et latence supplémentaires</text>
+<rect x="24" y="284" width="892" height="54" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="42" y="307" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--s2)">Arbre de pensées</text>
+<text x="42" y="327" text-anchor="start" font-size="11.5" fill="var(--encre2)">Explorer plusieurs pistes, garder la meilleure</text>
+<text x="560" y="316" text-anchor="start" font-size="11.5" fill="var(--encre2)">Très coûteux</text>
+<rect x="24" y="348" width="892" height="54" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="42" y="371" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--s2)">Modèle de raisonnement</text>
+<text x="42" y="391" text-anchor="start" font-size="11.5" fill="var(--encre2)">Le modèle réfléchit longuement avant de répondre</text>
+<text x="560" y="380" text-anchor="start" font-size="11.5" fill="var(--encre2)">Plus lent et plus cher par appel</text>
+<text x="470" y="436" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La combinaison qui tient : un modèle de raisonnement planifie, un modèle rapide exécute en ReAct, une auto-critique relit le livrable.</text>
+</svg>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Finances (administration) : vue résumée. Encaissé du mois et son évolution, taux de recouvrement, retards dont
 // bloqués ; tableau par parcours ; répartition des modes ; dernières actions de l'équipe ; accès aux prix et à
-// l'enregistrement d'un virement (écran Intendance).
+// la constatation d'un versement (écran Intendance).
 import { computed, onMounted, ref } from 'vue'
 import { messageErreur } from '../../application/erreurs'
 import { formaterHorodatage, isoHorodatage, libelleAction, type ResumeFinances } from '../../domaine/intendance'
@@ -157,7 +157,7 @@ onMounted(() => {
               <RouterLink class="bouton bouton-principal virement" :to="{ name: 'intendance' }">
                 Ouvrir l’Intendance
               </RouterLink>
-              <p class="discret petit">Le virement s’enregistre depuis la fiche de l’apprenant, dans l’Intendance.</p>
+              <p class="discret petit">Le versement se constate depuis la fiche de l’apprenant, dans l’Intendance.</p>
             </section>
           </div>
         </div>

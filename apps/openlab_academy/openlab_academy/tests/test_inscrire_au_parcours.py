@@ -63,6 +63,14 @@ class GratuitsFeints:
         return cours in self._gratuits
 
 
+class AccesFeints:
+    def __init__(self, limites=()):
+        self._limites = set(limites)
+
+    def limite_a_la_cohorte(self, cours):
+        return cours in self._limites
+
+
 class TarifsFeints:
     def __init__(self, par_cours=None):
         self._par_cours = par_cours or {}
@@ -83,12 +91,13 @@ class ReglagesFeints:
         return self.suspendues
 
 
-def cas(cohortes=None, gratuits=(), tarifs=None, deja=(), mois=2, suspendues=False):
+def cas(cohortes=None, gratuits=(), tarifs=None, deja=(), mois=2, suspendues=False, limites=()):
     inscripteur = InscripteurFeint(deja)
     usage = InscrireAuParcours(
         cohortes=CohortesFeintes({COURS: [candidate()]} if cohortes is None else cohortes),
         inscripteur=inscripteur,
         gratuits=GratuitsFeints(gratuits),
+        acces=AccesFeints(limites),
         tarifs=TarifsFeints({COURS: 250000} if tarifs is None else tarifs),
         reglages=ReglagesFeints(mois, suspendues),
         aujourd_hui=lambda: AUJOURD_HUI)
@@ -373,3 +382,51 @@ class TestUneOffreFermeeNePromettRien(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUnParcoursGratuitLimiteASaCohorte(unittest.TestCase):
+    """Gratuit **et** limité à sa cohorte : la gratuité ne doit plus ouvrir à elle seule.
+
+    Un parcours gratuit s'ouvrait sans regarder ses cohortes — « un MOOC n'a pas de promotion ». La
+    règle est juste tant que le parcours est vraiment libre. Avec `acces_limite_a_la_cohorte`, le
+    contenu ne s'ouvre qu'aux dates de la cohorte : sans cohorte ouverte, la page annonçait
+    « Les inscriptions sont ouvertes. » alors que la route refusait, et que le bouton, lui, était
+    caché. Le visiteur lisait une porte ouverte devant un mur.
+
+    Le cas s'est révélé sur la filière « Agents IA » : ses quatre parties héritent de
+    `gratuit: true` et `acces_limite_a_la_cohorte: true`, et seule la première a une cohorte.
+
+    Le chemin d'inscription, lui, ne change pas : un parcours gratuit s'inscrit en direct, sans
+    passer par la cohorte. Seul l'état annoncé est corrigé.
+    """
+
+    def test_sans_cohorte_la_page_n_annonce_pas_ouvert(self):
+        usage, _ = cas(cohortes={COURS: []}, gratuits=(COURS,), limites=(COURS,))
+        offre = usage.offre(COURS, "")
+        self.assertEqual(offre.etat, FERMEE_RETIREE)
+        self.assertFalse(offre.en_dict()["ouverte"])
+        self.assertTrue(offre.gratuit, "la gratuité reste affichée : elle n'est pas en cause")
+
+    def test_sans_cohorte_l_inscription_est_refusee_avec_la_meme_phrase(self):
+        usage, inscripteur = cas(cohortes={COURS: []}, gratuits=(COURS,), limites=(COURS,))
+        with self.assertRaises(InscriptionImpossible) as leve:
+            usage.executer(COURS, "awa@exemple.ci")
+        self.assertEqual(str(leve.exception), FERMEE_RETIREE.message)
+        self.assertEqual(inscripteur.parcours_faits, [])
+
+    def test_avec_une_cohorte_ouverte_il_s_ouvre_et_s_inscrit_en_direct(self):
+        usage, inscripteur = cas(gratuits=(COURS,), limites=(COURS,))
+        self.assertEqual(usage.offre(COURS, "").etat, OUVERTE)
+        usage.executer(COURS, "awa@exemple.ci")
+        self.assertEqual(inscripteur.parcours_faits, [("awa@exemple.ci", COURS)],
+                         "gratuit : inscription directe, jamais par la cohorte")
+        self.assertEqual(inscripteur.cohortes_faites, [])
+
+    def test_un_parcours_gratuit_non_limite_s_ouvre_toujours_sans_cohorte(self):
+        """La règle d'origine tient : un vrai MOOC n'a pas besoin de promotion."""
+        usage, _ = cas(cohortes={COURS: []}, gratuits=(COURS,))
+        self.assertEqual(usage.offre(COURS, "").etat, OUVERTE)
+
+    def test_la_suspension_prime_toujours(self):
+        usage, _ = cas(gratuits=(COURS,), limites=(COURS,), suspendues=True)
+        self.assertEqual(usage.offre(COURS, "").etat, SUSPENDUE)

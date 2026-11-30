@@ -7,6 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from openlab_academy import hooks
 from openlab_academy.infrastructure.reglages_evaluation_frappe import ROLE
+from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.www import espace
 
 GABARIT = pathlib.Path(espace.__file__).with_suffix(".html")
@@ -82,3 +83,9 @@ class TestPageEspace(FrappeTestCase):
     def test_page_sans_cache_et_routee(self):
         self.assertEqual(espace.no_cache, 1)
         self.assertIn({"from_route": "/espace/<path:app_path>", "to_route": "espace"}, hooks.website_route_rules)
+
+
+def tearDownModule():
+    """Les parcours d'essai ne restent pas dans le catalogue du banc, même si un point
+    d'entrée a validé la transaction pendant un test."""
+    effacer_jetables()

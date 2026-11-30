@@ -7,6 +7,8 @@ import os
 
 import frappe
 
+from openlab_academy.infrastructure import reglages_source_frappe
+
 no_cache = 1
 _ATELIER = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public", "atelier")
 # les deux fichiers servis : l'atelier et la lecture du carnet. Le plus récent des deux donne
@@ -29,5 +31,7 @@ def get_context(context):
     context.no_cache = 1
     context.csrf_token = frappe.sessions.get_csrf_token()
     context.lecon = frappe.form_dict.get("lecon") or ""
+    # l'adresse de l'interpréteur vient des réglages : un site hors ligne sert le sien
+    context.source_pyodide = reglages_source_frappe.charger().source_pyodide
     context.version = version()
     return context

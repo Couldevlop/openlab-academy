@@ -14,6 +14,7 @@ from openlab_academy.domain.cohorte import PLACES_FENETRE
 from openlab_academy.domain.inscription_ouverte import Candidate
 from openlab_academy.infrastructure import reglages_source_frappe
 from openlab_academy.infrastructure.depot_dossiers_frappe import TarifsFrappe
+from openlab_academy.infrastructure.visibilite_frappe import CHAMP_LIMITE
 
 PLACES_PAR_DEFAUT = 30  # une cohorte sans `seat_count` n'est pas illimitée : elle est mal renseignée
 
@@ -47,6 +48,17 @@ class CohortesPubliquesFrappe:
             inscrits=frappe.db.count("LMS Batch Enrollment", {"batch": cohorte.name}),
             publiee=bool(cohorte.published),
             libre=places == PLACES_FENETRE)
+
+
+class AccesParcoursFrappe:
+    """Le parcours n'ouvre-t-il son contenu qu'aux dates de sa cohorte ?
+
+    Même champ que celui dont `visibilite_frappe` tire la fermeture hors fenêtre : une seule vérité,
+    lue de deux endroits, plutôt que deux règles qui divergeraient.
+    """
+
+    def limite_a_la_cohorte(self, cours: str) -> bool:
+        return bool(frappe.db.get_value("LMS Course", cours, CHAMP_LIMITE))
 
 
 class InscripteurFrappe:

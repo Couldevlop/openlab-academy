@@ -34,7 +34,9 @@
     <div class="ol-carte-pied">
       <span class="ol-pastille ol-pastille--{{ carte.etat }}">{{ carte.etat_libelle }}</span>
       <span class="ol-carte-prix">
-        {%- if carte.offre.gratuit %}{{ _("Gratuit") }}{% elif carte.prix %}{{ carte.prix }}{% endif -%}
+        {%- if carte.sous_parcours %}{{ carte.sous_parcours }} {{ _("sous-parcours") }}
+        {%- elif carte.offre and carte.offre.gratuit %}{{ _("Gratuit") }}
+        {%- elif carte.prix %}{{ carte.prix | e }}{% endif -%}
       </span>
     </div>
   </a>

@@ -74,6 +74,18 @@ const telephoneChange = computed(
 const telephoneValide = computed(() => normaliserTelephone(telephone.value) !== null)
 const telephoneEnErreur = computed(() => telephoneTouche.value && !telephoneValide.value)
 const apresChangement = computed(() => (dossier.value ? changement(dossier.value, mode.value) : null))
+const copie = ref('')
+
+/** Copie assistée : sur un téléphone, retaper une référence à la main est le premier endroit où l'on se trompe. */
+async function copier(valeur: string, quoi: string) {
+  try {
+    await navigator.clipboard.writeText(valeur)
+    copie.value = `${quoi.charAt(0).toUpperCase()}${quoi.slice(1)} copié${quoi === 'référence' ? 'e' : ''}.`
+  } catch {
+    copie.value = ''
+  }
+}
+
 const virementVisible = computed(
   () => !!dossier.value && (!dossier.value.paiement_en_ligne || dossier.value.instructions_virement !== ''),
 )
@@ -255,7 +267,8 @@ watch(cours, charger)
             </button>
             <p v-else class="bientot">
               Paiement en ligne bientôt disponible. En attendant, réglez par
-              <a href="#virement">virement bancaire</a>.
+              <a v-if="dossier.paiement_mobile.propose" href="#mobile">mobile money</a>
+              <a v-else href="#virement">virement bancaire</a>.
             </p>
             <p v-if="erreurPaiement" class="erreur-releve" role="alert">{{ erreurPaiement }}</p>
             <p v-if="dossier.paiement_en_ligne" class="moyens">Orange Money, MTN, Moov, Wave ou carte bancaire</p>
@@ -425,6 +438,73 @@ watch(cours, charger)
             <p v-if="succes" class="succes" role="status">{{ succes }}</p>
           </section>
         </div>
+
+        <section v-if="dossier.paiement_mobile.propose" id="mobile" class="carte mobile" aria-labelledby="titre-mobile">
+          <h2 id="titre-mobile">Payer par mobile money</h2>
+          <ul class="operateurs" aria-label="Opérateurs acceptés">
+            <li v-for="o in dossier.paiement_mobile.operateurs" :key="o.cle" class="operateur">
+              <img
+                class="operateur-icone"
+                :src="`/assets/openlab_academy/images/paiement/${o.cle}.png`"
+                :alt="o.nom"
+                width="182"
+                height="89"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+
+          <dl class="mobile-coordonnees">
+            <div>
+              <dt>Numéro à créditer</dt>
+              <dd>
+                <span class="mobile-valeur">{{ dossier.paiement_mobile.numero }}</span>
+                <button type="button" class="lien-discret" @click="copier(dossier.paiement_mobile.numero, 'numéro')">
+                  Copier
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Montant</dt>
+              <dd>
+                <span class="mobile-valeur">{{ formaterXof(dossier.paiement_mobile.montant) }}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Référence à rappeler</dt>
+              <dd>
+                <span class="mobile-valeur">{{ dossier.paiement_mobile.reference }}</span>
+                <button
+                  type="button"
+                  class="lien-discret"
+                  @click="copier(dossier.paiement_mobile.reference, 'référence')"
+                >
+                  Copier
+                </button>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="discret">
+            Indiquez la référence dans le motif du transfert. Sans elle, votre versement ne peut pas être rattaché à
+            votre dossier.
+          </p>
+
+          <a
+            v-if="dossier.paiement_mobile.lien_whatsapp"
+            class="bouton bouton-whatsapp"
+            :href="dossier.paiement_mobile.lien_whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Envoyer ma preuve par WhatsApp
+          </a>
+
+          <p class="discret">
+            Votre accès s’ouvre lorsque l’intendance constate le versement, et non à l’envoi de la preuve.
+          </p>
+          <p v-if="copie" class="succes" role="status">{{ copie }}</p>
+        </section>
 
         <section v-if="virementVisible" id="virement" class="carte virement" aria-labelledby="titre-virement">
           <h2 id="titre-virement">Payer par virement</h2>
@@ -1000,6 +1080,91 @@ watch(cours, charger)
   font-weight: 600;
 }
 
+.mobile {
+  border-top: 4px solid var(--ol-sun);
+  scroll-margin-top: 16px;
+}
+
+/* Les trois opérateurs. Une pastille à l'initiale plutôt qu'un logo : les marques ne nous
+   appartiennent pas, et une pastille lisible vaut mieux qu'un logo approximatif. Les couleurs
+   restent celles que les gens reconnaissent. */
+.operateurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+/* Chaque logo est posé dans une tuile de même taille, sur fond blanc et avec un filet léger. Les
+   fichiers des opérateurs n'ont ni le même fond — Orange est détouré, MTN est jaune, Wave est bleu —
+   ni tout à fait le même rapport ; sans tuile commune, la rangée serait bancale. `object-fit:
+   contain` laisse chaque logo entier à l'intérieur, quelle que soit sa forme. */
+.operateur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 52px;
+  padding: 6px 8px;
+  border: 1px solid var(--es-bord-fort);
+  border-radius: 10px;
+  background: #fff;
+}
+.operateur-icone {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.mobile-coordonnees {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.mobile-coordonnees div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ol-ivory);
+}
+.mobile-coordonnees dt {
+  min-width: 170px;
+  font-size: 13.5px;
+  color: var(--es-gris);
+}
+.mobile-coordonnees dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.mobile-valeur {
+  font-weight: 700;
+  font-size: 17px;
+  /* un numéro et une référence se recopient : ils doivent se lire chiffre par chiffre */
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.bouton-whatsapp {
+  display: inline-block;
+  margin: 2px 0 12px;
+  background: #25d366;
+  border-color: #1da851;
+  color: #06251a;
+}
+.mobile .discret {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+}
 .virement {
   border-top: 4px solid var(--ol-sky);
   scroll-margin-top: 16px;

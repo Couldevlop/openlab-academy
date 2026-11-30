@@ -152,6 +152,24 @@ class TestDepotFrappe(FrappeTestCase):
         self.assertEqual(ressources_frappe.joindre(la_lecon.name, ARCHIVE), url)
         self.assertEqual(frappe.db.count("File", {"attached_to_name": la_lecon.name, "file_name": ARCHIVE}), 1)
 
+    def test_une_archive_corrigee_remplace_la_precedente_sans_l_empiler(self):
+        """Le LMS renomme le fichier privé qu'il écrit quand ce nom est déjà pris : apparier sur le
+        nom laissait donc une archive périmée jointe à la leçon à chaque correction, et l'atelier
+        pouvait ouvrir celle d'avant. L'appariement se fait sur l'empreinte du contenu."""
+        module = Module("01", "Un", "c", "l", travaux_pratiques="Déroulé.", archive=ARCHIVE)
+        nom = self.depot.creer(parcours(title=TITRE, blocs=(Bloc("B1", (module,)),)))
+        la_lecon = lecon(nom, "01 ")
+        perime = frappe.get_all("File", filters={"attached_to_name": la_lecon.name,
+                                                 "file_name": ARCHIVE}, pluck="name")[0]
+        frappe.db.set_value("File", perime, "content_hash", "unemprunteperimee")
+
+        ressources_frappe.joindre(la_lecon.name, ARCHIVE)
+
+        joints = frappe.get_all("File", filters={"attached_to_name": la_lecon.name,
+                                                 "file_name": ["like", "%.zip"]}, pluck="name")
+        self.assertEqual(len(joints), 1, joints)
+        self.assertNotIn(perime, joints)
+
     def test_archive_absente_des_ressources_refusee(self):
         """Échec fermé : aucune leçon ne cite une archive que l'application ne livre pas."""
         module = Module("01", "Un", "c", "l", travaux_pratiques="D", archive="inexistante.zip")
@@ -187,6 +205,40 @@ class TestDepotFrappe(FrappeTestCase):
         frappe.get_doc({"doctype": "LMS Enrollment", "course": nom, "member": "Administrator",
                         "member_type": "Student"}).insert(ignore_permissions=True)
         self.assertTrue(self.depot.a_des_inscrits(nom))
+
+    def test_travaux_detectes(self):
+        """Ce qu'un apprenant a produit, et que réécrire le parcours détruirait.
+
+        Les trois traces vivent sur des doctypes différents mais portent toutes le cours : une
+        progression de leçon, une copie de quiz, une copie de devoir. Une seule suffit à refuser une
+        republication forcée.
+        """
+        nom = self.depot.creer(self.p)
+        self.assertFalse(self.depot.a_des_travaux(nom))
+        lecon = frappe.get_all("Course Lesson", {"course": nom}, pluck="name")[0]
+        progression = frappe.get_doc({"doctype": "LMS Course Progress", "course": nom, "lesson": lecon,
+                                      "chapter": frappe.db.get_value("Course Lesson", lecon, "chapter"),
+                                      "member": "Administrator", "status": "Complete"}
+                                     ).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_travaux(nom))
+        progression.delete(ignore_permissions=True)
+        self.assertFalse(self.depot.a_des_travaux(nom))
+        frappe.get_doc({"doctype": "LMS Assignment Submission", "course": nom, "member": "Administrator",
+                        "assignment": frappe.get_all("LMS Assignment", {"course": nom}, pluck="name")[0],
+                        # answer : le LMS valide la réponse selon le type du devoir, et ce devoir
+                        # attend une adresse web. Une copie vide, ou du texte, y est refusée.
+                        "answer": "https://exemple.ci/copie-rendue",
+                        "status": "Not Graded"}).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_travaux(nom))
+
+    def test_inscrit_sans_travail_n_est_pas_un_travail(self):
+        """Une inscription seule n'est pas du travail : c'est le cas d'un parcours ouvert la veille,
+        et c'est celui où une refonte doit pouvoir passer."""
+        nom = self.depot.creer(self.p)
+        frappe.get_doc({"doctype": "LMS Enrollment", "course": nom, "member": "Administrator",
+                        "member_type": "Student"}).insert(ignore_permissions=True)
+        self.assertTrue(self.depot.a_des_inscrits(nom))
+        self.assertFalse(self.depot.a_des_travaux(nom))
 
     def test_titres_au_maximum_acceptes_par_lms(self):
         p = parcours(title=TITRE, portfolio=tuple(projet(titre="T" * 120) for _ in range(10)))

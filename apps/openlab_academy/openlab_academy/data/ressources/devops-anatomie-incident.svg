@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" role="img" aria-label="Les onze heures d&#x27;un incident, étape par étape">
+<title>Les onze heures d&#x27;un incident, étape par étape</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="780" height="330" fill="var(--surface)"/>
+<text x="390" y="36" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Onze heures d&#x27;incident, dont quatre minutes de correctif</text>
+<text x="390" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Le temps ne part pas dans la technique : il part dans la circulation de l&#x27;information.</text>
+<text x="220" y="105" text-anchor="end" font-size="12" fill="var(--encre)">Panne non détectée</text>
+<rect x="230" y="90" width="71.97" height="20" rx="4" ry="4" fill="var(--attention)"/>
+<rect x="230" y="104" width="71.97" height="6" fill="var(--attention)"/>
+<text x="309.97" y="105" text-anchor="start" font-size="11" fill="var(--encre2)">95 min</text>
+<text x="220" y="139" text-anchor="end" font-size="12" fill="var(--encre)">Détectée, mauvaise équipe alertée</text>
+<rect x="230" y="124" width="113.64" height="20" rx="4" ry="4" fill="var(--serieux)"/>
+<rect x="230" y="138" width="113.64" height="6" fill="var(--serieux)"/>
+<text x="351.64" y="139" text-anchor="start" font-size="11" fill="var(--encre2)">150 min</text>
+<text x="220" y="173" text-anchor="end" font-size="12" fill="var(--encre)">Recherche de qui sait</text>
+<rect x="230" y="158" width="140.15" height="20" rx="4" ry="4" fill="var(--critique)"/>
+<rect x="230" y="172" width="140.15" height="6" fill="var(--critique)"/>
+<text x="378.15" y="173" text-anchor="start" font-size="11" fill="var(--encre2)">185 min</text>
+<text x="220" y="207" text-anchor="end" font-size="12" fill="var(--encre)">Diagnostic</text>
+<rect x="230" y="192" width="90.91" height="20" rx="4" ry="4" fill="var(--s1)"/>
+<rect x="230" y="206" width="90.91" height="6" fill="var(--s1)"/>
+<text x="328.91" y="207" text-anchor="start" font-size="11" fill="var(--encre2)">120 min</text>
+<text x="220" y="241" text-anchor="end" font-size="12" fill="var(--encre)">Correctif</text>
+<rect x="230" y="226" width="3.03" height="20" rx="4" ry="4" fill="var(--bon)"/>
+<rect x="230" y="240" width="3.03" height="6" fill="var(--bon)"/>
+<text x="241.03" y="241" text-anchor="start" font-size="11" fill="var(--encre2)">4 min</text>
+<text x="220" y="275" text-anchor="end" font-size="12" fill="var(--encre)">Vérification, retour normal</text>
+<rect x="230" y="260" width="80.3" height="20" rx="4" ry="4" fill="var(--s3)"/>
+<rect x="230" y="274" width="80.3" height="6" fill="var(--s3)"/>
+<text x="318.3" y="275" text-anchor="start" font-size="11" fill="var(--encre2)">106 min</text>
+<path d="M 230 296 L 730 296" fill="none" stroke="var(--trait)" stroke-width="1.5"/>
+<text x="480" y="316" text-anchor="middle" font-size="12" fill="var(--encre2)">La barre verte est le travail technique. Tout le reste est du cloisonnement.</text>
+</svg>

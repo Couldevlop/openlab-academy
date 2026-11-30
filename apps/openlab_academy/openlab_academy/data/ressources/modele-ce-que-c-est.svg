@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="Un modèle de langage : un fichier de poids, et une fonction">
+<title>Un modèle de langage : un fichier de poids, et une fonction</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="920" height="440" fill="var(--surface)"/>
+<text x="460" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un modèle, c&#x27;est un fichier de nombres et une fonction qui le lit.</text>
+<text x="460" y="60" text-anchor="middle" font-size="12" fill="var(--encre2)">Rien d&#x27;autre n&#x27;est livré avec : ni base de données, ni moteur de recherche, ni calculatrice, ni mémoire.</text>
+<rect x="40" y="86" width="400" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="240" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s1)">Ce qu&#x27;il y a dans la boîte</text>
+<text x="240" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">des poids figés, fixés à l&#x27;entraînement</text>
+<text x="240" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">une architecture qui dit comment les lire</text>
+<text x="240" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">un vocabulaire de jetons</text>
+<text x="240" y="183" text-anchor="middle" font-size="11" fill="var(--encre2)">une fonction : suite de jetons en entrée,</text>
+<text x="240" y="198" text-anchor="middle" font-size="11" fill="var(--encre2)">probabilité de chaque jeton suivant en sortie</text>
+<rect x="480" y="86" width="400" height="150" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="680" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Ce qui n&#x27;y est pas</text>
+<text x="680" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">aucune base de faits consultable</text>
+<text x="680" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">aucun accès au réseau au moment de répondre</text>
+<text x="680" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">aucun calcul exact garanti</text>
+<text x="680" y="183" text-anchor="middle" font-size="11" fill="var(--encre2)">aucune mémoire d&#x27;un appel au suivant</text>
+<text x="680" y="198" text-anchor="middle" font-size="11" fill="var(--encre2)">aucun signal interne qui dise « je ne sais pas »</text>
+<path d="M 240 236 L 240 266" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 680 236 L 680 266" fill="none" stroke="var(--critique)" stroke-width="2" marker-end="url(#pointe-critique)"/>
+<rect x="40" y="268" width="400" height="68" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="240" y="292" text-anchor="middle" font-size="11" fill="var(--encre2)">Ce que vous pouvez lui demander</text>
+<text x="240" y="307" text-anchor="middle" font-size="11" fill="var(--encre2)">formuler, reformuler, classer, choisir une étape</text>
+<rect x="480" y="268" width="400" height="68" rx="8" class="b-s2" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="680" y="292" text-anchor="middle" font-size="11" fill="var(--encre2)">Ce que vous devez confier à votre code</text>
+<text x="680" y="307" text-anchor="middle" font-size="11" fill="var(--encre2)">chiffrer, trier, vérifier, retenir, envoyer</text>
+<text x="460" y="374" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Tout ce que votre agent sait du monde, c&#x27;est vous qui le lui mettez dans le contexte.</text>
+<text x="460" y="400" text-anchor="middle" font-size="12" fill="var(--encre2)">Et vous le payez à chaque appel, parce que rien n&#x27;est conservé entre deux appels.</text>
+</svg>

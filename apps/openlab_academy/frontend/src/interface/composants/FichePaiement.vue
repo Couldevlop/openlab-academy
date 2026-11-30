@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Fiche d'un dossier pour l'intendance : panneau latéral sur grand écran, feuille plein écran sur mobile. Identité,
-// chiffres, échéancier, paiements, rappels par canal, journal (qui, quoi, quand, pourquoi) ; « Enregistrer un
-// virement » et « Accorder un délai », motif obligatoire (ni l'un ni l'autre pour un dossier dispensé). Tout texte venu du serveur est rendu comme du texte.
+// chiffres, échéancier, paiements, rappels par canal, journal (qui, quoi, quand, pourquoi) ; « Constater un
+// versement » (virement bancaire ou mobile money) et « Accorder un délai », motif obligatoire (ni l'un ni l'autre pour un dossier dispensé). Tout texte venu du serveur est rendu comme du texte.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { messageErreur } from '../../application/erreurs'
 import {
@@ -12,13 +12,15 @@ import {
   formaterHorodatage,
   isoHorodatage,
   libelleAction,
+  libelleMoyen,
+  MOYENS_CONSTATES,
   validerDelai,
-  validerVirement,
+  validerVersement,
   type Erreurs,
   type EtatEcheanceFiche,
   type FicheIntendance,
   type SaisieDelai,
-  type SaisieVirement,
+  type SaisieVersement,
 } from '../../domaine/intendance'
 import { formaterJour, formaterTelephone, formaterXof, libelleMode } from '../../domaine/paiement'
 import { utiliserCasUsages } from '../injection'
@@ -34,7 +36,6 @@ const ETATS: Record<EtatEcheanceFiche, string> = {
   aujourdhui: 'Due aujourd’hui',
   a_venir: 'À venir',
 }
-const MOYENS = { cinetpay: 'CinetPay', virement: 'Virement' } as const
 const STATUTS_PAIEMENT = { en_attente: 'En attente', confirme: 'Confirmé', echoue: 'Échoué' } as const
 const CANAUX = { email: 'E-mail', sms: 'SMS', whatsapp: 'WhatsApp' } as const
 const STATUTS_RAPPEL = { envoye: 'Envoyé', echec: 'Échec', ignore: 'Non envoyé (canal non configuré)' } as const
@@ -45,13 +46,13 @@ const aujourdhui = ref('')
 const chargement = ref(true)
 const erreur = ref('')
 const succes = ref('')
-const formulaire = ref<'virement' | 'delai' | null>(null)
+const formulaire = ref<'versement' | 'delai' | null>(null)
 const envoi = ref(false)
 const erreurServeur = ref('')
 
-const virement = reactive<SaisieVirement>({ montant: '', reference: '', date: '', motif: '' })
+const versement = reactive<SaisieVersement>({ moyen: 'virement', montant: '', reference: '', date: '', motif: '' })
 const delai = reactive<SaisieDelai>({ jusquau: '', motif: '' })
-const erreursVirement = ref<Erreurs<SaisieVirement>>({})
+const erreursVersement = ref<Erreurs<SaisieVersement>>({})
 const erreursDelai = ref<Erreurs<SaisieDelai>>({})
 
 const panneau = ref<HTMLElement | null>(null)
@@ -131,13 +132,13 @@ function garderLeFocus(evenement: KeyboardEvent) {
   }
 }
 
-async function ouvrir(quoi: 'virement' | 'delai') {
+async function ouvrir(quoi: 'versement' | 'delai') {
   succes.value = ''
   erreurServeur.value = ''
   formulaire.value = quoi
-  if (quoi === 'virement') {
-    Object.assign(virement, { montant: '', reference: '', date: aujourdhui.value, motif: '' })
-    erreursVirement.value = {}
+  if (quoi === 'versement') {
+    Object.assign(versement, { moyen: 'virement', montant: '', reference: '', date: aujourdhui.value, motif: '' })
+    erreursVersement.value = {}
   } else {
     Object.assign(delai, { jusquau: '', motif: '' })
     erreursDelai.value = {}
@@ -167,15 +168,15 @@ async function apresSucces(message: string) {
   messageSucces.value?.focus()
 }
 
-async function enregistrerVirement() {
+async function enregistrerVersement() {
   if (!fiche.value) return
   erreurServeur.value = ''
-  erreursVirement.value = validerVirement(virement, aujourdhui.value)
-  if (Object.keys(erreursVirement.value).length) return premierChampEnErreur('virement', erreursVirement.value)
+  erreursVersement.value = validerVersement(versement, aujourdhui.value)
+  if (Object.keys(erreursVersement.value).length) return premierChampEnErreur('versement', erreursVersement.value)
   envoi.value = true
   try {
-    await cas.enregistrerVirement.executer(fiche.value.dossier, { ...virement })
-    await apresSucces('Virement enregistré.')
+    await cas.enregistrerVersement.executer(fiche.value.dossier, { ...versement })
+    await apresSucces('Versement enregistré.')
   } catch (e) {
     erreurServeur.value = messageErreur(e)
   } finally {
@@ -272,8 +273,8 @@ const decrit = (prefixe: string, champ: string, erreurs: Partial<Record<string, 
           <p v-if="succes" ref="messageSucces" class="succes" role="status" tabindex="-1">{{ succes }}</p>
 
           <div v-if="!formulaire && !fiche.dispense" class="actions">
-            <button type="button" class="bouton bouton-principal vers-virement" @click="ouvrir('virement')">
-              Enregistrer un virement
+            <button type="button" class="bouton bouton-principal vers-versement" @click="ouvrir('versement')">
+              Constater un versement
             </button>
             <button v-if="delaiPossible" type="button" class="bouton vers-delai" @click="ouvrir('delai')">
               Accorder un délai
@@ -281,78 +282,93 @@ const decrit = (prefixe: string, champ: string, erreurs: Partial<Record<string, 
           </div>
 
           <form
-            v-if="formulaire === 'virement'"
-            class="saisie virement"
+            v-if="formulaire === 'versement'"
+            class="saisie versement"
             novalidate
-            @submit.prevent="enregistrerVirement"
+            @submit.prevent="enregistrerVersement"
           >
-            <h3>Enregistrer un virement</h3>
+            <h3>Constater un versement</h3>
             <div class="champ">
-              <label for="virement-montant">Montant reçu (FCFA)</label>
+              <label for="versement-moyen">Moyen</label>
+              <select
+                id="versement-moyen"
+                v-model="versement.moyen"
+                name="moyen"
+                :aria-invalid="!!erreursVersement.moyen"
+                :aria-describedby="decrit('versement', 'moyen', erreursVersement)"
+              >
+                <option v-for="m in MOYENS_CONSTATES" :key="m" :value="m">{{ libelleMoyen(m) }}</option>
+              </select>
+              <p v-if="erreursVersement.moyen" id="versement-moyen-erreur" class="erreur-champ">
+                {{ erreursVersement.moyen }}
+              </p>
+            </div>
+            <div class="champ">
+              <label for="versement-montant">Montant reçu (FCFA)</label>
               <input
-                id="virement-montant"
-                v-model="virement.montant"
+                id="versement-montant"
+                v-model="versement.montant"
                 name="montant"
                 type="text"
                 inputmode="numeric"
                 autocomplete="off"
-                :aria-invalid="!!erreursVirement.montant"
-                :aria-describedby="decrit('virement', 'montant', erreursVirement)"
+                :aria-invalid="!!erreursVersement.montant"
+                :aria-describedby="decrit('versement', 'montant', erreursVersement)"
               />
-              <p v-if="erreursVirement.montant" id="virement-montant-erreur" class="erreur-champ">
-                {{ erreursVirement.montant }}
+              <p v-if="erreursVersement.montant" id="versement-montant-erreur" class="erreur-champ">
+                {{ erreursVersement.montant }}
               </p>
             </div>
             <div class="champ">
-              <label for="virement-reference">Référence du virement</label>
+              <label for="versement-reference">Référence du versement (celle de l’opérateur)</label>
               <input
-                id="virement-reference"
-                v-model="virement.reference"
+                id="versement-reference"
+                v-model="versement.reference"
                 name="reference"
                 type="text"
                 maxlength="140"
                 autocomplete="off"
-                :aria-invalid="!!erreursVirement.reference"
-                :aria-describedby="decrit('virement', 'reference', erreursVirement)"
+                :aria-invalid="!!erreursVersement.reference"
+                :aria-describedby="decrit('versement', 'reference', erreursVersement)"
               />
-              <p v-if="erreursVirement.reference" id="virement-reference-erreur" class="erreur-champ">
-                {{ erreursVirement.reference }}
+              <p v-if="erreursVersement.reference" id="versement-reference-erreur" class="erreur-champ">
+                {{ erreursVersement.reference }}
               </p>
             </div>
             <div class="champ">
-              <label for="virement-date">Date du virement</label>
+              <label for="versement-date">Date du versement</label>
               <input
-                id="virement-date"
-                v-model="virement.date"
+                id="versement-date"
+                v-model="versement.date"
                 name="date"
                 type="date"
                 :max="aujourdhui"
-                :aria-invalid="!!erreursVirement.date"
-                :aria-describedby="decrit('virement', 'date', erreursVirement)"
+                :aria-invalid="!!erreursVersement.date"
+                :aria-describedby="decrit('versement', 'date', erreursVersement)"
               />
-              <p v-if="erreursVirement.date" id="virement-date-erreur" class="erreur-champ">
-                {{ erreursVirement.date }}
+              <p v-if="erreursVersement.date" id="versement-date-erreur" class="erreur-champ">
+                {{ erreursVersement.date }}
               </p>
             </div>
             <div class="champ">
-              <label for="virement-motif">Motif (journalisé)</label>
+              <label for="versement-motif">Motif (journalisé)</label>
               <input
-                id="virement-motif"
-                v-model="virement.motif"
+                id="versement-motif"
+                v-model="versement.motif"
                 name="motif"
                 type="text"
                 maxlength="500"
-                :aria-invalid="!!erreursVirement.motif"
-                :aria-describedby="decrit('virement', 'motif', erreursVirement)"
+                :aria-invalid="!!erreursVersement.motif"
+                :aria-describedby="decrit('versement', 'motif', erreursVersement)"
               />
-              <p v-if="erreursVirement.motif" id="virement-motif-erreur" class="erreur-champ">
-                {{ erreursVirement.motif }}
+              <p v-if="erreursVersement.motif" id="versement-motif-erreur" class="erreur-champ">
+                {{ erreursVersement.motif }}
               </p>
             </div>
             <p v-if="erreurServeur" class="bandeau bandeau-erreur" role="alert">{{ erreurServeur }}</p>
             <div class="boutons">
               <button type="submit" class="bouton bouton-principal" :disabled="envoi">
-                {{ envoi ? 'Enregistrement…' : 'Enregistrer le virement' }}
+                {{ envoi ? 'Enregistrement…' : 'Enregistrer le versement' }}
               </button>
               <button type="button" class="bouton" @click="annuler">Annuler</button>
             </div>
@@ -423,7 +439,7 @@ const decrit = (prefixe: string, champ: string, erreurs: Partial<Record<string, 
             <ul v-if="fiche.paiements.length">
               <li v-for="(p, i) in fiche.paiements" :key="i">
                 <span class="ligne-un">
-                  <strong>{{ MOYENS[p.moyen] }}</strong>
+                  <strong>{{ libelleMoyen(p.moyen) }}</strong>
                   <span class="montant">{{ formaterXof(p.montant) }}</span>
                 </span>
                 <span class="discret">

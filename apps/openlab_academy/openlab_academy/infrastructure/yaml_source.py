@@ -12,6 +12,10 @@ from openlab_academy.domain.reglages import Reglages, ReglagesInvalides
 from openlab_academy.domain.reglages_evaluation import Chaine
 
 PARCOURS_DIR = pathlib.Path(__file__).parents[1] / "data" / "parcours"
+
+# Une section de cours : tout le reste est une faute de frappe, et une faute de frappe qui passe
+# fait disparaître du contenu sans bruit.
+CLES_DE_SECTION = frozenset({"titre", "texte", "figures", "tableaux", "code"})
 _NOM_ARCHIVE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.zip")
 _NOM_IMAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:jpg|jpeg|png|webp|svg)")
 _LISTES_PROJET = ("objectifs", "fonctionnalites", "stack", "criteres_acceptation", "livrables")
@@ -231,6 +235,10 @@ class _Lecteur:
         resultat = []
         for i, s in enumerate(self._entrees(brut, chemin)):
             ou = f"{chemin}[{i}]"
+            inconnues = sorted(set(s) - CLES_DE_SECTION)
+            if inconnues:
+                raise FormatInvalide(f"{self.source}: {ou} porte des clés inconnues : "
+                                     f"{', '.join(inconnues)} ; attendu {', '.join(sorted(CLES_DE_SECTION))}")
             paragraphes = tuple(p.strip() for p in re.split(r"\n+", str(s.get("texte") or "")) if p.strip())
             resultat.append(self._construire(
                 Section, ou, titre=str(s.get("titre") or ""), paragraphes=paragraphes,
@@ -362,11 +370,59 @@ def depuis_dict(d, source: str, reglages: Reglages = Reglages()) -> Parcours | A
         raise FormatInvalide(f"{source}: {e}") from e
 
 
+class _CleEnDouble(yaml.constructor.ConstructorError):
+    """Une clé déclarée deux fois, et rien d'autre.
+
+    Une classe à elle, parce que `ConstructorError` est aussi ce que PyYAML lève devant un tag
+    non sûr, `!!python/object/apply` en tête. Les attraper ensemble ferait passer une
+    désérialisation refusée pour une faute de frappe, et le message cesserait de nommer le
+    danger (OWASP A08). Les deux chemins restent donc distincts.
+    """
+
+
+class _SansDoublon(yaml.SafeLoader):
+    """Le chargeur sûr, qui refuse en plus une clé déclarée deux fois dans le même bloc.
+
+    YAML garde silencieusement la dernière valeur. Une section de cours qui déclarerait
+    `figures` une seconde fois perdrait donc la première liste sans un mot : rien dans le rendu
+    ne le signalerait, et le fichier resterait valide. Le cas s'est produit en posant une figure
+    au dessus du texte d'une section qui en portait déjà. Un contenu perdu en silence coûte plus
+    cher qu'un chargement refusé.
+    """
+
+    def construct_mapping(self, noeud, deep=False):  # noqa: N802  (signature de PyYAML)
+        # Le contrôle porte sur le bloc **tel qu'il est écrit**, avant que PyYAML n'y verse les
+        # ancres fusionnées : après fusion, une clé redéfinie par dessus un « << » est normale et
+        # c'est la redéfinition qui doit gagner. La clé de fusion elle même n'est pas une clé du
+        # bloc, c'est l'ordre d'y verser un autre bloc ; la lire comme une clé ordinaire refusait
+        # tout document à ancre fusionnée, ce que PyYAML accepte depuis toujours.
+        vues = set()
+        for cle_noeud, _ in getattr(noeud, "value", ()):
+            if getattr(cle_noeud, "tag", "") == "tag:yaml.org,2002:merge":
+                continue
+            try:
+                cle = self.construct_object(cle_noeud, deep=deep)
+                deja_vue = cle in vues
+            except (TypeError, yaml.YAMLError):
+                # Clé composite, non hachable, ou tag que le chargeur sûr refuse : PyYAML dit
+                # mieux que nous ce qui ne va pas, et c'est lui qui lèvera.
+                continue
+            if deja_vue:
+                raise _CleEnDouble(
+                    None, None,
+                    f"la clé « {cle} » est déclarée deux fois dans le même bloc ; YAML ne "
+                    f"garderait que la dernière", cle_noeud.start_mark)
+            vues.add(cle)
+        return super().construct_mapping(noeud, deep)
+
+
 def charger_dossier(dossier: pathlib.Path, reglages: Reglages = Reglages()) -> list[Parcours | Annonce]:
     lot = []
     for fichier in sorted(dossier.glob("*.yaml")):
         try:
-            data = yaml.safe_load(fichier.read_text(encoding="utf-8"))
+            data = yaml.load(fichier.read_text(encoding="utf-8"), Loader=_SansDoublon)
+        except _CleEnDouble as e:
+            raise FormatInvalide(f"{fichier.name}: {e.problem}") from e
         except yaml.YAMLError as e:
             raise FormatInvalide(f"{fichier.name}: YAML invalide ou non sûr ({e.__class__.__name__})") from e
         lot.append(depuis_dict(data, fichier.name, reglages))

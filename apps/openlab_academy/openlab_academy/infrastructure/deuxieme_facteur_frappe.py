@@ -17,6 +17,8 @@ from openlab_academy.domain.deuxieme_facteur import (METHODE_PAR_DEFAUT, ROLES_P
 
 REGLAGES = "Reglages OpenLab Academy"
 SYSTEME = "System Settings"
+# Le rôle que Frappe donne à tout le monde, apprenants compris : voir `appliquer`.
+TOUS = "All"
 # Trace de ce que la plateforme a posé : voir `appliquer`.
 CHAMP_POSES = "roles_deuxieme_facteur_poses"
 # Marque posée par Frappe une fois qu'un compte a vérifié un premier code. Elle se lit par les
@@ -113,10 +115,20 @@ def appliquer(demande: Reglage) -> None:
     exiger_un_porteur(demande, porteurs(demande.roles))
     anciens = poses()
     if demande.actif:
+        # Frappe marque « All » dès que `enable_two_factor_auth` passe d'éteint à allumé :
+        # `core/doctype/system_settings/system_settings.py` appelle alors
+        # `toggle_two_factor_auth(True, roles=["All"])`. Or « All », tout le monde le porte, et le
+        # domaine refuse de soumettre un apprenant à un second facteur. L'effet de bord vient de
+        # notre propre écriture : on relève donc l'état de « All » avant, et on le remet après.
+        # Remettre, et non forcer à zéro — un « All » marqué ailleurs ne nous appartient pas, et
+        # l'asymétrie de ce module tient dans les deux sens.
+        avant_tous = frappe.db.get_value("Role", TOUS, "two_factor_auth")
         systeme = frappe.get_single(SYSTEME)
         systeme.enable_two_factor_auth = 1
         systeme.two_factor_method = demande.methode
         systeme.save(ignore_permissions=True)
+        if TOUS not in demande.roles:
+            frappe.db.set_value("Role", TOUS, "two_factor_auth", avant_tous)
         for role in anciens:
             if role not in demande.roles:
                 frappe.db.set_value("Role", role, "two_factor_auth", 0)

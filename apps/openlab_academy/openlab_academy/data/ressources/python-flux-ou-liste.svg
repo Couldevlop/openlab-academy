@@ -60,7 +60,7 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="510" y="86" width="48" height="34" rx="8" class="b-s2" fill="var(--surface)"/>
 <rect x="566" y="86" width="48" height="34" rx="8" class="b-s2" fill="var(--surface)"/>
 <rect x="622" y="86" width="48" height="34" rx="8" class="b-s2" fill="var(--surface)"/>
-<text x="690" y="108" text-anchor="start" font-size="11" fill="var(--encre2)">en mémoire</text>
+<text x="676" y="108" text-anchor="start" font-size="11" fill="var(--encre2)">en mémoire</text>
 <text x="40" y="128" text-anchor="start" font-size="11" fill="var(--encre2)">les 8 valeurs existent en même temps</text>
 <text x="40" y="194" text-anchor="start" font-size="13" font-weight="600" fill="var(--encre)">Générateur</text>
 <rect x="230" y="180" width="48" height="34" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
@@ -71,7 +71,7 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="510" y="180" width="48" height="34" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
 <rect x="566" y="180" width="48" height="34" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
 <rect x="622" y="180" width="48" height="34" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="690" y="202" text-anchor="start" font-size="11" fill="var(--encre2)">une à la fois</text>
+<text x="676" y="202" text-anchor="start" font-size="11" fill="var(--encre2)">une à la fois</text>
 <text x="40" y="222" text-anchor="start" font-size="11" fill="var(--encre2)">yield rend la valeur, puis reprend là</text>
 <rect x="140" y="258" width="480" height="58" rx="8" class="b-trait" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="380" y="282" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Un générateur ne se parcourt qu&#x27;une fois</text>

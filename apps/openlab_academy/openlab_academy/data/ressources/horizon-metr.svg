@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="L&#x27;horizon de tâche mesuré par METR, et ses réserves de lecture">
+<title>L&#x27;horizon de tâche mesuré par METR, et ses réserves de lecture</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="920" height="430" fill="var(--surface)"/>
+<text x="460" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">La durée d&#x27;une tâche humaine qu&#x27;un agent réussit seul une fois sur deux.</text>
+<text x="460" y="58" text-anchor="middle" font-size="12" fill="var(--encre2)">Doublement d&#x27;environ cent trente jours depuis 2023, selon la mise à jour Time Horizon 1.1 du 29 janvier 2026.</text>
+<line x1="90" y1="320" x2="700" y2="320" stroke="var(--trait)" stroke-width="1.5"/>
+<line x1="90" y1="320" x2="90" y2="90" stroke="var(--trait)" stroke-width="1.5"/>
+<text x="76" y="124" text-anchor="end" font-size="11" fill="var(--attenue)">16 h</text>
+<line x1="90" y1="120" x2="700" y2="120" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="76" y="194" text-anchor="end" font-size="11" fill="var(--attenue)">1 h</text>
+<line x1="90" y1="190" x2="700" y2="190" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="76" y="264" text-anchor="end" font-size="11" fill="var(--attenue)">1 min</text>
+<line x1="90" y1="260" x2="700" y2="260" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="76" y="314" text-anchor="end" font-size="11" fill="var(--attenue)">1 s</text>
+<line x1="90" y1="310" x2="700" y2="310" stroke="var(--grille)" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 110 308 L 230 268 L 360 276 L 490 206 L 620 152" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
+<circle cx="110" cy="308" r="5" fill="var(--s1)"/>
+<text x="110" y="342" text-anchor="middle" font-size="11" fill="var(--encre2)">2019</text>
+<circle cx="230" cy="268" r="5" fill="var(--s1)"/>
+<text x="230" y="342" text-anchor="middle" font-size="11" fill="var(--encre2)">2021</text>
+<circle cx="360" cy="276" r="5" fill="var(--s1)"/>
+<text x="360" y="342" text-anchor="middle" font-size="11" fill="var(--encre2)">2023</text>
+<circle cx="490" cy="206" r="5" fill="var(--s1)"/>
+<text x="490" y="342" text-anchor="middle" font-size="11" fill="var(--encre2)">2025</text>
+<circle cx="620" cy="152" r="5" fill="var(--s1)"/>
+<text x="620" y="342" text-anchor="middle" font-size="11" fill="var(--encre2)">2026</text>
+<rect x="90" y="96" width="610" height="26" fill="var(--critique)" opacity="0.12"/>
+<text x="690" y="114" text-anchor="end" font-size="11" fill="var(--critique)">au delà de 16 h, la mesure n&#x27;est plus fiable</text>
+<rect x="716" y="110" width="190" height="210" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="811" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="var(--attention)">Trois réserves</text>
+<text x="811" y="158" text-anchor="middle" font-size="11" fill="var(--encre2)">tâches logicielles</text>
+<text x="811" y="173" text-anchor="middle" font-size="11" fill="var(--encre2)">bien définies</text>
+<text x="811" y="188" text-anchor="middle" font-size="11" fill="var(--encre2)"></text>
+<text x="811" y="203" text-anchor="middle" font-size="11" fill="var(--encre2)">seuil d&#x27;une réussite</text>
+<text x="811" y="218" text-anchor="middle" font-size="11" fill="var(--encre2)">sur deux</text>
+<text x="811" y="233" text-anchor="middle" font-size="11" fill="var(--encre2)"></text>
+<text x="811" y="248" text-anchor="middle" font-size="11" fill="var(--encre2)">une production visera</text>
+<text x="811" y="263" text-anchor="middle" font-size="11" fill="var(--encre2)">95 % ou plus</text>
+<text x="460" y="400" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">C&#x27;est l&#x27;écart entre cette courbe et votre exigence qui justifie les bornes, les contrôles et la main humaine.</text>
+</svg>

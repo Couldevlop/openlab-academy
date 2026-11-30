@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="Trois erreurs qui reviennent, et leurs trois antidotes">
+<title>Trois erreurs qui reviennent, et leurs trois antidotes</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="920" height="430" fill="var(--surface)"/>
+<text x="460" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Chaque erreur revient à chaque âge, avec un vocabulaire neuf.</text>
+<text x="460" y="60" text-anchor="middle" font-size="12" fill="var(--encre2)">L&#x27;antidote n&#x27;est jamais une consigne au modèle : c&#x27;est une borne écrite dans votre code.</text>
+<text x="150" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--attenue)">Hier</text>
+<text x="460" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s2)">Aujourd&#x27;hui</text>
+<text x="770" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bon)">L&#x27;antidote</text>
+<text x="14" y="126" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Autonomie sans borne</text>
+<rect x="40" y="136" width="220" height="60" rx="8" class="b-attenue" fill="var(--surface)"/>
+<text x="150" y="160" text-anchor="middle" font-size="11" fill="var(--encre)">agents de recherche</text>
+<text x="150" y="175" text-anchor="middle" font-size="11" fill="var(--encre)">des années 1990</text>
+<rect x="350" y="136" width="220" height="60" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="460" y="160" text-anchor="middle" font-size="11" fill="var(--encre)">boucle d&#x27;agent</text>
+<text x="460" y="175" text-anchor="middle" font-size="11" fill="var(--encre)">sans plafond</text>
+<rect x="660" y="136" width="220" height="60" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="770" y="160" text-anchor="middle" font-size="11" fill="var(--encre)">plafond d&#x27;étapes et budget</text>
+<text x="770" y="175" text-anchor="middle" font-size="11" fill="var(--encre)">vérifiés avant l&#x27;appel</text>
+<path d="M 264 166 L 346 166" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 574 166 L 656 166" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<text x="14" y="226" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Démonstration sans évaluation</text>
+<rect x="40" y="236" width="220" height="60" rx="8" class="b-attenue" fill="var(--surface)"/>
+<text x="150" y="260" text-anchor="middle" font-size="11" fill="var(--encre)">SHRDLU dans son</text>
+<text x="150" y="275" text-anchor="middle" font-size="11" fill="var(--encre)">monde de cubes</text>
+<rect x="350" y="236" width="220" height="60" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="460" y="260" text-anchor="middle" font-size="11" fill="var(--encre)">vidéo d&#x27;agent</text>
+<text x="460" y="275" text-anchor="middle" font-size="11" fill="var(--encre)">impressionnante</text>
+<rect x="660" y="236" width="220" height="60" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="770" y="260" text-anchor="middle" font-size="11" fill="var(--encre)">jeu de cas et critères</text>
+<text x="770" y="275" text-anchor="middle" font-size="11" fill="var(--encre)">d&#x27;acceptation</text>
+<path d="M 264 266 L 346 266" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 574 266 L 656 266" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<text x="14" y="326" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Connaissance écrite à la main</text>
+<rect x="40" y="336" width="220" height="60" rx="8" class="b-attenue" fill="var(--surface)"/>
+<text x="150" y="360" text-anchor="middle" font-size="11" fill="var(--encre)">base de dix mille</text>
+<text x="150" y="375" text-anchor="middle" font-size="11" fill="var(--encre)">règles expertes</text>
+<rect x="350" y="336" width="220" height="60" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="460" y="360" text-anchor="middle" font-size="11" fill="var(--encre)">prompt de quatre</text>
+<text x="460" y="375" text-anchor="middle" font-size="11" fill="var(--encre)">pages</text>
+<rect x="660" y="336" width="220" height="60" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="770" y="360" text-anchor="middle" font-size="11" fill="var(--encre)">règles métier en code,</text>
+<text x="770" y="375" text-anchor="middle" font-size="11" fill="var(--encre)">prompt court</text>
+<path d="M 264 366 L 346 366" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<path d="M 574 366 L 656 366" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<text x="460" y="416" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Une consigne se contourne, une borne se teste : c&#x27;est toute la différence.</text>
+</svg>
