@@ -1,6 +1,7 @@
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Bandeau} from './Bandeau';
 import {Carton} from './Carton';
+import {Fond, NatureDuFond} from './Fond';
 import {COULEURS} from './charte';
 import {Plaque} from './Plaque';
 import {SousTitres} from './SousTitres';
@@ -32,6 +33,14 @@ export type SeanceProps = {
   nature: string;
   numeroDemo: number;
   mention: string;
+  /**
+   * Le plateau : `cadre` encadre une prise opaque, `plein` pose une prise deja detouree.
+   *
+   * Faute d'ecran derriere l'orateur, le fond est rendu plutot que filme. La valeur vient de
+   * `habiller.py`, qui porte la meme liste et refuse tout le reste : une troisieme valeur arrivee par la
+   * ligne de commande rendrait un ecran bleu sans vidéo.
+   */
+  fond: NatureDuFond;
   /** Sous-titres deja analyses, en secondes depuis le debut de la seance (et non du rendu). */
   sousTitres: Replique[];
 };
@@ -42,6 +51,7 @@ export const Seance: React.FC<SeanceProps> = ({
   titre,
   parcours,
   mention,
+  fond,
   sousTitres,
 }) => {
   const {fps} = useVideoConfig();
@@ -55,12 +65,14 @@ export const Seance: React.FC<SeanceProps> = ({
       </Sequence>
 
       <Sequence from={carton} durationInFrames={corps}>
-        {video ? (
-          <OffthreadVideo src={staticFile(video)} />
-        ) : (
-          // Dans le Studio, sans propriete : un fond plutot qu'un ecran noir qu'on prend pour une panne.
-          <AbsoluteFill style={{backgroundColor: COULEURS.marine}} />
-        )}
+        <Fond nature={fond}>
+          {video ? (
+            <OffthreadVideo src={staticFile(video)} />
+          ) : (
+            // Dans le Studio, sans propriete : un aplat plutot qu'un ecran noir qu'on prend pour une panne.
+            <AbsoluteFill style={{backgroundColor: COULEURS.nuit}} />
+          )}
+        </Fond>
         <Sequence durationInFrames={Math.round(DUREE_BANDEAU_S * fps)}>
           <Bandeau parcours={parcours} mention={mention} />
         </Sequence>

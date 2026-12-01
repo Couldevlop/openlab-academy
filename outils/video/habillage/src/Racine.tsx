@@ -42,6 +42,7 @@ export const Racine: React.FC = () => (
         nature: 'intro',
         numeroDemo: 0,
         mention: 'Seance 01 · Introduction',
+        fond: 'cadre',
         sousTitres: [],
       } satisfies SeanceProps
     }

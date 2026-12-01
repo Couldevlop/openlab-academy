@@ -310,6 +310,20 @@ python outils\video\habiller.py D:\OPENLAB\studio-academy\sorties\09-initiation-
 Il affiche les propriétés qu'il passera à Remotion. Vérifie le titre, la mention de
 séance et le nombre de répliques lues, puis relance sans `--sans-rendu`.
 
+**Le plateau, `--fond`.** Faute d'un écran derrière toi, il est rendu : bleu nuit de la
+charte, logo en haut à droite, filet en pied. Deux valeurs, une seule composition :
+
+| | Ce que ça fait | Quand |
+| --- | --- | --- |
+| `cadre` *(défaut)* | encadre la prise, telle quelle | aujourd'hui, et sans rien acheter |
+| `plein` | pose une prise **déjà détourée**, à fond transparent | le jour du détourage |
+
+N'achète pas un fond vert seul : un vert mal éclairé donne un détourage en dentelle, pire
+que pas de détourage du tout. C'est deux achats — le tissu *et* une lampe pour lui. En
+attendant, `cadre` ne demande rien, et le jour où tu passeras à `plein`, seul un filtre
+`ffmpeg` change en amont : ni la composition, ni le reste de l'habillage. La prise
+d'aujourd'hui n'est pas du travail jeté.
+
 Si le chemin ne suit pas la règle de nommage, il refuse **avant** de rendre : le dossier
 doit porter le numéro du parcours (`09-initiation-a-l-ia`, pas `initiation-a-l-ia`), tiré
 du nom du fichier YAML. C'est voulu — sinon on habille une vidéo qui ne sera jamais
