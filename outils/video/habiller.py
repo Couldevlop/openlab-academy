@@ -45,6 +45,10 @@ COMPOSITION = "seance"
 RACINE_HABILLAGE = pathlib.Path(__file__).parent / "habillage"
 NATURES = {"intro": "Introduction", "demo": "Démonstration"}
 
+# Le plateau, faute d'écran derrière l'orateur : « cadre » encadre une prise opaque, « plein » pose une
+# prise déjà détourée sur le fond. La composition porte la même liste, et un test confronte les deux.
+FONDS = ("cadre", "plein")
+
 
 class NomHorsRegle(ValueError):
     pass
@@ -68,6 +72,7 @@ class Habillage:
     parcours: str
     sous_titres: tuple = ()  # répliques lues du .srt relu, vide si aucun
     duree: float = 0.0       # durée de la séance, en secondes : Remotion en déduit celle du rendu
+    fond: str = FONDS[0]     # « cadre » ou « plein » : voir FONDS
 
     def en_props(self) -> dict:
         return {
@@ -79,6 +84,7 @@ class Habillage:
             "nature": self.nature,
             "numeroDemo": self.numero_demo,
             "mention": self.mention(),
+            "fond": self.fond,
             "sousTitres": [{"debut": round(r.debut, 3), "fin": round(r.fin, 3), "texte": r.texte}
                            for r in self.sous_titres],
         }
@@ -132,12 +138,18 @@ def titre_par_defaut(parcours_dossier: str) -> str:
 
 
 def preparer(source: pathlib.Path, titre: str = "", parcours: str = "",
-             sous_titres: pathlib.Path | None = None, duree: float = 0.0) -> Habillage:
+             sous_titres: pathlib.Path | None = None, duree: float = 0.0,
+             fond: str = FONDS[0]) -> Habillage:
     """Assemble l'habillage, sous-titres lus et analysés si le fichier est là.
 
     Le `.srt` attendu est celui que le relecteur a corrigé, pas celui que le modèle a produit : c'est
     pourquoi on le relit depuis le disque à ce moment précis, et non pas depuis la transcription.
+
+    Le fond est refusé ici plutôt qu'au rendu : une valeur inconnue passerait la ligne de commande, le
+    rendu partirait, et sortirait vingt minutes plus tard un écran bleu sans vidéo.
     """
+    if fond not in FONDS:
+        raise ValueError(f"fond inconnu : {fond!r} — attendu {' ou '.join(FONDS)}")
     lu = lire_nom(source)
     srt = sous_titres if sous_titres is not None else source.with_suffix(".srt")
     repliques = ()
@@ -153,7 +165,8 @@ def preparer(source: pathlib.Path, titre: str = "", parcours: str = "",
         titre=titre.strip() or titre_par_defaut(lu["parcours_dossier"]),
         parcours=parcours.strip() or titre_par_defaut(lu["parcours_dossier"]),
         sous_titres=repliques,
-        duree=duree)
+        duree=duree,
+        fond=fond)
 
 
 # --- le bout qui touche au disque ------------------------------------------------------------------------
@@ -216,6 +229,8 @@ def main(argv=None) -> int:
     a.add_argument("--vers", type=pathlib.Path, help="fichier à écrire (par défaut : <source>.habille.mp4)")
     a.add_argument("--duree", type=float, default=0.0,
                    help="durée de la séance en secondes (par défaut : lue dans le fichier)")
+    a.add_argument("--fond", default=FONDS[0], choices=FONDS,
+                   help="plateau rendu : « cadre » encadre la prise, « plein » la pose détourée")
     a.add_argument("--sans-rendu", action="store_true", help="afficher les propriétés, sans rendre")
     args = a.parse_args(argv)
 
@@ -223,8 +238,8 @@ def main(argv=None) -> int:
         raise SystemExit(f"séance introuvable : {args.source}")
     duree = args.duree or (0.0 if args.sans_rendu else duree_video(args.source))
     try:
-        habillage = preparer(args.source, args.titre, args.parcours, args.sous_titres, duree)
-    except NomHorsRegle as refus:
+        habillage = preparer(args.source, args.titre, args.parcours, args.sous_titres, duree, args.fond)
+    except (NomHorsRegle, ValueError) as refus:
         raise SystemExit(str(refus)) from refus
 
     print(f"{habillage.mention()} — « {habillage.titre} », {habillage.parcours}")
