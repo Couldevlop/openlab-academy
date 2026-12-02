@@ -131,6 +131,21 @@ class TestRequete(Base):
         self.assertEqual(frappe._("Enrollment Confirmation for {0}").format("Promo 1"),
                          "Confirmation d'inscription à Promo 1")
 
+    def test_les_titres_anglais_du_lms_vus_a_l_ecran_sont_traduits(self):
+        """Trois chaines vues sur le banc, pas relevees dans un gabarit : le titre de la description
+        d'un parcours, celui de la reprise sur l'accueil, et le sujet du courriel d'inscription a une
+        promotion. Le LMS les passe toutes a `__()` ou a `_()` sans en livrer de francais : elles
+        s'affichaient donc en anglais au milieu d'ecrans entierement francais.
+
+        Le test porte sur la cle, et non sur le HTML servi : ces deux premieres sont rendues par le
+        front Vue, qui recoit le dictionnaire par `langue.get_translations`."""
+        self.arriver(cookie=None)
+
+        for cle, attendu in (("About this course", "À propos de ce parcours"),
+                             ("Resume where you left off", "Reprenez où vous en étiez")):
+            with self.subTest(cle):
+                self.assertEqual(frappe._(cle), attendu)
+
     def test_traductions_lms_suivent_le_visiteur(self):
         from frappe.translate import get_all_translations
         import csv
