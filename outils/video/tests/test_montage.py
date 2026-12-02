@@ -731,3 +731,52 @@ class RenduRelisibleParLHabillage(unittest.TestCase):
             pathlib.Path("brut.mkv"), pathlib.Path("sortie.mp4"),
             (Intervalle(0.0, 5.0),))
         self.assertEqual("48000", commande[commande.index("-ar") + 1])
+
+
+class TestLeFondDeMarque(unittest.TestCase):
+    """Le plateau qu'on n'a pas. Faute d'écran derrière l'orateur, le fond est rendu.
+
+    Deux entrées, une seule composition : aujourd'hui la prise est opaque et le fond l'encadre ; le jour où
+    un fond vert **et une lampe pour lui** permettront un détourage, la même composition recevra une image à
+    fond transparent et la posera à plein cadre. Seul un filtre `ffmpeg` en amont change — pas l'habillage.
+    C'est tout l'intérêt de poser les deux cas maintenant : la prise d'aujourd'hui n'est pas du travail jeté.
+    """
+
+    def source(self, composant: str) -> str:
+        return (RACINE / "habillage" / "src" / f"{composant}.tsx").read_text(encoding="utf-8")
+
+    def test_le_pictogramme_est_celui_de_la_charte(self):
+        """Il est recopié dans la composition, et c'est voulu : le dossier de la séance est servi comme
+        dossier public du rendu et n'accueille rien d'autre que la séance, tandis qu'un fichier rangé dans
+        `habillage/public/` n'y serait pas résolu. Reste le risque de toute copie — dériver en silence.
+        Elle se verrait à l'image, jamais dans une chaîne verte, d'où ce test.
+        """
+        charte = RACINE.parents[1] / "docs" / "charte" / "logo" / "pictogramme-mono-blanc.svg"
+        if not charte.is_file():
+            self.skipTest("charte graphique absente de ce poste")
+        copie = (RACINE / "habillage" / "src" / "logo.ts").read_text(encoding="utf-8")
+        self.assertIn(charte.read_text(encoding="utf-8").strip(), copie,
+                      "le pictogramme de l'habillage a dérivé de celui de la charte")
+
+    def test_le_fond_porte_le_bleu_de_la_charte_et_le_pictogramme(self):
+        fond = self.source("Fond")
+        self.assertIn("COULEURS.marine", fond)
+        self.assertIn("PICTOGRAMME", fond)
+
+    def test_la_video_passe_par_le_fond_et_non_plus_a_plein_cadre(self):
+        """Le défaut qu'on ne verrait qu'au rendu : une vidéo posée directement recouvre le fond, logo
+        compris, et le plateau disparaît sans que rien n'échoue."""
+        corps = self.source("Seance").split("<Sequence from={carton}")[1]
+        self.assertIn("<Fond", corps)
+        self.assertLess(corps.index("<Fond"), corps.index("OffthreadVideo"),
+                        "la vidéo est posée avant le fond : elle le recouvrirait")
+
+    def test_les_deux_natures_de_fond_sont_les_seules_admises(self):
+        """Une troisième valeur arrivée par la ligne de commande rendrait un écran bleu sans vidéo."""
+        seance = pathlib.Path("09-initiation-a-l-ia") / "s01-intro.mp4"
+        self.assertEqual(habiller.FONDS, ("cadre", "plein"))
+        for nature in habiller.FONDS:
+            with self.subTest(nature):
+                self.assertEqual(habiller.preparer(seance, fond=nature).en_props()["fond"], nature)
+        with self.assertRaises(ValueError):
+            habiller.preparer(seance, fond="transparent")
