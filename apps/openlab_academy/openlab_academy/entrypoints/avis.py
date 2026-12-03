@@ -40,12 +40,17 @@ def noter_lecon(lecon: str, etoiles) -> dict:
     except AvisInvalide as refus:
         frappe.throw(str(refus))
 
-    # L'avis vient après le travail. Demandé avant, il recueille une humeur : l'apprenant note
-    # l'énervement d'un quiz raté, pas la séance.
-    restant = AutoriserAchevement(DepotProgressionFrappe(),
-                                  reglages_source_frappe.charger().score_min).manques(apprenant, lecon)
-    if [m for m in restant if m != AVIS]:
-        frappe.throw(_("Terminez d'abord le travail de cette leçon."))
+    # L'avis vient après la séance, jamais avant : demandé trop tôt, il recueille une humeur —
+    # l'apprenant note l'énervement d'un quiz raté, pas la leçon.
+    #
+    # La preuve demandée est « Complete », et elle seule. Terminer exige déjà le travail fait
+    # (`_exiger_achevement`), si bien que la progression écrite vaut travail accompli. Redemander ici
+    # le détail du travail rouvrirait un piège : une leçon terminée avant que cette règle existe
+    # serait « Complete » sans que son quiz l'ait été, son avis deviendrait impossible à déposer, et
+    # la leçon suivante resterait fermée à jamais. On s'en tient donc au fait, pas à sa reconstitution.
+    if not frappe.db.exists("LMS Course Progress",
+                            {"lesson": lecon, "member": apprenant, "status": "Complete"}):
+        frappe.throw(_("Terminez d'abord cette leçon."))
 
     if frappe.db.exists(DOCTYPE_AVIS, {"apprenant": apprenant, "lecon": lecon}):
         return {"etoiles": frappe.db.get_value(DOCTYPE_AVIS,
