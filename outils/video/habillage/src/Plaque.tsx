@@ -33,6 +33,21 @@ export const Plaque: React.FC<{parcours: string}> = ({parcours}) => {
           __html: PICTOGRAMME.replace('width="1400" height="1400"', 'width="100%" height="100%"'),
         }}
       />
+      {/* Le nom sous le pictogramme : seul, un symbole ne se lit pas. Une video partagee hors de la
+          plateforme doit dire d'ou elle vient, et c'est la derniere image qu'on en garde. */}
+      <div
+        style={{
+          fontFamily: TITRAGE,
+          fontSize: 40 * e,
+          fontWeight: 700,
+          letterSpacing: 1.5 * e,
+          color: '#ffffff',
+          marginTop: -20 * e,
+          marginBottom: 34 * e,
+        }}
+      >
+        OpenLab Academy
+      </div>
       <div style={{height: 10 * e, width: 360 * e, background: FILET, borderRadius: 999}} />
       <div
         style={{
