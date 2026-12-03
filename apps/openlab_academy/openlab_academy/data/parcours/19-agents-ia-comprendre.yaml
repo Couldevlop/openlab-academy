@@ -60,6 +60,7 @@ blocs:
     modules:
       - num: "01"
         title: Histoire de l'IA agentique, de 1966 à aujourd'hui
+        video: 19-agents-ia-comprendre/s01-intro.mp4
         contenu: >-
           Les idées qui font un agent sont plus anciennes que les modèles de langage. Cette séance retrace
           cinq âges : les programmes symboliques et les systèmes experts, les agents logiciels et leurs
@@ -625,7 +626,7 @@ blocs:
 
               Cinq croyances fausses expliquent la plupart des déceptions, et chacune a sa conséquence
               directe sur votre code. Le modèle ne cherche rien au moment de répondre, donc toute
-              information fraîche doit entrer par le contexte, c'est à dire par un outil que vous écrivez.
+              information fraîche doit entrer par le contexte, c'est-à-dire par un outil que vous écrivez.
               Il ne comprend pas au sens où vous l'entendez, il reproduit des régularités, donc une consigne
               ambiguë donnera une réponse plausible plutôt qu'une demande de précision. Il ne se souvient de
               rien entre deux appels, donc la mémoire est un texte que vous rassemblez et que vous payez à
@@ -678,13 +679,13 @@ blocs:
           - titre: Cinq phrases, et ce que le modèle en fait vraiment
             texte: >-
               La prédiction du jeton suivant reste abstraite tant qu'on ne l'a pas vue à l'œuvre. Voici cinq
-              débuts de phrase. Pour chacun, demandez vous ce que le modèle va produire, puis lisez ce qu'il
+              débuts de phrase. Pour chacun, demandez-vous ce que le modèle va produire, puis lisez ce qu'il
               fait réellement : le but n'est pas de deviner un pourcentage, qui dépend du modèle et de son
               entraînement, mais de reconnaître le mécanisme, qui lui ne change pas.
 
               Premier début : « La capitale politique de la Côte d'Ivoire est ». La suite la plus fréquente
               dans un corpus général et la bonne réponse ne coïncident pas forcément, parce qu'Abidjan est
-              bien plus souvent écrite qu'Yamoussoukro. Le modèle ne vote pas pour la vérité, il vote pour
+              bien plus souvent écrite que Yamoussoukro. Le modèle ne vote pas pour la vérité, il vote pour
               ce qui suit d'habitude. C'est la raison d'être de la recherche documentaire de la séance 9 :
               on ne corrige pas une fréquence par une consigne, on fournit la source dans le contexte.
 
@@ -774,7 +775,7 @@ blocs:
               En apprentissage non supervisé, il n'y a aucune étiquette : le système cherche la structure
               présente dans les données. Regrouper vos clients en profils de paiement sans savoir d'avance
               combien il y a de profils, détecter une anomalie parce qu'elle ne ressemble à rien de connu :
-              ces tâches là n'ont pas de bonne réponse écrite d'avance, et c'est ce qui les rend à la fois
+              ces tâches-là n'ont pas de bonne réponse écrite d'avance, et c'est ce qui les rend à la fois
               utiles et difficiles à évaluer.
 
               Un modèle de langage relève d'une troisième famille, l'apprentissage auto-supervisé, et c'est
@@ -791,7 +792,7 @@ blocs:
               trois temps d'un entraînement y revient en détail.
 
               Une dernière chose, et c'est la plus utile pour un agent : votre jeu d'évaluation est de
-              l'apprentissage supervisé, même si vous n'entraînez rien. Vous écrivez vous même l'entrée et
+              l'apprentissage supervisé, même si vous n'entraînez rien. Vous écrivez vous-même l'entrée et
               la sortie attendue, cas par cas, et c'est le seul moyen de dire si une modification de prompt
               a amélioré ou dégradé votre agent. Sans jeu d'évaluation, vous n'avez pas une qualité, vous
               avez une impression. Vous écrirez vos vingt cas dans les travaux pratiques de cette séance,
@@ -809,7 +810,7 @@ blocs:
                   - [Inférence, Le fait d'exécuter le modèle sur une entrée, C'est ce que vous payez au jeton]
                   - [Jeu d'entraînement, Les données qui ajustent les poids, Vous n'y touchez pas dans ce parcours]
                   - [Jeu d'évaluation, Des cas avec la réponse attendue, "Vous l'écrivez, dès cette séance"]
-                  - [Généralisation, Bien se comporter sur du jamais vu, Votre agent sera jugé là dessus]
+                  - [Généralisation, Bien se comporter sur du jamais vu, Votre agent sera jugé là-dessus]
                   - [Surapprentissage, Coller aux exemples au point de ne plus généraliser, Même piège avec un prompt trop collé à un cas]
                   - [Plongement, Un texte transformé en vecteur de nombres, La base de la recherche documentaire]
                   - [Distillation, Un petit modèle entraîné à imiter un grand, D'où viennent les petits modèles utiles]
@@ -836,7 +837,7 @@ blocs:
               plus cher et plus lent, et cela demande des bornes, des traces et une évaluation. Anthropic
               emploie exactement cette ligne de partage dans son article Building effective agents du 19
               décembre 2024 : un workflow est un système où modèles et outils sont orchestrés par des
-              chemins de code écrits à l'avance, un agent est un système où le modèle dirige lui même son
+              chemins de code écrits à l'avance, un agent est un système où le modèle dirige lui-même son
               processus et son usage des outils. Le même texte recommande de chercher la solution la plus
               simple possible et de n'ajouter de la complexité qu'en cas de besoin, et rappelle que pour
               beaucoup d'applications, optimiser un seul appel de modèle avec de la recherche documentaire
@@ -873,7 +874,7 @@ blocs:
               Un jeton n'est ni un mot ni un caractère : c'est un fragment fréquent, appris sur un grand
               corpus. En anglais, un mot courant vaut souvent un jeton. En français, les accents et les terminaisons en coûtent davantage : sur les deux phrases du
               projet mesurées dans les astuces de cette séance, l'écart avec l'anglais va de un quart à la
-              moitié. Mesurez le sur vos propres phrases plutôt que de retenir un pourcentage. Les identifiants techniques, les sommes et les codes sont les pires : mesuré avec l'encodeur
+              moitié. Mesurez-le sur vos propres phrases plutôt que de retenir un pourcentage. Les identifiants techniques, les sommes et les codes sont les pires : mesuré avec l'encodeur
               o200k_base, FAC-011 coûte trois jetons à lui seul, et 7 730 000 en coûte cinq.
 
               Cela a des effets que vous constaterez dans vos traces. Un modèle compte mal les lettres d'un
@@ -888,6 +889,12 @@ blocs:
             figures:
               - nom: jetons-decoupage.svg
                 legende: La même phrase en anglais et en français, et le coût d'un identifiant technique
+              - nom: source-jetons-deux-encodeurs.png
+                legende: >-
+                  Le même nombre à quatre chiffres, découpé autrement selon
+                  l'encodeur ; la figure compare p50k_base et cl100k_base, pas o200k_base de cette séance,
+                  mais c'est le même effet. Tokenization counts: the impact of tokenization on arithmetic in
+                  frontier LLMs, figure 3, Singh et Strouse, CC BY 4.0
             tableaux:
               - titre: Ordres de grandeur utiles, à vérifier sur votre propre texte
                 entetes: [Contenu, Jetons approximatifs, Ce qu'il faut en retenir]
@@ -896,7 +903,7 @@ blocs:
                   - [Une ligne de facture en JSON, 40 à 60, Douze factures tiennent largement dans le contexte]
                   - [Un identifiant comme FAC-011, 3 à 5, Le modèle le recopie mal plus souvent qu'un mot]
                   - [Une trace d'exécution complète, Plusieurs milliers, Ne la renvoyez jamais entière au modèle]
-          - titre: "Mesurez vos jetons vous même, une fois pour toutes"
+          - titre: "Mesurez vos jetons vous-même, une fois pour toutes"
             texte: >-
               Les ordres de grandeur du tableau précédent valent pour commencer ; votre texte, lui, se
               mesure. Le découpage dépend de l'encodeur, donc du modèle, et personne ne peut vous donner un
@@ -936,14 +943,14 @@ blocs:
 
                   if __name__ == "__main__":
                       for texte in ("The invoice is overdue by thirty days and must be chased today.",
-                                    "La facture est en retard de trente jours et doit etre relancee aujourd'hui.",
+                                    "La facture est en retard de trente jours et doit être relancée aujourd'hui.",
                                     "FAC-011", "7 730 000"):
                           print(f"{compter(texte):3d}  {decouper(texte)}")
           - titre: Les plongements, quand le sens devient de la géométrie
             texte: >-
               Un jeton n'est qu'un identifiant numérique, et un identifiant ne porte aucun sens. La
               première couche du modèle convertit donc chaque jeton en un vecteur de plusieurs centaines
-              de dimensions, son plongement, c'est à dire son adresse dans un espace où la proximité
+              de dimensions, son plongement, c'est-à-dire son adresse dans un espace où la proximité
               traduit une parenté de sens et d'usage. Chien, chat et cheval y sont voisins ; Abidjan,
               Lyon et Paris forment un autre voisinage ; et la direction qui va de homme à femme ressemble
               à celle qui va de roi à reine. Ces régularités ne sont écrites nulle part, elles émergent de
@@ -965,7 +972,7 @@ blocs:
               - nom: plongements-geometrie.svg
                 legende: "Des mots proches par le sens, proches dans l'espace, et des relations qui ont une direction"
               - nom: source-plongements-cbow.png
-                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, où le sens d'un mot se déduit des mots qui l'encadrent. Les modèles d'aujourd'hui produisent leurs vecteurs autrement, mais l'intuition reste celle là. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
+                legende: "Apprendre un plongement en devinant le mot d'après son entourage : le schéma publié de l'entraînement CBOW, où le sens d'un mot se déduit des mots qui l'encadrent. Les modèles d'aujourd'hui produisent leurs vecteurs autrement, mais l'intuition reste celle-là. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
           - titre: Attention et fenêtre de contexte, le coût caché
             texte: >-
               Deux coûts se cachent derrière le mot contexte, et on les confond souvent. Le premier est le
@@ -1010,13 +1017,19 @@ blocs:
 
               Pour un agent, retenez la fenêtre comme une mémoire de travail payante, pas comme un disque
               dur. Vous en mesurerez l'effet en séance 5, quand votre boucle posera son plafond d'étapes :
-              ajoutez y l'affichage des jetons envoyés à chaque tour, c'est trois lignes. Un agent qui ne
+              ajoutez-y l'affichage des jetons envoyés à chaque tour, c'est trois lignes. Un agent qui ne
               compte pas ses jetons est un agent dont personne ne peut prévoir le coût.
             figures:
               - nom: corps-02a.jpg
                 legende: "La fenêtre de contexte est ce que le modèle peut relire d'un coup, pas ce qu'il sait"
               - nom: cout-du-contexte.svg
                 legende: "Six tours d'agent, et les jetons d'entrée cumulés : le total ne monte pas en ligne droite"
+              - nom: source-lost-in-the-middle.png
+                legende: >-
+                  La courbe en U mesurée : l'information placée au milieu du
+                  contexte est moins bien retrouvée que la même information placée au début ou à la fin, et
+                  pire que sans document du tout. Lost in the Middle: How Language Models Use Long Contexts,
+                  figure 1, Liu et al., CC BY 4.0
           - titre: Dans le moteur, l'architecture d'un transformeur
             texte: >-
               L'architecture publiée en 2017 tient en peu de pièces, et elle n'a pas fondamentalement changé
@@ -1027,7 +1040,7 @@ blocs:
               rarement. Le modèle de cet article est un encodeur-décodeur destiné à la traduction, et ses résultats
               sont des scores de traduction, 28,4 BLEU en anglais vers allemand et 41,8 en anglais vers
               français. Les modèles génératifs, eux, n'ont besoin que de la moitié décodeur, celle qui
-              produit la suite jeton après jeton, et c'est cette moitié là que décrivent les modèles ouverts
+              produit la suite jeton après jeton, et c'est cette moitié-là que décrivent les modèles ouverts
               dont l'architecture est publiée. Et son argument principal est la parallélisation : il annonce un entraînement en
               trois jours et demi sur huit cartes graphiques, là où l'état de l'art demandait bien
               davantage.
@@ -1042,7 +1055,7 @@ blocs:
               Au cœur du bloc, l'attention se décompose en trois rôles, et les connaître rend la
               documentation lisible. Chaque jeton produit une requête, ce qu'il cherche. Chaque jeton
               produit aussi une clé, ce qu'il propose. Le produit d'une requête par les clés donne des
-              scores, qui sont normalisés, et ces scores servent à reprendre les valeurs, c'est à dire
+              scores, qui sont normalisés, et ces scores servent à reprendre les valeurs, c'est-à-dire
               l'information effectivement récupérée. Dans « le trophée n'entre pas dans la valise car il est
               trop grand », la requête portée par « il » s'accorde mieux avec la clé de « trophée » qu'avec
               celle de « valise », et aucune règle de grammaire n'a été écrite pour cela. Plusieurs têtes
@@ -1076,12 +1089,12 @@ blocs:
               GPT-2. GQA, de Joshua Ainslie et cinq coauteurs, déposé le 22 mai 2023 et accepté à EMNLP 2023, place
               un nombre intermédiaire de têtes de clés et de valeurs entre une seule et autant que de
               requêtes, et obtient une qualité proche de l'attention multi-tête à une vitesse comparable à
-              celle de l'attention à requête unique. Mixtral of Experts, publié le 8 janvier 2024 par l'équipe de
+              celle de l'attention multi-requête. Mixtral of Experts, publié le 8 janvier 2024 par l'équipe de
               Mistral, applique le mélange d'experts : huit experts par couche, deux activés par jeton,
               quarante-sept milliards de paramètres au total mais treize milliards actifs à l'inférence,
               sous licence Apache 2.0. Aucun de ces articles ne vous dira ce qu'il y a dans un modèle
               propriétaire, et personne d'extérieur ne le sait : ce que vous pouvez affirmer en réunion, ce
-              sont ces travaux là, et ce que les modèles ouverts déclarent dans leurs propres fiches.
+              sont ces travaux-là, et ce que les modèles ouverts déclarent dans leurs propres fiches.
 
               Pour votre agent, cette plomberie a trois conséquences très concrètes. Le cache des clés et
               des valeurs occupe de la mémoire proportionnelle à la longueur du contexte, ce qui explique
@@ -1094,10 +1107,21 @@ blocs:
                 legende: "Du texte au vocabulaire, le même bloc empilé, et ce que l'attention résout"
               - nom: attention-qkv.svg
                 legende: "Requête, clé, valeur, le masque causal, et les pièces remplacées depuis 2017"
+              - nom: source-masque-causal.png
+                legende: >-
+                  Le masque causal, en détail : requête, clé, valeur,
+                  alignements et contexte, avec en pointillé le jeton que le modèle n'a pas le droit de
+                  regarder. Decoder self-attention with causal masking, detailed diagram, dvgodoy, CC BY 4.0
               - nom: source-transformeur-complet.png
                 legende: "La même architecture, telle qu'elle est publiée et telle que vous la retrouverez dans la littérature : encodeur à gauche, décodeur à droite, et les blocs empilés de part et d'autre. Transformer, full architecture, dvgodoy, CC BY 4.0"
               - nom: source-attention-multi-tetes.png
                 legende: "L'attention à plusieurs têtes en blocs : plusieurs regards sur la même phrase, concaténés puis projetés en un seul vecteur de contexte. Requête, clé et valeur entrent en bas, et chaque tête les projette à sa façon avant que l'attention ne soit calculée. Multiheaded attention, block diagram, dvgodoy, CC BY 4.0"
+              - nom: source-gqa-tetes.png
+                legende: >-
+                  Multi-tête, requête groupée, multi-requête : ce qui change
+                  est le nombre de têtes de clés et de valeurs, donc la place que le cache occupe en
+                  mémoire. GQA: Training Generalized Multi-Query Transformer Models from Multi-Head
+                  Checkpoints, figure 2, Ainslie et al., CC BY 4.0
           - titre: L'échantillonnage, ou comment on règle le hasard
             texte: >-
               La dernière couche donne des scores ; elle ne choisit pas. Le choix revient à
@@ -1110,7 +1134,7 @@ blocs:
               Pour un agent, le réglage par défaut est une température basse, souvent zéro ou proche de
               zéro. Vous ne cherchez pas la créativité quand il s'agit de choisir un outil et de produire
               des arguments valides. Réservez la chaleur au seul endroit où elle a un sens, la rédaction
-              du texte destiné à un humain, et faites le dans un appel séparé.
+              du texte destiné à un humain, et faites-le dans un appel séparé.
 
               Attention à une idée fausse répandue : une température à zéro ne garantit pas un résultat
               identique à chaque exécution. Le calcul en virgule flottante sur des accélérateurs, le
@@ -1133,7 +1157,7 @@ blocs:
             texte: >-
               Le pré-entraînement apprend la langue et le monde sur un très grand corpus, en prédisant le
               jeton suivant. C'est l'étape qui coûte des millions et que vous ne referez pas. Elle explique
-              la culture générale du modèle, et sa date de coupure : au delà, il ne sait rien, sauf si vous
+              la culture générale du modèle, et sa date de coupure : au-delà, il ne sait rien, sauf si vous
               le lui dites dans le contexte ou s'il dispose d'un outil de recherche.
 
               L'ajustement aux instructions apprend ensuite au modèle à obéir plutôt qu'à continuer le
@@ -1159,7 +1183,7 @@ blocs:
           - titre: Ce qu'un modèle ne sait pas faire, et qui justifie les outils
             texte: >-
               La liste suivante n'est pas une critique, c'est le cahier des charges de vos outils. Un
-              modèle ne connaît ni la date ni l'heure. Il ne calcule pas de façon fiable au delà de
+              modèle ne connaît ni la date ni l'heure. Il ne calcule pas de façon fiable au-delà de
               l'arithmétique la plus simple. Il n'accède à aucune base de données et n'a aucun moyen de
               vérifier une affirmation. Il ne sait pas ce qu'il ignore, donc il comble les manques avec du
               plausible. Il n'a aucune mémoire entre deux appels. Il ne distingue pas spontanément une
@@ -1187,7 +1211,7 @@ blocs:
 
               Une hallucination est un énoncé faux produit avec la même assurance qu'un énoncé vrai,
               parce que rien dans le mécanisme ne distingue les deux. La date de connaissance est la fin
-              de l'entraînement : au delà, le modèle ignore tout, ou invente. Les biais reproduisent les
+              de l'entraînement : au-delà, le modèle ignore tout, ou invente. Les biais reproduisent les
               régularités des données d'entraînement, stéréotypes et angles morts culturels compris. Le
               calcul et la logique longue sont simulés, non exécutés, parce que le modèle produit du
               texte plausible et non le résultat d'une opération.
@@ -1239,7 +1263,7 @@ blocs:
               et souvent l'ajustement, sans publier les données d'entraînement ni toujours le code. C'est le
               compromis le plus fréquent aujourd'hui : vous exécutez chez vous, vous maîtrisez le trajet
               des données, vous figez une version, et vous assumez le matériel et l'exploitation. Lisez la
-              licence : certaines restreignent l'usage commercial ou imposent des conditions au delà d'un
+              licence : certaines restreignent l'usage commercial ou imposent des conditions au-delà d'un
               seuil d'utilisateurs.
 
               Un modèle pleinement ouvert publie en plus les données et le code d'entraînement. C'est le
@@ -1287,7 +1311,7 @@ blocs:
               par outil ; le prix par million de jetons, en distinguant entrée, sortie et cache, parce que
               c'est l'entrée qui domine dans un agent ; et la licence ou les conditions d'usage, qui disent
               où partent vos données et ce que vous avez le droit d'en faire. Pour un modèle ouvert, ajoutez
-              la taille en paramètres et la quantification disponible, c'est à dire ce qu'il faut de mémoire
+              la taille en paramètres et la quantification disponible, c'est-à-dire ce qu'il faut de mémoire
               pour l'exécuter.
 
               Faites l'exercice une fois, en vrai : ouvrez la fiche du modèle que vous comptez utiliser, et
@@ -1320,7 +1344,7 @@ blocs:
 
               Pour l'exécution locale, la mémoire disponible décide de tout. Un modèle de huit milliards de
               paramètres quantifié sur quatre bits tient dans environ cinq à six gigaoctets de mémoire
-              vive ou vidéo, et tourne sur un ordinateur portable récent. Un modèle de soixante dix
+              vive ou vidéo, et tourne sur un ordinateur portable récent. Un modèle de soixante-dix
               milliards demande une machine équipée, autour de quarante gigaoctets en quantification
               agressive. Entre les deux, les modèles de douze à quatorze milliards sont le point d'équilibre
               le plus fréquent pour un agent local. Un gestionnaire local comme Ollama ou llama.cpp suffit
@@ -1375,7 +1399,7 @@ blocs:
             texte: >-
               Les classements publics mesurent des tâches qui ne sont pas la vôtre, et les jeux de test
               finissent par fuiter dans les corpus d'entraînement, ce qui gonfle les scores sans améliorer
-              l'usage réel. Lisez les comme une indication de catégorie, jamais comme une décision.
+              l'usage réel. Lisez-les comme une indication de catégorie, jamais comme une décision.
 
               Votre jeu d'évaluation, lui, tient en vingt cas tirés de votre domaine, avec la réponse
               attendue écrite à la main. Pour notre fil rouge, cela donne des cas du type : cette facture
@@ -1394,16 +1418,20 @@ blocs:
 
               Le résultat tient en deux chiffres. L'horizon est passé de quelques secondes en 2019 à
               plusieurs heures pour les meilleurs modèles mesurés en 2026, avec une réserve que
-              l'organisation pose elle même : au delà de seize heures, son jeu de tâches ne mesure plus de
-              façon fiable. Et il double vite : environ tous les sept mois entre 2019 et 2024, puis environ
-              tous les cent trente jours depuis 2023 selon la mise à jour Time Horizon 1.1 du 29 janvier
-              2026. Un ordre de grandeur utile quand on vous demande à quoi
-              ressemblera votre agent dans un an.
+              l'organisation pose elle-même : au-delà de seize heures, son jeu de tâches ne mesure plus de
+              façon fiable. Et il double vite, à deux rythmes qu'il ne faut pas confondre : environ tous
+              les sept mois si l'on mesure sur toute la période 2019-2025, et environ tous les cent trente
+              jours si l'on ne regarde que la tendance depuis 2023, selon la mise à jour Time Horizon 1.1
+              du 29 janvier 2026. Le second chiffre n'a pas remplacé le premier : ils portent sur deux
+              fenêtres différentes, et une figure de METR peut donc afficher l'un quand ce texte cite
+              l'autre. Un ordre de grandeur utile quand on vous demande à quoi ressemblera votre agent
+              dans un an.
 
               Trois précautions de lecture, et elles comptent autant que le chiffre. Les tâches mesurées sont
               des tâches logicielles bien définies : la transposition à un métier de gestion n'est pas
               directe. Le seuil est une réussite sur deux, ce qui ne ressemble en rien à une exigence de
-              production ; au seuil de quatre réussites sur cinq, les durées se comptent plutôt en heures. Et
+              production ; au seuil de quatre réussites sur cinq, METR ne publie pas de valeur, mais indique un
+              horizon environ cinq fois plus court, ce qui ramène ces durées vers l'heure. Et
               une production sérieuse visera quatre-vingt-quinze pour cent ou plus, ce qui explique tout le
               reste de ce parcours : les bornes, les contrôles et la main humaine ne sont pas de la
               prudence, elles sont l'écart entre cette courbe et votre exigence.
@@ -1414,11 +1442,17 @@ blocs:
                   - [Que mesure-t-on, "La durée d'une tâche humaine qu'un agent réussit seul une fois sur deux", "Une tendance, pas une garantie"]
                   - [Où en est-on, "Quelques secondes en 2019, plusieurs heures en 2026", Les tâches longues deviennent abordables]
                   - [À quelle vitesse, "Doublement d'environ cent trente jours depuis 2023", Votre architecture doit survivre au changement de modèle]
-                  - [À quel seuil, "Une réussite sur deux, pas plus", "À 95 %, l'horizon s'effondre : d'où les garde-fous"]
+                  - [À quel seuil, "Une réussite sur deux, pas plus", "Viser 95 % en production réduit beaucoup l'horizon : d'où les garde-fous"]
                   - [Sur quelles tâches, Des tâches logicielles bien définies, Ne promettez pas la même courbe sur un métier]
             figures:
               - nom: horizon-metr.svg
                 legende: "L'horizon de tâche double tous les quatre mois environ, mais au seuil d'une réussite sur deux"
+              - nom: source-horizon-metr.png
+                legende: >-
+                  La mesure elle-même, de 2019 à 2025 : la figure affiche un
+                  doublement de 207 jours sur toute la période, quand le texte cite les cent trente jours de
+                  la tendance récente. Measuring AI Ability to Complete Long Software Tasks, figure 1, METR,
+                  CC BY 4.0
           - titre: Votre projet final cette semaine
             texte: >-
               Ajoutez à votre dépôt un fichier modele.md qui tranche trois points et qui sera relu en
@@ -1480,7 +1514,7 @@ blocs:
               chacun reçoit et ce qu'il rend, vous avez la séance.
 
               Pour l'architecture, une phrase suffit : requête, clé, valeur. Ce que je cherche, ce que tu
-              proposes, ce que je récupère. Dites la à voix haute devant l'exemple du trophée et de la
+              proposes, ce que je récupère. Dites-la à voix haute devant l'exemple du trophée et de la
               valise, et le mécanisme restera.
 
               Avant d'écrire la moindre ligne d'agent, prenez l'habitude de poser la question du chemin :
@@ -1524,25 +1558,27 @@ blocs:
                   - ["Hoffmann et al., Training Compute-Optimal Large Language Models", 29 mars 2022, "https://arxiv.org/abs/2203.15556"]
                   - ["Dao et al., FlashAttention", 27 mai 2022, "https://arxiv.org/abs/2205.14135"]
                   - ["Ainslie et al., GQA (EMNLP 2023)", 22 mai 2023, "https://arxiv.org/abs/2305.13245"]
-                  - ["Liu et al., Lost in the Middle (TACL)", 6 juillet 2023, "https://arxiv.org/abs/2307.03172"]
+                  - ["Liu et al., Lost in the Middle (TACL)", 6 juillet 2023, "https://aclanthology.org/2024.tacl-1.9/"]
                   - ["Jiang et al., Mixtral of Experts", 8 janvier 2024, "https://arxiv.org/abs/2401.04088"]
                   - ["Anthropic, Building effective agents", 19 décembre 2024, "https://www.anthropic.com/engineering/building-effective-agents"]
                   - ["Anthropic, documentation du cache de prompt", consultée le 25 novembre 2026, "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]
                   - ["OpenAI, guide du cache de prompt", consultée le 25 novembre 2026, "https://developers.openai.com/api/docs/guides/prompt-caching"]
+                  - ["METR, Measuring AI Ability to Complete Long Software Tasks", 19 mars 2025, "https://arxiv.org/abs/2503.14499"]
+                  - ["METR, mise à jour Time Horizon 1.1", 29 janvier 2026, "https://metr.org/blog/2026-01-29-time-horizon-1-1/"]
         travaux_pratiques: >-
           Travail guidé, environ 3 h. Commencez par compter les jetons : reprenez le script de la
-          section « Mesurez vos jetons vous même », installez tiktoken, et mesurez trois textes de votre
+          section « Mesurez vos jetons vous-même », installez tiktoken, et mesurez trois textes de votre
           projet, une consigne, une ligne de facture et une trace. Comparez la même phrase en français et
           en anglais, notez l'écart, et regardez le découpage d'un identifiant : c'est là que se voient
           les erreurs de recopie. Terminez par le calcul du coût d'une boucle de six tours, consigne
-          comprise, et comparez le au chiffre de la séance.
+          comprise, et comparez-le au chiffre de la séance.
 
-          Installez ensuite un modèle local instruit et faites lui produire trois réponses à la même
+          Installez ensuite un modèle local instruit et faites-lui produire trois réponses à la même
           question, à température zéro puis à température élevée. Observez la variation, et expliquez en
           deux lignes pourquoi la température zéro ne garantit pas l'identité des réponses.
 
           Constituez votre jeu d'évaluation de vingt cas issus du fil rouge, avec la réponse attendue pour
-          chacun, puis faites le passer à deux modèles, l'un distant, l'autre local. Relevez pour chacun la
+          chacun, puis faites-le passer à deux modèles, l'un distant, l'autre local. Relevez pour chacun la
           part de réponses correctes, le nombre d'appels et le temps total.
 
           Terminez par le fichier modele.md et l'estimation de coût.
@@ -1564,12 +1600,12 @@ blocs:
           grandeur de taille, la mémoire nécessaire, et ce que vous acceptez de perdre par rapport à un
           modèle propriétaire.
         quiz:
-          - question: "Qu'est ce qu'un modèle de langage produit à chaque étape de calcul ?"
+          - question: "Qu'est-ce qu'un modèle de langage produit à chaque étape de calcul ?"
             options: ["Une phrase complète", "Une distribution de probabilité sur le jeton suivant", "Une requête vers une base de connaissances", "Un plan d'actions"]
             bonnes: [2]
             explication: "Tout le reste, y compris le dialogue et l'appel d'outil, est cette opération répétée jeton après jeton."
-          - question: "Pourquoi un modèle se trompe il souvent en comptant les lettres d'un mot ?"
-            options: ["Sa température est trop haute", "Il voit des jetons, c'est à dire des fragments, et non des lettres", "Sa fenêtre de contexte est pleine", "Il a été aligné pour refuser ce type de question"]
+          - question: "Pourquoi un modèle se trompe-t-il souvent en comptant les lettres d'un mot ?"
+            options: ["Sa température est trop haute", "Il voit des jetons, c'est-à-dire des fragments, et non des lettres", "Sa fenêtre de contexte est pleine", "Il a été aligné pour refuser ce type de question"]
             bonnes: [2]
             explication: "Le découpage en jetons masque les caractères ; aucun prompt ne corrige cela, seul un outil de calcul le fait."
           - question: "Quelle température convient à la partie décision d'un agent ?"
@@ -1584,7 +1620,7 @@ blocs:
             options: ["Son rang dans un classement public", "Le nombre de ses paramètres", "Sa réussite sur votre propre jeu de cas, avec le coût et le nombre d'étapes", "La taille maximale de sa fenêtre de contexte"]
             bonnes: [3]
             explication: "Les classements mesurent d'autres tâches et finissent par fuiter dans les corpus ; vingt cas de votre domaine tranchent mieux."
-          - question: "Votre direction exige qu'aucune donnée de facturation ne quitte l'entreprise, avec un budget matériel modeste. Qu'acceptez vous de perdre en choisissant un modèle ouvert exécuté sur place ?"
+          - question: "Votre direction exige qu'aucune donnée de facturation ne quitte l'entreprise, avec un budget matériel modeste. Qu'acceptez-vous de perdre en choisissant un modèle ouvert exécuté sur place ?"
             options: ["Du suivi d'instructions et de la tenue sur les tâches longues, que l'on compense par des consignes plus courtes et plus de contrôle humain", "La possibilité d'appeler des outils, qu'un modèle ouvert ne sait pas faire", "Le contrôle sur les données, qui passe à l'hébergeur du modèle", "Rien : un modèle ouvert de taille modeste égale un modèle propriétaire"]
             bonnes: [1]
             explication: "Un modèle ouvert de taille modeste appelle des outils et garde les données sur place. Ce qu'il perd se mesure : le suivi d'instructions et la tenue sur les tâches longues. Cela se compense par des consignes plus courtes et un contrôle humain plus présent."
