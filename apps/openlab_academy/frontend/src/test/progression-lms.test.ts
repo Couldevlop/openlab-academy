@@ -4,16 +4,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Script injecté dans l'interface LMS (servi tel quel par Frappe) : exécuté ici sur une fenêtre simulée.
 //
-// Ce qu'il répare : le serveur refuse de terminer une séance tant que l'avis n'est pas déposé, et
-// rien, dans l'interface du LMS, ne propose de le déposer. Sans ce script, l'apprenant est devant une
+// Ce qu'il répare : le serveur refuse d'ouvrir une séance tant que la précédente n'est pas notée, et
+// rien, dans l'interface du LMS, ne propose de la noter. Sans ce script, l'apprenant est devant une
 // porte fermée dont personne ne lui donne la clé.
-const SOURCE = readFileSync(
-  resolve(__dirname, '../../../openlab_academy/public/js/progression.js'),
-  'utf-8',
-)
-const PROGRESSION = '/api/method/lms.lms.doctype.course_lesson.course_lesson.save_progress'
+const SOURCE = readFileSync(resolve(__dirname, '../../../openlab_academy/public/js/progression.js'), 'utf-8')
+const OUVERTURE = '/api/method/lms.lms.utils.get_lesson'
 const NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
-const LECON = 'lecon-01-02'
+const PRECEDENTE = 'lecon-01-01'
 
 interface Fenetre {
   fetch: ReturnType<typeof vi.fn>
@@ -30,7 +27,8 @@ function json(corps: unknown, statut = 417): Response {
   })
 }
 
-const REFUS = { exc_type: 'SeanceInachevee', manques: ['avis'], lecon: LECON }
+// Le refus nomme la séance à noter — la précédente — et non celle qu'on demande à ouvrir.
+const REFUS = { exc_type: 'SeanceInachevee', manques: ['avis'], lecon: PRECEDENTE, titre: '01 · Histoire' }
 
 /** Une fenêtre dont les appels rendent `reponses` dans l'ordre, le dernier valant pour la suite. */
 function fenetre(...reponses: Response[]): Fenetre {
@@ -52,8 +50,8 @@ function charger(w: Fenetre): void {
   new Function('window', SOURCE)(w)
 }
 
-function terminer(w: Fenetre): Promise<Response> {
-  return w.fetch(PROGRESSION, { method: 'POST', body: JSON.stringify({ lesson: LECON }) })
+function ouvrir(w: Fenetre): Promise<Response> {
+  return w.fetch(OUVERTURE, { method: 'POST', body: JSON.stringify({ course: 'c', chapter: 1, lesson: 2 }) })
 }
 
 function popup(): HTMLElement | null {
@@ -68,7 +66,7 @@ async function souffler(): Promise<void> {
   await new Promise((fin) => setTimeout(fin, 0))
 }
 
-describe('avis de séance dans l’interface LMS', () => {
+describe('avis de la séance précédente, dans l’interface LMS', () => {
   beforeEach(() => {
     globalThis.document.body.innerHTML = ''
   })
@@ -76,7 +74,7 @@ describe('avis de séance dans l’interface LMS', () => {
   it('ouvre le choix des étoiles quand seul l’avis manque', async () => {
     const w = fenetre(json(REFUS))
     charger(w)
-    terminer(w)
+    ouvrir(w)
     await souffler()
     expect(popup()).not.toBeNull()
     for (let n = 1; n <= 5; n += 1) expect(etoile(n)).not.toBeNull()
@@ -85,14 +83,14 @@ describe('avis de séance dans l’interface LMS', () => {
   it('dépose la note choisie, puis rejoue la demande et rend sa réponse à l’appelant', async () => {
     const w = fenetre(json(REFUS), json({ message: { progression: 'Complete' } }, 200))
     charger(w)
-    const attendue = terminer(w)
+    const attendue = ouvrir(w)
     await souffler()
     etoile(4)?.click()
     await souffler()
     const depot = w.espion.mock.calls.find((appel) => String(appel[0]).indexOf(NOTER) !== -1)
     expect(depot).toBeDefined()
     expect(JSON.parse(String((depot?.[1] as RequestInit).body))).toEqual({
-      lecon: LECON,
+      lecon: PRECEDENTE,
       etoiles: 4,
     })
     expect((await attendue).status).toBe(200)
@@ -102,7 +100,7 @@ describe('avis de séance dans l’interface LMS', () => {
   it('ne note rien et rend le refus tel quel si l’apprenant referme', async () => {
     const w = fenetre(json(REFUS))
     charger(w)
-    const attendue = terminer(w)
+    const attendue = ouvrir(w)
     await souffler()
     globalThis.document.querySelector<HTMLElement>('.ol-avis [data-fermer]')?.click()
     const reponse = await attendue
@@ -115,7 +113,7 @@ describe('avis de séance dans l’interface LMS', () => {
     // La note n'est jamais ce qui débloque : un quiz non réussi reste un quiz à refaire.
     const w = fenetre(json({ ...REFUS, manques: ['quiz', 'avis'] }))
     charger(w)
-    const reponse = await terminer(w)
+    const reponse = await ouvrir(w)
     await souffler()
     expect(popup()).toBeNull()
     expect(reponse.status).toBe(417)
@@ -124,7 +122,7 @@ describe('avis de séance dans l’interface LMS', () => {
   it('laisse passer une réponse réussie sans rien faire', async () => {
     const w = fenetre(json({ message: 'ok' }, 200))
     charger(w)
-    const reponse = await terminer(w)
+    const reponse = await ouvrir(w)
     await souffler()
     expect(popup()).toBeNull()
     expect(reponse.status).toBe(200)
@@ -133,7 +131,7 @@ describe('avis de séance dans l’interface LMS', () => {
   it('ne touche pas aux autres erreurs du LMS', async () => {
     const w = fenetre(json({ exc_type: 'ValidationError' }))
     charger(w)
-    const reponse = await terminer(w)
+    const reponse = await ouvrir(w)
     await souffler()
     expect(popup()).toBeNull()
     expect(reponse.status).toBe(417)
@@ -153,7 +151,7 @@ describe('avis de séance dans l’interface LMS', () => {
     // Sans nom de leçon, noter reviendrait à deviner.
     const w = fenetre(json({ exc_type: 'SeanceInachevee', manques: ['avis'] }))
     charger(w)
-    const reponse = await terminer(w)
+    const reponse = await ouvrir(w)
     await souffler()
     expect(popup()).toBeNull()
     expect(reponse.status).toBe(417)

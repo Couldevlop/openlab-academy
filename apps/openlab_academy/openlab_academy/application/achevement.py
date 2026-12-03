@@ -10,11 +10,35 @@ de lui-même. Un verrou de plus, posé à côté du sien, aurait eu deux vérit�
 
 Aucun appel à Frappe ici : le dépôt est un port.
 """
+from collections.abc import Container, Sequence
 from typing import Protocol
 
 from openlab_academy.domain.parcours import Evaluations
 from openlab_academy.domain.progression import (AVIS, EtatSeance, manques, manques_de_travail,
                                                 verifier_seance_suivante, verifier_travail)
+
+
+def seance_a_noter(ordre: Sequence[str], achevees: Container[str], demandee: str) -> str | None:
+    """La séance dont l'avis conditionne l'ouverture de `demandee`, ou None s'il n'y en a pas.
+
+    C'est celle qui précède immédiatement, et seulement si elle est achevée. Deux abstentions, et
+    chacune a sa raison :
+
+    - la toute première séance n'a personne avant elle, et on ne note pas une leçon qu'on n'a pas vue ;
+    - une précédente inachevée est déjà tenue fermée par le verrou natif. Refuser une seconde fois,
+      pour un autre motif, donnerait à l'apprenant deux messages qui se contredisent.
+
+    Fonction pure : l'ordre et la liste des séances achevées viennent du LMS, qui en est la seule
+    source, mais la décision se raisonne et s'éprouve sans lui.
+    """
+    try:
+        rang = list(ordre).index(demandee)
+    except ValueError:
+        return None
+    if rang == 0:
+        return None
+    precedente = ordre[rang - 1]
+    return precedente if precedente in achevees else None
 
 
 class DepotProgression(Protocol):

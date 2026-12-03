@@ -16,7 +16,8 @@ Rien ici ne touche Frappe : le dépôt est un double.
 """
 import unittest
 
-from openlab_academy.application.achevement import AutoriserAchevement, DepotProgression
+from openlab_academy.application.achevement import (AutoriserAchevement, DepotProgression,
+                                                   seance_a_noter)
 from openlab_academy.domain.parcours import Evaluations
 from openlab_academy.domain.progression import AVIS, LIVRABLE, QUIZ, SeanceVerrouillee
 
@@ -115,3 +116,34 @@ class TestCeQuiManque(unittest.TestCase):
     def test_rien_ne_manque_quand_tout_est_fait(self):
         etat = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).manques("a", "l")
         self.assertEqual(etat, ())
+
+
+class TestLaSeanceDontOnDemandeLAvis(unittest.TestCase):
+    """Ouvrir une séance demande l'avis de celle qui la précède — si elle est achevée.
+
+    Pas de celle qu'on ouvre : on ne note pas une leçon qu'on n'a pas vue. Et pas non plus d'une
+    précédente inachevée : le verrou natif la tient déjà fermée, et deux refus pour un même fait
+    donneraient deux messages contradictoires.
+    """
+
+    ORDRE = ("l1", "l2", "l3")
+
+    def test_la_precedente_achevee_est_celle_a_noter(self):
+        self.assertEqual(seance_a_noter(self.ORDRE, {"l1"}, "l2"), "l1")
+
+    def test_la_premiere_seance_n_en_a_aucune_avant_elle(self):
+        self.assertIsNone(seance_a_noter(self.ORDRE, set(), "l1"))
+
+    def test_une_precedente_inachevee_ne_se_note_pas(self):
+        """Le verrou natif ferme déjà la suite : on ne redouble pas son refus."""
+        self.assertIsNone(seance_a_noter(self.ORDRE, set(), "l2"))
+
+    def test_une_seance_hors_du_parcours_ne_demande_rien(self):
+        self.assertIsNone(seance_a_noter(self.ORDRE, {"l1"}, "ailleurs"))
+
+    def test_un_parcours_sans_ordre_ne_demande_rien(self):
+        """Plan vide : le verrou ne s'applique pas à cet apprenant, ou le parcours n'a pas de leçon."""
+        self.assertIsNone(seance_a_noter((), set(), "l2"))
+
+    def test_c_est_bien_la_voisine_immediate_et_pas_la_premiere(self):
+        self.assertEqual(seance_a_noter(self.ORDRE, {"l1", "l2"}, "l3"), "l2")

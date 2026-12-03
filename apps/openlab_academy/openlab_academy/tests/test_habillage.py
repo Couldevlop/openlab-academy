@@ -6,7 +6,8 @@ from werkzeug.wrappers import Request, Response
 
 from openlab_academy import hooks
 from openlab_academy.entrypoints import http
-from openlab_academy.infrastructure.habillage import FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT, injecter
+from openlab_academy.infrastructure.habillage import (FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT,
+                                                      SCRIPT_PROGRESSION, injecter)
 
 PAGE = "<html><head><title>x</title></head><body></body></html>"
 CSS = pathlib.Path(__file__).parents[1] / "public" / "css" / "openlab.css"
@@ -30,6 +31,11 @@ class TestInjection(unittest.TestCase):
         self.assertEqual(SCRIPT, f'<script src="{SCRIPT_PAIEMENT}" defer></script>')
         self.assertEqual(html.count(SCRIPT_PAIEMENT), 1)
         self.assertIn(f"{SCRIPT}</head>", html)
+
+    def test_script_de_progression_injecte_une_seule_fois(self):
+        """Sans lui, le refus d'ouvrir la séance suivante reste un refus : rien n'offre de noter."""
+        html = injecter(injecter("<head></head>"))
+        self.assertEqual(html.count(SCRIPT_PROGRESSION), 1)
 
     def test_script_ajoute_si_la_feuille_est_deja_la(self):
         html = injecter(PAGE.replace("</head>", f"{LIEN}</head>"))

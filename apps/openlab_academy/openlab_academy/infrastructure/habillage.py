@@ -11,6 +11,9 @@ LIEN = f'<link rel="stylesheet" href="{FEUILLE}">'
 SCRIPT_PAIEMENT = "/assets/openlab_academy/js/paiement.js"
 SCRIPT = f'<script src="{SCRIPT_PAIEMENT}" defer></script>'
 SCRIPT_CATALOGUE = "/assets/openlab_academy/js/catalogue_unique.js"
+# Avis de séance : ouvre le choix des étoiles sur le refus d'ouvrir la séance suivante.
+SCRIPT_PROGRESSION = "/assets/openlab_academy/js/progression.js"
+AVIS = f'<script src="{SCRIPT_PROGRESSION}" defer></script>'
 
 
 def _script_catalogue(catalogue: str) -> str:
@@ -25,15 +28,19 @@ def _script_catalogue(catalogue: str) -> str:
 
 def injecter(html: str, catalogue: str | None = None) -> str:
     """Ajoute en fin de <head>, chacun une seule fois : la feuille OpenLab (après les styles LMS, pour qu'elle
-    prévale), le script qui renvoie un parcours bloqué vers sa page de paiement, et — seulement si une
+    prévale), le script qui renvoie un parcours bloqué vers sa page de paiement, celui qui demande
+    l'avis de la séance précédente, et — seulement si une
     destination est donnée — celui qui renvoie la liste des cours au catalogue de l'académie.
+
+    Posé sans condition, comme le script de paiement : le serveur refuse de toute façon, et sans ce
+    script le refus d'ouvrir la séance suivante n'offre à l'apprenant aucun moyen de le lever.
 
     `catalogue` vide ou None : rien n'est posé. C'est ainsi que la case « Catalogue unique » décochée se
     traduit dans le navigateur, sans qu'aucun script n'ait à connaître le réglage.
     """
     if "</head>" not in html:
         return html
-    blocs = [(LIEN, FEUILLE), (SCRIPT, SCRIPT_PAIEMENT)]
+    blocs = [(LIEN, FEUILLE), (SCRIPT, SCRIPT_PAIEMENT), (AVIS, SCRIPT_PROGRESSION)]
     if catalogue:
         blocs.append((_script_catalogue(catalogue), SCRIPT_CATALOGUE))
     ajouts = "".join(bloc for bloc, cle in blocs if cle not in html)

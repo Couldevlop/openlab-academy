@@ -15,8 +15,8 @@ from lms.lms.permissions import can_access_lesson
 
 from openlab_academy.application.acces_exercices import EnregistrerOuverture, VerifierAccesExercices
 from openlab_academy.application.acces_parcours import cours_bloques, parcours_bloque, redirection_paiement
-from openlab_academy.application.achevement import AutoriserAchevement
-from openlab_academy.domain.progression import SeanceVerrouillee
+from openlab_academy.application.achevement import AutoriserAchevement, seance_a_noter
+from openlab_academy.domain.progression import AVIS, SeanceVerrouillee
 from openlab_academy.infrastructure import reglages_source_frappe
 from openlab_academy.infrastructure.progression_frappe import DepotProgressionFrappe
 from openlab_academy.application.visibilite import Refus, Visibilite, redirection
@@ -328,6 +328,7 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
     """Surcharge de lms.lms.utils.get_lesson : refus d'un parcours bloqué avant toute lecture, puis même réponse
     et première ouverture enregistrée."""
     _refuser(course)
+    _exiger_avis_de_la_precedente(course, contenus.lecon_numerotee(course, chapter, lesson))
     details = lms_utils.get_lesson(course, chapter, lesson)
     utilisateur = frappe.session.user
     if utilisateur != "Guest" and isinstance(details, dict) and details.get("name"):
@@ -337,6 +338,43 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
         if bloc:  # vidéo en tête du contenu servi, sans écrire en base
             details["content"] = editorjs.avec_video_en_tete(details.get("content"), bloc)
     return details
+
+
+def _exiger_avis_de_la_precedente(cours: str, lecon: str | None) -> None:
+    """Ouvrir une séance demande l'avis de celle qui la précède, quand celle-ci est achevée.
+
+    C'est **ici** que « obliger à laisser un avis » se tient, et nulle part ailleurs. Terminer une
+    séance ne le demande pas : l'apprenant la finit et l'envoie comme n'importe quelle autre. La
+    question se pose au passage à la suivante, qui est aussi le seul moment où elle a du sens — on
+    note une leçon qu'on vient de faire, pas une qu'on n'a pas encore ouverte.
+
+    Le navigateur reçoit `manques`, `lecon` et `titre`, et en fait le choix des cinq étoiles ; la
+    demande refusée est rejouée dès la note déposée. Sans ce script, le refus reste un refus : la
+    règle est tenue par le serveur, pas par l'écran.
+
+    L'ordre, les séances achevées et les exemptions (auteur, modérateur, non-inscrit) viennent du
+    LMS, qui en est la seule source.
+    """
+    from lms.lms.permissions import enforces_lesson_completion
+    from lms.lms.utils import get_completed_lessons, get_ordered_lesson_rows
+
+    if not isinstance(cours, str) or not isinstance(lecon, str) or not lecon:
+        return
+    if not enforces_lesson_completion(cours):
+        return
+    lignes = get_ordered_lesson_rows(cours)
+    precedente = seance_a_noter([l.name for l in lignes], get_completed_lessons(cours, lignes), lecon)
+    if not precedente:
+        return
+    apprenant = frappe.session.user
+    autorisation = AutoriserAchevement(DepotProgressionFrappe(), reglages_source_frappe.charger().score_min)
+    if not autorisation.avis_manquant(apprenant, precedente):
+        return
+    # Même mécanique que `redirection` : la charge est posée sur la réponse avant de lever.
+    frappe.local.response["manques"] = [AVIS]
+    frappe.local.response["lecon"] = precedente
+    frappe.local.response["titre"] = frappe.db.get_value("Course Lesson", precedente, "title") or ""
+    raise SeanceInachevee(_("Donnez votre avis sur la leçon précédente pour continuer."), (AVIS,))
 
 
 @frappe.whitelist(allow_guest=True)

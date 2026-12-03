@@ -1,13 +1,16 @@
 /* Avis de séance, côté navigateur.
 
-   Le serveur refuse de terminer une séance tant que son avis n'est pas déposé, et l'interface du LMS,
-   qui ne connaît pas cette règle, n'offre nulle part de le déposer. Sans ce script l'apprenant est
-   devant une porte fermée dont personne ne lui donne la clé : il clique « terminé », reçoit un refus,
-   et rien de ce qu'il peut faire à l'écran ne le lève.
+   Le serveur refuse d'ouvrir une séance tant que celle qui la précède n'est pas notée, et l'interface
+   du LMS, qui ne connaît pas cette règle, n'offre nulle part de la noter. Sans ce script l'apprenant
+   est devant une porte fermée dont personne ne lui donne la clé.
 
-   On guette donc le refus lui-même, et non un bouton. Le bouton de fin de séance change de forme et de
-   libellé selon la leçon, la langue et la version du LMS ; le refus, lui, porte un nom que nous avons
-   choisi — « SeanceInachevee » — et la liste de ce qui manque. C'est la couture de `paiement.js`.
+   La séance, elle, se termine et s'envoie normalement : l'avis ne la ferme pas. Il se demande au
+   passage à la suivante, qui est aussi le seul moment où il a du sens — on note une leçon qu'on vient
+   de faire, pas une qu'on n'a pas encore ouverte.
+
+   On guette le refus lui-même, et non un bouton : le bouton change de forme et de libellé selon la
+   leçon, la langue et la version du LMS ; le refus, lui, porte un nom que nous avons choisi —
+   « SeanceInachevee » — avec la liste de ce qui manque et la séance à noter. Couture de `paiement.js`.
 
    La demande refusée est rejouée après le dépôt, et c'est sa réponse qui est rendue à l'appelant : pour
    le LMS, l'enregistrement a réussi, et il enchaîne de lui-même. L'attente dure le temps que l'apprenant
@@ -26,6 +29,9 @@
   var AVIS = 'avis'
   var NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
   var ETOILES = 5
+  // Le LMS lance plusieurs demandes pour une même page : sans ce garde-fou, deux refus ouvriraient
+  // deux popups l'un sur l'autre, et la seconde note écraserait la première.
+  var ouvert = false
   var STYLE = [
     '.ol-avis{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;',
     'justify-content:center;background:rgba(15,23,42,.6)}',
@@ -57,7 +63,9 @@
 
   /** Ouvre le choix des étoiles. Rend la note choisie, ou 0 si l'apprenant referme. */
   function demander(titre) {
+    if (ouvert) return Promise.resolve(0)
     return new Promise(function (choisi) {
+      ouvert = true
       feuille()
       var fond = d.createElement('div')
       fond.className = 'ol-avis'
@@ -78,6 +86,7 @@
       rangee.className = 'ol-avis-etoiles'
 
       function fermer(note) {
+        ouvert = false
         if (fond.parentNode) fond.parentNode.removeChild(fond)
         d.removeEventListener('keydown', touche)
         choisi(note)
