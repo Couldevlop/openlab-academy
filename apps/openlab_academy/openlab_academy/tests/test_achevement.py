@@ -1,0 +1,98 @@
+"""Cas d'usage : une séance ne se déclare achevée que si tout ce qu'elle porte est fait.
+
+Le LMS sait déjà enchaîner les leçons dans l'ordre : son réglage `enforce_lesson_completion`
+verrouille la suivante tant que la précédente n'est pas « Complete », et il le tient côté serveur.
+Ce qu'il ne sait pas, c'est **exiger** : il écrit « Complete » dès que l'apprenant clique sur
+« terminé », quel que soit son quiz et son livrable.
+
+C'est ce clic qu'on intercepte. Si le quiz n'est pas réussi au score exigé, si le livrable n'est pas
+déposé, ou si l'avis n'est pas donné, la progression ne s'écrit pas — et le verrou natif, qui ne lit
+que cette progression, garde la leçon suivante fermée sans qu'on ait à la fermer nous-mêmes.
+
+Rien ici ne touche Frappe : le dépôt est un double.
+"""
+import unittest
+
+from openlab_academy.application.achevement import AutoriserAchevement, DepotProgression
+from openlab_academy.domain.parcours import Evaluations
+from openlab_academy.domain.progression import AVIS, LIVRABLE, QUIZ, SeanceVerrouillee
+
+
+class DepotDouble(DepotProgression):
+    def __init__(self, evaluations=Evaluations.COMPLETES, quiz=None, livrable=False, avis=False):
+        self._evaluations, self._quiz, self._livrable, self._avis = evaluations, quiz, livrable, avis
+
+    def evaluations_de(self, lecon):
+        return self._evaluations
+
+    def meilleur_score(self, apprenant, lecon):
+        return self._quiz
+
+    def livrable_depose(self, apprenant, lecon):
+        return self._livrable
+
+    def avis_depose(self, apprenant, lecon):
+        return self._avis
+
+
+class TestLeClicSurTermine(unittest.TestCase):
+    def test_tout_fait_passe(self):
+        AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).executer("a", "l")
+
+    def test_quiz_insuffisant_refuse(self):
+        depot = DepotDouble(quiz=80, livrable=True, avis=True)
+        with self.assertRaises(SeanceVerrouillee) as refus:
+            AutoriserAchevement(depot, score_min=100).executer("a", "l")
+        self.assertIn("quiz", str(refus.exception).lower())
+
+    def test_quiz_jamais_tente_refuse(self):
+        depot = DepotDouble(quiz=None, livrable=True, avis=True)
+        with self.assertRaises(SeanceVerrouillee):
+            AutoriserAchevement(depot, score_min=100).executer("a", "l")
+
+    def test_le_score_exige_vient_du_reglage(self):
+        """80 % passe si le réglage dit 80 : rien n'est écrit en dur."""
+        AutoriserAchevement(DepotDouble(quiz=80, livrable=True, avis=True), score_min=80).executer("a", "l")
+
+    def test_livrable_non_depose_refuse(self):
+        with self.assertRaises(SeanceVerrouillee) as refus:
+            AutoriserAchevement(DepotDouble(quiz=100, livrable=False, avis=True), score_min=100).executer("a", "l")
+        self.assertIn("livrable", str(refus.exception).lower())
+
+    def test_la_note_du_livrable_n_est_pas_demandee(self):
+        """Le dépôt suffit : le dépôt double n'expose même pas de note."""
+        AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).executer("a", "l")
+
+    def test_avis_manquant_refuse(self):
+        with self.assertRaises(SeanceVerrouillee) as refus:
+            AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100).executer("a", "l")
+        self.assertIn("avis", str(refus.exception).lower())
+
+    def test_seance_de_quiz_seul_n_attend_pas_de_livrable(self):
+        depot = DepotDouble(evaluations=Evaluations.QUIZ, quiz=100, livrable=False, avis=True)
+        AutoriserAchevement(depot, score_min=100).executer("a", "l")
+
+    def test_seance_sans_evaluation_n_attend_que_l_avis(self):
+        depot = DepotDouble(evaluations=Evaluations.AUCUNE, quiz=None, livrable=False, avis=True)
+        AutoriserAchevement(depot, score_min=100).executer("a", "l")
+
+    def test_seance_sans_evaluation_sans_avis_refuse(self):
+        depot = DepotDouble(evaluations=Evaluations.AUCUNE, avis=False)
+        with self.assertRaises(SeanceVerrouillee):
+            AutoriserAchevement(depot, score_min=100).executer("a", "l")
+
+
+class TestCeQuiManque(unittest.TestCase):
+    """Le détail sert au bouton et au popup : le navigateur doit savoir quoi allumer."""
+
+    def test_le_travail_restant_est_rendu_dans_l_ordre(self):
+        etat = AutoriserAchevement(DepotDouble(quiz=0, livrable=False, avis=False), score_min=100).manques("a", "l")
+        self.assertEqual(etat, (QUIZ, LIVRABLE, AVIS))
+
+    def test_travail_fini_ne_laisse_que_l_avis(self):
+        etat = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100).manques("a", "l")
+        self.assertEqual(etat, (AVIS,))
+
+    def test_rien_ne_manque_quand_tout_est_fait(self):
+        etat = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).manques("a", "l")
+        self.assertEqual(etat, ())

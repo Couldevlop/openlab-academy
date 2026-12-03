@@ -15,6 +15,10 @@ from lms.lms.permissions import can_access_lesson
 
 from openlab_academy.application.acces_exercices import EnregistrerOuverture, VerifierAccesExercices
 from openlab_academy.application.acces_parcours import cours_bloques, parcours_bloque, redirection_paiement
+from openlab_academy.application.achevement import AutoriserAchevement
+from openlab_academy.domain.progression import SeanceVerrouillee
+from openlab_academy.infrastructure import reglages_source_frappe
+from openlab_academy.infrastructure.progression_frappe import DepotProgressionFrappe
 from openlab_academy.application.visibilite import Refus, Visibilite, redirection
 from openlab_academy.domain.verrou import ExercicesVerrouilles
 from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
@@ -365,17 +369,61 @@ def check_answer(quiz: str, question: str, question_type: str, answers: str):
     return lms_quiz.check_answer(quiz, question, question_type, answers)
 
 
+class SeanceInachevee(frappe.ValidationError):
+    """Séance inachevée : le navigateur reçoit exc_type « SeanceInachevee » et `manques`, la liste
+    de ce qui reste à faire, pour allumer le bouton et le popup au bon moment."""
+
+    def __init__(self, message: str, restant: tuple):
+        self.manques = list(restant)
+        super().__init__(message)
+
+
+def _exiger_achevement(cours: str | None, lecon: str | None) -> None:
+    """Refuse d'écrire la progression d'une séance dont le travail n'est pas fait.
+
+    Le LMS verrouille déjà la leçon suivante tant que la précédente n'est pas « Complete », et il le
+    fait bien : côté serveur, en exemptant auteurs et modérateurs, en ignorant les non-inscrits, et
+    en couvrant l'adresse tapée à la main. Ce qu'il ne fait pas, c'est exiger quoi que ce soit avant
+    d'écrire « Complete » : un clic suffit.
+
+    On ne pose donc pas un second verrou à côté du sien. Deux verrous, ce sont deux vérités à tenir
+    d'accord, et un jour elles divergent. On resserre ce que « Complete » veut dire, et le verrou
+    natif devient exigeant sans qu'une ligne de son code change.
+
+    L'exemption est la sienne, `enforces_lesson_completion` : s'en écarter rendrait l'un sévère là
+    où l'autre est clément, et l'apprenant ne saurait plus lequel lui parle.
+    """
+    from lms.lms.permissions import enforces_lesson_completion
+
+    if not isinstance(cours, str) or not isinstance(lecon, str) or not lecon:
+        return
+    if not enforces_lesson_completion(cours):
+        return
+    autorisation = AutoriserAchevement(DepotProgressionFrappe(),
+                                       reglages_source_frappe.charger().score_min)
+    apprenant = frappe.session.user
+    try:
+        autorisation.executer(apprenant, lecon)
+    except SeanceVerrouillee as refus:
+        restant = autorisation.manques(apprenant, lecon)
+        frappe.local.response["manques"] = list(restant)
+        raise SeanceInachevee(str(refus), restant) from None
+
+
 @frappe.whitelist()
 def mark_lesson_progress(course: str, chapter_number: int, lesson_number: int):
-    """Surcharge : pas de progression enregistrée sur un parcours bloqué."""
+    """Surcharge : pas de progression sur un parcours bloqué, ni sur une séance inachevée."""
     _refuser(course)
+    _exiger_achevement(course, contenus.lecon_numerotee(course, chapter_number, lesson_number))
     return lms_api.mark_lesson_progress(course, chapter_number, lesson_number)
 
 
 @frappe.whitelist()
 def save_progress(lesson: str, course: str | None = None, scorm_details: dict = None):
     """Surcharge : idem pour l'enregistrement direct (SCORM) ; le parcours retenu est celui de la leçon."""
-    _refuser(contenus.cours_de_la_lecon(lesson))
+    cours = contenus.cours_de_la_lecon(lesson)
+    _refuser(cours)
+    _exiger_achevement(cours, lesson)
     return course_lesson.save_progress(lesson, course, scorm_details)
 
 

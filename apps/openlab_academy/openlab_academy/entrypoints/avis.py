@@ -1,0 +1,76 @@
+"""Point d'entrée : l'apprenant note la séance qu'il vient de finir, avant de passer à la suivante.
+
+Un avis par apprenant et par leçon, de une à cinq étoiles. Le popup qui l'appelle s'ouvre quand le
+travail est fait et que lui seul manque ; cette règle est rejouée ici, parce qu'un point d'entrée qui
+croit son navigateur n'est pas un point d'entrée.
+"""
+import frappe
+from frappe import _
+
+from openlab_academy.application.achevement import AutoriserAchevement
+from openlab_academy.domain.progression import AVIS, AvisInvalide, valider_etoiles
+from openlab_academy.entrypoints import lms
+from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
+from openlab_academy.infrastructure import reglages_source_frappe
+from openlab_academy.infrastructure.progression_frappe import DOCTYPE_AVIS, DepotProgressionFrappe
+
+
+@frappe.whitelist()
+def noter_lecon(lecon: str, etoiles) -> dict:
+    """Enregistre l'avis, ou dit pourquoi il est refusé.
+
+    L'apprenant vient de la session, jamais du corps de la requête : sans cela, n'importe quel
+    inscrit noterait à la place d'un autre, et le bouton de sa leçon s'allumerait tout seul.
+    """
+    apprenant = frappe.session.user
+    if apprenant == "Guest":
+        raise frappe.PermissionError(_("Connectez-vous pour laisser un avis."))
+    if not isinstance(lecon, str) or not frappe.db.exists("Course Lesson", lecon):
+        frappe.throw(_("Leçon inconnue."))
+
+    cours = contenus.cours_de_la_lecon(lecon)
+    # Les refus que l'apprenant subit déjà ailleurs valent ici : un parcours fermé, caché ou impayé
+    # ne reçoit pas davantage d'avis qu'il ne livre de leçons.
+    lms._refuser(cours)
+    if not frappe.db.exists("LMS Enrollment", {"course": cours, "member": apprenant}):
+        raise frappe.PermissionError(_("Inscrivez-vous au parcours pour laisser un avis."))
+
+    try:
+        note = valider_etoiles(etoiles)
+    except AvisInvalide as refus:
+        frappe.throw(str(refus))
+
+    # L'avis vient après le travail. Demandé avant, il recueille une humeur : l'apprenant note
+    # l'énervement d'un quiz raté, pas la séance.
+    restant = AutoriserAchevement(DepotProgressionFrappe(),
+                                  reglages_source_frappe.charger().score_min).manques(apprenant, lecon)
+    if [m for m in restant if m != AVIS]:
+        frappe.throw(_("Terminez d'abord le travail de cette leçon."))
+
+    if frappe.db.exists(DOCTYPE_AVIS, {"apprenant": apprenant, "lecon": lecon}):
+        return {"etoiles": frappe.db.get_value(DOCTYPE_AVIS,
+                                               {"apprenant": apprenant, "lecon": lecon}, "etoiles"),
+                "deja": True}
+    frappe.get_doc({"doctype": DOCTYPE_AVIS, "apprenant": apprenant, "lecon": lecon,
+                    "cours": cours, "etoiles": note,
+                    "donne_le": frappe.utils.now_datetime()}).insert(ignore_permissions=True)
+    return {"etoiles": note, "deja": False}
+
+
+@frappe.whitelist()
+def etat_de_la_lecon(lecon: str) -> dict:
+    """Ce qui reste à faire sur cette leçon : le navigateur en déduit le bouton et le popup.
+
+    Rendu par le serveur, et non calculé dans la page : le navigateur ne sait pas ce qu'une séance
+    exige, et le lui faire deviner reviendrait à le laisser décider.
+    """
+    apprenant = frappe.session.user
+    if apprenant == "Guest" or not isinstance(lecon, str) or not frappe.db.exists("Course Lesson", lecon):
+        return {"manques": [], "travail_acheve": False, "avis_requis": False}
+    cours = contenus.cours_de_la_lecon(lecon)
+    lms.refuser_visibilite(cours)
+    restant = AutoriserAchevement(DepotProgressionFrappe(),
+                                  reglages_source_frappe.charger().score_min).manques(apprenant, lecon)
+    return {"manques": list(restant),
+            "travail_acheve": not [m for m in restant if m != AVIS],
+            "avis_requis": AVIS in restant}

@@ -1,0 +1,77 @@
+{
+ "doctype": "DocType",
+ "name": "Avis Lecon OpenLab",
+ "module": "OpenLab Academy",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "field_order": [
+  "apprenant",
+  "lecon",
+  "cours",
+  "etoiles",
+  "donne_le"
+ ],
+ "fields": [
+  {
+   "fieldname": "apprenant",
+   "fieldtype": "Link",
+   "label": "Apprenant",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lecon",
+   "fieldtype": "Link",
+   "label": "Leçon",
+   "options": "Course Lesson",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cours",
+   "fieldtype": "Link",
+   "label": "Parcours",
+   "options": "LMS Course",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "etoiles",
+   "fieldtype": "Int",
+   "label": "Étoiles",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "De 1 à 5. Un entier, pas une fraction : le champ Rating du LMS stocke un nombre entre 0 et 1, ce qui se relit mal dans un export."
+  },
+  {
+   "fieldname": "donne_le",
+   "fieldtype": "Datetime",
+   "label": "Donné le",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-03 08:30:00",
+ "modified": "2026-12-03 08:30:00",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "in_create": 1
+}

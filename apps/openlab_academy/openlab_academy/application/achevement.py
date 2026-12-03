@@ -1,0 +1,60 @@
+"""Cas d'usage : autoriser, ou refuser, le clic qui déclare une séance achevée.
+
+Le LMS enchaîne déjà les leçons : son réglage `enforce_lesson_completion` ferme la suivante tant que
+la précédente n'est pas « Complete », et il le tient côté serveur, y compris quand l'adresse est
+tapée à la main. Il ne sait pas **exiger** : il écrit « Complete » au clic, quel que soit le travail.
+
+C'est donc le clic qu'on intercepte, et non le verrou qu'on réécrit. Si le travail n'est pas fait, la
+progression ne s'écrit pas ; le verrou natif, qui ne lit que cette progression, garde la suite fermée
+de lui-même. Un verrou de plus, posé à côté du sien, aurait eu deux vérités à tenir d'accord.
+
+Aucun appel à Frappe ici : le dépôt est un port.
+"""
+from typing import Protocol
+
+from openlab_academy.domain.parcours import Evaluations
+from openlab_academy.domain.progression import EtatSeance, manques, verifier_seance_suivante
+
+
+class DepotProgression(Protocol):
+    def evaluations_de(self, lecon: str) -> Evaluations:
+        """Ce que la séance publiée déclare évaluer, lu sur la leçon en base.
+
+        En base, et pas dans le YAML : une séance retouchée dans la console ne porte plus ce que le
+        fichier annonce, et c'est ce que l'apprenant a sous les yeux qui fait foi.
+        """
+
+    def meilleur_score(self, apprenant: str, lecon: str) -> int | None:
+        """Meilleur pourcentage obtenu au quiz de la séance ; None si jamais tenté."""
+
+    def livrable_depose(self, apprenant: str, lecon: str) -> bool:
+        """Un rendu existe. Sa note n'est pas regardée : elle vient d'un correcteur humain."""
+
+    def avis_depose(self, apprenant: str, lecon: str) -> bool:
+        """L'apprenant a noté cette séance."""
+
+
+class AutoriserAchevement:
+    def __init__(self, depot: DepotProgression, score_min: int):
+        self._depot = depot
+        self._score_min = score_min
+
+    def _etat(self, apprenant: str, lecon: str) -> EtatSeance:
+        score = self._depot.meilleur_score(apprenant, lecon)
+        return EtatSeance(
+            evaluations=self._depot.evaluations_de(lecon),
+            quiz_reussi=score is not None and score >= self._score_min,
+            livrable_depose=self._depot.livrable_depose(apprenant, lecon),
+            # Le clic *est* la lecture : une séance qui n'évalue rien se valide en étant lue, et c'est
+            # précisément ce que l'apprenant vient de déclarer en cliquant.
+            lue=True,
+            avis_depose=self._depot.avis_depose(apprenant, lecon),
+        )
+
+    def executer(self, apprenant: str, lecon: str) -> None:
+        """Laisse écrire la progression, ou refuse en nommant ce qui manque."""
+        verifier_seance_suivante(self._etat(apprenant, lecon))
+
+    def manques(self, apprenant: str, lecon: str) -> tuple[str, ...]:
+        """Ce qui reste à faire, pour le bouton et le popup."""
+        return manques(self._etat(apprenant, lecon))

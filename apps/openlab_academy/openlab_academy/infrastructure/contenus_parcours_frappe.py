@@ -7,6 +7,17 @@ def cours_de_la_lecon(lecon) -> str | None:
     return frappe.db.get_value("Course Lesson", lecon, "course") if isinstance(lecon, str) and lecon else None
 
 
+def lecon_numerotee(cours: str, chapitre: int, lecon: int) -> str | None:
+    """Le nom de la leçon derrière les numéros de l'adresse, ou None si le couple ne désigne rien.
+
+    Le LMS refait ce chemin dans `mark_lesson_progress` sans le rendre : on le refait ici pour
+    savoir de quelle séance on parle **avant** de le laisser écrire."""
+    chapitre_id = frappe.db.get_value("Chapter Reference", {"parent": cours, "idx": chapitre}, "chapter")
+    if not chapitre_id:
+        return None
+    return frappe.db.get_value("Lesson Reference", {"parent": chapitre_id, "idx": lecon}, "lesson")
+
+
 def cours_de_l_evaluation(doctype: str, nom: str) -> set[str]:
     """Parcours qui portent l'évaluation : son champ `course`, la leçon d'un quiz, les leçons qui la placent."""
     lecons = set(frappe.get_all("LMS Lesson Assessment", {"assessment_type": doctype, "assessment_name": nom},
