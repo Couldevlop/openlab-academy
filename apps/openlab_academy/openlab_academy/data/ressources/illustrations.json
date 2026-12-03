@@ -466,6 +466,103 @@
       "sujet": "L'architecture complète d'un transformeur, encodeur et décodeur",
       "credit": "Transformer, full architecture, dvgodoy, CC BY 4.0",
       "empreinte": "da89a132593c72f399151d4446a148c7e734a16076b5d3ec16335e61ed48c09c"
+    },
+    {
+      "nom": "source-masque-causal.png",
+      "auteur_court": "dvgodoy",
+      "origine": "commons",
+      "ref": "File:Decoder self-attention with causal masking, detailed diagram.png",
+      "auteur": "dvgodoy",
+      "oeuvre": "Decoder self-attention with causal masking, detailed diagram",
+      "licence": "CC BY 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Decoder_self-attention_with_causal_masking,_detailed_diagram.png",
+      "sujet": "Requete, cle, valeur, et le masque qui interdit de regarder le jeton suivant",
+      "empreinte": "c321e00a59a2c8bce49d65147e888f911ab3ab799e48babdf8f57a4f2f1e1be1",
+      "credit": "Decoder self-attention with causal masking, detailed diagram, dvgodoy, CC BY 4.0"
+    },
+    {
+      "nom": "source-lost-in-the-middle.png",
+      "auteur_court": "Liu et al.",
+      "origine": "acl",
+      "ref": "2024.tacl-1.9",
+      "page": 1,
+      "zone": [
+        68,
+        54.6,
+        294.3,
+        399.3
+      ],
+      "zoom": 2.6,
+      "auteur": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+      "oeuvre": "Lost in the Middle: How Language Models Use Long Contexts, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://aclanthology.org/2024.tacl-1.9/",
+      "sujet": "L'information utile est retrouvee au debut ou a la fin du contexte, bien moins au milieu",
+      "empreinte": "3c7efc2c296fc5c05974682336272c2edd814bbce03df37497a8d6b7a2415ced",
+      "credit": "Lost in the Middle: How Language Models Use Long Contexts, figure 1, Liu et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-jetons-deux-encodeurs.png",
+      "auteur_court": "Singh et Strouse",
+      "origine": "arxiv",
+      "ref": "2402.14903",
+      "page": 1,
+      "zone": [
+        50,
+        565,
+        296,
+        719
+      ],
+      "zoom": 2.6,
+      "auteur": "Aaditya K. Singh, DJ Strouse",
+      "oeuvre": "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs, figure 3",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2402.14903",
+      "sujet": "Le meme nombre a quatre chiffres, decoupe autrement par deux encodeurs",
+      "empreinte": "56c4e2fd11ff72fa049446aea445d59b2e47c73eaa292a33058583f52279d5de",
+      "credit": "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs, figure 3, Singh et Strouse, CC BY 4.0"
+    },
+    {
+      "nom": "source-horizon-metr.png",
+      "auteur_court": "METR",
+      "origine": "arxiv",
+      "ref": "2503.14499",
+      "page": 1,
+      "zone": [
+        104,
+        68,
+        508,
+        335.7
+      ],
+      "zoom": 2.6,
+      "auteur": "Thomas Kwa, Ben West, Joel Becker, Amy Deng et al. (METR)",
+      "oeuvre": "Measuring AI Ability to Complete Long Software Tasks, figure 1",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2503.14499",
+      "sujet": "La duree d'une tache reussie une fois sur deux, de 2019 a 2025, et son doublement",
+      "empreinte": "52e9ce01619bfd2c9a9e549ce85ade3900c917d4087873a4f597a079efbbeedb",
+      "credit": "Measuring AI Ability to Complete Long Software Tasks, figure 1, METR, CC BY 4.0"
+    },
+    {
+      "nom": "source-gqa-tetes.png",
+      "auteur_court": "Ainslie et al.",
+      "origine": "arxiv",
+      "ref": "2305.13245",
+      "page": 1,
+      "zone": [
+        66.9,
+        66.9,
+        528.8,
+        253.8
+      ],
+      "zoom": 2.6,
+      "auteur": "Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, Sumit Sanghai",
+      "oeuvre": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, figure 2",
+      "licence": "CC BY 4.0",
+      "adresse": "https://arxiv.org/abs/2305.13245",
+      "sujet": "Multi-tete, requete groupee et multi-requete : combien de tetes de cles et de valeurs",
+      "empreinte": "32b2020012f38338ba67c5bfe83dcc1f633280a39a1bb562514e957ac8282b4c",
+      "credit": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, figure 2, Ainslie et al., CC BY 4.0"
     }
   ]
 }
