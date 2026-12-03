@@ -12,9 +12,13 @@ const OUVERTURE = '/api/method/lms.lms.utils.get_lesson'
 const NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
 const PRECEDENTE = 'lecon-01-01'
 
+type Appel = (url: string, init?: RequestInit) => Promise<Response>
+
 interface Fenetre {
   csrf_token?: string
-  fetch: ReturnType<typeof vi.fn>
+  /** Déclaré comme une fonction, et non comme le type du mock : un `Mock` générique n'est pas
+      appelable pour TypeScript, et c'est bien un `fetch` que le script remplace. */
+  fetch: Appel
   /** L'espion d'origine : après `charger`, `fetch` est l'enveloppe et n'a plus de `.mock`. */
   espion: ReturnType<typeof vi.fn>
   document: Document
@@ -89,9 +93,11 @@ function valider(): HTMLElement | null {
   return globalThis.document.querySelector('.ol-avis [data-valider]')
 }
 
-function depot(w: Fenetre): RequestInit | undefined {
+function depot(w: Fenetre): { headers?: Record<string, string>; body: string } | undefined {
   const appel = w.espion.mock.calls.find((a) => String(a[0]).indexOf(NOTER) !== -1)
-  return appel?.[1] as RequestInit | undefined
+  // Le corps envoyé par le script est toujours du JSON sérialisé : le typer ainsi évite d'en
+  // demander la stringification par défaut, qui rendrait « [object Object] » sans prévenir.
+  return appel?.[1] as { headers?: Record<string, string>; body: string } | undefined
 }
 
 async function souffler(): Promise<void> {
@@ -106,7 +112,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
   it('ouvre le choix des étoiles quand seul l’avis manque', async () => {
     const w = fenetre(json(REFUS))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     expect(popup()).not.toBeNull()
     for (let n = 1; n <= 5; n += 1) expect(etoile(n)).not.toBeNull()
@@ -115,7 +121,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
   it('ne dépose rien au clic sur une étoile : il déroule les propositions', async () => {
     const w = fenetre(json(REFUS))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     expect(detail()).toBeNull()
     etoile(4)?.click()
@@ -131,7 +137,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
       globalThis.document.body.innerHTML = ''
       const w = fenetre(json(REFUS))
       charger(w)
-      ouvrir(w)
+      void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
       await souffler()
       etoile(n)?.click()
       await souffler()
@@ -150,7 +156,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     point('rythme')?.click()
     valider()?.click()
     await souffler()
-    expect(JSON.parse(String(depot(w)?.body))).toEqual({
+    expect(JSON.parse(depot(w)?.body ?? 'null')).toEqual({
       lecon: PRECEDENTE,
       etoiles: 4,
       points: ['sujet', 'rythme'],
@@ -163,7 +169,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     // Sans libellé porté sur la case elle-même, un lecteur d’écran annonce la valeur du champ.
     const w = fenetre(json(REFUS))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     etoile(3)?.click()
     await souffler()
@@ -176,19 +182,19 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     // Un apprenant qui n'a rien apprécié doit pouvoir le dire : c'est le signal le plus utile.
     const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     etoile(2)?.click()
     await souffler()
     valider()?.click()
     await souffler()
-    expect(JSON.parse(String(depot(w)?.body))).toEqual({ lecon: PRECEDENTE, etoiles: 2, points: [] })
+    expect(JSON.parse(depot(w)?.body ?? 'null')).toEqual({ lecon: PRECEDENTE, etoiles: 2, points: [] })
   })
 
   it('laisse changer d’étoile avant de valider', async () => {
     const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     etoile(1)?.click()
     await souffler()
@@ -196,14 +202,14 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     await souffler()
     valider()?.click()
     await souffler()
-    expect(JSON.parse(String(depot(w)?.body)).etoiles).toBe(5)
+    expect(JSON.parse(depot(w)?.body ?? 'null').etoiles).toBe(5)
   })
 
   it('porte le jeton CSRF de la session sur le dépôt', async () => {
     // Sans lui, Frappe refuse tout POST : le dépôt échouait en silence et l’avis n’arrivait jamais.
     const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     etoile(5)?.click()
     await souffler()
@@ -217,7 +223,7 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
     delete w.csrf_token
     charger(w)
-    ouvrir(w)
+    void ouvrir(w) // rejouée par le script : on n'attend pas cette promesse ici
     await souffler()
     etoile(5)?.click()
     await souffler()
