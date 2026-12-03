@@ -44,6 +44,10 @@ description: >-
 tags: [IA agentique, Modèles de langage, Prompting, Coût des jetons, Mesure]
 card_gradient: Violet
 couverture: couverture-agents-ia-i.svg
+# Vidéo d'introduction du parcours : la carte la joue avant d'ouvrir la moindre leçon.
+# C'est le même fichier que l'intro de la séance 01, et non un doublon : un parcours n'a pas
+# d'introduction à lui, la sienne est celle par laquelle il commence.
+video: 19-agents-ia-comprendre/s01-intro.mp4
 gratuit: true
 acces_limite_a_la_cohorte: true
 mise_en_avant: false

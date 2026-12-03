@@ -20,6 +20,8 @@ from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.infrastructure.depot_ouvertures_frappe import CHAMP_DELAI
 from openlab_academy.infrastructure.visibilite_frappe import CHAMP_LIMITE, CHAMP_VIDEO
 
+CHAMP_VIDEO_PARCOURS = "video_link"  # natif LMS Course : la carte du parcours joue ce fichier
+
 # champ du LMS : une leçon ne s'ouvre qu'une fois la précédente terminée
 CHAMP_SEQUENTIEL = "enforce_lesson_completion"
 
@@ -104,6 +106,21 @@ class DepotFrappe:
         frappe.db.set_value("LMS Course", cours_id, "image", adresse)
 
     @staticmethod
+    def _video_si_non_retouchee(cours_id: str, parcours: Parcours | Annonce) -> None:
+        """Vidéo d'introduction d'un parcours que la publication laisse par ailleurs tel quel.
+
+        Même raisonnement que pour la couverture, et c'est tout l'intérêt : un parcours qui a des
+        inscrits n'est pas réécrit, et c'est justement le plus avancé. Sans ce passage, le seul
+        parcours que des apprenants suivent serait le seul dont la carte resterait muette. La vidéo
+        ne change rien au contenu : elle se joue avant d'entrer, elle ne remplace aucune leçon."""
+        if not isinstance(parcours, Parcours) or not parcours.video:
+            return
+        if retouches_frappe.fiche_retouchee(cours_id):
+            return
+        frappe.db.set_value("LMS Course", cours_id, CHAMP_VIDEO_PARCOURS,
+                            videos_frappe.adresse(parcours.video))
+
+    @staticmethod
     def _couverture_si_non_retouchee(cours_id: str, parcours: Parcours | Annonce) -> None:
         """Couverture d'un parcours que la publication laisse par ailleurs tel quel."""
         if retouches_frappe.fiche_retouchee(cours_id):
@@ -133,6 +150,10 @@ class DepotFrappe:
             champs[domaines_frappe.CHAMP] = domaines_frappe.exiger(p.domaine)
         if isinstance(p, Parcours):
             champs.update(DepotFrappe._drapeaux(p, cours_id))
+            if p.video:
+                # Seulement si elle est demandée, comme la gratuité : un fichier qui se tait n'efface
+                # pas la vidéo posée à la main dans l'application.
+                champs[CHAMP_VIDEO_PARCOURS] = videos_frappe.adresse(p.video)
         return champs
 
     @staticmethod
@@ -260,6 +281,7 @@ class DepotFrappe:
         sa carte : de la présentation, jamais du contenu. Sans cela, les parcours les plus avancés — ceux qui
         ont des inscrits — seraient précisément ceux qui resteraient gris au catalogue."""
         self._couverture_si_non_retouchee(cours_id, parcours)
+        self._video_si_non_retouchee(cours_id, parcours)
         self._domaine(cours_id, parcours)
         if isinstance(parcours, Annonce):
             return

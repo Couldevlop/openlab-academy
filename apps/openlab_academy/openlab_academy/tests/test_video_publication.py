@@ -10,11 +10,12 @@ lui donne.
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from openlab_academy.domain.parcours import ParcoursInvalide, valider_video
 from openlab_academy.infrastructure import depot_frappe, videos_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
-from openlab_academy.infrastructure.yaml_source import depuis_dict
+from openlab_academy.infrastructure.yaml_source import FormatInvalide, depuis_dict
 from openlab_academy.tests.fabriques import parcours_brut
 
 INTRO = "06-ia-agentique/s01-intro.mp4"
@@ -224,3 +225,62 @@ class TestLeFichierDeParcoursALeDernierMot(unittest.TestCase):
     def test_une_cle_video_absente_du_serveur_leve_plutot_que_de_poser_un_lecteur_vide(self):
         with self.assertRaises(videos_frappe.VideoAbsente):
             DepotFrappe._video_de(self.module(INTRO), "")
+
+
+class TestLaVideoDuParcours(unittest.TestCase):
+    """La vidéo d'introduction du parcours : celle que sa carte joue, avant d'ouvrir la moindre leçon.
+
+    Elle ne suit pas une règle de nommage à elle. Un parcours n'a pas de vidéo propre à produire : son
+    introduction *est* celle de sa première séance, et c'est ce fichier-là qu'on désigne. La même forme
+    que pour une séance, donc, et le même contrôle d'existence.
+    """
+
+    def parcours(self, video=None, *videos_de_seances):
+        brut = parcours_brut()
+        brut.pop("domaine", None)  # le domaine irait lire la base ; il ne regarde pas la vidéo
+        if video is not None:
+            brut["video"] = video
+        modules = brut["blocs"][0]["modules"]
+        while len(modules) < len(videos_de_seances):
+            modules.append({**modules[0], "num": f"{len(modules) + 1:02d}"})
+        for module, v in zip(modules, videos_de_seances):
+            module["video"] = v
+        return depuis_dict(brut, "t.yaml")
+
+    def test_sans_la_cle_le_parcours_n_a_pas_de_video(self):
+        self.assertEqual(self.parcours().video, "")
+
+    def test_la_cle_du_parcours_est_lue(self):
+        self.assertEqual(self.parcours(INTRO).video, INTRO)
+
+    def test_elle_suit_la_meme_regle_que_celle_d_une_seance(self):
+        for valeur in ("../../etc/passwd", "http://video.openlab.ci/s01.mp4", "s01-intro.mp4"):
+            with self.subTest(valeur), self.assertRaises(FormatInvalide):
+                self.parcours(valeur)
+
+    def test_elle_compte_parmi_les_videos_a_retrouver_sur_le_serveur(self):
+        self.assertEqual(self.parcours(INTRO).videos(), (INTRO,))
+
+    def test_elle_vient_avant_celles_des_seances(self):
+        self.assertEqual(self.parcours(INTRO, DEMO).videos(), (INTRO, DEMO))
+
+    def test_une_seance_qui_la_reprend_ne_la_compte_pas_deux_fois(self):
+        """Le cas courant : l'introduction du parcours est la vidéo de sa séance 01."""
+        self.assertEqual(self.parcours(INTRO, INTRO).videos(), (INTRO,))
+
+    def test_son_absence_du_serveur_arrete_la_publication(self):
+        with self.assertRaises(videos_frappe.VideoAbsente) as refus:
+            DepotFrappe._refuser_videos_absentes(self.parcours(INTRO))
+        self.assertIn(INTRO, str(refus.exception))
+
+    def test_le_champ_video_du_cours_porte_son_adresse(self):
+        """`video_link` est natif : la carte du parcours sait déjà jouer un fichier. Rien à dessiner."""
+        with mock.patch.object(videos_frappe, "adresse", return_value="/files/videos/" + INTRO) as pose:
+            champs = DepotFrappe._champs(self.parcours(INTRO), None)
+        pose.assert_called_once_with(INTRO)
+        self.assertEqual(champs[depot_frappe.CHAMP_VIDEO_PARCOURS], "/files/videos/" + INTRO)
+
+    def test_sans_video_le_champ_n_est_pas_ecrit(self):
+        """Même règle que pour la gratuité : le fichier qui se tait n'efface pas ce qui a été posé à la
+        main dans l'application."""
+        self.assertNotIn(depot_frappe.CHAMP_VIDEO_PARCOURS, DepotFrappe._champs(self.parcours(), None))

@@ -199,6 +199,31 @@ class TestDepotFrappe(FrappeTestCase):
                          (1, 1, 1))
         self.assertEqual(sorted(frappe.get_all("Course Lesson", {"course": nom}, pluck="name")), lecons)
 
+    def test_la_video_du_parcours_est_posee_sur_sa_carte(self):
+        """`video_link` est natif : la carte du parcours joue ce fichier avant d'ouvrir la moindre
+        leçon. Une adresse complète ici, pour que le test ne dépende pas du dossier des vidéos."""
+        video = "https://video.openlab.ci/s01-intro.mp4"
+        nom = self.depot.creer(parcours(title=TITRE, video=video))
+        self.assertEqual(frappe.db.get_value("LMS Course", nom, "video_link"), video)
+
+    def test_completer_pose_la_video_d_un_parcours_qui_a_des_inscrits(self):
+        """Un parcours avec des inscrits n'est pas réécrit — et c'est le plus avancé. Sans ce passage,
+        le seul parcours que des apprenants suivent serait le seul dont la carte resterait muette."""
+        video = "https://video.openlab.ci/s01-intro.mp4"
+        nom = self.depot.creer(self.p)
+        frappe.get_doc({"doctype": "LMS Enrollment", "course": nom, "member": "Administrator",
+                        "member_type": "Student"}).insert(ignore_permissions=True)
+        self.depot.completer(nom, parcours(title=TITRE, video=video))
+        self.assertEqual(frappe.db.get_value("LMS Course", nom, "video_link"), video)
+
+    def test_un_fichier_sans_video_n_efface_pas_celle_posee_a_la_main(self):
+        """Même règle que pour la gratuité : le fichier qui se tait ne décide de rien."""
+        pose = "https://video.openlab.ci/a-la-main.mp4"
+        nom = self.depot.creer(self.p)
+        frappe.db.set_value("LMS Course", nom, "video_link", pose)
+        self.depot.remplacer(nom, self.p)
+        self.assertEqual(frappe.db.get_value("LMS Course", nom, "video_link"), pose)
+
     def test_inscrits_detectes(self):
         nom = self.depot.creer(self.p)
         self.assertFalse(self.depot.a_des_inscrits(nom))

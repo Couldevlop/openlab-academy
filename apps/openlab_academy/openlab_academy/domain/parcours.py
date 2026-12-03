@@ -364,6 +364,10 @@ class Parcours:
     capstone: Projet
     couverture: str = ""  # nom de fichier de l'image de couverture, jointe au parcours et publique
     domaine: str = ""  # famille du parcours, qui donne sa teinte à la carte du catalogue
+    # Vidéo d'introduction du parcours : celle que joue sa carte, avant d'ouvrir la moindre leçon.
+    # Même forme que celle d'une séance (voir `valider_video`), et ce n'est pas un hasard : un parcours
+    # n'a pas de vidéo propre à produire, son introduction *est* celle de sa première séance.
+    video: str = ""
     projets_attendus: int = 10
     heures_par_module: int = 8
     questions_par_quiz: int = 0  # 0 = exercices de fin de leçon non exigés
@@ -457,10 +461,12 @@ class Parcours:
         return math.ceil(self.charge_horaire() / heures_par_semaine)
 
     def videos(self) -> tuple[str, ...]:
-        """Les vidéos que ce parcours référence, dans l'ordre des séances, sans doublon.
+        """Les vidéos que ce parcours référence : la sienne d'abord, puis celles des séances, sans doublon.
 
         Ce que la publication doit retrouver sur le serveur avant d'écrire quoi que ce soit."""
         vues: dict[str, None] = {}
+        if self.video:
+            vues.setdefault(self.video)
         for bloc in self.blocs:
             for module in bloc.modules:
                 if module.video:

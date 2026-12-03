@@ -365,6 +365,21 @@ sites/<site>/public/files/videos/00-fondamentaux-data-science/s01-intro.mp4
                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ce qu'écrit le YAML
 ```
 
+
+### L'introduction du parcours
+
+La même clé, posée **à la racine** du fichier et non sous un module, donne la vidéo que la
+carte du parcours joue avant d'ouvrir la moindre leçon :
+
+```yaml
+couverture: couverture-agents-ia-i.svg
+video: 19-agents-ia-comprendre/s01-intro.mp4
+```
+
+Même forme, même contrôle d'existence, et **rien de nouveau à tourner** : un parcours n'a pas
+d'introduction à lui, la sienne est celle par laquelle il commence. On désigne donc le fichier
+de la séance 01, qui se joue alors aux deux endroits.
+
 Publiques, à la différence des archives et des figures : une vidéo se lit en flux, par
 intervalles, et le contrôle des médias sert un fichier d'un bloc — une vidéo privée se
 téléchargerait donc entièrement avant la première image. Ce n'est pas une fuite : la vidéo ne
