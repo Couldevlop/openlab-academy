@@ -13,7 +13,8 @@ Aucun appel à Frappe ici : le dépôt est un port.
 from typing import Protocol
 
 from openlab_academy.domain.parcours import Evaluations
-from openlab_academy.domain.progression import EtatSeance, manques, verifier_seance_suivante
+from openlab_academy.domain.progression import (AVIS, EtatSeance, manques, manques_de_travail,
+                                                verifier_seance_suivante, verifier_travail)
 
 
 class DepotProgression(Protocol):
@@ -52,9 +53,22 @@ class AutoriserAchevement:
         )
 
     def executer(self, apprenant: str, lecon: str) -> None:
-        """Laisse écrire la progression, ou refuse en nommant ce qui manque."""
+        """Laisse terminer la séance, ou refuse en nommant le travail qui manque.
+
+        L'avis n'est pas regardé ici : il ne ferme pas la séance, il ferme la suivante."""
+        verifier_travail(self._etat(apprenant, lecon))
+
+    def exiger_avis(self, apprenant: str, lecon: str) -> None:
+        """Porte de la séance **suivante** : refuse tant que celle-ci n'est pas notée."""
         verifier_seance_suivante(self._etat(apprenant, lecon))
 
+    def avis_manquant(self, apprenant: str, lecon: str) -> bool:
+        return not self._depot.avis_depose(apprenant, lecon)
+
+    def travail_manquant(self, apprenant: str, lecon: str) -> tuple[str, ...]:
+        """Ce qu'il reste à faire pour terminer, sans l'avis : ce que le refus de « terminé » nomme."""
+        return manques_de_travail(self._etat(apprenant, lecon))
+
     def manques(self, apprenant: str, lecon: str) -> tuple[str, ...]:
-        """Ce qui reste à faire, pour le bouton et le popup."""
+        """Tout ce qui reste, avis compris, pour le bouton et le popup."""
         return manques(self._etat(apprenant, lecon))

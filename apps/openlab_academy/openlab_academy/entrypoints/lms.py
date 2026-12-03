@@ -405,7 +405,7 @@ def _exiger_achevement(cours: str | None, lecon: str | None) -> None:
     try:
         autorisation.executer(apprenant, lecon)
     except SeanceVerrouillee as refus:
-        restant = autorisation.manques(apprenant, lecon)
+        restant = autorisation.travail_manquant(apprenant, lecon)
         frappe.local.response["manques"] = list(restant)
         raise SeanceInachevee(str(refus), restant) from None
 

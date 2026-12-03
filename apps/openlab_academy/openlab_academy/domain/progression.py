@@ -108,6 +108,26 @@ def valider_etoiles(valeur) -> int:
     return note
 
 
+def manques_de_travail(etat: EtatSeance) -> tuple[str, ...]:
+    """Ce qui manque pour **terminer** la séance : son travail, sans l'avis.
+
+    L'avis ne ferme pas la séance. L'apprenant la termine et l'envoie comme n'importe quelle autre ;
+    c'est au moment de passer à la suivante qu'on lui demande sa note. Les deux portes sont donc
+    distinctes, et ce sont deux listes.
+    """
+    return tuple(m for m in manques(etat) if m != AVIS)
+
+
+def verifier_travail(etat: EtatSeance) -> None:
+    """Laisse terminer la séance, ou dit ce qu'il reste à faire. L'avis n'entre pas en ligne de compte."""
+    restant = manques_de_travail(etat)
+    if not restant:
+        return
+    raise SeanceVerrouillee(
+        "Séance incomplète. Il reste à faire : "
+        + ", ".join(_LIBELLES[m] for m in restant) + ".")
+
+
 def verifier_seance_suivante(etat: EtatSeance) -> None:
     """Laisse passer, ou dit **ce qui manque**.
 

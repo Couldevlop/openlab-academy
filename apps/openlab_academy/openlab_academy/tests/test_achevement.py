@@ -5,9 +5,12 @@ verrouille la suivante tant que la précédente n'est pas « Complete », et il 
 Ce qu'il ne sait pas, c'est **exiger** : il écrit « Complete » dès que l'apprenant clique sur
 « terminé », quel que soit son quiz et son livrable.
 
-C'est ce clic qu'on intercepte. Si le quiz n'est pas réussi au score exigé, si le livrable n'est pas
-déposé, ou si l'avis n'est pas donné, la progression ne s'écrit pas — et le verrou natif, qui ne lit
-que cette progression, garde la leçon suivante fermée sans qu'on ait à la fermer nous-mêmes.
+C'est ce clic qu'on intercepte. Si le quiz n'est pas réussi au score exigé ou si le livrable n'est
+pas déposé, la progression ne s'écrit pas — et le verrou natif, qui ne lit que cette progression,
+garde la leçon suivante fermée sans qu'on ait à la fermer nous-mêmes.
+
+**L'avis n'est pas de ce lot.** Il ne ferme pas la séance : l'apprenant la termine et l'envoie
+normalement. C'est l'ouverture de la séance *suivante* qu'il ferme, et c'est là qu'on le demande.
 
 Rien ici ne touche Frappe : le dépôt est un double.
 """
@@ -63,23 +66,30 @@ class TestLeClicSurTermine(unittest.TestCase):
         """Le dépôt suffit : le dépôt double n'expose même pas de note."""
         AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).executer("a", "l")
 
-    def test_avis_manquant_refuse(self):
+    def test_l_avis_manquant_n_empeche_pas_de_terminer(self):
+        """Le travail est fait : la séance se termine et s'envoie. L'avis se demande au passage suivant."""
+        AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100).executer("a", "l")
+
+    def test_l_avis_manquant_ferme_la_seance_suivante(self):
+        autorisation = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100)
+        self.assertTrue(autorisation.avis_manquant("a", "l"))
         with self.assertRaises(SeanceVerrouillee) as refus:
-            AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100).executer("a", "l")
+            autorisation.exiger_avis("a", "l")
         self.assertIn("avis", str(refus.exception).lower())
+
+    def test_l_avis_donne_ouvre_la_suivante(self):
+        autorisation = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100)
+        self.assertFalse(autorisation.avis_manquant("a", "l"))
+        autorisation.exiger_avis("a", "l")  # ne lève pas
 
     def test_seance_de_quiz_seul_n_attend_pas_de_livrable(self):
         depot = DepotDouble(evaluations=Evaluations.QUIZ, quiz=100, livrable=False, avis=True)
         AutoriserAchevement(depot, score_min=100).executer("a", "l")
 
-    def test_seance_sans_evaluation_n_attend_que_l_avis(self):
-        depot = DepotDouble(evaluations=Evaluations.AUCUNE, quiz=None, livrable=False, avis=True)
+    def test_seance_sans_evaluation_se_termine_du_seul_clic(self):
+        """Rien à rendre : le clic *est* la lecture, et il suffit. L'avis viendra au passage suivant."""
+        depot = DepotDouble(evaluations=Evaluations.AUCUNE, quiz=None, livrable=False, avis=False)
         AutoriserAchevement(depot, score_min=100).executer("a", "l")
-
-    def test_seance_sans_evaluation_sans_avis_refuse(self):
-        depot = DepotDouble(evaluations=Evaluations.AUCUNE, avis=False)
-        with self.assertRaises(SeanceVerrouillee):
-            AutoriserAchevement(depot, score_min=100).executer("a", "l")
 
 
 class TestCeQuiManque(unittest.TestCase):
@@ -92,6 +102,15 @@ class TestCeQuiManque(unittest.TestCase):
     def test_travail_fini_ne_laisse_que_l_avis(self):
         etat = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100).manques("a", "l")
         self.assertEqual(etat, (AVIS,))
+
+    def test_le_travail_restant_ignore_l_avis(self):
+        """Ce que le refus de « terminé » doit nommer : le travail seul, jamais la note."""
+        autorisation = AutoriserAchevement(DepotDouble(quiz=0, livrable=False, avis=False), score_min=100)
+        self.assertEqual(autorisation.travail_manquant("a", "l"), (QUIZ, LIVRABLE))
+
+    def test_rien_ne_manque_au_travail_quand_il_est_fait(self):
+        autorisation = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=False), score_min=100)
+        self.assertEqual(autorisation.travail_manquant("a", "l"), ())
 
     def test_rien_ne_manque_quand_tout_est_fait(self):
         etat = AutoriserAchevement(DepotDouble(quiz=100, livrable=True, avis=True), score_min=100).manques("a", "l")
