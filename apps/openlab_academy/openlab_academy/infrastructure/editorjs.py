@@ -312,7 +312,14 @@ def rubriques_projet(projet: Projet, devoir: str, reglages: Reglages,
 
 
 def consigne_module(module: Module) -> str:
-    return f"<p>{_e(module.livrable)}</p><p>Rendez le lien vers votre dépôt Git ou document.</p>"
+    """La seconde phrase dit la forme attendue, parce que le LMS la fait respecter.
+
+    Le devoir d'un livrable est de type « URL » : `LMS Assignment Submission.validate_url` refuse
+    tout ce qui n'est pas une adresse http ou https, et le refus ne dit pas quoi faire. « ou
+    document » promettait un rendu que le champ n'accepte pas."""
+    return (f"<p>{_e(module.livrable)}</p>"
+            "<p>Rendez une adresse http ou https : le lien de votre dépôt Git à cette étape, ou "
+            "celui du document en ligne. Un texte libre est refusé par le formulaire.</p>")
 
 
 def consigne_cas(module: Module) -> str:
