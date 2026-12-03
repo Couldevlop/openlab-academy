@@ -244,6 +244,16 @@ class TestConsignes(unittest.TestCase):
     def test_consigne_module(self):
         self.assertIn("Le &lt;livrable&gt;", editorjs.consigne_module(Module("01", "M", "c", "Le <livrable>")))
 
+    def test_la_consigne_d_un_livrable_annonce_la_forme_que_le_formulaire_exige(self):
+        """Le devoir est de type « URL » : le LMS refuse tout ce qui n'est pas http ou https, et
+        son refus ne dit pas quoi faire. La consigne promettait « un lien ou un document » ; un
+        apprenant a rendu du texte et n'a lu qu'« n'est pas une URL valide »."""
+        consigne = editorjs.consigne_module(Module("01", "M", "c", "Le livrable"))
+
+        self.assertIn("http ou https", consigne)
+        self.assertIn("Un texte libre est refusé", consigne)
+        self.assertNotIn("ou document.", consigne)
+
     def test_consigne_projet_echappee(self):
         c = editorjs.consigne_projet(projet(titre="<x>", criteres_acceptation=("a & b", "<c>")))
         self.assertIn("« &lt;x&gt; »", c)
