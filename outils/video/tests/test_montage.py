@@ -766,7 +766,7 @@ class TestLeFondDeMarque(unittest.TestCase):
     def test_la_video_passe_par_le_fond_et_non_plus_a_plein_cadre(self):
         """Le défaut qu'on ne verrait qu'au rendu : une vidéo posée directement recouvre le fond, logo
         compris, et le plateau disparaît sans que rien n'échoue."""
-        corps = self.source("Seance").split("<Sequence from={carton}")[1]
+        corps = self.source("Seance").split("<Sequence from={ouverture}")[1]
         self.assertIn("<Fond", corps)
         self.assertLess(corps.index("<Fond"), corps.index("OffthreadVideo"),
                         "la vidéo est posée avant le fond : elle le recouvrirait")
@@ -780,3 +780,160 @@ class TestLeFondDeMarque(unittest.TestCase):
                 self.assertEqual(habiller.preparer(seance, fond=nature).en_props()["fond"], nature)
         with self.assertRaises(ValueError):
             habiller.preparer(seance, fond="transparent")
+
+
+class TestLeGenerique(unittest.TestCase):
+    """Le générique d'ouverture, et le défaut qu'il apporte avec lui.
+
+    La durée du rendu est calculée dans `Racine.tsx`, en additionnant les durées des séquences de
+    `Seance.tsx`. Ajouter une séquence sans l'ajouter à ce total ne casse rien : Remotion rend, la
+    chaîne reste verte, et c'est la **plaque de fin** qui est tronquée — la dernière seconde du
+    fichier, celle que personne ne regarde avant de publier. Ce test ferme cette porte pour toute
+    séquence à venir, pas seulement pour le générique.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_chaque_duree_de_sequence_est_comptee_dans_le_total(self):
+        seance = self.source("Seance.tsx")
+        racine = self.source("Racine.tsx")
+        total = racine.split("const total =")[1].split(";")[0]
+        posees = set(re.findall(r"\bDUREE_\w+_S\b", seance.split("return (")[1]))
+        # Le bandeau se superpose au corps : il ne s'additionne pas, et c'est la seule exception.
+        posees.discard("DUREE_BANDEAU_S")
+        for constante in sorted(posees):
+            with self.subTest(constante):
+                self.assertIn(constante, total,
+                              f"{constante} allonge la composition sans allonger le rendu : "
+                              "la fin sera tronquée")
+
+    def test_le_generique_ouvre_la_seance_avant_le_carton(self):
+        """Un générique posé après le carton n'est plus un générique."""
+        corps = self.source("Seance.tsx").split("return (")[1]
+        self.assertIn("<Generique", corps)
+        self.assertLess(corps.index("<Generique"), corps.index("<Carton"))
+
+    def test_le_generique_porte_le_pictogramme_et_le_filet(self):
+        generique = self.source("Generique.tsx")
+        self.assertIn("PICTOGRAMME", generique)
+        self.assertIn("FILET", generique)
+        self.assertIn("COULEURS.marine", generique)
+
+    def test_la_plaque_de_fin_porte_aussi_le_pictogramme(self):
+        """Générique avant et après : la fin se referme sur la même marque que l'ouverture."""
+        self.assertIn("PICTOGRAMME", self.source("Plaque.tsx"))
+
+    def test_le_generique_reste_court(self):
+        """Au-delà de deux secondes et demie, un générique de cours se saute. Il précède déjà un
+        carton de titre : l'apprenant attend le contenu, pas une bande-annonce."""
+        seance = self.source("Seance.tsx")
+        valeur = float(re.search(r"DUREE_GENERIQUE_S = ([\d.]+)", seance).group(1))
+        self.assertLessEqual(valeur, 2.5)
+        self.assertGreaterEqual(valeur, 1.0)
+
+
+class TestLesTransitionsEtLeMouvement(unittest.TestCase):
+    """L'habillage ne se contente plus de juxtaposer des plans : il les enchaîne.
+
+    Le piège d'une transition, et c'est le seul que du code puisse attraper : elle **chevauche** les
+    séquences qu'elle relie. Si elle s'additionne au total, la fin est repoussée hors du rendu ; si on
+    l'additionne dans `Racine.tsx`, on rallonge la vidéo d'un volet noir. Elle se pose donc en
+    surimpression, et sa durée n'entre jamais dans le total.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_le_volet_ne_rallonge_pas_le_rendu(self):
+        total = self.source("Racine.tsx").split("const total =")[1].split(";")[0]
+        self.assertNotIn("DUREE_VOLET_S", total,
+                         "le volet chevauche les séquences : l'ajouter au total rallonge la vidéo")
+
+    def test_le_volet_est_pose_sur_les_jointures(self):
+        """Un volet posé ailleurs qu'à la jointure est un éclair au milieu d'une phrase."""
+        corps = self.source("Seance.tsx").split("return (")[1]
+        poses = re.findall(r"<Sequence from=\{([^}]+)\}[^<]*<Volet", corps.replace("\n", " "))
+        self.assertTrue(poses, "aucun volet posé")
+        for pose in poses:
+            with self.subTest(pose):
+                self.assertRegex(pose, r"generique|ouverture|corps",
+                                 "le volet ne tombe pas sur une jointure de séquence")
+
+    def test_le_volet_porte_les_couleurs_de_la_charte(self):
+        volet = self.source("Volet.tsx")
+        self.assertIn("FILET", volet)
+        self.assertIn("COULEURS.marine", volet)
+
+    def test_la_barre_de_progression_ne_marche_pas_sur_les_sous_titres(self):
+        """Les sous-titres occupent le bas de l'écran du début à la fin. Une barre posée là-dedans
+        recouvrirait la dernière ligne — le défaut que le bandeau avait déjà fait une fois."""
+        barre = self.source("Progression.tsx")
+        enveloppe = barre.split("<AbsoluteFill")[1].split(">")[0]
+        self.assertIn("justifyContent: 'flex-end'", enveloppe)
+        hauteur = float(re.search(r"hauteur = (\d+)", barre).group(1))
+        self.assertLessEqual(hauteur, 10, "une barre épaisse mord sur le pavé de sous-titres")
+
+    def test_le_fond_respire(self):
+        """Un aplat fixe pendant trois minutes se lit comme une image figée, et l'apprenant vérifie
+        que la vidéo n'est pas bloquée. Une lueur qui dérive lentement suffit à dire qu'elle tourne."""
+        fond = self.source("Fond.tsx")
+        self.assertIn("useCurrentFrame", fond)
+
+    def test_chaque_replique_de_sous_titre_parait_au_lieu_d_apparaitre(self):
+        """Un sous-titre qui s'allume d'un coup saute aux yeux à chaque phrase. Un fondu de trois
+        images ne se remarque pas, et c'est tout l'intérêt."""
+        self.assertIn("interpolate", self.source("SousTitres.tsx"))
+
+
+class TestLaMarqueDansLImageEtLaConstellation(unittest.TestCase):
+    """Le logo descend dans l'image, et ce qu'il laisse en haut à droite doit valoir mieux que du vide.
+
+    Le mur derrière l'orateur est brûlé à 255 sur toute la moitié gauche du cadre, du début à la fin des
+    deux prises (mesuré image par image). C'est une place perdue : on y pose le pictogramme **en
+    couleurs**, en grand. En blanc il y serait invisible, en marine il ferait une tache morte.
+
+    À l'emplacement libéré en haut à droite vient une constellation — nœuds et liaisons, le motif de
+    circuit que porte déjà le pictogramme de la charte. Son seul vrai risque est qu'elle soit tirée au
+    hasard : une disposition retirée à chaque image stroboscope, et c'est précisément ce qu'aucune
+    relecture de code ne rattrape — il faut l'avoir vu bouger.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_le_pictogramme_couleur_est_celui_de_la_charte(self):
+        charte = RACINE.parents[1] / "docs" / "charte" / "logo" / "pictogramme-couleur.svg"
+        if not charte.is_file():
+            self.skipTest("charte graphique absente de ce poste")
+        self.assertIn(charte.read_text(encoding="utf-8").strip(), self.source("logo.ts"),
+                      "le pictogramme couleur de l'habillage a dérivé de celui de la charte")
+
+    def test_la_marque_posee_dans_l_image_est_celle_en_couleurs(self):
+        self.assertIn("PICTOGRAMME_COULEUR", self.source("Fond.tsx"))
+
+    def test_le_coin_haut_droit_ne_porte_plus_le_logo(self):
+        """Deux fois la même marque à l'écran, c'est une marque qui flotte."""
+        entete = self.source("Fond.tsx").split("nature === 'cadre'")[0]
+        self.assertNotIn("OpenLab Academy", entete,
+                         "le nom de l'académie est resté en haut à droite")
+
+    def test_la_constellation_ne_tire_rien_au_hasard(self):
+        """Une position tirée à chaque image change à chaque image : la constellation stroboscope.
+        Le défaut ne se voit pas sur une image fixe, et c'est pour ça qu'il passe les relectures."""
+        constellation = self.source("Constellation.tsx")
+        self.assertNotIn("Math.random", constellation)
+        self.assertNotIn("random(", constellation)
+
+    def test_la_constellation_porte_les_couleurs_de_la_charte(self):
+        constellation = self.source("Constellation.tsx")
+        self.assertIn("COULEURS.", constellation)
+        self.assertNotRegex(constellation, r"#[0-9a-fA-F]{6}",
+                            "une couleur écrite en dur dérive de la charte sans que rien n'échoue")
+
+    def test_la_constellation_reste_dans_le_coin_laisse_libre(self):
+        """Elle ne doit ni couvrir la prise, centrée, ni descendre sur les sous-titres."""
+        constellation = self.source("Constellation.tsx")
+        enveloppe = constellation.split("<AbsoluteFill")[1].split("/>")[0]
+        self.assertIn("right", enveloppe)
+        self.assertIn("top", enveloppe)

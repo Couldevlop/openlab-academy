@@ -39,35 +39,36 @@ MOTS_PAR_SECONDE = 2.6  # débit de lecture face caméra, mesuré sur la prise d
 CONDUCTEURS = [
     ("I.1.1-ouverture",
      "I.1.1 — Ce que vous allez construire, et ce qu'on attend de vous",
-     "Ouverture de la filière et de la partie I, face caméra, plein cadre",
+     "Ouverture du parcours et de la partie I, face caméra, plein cadre",
      [
-         ("0:00 – 0:15   Qui parle", [
+         ("0:00 – 0:11   Qui parle", [
              "Bonjour.",
-             "Je suis [votre prénom et nom], [votre rôle] à OpenLab Academy.",
-             "[Une phrase sur ce que vous avez construit vous-même avec des agents.]",
+             "Je suis Waopron Coulibaly, passionné d'intelligence artificielle, comme vous.",
+             "Le parcours que je m'apprête à entamer avec vous s'intitule « Agent IA ».",
              SILENCE,
          ]),
-         ("0:15 – 0:35   Ce que promet la filière", [
-             "Cette filière s'appelle « IA agentique ».",
-             "Elle va de ce qu'un modèle de langage sait faire,",
+         ("0:11 – 0:26   Ce que promet le parcours", [
+             "Il va de ce que sait faire un modèle de langage,",
              "jusqu'à l'agent tenu en production, branché sur un vrai système d'information.",
-             "Pas une démonstration.",
+             "Pas seulement une démonstration.",
              "Un agent qui tourne, qui se mesure, et qui se reprend quand il tombe.",
          ]),
-         ("0:35 – 0:55   Comment elle est faite", [
-             "Quatre parties, vingt-deux séances.",
-             "Chaque partie se suit seule et se certifie seule.",
+         ("0:26 – 0:47   Comment il est fait", [
+             "Ce parcours est organisé en quatre parties, composées de vingt-deux séances.",
+             "Chaque partie se suit et se certifie seule.",
              "Prises dans l'ordre, elles forment une progression complète.",
              "Un projet final commun les traverse :",
-             "les trois premières parties en déposent une pièce, la quatrième le rend et le défend.",
+             "les trois premières parties en déposent une base,",
+             "la quatrième la rend et la défend.",
              SILENCE,
          ]),
-         ("0:55 – 1:15   Ce qu'on vous demande", [
-             "Tout le code s'écrit dans le cours, fichier par fichier, avec ses tests.",
-             "Vous n'avez besoin d'aucun compte chez un fournisseur de modèle pour commencer.",
+         ("0:47 – 1:12   Ce qu'on vous demande", [
+             "Tout le code s'écrit dans le cours, fichier après fichier, avec ses tests.",
+             "Vous n'avez donc besoin d'aucun compte chez un fournisseur de modèle pour commencer.",
              "Ce qu'on vous demande, c'est de taper ce que vous voyez,",
              "et de tenir votre fichier de décisions dès la première séance.",
-             "On commence par la partie I.",
+             "Je serai heureux de faire ce chemin avec vous.",
+             "Alors, sans tarder, on commence par la partie I.",
          ]),
          ("Puis générique", [GENERIQUE]),
      ]),

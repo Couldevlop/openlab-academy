@@ -1,5 +1,5 @@
 import {CalculateMetadataFunction, Composition} from 'remotion';
-import {DUREE_CARTON_S, DUREE_PLAQUE_S, Seance, SeanceProps} from './Seance';
+import {DUREE_CARTON_S, DUREE_GENERIQUE_S, DUREE_PLAQUE_S, Seance, SeanceProps} from './Seance';
 
 export const FPS = 30;
 export const LARGEUR = 1920;
@@ -19,7 +19,9 @@ const calculateMetadata: CalculateMetadataFunction<SeanceProps> = ({props}) => {
       'dureeVideo manquante ou nulle : lancez habiller.py, qui la mesure, plutot que remotion render a la main',
     );
   }
-  const total = DUREE_CARTON_S + props.dureeVideo + DUREE_PLAQUE_S;
+  // Toute sequence posee dans `Seance.tsx` doit figurer ici : une sequence oubliee ne fait pas echouer
+  // le rendu, elle tronque la fin. `tests/test_montage.py` le verifie constante par constante.
+  const total = DUREE_GENERIQUE_S + DUREE_CARTON_S + props.dureeVideo + DUREE_PLAQUE_S;
   return {durationInFrames: Math.ceil(total * FPS), fps: FPS};
 };
 

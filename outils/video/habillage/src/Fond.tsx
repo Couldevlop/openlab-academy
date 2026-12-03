@@ -1,6 +1,7 @@
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COULEURS, FILET, TITRAGE, echelle} from './charte';
-import {PICTOGRAMME} from './logo';
+import {COULEURS, FILET, echelle} from './charte';
+import {Constellation} from './Constellation';
+import {PICTOGRAMME_COULEUR} from './logo';
 
 /** Les deux entrees admises. `habiller.py` porte la meme liste, et un test confronte les deux. */
 export type NatureDuFond = 'cadre' | 'plein';
@@ -33,6 +34,24 @@ export const Fond: React.FC<{nature: NatureDuFond; children: React.ReactNode}> =
   return (
     <AbsoluteFill style={{backgroundColor: COULEURS.marine}}>
       {/*
+        Deux lueurs qui derivent, tres lentement, derriere la prise.
+
+        Un aplat strictement fixe pendant trois minutes se lit comme une image figee : l'apprenant remue
+        la souris pour verifier que la video n'est pas bloquee. Des periodes de vingt secondes et une
+        amplitude de quelques pour cent suffisent a dire qu'elle tourne, sans jamais attirer l'oeil — ce
+        qui serait pire, l'oeil etant attendu sur l'orateur. Les periodes sont premieres entre elles pour
+        que le motif ne se repete pas a l'identique sur la duree d'une seance.
+      */}
+      <AbsoluteFill
+        style={{
+          background:
+            `radial-gradient(60% 50% at ${32 + 5 * Math.sin((frame / fps) * ((2 * Math.PI) / 21))}% ` +
+            `${28 + 4 * Math.cos((frame / fps) * ((2 * Math.PI) / 27))}%, ${COULEURS.marineDouce}55 0%, transparent 70%), ` +
+            `radial-gradient(55% 45% at ${72 + 4 * Math.cos((frame / fps) * ((2 * Math.PI) / 23))}% ` +
+            `${74 + 5 * Math.sin((frame / fps) * ((2 * Math.PI) / 19))}%, ${COULEURS.ciel}33 0%, transparent 70%)`,
+        }}
+      />
+      {/*
         L'entete du plateau, en haut a **droite** : le bandeau de seance occupe le haut a gauche pendant
         les quatre premieres secondes, et deux blocs au meme endroit se recouvrent — ce qui ne se voit
         qu'au rendu, jamais dans une chaine verte.
@@ -42,34 +61,13 @@ export const Fond: React.FC<{nature: NatureDuFond; children: React.ReactNode}> =
         taille et deborde l'entete — constate au premier rendu.
       */}
       <style>{'.ol-picto > svg { width: 100%; height: 100%; display: block; }'}</style>
-      <div
-        style={{
-          position: 'absolute',
-          top: 48 * e,
-          right: 64 * e,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 18 * e,
-          opacity: interpolate(frame, [0, fps * 0.6], [0, 0.92], {extrapolateRight: 'clamp'}),
-        }}
-      >
-        <div
-          className="ol-picto"
-          style={{width: 56 * e, height: 56 * e}}
-          dangerouslySetInnerHTML={{__html: PICTOGRAMME}}
-        />
-        <span
-          style={{
-            fontFamily: TITRAGE,
-            fontSize: 28 * e,
-            fontWeight: 700,
-            letterSpacing: 1.5 * e,
-            color: COULEURS.ivoire,
-          }}
-        >
-          OpenLab Academy
-        </span>
-      </div>
+
+      {/*
+        Le coin haut droit ne porte plus le logo : il est descendu dans l'image, et une marque montree
+        deux fois est une marque qui flotte. Ce qui le remplace reprend le motif de circuit du
+        pictogramme — voir `Constellation.tsx`.
+      */}
+      <Constellation />
 
       {/*
         La prise. Encadree, elle garde ses proportions : une boite libre l'etirerait sans le dire.
@@ -97,13 +95,46 @@ export const Fond: React.FC<{nature: NatureDuFond; children: React.ReactNode}> =
             }}
           >
             {children}
+
+            {/*
+              La marque, en couleurs et en grand, dans le mur laisse libre a gauche de l'orateur.
+
+              Cette zone est a 254-255 du debut a la fin des deux prises — mesure image par image : le
+              mur y est brule, il n'y a rien a y perdre et toute la place a y gagner. Le pictogramme
+              **couleur** est le seul qui tienne sur ce blanc : le blanc y serait invisible, le marine y
+              ferait une tache morte.
+
+              Il est pose **dans** le cadre, donc rogne avec lui. Le jour ou l'orateur se recentrera, ou
+              ou la prise passera en `plein`, cette zone cessera d'etre libre : c'est alors le logo qu'il
+              faudra remonter sur le plateau, pas l'orateur qu'il faudra deplacer.
+            */}
+            <div
+              className="ol-picto"
+              style={{
+                position: 'absolute',
+                left: '7%',
+                top: '18%',
+                width: '27%',
+                opacity: interpolate(frame, [fps * 0.4, fps * 1.2], [0, 0.95], {
+                  extrapolateLeft: 'clamp',
+                  extrapolateRight: 'clamp',
+                }),
+              }}
+              dangerouslySetInnerHTML={{__html: PICTOGRAMME_COULEUR}}
+            />
           </div>
         </AbsoluteFill>
       ) : (
         children
       )}
 
-      {/* Le filet, en pied : la meme signature que les cartons, et il ne mord pas sur les sous-titres. */}
+      {/*
+        Le filet, en pied : la meme signature que les cartons, et il ne mord pas sur les sous-titres.
+
+        Il est **estompe**, parce qu'il sert aussi de rail a la barre de progression, qui le repasse en
+        pleines couleurs jusqu'a l'endroit ou l'on en est. A pleine opacite les deux se confondaient et
+        la progression ne se voyait pas — constate au rendu, et sur rien d'autre.
+      */}
       <div
         style={{
           position: 'absolute',
@@ -112,6 +143,7 @@ export const Fond: React.FC<{nature: NatureDuFond; children: React.ReactNode}> =
           bottom: 0,
           height: 8 * e,
           backgroundImage: FILET,
+          opacity: 0.22,
         }}
       />
     </AbsoluteFill>

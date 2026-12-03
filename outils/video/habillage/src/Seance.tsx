@@ -2,10 +2,20 @@ import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useVideoConfig} from
 import {Bandeau} from './Bandeau';
 import {Carton} from './Carton';
 import {Fond, NatureDuFond} from './Fond';
+import {Generique} from './Generique';
 import {COULEURS} from './charte';
 import {Plaque} from './Plaque';
+import {Progression} from './Progression';
 import {SousTitres} from './SousTitres';
+import {DUREE_VOLET_S, Volet} from './Volet';
 
+/**
+ * Le generique precede le carton : il annonce l'academie, le carton annonce la seance.
+ *
+ * Deux secondes. Toute seconde de plus est prise sur l'attention de quelqu'un qui a clique pour
+ * apprendre, et un generique trop long se saute — en emportant le debut du cours.
+ */
+export const DUREE_GENERIQUE_S = 2;
 export const DUREE_CARTON_S = 2.5;
 export const DUREE_PLAQUE_S = 2.5;
 /** Le bandeau se retire une fois la seance lancee : il rappelle ou l'on est, il n'habite pas l'ecran. */
@@ -55,16 +65,24 @@ export const Seance: React.FC<SeanceProps> = ({
   sousTitres,
 }) => {
   const {fps} = useVideoConfig();
+  const generique = Math.round(DUREE_GENERIQUE_S * fps);
   const carton = Math.round(DUREE_CARTON_S * fps);
   const corps = Math.round(dureeVideo * fps);
+  const ouverture = generique + carton;
+  const volet = Math.round(DUREE_VOLET_S * fps);
+  const demiVolet = Math.round(volet / 2);
 
   return (
     <AbsoluteFill style={{backgroundColor: COULEURS.nuit}}>
-      <Sequence durationInFrames={carton}>
+      <Sequence durationInFrames={generique}>
+        <Generique parcours={parcours} />
+      </Sequence>
+
+      <Sequence from={generique} durationInFrames={carton}>
         <Carton titre={titre} parcours={parcours} mention={mention} />
       </Sequence>
 
-      <Sequence from={carton} durationInFrames={corps}>
+      <Sequence from={ouverture} durationInFrames={corps}>
         <Fond nature={fond}>
           {video ? (
             <OffthreadVideo src={staticFile(video)} />
@@ -76,11 +94,27 @@ export const Seance: React.FC<SeanceProps> = ({
         <Sequence durationInFrames={Math.round(DUREE_BANDEAU_S * fps)}>
           <Bandeau parcours={parcours} mention={mention} />
         </Sequence>
+        <Progression />
         <SousTitres repliques={sousTitres} />
       </Sequence>
 
-      <Sequence from={carton + corps}>
+      <Sequence from={ouverture + corps}>
         <Plaque parcours={parcours} />
+      </Sequence>
+
+      {/*
+        Les volets passent en dernier : ils recouvrent tout, y compris les sous-titres, le temps du
+        balayage. Chacun est centre sur une jointure — il mord la fin de la sequence qui s'acheve et le
+        debut de celle qui commence — et sa duree n'entre jamais dans le total du rendu.
+      */}
+      <Sequence from={generique - demiVolet} durationInFrames={volet}>
+        <Volet />
+      </Sequence>
+      <Sequence from={ouverture - demiVolet} durationInFrames={volet}>
+        <Volet />
+      </Sequence>
+      <Sequence from={ouverture + corps - demiVolet} durationInFrames={volet}>
+        <Volet />
       </Sequence>
     </AbsoluteFill>
   );
