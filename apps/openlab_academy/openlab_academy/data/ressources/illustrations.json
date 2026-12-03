@@ -425,7 +425,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://commons.wikimedia.org/wiki/File:Tone_Check%27s_SLO_dashboard_in_Grafana.png",
       "sujet": "Les trois mesures d'un service en production : disponibilité relevée, objectif annoncé, budget d'erreur restant",
-      "empreinte": "0d2425c1804226a8e96548361fd812c39b8a2d5afd7f9415a10c49e21b49d921",
+      "empreinte": "d8b48215bc03f5c076a3481efb9f1b494923aefd13f20926e2ba98c8ef6e5f39",
       "credit": "Tone Check's SLO dashboard in Grafana, LToscano (WMF), CC BY-SA 4.0",
       "cadre": [
         0.43,
@@ -563,6 +563,25 @@
       "sujet": "Multi-tete, requete groupee et multi-requete : combien de tetes de cles et de valeurs",
       "empreinte": "32b2020012f38338ba67c5bfe83dcc1f633280a39a1bb562514e957ac8282b4c",
       "credit": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, figure 2, Ainslie et al., CC BY 4.0"
+    },
+    {
+      "nom": "source-echantillonnage-mesure.png",
+      "auteur_court": "Hjhornbeck",
+      "origine": "commons",
+      "ref": "File:Top token probabilities, chain of thought response only, for GPT-OSS (20b).svg",
+      "auteur": "Hjhornbeck",
+      "oeuvre": "Top token probabilities, chain of thought response only, for GPT-OSS (20b)",
+      "licence": "CC BY-SA 4.0",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Top_token_probabilities,_chain_of_thought_response_only,_for_GPT-OSS_(20b).svg",
+      "sujet": "Les candidats et leurs probabilites, jeton apres jeton, sur une generation reelle",
+      "cadre": [
+        0.0,
+        0.0,
+        0.22,
+        1.0
+      ],
+      "empreinte": "1196c62c415abb69bc79d894865558eb8d50ddbfab14fad504e5c3bd47da86f4",
+      "credit": "Top token probabilities, chain of thought response only, for GPT-OSS (20b), Hjhornbeck, CC BY-SA 4.0"
     }
   ]
 }

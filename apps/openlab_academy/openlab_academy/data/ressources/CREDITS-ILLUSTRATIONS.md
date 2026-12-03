@@ -181,5 +181,6 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-jetons-deux-encodeurs.png` | Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs, figure 3 | Aaditya K. Singh, DJ Strouse | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2402.14903 |
 | `source-horizon-metr.png` | Measuring AI Ability to Complete Long Software Tasks, figure 1 | Thomas Kwa, Ben West, Joel Becker, Amy Deng et al. (METR) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2503.14499 |
 | `source-gqa-tetes.png` | GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, figure 2 | Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, Sumit Sanghai | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2305.13245 |
+| `source-echantillonnage-mesure.png` | Top token probabilities, chain of thought response only, for GPT-OSS (20b) | Hjhornbeck | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Top_token_probabilities,_chain_of_thought_response_only,_for_GPT-OSS_(20b).svg |
 
 <!-- illustrations-sourcees:fin -->

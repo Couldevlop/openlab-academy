@@ -1145,6 +1145,13 @@ blocs:
             figures:
               - nom: temperature-echantillonnage.svg
                 legende: La même distribution de scores, tirée à froid puis à chaud
+              - nom: source-echantillonnage-mesure.png
+                legende: >-
+                  Une génération réelle, jeton après jeton : chaque colonne
+                  montre les candidats et leur probabilité, une croix quand le plus probable a été retenu,
+                  un point quand un autre a été tiré. Vue sur le premier cinquième de la figure, pour que
+                  les jetons restent lisibles. Top token probabilities, chain of thought response only, for
+                  GPT-OSS (20b), Hjhornbeck, CC BY-SA 4.0
             tableaux:
               - titre: Les réglages d'échantillonnage, et quand les toucher
                 entetes: [Réglage, Effet, Valeur conseillée pour un agent]

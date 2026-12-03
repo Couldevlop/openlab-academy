@@ -140,9 +140,20 @@ def _rendre_commons(entree: dict) -> bytes:
                          f"relevée « {relevee} » sur Commons. Le catalogue a vieilli : "
                          "relire la page du fichier avant de republier.")
     if entree.get("cadre"):
-        # Le recadrage lit l'original, jamais la vignette : découper dans une image déjà réduite
-        # rendrait illisible la part qu'on garde, ce qui est précisément ce qu'on cherche à éviter.
-        return _recadrer(_lire(infos["url"], timeout=180), entree["cadre"])
+        # Le recadrage ne lit pas la vignette servie : découper dans une image déjà réduite rendrait
+        # illisible la part qu'on garde, ce qui est précisément ce qu'on cherche à éviter. Il ne lit
+        # pas non plus l'original, qui est souvent un SVG : PIL ne sait pas l'ouvrir, et la figure
+        # échouait au téléchargement sans que la licence ni le cadre soient en cause.
+        #
+        # On demande donc un rendu assez large pour que la part gardée arrive à pleine taille : un
+        # quart d'image voulu en 1600 px se fait rendre en 6400, puis se découpe. Pour un fichier
+        # matriciel, le serveur plafonne de lui-même à la taille de l'original, rien n'est inventé.
+        gauche, _, droite, _ = entree["cadre"]
+        params["iiurlwidth"] = str(max(1, min(8000, round(LARGEUR_MAX / max(droite - gauche, 0.01)))))
+        large = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
+        rendu = next(iter(json.loads(_lire(large, timeout=120).decode("utf-8"))
+                          ["query"]["pages"].values()))["imageinfo"][0]
+        return _recadrer(_lire(rendu.get("thumburl") or rendu["url"], timeout=180), entree["cadre"])
     return _lire(infos.get("thumburl") or infos["url"])
 
 
