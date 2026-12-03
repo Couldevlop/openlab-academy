@@ -16,7 +16,7 @@ from lms.lms.permissions import can_access_lesson
 from openlab_academy.application.acces_exercices import EnregistrerOuverture, VerifierAccesExercices
 from openlab_academy.application.acces_parcours import cours_bloques, parcours_bloque, redirection_paiement
 from openlab_academy.application.achevement import AutoriserAchevement, seance_a_noter
-from openlab_academy.domain.progression import AVIS, SeanceVerrouillee
+from openlab_academy.domain.progression import AVIS, POINTS, SeanceVerrouillee
 from openlab_academy.infrastructure import reglages_source_frappe
 from openlab_academy.infrastructure.progression_frappe import DepotProgressionFrappe
 from openlab_academy.application.visibilite import Refus, Visibilite, redirection
@@ -374,6 +374,9 @@ def _exiger_avis_de_la_precedente(cours: str, lecon: str | None) -> None:
     frappe.local.response["manques"] = [AVIS]
     frappe.local.response["lecon"] = precedente
     frappe.local.response["titre"] = frappe.db.get_value("Course Lesson", precedente, "title") or ""
+    # Les propositions voyagent avec le refus : le script les affiche sans les connaître, et il n'y
+    # a qu'un endroit où les écrire, les relire ou les traduire.
+    frappe.local.response["points"] = [{"code": code, "libelle": _(libelle)} for code, libelle in POINTS]
     raise SeanceInachevee(_("Donnez votre avis sur la leçon précédente pour continuer."), (AVIS,))
 
 

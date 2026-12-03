@@ -8,7 +8,8 @@ import frappe
 from frappe import _
 
 from openlab_academy.application.achevement import AutoriserAchevement
-from openlab_academy.domain.progression import AVIS, AvisInvalide, valider_etoiles
+from openlab_academy.domain.progression import (AVIS, POINTS, AvisInvalide, valider_etoiles,
+                                                valider_points)
 from openlab_academy.entrypoints import lms
 from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
 from openlab_academy.infrastructure import reglages_source_frappe
@@ -16,7 +17,7 @@ from openlab_academy.infrastructure.progression_frappe import DOCTYPE_AVIS, Depo
 
 
 @frappe.whitelist()
-def noter_lecon(lecon: str, etoiles) -> dict:
+def noter_lecon(lecon: str, etoiles, points=None) -> dict:
     """Enregistre l'avis, ou dit pourquoi il est refusé.
 
     L'apprenant vient de la session, jamais du corps de la requête : sans cela, n'importe quel
@@ -37,6 +38,9 @@ def noter_lecon(lecon: str, etoiles) -> dict:
 
     try:
         note = valider_etoiles(etoiles)
+        # Le corps arrive en JSON, donc la liste arrive en liste ; un envoi en formulaire la
+        # porterait en texte. On accepte les deux plutôt que de perdre l'avis sur une forme.
+        coches = valider_points(frappe.parse_json(points) if isinstance(points, str) else points)
     except AvisInvalide as refus:
         frappe.throw(str(refus))
 
@@ -58,7 +62,11 @@ def noter_lecon(lecon: str, etoiles) -> dict:
                 "deja": True}
     frappe.get_doc({"doctype": DOCTYPE_AVIS, "apprenant": apprenant, "lecon": lecon,
                     "cours": cours, "etoiles": note,
-                    "donne_le": frappe.utils.now_datetime()}).insert(ignore_permissions=True)
+                    "donne_le": frappe.utils.now_datetime(),
+                    # Une case par proposition : l'équipe les compte et les croise depuis la console,
+                    # sans rien écrire. Ce qui reste à zéro est ce qui est à reprendre.
+                    **{"point_" + code: int(code in coches) for code, _ in POINTS},
+                    }).insert(ignore_permissions=True)
     return {"etoiles": note, "deja": False}
 
 

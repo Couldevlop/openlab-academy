@@ -13,6 +13,7 @@ const NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
 const PRECEDENTE = 'lecon-01-01'
 
 interface Fenetre {
+  csrf_token?: string
   fetch: ReturnType<typeof vi.fn>
   /** L'espion d'origine : après `charger`, `fetch` est l'enveloppe et n'a plus de `.mock`. */
   espion: ReturnType<typeof vi.fn>
@@ -28,7 +29,20 @@ function json(corps: unknown, statut = 417): Response {
 }
 
 // Le refus nomme la séance à noter — la précédente — et non celle qu'on demande à ouvrir.
-const REFUS = { exc_type: 'SeanceInachevee', manques: ['avis'], lecon: PRECEDENTE, titre: '01 · Histoire' }
+const PROPOSITIONS = [
+  { code: 'sujet', libelle: 'Le sujet m’intéresse et me servira.' },
+  { code: 'explications', libelle: 'Les explications sont claires.' },
+  { code: 'exemples', libelle: 'Les exemples m’ont aidé.' },
+  { code: 'attentes', libelle: 'La leçon correspond à mon attente.' },
+  { code: 'rythme', libelle: 'La durée me convient.' },
+]
+const REFUS = {
+  exc_type: 'SeanceInachevee',
+  manques: ['avis'],
+  lecon: PRECEDENTE,
+  titre: '01 · Histoire',
+  points: PROPOSITIONS,
+}
 
 /** Une fenêtre dont les appels rendent `reponses` dans l'ordre, le dernier valant pour la suite. */
 function fenetre(...reponses: Response[]): Fenetre {
@@ -40,6 +54,7 @@ function fenetre(...reponses: Response[]): Fenetre {
   return {
     fetch: espion,
     espion,
+    csrf_token: 'jeton-de-session',
     document: globalThis.document,
     location: { origin: 'http://lms.localhost:8000' },
   }
@@ -62,6 +77,23 @@ function etoile(n: number): HTMLElement | null {
   return globalThis.document.querySelector(`.ol-avis [data-etoiles="${n}"]`)
 }
 
+function detail(): HTMLElement | null {
+  return globalThis.document.querySelector('.ol-avis [data-detail]')
+}
+
+function point(code: string): HTMLInputElement | null {
+  return globalThis.document.querySelector(`.ol-avis input[data-point="${code}"]`)
+}
+
+function valider(): HTMLElement | null {
+  return globalThis.document.querySelector('.ol-avis [data-valider]')
+}
+
+function depot(w: Fenetre): RequestInit | undefined {
+  const appel = w.espion.mock.calls.find((a) => String(a[0]).indexOf(NOTER) !== -1)
+  return appel?.[1] as RequestInit | undefined
+}
+
 async function souffler(): Promise<void> {
   await new Promise((fin) => setTimeout(fin, 0))
 }
@@ -80,21 +112,119 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     for (let n = 1; n <= 5; n += 1) expect(etoile(n)).not.toBeNull()
   })
 
-  it('dépose la note choisie, puis rejoue la demande et rend sa réponse à l’appelant', async () => {
+  it('ne dépose rien au clic sur une étoile : il déroule les propositions', async () => {
+    const w = fenetre(json(REFUS))
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    expect(detail()).toBeNull()
+    etoile(4)?.click()
+    await souffler()
+    expect(detail()).not.toBeNull()
+    expect(popup()).not.toBeNull()
+    expect(depot(w)).toBeUndefined()
+    for (const p of PROPOSITIONS) expect(point(p.code)).not.toBeNull()
+  })
+
+  it('se déroule quel que soit le nombre d’étoiles', async () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      globalThis.document.body.innerHTML = ''
+      const w = fenetre(json(REFUS))
+      charger(w)
+      ouvrir(w)
+      await souffler()
+      etoile(n)?.click()
+      await souffler()
+      expect(detail(), `étoile ${n}`).not.toBeNull()
+    }
+  })
+
+  it('dépose la note et les cases cochées, rejoue, et rend la réponse à l’appelant', async () => {
     const w = fenetre(json(REFUS), json({ message: { progression: 'Complete' } }, 200))
     charger(w)
     const attendue = ouvrir(w)
     await souffler()
     etoile(4)?.click()
     await souffler()
-    const depot = w.espion.mock.calls.find((appel) => String(appel[0]).indexOf(NOTER) !== -1)
-    expect(depot).toBeDefined()
-    expect(JSON.parse(String((depot?.[1] as RequestInit).body))).toEqual({
+    point('sujet')?.click()
+    point('rythme')?.click()
+    valider()?.click()
+    await souffler()
+    expect(JSON.parse(String(depot(w)?.body))).toEqual({
       lecon: PRECEDENTE,
       etoiles: 4,
+      points: ['sujet', 'rythme'],
     })
     expect((await attendue).status).toBe(200)
     expect(popup()).toBeNull()
+  })
+
+  it('annonce chaque case par sa proposition, pas par « on »', async () => {
+    // Sans libellé porté sur la case elle-même, un lecteur d’écran annonce la valeur du champ.
+    const w = fenetre(json(REFUS))
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    etoile(3)?.click()
+    await souffler()
+    for (const p of PROPOSITIONS) {
+      expect(point(p.code)?.getAttribute('aria-label'), p.code).toBe(p.libelle)
+    }
+  })
+
+  it('accepte un avis sans aucune case cochée', async () => {
+    // Un apprenant qui n'a rien apprécié doit pouvoir le dire : c'est le signal le plus utile.
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    etoile(2)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    expect(JSON.parse(String(depot(w)?.body))).toEqual({ lecon: PRECEDENTE, etoiles: 2, points: [] })
+  })
+
+  it('laisse changer d’étoile avant de valider', async () => {
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    etoile(1)?.click()
+    await souffler()
+    etoile(5)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    expect(JSON.parse(String(depot(w)?.body)).etoiles).toBe(5)
+  })
+
+  it('porte le jeton CSRF de la session sur le dépôt', async () => {
+    // Sans lui, Frappe refuse tout POST : le dépôt échouait en silence et l’avis n’arrivait jamais.
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    etoile(5)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    const entetes = depot(w)?.headers as Record<string, string>
+    expect(entetes['X-Frappe-CSRF-Token']).toBe('jeton-de-session')
+  })
+
+  it('dépose sans jeton quand la page n’en porte pas', async () => {
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    delete w.csrf_token
+    charger(w)
+    ouvrir(w)
+    await souffler()
+    etoile(5)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    const entetes = depot(w)?.headers as Record<string, string>
+    expect('X-Frappe-CSRF-Token' in entetes).toBe(false)
   })
 
   it('ne note rien et rend le refus tel quel si l’apprenant referme', async () => {

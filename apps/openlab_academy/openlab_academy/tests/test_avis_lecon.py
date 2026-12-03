@@ -101,6 +101,37 @@ class TestNoterUneLecon(FrappeTestCase):
         self.assertEqual((seconde["etoiles"], seconde.get("deja")), (5, True))
         self.assertEqual(self.notes_posees(), [5])
 
+    def test_les_points_coches_sont_enregistres_un_par_un(self):
+        """Une case par proposition : l'équipe les compte depuis la console, sans rien écrire."""
+        self.terminer()
+        noter_lecon(self.lecon, 4, ["sujet", "rythme"])
+        pose = frappe.get_all(DOCTYPE_AVIS, {"lecon": self.lecon},
+                              ["point_sujet", "point_explications", "point_exemples",
+                               "point_attentes", "point_rythme"])[0]
+        self.assertEqual((pose.point_sujet, pose.point_rythme), (1, 1))
+        self.assertEqual((pose.point_explications, pose.point_exemples, pose.point_attentes), (0, 0, 0))
+
+    def test_un_avis_sans_aucune_case_passe(self):
+        """Un apprenant qui n'a rien apprécié doit pouvoir le dire : c'est le signal le plus utile."""
+        self.terminer()
+        noter_lecon(self.lecon, 1, [])
+        pose = frappe.get_all(DOCTYPE_AVIS, {"lecon": self.lecon}, ["etoiles", "point_sujet"])[0]
+        self.assertEqual((pose.etoiles, pose.point_sujet), (1, 0))
+
+    def test_un_point_inconnu_est_refuse_et_rien_n_est_ecrit(self):
+        """Les codes viennent du navigateur : ils ne sont jamais pris tels quels."""
+        self.terminer()
+        with self.assertRaises(frappe.exceptions.ValidationError):
+            noter_lecon(self.lecon, 4, ["sujet", "inventé"])
+        self.assertEqual(self.notes_posees(), [])
+
+    def test_les_points_arrives_en_texte_json_sont_lus(self):
+        """Un envoi en formulaire porterait la liste en texte : on ne perd pas l'avis sur une forme."""
+        self.terminer()
+        noter_lecon(self.lecon, 3, '["exemples"]')
+        self.assertEqual(frappe.get_all(DOCTYPE_AVIS, {"lecon": self.lecon},
+                                        pluck="point_exemples"), [1])
+
     def test_la_note_est_portee_au_compte_de_la_session(self):
         """Rien dans l'appel ne désigne l'apprenant : il vient de la session, et de là seulement."""
         self.terminer()

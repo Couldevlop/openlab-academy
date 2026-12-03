@@ -1,77 +1,112 @@
 {
- "doctype": "DocType",
- "name": "Avis Lecon OpenLab",
- "module": "OpenLab Academy",
- "custom": 0,
- "engine": "InnoDB",
  "autoname": "hash",
- "istable": 0,
- "issingle": 0,
- "track_changes": 0,
+ "creation": "2026-12-03 08:30:00",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
  "field_order": [
   "apprenant",
   "lecon",
   "cours",
   "etoiles",
+  "point_sujet",
+  "point_explications",
+  "point_exemples",
+  "point_attentes",
+  "point_rythme",
   "donne_le"
  ],
  "fields": [
   {
    "fieldname": "apprenant",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Apprenant",
    "options": "User",
    "reqd": 1,
-   "in_list_view": 1,
    "search_index": 1
   },
   {
    "fieldname": "lecon",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Leçon",
    "options": "Course Lesson",
    "reqd": 1,
-   "in_list_view": 1,
    "search_index": 1
   },
   {
    "fieldname": "cours",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Parcours",
    "options": "LMS Course",
    "reqd": 1,
-   "in_list_view": 1,
    "search_index": 1
   },
   {
+   "description": "De 1 à 5. Un entier, pas une fraction : le champ Rating du LMS stocke un nombre entre 0 et 1, ce qui se relit mal dans un export.",
    "fieldname": "etoiles",
    "fieldtype": "Int",
-   "label": "Étoiles",
-   "reqd": 1,
    "in_list_view": 1,
-   "description": "De 1 à 5. Un entier, pas une fraction : le champ Rating du LMS stocke un nombre entre 0 et 1, ce qui se relit mal dans un export."
+   "label": "Étoiles",
+   "reqd": 1
   },
   {
    "fieldname": "donne_le",
    "fieldtype": "Datetime",
+   "in_list_view": 1,
    "label": "Donné le",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "point_sujet",
+   "fieldtype": "Check",
+   "label": "Le sujet m'intéresse et me servira."
+  },
+  {
+   "default": "0",
+   "fieldname": "point_explications",
+   "fieldtype": "Check",
+   "label": "Les explications sont claires et faciles à suivre."
+  },
+  {
+   "default": "0",
+   "fieldname": "point_exemples",
+   "fieldtype": "Check",
+   "label": "Les exemples et les figures m'ont aidé à comprendre."
+  },
+  {
+   "default": "0",
+   "fieldname": "point_attentes",
+   "fieldtype": "Check",
+   "label": "La leçon correspond à ce que j'attendais."
+  },
+  {
+   "default": "0",
+   "fieldname": "point_rythme",
+   "fieldtype": "Check",
+   "label": "La durée et le rythme me conviennent."
   }
  ],
+ "in_create": 1,
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-12-03 08:30:00",
+ "modified_by": "Administrator",
+ "module": "OpenLab Academy",
+ "name": "Avis Lecon OpenLab",
+ "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
+   "export": 1,
    "read": 1,
    "report": 1,
-   "export": 1
+   "role": "System Manager"
   }
  ],
- "owner": "Administrator",
- "modified_by": "Administrator",
- "creation": "2026-12-03 08:30:00",
- "modified": "2026-12-03 08:30:00",
  "sort_field": "modified",
  "sort_order": "DESC",
- "in_create": 1
+ "track_changes": 0
 }

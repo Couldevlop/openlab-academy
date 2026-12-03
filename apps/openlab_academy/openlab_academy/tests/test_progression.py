@@ -16,6 +16,8 @@ Règles pures, sans base : c'est ce qui décide de ce qu'un apprenant peut faire
 """
 import unittest
 
+from openlab_academy.domain import progression
+
 from openlab_academy.domain.parcours import Evaluations
 from openlab_academy.domain.progression import (AVIS, LIVRABLE, QUIZ, AvisInvalide, EtatSeance,
                                                 SeanceVerrouillee, SousParcoursVerrouille, manques,
@@ -194,3 +196,44 @@ class TestLaNoteEnEtoiles(unittest.TestCase):
         for valeur in ("", None, "quatre", "3.5", []):
             with self.subTest(valeur=valeur), self.assertRaises(AvisInvalide):
                 valider_etoiles(valeur)
+
+
+class TestLesPointsDeLAvis(unittest.TestCase):
+    """Après les étoiles, ce que l'apprenant a apprécié — et, par ce qu'il laisse vide, ce qu'il n'a
+    pas apprécié. C'est ce creux qui dit à l'équipe où le travail porte.
+
+    Les codes viennent du navigateur : ils sont vérifiés ici, jamais pris tels quels.
+    """
+
+    def test_les_cinq_propositions_sont_offertes(self):
+        self.assertEqual(len(progression.POINTS), 5)
+        self.assertEqual(len({c for c, _ in progression.POINTS}), 5)
+
+    def test_chaque_proposition_porte_un_libelle(self):
+        for code, libelle in progression.POINTS:
+            with self.subTest(code):
+                self.assertTrue(code and libelle.strip())
+
+    def test_rien_coche_est_un_avis_valable(self):
+        """Un apprenant qui n'a rien apprécié doit pouvoir le dire. Forcer une case fausserait tout."""
+        self.assertEqual(progression.valider_points(None), ())
+        self.assertEqual(progression.valider_points([]), ())
+
+    def test_les_codes_connus_passent_dans_l_ordre_d_affichage(self):
+        codes = [c for c, _ in progression.POINTS]
+        self.assertEqual(progression.valider_points([codes[3], codes[0]]), (codes[0], codes[3]))
+
+    def test_un_doublon_ne_compte_qu_une_fois(self):
+        code = progression.POINTS[0][0]
+        self.assertEqual(progression.valider_points([code, code]), (code,))
+
+    def test_un_code_inconnu_est_refuse(self):
+        for valeur in (["inventé"], ["sujet", "inventé"], [""], [None], [{"a": 1}]):
+            with self.subTest(valeur), self.assertRaises(progression.AvisInvalide):
+                progression.valider_points(valeur)
+
+    def test_un_texte_n_est_pas_une_liste_de_points(self):
+        """Sans ce refus, « sujet » se lirait caractère par caractère et ne cocherait rien."""
+        for valeur in ("sujet", "", "sujet,explications"):
+            with self.subTest(valeur), self.assertRaises(progression.AvisInvalide):
+                progression.valider_points(valeur)

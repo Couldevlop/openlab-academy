@@ -93,6 +93,48 @@ _LIBELLES = {QUIZ: "le quiz, réussi en entier",
              AVIS: "votre avis sur cette leçon, en étoiles"}
 
 
+# Ce que l'apprenant peut dire, après les étoiles, de la leçon qu'il vient de finir. Il coche ce
+# qu'il a apprécié ; ce qu'il laisse vide est le signal utile — c'est là que le travail porte.
+#
+# Cinq propositions, et pas davantage : au-delà, on coche sans lire. Elles couvrent le thème, la
+# qualité de l'explication, les supports, l'attente de départ et le format. Chacune est formulée au
+# positif, pour qu'une case vide veuille dire une chose et une seule.
+#
+# Le code ne change jamais — c'est lui qui est stocké et compté. Le libellé, lui, peut être réécrit.
+POINTS = (
+    ("sujet", "Le sujet m'intéresse et me servira."),
+    ("explications", "Les explications sont claires et faciles à suivre."),
+    ("exemples", "Les exemples et les figures m'ont aidé à comprendre."),
+    ("attentes", "La leçon correspond à ce que j'attendais."),
+    ("rythme", "La durée et le rythme me conviennent."),
+)
+CODES_POINTS = frozenset(code for code, _ in POINTS)
+
+
+def valider_points(valeurs) -> tuple[str, ...]:
+    """Les points cochés, venus du navigateur : seuls les codes connus passent.
+
+    Rien de coché est un avis valable, et même précieux : un apprenant qui n'a rien apprécié doit
+    pouvoir le dire. Exiger une case rendrait la mesure fausse partout.
+
+    Une chaîne est refusée plutôt que parcourue : « sujet » se lirait caractère par caractère et ne
+    cocherait rien, sans que personne ne s'en aperçoive.
+    """
+    if valeurs is None:
+        return ()
+    if isinstance(valeurs, (str, bytes)) or not isinstance(valeurs, (list, tuple, set, frozenset)):
+        raise AvisInvalide(f"Points d'avis illisibles : {valeurs!r} (attendu une liste de codes).")
+    recus = set()
+    for v in valeurs:
+        if not isinstance(v, str):
+            raise AvisInvalide(f"Point d'avis illisible : {v!r}.")
+        recus.add(v)
+    inconnus = sorted(recus - CODES_POINTS)
+    if inconnus:
+        raise AvisInvalide(f"Point d'avis inconnu : {inconnus[0]!r}.")
+    return tuple(code for code, _ in POINTS if code in recus)
+
+
 def valider_etoiles(valeur) -> int:
     """La note vient du navigateur : elle est vérifiée ici, jamais prise telle quelle.
 

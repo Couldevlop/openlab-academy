@@ -45,6 +45,14 @@
     '.ol-avis-etoile:hover,.ol-avis-etoile.ol-pleine{color:#f59e0b}',
     '.ol-avis-fermer{background:none;border:0;color:#64748b;font-size:13px;cursor:pointer;',
     'text-decoration:underline}',
+    '.ol-avis-detail{text-align:left;border-top:1px solid #e2e8f0;padding-top:16px;margin-bottom:16px}',
+    '.ol-avis-consigne{font-size:13px;color:#475569;margin:0 0 12px}',
+    '.ol-avis-point{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#1e293b;',
+    'margin-bottom:10px;cursor:pointer;line-height:1.35}',
+    '.ol-avis-point input{margin-top:2px;width:16px;height:16px;flex:none;cursor:pointer}',
+    '.ol-avis-valider{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:9px 22px;',
+    'font-size:14px;cursor:pointer;margin-bottom:12px;width:100%}',
+    '.ol-avis-valider:hover{background:#0f172a}',
   ].join('')
 
   function feuille() {
@@ -61,8 +69,14 @@
     return corps.manques.length === 1 && corps.manques[0] === AVIS
   }
 
-  /** Ouvre le choix des étoiles. Rend la note choisie, ou 0 si l'apprenant referme. */
-  function demander(titre) {
+  /** Ouvre les étoiles, puis les propositions. Rend {etoiles, points}, ou null si l'apprenant referme.
+   *
+   * Deux temps, et c'est voulu : la note se donne d'un geste, et c'est une fois donnée qu'on
+   * demande pourquoi. Déplier les cinq propositions d'emblée ferait un formulaire, et un
+   * formulaire se saute. Le détail s'ouvre quel que soit le nombre d'étoiles : une bonne note a
+   * autant à apprendre à l'équipe qu'une mauvaise.
+   */
+  function demander(titre, propositions) {
     if (ouvert) return Promise.resolve(0)
     return new Promise(function (choisi) {
       ouvert = true
@@ -85,17 +99,18 @@
       var rangee = d.createElement('div')
       rangee.className = 'ol-avis-etoiles'
 
-      function fermer(note) {
+      function fermer(avis) {
         ouvert = false
         if (fond.parentNode) fond.parentNode.removeChild(fond)
         d.removeEventListener('keydown', touche)
-        choisi(note)
+        choisi(avis)
       }
       function touche(e) {
-        if (e.key === 'Escape') fermer(0)
+        if (e.key === 'Escape') fermer(null)
       }
 
       var boutons = []
+      var choix = 0
       function peindre(jusqu_a) {
         boutons.forEach(function (b, i) {
           b.className = 'ol-avis-etoile' + (i < jusqu_a ? ' ol-pleine' : '')
@@ -110,7 +125,9 @@
         etoile.setAttribute('aria-label', n + ' étoile' + (n > 1 ? 's' : ''))
         ;(function (note, bouton) {
           bouton.addEventListener('click', function () {
-            fermer(note)
+            choix = note
+            peindre(note)
+            deplier()
           })
           bouton.addEventListener('mouseenter', function () {
             peindre(note)
@@ -120,7 +137,55 @@
         rangee.appendChild(etoile)
       }
       rangee.addEventListener('mouseleave', function () {
-        peindre(0)
+        peindre(choix)
+      })
+
+      // Le dépliant : construit tout de suite, posé seulement au premier clic sur une étoile.
+      var detail = d.createElement('div')
+      detail.className = 'ol-avis-detail'
+      detail.setAttribute('data-detail', '1')
+      var consigne = d.createElement('p')
+      consigne.className = 'ol-avis-consigne'
+      consigne.textContent =
+        'Cochez ce que vous avez apprécié. Ce que vous laissez vide nous dit où progresser.'
+      detail.appendChild(consigne)
+      var cases = []
+      ;(propositions || []).forEach(function (p) {
+        if (!p || typeof p.code !== 'string') return
+        var ligne = d.createElement('label')
+        ligne.className = 'ol-avis-point'
+        var coche = d.createElement('input')
+        coche.type = 'checkbox'
+        coche.setAttribute('data-point', p.code)
+        var texte = d.createElement('span')
+        // textContent : le libellé vient du serveur, il ne doit pas pouvoir être du balisage.
+        var libelle = typeof p.libelle === 'string' ? p.libelle : p.code
+        texte.textContent = libelle
+        // Porté sur la case elle-même : sans lui, un lecteur d'écran annonce « on », la valeur du
+        // champ, et l'apprenant coche sans savoir quoi.
+        coche.setAttribute('aria-label', libelle)
+        ligne.appendChild(coche)
+        ligne.appendChild(texte)
+        detail.appendChild(ligne)
+        cases.push({ code: p.code, boite: coche })
+      })
+
+      var confirmer = d.createElement('button')
+      confirmer.type = 'button'
+      confirmer.className = 'ol-avis-valider'
+      confirmer.setAttribute('data-valider', '1')
+      confirmer.textContent = 'Valider mon avis'
+      confirmer.addEventListener('click', function () {
+        fermer({
+          etoiles: choix,
+          points: cases
+            .filter(function (c) {
+              return c.boite.checked
+            })
+            .map(function (c) {
+              return c.code
+            }),
+        })
       })
 
       var renoncer = d.createElement('button')
@@ -129,8 +194,14 @@
       renoncer.setAttribute('data-fermer', '1')
       renoncer.textContent = 'Plus tard'
       renoncer.addEventListener('click', function () {
-        fermer(0)
+        fermer(null)
       })
+
+      function deplier() {
+        if (detail.parentNode) return
+        boite.insertBefore(detail, renoncer)
+        boite.insertBefore(confirmer, renoncer)
+      }
 
       boite.appendChild(entete)
       boite.appendChild(sous)
@@ -143,13 +214,18 @@
     })
   }
 
-  function noter(lecon, etoiles) {
+  function noter(lecon, avis) {
+    // Frappe refuse tout POST sans son jeton de session. Le LMS le pose sur `window.csrf_token` et
+    // l'envoie sous ce nom d'en-tête ; on fait exactement comme lui. Sans cela le dépôt échoue en
+    // silence, le rejeu n'a pas lieu, et l'apprenant retrouve le même refus sans comprendre pourquoi.
+    var entetes = { 'Content-Type': 'application/json', Accept: 'application/json' }
+    if (w.csrf_token) entetes['X-Frappe-CSRF-Token'] = w.csrf_token
     return origine
       .call(w, NOTER, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: entetes,
         credentials: 'same-origin',
-        body: JSON.stringify({ lecon: lecon, etoiles: etoiles }),
+        body: JSON.stringify({ lecon: lecon, etoiles: avis.etoiles, points: avis.points }),
       })
       .then(function (r) {
         return !!(r && r.ok)
@@ -173,9 +249,11 @@
           if (!seul_l_avis_manque(corps) || typeof corps.lecon !== 'string' || !corps.lecon) {
             return reponse
           }
-          return demander(typeof corps.titre === 'string' ? corps.titre : '').then(function (note) {
-            if (!note) return reponse // « Plus tard » : le refus reste le refus
-            return noter(corps.lecon, note).then(function (depose) {
+          var propositions = Array.isArray(corps.points) ? corps.points : []
+          var titre = typeof corps.titre === 'string' ? corps.titre : ''
+          return demander(titre, propositions).then(function (avis) {
+            if (!avis || !avis.etoiles) return reponse // « Plus tard » : le refus reste le refus
+            return noter(corps.lecon, avis).then(function (depose) {
               if (!depose) return reponse
               // Rejeu : c'est la réponse de la seconde demande que reçoit le LMS, qui enchaîne.
               return origine.apply(soi, args)
