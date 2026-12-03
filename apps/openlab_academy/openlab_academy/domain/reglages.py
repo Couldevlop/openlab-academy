@@ -140,6 +140,11 @@ class Reglages:
     # sous une carte de filière au lieu de les lister à plat. Décocher laisse la liste d'origine du LMS.
     catalogue_unique: bool = True
 
+    # Progression verrouillee : une leçon ne se declare terminee que si tout ce qu'elle porte est fait
+    # (quiz au score exige, livrable depose, avis donne), et le LMS garde alors la suivante fermee.
+    # Decocher rend au LMS son comportement d'origine : un clic suffit a passer.
+    progression_verrouillee: bool = True
+
     def __post_init__(self):
         for champ in ("projets_par_portfolio", "heures_par_module", "questions_par_quiz", "tentatives_max",
                       "places_par_cohorte"):

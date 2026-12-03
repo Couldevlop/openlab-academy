@@ -3,7 +3,8 @@ from frappe.model.document import Document
 
 from openlab_academy.domain.reglages import ReglagesInvalides
 from openlab_academy.entrypoints import lancement
-from openlab_academy.infrastructure.reglages_frappe import appliquer_catalogue_unique
+from openlab_academy.infrastructure.reglages_frappe import (appliquer_catalogue_unique,
+                                                            appliquer_progression_verrouillee)
 from openlab_academy.infrastructure.reglages_source_frappe import vers_domaine
 
 
@@ -28,6 +29,8 @@ class ReglagesOpenLabAcademy(Document):
         # n'aurait d'effet qu'à la migration suivante — un réglage qui ne règle rien au moment où on le coche.
         if self.has_value_changed("catalogue_unique"):
             appliquer_catalogue_unique()
+        if self.has_value_changed("progression_verrouillee"):
+            appliquer_progression_verrouillee()
         if not self.has_value_changed("ouverture_lancement"):
             return
         lancement.appliquer_ouverture_reglee(commit=False)

@@ -49,12 +49,30 @@ def appliquer() -> None:
     _maj("Website Settings", {"app_name": marque["nom_plateforme"], "app_logo": marque["logo"],
                               "favicon": marque["logo"], "banner_image": _fichier_public(marque["logo"])})
     appliquer_catalogue_unique()
+    appliquer_progression_verrouillee()
     _maj("LMS Settings", {"default_currency": marque["devise"]})
     # langue, fuseau et devise étant réglés ici, l'assistant d'installation Frappe ne doit plus bloquer le bureau
     for app in frappe.get_all("Installed Application", pluck="name"):
         frappe.db.set_value("Installed Application", app, "is_setup_complete", 1)
     frappe.db.set_single_value("System Settings", "setup_complete", 1)
     frappe.db.set_default("desktop:home_page", "workspace")
+
+
+def appliquer_progression_verrouillee() -> None:
+    """Reporte la case « Progression verrouillée » sur chaque parcours.
+
+    Le verrou est un reglage du LMS, pose parcours par parcours (`enforce_lesson_completion`). Il
+    est donc ecrit sur tous, depuis un seul interrupteur : un parcours cree ou republie plus tard
+    le recevra au prochain passage, et l'administrateur n'a pas vingt cases a tenir d'accord.
+
+    Les parcours deja a la bonne valeur ne sont pas reecrits : chaque ecriture reveille les crochets
+    du LMS et reindexe le parcours, pour rien.
+    """
+    voulu = int(reglages_source_frappe.charger().progression_verrouillee)
+    for cours in frappe.get_all("LMS Course", ["name", "enforce_lesson_completion"]):
+        if int(cours.enforce_lesson_completion or 0) != voulu:
+            frappe.db.set_value("LMS Course", cours.name, "enforce_lesson_completion", voulu,
+                                update_modified=False)
 
 
 def appliquer_catalogue_unique() -> None:
