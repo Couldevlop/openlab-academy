@@ -45,9 +45,17 @@ tags: [IA agentique, Modèles de langage, Prompting, Coût des jetons, Mesure]
 card_gradient: Violet
 couverture: couverture-agents-ia-i.svg
 # Vidéo d'introduction du parcours : la carte la joue avant d'ouvrir la moindre leçon.
-# C'est le même fichier que l'intro de la séance 01, et non un doublon : un parcours n'a pas
-# d'introduction à lui, la sienne est celle par laquelle il commence.
-video: 19-agents-ia-comprendre/s01-intro.mp4
+#
+# Elle n'est PAS celle de la séance 01, et les confondre promettait l'une pour servir l'autre :
+# l'introduction du parcours dit à qui il s'adresse, ce qu'on en repart sachant faire et comment les
+# quatre sous-parcours s'enchaînent ; l'intro de la séance 01 entre dans la matière de cette séance.
+# Portées différentes, durées différentes, publics différents — l'une s'adresse à quelqu'un qui
+# hésite encore à s'inscrire.
+#
+# Le fichier attendu est « 19-agents-ia-comprendre/intro.mp4 », déposé comme les autres sous
+# sites/<site>/public/files/videos/. Tant qu'il n'est pas tourné, la clé reste absente et la carte
+# affiche la couverture : mieux vaut pas de vidéo qu'une vidéo qui tient une autre promesse.
+# video: 19-agents-ia-comprendre/intro.mp4
 gratuit: true
 acces_limite_a_la_cohorte: true
 mise_en_avant: false

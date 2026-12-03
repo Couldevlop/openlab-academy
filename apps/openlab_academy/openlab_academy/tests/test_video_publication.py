@@ -20,11 +20,23 @@ from openlab_academy.tests.fabriques import parcours_brut
 
 INTRO = "06-ia-agentique/s01-intro.mp4"
 DEMO = "01-developpeur-python/s03-demo-2.mp4"
+PARCOURS = "06-ia-agentique/intro.mp4"  # l'introduction du parcours, distincte de celle de la séance 01
 
 
 class TestLaFormeDUneVideo(unittest.TestCase):
     """La règle de nommage de `docs/produire-une-video.md` décide de toute la chaîne de montage : c'est
     elle qui permet au contrôle de retrouver le fichier."""
+
+    def test_l_introduction_d_un_parcours_a_son_nom_a_elle(self):
+        """Sans « s » et sans numéro de séance : c'est le parcours qu'elle ouvre, pas une séance.
+
+        Les deux vidéos ne disent pas la même chose et ne durent pas la même chose. L'introduction
+        du parcours dit à qui il s'adresse et où il mène ; l'intro de la séance 01 entre dans la
+        matière. Les confondre, c'est promettre l'une et servir l'autre.
+        """
+        for chemin in (PARCOURS, "00-fondamentaux-data-science/intro.mp4"):
+            with self.subTest(chemin):
+                self.assertEqual(valider_video(chemin), chemin)
 
     def test_un_chemin_d_atelier_a_la_regle_passe(self):
         for chemin in (INTRO, DEMO, "00-fondamentaux-data-science/s18-demo-10.mp4"):
@@ -42,7 +54,7 @@ class TestLaFormeDUneVideo(unittest.TestCase):
     def test_une_remontee_de_dossier_est_refusee(self):
         """OWASP A01 : la valeur vient d'un fichier de parcours, elle ne doit désigner que l'atelier."""
         for chemin in ("../../etc/passwd", "06-ia/../../secret.mp4", "/etc/passwd",
-                       "06-ia-agentique/s01-intro.mp4/../../x.mp4"):
+                       "06-ia-agentique/s01-intro.mp4/../../x.mp4", "06-ia-agentique/../intro.mp4"):
             with self.subTest(chemin), self.assertRaises(ParcoursInvalide):
                 valider_video(chemin)
 
