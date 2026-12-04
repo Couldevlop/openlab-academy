@@ -178,6 +178,27 @@ class TestUnSiteOuAucunMediaNEstDepose(unittest.TestCase):
                 videos_frappe.adresse(chemin, racine=self.jamais)
 
 
+class _SurUnSiteOuLesVideosSontDeposees(unittest.TestCase):
+    """Les tests qui éprouvent le refus passent par `racine_par_defaut()`, donc par le dossier réel du
+    site. Ils tenaient tant que l'absence d'un fichier suffisait à refuser, et ils sont devenus
+    dépendants de l'environnement le jour où le dossier *absent* est devenu un cas à part : verts sur
+    un poste où les films sont déposés, rouges sur un site neuf — la chaîne d'intégration — qui n'a
+    pas de dossier du tout.
+
+    Le dossier leur est donc donné : il existe, et il est vide. C'est l'état qu'ils veulent éprouver,
+    et ils le disent maintenant au lieu de l'emprunter au poste qui les lance.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self._videos = tempfile.TemporaryDirectory()
+        self.addCleanup(self._videos.cleanup)
+        depose = pathlib.Path(self._videos.name)
+        patch = mock.patch.object(videos_frappe, "racine_par_defaut", return_value=depose)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+
 class TestCeQuUnParcoursReference(unittest.TestCase):
     def parcours(self, *videos):
         brut = parcours_brut()
@@ -221,7 +242,7 @@ class TestLeManquantSeDit(unittest.TestCase):
         self.assertEqual(videos_frappe.manquantes([INTRO, ""], racine=self.racine), ())
 
 
-class TestLaPublicationRefuseUneVideoAbsente(unittest.TestCase):
+class TestLaPublicationRefuseUneVideoAbsente(_SurUnSiteOuLesVideosSontDeposees):
     """Le garde-fou du lot. Il s'exécute AVANT la purge du parcours : echouer apres avoir detruit le
     contenu existant laisserait le catalogue dans un etat pire qu'avant."""
 
@@ -257,7 +278,7 @@ class TestLaPublicationRefuseUneVideoAbsente(unittest.TestCase):
         self.assertLess(corps.index("_refuser_videos_absentes"), corps.index("self._purger("))
 
 
-class TestLeFichierDeParcoursALeDernierMot(unittest.TestCase):
+class TestLeFichierDeParcoursALeDernierMot(_SurUnSiteOuLesVideosSontDeposees):
     """Même règle que les retouches : ce qu'on a posé à la main dans l'application reste tant que le
     fichier ne le reprend pas."""
 
@@ -279,7 +300,7 @@ class TestLeFichierDeParcoursALeDernierMot(unittest.TestCase):
             DepotFrappe._video_de(self.module(INTRO), "")
 
 
-class TestLaVideoDuParcours(unittest.TestCase):
+class TestLaVideoDuParcours(_SurUnSiteOuLesVideosSontDeposees):
     """La vidéo d'introduction du parcours : celle que sa carte joue, avant d'ouvrir la moindre leçon.
 
     Elle ne suit pas une règle de nommage à elle. Un parcours n'a pas de vidéo propre à produire : son
