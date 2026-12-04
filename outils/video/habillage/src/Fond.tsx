@@ -109,51 +109,51 @@ export const Fond: React.FC<{nature: NatureDuFond; children: React.ReactNode}> =
               faudra remonter sur le plateau, pas l'orateur qu'il faudra deplacer.
             */}
             <div
-              className="ol-picto"
+              className="ol-marque"
               style={{
                 position: 'absolute',
                 left: '7%',
                 top: '18%',
                 width: '27%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
                 opacity: interpolate(frame, [fps * 0.4, fps * 1.2], [0, 0.95], {
                   extrapolateLeft: 'clamp',
                   extrapolateRight: 'clamp',
                 }),
               }}
-              dangerouslySetInnerHTML={{__html: PICTOGRAMME_COULEUR}}
-            />
-
-            {/*
-              Le nom, juste sous le pictogramme. Seul, un symbole ne se lit pas : une video qui sort de
-              la plateforme doit dire d'ou elle vient, et c'est le mur qu'on a devant les yeux pendant
-              toute la seance.
-
-              En marine, et non en blanc : le mur est brule a 254-255, un texte blanc y disparaitrait.
-              L'objection faite plus haut au marine visait le *pictogramme* — une forme pleine y aurait
-              fait une tache morte ; quelques lettres, elles, se lisent.
-            */}
-            <div
-              className="ol-nom"
-              style={{
-                position: 'absolute',
-                left: '7%',
-                top: '18%',
-                width: '27%',
-                marginTop: '1.5%',
-                transform: 'translateY(100%)',
-                fontFamily: TITRAGE,
-                fontSize: '2.1vw',
-                fontWeight: 800,
-                letterSpacing: '0.06em',
-                color: COULEURS.marine,
-                textAlign: 'center',
-                opacity: interpolate(frame, [fps * 0.6, fps * 1.4], [0, 0.95], {
-                  extrapolateLeft: 'clamp',
-                  extrapolateRight: 'clamp',
-                }),
-              }}
             >
-              OpenLab Academy
+              <div
+                className="ol-picto"
+                style={{width: '100%'}}
+                dangerouslySetInnerHTML={{__html: PICTOGRAMME_COULEUR}}
+              />
+              {/*
+                Le nom, sous le pictogramme et dans le meme flux : une colonne, et non deux blocs
+                absolus. Poses tous deux en `top: 18%`, il aurait fallu decaler le second de la
+                hauteur du premier — et `translateY(100%)` decale un element de *sa* hauteur, pas
+                de celle du voisin. Le nom serait tombe sur le logo.
+
+                En marine, et non en blanc : le mur est brule a 254-255, un texte blanc y
+                disparaitrait. L'objection faite plus haut au marine visait le *pictogramme* — une
+                forme pleine y aurait fait une tache morte ; quelques lettres, elles, se lisent.
+              */}
+              <div
+                className="ol-nom"
+                style={{
+                  marginTop: 14 * e,
+                  fontFamily: TITRAGE,
+                  fontSize: 46 * e,
+                  fontWeight: 800,
+                  letterSpacing: 2 * e,
+                  color: COULEURS.marine,
+                  textAlign: 'center',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                OpenLab Academy
+              </div>
             </div>
           </div>
         </AbsoluteFill>
