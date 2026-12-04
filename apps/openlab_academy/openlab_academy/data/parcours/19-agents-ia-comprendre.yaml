@@ -52,10 +52,11 @@ couverture: couverture-agents-ia-i.svg
 # Portées différentes, durées différentes, publics différents — l'une s'adresse à quelqu'un qui
 # hésite encore à s'inscrire.
 #
-# Le fichier attendu est « 19-agents-ia-comprendre/intro.mp4 », déposé comme les autres sous
-# sites/<site>/public/files/videos/. Tant qu'il n'est pas tourné, la clé reste absente et la carte
-# affiche la couverture : mieux vaut pas de vidéo qu'une vidéo qui tient une autre promesse.
-# video: 19-agents-ia-comprendre/intro.mp4
+# Le film existe : il était la première minute et demie de la prise de la séance 01, qui ouvrait le
+# parcours avant d'enchaîner sur la partie I. Les deux portées ont été séparées à la couture, que la
+# voix porte — « Alors, sans tarder, on commence par la partie I. » Le montage complet est conservé
+# au studio sous « s01-intro.complet.mp4 ».
+video: 19-agents-ia-comprendre/intro.mp4
 gratuit: true
 acces_limite_a_la_cohorte: true
 mise_en_avant: false
