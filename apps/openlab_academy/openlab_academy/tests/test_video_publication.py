@@ -138,6 +138,46 @@ class TestLAdresseServie(unittest.TestCase):
             videos_frappe.adresse(INTRO, racine=self.racine)
 
 
+class TestUnSiteOuAucunMediaNEstDepose(unittest.TestCase):
+    """Le dossier des vidéos n'existe pas encore : ce n'est pas une faute de frappe, c'est un site neuf.
+
+    Le refus ci-dessus protège d'une vraie faute : un chemin mal écrit publiait un lecteur vide, et
+    personne ne le voyait avant l'apprenant. Mais il ne distinguait pas cette faute d'un site où aucun
+    média n'a encore été déposé — et c'est l'état de tout site à son installation, chaîne d'intégration
+    comprise. L'installation y mourait : la publication des parcours échouait, puis l'ouverture de la
+    cohorte pilote ne retrouvait pas son cours.
+
+    Les deux cas se distinguent par le dossier lui-même. Absent, aucun média n'est déposé : la leçon se
+    publie sans vidéo — pas un lecteur vide, pas de vidéo du tout. Présent, les vidéos sont déposées et
+    celle qui manque manque vraiment : le refus reste entier.
+    """
+
+    def setUp(self):
+        self.dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dossier.cleanup)
+        # le dossier des vidéos sous un parent qui existe, et qu'on ne crée pas
+        self.jamais = pathlib.Path(self.dossier.name) / "videos"
+
+    def test_sans_dossier_de_videos_la_lecon_se_publie_sans_video(self):
+        self.assertEqual(videos_frappe.adresse(INTRO, racine=self.jamais), "")
+
+    def test_sans_dossier_de_videos_rien_n_est_porte_manquant(self):
+        self.assertEqual(videos_frappe.manquantes((INTRO, DEMO, PARCOURS), racine=self.jamais), ())
+
+    def test_un_dossier_present_mais_vide_refuse_toujours(self):
+        """Le contraste, et la raison d'être du garde-fou : là, la vidéo manque vraiment."""
+        self.jamais.mkdir()
+        with self.assertRaises(videos_frappe.VideoAbsente):
+            videos_frappe.adresse(INTRO, racine=self.jamais)
+
+    def test_la_tolerance_n_ouvre_pas_la_sortie_du_dossier(self):
+        """Un chemin qui remonte ne doit pas devenir recevable parce que le dossier manque : ce serait
+        échanger un garde-fou de publication contre un contournement de sécurité."""
+        for chemin in ("../s01-intro.mp4", "/etc/passwd", "06-ia/../../s01-intro.mp4"):
+            with self.subTest(chemin), self.assertRaises(videos_frappe.VideoAbsente):
+                videos_frappe.adresse(chemin, racine=self.jamais)
+
+
 class TestCeQuUnParcoursReference(unittest.TestCase):
     def parcours(self, *videos):
         brut = parcours_brut()
