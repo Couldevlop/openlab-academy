@@ -34,7 +34,11 @@ VERS = pathlib.Path("D:/OPENLAB/studio-academy/brut")
 
 # Plus lent que les 2,6 mots par seconde d'une prise face caméra : la voix off laisse l'image se
 # lire, et un dessin qu'on ne laisse pas respirer ne sert à rien.
-MOTS_PAR_SECONDE = 2.3
+#
+# Mesuré, et non suppose : les prises du 4 décembre des séances 02 et 03 font 454 mots en 219,8 s,
+# soit 2,07 mots par seconde. J'avais écrit 2,3 d'après le débit face caméra, et c'était trop
+# optimiste de 11 % — assez pour qu'un script annoncé à 1 min 52 sorte à plus de deux minutes.
+MOTS_PAR_SECONDE = 2.05
 
 # Chaque script : (clé de fichier, numéro de séance, titre de la séance, [(repère, [lignes], image)]).
 # Une ligne = une phrase = une respiration : au prompteur, deux phrases sur une ligne s'entendent
@@ -130,8 +134,7 @@ VOIX_OFF = [
     ("I.J.voix", "Jalon I", "Jalon I : le registre de prompts et le plafond de coût",
      [("0:00 – 0:16 · Deux chiffres, et rien d'autre",
        ["Un agent se juge sur deux chiffres : ce qu'il réussit, et ce qu'il coûte.",
-        "Les deux se mesurent sur le langage, avant que l'agent existe.",
-        "C'est tout ce que ce jalon vous demande d'écrire."],
+        "Les deux se mesurent sur le langage, avant que l'agent existe."],
        "Dessin : deux cadrans côte à côte, « réussite » et « coût », aiguilles à zéro."),
 
       ("0:16 – 0:46 · Ce qui compte comme mesure",
@@ -148,19 +151,19 @@ VOIX_OFF = [
        ["Un prompt qui réussit les huit cas simples et échoue sur les deux pièges n'est pas un "
         "mauvais prompt.",
         "C'est un prompt dangereux.",
-        "Deux choses, elles, retirent la recevabilité du jalon.",
+        "Deux choses retirent la recevabilité.",
         "Une mesure qui appelle le réseau.",
-        "Et un jeu d'essai dont les attentes ont été écrites après les réponses du modèle.",
+        "Et des attentes écrites après les réponses du modèle.",
         "Celle-là ne se lit pas dans le code, elle se lit dans l'historique du dépôt."],
        "Dessin : un tampon « irrecevable », puis une frise de commits où les attentes arrivent "
        "après la première mesure, surlignée en rouge."),
 
       ("1:12 – 1:48 · Ce que vous rendez",
        ["Vous livrez le dossier de langage de l'agent de recouvrement.",
-        "Les prompts versionnés, chacun avec sa date, son auteur et le motif du changement.",
+        "Les prompts versionnés : date, auteur, motif du changement.",
         "Le jeu d'essai de dix cas, attentes versionnées avant la première mesure.",
-        "Le relevé qui compare deux versions, et dit de combien l'une gagne.",
-        "La note de coût, avec un plafond calculé et le prix des jetons cité et daté.",
+        "Le relevé qui compare deux versions, et de combien l'une gagne.",
+        "La note de coût : un plafond calculé, le prix des jetons cité et daté.",
         "Tout tourne hors ligne, sur le modèle simulé, en une seule commande.",
         "Aucun agent n'est encore écrit.",
         "Ce que vous rendez est ce qui le rendra mesurable quand il existera."],
