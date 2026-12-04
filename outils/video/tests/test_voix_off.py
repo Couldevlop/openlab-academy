@@ -22,6 +22,13 @@ sys.path.insert(0, str(RACINE))
 
 import voix_off  # noqa: E402
 
+try:  # python-docx est un moteur de rendu, pas une dependance de ce qui decide
+    import docx  # noqa: F401
+    RENDU_POSSIBLE = True
+except ImportError:  # pragma: no cover - vrai sur la chaine, faux sur le poste
+    RENDU_POSSIBLE = False
+
+
 PARCOURS = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "data"
             / "parcours" / "19-agents-ia-comprendre.yaml")
 LIMITE = 120.0  # secondes : « moins de 2 min », la contrainte posée pour ces vidéos
@@ -121,6 +128,8 @@ class TestLaLigneDeCommande(unittest.TestCase):
                 self.assertEqual(voix_off.main([drapeau]), 0)
                 self.assertEqual(sorted(pathlib.Path(vide).iterdir()), [])
 
+    @unittest.skipUnless(RENDU_POSSIBLE, "python-docx absent : le rendu ne peut pas etre "
+                         "exerce, mais tout ce qui decide l a ete au-dessus")
     def test_un_dossier_donne_recoit_les_deux_fichiers_par_script(self):
         with tempfile.TemporaryDirectory() as dossier:
             self.assertEqual(voix_off.main([dossier]), 0)

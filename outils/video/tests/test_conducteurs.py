@@ -22,6 +22,13 @@ sys.path.insert(0, str(RACINE))
 
 import conducteurs  # noqa: E402
 
+try:  # python-docx est un moteur de rendu, pas une dependance de ce qui decide
+    import docx  # noqa: F401
+    RENDU_POSSIBLE = True
+except ImportError:  # pragma: no cover - vrai sur la chaine, faux sur le poste
+    RENDU_POSSIBLE = False
+
+
 PLAN = RACINE.parents[1] / "docs" / "Ressources" / "plan-tournage-ia-agentique.md"
 # Une ligne de capsule visage : « | I.1.4 | titre | 6 min | **visage** | »
 LIGNE_VISAGE = re.compile(r"^\|\s*([IV]+\.[0-9J]+\.[0-9]+)\s*\|[^|]*\|[^|]*\|\s*\*\*visage\*\*")
@@ -102,6 +109,8 @@ class TestLaLigneDeCommande(unittest.TestCase):
                 finally:
                     os.chdir(depart)
 
+    @unittest.skipUnless(RENDU_POSSIBLE, "python-docx absent : le rendu ne peut pas etre "
+                         "exerce, mais tout ce qui decide l a ete au-dessus")
     def test_un_dossier_donne_recoit_les_deux_fichiers_par_conducteur(self):
         with tempfile.TemporaryDirectory() as dossier:
             self.assertEqual(conducteurs.main([dossier]), 0)

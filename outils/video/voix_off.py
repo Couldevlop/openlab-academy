@@ -30,13 +30,7 @@ import pathlib
 import sys
 from html import escape
 
-from docx import Document
-from docx.shared import Inches, Pt, RGBColor
-
 VERS = pathlib.Path("D:/OPENLAB/studio-academy/brut")
-MARINE = RGBColor(0x00, 0x1E, 0x48)
-ORANGE = RGBColor(0xEC, 0x76, 0x23)
-ARDOISE = RGBColor(0x4A, 0x55, 0x68)
 
 # Plus lent que les 2,6 mots par seconde d'une prise face caméra : la voix off laisse l'image se
 # lire, et un dessin qu'on ne laisse pas respirer ne sert à rien.
@@ -199,6 +193,17 @@ def _entete(numero: str, titre: str, blocs) -> tuple[str, str]:
 
 def _docx(dossier: pathlib.Path, cle: str, numero: str, titre: str, blocs) -> pathlib.Path:
     """Le script de montage : la voix, puis l'image à poser dessous, bloc par bloc."""
+    # Import tardif, et non en tête de module : python-docx n'est qu'un moteur de rendu, de la même
+    # famille que ffmpeg et whisper. Le tenir hors du chargement laisse la part qui décide — durées,
+    # découpage des phrases, titres confrontés au parcours — s'éprouver sans lui, ce qui est
+    # exactement la règle que suit le reste de cette trousse.
+    from docx import Document
+    from docx.shared import Inches, Pt, RGBColor
+
+    MARINE = RGBColor(0x00, 0x1E, 0x48)
+    ORANGE = RGBColor(0xEC, 0x76, 0x23)
+    ARDOISE = RGBColor(0x4A, 0x55, 0x68)
+
     doc = Document()
     for section in doc.sections:
         section.top_margin = section.bottom_margin = Inches(0.8)

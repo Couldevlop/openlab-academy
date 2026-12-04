@@ -32,13 +32,7 @@ import pathlib
 import sys
 from html import escape
 
-from docx import Document
-from docx.shared import Inches, Pt, RGBColor
-
 VERS = pathlib.Path("D:/OPENLAB/studio-academy/brut")
-MARINE = RGBColor(0x00, 0x1E, 0x48)
-ORANGE = RGBColor(0xEC, 0x76, 0x23)
-ARDOISE = RGBColor(0x4A, 0x55, 0x68)
 
 SILENCE = "«  silence, 2 secondes comptées  »"
 GENERIQUE = "[ne rien dire, le carton prend la suite]"
@@ -471,6 +465,17 @@ def mots_dits(blocs) -> int:
 
 
 def _docx(dossier: pathlib.Path, cle: str, titre: str, sous_titre: str, blocs) -> pathlib.Path:
+    # Import tardif, et non en tête de module : python-docx n'est qu'un moteur de rendu, de la même
+    # famille que ffmpeg et whisper. Le tenir hors du chargement laisse la part qui décide — durées,
+    # découpage des phrases, titres confrontés au parcours — s'éprouver sans lui, ce qui est
+    # exactement la règle que suit le reste de cette trousse.
+    from docx import Document
+    from docx.shared import Inches, Pt, RGBColor
+
+    MARINE = RGBColor(0x00, 0x1E, 0x48)
+    ORANGE = RGBColor(0xEC, 0x76, 0x23)
+    ARDOISE = RGBColor(0x4A, 0x55, 0x68)
+
     doc = Document()
     for section in doc.sections:
         section.top_margin = section.bottom_margin = Inches(0.8)
