@@ -1,0 +1,122 @@
+"""Les scripts de voix off : ce qui est dit, ce qui est montré, et la durée qu'on tient.
+
+Ces vidéos-là ne montrent aucun visage. On enregistre une voix, et le montage pose dessus des
+images et des dessins. Deux dérives coûtent une reprise, et aucune ne se voit à la lecture :
+
+* un script qui déborde — « moins de deux minutes » est une contrainte de montage, pas un vœu, et
+  on ne s'en aperçoit qu'une fois la voix enregistrée ;
+* une ligne dite sans rien à montrer — le monteur découvre un trou au banc, et comble avec une
+  image qui ne dit rien.
+
+Les tests tiennent donc les deux, et confrontent les titres à ceux du parcours : un script écrit
+pour une séance qui n'existe plus se tournerait pour rien.
+"""
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE))
+
+import voix_off  # noqa: E402
+
+PARCOURS = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "data"
+            / "parcours" / "19-agents-ia-comprendre.yaml")
+LIMITE = 120.0  # secondes : « moins de 2 min », la contrainte posée pour ces vidéos
+
+
+def titres_du_parcours() -> set[str]:
+    """Les titres des séances du parcours, lus dans son YAML.
+
+    Lecture ligne à ligne plutôt qu'avec un analyseur YAML : cet outil ne partage pas les
+    dépendances de l'application, et c'est le titre *écrit* qu'on veut confronter.
+    """
+    lignes = PARCOURS.read_text(encoding="utf-8").splitlines()
+    titres = set()
+    for i, ligne in enumerate(lignes):
+        if re.match(r"^      - num: \"\d+\"$", ligne) and i + 1 < len(lignes):
+            suivante = lignes[i + 1].strip()
+            if suivante.startswith("title:"):
+                titres.add(suivante[len("title:"):].strip().strip('"'))
+    return titres
+
+
+class TestLaDureeTenue(unittest.TestCase):
+    def test_chaque_script_tient_sous_deux_minutes(self):
+        """Mesurée au débit, et non estimée : un dépassement se découvre sinon après la prise."""
+        for cle, _, _, blocs in voix_off.VOIX_OFF:
+            with self.subTest(cle):
+                self.assertLess(voix_off.duree_dite(blocs), LIMITE)
+
+    def test_aucun_script_n_est_trop_court_pour_dire_quelque_chose(self):
+        """Sous quarante secondes, la vidéo annonce sans rien enseigner : ce n'est pas le lot."""
+        for cle, _, _, blocs in voix_off.VOIX_OFF:
+            with self.subTest(cle):
+                self.assertGreater(voix_off.duree_dite(blocs), 40.0)
+
+
+class TestChaqueLigneADeQuoiEtreMontree(unittest.TestCase):
+    def test_chaque_bloc_porte_son_image(self):
+        """Sans indication d'image, le monteur comble le trou — et comble souvent mal."""
+        for cle, _, _, blocs in voix_off.VOIX_OFF:
+            for repere, _, image in blocs:
+                with self.subTest(cle=cle, repere=repere):
+                    self.assertTrue(image.strip())
+
+    def test_une_ligne_porte_une_seule_phrase(self):
+        """À l'enregistrement, deux phrases sur une ligne s'entendent collées."""
+        fin_de_phrase = re.compile(r"[.!?…»]\s+[A-ZÀÉÈÎÔÇ]")
+        for cle, _, _, blocs in voix_off.VOIX_OFF:
+            for _, lignes, _ in blocs:
+                for ligne in lignes:
+                    with self.subTest(cle=cle, ligne=ligne):
+                        self.assertIsNone(fin_de_phrase.search(ligne))
+
+    def test_aucune_ligne_vide(self):
+        for cle, _, _, blocs in voix_off.VOIX_OFF:
+            for _, lignes, _ in blocs:
+                with self.subTest(cle):
+                    self.assertTrue(all(l.strip() for l in lignes))
+
+
+class TestLesScriptsSuiventLeParcours(unittest.TestCase):
+    def test_chaque_script_porte_le_titre_d_une_seance_du_parcours(self):
+        """Un script écrit pour une séance disparue se tournerait pour rien."""
+        titres = titres_du_parcours()
+        for cle, _, seance, _ in voix_off.VOIX_OFF:
+            with self.subTest(cle):
+                self.assertIn(seance, titres)
+
+    def test_les_seances_restantes_du_sous_parcours_sont_toutes_couvertes(self):
+        """La séance 01 a sa vidéo face caméra ; les suivantes passent par la voix off."""
+        couvertes = {seance for _, _, seance, _ in voix_off.VOIX_OFF}
+        attendues = titres_du_parcours() - {"Histoire de l'IA agentique, de 1966 à aujourd'hui"}
+        self.assertEqual(sorted(couvertes), sorted(attendues))
+
+    def test_aucune_cle_en_double(self):
+        cles = [cle for cle, *_ in voix_off.VOIX_OFF]
+        self.assertEqual(sorted(cles), sorted(set(cles)))
+
+
+class TestLaLigneDeCommande(unittest.TestCase):
+    def test_un_drapeau_n_est_pas_pris_pour_un_dossier(self):
+        """Même piège que pour les conducteurs : « --aide » créait un dossier de ce nom."""
+        for drapeau in ("--aide", "-h", "--help"):
+            with self.subTest(drapeau), tempfile.TemporaryDirectory() as vide:
+                self.assertEqual(voix_off.main([drapeau]), 0)
+                self.assertEqual(sorted(pathlib.Path(vide).iterdir()), [])
+
+    def test_un_dossier_donne_recoit_les_deux_fichiers_par_script(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            self.assertEqual(voix_off.main([dossier]), 0)
+            rendus = sorted(p.name for p in pathlib.Path(dossier).iterdir())
+            self.assertEqual(len(rendus), 2 * len(voix_off.VOIX_OFF))
+            for cle, *_ in voix_off.VOIX_OFF:
+                self.assertIn(cle + ".voix.docx", rendus)
+                self.assertIn(cle + ".prompteur.html", rendus)
+
+
+if __name__ == "__main__":
+    unittest.main()
