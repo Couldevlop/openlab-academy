@@ -365,6 +365,37 @@ describe('le bouton vers la séance suivante', () => {
     expect(bouton()).toBeNull()
   })
 
+  it('nomme le livrable sous le code que le domaine rend vraiment', async () => {
+    // `livrable`, et non « devoir » : un libellé qui ne correspond à aucun code laisserait
+    // l'apprenant devant le code brut, au moment précis où il cherche ce qui lui manque.
+    etatRendu = { travail_acheve: false, manques: ['quiz', 'livrable'], suivante: '1-3', titre_suivante: '' }
+    const w = fenetre(json(REFUS))
+    charger(w)
+    await souffler()
+    await souffler()
+    expect(bouton()?.title).toContain('le quiz')
+    expect(bouton()?.title).toContain('le livrable')
+  })
+
+  it('redemande l’état après un envoi, sans attendre un rechargement', async () => {
+    // Le gris ne se lève jamais tout seul si l'état n'est demandé qu'au chargement : l'apprenant
+    // rend son devoir, voit son bouton rester gris, et croit la séance cassée.
+    etatRendu = { travail_acheve: false, manques: ['quiz'], suivante: '1-3', titre_suivante: '' }
+    // Une réponse acceptée, et non le refus d'avis : c'est l'envoi lui-même qu'on éprouve ici,
+    // pas le popup.
+    const w = fenetre(json({ message: 'ok' }, 200))
+    charger(w)
+    await souffler()
+    await souffler()
+    expect(bouton()?.disabled).toBe(true)
+
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '' }
+    await w.fetch('/api/method/lms.lms.doctype.lms_quiz.lms_quiz.quiz_summary', { method: 'POST' })
+    await souffler()
+    await souffler()
+    expect(bouton()?.disabled).toBe(false)
+  })
+
   it('ne demande rien hors d’une page de séance', async () => {
     etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '' }
     const w = fenetre(json(REFUS))

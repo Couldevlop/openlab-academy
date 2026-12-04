@@ -241,10 +241,17 @@
       })
   }
 
+  // Posé plus bas, quand le bouton existe : l'enveloppe le prévient qu'un envoi vient de passer.
+  var apres_envoi = null
+
   function enveloppe() {
     var soi = this
     var args = arguments
+    var init = args[1]
+    var envoi = !!(init && init.method && String(init.method).toUpperCase() !== 'GET')
     return origine.apply(soi, args).then(function (reponse) {
+      // Après un envoi, la progression a pu bouger : le bouton redemande son état.
+      if (envoi && apres_envoi) apres_envoi()
       var type = (reponse.headers && reponse.headers.get('content-type')) || ''
       if (reponse.ok || type.indexOf('application/json') === -1) return reponse
       return reponse
@@ -285,8 +292,12 @@
   // ni le score exigé par le quiz.
   var ETAT = '/api/method/openlab_academy.entrypoints.avis.etat_de_la_seance'
   var ADRESSE = /^\/lms\/courses\/([^/]+)\/learn\/(\d+)-(\d+)\/?$/
-  var LIBELLES = { quiz: 'le quiz', devoir: 'le devoir rendu', avis: "l'avis" }
+  // Les codes sont ceux du domaine, pas des synonymes : un libellé qui ne correspond à rien
+  // laisserait l'apprenant devant le code brut, au moment où il cherche ce qui lui manque.
+  var LIBELLES = { quiz: 'le quiz', livrable: 'le livrable à déposer', lecture: 'la lecture',
+                   avis: "l'avis" }
   var posee = ''
+  var acheve = false
 
   /** Le parcours et les numéros de la séance affichée, ou null si la page n'en montre aucune. */
   function seance_affichee() {
@@ -343,21 +354,32 @@
         return r && r.ok ? r.json() : null
       })
       .then(function (corps) {
-        dessiner(ou, corps && corps.message)
+        var etat = corps && corps.message
+        acheve = !!(etat && etat.travail_acheve)
+        dessiner(ou, etat)
       })
       .catch(function () {
         // Un bouton absent vaut mieux qu'une page en échec : on ne casse jamais la leçon.
       })
   }
 
-  function poser() {
+  function poser(force) {
     var ou = seance_affichee()
     var cle = ou ? ou.cours + '/' + ou.chapitre + '-' + ou.numero : ''
-    if (cle === posee) return
+    // Tant que la séance n'est pas en règle, son état peut changer sous les pieds de la page :
+    // l'apprenant passe son quiz, dépose son livrable. Ne demander qu'une fois par adresse
+    // laisserait le bouton gris jusqu'au prochain rechargement, et il croirait la séance cassée.
+    if (cle === posee && acheve && !force) return
     posee = cle
     var ancien = d.querySelector('[data-ol-barre]')
     if (ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien)
     if (ou) interroger(ou)
+  }
+
+  // Un envoi est le seul moment où la progression bouge. On redemande l'état juste après,
+  // plutôt que d'attendre le prochain battement : le bouton se lève dans la seconde du dépôt.
+  apres_envoi = function () {
+    poser(true)
   }
 
   poser()
