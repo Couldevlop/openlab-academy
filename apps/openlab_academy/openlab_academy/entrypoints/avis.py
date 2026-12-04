@@ -90,10 +90,16 @@ def etat_de_la_seance(cours: str, chapitre, numero) -> dict:
         rang_chapitre, rang_lecon = int(chapitre), int(numero)
     except (TypeError, ValueError):
         return vide
+    # Le refus vient **avant** toute lecture du parcours. Un parcours ferme, cache ou impaye ne
+    # dit pas davantage ici qu'ailleurs : sans cela, cet appel repondait a qui devinait un nom de
+    # parcours, et rendait a la fois les titres de ses lecons et l'etat d'avancement d'autrui.
+    lms._refuser(cours)
+    if not frappe.db.exists("LMS Enrollment", {"course": cours, "member": apprenant}):
+        return vide
+
     lecon = contenus.lecon_numerotee(cours, rang_chapitre, rang_lecon)
     if not lecon:
         return vide
-    lms.refuser_visibilite(cours)
 
     restant = AutoriserAchevement(DepotProgressionFrappe(),
                                   reglages_source_frappe.charger().score_min).manques(apprenant, lecon)
