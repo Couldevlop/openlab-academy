@@ -14,7 +14,7 @@ from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
 from openlab_academy.infrastructure import ressources_frappe
 from openlab_academy.infrastructure import depot_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
-from openlab_academy.tests.fabriques import parcours, parcours_brut, projet
+from openlab_academy.tests.fabriques import parcours, parcours_brut, projet, question
 
 TITRE = "Parcours de test seed"
 ARCHIVE = "socle-ia-agentique-v0.3.0.zip"
@@ -57,6 +57,26 @@ class TestDepotFrappe(FrappeTestCase):
                          ("LMS Assignment", "URL", 1, nom))
         self.assertEqual(json.loads(l.content)["blocks"][-1]["data"], {"assignment": devoir.name})
         self.assertEqual(devoir.title, "Livrable 01 — M")
+
+    def test_l_explication_d_un_quiz_n_est_pas_echappee_mais_l_enonce_l_est(self):
+        """Le LMS ne rend pas les trois champs de la même façon, et le publieur suit ce rendu.
+
+        `Quiz.vue` passe l'énoncé et les options par `v-safe-html:rich`, qui interprète le HTML,
+        et l'explication par `{{ }}`, qui échappe lui-même. Échapper l'explication ici l'échappait
+        deux fois : l'apprenant lisait « Rien n&#x27;empêche » à la sixième question de la
+        séance 1. L'écart entre les trois est donc intentionnel, et ce test le tient."""
+        q = question(enonce="L'énoncé & <b>", options=("a & b", "c"), bonnes=(1,),
+                     explication="C'est « ainsi » & pas autrement.")
+        nom = self.depot.creer(parcours(title=TITRE, blocs=(Bloc("B", (Module("01", "M", "c", "l",
+                                                                              quiz=(q,)),)),)))
+
+        quiz = frappe.get_all("LMS Quiz", {"course": nom}, pluck="name")[0]
+        ligne = frappe.get_all("LMS Quiz Question", {"parent": quiz}, pluck="question")[0]
+        pose = frappe.get_doc("LMS Question", ligne)
+
+        self.assertEqual(pose.explanation_1, "C'est « ainsi » & pas autrement.")
+        self.assertEqual(pose.question, "L&#x27;énoncé &amp; &lt;b&gt;")
+        self.assertEqual(pose.option_1, "a &amp; b")
 
     def test_remplacer_sans_doublon(self):
         nom = self.depot.creer(self.p)

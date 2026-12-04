@@ -405,10 +405,20 @@ class DepotFrappe:
 
     @staticmethod
     def _question(q: Question) -> str:
+        """L'énoncé et les options sont échappés, l'explication ne l'est pas, et c'est voulu.
+
+        Le LMS ne rend pas les trois de la même façon : `Quiz.vue` passe l'énoncé et les options
+        par `v-safe-html:rich`, qui interprète le HTML, et l'explication par `{{ }}`, qui échappe
+        lui-même. Échapper l'explication ici la faisait donc échapper deux fois, et l'apprenant
+        lisait « Rien n&#x27;empêche » au lieu de « Rien n'empêche » — vu à l'écran sur la
+        sixième question de la séance 1.
+
+        Harmoniser les trois serait une régression dans un sens comme dans l'autre : sans
+        échappement, l'énoncé et les options accepteraient du HTML écrit dans le YAML."""
         champs = {"doctype": "LMS Question", "type": "Choices", "question": html.escape(q.enonce),
                   "multiple": int(q.choix_multiple), "marks": 1}
         for i, option in enumerate(q.options, start=1):
             bonne = i in q.bonnes
             champs.update({f"option_{i}": html.escape(option), f"is_correct_{i}": int(bonne),
-                           f"explanation_{i}": html.escape(q.explication) if bonne else ""})
+                           f"explanation_{i}": q.explication if bonne else ""})
         return frappe.get_doc(champs).insert(ignore_permissions=True).name

@@ -443,23 +443,35 @@ blocs:
             texte: >-
               Dix phrases, qui suffisent à réviser cette séance avant la suivante.
 
-              Un : la boucle percevoir, décider, agir, observer vient des architectures d'agents des années
-              1980, pas des modèles de langage. Deux : ce qui est neuf depuis 2022 est qu'un modèle
-              généraliste choisit l'étape suivante en langue naturelle, ce qui remplace des milliers de
-              règles écrites à la main. Trois : ELIZA a montré en 1966 que l'humain prête une intention à
-              toute machine qui parle, et vos utilisateurs le feront avec votre agent. Quatre : SHRDLU a
-              montré qu'une démonstration impeccable dans un périmètre choisi ne prouve rien sur le
-              périmètre d'à côté. Cinq : les systèmes experts se sont effondrés sous le poids de leurs
-              règles écrites à la main, et un prompt qui enfle reproduit exactement ce mécanisme.
+              1) La boucle percevoir, décider, agir, observer vient des architectures d'agents des années
+              1980, pas des modèles de langage.
 
-              Six : la définition de Wooldridge et Jennings, en 1995, tient encore en cinq qualités, situé,
+              2) Ce qui est neuf depuis 2022 est qu'un modèle généraliste choisit l'étape suivante en langue
+              naturelle, ce qui remplace des milliers de règles écrites à la main.
+
+              3) ELIZA a montré en 1966 que l'humain prête une intention à toute machine qui parle, et vos
+              utilisateurs le feront avec votre agent.
+
+              4) SHRDLU a montré qu'une démonstration impeccable dans un périmètre choisi ne prouve rien sur
+              le périmètre d'à côté.
+
+              5) Les systèmes experts se sont effondrés sous le poids de leurs règles écrites à la main, et
+              un prompt qui enfle reproduit exactement ce mécanisme.
+
+              6) La définition de Wooldridge et Jennings, en 1995, tient encore en cinq qualités, situé,
               autonome, réactif, proactif et social, et elle suffit à trancher si ce que vous construisez
-              mérite le nom d'agent. Sept : l'apprentissage par renforcement a légué le vocabulaire de
-              l'agent et son piège le plus durable, le détournement de la récompense. Huit : ReAct, en
-              octobre 2022, a formalisé l'alternance pensée, action, observation, et c'est la boucle du
-              parcours. Neuf : l'appel de fonctions de juin 2023, puis MCP en novembre 2024 et A2A en avril
-              2025, ont transformé l'artisanat du prompt en interfaces publiques et stables. Dix : les
-              trois erreurs que l'histoire répète sont l'autonomie sans borne, la démonstration sans
+              mérite le nom d'agent.
+
+              7) L'apprentissage par renforcement a légué le vocabulaire de l'agent et son piège le plus
+              durable, le détournement de la récompense.
+
+              8) ReAct, en octobre 2022, a formalisé l'alternance pensée, action, observation, et c'est la
+              boucle du parcours.
+
+              9) L'appel de fonctions de juin 2023, puis MCP en novembre 2024 et A2A en avril 2025, ont
+              transformé l'artisanat du prompt en interfaces publiques et stables.
+
+              10) Les trois erreurs que l'histoire répète sont l'autonomie sans borne, la démonstration sans
               évaluation et la connaissance écrite à la main, et leurs trois antidotes sont des bornes dans
               le code, un jeu d'évaluation et des règles métier en code.
           - titre: Astuces pour retenir cette séance
