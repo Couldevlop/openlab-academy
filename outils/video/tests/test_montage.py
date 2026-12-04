@@ -361,7 +361,10 @@ class TestLeNomDeLaSeance(unittest.TestCase):
         self.assertEqual(lu["parcours_dossier"], "06-ia-agentique")
 
     def test_un_nom_hors_regle_est_refuse(self):
-        for nom in ("ma-video.mp4", "06-ia-agentique/intro.mp4", "06-ia-agentique/s1-intro.mp4",
+        # « 06-ia-agentique/intro.mp4 » figurait ici : il désigne désormais l'ouverture du parcours,
+        # que l'application accepte depuis qu'elle distingue les deux portées. Voir
+        # TestLIntroductionDUnParcours.
+        for nom in ("ma-video.mp4", "06-ia-agentique/s1-intro.mp4",
                     "ia-agentique/s01-intro.mp4", "06-ia-agentique/s01-intro.mkv",
                     "06-ia-agentique/s01-demo.mp4", "06-IA-Agentique/s01-intro.mp4"):
             with self.subTest(nom), self.assertRaises(habiller.NomHorsRegle):
@@ -953,3 +956,78 @@ class TestLaMarqueDansLImageEtLaConstellation(unittest.TestCase):
         enveloppe = constellation.split("<AbsoluteFill")[1].split("/>")[0]
         self.assertIn("right", enveloppe)
         self.assertIn("top", enveloppe)
+
+
+class TestLIntroductionDUnParcours(unittest.TestCase):
+    """Un parcours s'ouvre sur son propre film, qui n'est l'introduction d'aucune séance.
+
+    L'application a appris cette distinction ; l'outil de montage, lui, refusait encore le fichier.
+    On habillait donc l'ouverture d'un parcours sous le bandeau « Séance 01 », ou pas du tout.
+    """
+
+    def test_le_fichier_d_introduction_est_accepte(self):
+        lu = habiller.lire_nom("19-agents-ia-comprendre/intro.mp4")
+        self.assertEqual(lu["parcours_dossier"], "19-agents-ia-comprendre")
+        self.assertEqual(lu["nature"], "intro")
+
+    def test_elle_ne_porte_aucun_numero_de_seance(self):
+        """Zéro, et non un : la confondre avec la séance 01 est précisément l'erreur à éviter."""
+        self.assertEqual(habiller.lire_nom("19-agents-ia-comprendre/intro.mp4")["seance"], 0)
+
+    def test_son_bandeau_annonce_le_parcours_et_non_une_seance(self):
+        props = habiller.Habillage(
+            video="intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=0, nature="intro", numero_demo=0, titre="Agents IA I", parcours="Agents IA I")
+        self.assertEqual(props.mention(), "Introduction du parcours")
+
+    def test_la_seance_garde_son_bandeau(self):
+        props = habiller.Habillage(
+            video="s01-intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=1, nature="intro", numero_demo=0, titre="t", parcours="p")
+        self.assertEqual(props.mention(), "Séance 01 · Introduction")
+
+    def test_la_cle_video_a_coller_est_rendue(self):
+        self.assertEqual(habiller.chemin_de_parcours("D:/x/19-agents-ia-comprendre/intro.mp4"),
+                         "19-agents-ia-comprendre/intro.mp4")
+
+
+class TestLesDeuxCopiesDeLaRegle(unittest.TestCase):
+    """La règle de nommage est écrite deux fois : ici et dans le domaine de l'application.
+
+    L'outil ne peut pas importer Frappe, d'où le doublon — assumé par `habiller.py`, qui promet
+    que ce test les confronte. Il ne le faisait pas, et les deux copies ont divergé sans un mot :
+    l'application acceptait l'introduction d'un parcours que l'outil refusait encore de rendre.
+    """
+
+    CHEMINS = ("19-agents-ia-comprendre/intro.mp4",
+               "19-agents-ia-comprendre/s01-intro.mp4",
+               "09-initiation-a-l-ia/s03-demo-2.mp4",
+               "00-fondamentaux-data-science/s12-demo-10.mp4")
+    HORS_REGLE = ("agents-ia-comprendre/intro.mp4",   # pas de numéro de parcours
+                  "19-agents-ia-comprendre/intro.mov",
+                  "19-agents-ia-comprendre/s1-intro.mp4",  # séance sur un seul chiffre
+                  "19-agents-ia-comprendre/sommaire.mp4")
+
+    @staticmethod
+    def _regle_de_l_application() -> re.Pattern:
+        chemin = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "domain"
+                  / "parcours.py")
+        source = chemin.read_text(encoding="utf-8")
+        ligne = next(l for l in source.splitlines() if l.startswith("_CHEMIN_VIDEO"))
+        # Relire la ligne plutôt qu'importer le module : le domaine tire des dépendances que cet
+        # outil n'a pas, et c'est bien la règle *écrite* qu'on veut confronter.
+        return re.compile(eval(ligne.split("=", 1)[1].strip(), {"re": re}).pattern)
+
+    def test_les_deux_acceptent_les_memes_chemins(self):
+        application = self._regle_de_l_application()
+        for chemin in self.CHEMINS:
+            with self.subTest(chemin):
+                self.assertIsNotNone(habiller.NOM.search(chemin))
+                self.assertIsNotNone(application.fullmatch(chemin))
+
+    def test_les_deux_refusent_les_memes_chemins(self):
+        application = self._regle_de_l_application()
+        for chemin in self.HORS_REGLE:
+            with self.subTest(chemin):
+                self.assertIsNone(habiller.NOM.search(chemin))
+                self.assertIsNone(application.fullmatch(chemin))

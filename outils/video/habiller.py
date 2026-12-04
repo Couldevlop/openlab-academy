@@ -38,8 +38,11 @@ for _flux in (sys.stdout, sys.stderr):
 
 # La règle de nommage, écrite une seconde fois ici parce que cet outil ne peut pas importer l'application
 # Frappe. `tests/test_habiller.py` confronte les deux : si l'une change sans l'autre, le test tombe.
+# `intro.mp4` posé à la racine du dossier du parcours est son **ouverture** : le film qui présente
+# le parcours entier, et non la première de ses séances. Les deux coexistent dans le même dossier,
+# et c'est l'absence de numéro de séance qui les distingue.
 NOM = re.compile(r"(?P<parcours>\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)/"
-                 r"s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2})\.mp4$")
+                 r"(?:intro|s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2}))\.mp4$")
 
 COMPOSITION = "seance"
 RACINE_HABILLAGE = pathlib.Path(__file__).parent / "habillage"
@@ -90,7 +93,10 @@ class Habillage:
         }
 
     def mention(self) -> str:
-        """Le bandeau : « Séance 03 · Démonstration 2 » ou « Séance 01 · Introduction »."""
+        """Le bandeau : « Séance 03 · Démonstration 2 », « Séance 01 · Introduction », ou,
+        pour l'ouverture d'un parcours, « Introduction du parcours »."""
+        if not self.seance:
+            return "Introduction du parcours"
         libelle = NATURES[self.nature]
         if self.nature == "demo":
             libelle = f"{libelle} {self.numero_demo}"
@@ -107,11 +113,14 @@ def lire_nom(chemin: pathlib.Path | str) -> dict:
     if not trouve:
         raise NomHorsRegle(
             f"« {chemin} » ne suit pas la règle de nommage de docs/produire-une-video.md : "
-            "<numero-parcours>-<parcours>/s<seance>-intro.mp4 ou .../s<seance>-demo-<n>.mp4")
-    nature = trouve["nature"]
+            "<numero-parcours>-<parcours>/s<seance>-intro.mp4, .../s<seance>-demo-<n>.mp4, "
+            "ou .../intro.mp4 pour l'ouverture du parcours")
+    nature = trouve["nature"] or "intro"
     return {
         "parcours_dossier": trouve["parcours"],
-        "seance": int(trouve["seance"]),
+        # Zéro pour l'ouverture d'un parcours : elle n'est l'introduction d'aucune séance, et la
+        # confondre avec la séance 01 est précisément l'erreur que la règle sert à éviter.
+        "seance": int(trouve["seance"]) if trouve["seance"] else 0,
         "nature": "intro" if nature == "intro" else "demo",
         "numero_demo": 0 if nature == "intro" else int(nature.split("-")[1]),
     }
