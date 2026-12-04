@@ -28,7 +28,11 @@ LIMITE = 120.0  # secondes : « moins de 2 min », la contrainte posée pour ces
 
 
 def titres_du_parcours() -> set[str]:
-    """Les titres des séances du parcours, lus dans son YAML.
+    """Les titres des séances du parcours **et de son jalon**, lus dans son YAML.
+
+    Le jalon n'est pas un module : il vit sous la clé `capstone`, et il se rend seul. Il porte
+    pourtant une vidéo au même titre qu'une séance, et l'oublier ici le laisserait sans script
+    sans que rien ne le signale.
 
     Lecture ligne à ligne plutôt qu'avec un analyseur YAML : cet outil ne partage pas les
     dépendances de l'application, et c'est le titre *écrit* qu'on veut confronter.
@@ -40,6 +44,10 @@ def titres_du_parcours() -> set[str]:
             suivante = lignes[i + 1].strip()
             if suivante.startswith("title:"):
                 titres.add(suivante[len("title:"):].strip().strip('"'))
+        if ligne == "capstone:" and i + 1 < len(lignes):
+            suivante = lignes[i + 1].strip()
+            if suivante.startswith("titre:"):
+                titres.add(suivante[len("titre:"):].strip().strip('"'))
     return titres
 
 
@@ -89,8 +97,13 @@ class TestLesScriptsSuiventLeParcours(unittest.TestCase):
             with self.subTest(cle):
                 self.assertIn(seance, titres)
 
+    def test_le_jalon_a_son_script(self):
+        """Le jalon est ce qui se rend et se corrige : une consigne floue coûte des reprises."""
+        couvertes = {seance for _, _, seance, _ in voix_off.VOIX_OFF}
+        self.assertIn("Jalon I : le registre de prompts et le plafond de coût", couvertes)
+
     def test_les_seances_restantes_du_sous_parcours_sont_toutes_couvertes(self):
-        """La séance 01 a sa vidéo face caméra ; les suivantes passent par la voix off."""
+        """La séance 01 a sa vidéo face caméra ; tout le reste passe par la voix off, jalon compris."""
         couvertes = {seance for _, _, seance, _ in voix_off.VOIX_OFF}
         attendues = titres_du_parcours() - {"Histoire de l'IA agentique, de 1966 à aujourd'hui"}
         self.assertEqual(sorted(couvertes), sorted(attendues))

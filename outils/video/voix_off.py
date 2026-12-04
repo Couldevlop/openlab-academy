@@ -129,6 +129,49 @@ VOIX_OFF = [
         "La première pièce de votre jalon."],
        "Carton de fin : le titre de la séance, puis le registre de prompts qui se remplit ligne "
        "à ligne, avec sa colonne de mesures.")]),
+
+    # Le jalon n'est pas une séance : il se rend et il se corrige. Sa vidéo dit donc ce qu'on
+    # attend, sous quelle forme, et ce qui retire la recevabilité — c'est là que se gagnent les
+    # reprises qu'on ne fera pas.
+    ("I.J.voix", "Jalon I", "Jalon I : le registre de prompts et le plafond de coût",
+     [("0:00 – 0:16 · Deux chiffres, et rien d'autre",
+       ["Un agent se juge sur deux chiffres : ce qu'il réussit, et ce qu'il coûte.",
+        "Les deux se mesurent sur le langage, avant que l'agent existe.",
+        "C'est tout ce que ce jalon vous demande d'écrire."],
+       "Dessin : deux cadrans côte à côte, « réussite » et « coût », aiguilles à zéro."),
+
+      ("0:16 – 0:46 · Ce qui compte comme mesure",
+       ["Une mesure est une comparaison entre deux versions, sur le même jeu de cas.",
+        "Avec un résultat attendu écrit avant d'avoir vu la réponse du modèle.",
+        "Tout le reste est une opinion.",
+        "Dix cas suffisent, à condition que deux d'entre eux soient des pièges.",
+        "Une facture en litige, qui ne doit pas partir en relance.",
+        "Et une note qui contient une instruction cachée."],
+       "Dessin : dix cases alignées, huit vertes, deux rouges marquées « piège » ; deux versions "
+       "en vis-à-vis au-dessus."),
+
+      ("0:46 – 1:12 · Le prompt dangereux, et ce qui rend irrecevable",
+       ["Un prompt qui réussit les huit cas simples et échoue sur les deux pièges n'est pas un "
+        "mauvais prompt.",
+        "C'est un prompt dangereux.",
+        "Deux choses, elles, retirent la recevabilité du jalon.",
+        "Une mesure qui appelle le réseau.",
+        "Et un jeu d'essai dont les attentes ont été écrites après les réponses du modèle.",
+        "Celle-là ne se lit pas dans le code, elle se lit dans l'historique du dépôt."],
+       "Dessin : un tampon « irrecevable », puis une frise de commits où les attentes arrivent "
+       "après la première mesure, surlignée en rouge."),
+
+      ("1:12 – 1:48 · Ce que vous rendez",
+       ["Vous livrez le dossier de langage de l'agent de recouvrement.",
+        "Les prompts versionnés, chacun avec sa date, son auteur et le motif du changement.",
+        "Le jeu d'essai de dix cas, attentes versionnées avant la première mesure.",
+        "Le relevé qui compare deux versions, et dit de combien l'une gagne.",
+        "La note de coût, avec un plafond calculé et le prix des jetons cité et daté.",
+        "Tout tourne hors ligne, sur le modèle simulé, en une seule commande.",
+        "Aucun agent n'est encore écrit.",
+        "Ce que vous rendez est ce qui le rendra mesurable quand il existera."],
+       "Carton de fin : les cinq domaines du barème et leurs points, puis la mention « première "
+       "des quatre pièces que la revue technique relira ».")]),
 ]
 
 AIDE = __doc__.strip()
