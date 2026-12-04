@@ -189,7 +189,7 @@ def duree_video(source: pathlib.Path) -> float:
     return duree
 
 
-def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str,
+def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str, concurrence: int = 0,
                       npx: str = "npx") -> list:
     """La commande de rendu. Les propriétés passent par un **fichier**, jamais par la ligne de commande.
 
@@ -200,11 +200,18 @@ def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str,
 
     Remotion recommande lui-même le fichier dans son message d'erreur. On n'attend pas de buter dessus.
     """
-    return [npx, "remotion", "render", COMPOSITION, str(vers),
-            f"--props={props}", f"--public-dir={dossier}"]
+    commande = [npx, "remotion", "render", COMPOSITION, str(vers),
+                f"--props={props}", f"--public-dir={dossier}"]
+    # Remotion ouvre par défaut autant d'onglets que la machine a de cœurs, et chacun porte sa copie
+    # du décodeur vidéo. Sur un poste serré — Docker levé, navigateur ouvert — le rendu se fait tuer
+    # par le système en cours de route. Un seul fil rend plus lentement, mais il rend.
+    if concurrence:
+        commande.append(f"--concurrency={concurrence}")
+    return commande
 
 
-def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACINE_HABILLAGE) -> None:
+def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACINE_HABILLAGE,
+           concurrence: int = 0) -> None:
     npx = shutil.which("npx")
     if not npx:
         raise SystemExit("npx introuvable : installez Node 22 ou plus")
@@ -216,7 +223,7 @@ def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACI
     with tempfile.TemporaryDirectory() as abri:
         props = pathlib.Path(abri) / "props.json"
         props.write_text(json.dumps(habillage.en_props(), ensure_ascii=False, indent=1), encoding="utf-8")
-        subprocess.run(commande_de_rendu(vers, props, habillage.dossier, npx),
+        subprocess.run(commande_de_rendu(vers, props, habillage.dossier, concurrence, npx),
                        cwd=str(racine), check=True)
 
 
@@ -232,6 +239,8 @@ def main(argv=None) -> int:
     a.add_argument("--fond", default=FONDS[0], choices=FONDS,
                    help="plateau rendu : « cadre » encadre la prise, « plein » la pose détourée")
     a.add_argument("--sans-rendu", action="store_true", help="afficher les propriétés, sans rendre")
+    a.add_argument("--un-seul-fil", action="store_true",
+                   help="rendre à un seul fil : plus lent, mais tient sur un poste serré")
     args = a.parse_args(argv)
 
     if not args.sans_rendu and not args.source.is_file():
@@ -252,7 +261,7 @@ def main(argv=None) -> int:
         return 0
 
     vers = args.vers or args.source.with_suffix(".habille.mp4")
-    rendre(habillage, vers)
+    rendre(habillage, vers, concurrence=1 if args.un_seul_fil else 0)
     print(f"Rendu : {vers}")
     print("À coller dans la clé `video:` de la séance, après avoir déposé le fichier sur le serveur :")
     print("    video: " + chemin_de_parcours(vers if args.vers else args.source))

@@ -11,6 +11,23 @@ const SOURCE = readFileSync(resolve(__dirname, '../../../openlab_academy/public/
 const OUVERTURE = '/api/method/lms.lms.utils.get_lesson'
 const NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
 const PRECEDENTE = 'lecon-01-01'
+const ETAT_SEANCE = '/api/method/openlab_academy.entrypoints.avis.etat_de_la_seance'
+
+/** L'état que le serveur rendra pour la séance affichée. Les tests du bouton le fixent ; partout
+    ailleurs il ne propose aucune suite, pour qu'aucun bouton ne vienne encombrer la page. */
+let etatRendu: { travail_acheve: boolean; manques: string[]; suivante: string; titre_suivante: string } = {
+  travail_acheve: true,
+  manques: [],
+  suivante: '',
+  titre_suivante: '',
+}
+
+function etatParDefaut(): Response {
+  return new Response(JSON.stringify({ message: etatRendu }), {
+    status: 200,
+    headers: { 'content-type': 'application/json' },
+  })
+}
 
 type Appel = (url: string, init?: RequestInit) => Promise<Response>
 
@@ -22,7 +39,7 @@ interface Fenetre {
   /** L'espion d'origine : après `charger`, `fetch` est l'enveloppe et n'a plus de `.mock`. */
   espion: ReturnType<typeof vi.fn>
   document: Document
-  location: { origin: string }
+  location: { origin: string; pathname: string; href: string }
 }
 
 function json(corps: unknown, statut = 417): Response {
@@ -53,6 +70,9 @@ function fenetre(...reponses: Response[]): Fenetre {
   const file = [...reponses]
   const espion = vi.fn(async (url: string) => {
     if (String(url).indexOf(NOTER) !== -1) return json({ message: 'ok' }, 200)
+    // Le script demande aussi l'état de la séance au chargement, pour dessiner le bouton. Cet
+    // appel répond à part : sans cela il consommerait la file et décalerait tous les autres.
+    if (String(url).indexOf(ETAT_SEANCE) !== -1) return etatParDefaut()
     return file.length > 1 ? (file.shift() as Response) : (file[0] as Response)
   })
   return {
@@ -60,7 +80,11 @@ function fenetre(...reponses: Response[]): Fenetre {
     espion,
     csrf_token: 'jeton-de-session',
     document: globalThis.document,
-    location: { origin: 'http://lms.localhost:8000' },
+    location: {
+      origin: 'http://lms.localhost:8000',
+      pathname: '/lms/courses/agents-ia-i/learn/1-2',
+      href: 'http://lms.localhost:8000/lms/courses/agents-ia-i/learn/1-2',
+    },
   }
 }
 
@@ -291,5 +315,63 @@ describe('avis de la séance précédente, dans l’interface LMS', () => {
     await souffler()
     expect(popup()).toBeNull()
     expect(reponse.status).toBe(417)
+  })
+})
+
+// --- Le bouton « leçon suivante » -------------------------------------------------------------
+//
+// Le LMS *cache* ce bouton tant que la leçon suivante est verrouillee, et l'apprenant se retrouve
+// en bas d'une page sans rien pour avancer : il ne sait pas s'il a fini, ni ce qu'il lui reste.
+// Un bouton grisé qui nomme ce qui manque dit les deux.
+
+function bouton(): HTMLButtonElement | null {
+  return globalThis.document.querySelector('[data-ol-suivante]')
+}
+
+describe('le bouton vers la séance suivante', () => {
+  beforeEach(() => {
+    globalThis.document.body.innerHTML = ''
+    etatRendu = { travail_acheve: true, manques: [], suivante: '', titre_suivante: '' }
+  })
+
+  it('est grisé et nomme ce qui manque tant que le travail n’est pas fait', async () => {
+    etatRendu = { travail_acheve: false, manques: ['quiz'], suivante: '1-3', titre_suivante: '03 · Le prompting' }
+    const w = fenetre(json(REFUS))
+    charger(w)
+    await souffler()
+    await souffler()
+    expect(bouton()).not.toBeNull()
+    expect(bouton()?.disabled).toBe(true)
+    expect(bouton()?.title).toContain('quiz')
+  })
+
+  it('est actif quand le travail est fait, et mène à la séance suivante', async () => {
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '03 · Le prompting' }
+    const w = fenetre(json(REFUS))
+    charger(w)
+    await souffler()
+    await souffler()
+    expect(bouton()?.disabled).toBe(false)
+    bouton()?.click()
+    expect(w.location.href).toContain('/learn/1-3')
+  })
+
+  it('ne pose aucun bouton sur la dernière séance', async () => {
+    etatRendu = { travail_acheve: true, manques: [], suivante: '', titre_suivante: '' }
+    const w = fenetre(json(REFUS))
+    charger(w)
+    await souffler()
+    await souffler()
+    expect(bouton()).toBeNull()
+  })
+
+  it('ne demande rien hors d’une page de séance', async () => {
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '' }
+    const w = fenetre(json(REFUS))
+    w.location.pathname = '/lms/courses/agents-ia-i'
+    charger(w)
+    await souffler()
+    expect(w.espion.mock.calls.filter((a) => String(a[0]).indexOf(ETAT_SEANCE) !== -1)).toEqual([])
+    expect(bouton()).toBeNull()
   })
 })

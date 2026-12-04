@@ -18,6 +18,25 @@ from openlab_academy.domain.progression import (AVIS, EtatSeance, manques, manqu
                                                 verifier_seance_suivante, verifier_travail)
 
 
+def seance_suivante(ordre: Sequence[tuple[str, str]], demandee: str) -> str | None:
+    """L'adresse de la séance qui suit `demandee`, ou None s'il n'y en a pas.
+
+    `ordre` donne les séances du parcours dans l'ordre où l'apprenant les suit, chacune sous la
+    forme (adresse, nom) — l'adresse telle que le LMS la met dans l'URL, « 2-1 » pour la première
+    leçon du deuxième chapitre.
+
+    Rendue par le serveur, jamais devinée dans la page : le navigateur ne connaît ni l'ordre des
+    chapitres, ni les leçons qu'on lui cache. Lui faire calculer l'adresse suivante, ce serait le
+    laisser décider de ce qui vient après.
+    """
+    noms = [nom for _, nom in ordre]
+    try:
+        rang = noms.index(demandee)
+    except ValueError:
+        return None
+    return ordre[rang + 1][0] if rang + 1 < len(ordre) else None
+
+
 def seance_a_noter(ordre: Sequence[str], achevees: Container[str], demandee: str) -> str | None:
     """La séance dont l'avis conditionne l'ouverture de `demandee`, ou None s'il n'y en a pas.
 

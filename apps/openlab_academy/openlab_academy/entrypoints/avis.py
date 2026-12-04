@@ -7,7 +7,7 @@ croit son navigateur n'est pas un point d'entrée.
 import frappe
 from frappe import _
 
-from openlab_academy.application.achevement import AutoriserAchevement
+from openlab_academy.application.achevement import AutoriserAchevement, seance_suivante
 from openlab_academy.domain.progression import (AVIS, POINTS, AvisInvalide, valider_etoiles,
                                                 valider_points)
 from openlab_academy.entrypoints import lms
@@ -68,6 +68,43 @@ def noter_lecon(lecon: str, etoiles, points=None) -> dict:
                     **{"point_" + code: int(code in coches) for code, _ in POINTS},
                     }).insert(ignore_permissions=True)
     return {"etoiles": note, "deja": False}
+
+
+@frappe.whitelist()
+def etat_de_la_seance(cours: str, chapitre, numero) -> dict:
+    """Ce que la page doit afficher sous la séance : l'état de son travail, et où mène la suite.
+
+    Le navigateur n'a que les numéros de l'adresse. C'est au serveur de dire de quelle séance il
+    s'agit, ce qu'il lui manque, et quelle adresse vient après : lui faire deviner l'ordre des
+    chapitres reviendrait à le laisser décider de ce qui s'ouvre.
+
+    Rendu muet plutôt qu'en erreur quand la séance n'existe pas ou que le visiteur n'a rien à y
+    voir : cet appel ne sert qu'à dessiner un bouton, et un bouton absent vaut mieux qu'une page
+    en échec.
+    """
+    vide = {"manques": [], "travail_acheve": False, "suivante": "", "titre_suivante": ""}
+    apprenant = frappe.session.user
+    if apprenant == "Guest" or not isinstance(cours, str) or not cours:
+        return vide
+    try:
+        rang_chapitre, rang_lecon = int(chapitre), int(numero)
+    except (TypeError, ValueError):
+        return vide
+    lecon = contenus.lecon_numerotee(cours, rang_chapitre, rang_lecon)
+    if not lecon:
+        return vide
+    lms.refuser_visibilite(cours)
+
+    restant = AutoriserAchevement(DepotProgressionFrappe(),
+                                  reglages_source_frappe.charger().score_min).manques(apprenant, lecon)
+    travail = [m for m in restant if m != AVIS]
+    suivante = seance_suivante(contenus.seances_ordonnees(cours), lecon) or ""
+    titre = ""
+    if suivante:
+        nom = dict((adresse, nom) for adresse, nom in contenus.seances_ordonnees(cours)).get(suivante)
+        titre = (frappe.db.get_value("Course Lesson", nom, "title") or "") if nom else ""
+    return {"manques": list(travail), "travail_acheve": not travail,
+            "suivante": suivante, "titre_suivante": titre}
 
 
 @frappe.whitelist()

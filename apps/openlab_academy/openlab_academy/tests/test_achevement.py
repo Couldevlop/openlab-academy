@@ -17,7 +17,7 @@ Rien ici ne touche Frappe : le dépôt est un double.
 import unittest
 
 from openlab_academy.application.achevement import (AutoriserAchevement, DepotProgression,
-                                                   seance_a_noter)
+                                                   seance_a_noter, seance_suivante)
 from openlab_academy.domain.parcours import Evaluations
 from openlab_academy.domain.progression import AVIS, LIVRABLE, QUIZ, SeanceVerrouillee
 
@@ -147,3 +147,31 @@ class TestLaSeanceDontOnDemandeLAvis(unittest.TestCase):
 
     def test_c_est_bien_la_voisine_immediate_et_pas_la_premiere(self):
         self.assertEqual(seance_a_noter(self.ORDRE, {"l1", "l2"}, "l3"), "l2")
+
+
+class TestLaSeanceQuiSuit(unittest.TestCase):
+    """Où mène le bouton « leçon suivante », et quand il n'y a nulle part où aller.
+
+    L'adresse est rendue par le serveur, et non devinée dans la page : le navigateur ne connaît ni
+    l'ordre des chapitres, ni les leçons qu'on lui cache. La lui faire calculer, c'est le laisser
+    décider de ce qui vient après.
+    """
+
+    ORDRE = (("1-1", "lecon-01"), ("1-2", "lecon-02"), ("2-1", "lecon-03"))
+
+    def test_la_suivante_est_rendue_avec_son_adresse(self):
+        self.assertEqual(seance_suivante(self.ORDRE, "lecon-01"), "1-2")
+
+    def test_elle_franchit_le_changement_de_chapitre(self):
+        """Le dernier de son chapitre mène au premier du suivant : l'apprenant ne voit pas de mur."""
+        self.assertEqual(seance_suivante(self.ORDRE, "lecon-02"), "2-1")
+
+    def test_la_derniere_ne_mene_nulle_part(self):
+        """Pas de bouton mort en fin de parcours : c'est le jalon qui prend la suite."""
+        self.assertIsNone(seance_suivante(self.ORDRE, "lecon-03"))
+
+    def test_une_lecon_hors_du_parcours_ne_mene_nulle_part(self):
+        self.assertIsNone(seance_suivante(self.ORDRE, "lecon-inconnue"))
+
+    def test_un_ordre_vide_ne_mene_nulle_part(self):
+        self.assertIsNone(seance_suivante((), "lecon-01"))

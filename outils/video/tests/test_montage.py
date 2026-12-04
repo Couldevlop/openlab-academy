@@ -508,6 +508,22 @@ class TestLaCommandeDeRendu(unittest.TestCase):
         locale et Remotion refuse le rendu — « Écosystème » suffit. Et une démonstration de douze minutes
         porte deux cents sous-titres, bien au-delà de la longueur de ligne permise."""
         commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"), "/un/dossier")
+
+    def test_le_rendu_peut_etre_bride_a_un_seul_fil(self):
+        """Ce poste a 16 Go et le rendu y meurt quand Docker et le navigateur sont ouverts.
+
+        Remotion ouvre par defaut autant d'onglets que de coeurs, et chacun porte une copie du
+        decodeur video. Un seul fil rend plus lentement, mais il rend : mieux vaut vingt minutes
+        qu'un rendu tue a la quinzieme.
+        """
+        commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"),
+                                              "/un/dossier", concurrence=1)
+        self.assertIn("--concurrency=1", commande)
+
+    def test_sans_bride_aucune_option_de_concurrence(self):
+        """Par defaut, on laisse Remotion decider : il connait la machine mieux que nous."""
+        commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"), "/un/dossier")
+        self.assertEqual([o for o in commande if o.startswith("--concurrency")], [])
         self.assertIn("--props=p.json", commande)
         for argument in commande:
             with self.subTest(argument):

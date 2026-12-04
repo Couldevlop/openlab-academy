@@ -53,6 +53,12 @@
     '.ol-avis-valider{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:9px 22px;',
     'font-size:14px;cursor:pointer;margin-bottom:12px;width:100%}',
     '.ol-avis-valider:hover{background:#0f172a}',
+    '.ol-suite{position:fixed;right:24px;bottom:24px;z-index:2147482000}',
+    '.ol-suite-bouton{background:#1e293b;color:#fff;border:0;border-radius:10px;padding:12px 20px;',
+    'font-size:14px;font-family:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.25);',
+    'max-width:320px;text-align:left;line-height:1.3}',
+    '.ol-suite-bouton:hover:not(:disabled){background:#0f172a}',
+    '.ol-suite-bouton:disabled{background:#e2e8f0;color:#64748b;cursor:not-allowed;box-shadow:none}',
   ].join('')
 
   function feuille() {
@@ -267,4 +273,96 @@
   }
   enveloppe.openlabProgression = true
   w.fetch = enveloppe
+
+  // --- Le bouton vers la séance suivante -------------------------------------------------------
+  //
+  // Le LMS *cache* ce bouton tant que la séance suivante est verrouillée. L'apprenant arrive donc
+  // au bas d'une page sans rien pour avancer, et sans savoir s'il a fini : le silence ne distingue
+  // pas « c'est la dernière » de « il vous reste le quiz ». Un bouton grisé qui nomme ce qui manque
+  // dit les deux, et devient cliquable au moment exact où la séance est en règle.
+  //
+  // L'état vient du serveur, jamais de la page : le navigateur ne connaît ni l'ordre des chapitres,
+  // ni le score exigé par le quiz.
+  var ETAT = '/api/method/openlab_academy.entrypoints.avis.etat_de_la_seance'
+  var ADRESSE = /^\/lms\/courses\/([^/]+)\/learn\/(\d+)-(\d+)\/?$/
+  var LIBELLES = { quiz: 'le quiz', devoir: 'le devoir rendu', avis: "l'avis" }
+  var posee = ''
+
+  /** Le parcours et les numéros de la séance affichée, ou null si la page n'en montre aucune. */
+  function seance_affichee() {
+    var trouve = ADRESSE.exec((w.location && w.location.pathname) || '')
+    return trouve ? { cours: trouve[1], chapitre: trouve[2], numero: trouve[3] } : null
+  }
+
+  function manque_dit(codes) {
+    var noms = (codes || []).map(function (c) {
+      return LIBELLES[c] || c
+    })
+    if (!noms.length) return ''
+    return 'Terminez d’abord cette séance : il reste ' + noms.join(' et ') + '.'
+  }
+
+  function dessiner(ou, etat) {
+    var ancien = d.querySelector('[data-ol-barre]')
+    if (ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien)
+    if (!etat || !etat.suivante) return // dernière séance : rien à proposer, et pas de bouton mort
+
+    feuille()
+    var barre = d.createElement('div')
+    barre.className = 'ol-suite'
+    barre.setAttribute('data-ol-barre', '1')
+    var bouton = d.createElement('button')
+    bouton.type = 'button'
+    bouton.className = 'ol-suite-bouton'
+    bouton.setAttribute('data-ol-suivante', etat.suivante)
+    // textContent : le titre vient du serveur, il ne doit pas pouvoir être du balisage.
+    bouton.textContent = etat.titre_suivante ? 'Leçon suivante · ' + etat.titre_suivante : 'Leçon suivante'
+    bouton.disabled = !etat.travail_acheve
+    bouton.title = etat.travail_acheve
+      ? 'Ouvrir la leçon suivante'
+      : manque_dit(etat.manques)
+    bouton.addEventListener('click', function () {
+      if (bouton.disabled) return
+      w.location.href = '/lms/courses/' + ou.cours + '/learn/' + etat.suivante
+    })
+    barre.appendChild(bouton)
+    ;(d.body || d.documentElement).appendChild(barre)
+  }
+
+  function interroger(ou) {
+    var entetes = { 'Content-Type': 'application/json', Accept: 'application/json' }
+    if (w.csrf_token) entetes['X-Frappe-CSRF-Token'] = w.csrf_token
+    return origine
+      .call(w, ETAT, {
+        method: 'POST',
+        headers: entetes,
+        credentials: 'same-origin',
+        body: JSON.stringify({ cours: ou.cours, chapitre: ou.chapitre, numero: ou.numero }),
+      })
+      .then(function (r) {
+        return r && r.ok ? r.json() : null
+      })
+      .then(function (corps) {
+        dessiner(ou, corps && corps.message)
+      })
+      .catch(function () {
+        // Un bouton absent vaut mieux qu'une page en échec : on ne casse jamais la leçon.
+      })
+  }
+
+  function poser() {
+    var ou = seance_affichee()
+    var cle = ou ? ou.cours + '/' + ou.chapitre + '-' + ou.numero : ''
+    if (cle === posee) return
+    posee = cle
+    var ancien = d.querySelector('[data-ol-barre]')
+    if (ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien)
+    if (ou) interroger(ou)
+  }
+
+  poser()
+  // Le LMS est une application d'une seule page : passer d'une séance à l'autre ne recharge rien,
+  // et aucun événement standard ne le signale de façon fiable. On relit donc l'adresse, et on ne
+  // redemande au serveur que lorsqu'elle a changé.
+  if (typeof w.setInterval === 'function') w.setInterval(poser, 1000)
 })()
