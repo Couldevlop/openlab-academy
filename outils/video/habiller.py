@@ -38,8 +38,11 @@ for _flux in (sys.stdout, sys.stderr):
 
 # La règle de nommage, écrite une seconde fois ici parce que cet outil ne peut pas importer l'application
 # Frappe. `tests/test_habiller.py` confronte les deux : si l'une change sans l'autre, le test tombe.
+# `intro.mp4` posé à la racine du dossier du parcours est son **ouverture** : le film qui présente
+# le parcours entier, et non la première de ses séances. Les deux coexistent dans le même dossier,
+# et c'est l'absence de numéro de séance qui les distingue.
 NOM = re.compile(r"(?P<parcours>\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)/"
-                 r"s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2})\.mp4$")
+                 r"(?:intro|s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2}))\.mp4$")
 
 COMPOSITION = "seance"
 RACINE_HABILLAGE = pathlib.Path(__file__).parent / "habillage"
@@ -90,7 +93,10 @@ class Habillage:
         }
 
     def mention(self) -> str:
-        """Le bandeau : « Séance 03 · Démonstration 2 » ou « Séance 01 · Introduction »."""
+        """Le bandeau : « Séance 03 · Démonstration 2 », « Séance 01 · Introduction », ou,
+        pour l'ouverture d'un parcours, « Introduction du parcours »."""
+        if not self.seance:
+            return "Introduction du parcours"
         libelle = NATURES[self.nature]
         if self.nature == "demo":
             libelle = f"{libelle} {self.numero_demo}"
@@ -107,11 +113,14 @@ def lire_nom(chemin: pathlib.Path | str) -> dict:
     if not trouve:
         raise NomHorsRegle(
             f"« {chemin} » ne suit pas la règle de nommage de docs/produire-une-video.md : "
-            "<numero-parcours>-<parcours>/s<seance>-intro.mp4 ou .../s<seance>-demo-<n>.mp4")
-    nature = trouve["nature"]
+            "<numero-parcours>-<parcours>/s<seance>-intro.mp4, .../s<seance>-demo-<n>.mp4, "
+            "ou .../intro.mp4 pour l'ouverture du parcours")
+    nature = trouve["nature"] or "intro"
     return {
         "parcours_dossier": trouve["parcours"],
-        "seance": int(trouve["seance"]),
+        # Zéro pour l'ouverture d'un parcours : elle n'est l'introduction d'aucune séance, et la
+        # confondre avec la séance 01 est précisément l'erreur que la règle sert à éviter.
+        "seance": int(trouve["seance"]) if trouve["seance"] else 0,
         "nature": "intro" if nature == "intro" else "demo",
         "numero_demo": 0 if nature == "intro" else int(nature.split("-")[1]),
     }
@@ -189,7 +198,7 @@ def duree_video(source: pathlib.Path) -> float:
     return duree
 
 
-def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str,
+def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str, concurrence: int = 0,
                       npx: str = "npx") -> list:
     """La commande de rendu. Les propriétés passent par un **fichier**, jamais par la ligne de commande.
 
@@ -200,11 +209,18 @@ def commande_de_rendu(vers: pathlib.Path, props: pathlib.Path, dossier: str,
 
     Remotion recommande lui-même le fichier dans son message d'erreur. On n'attend pas de buter dessus.
     """
-    return [npx, "remotion", "render", COMPOSITION, str(vers),
-            f"--props={props}", f"--public-dir={dossier}"]
+    commande = [npx, "remotion", "render", COMPOSITION, str(vers),
+                f"--props={props}", f"--public-dir={dossier}"]
+    # Remotion ouvre par défaut autant d'onglets que la machine a de cœurs, et chacun porte sa copie
+    # du décodeur vidéo. Sur un poste serré — Docker levé, navigateur ouvert — le rendu se fait tuer
+    # par le système en cours de route. Un seul fil rend plus lentement, mais il rend.
+    if concurrence:
+        commande.append(f"--concurrency={concurrence}")
+    return commande
 
 
-def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACINE_HABILLAGE) -> None:
+def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACINE_HABILLAGE,
+           concurrence: int = 0) -> None:
     npx = shutil.which("npx")
     if not npx:
         raise SystemExit("npx introuvable : installez Node 22 ou plus")
@@ -216,7 +232,7 @@ def rendre(habillage: Habillage, vers: pathlib.Path, racine: pathlib.Path = RACI
     with tempfile.TemporaryDirectory() as abri:
         props = pathlib.Path(abri) / "props.json"
         props.write_text(json.dumps(habillage.en_props(), ensure_ascii=False, indent=1), encoding="utf-8")
-        subprocess.run(commande_de_rendu(vers, props, habillage.dossier, npx),
+        subprocess.run(commande_de_rendu(vers, props, habillage.dossier, concurrence, npx),
                        cwd=str(racine), check=True)
 
 
@@ -232,6 +248,8 @@ def main(argv=None) -> int:
     a.add_argument("--fond", default=FONDS[0], choices=FONDS,
                    help="plateau rendu : « cadre » encadre la prise, « plein » la pose détourée")
     a.add_argument("--sans-rendu", action="store_true", help="afficher les propriétés, sans rendre")
+    a.add_argument("--un-seul-fil", action="store_true",
+                   help="rendre à un seul fil : plus lent, mais tient sur un poste serré")
     args = a.parse_args(argv)
 
     if not args.sans_rendu and not args.source.is_file():
@@ -252,7 +270,7 @@ def main(argv=None) -> int:
         return 0
 
     vers = args.vers or args.source.with_suffix(".habille.mp4")
-    rendre(habillage, vers)
+    rendre(habillage, vers, concurrence=1 if args.un_seul_fil else 0)
     print(f"Rendu : {vers}")
     print("À coller dans la clé `video:` de la séance, après avoir déposé le fichier sur le serveur :")
     print("    video: " + chemin_de_parcours(vers if args.vers else args.source))

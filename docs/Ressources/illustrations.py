@@ -90,14 +90,23 @@ def _lire(url: str, timeout: int = 90) -> bytes:
         return reponse.read()
 
 
-def _rendre_arxiv(entree: dict) -> bytes:
+# Où va chercher le PDF, selon l'origine déclarée. L'ACL Anthology est là parce que certains
+# articles ne sont libres que dans leur version publiée : « Lost in the Middle » est sous licence
+# arXiv non exclusive, qui n'autorise pas la reprise d'une figure, et sous CC BY 4.0 chez TACL.
+# Se fier au dépôt le plus connu aurait fait perdre la figure, ou pire, l'aurait fait reprendre
+# sans droit.
+PDF = {"arxiv": "https://arxiv.org/pdf/{ref}",
+       "acl": "https://aclanthology.org/{ref}.pdf"}
+
+
+def _rendre_pdf(entree: dict) -> bytes:
     """Découpe une figure de l'article, à la position épinglée, et la rend en PNG.
 
     Le PDF est lu, jamais exécuté, et il ne reste pas dans le dépôt : seule l'image sort.
     """
     import fitz  # PyMuPDF, seulement nécessaire au téléchargement
 
-    pdf = _lire(f"https://arxiv.org/pdf/{entree['ref']}")
+    pdf = _lire(PDF[entree["origine"]].format(ref=entree["ref"]))
     document = fitz.open(stream=pdf, filetype="pdf")
     try:
         page = document[entree["page"]]
@@ -131,9 +140,20 @@ def _rendre_commons(entree: dict) -> bytes:
                          f"relevée « {relevee} » sur Commons. Le catalogue a vieilli : "
                          "relire la page du fichier avant de republier.")
     if entree.get("cadre"):
-        # Le recadrage lit l'original, jamais la vignette : découper dans une image déjà réduite
-        # rendrait illisible la part qu'on garde, ce qui est précisément ce qu'on cherche à éviter.
-        return _recadrer(_lire(infos["url"], timeout=180), entree["cadre"])
+        # Le recadrage ne lit pas la vignette servie : découper dans une image déjà réduite rendrait
+        # illisible la part qu'on garde, ce qui est précisément ce qu'on cherche à éviter. Il ne lit
+        # pas non plus l'original, qui est souvent un SVG : PIL ne sait pas l'ouvrir, et la figure
+        # échouait au téléchargement sans que la licence ni le cadre soient en cause.
+        #
+        # On demande donc un rendu assez large pour que la part gardée arrive à pleine taille : un
+        # quart d'image voulu en 1600 px se fait rendre en 6400, puis se découpe. Pour un fichier
+        # matriciel, le serveur plafonne de lui-même à la taille de l'original, rien n'est inventé.
+        gauche, _, droite, _ = entree["cadre"]
+        params["iiurlwidth"] = str(max(1, min(8000, round(LARGEUR_MAX / max(droite - gauche, 0.01)))))
+        large = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
+        rendu = next(iter(json.loads(_lire(large, timeout=120).decode("utf-8"))
+                          ["query"]["pages"].values()))["imageinfo"][0]
+        return _recadrer(_lire(rendu.get("thumburl") or rendu["url"], timeout=180), entree["cadre"])
     return _lire(infos.get("thumburl") or infos["url"])
 
 
@@ -259,7 +279,7 @@ def telecharger() -> int:
     for entree in SOURCEES:
         if entree["licence"] not in LICENCES_ADMISES:
             raise SystemExit(f"{entree['nom']} : licence « {entree['licence']} » hors liste admise")
-        brut = _rendre_arxiv(entree) if entree["origine"] == "arxiv" else _rendre_commons(entree)
+        brut = _rendre_pdf(entree) if entree["origine"] in PDF else _rendre_commons(entree)
         image = _reduire(brut)
         (RESSOURCES / entree["nom"]).write_bytes(image)
         entree["empreinte"] = hashlib.sha256(image).hexdigest()

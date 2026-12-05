@@ -18,13 +18,16 @@ _SALAIRE = re.compile(r"\d+\s*k\s*€", re.IGNORECASE)
 _NOM_FIGURE = re.compile(r"[a-z0-9][a-z0-9-]{0,79}\.(?:svg|jpg|png|webp)")
 # Vidéo d'une séance. Deux formes, et deux seulement.
 #   - un chemin dans l'atelier, à la règle de nommage de docs/produire-une-video.md :
-#     « <numero>-<parcours>/s<seance>-intro.mp4 » ou « …-demo-<n>.mp4 ». Cette règle décide de toute la
+#     « <numero>-<parcours>/intro.mp4 » pour l'introduction du parcours, « …/s<seance>-intro.mp4 »
+#     ou « …/s<seance>-demo-<n>.mp4 » pour une séance. L'introduction du parcours n'est pas celle de
+#     la séance 01 : l'une dit à qui le parcours s'adresse et où il mène, l'autre entre dans la
+#     matière. Les confondre, c'est promettre l'une et servir l'autre. Cette règle décide de toute la
 #     chaîne de montage ; un chemin qui s'en écarte publierait un lecteur que la vérification ne saurait
 #     pas contrôler. Aucun segment libre, donc aucune remontée (« .. »), aucun chemin absolu, aucun
 #     schéma (« javascript: ») : OWASP A01, la valeur vient d'un fichier de parcours.
 #   - une adresse complète, en https seulement : une vidéo de cours servie en clair se laisse remplacer
 #     en chemin.
-_CHEMIN_VIDEO = re.compile(r"\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*/s\d{2}-(?:intro|demo-\d{1,2})\.mp4")
+_CHEMIN_VIDEO = re.compile(r"\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*/(?:intro|s\d{2}-(?:intro|demo-\d{1,2}))\.mp4")
 _ADRESSE_VIDEO = re.compile(r"https://[A-Za-z0-9.-]+(?::\d+)?/[A-Za-z0-9._~\-/]*")
 # langages colorés par le bloc codeBox du LMS ; au-delà, le bloc s'affiche sans coloration et sans alerte
 LANGAGES = frozenset({"python", "json", "yaml", "bash", "sql", "text"})
@@ -121,8 +124,8 @@ def valider_video(valeur: str) -> str:
     if _CHEMIN_VIDEO.fullmatch(chemin) or _ADRESSE_VIDEO.fullmatch(chemin):
         return chemin
     raise ParcoursInvalide(
-        f"vidéo invalide : {valeur!r} (attendu « 06-ia-agentique/s01-intro.mp4 », "
-        "« …/s03-demo-2.mp4 », ou une adresse https complète)")
+        f"vidéo invalide : {valeur!r} (attendu « 06-ia-agentique/intro.mp4 », "
+        "« …/s01-intro.mp4 », « …/s03-demo-2.mp4 », ou une adresse https complète)")
 
 
 @dataclass(frozen=True)
@@ -364,6 +367,10 @@ class Parcours:
     capstone: Projet
     couverture: str = ""  # nom de fichier de l'image de couverture, jointe au parcours et publique
     domaine: str = ""  # famille du parcours, qui donne sa teinte à la carte du catalogue
+    # Vidéo d'introduction du parcours : celle que joue sa carte, avant d'ouvrir la moindre leçon.
+    # Même forme que celle d'une séance (voir `valider_video`), et ce n'est pas un hasard : un parcours
+    # n'a pas de vidéo propre à produire, son introduction *est* celle de sa première séance.
+    video: str = ""
     projets_attendus: int = 10
     heures_par_module: int = 8
     questions_par_quiz: int = 0  # 0 = exercices de fin de leçon non exigés
@@ -457,10 +464,12 @@ class Parcours:
         return math.ceil(self.charge_horaire() / heures_par_semaine)
 
     def videos(self) -> tuple[str, ...]:
-        """Les vidéos que ce parcours référence, dans l'ordre des séances, sans doublon.
+        """Les vidéos que ce parcours référence : la sienne d'abord, puis celles des séances, sans doublon.
 
         Ce que la publication doit retrouver sur le serveur avant d'écrire quoi que ce soit."""
         vues: dict[str, None] = {}
+        if self.video:
+            vues.setdefault(self.video)
         for bloc in self.blocs:
             for module in bloc.modules:
                 if module.video:

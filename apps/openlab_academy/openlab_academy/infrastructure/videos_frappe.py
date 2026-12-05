@@ -14,6 +14,11 @@ leçon ne dise déjà — c'est la règle du format : « la vidéo n'est pas la 
 
 Le contrôle de publication est ici : une vidéo référencée mais absente fait échouer la republication,
 plutôt que d'offrir à l'apprenant un lecteur vide.
+
+Avec une nuance, et une seule : si le dossier des vidéos n'existe pas, aucun média n'est déposé sur ce
+site — c'est l'état de tout site à son installation. La leçon se publie alors sans vidéo, et l'opérateur
+dépose les films puis migre, ce qui republie et soumet tout au contrôle entier. Sans cette nuance,
+l'installation d'un site neuf échouait dès qu'un parcours déclarait une vidéo.
 """
 import pathlib
 
@@ -52,7 +57,17 @@ def adresse(video: str, racine: pathlib.Path | None = None) -> str:
         return video
     dossier = (racine or racine_par_defaut()).resolve()
     fichier = (dossier / video).resolve()
-    if not fichier.is_relative_to(dossier) or not fichier.is_file() or fichier.is_symlink():
+    # La sortie du dossier est barrée avant tout le reste, et quel que soit l'état du dossier : la
+    # tolérance qui suit ne doit pas devenir un contournement.
+    if not fichier.is_relative_to(dossier):
+        raise VideoAbsente(f"vidéo absente du serveur : {video}")
+    # Le dossier des vidéos n'existe pas : aucun média n'est déposé sur ce site, et c'est l'état de
+    # tout site à son installation. La leçon se publie alors sans vidéo — pas un lecteur vide, pas de
+    # vidéo du tout. Le dossier présent, en revanche, veut dire que les vidéos sont déposées : celle
+    # qui manque manque vraiment, et le refus reste entier.
+    if not dossier.is_dir():
+        return ""
+    if not fichier.is_file() or fichier.is_symlink():
         raise VideoAbsente(f"vidéo absente du serveur : {video}")
     return PREFIXE + video
 

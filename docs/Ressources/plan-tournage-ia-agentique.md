@@ -1,288 +1,462 @@
-# Plan de tournage, parcours IA agentique
+# Plan de tournage, filière IA agentique
 
-Ce document liste les capsules à tourner, séance par séance, et l'outillage gratuit qui permet de les
-produire. Il est écrit pour être exécuté : chaque capsule porte une durée visée, une intention, ce qui
-apparaît à l'écran et les points de passage obligés.
+Ce document liste les capsules à tourner, séance par séance, et ce qui apparaît à l'écran pour
+chacune. Il est écrit pour être exécuté : chaque capsule porte une durée visée, une intention
+quand elle n'est pas évidente, et la nature de l'image.
+
+**Refait le 2 décembre 2026.** La version précédente était écrite pour le parcours en huit séances
+de 24 h. La filière a été redécoupée depuis en **quatre sous-parcours autonomes**, 18 séances de
+3 h plus quatre jalons, soit 66 h. Les numéros de capsules de l'ancienne version (2.2, 3.6, 8.4)
+ne pointaient plus sur rien. Les principes de tournage, eux, n'ont pas bougé : ils sont repris
+tels quels ci-dessous, et c'est la table des capsules qui a été refaite sur la structure réelle.
 
 ## Principes de tournage
 
-**Une capsule, une idée.** Si vous ne pouvez pas résumer la capsule en une phrase, c'est qu'il y en a deux.
-Une capsule de sept minutes qui traite deux sujets se revoit mal : l'apprenant qui cherche le second doit
-retrouver l'instant où il commence.
+**Une capsule, une idée.** Si vous ne pouvez pas résumer la capsule en une phrase, c'est qu'il y
+en a deux. Une capsule de sept minutes qui traite deux sujets se revoit mal : l'apprenant qui
+cherche le second doit retrouver l'instant où il commence.
 
-**Le cours écrit fait foi.** Les leçons de la plateforme portent déjà le détail, les tableaux et le code.
-La vidéo ne les récite pas : elle montre ce qu'un texte montre mal, c'est-à-dire un enchaînement qui se
-déroule, une erreur qui apparaît, une décision qui se prend. Tout ce qui se lit mieux qu'il ne s'écoute
-reste écrit.
+**Le cours écrit fait foi.** Les leçons de la plateforme portent déjà le détail, les tableaux et
+le code. La vidéo ne les récite pas : elle montre ce qu'un texte montre mal, c'est-à-dire un
+enchaînement qui se déroule, une erreur qui apparaît, une décision qui se prend. Tout ce qui se
+lit mieux qu'il ne s'écoute reste écrit.
 
-**Le visage ne sert que trois fois.** Ouverture de séance, moment de mise en garde, conclusion. Le reste se
-tourne en capture d'écran avec voix. Cela réduit le temps de tournage, allège le montage, et supprime la
-contrainte de lumière.
+**Le visage ne sert que trois fois par sous-parcours.** Ouverture de la partie, moment de mise en
+garde, remise du jalon. Le reste se tourne en capture d'écran avec voix. Cela réduit le temps de
+tournage, allège le montage, et supprime la contrainte de lumière — celle qui a coûté la prise du
+22 novembre.
 
-**Pas de direct, pas de promesse de date.** Le parcours est annoncé à votre rythme. Une capsule qui cite une
-date ou une version précise devra être retournée ; préférez « la version du dépôt que vous avez téléchargée ».
+Douze capsules face caméra sur quatre-vingts. C'est le modèle de DeepLearning.AI : on voit
+l'enseignant assez pour le reconnaître et lui faire confiance, et on passe le reste du temps
+devant ce qu'il montre.
 
-**Le son prime sur l'image.** Une capture d'écran correcte avec un son net passe ; une belle image avec un
-son souffle ne passe pas. C'est le seul poste où dépenser, et il ne coûte rien de plus que du soin.
+**Trois par partie, et pas une de moins.** Chaque sous-parcours se vend, se suit et se certifie
+seul. Un apprenant qui n'achète que la partie III ne doit pas traverser vingt et une heures sans
+jamais voir qui lui parle.
 
-**Durée totale visée : 3 h 20 de vidéo** pour 24 h de formation, soit un rapport vidéo sur travail d'environ
-un pour sept. Un parcours où l'on regarde plus qu'on ne pratique n'enseigne pas la construction d'agents.
+**Pas de direct, pas de promesse de date.** Une capsule qui cite une date ou une version précise
+devra être retournée ; préférez « la version du dépôt que vous avez téléchargée ».
 
-## Les capsules, séance par séance
+**Le son prime sur l'image.** Une capture d'écran correcte avec un son net passe ; une belle image
+avec un son souffle ne passe pas. C'est le seul poste où dépenser, et il ne coûte rien de plus
+que du soin.
 
-### Séance 1, anatomie d'un agent IA
+**Le rapport visé est d'un pour sept.** Une heure de vidéo pour sept heures de travail. Un
+parcours où l'on regarde plus qu'on ne pratique n'enseigne pas la construction d'agents.
 
-| # | Capsule | Durée | À l'écran |
-|---|---|---|---|
-| 1.1 | Ce que vous allez construire en huit séances | 4 min | visage, puis la démonstration du dépôt qui tourne |
-| 1.2 | Agent, chatbot, RAG, workflow : la question qui tranche | 6 min | schéma `quatre-familles`, animé par étapes |
-| 1.3 | La même demande, traitée par les quatre | 7 min | terminal partagé, quatre exécutions en quatre temps |
-| 1.4 | La boucle percevoir, raisonner, agir, observer | 6 min | schéma `boucle-agent`, puis le code de la boucle |
-| 1.5 | Classer les actions par risque | 5 min | schéma `echelle-risque`, construit action par action |
-| 1.6 | Écrire son cadrage, en direct | 8 min | éditeur, le fichier de cadrage rempli devant l'apprenant |
+## Ce que veut dire la colonne « à l'écran »
 
-**1.1, intention :** donner envie et poser le contrat. Montrer le résultat final dès la première minute, puis
-annoncer ce qui sera exigé. Points de passage : le fil rouge du recouvrement, les douze factures, la validation
-humaine, le fait qu'aucun courriel ne part jamais, et le projet final noté.
+| Nature | Ce qu'on voit | Ce que cela coûte à tourner |
+| --- | --- | --- |
+| **visage** | vous, plein cadre, sur le fond de marque | une mise en lumière, un prompteur, plusieurs prises |
+| **schéma** | une figure de la séance, animée par étapes | aucune lumière, une voix posée, le montage fait tout |
+| **terminal** | une exécution réelle, du lancement au résultat | préparer l'état du dépôt avant d'enregistrer |
+| **éditeur** | le fichier qui s'écrit, en direct | répéter une fois, car on tape mal en parlant |
+| **navigateur** | une fiche, une console, un tableau de bord réel | masquer les identifiants avant d'enregistrer |
 
-**1.3, intention :** la capsule décisive de la séance. Quatre exécutions, même demande, quatre résultats. Le
-spectateur doit voir le chatbot répondre sans lire les factures, le RAG citer une procédure, le workflow sortir
-un résultat exact, et l'agent prendre une initiative que personne n'avait écrite. Terminer sur la phrase qui
-compte : l'initiative est ce que l'on achète, et ce qui oblige à tracer.
+---
 
-**1.6, intention :** montrer qu'un cadrage s'écrit, et qu'il tient en une page. Remplir le fichier en commentant
-chaque champ, en particulier la liste des actions interdites, que les débutants oublient.
+# Partie I — Comprendre et piloter un modèle de langage
 
-### Séance 2, tool calling et boucle d'agent
+Trois séances et un jalon, 12 h. **Vingt capsules, 2 h 00.**
 
-| # | Capsule | Durée | À l'écran |
-|---|---|---|---|
-| 2.1 | Ce qu'un modèle voit d'un outil | 5 min | le contrat JSON, champ par champ |
-| 2.2 | Installer le dépôt et faire passer les tests | 5 min | terminal, de zéro jusqu'au vert |
-| 2.3 | Un appel tracé de bout en bout | 8 min | schéma `appel-outil` puis le journal réel |
-| 2.4 | Les trois barrières au point d'appel | 6 min | code, exécuté avec des arguments fautifs |
-| 2.5 | Ajouter un paramètre, les quatre gestes | 9 min | éditeur et terminal côte à côte, tests écrits avant |
-| 2.6 | Quand le plafond d'étapes se déclenche | 4 min | une exécution qui boucle, et son journal |
-
-**2.2, intention :** éliminer l'abandon. C'est la capsule la plus regardée du parcours, et celle qui décide de
-qui continue. Montrez l'environnement virtuel, l'installation, les tests, la démonstration qui annonce cinq
-factures et 7 730 000 F CFA. Montrez aussi un échec courant, la mauvaise version de Python, et sa correction.
-
-**2.5, intention :** installer la discipline des tests. Écrire le test rouge en premier, à l'écran, avant la
-moindre ligne d'implémentation. Ne coupez pas au montage le moment où le test échoue : c'est ce moment qui
-enseigne.
-
-**2.6, intention :** montrer que le plafond est un capteur. Fabriquez volontairement une erreur d'outil muette,
-observez la répétition, puis corrigez le message d'erreur et montrez la boucle qui conclut en trois tours.
-
-### Séance 3, patterns d'orchestration
+## Séance 1, histoire de l'IA agentique
 
 | # | Capsule | Durée | À l'écran |
 |---|---|---|---|
-| 3.1 | Quatre patterns, quatre signes dans le besoin | 6 min | schéma `patterns-orchestration` |
-| 3.2 | Le routage et la classe qui n'existe pas | 7 min | code, avec un modèle qui invente une classe |
-| 3.3 | Paralléliser, et la fusion qui ment | 7 min | exécution avec un lot en échec, rapport faux puis corrigé |
-| 3.4 | La boucle de réflexion et sa borne de progrès | 5 min | deux exécutions, avec et sans borne, coûts comparés |
-| 3.5 | Composer trois patterns sur le fil rouge | 8 min | tableau blanc numérique, puis le code |
-| 3.6 | Savoir dire « pas d'agent ici » | 4 min | visage, cas concret à l'appui |
+| I.1.1 | Ce que vous allez construire, et ce qu'on attend de vous | 5 min | **visage**, puis la démonstration de l'agent fini |
+| I.1.2 | Soixante ans en six temps, de 1966 à aujourd'hui | 7 min | frise animée, un temps par étape |
+| I.1.3 | Les mots de 2026, et ce qu'ils désignent vraiment | 5 min | schéma, un mot démonté à la fois |
+| I.1.4 | Les trois erreurs que l'histoire répète | 6 min | **visage** |
+| I.1.5 | Le marché en chiffres datés, et comment les lire | 4 min | tableau animé, sources affichées |
 
-**3.3, intention :** faire vivre une panne silencieuse. Montrez d'abord le rapport qui paraît complet et dont le
-total est faux, laissez un temps de silence, puis révélez le lot manquant. C'est la capsule dont les apprenants
-se souviennent.
+**I.1.1, intention :** c'est la première minute de toute la filière. Montrer le résultat final
+avant d'annoncer quoi que ce soit : l'agent qui tourne sur les douze factures, la validation
+humaine, le fait qu'aucun courriel ne part jamais. Puis poser le contrat, et seulement ensuite
+dire qu'on commence par de l'histoire — sinon l'apprenant décroche avant de comprendre pourquoi.
 
-**3.6, intention :** légitimer le refus. Capsule courte, face caméra, sur un cas réel où un workflow battait
-l'agent. Elle vaut une séance entière de méthode.
+**I.1.4, intention :** la capsule de mise en garde de la partie. Les trois erreurs que l'histoire
+répète sont celles que l'apprenant est en train de commettre en s'inscrivant. Face caméra, parce
+qu'une mise en garde dite par une voix sur un schéma ne s'entend pas.
 
-### Séance 4, état, mémoire et reprise
-
-| # | Capsule | Durée | À l'écran |
-|---|---|---|---|
-| 4.1 | Trois mémoires qu'on confond | 5 min | schéma dessiné en direct, trois colonnes |
-| 4.2 | Écrire l'état avant d'agir | 6 min | code, puis coupure du processus au mauvais moment |
-| 4.3 | La clé d'idempotence | 7 min | test écrit d'abord, deux appels, un seul effet |
-| 4.4 | Interrompre et reprendre, en vrai | 8 min | terminal, `Ctrl+C` au milieu, relance, fichier d'état |
-| 4.5 | Le contexte qui enfle, et comment le contenir | 6 min | compteur de jetons, trois techniques comparées |
-
-**4.4, intention :** la démonstration que tout le monde attend. Coupez réellement le processus, montrez le
-fichier d'état, relancez, et prouvez par le fichier de simulation qu'aucune ligne n'a été écrite deux fois.
-Refaites ensuite la même manipulation avec une clé d'idempotence fautive, pour montrer le doublon apparaître.
-
-### Séance 5, MCP et interopérabilité
+## Séance 2, les modèles de langage, de l'intérieur
 
 | # | Capsule | Durée | À l'écran |
 |---|---|---|---|
-| 5.1 | Ce que MCP déplace, et pour qui | 5 min | schéma `chaine-mcp` |
-| 5.2 | Publier un outil côté serveur | 7 min | éditeur, le même outil passé de l'agent au serveur |
-| 5.3 | Connexion, découverte, appel, fermeture | 6 min | terminal, les quatre temps avec leurs journaux |
-| 5.4 | Un outil distant est une frontière de confiance | 6 min | une description hostile publiée par un serveur de test |
-| 5.5 | Outil local ou serveur : l'arbitrage chiffré | 5 min | tableau de comparaison, latence mesurée |
+| I.2.1 | Un modèle prédit le jeton suivant, et rien d'autre | 6 min | schéma, la prédiction déroulée jeton par jeton |
+| I.2.2 | Cinq phrases, et ce que le modèle en fait vraiment | 5 min | navigateur, les cinq passées en direct |
+| I.2.3 | Mesurez vos jetons vous-même, une fois pour toutes | 7 min | terminal, du texte à la facture |
+| I.2.4 | Les plongements, quand le sens devient de la géométrie | 6 min | schéma, projection animée |
+| I.2.5 | Attention et fenêtre de contexte, le coût caché | 6 min | schéma, la fenêtre qui glisse |
+| I.2.6 | L'échantillonnage, ou comment on règle le hasard | 5 min | terminal, même prompt à quatre températures |
+| I.2.7 | Quatre limites structurelles, et la parade de chacune | 6 min | schéma, une limite et sa parade par temps |
+| I.2.8 | Lire la fiche d'un modèle, et le faire tourner chez soi | 8 min | navigateur puis terminal |
 
-**5.4, intention :** montrer l'attaque avant d'enseigner la défense. Montez un serveur de test dont la
-description d'outil contient une instruction, observez le comportement, puis appliquez la règle : une
-description distante est une donnée.
+**I.2.3, intention :** la capsule qui change le rapport de l'apprenant au sujet. Tant qu'il n'a pas
+compté ses propres jetons, le coût reste une abstraction et il écrira des prompts de deux mille
+mots. Faire la mesure devant lui, sur son texte à lui, et finir sur le prix en francs.
 
-### Séance 6, architectures multi-agents
+**I.2.8, intention :** elle désamorce la dépendance. Montrer qu'un modèle tourne sur la machine de
+l'apprenant, sans compte et sans carte bancaire, retire l'excuse la plus fréquente d'abandon.
 
-| # | Capsule | Durée | À l'écran |
-|---|---|---|---|
-| 6.1 | Pourquoi plusieurs agents, et pourquoi rarement | 5 min | schéma `topologies-multi-agents` |
-| 6.2 | Contrats de tâche et de rapport | 6 min | code, les deux structures écrites devant l'apprenant |
-| 6.3 | Le superviseur qui arbitre vraiment | 7 min | exécution, un lot en échec qui remonte |
-| 6.4 | Mesurer le surcoût d'une topologie | 7 min | deux exécutions chronométrées, trois chiffres comparés |
-| 6.5 | Les trois pannes du multi-agents | 6 min | boucle entre pairs reproduite en direct |
-
-**6.4, intention :** désamorcer la mode. Les chiffres doivent sortir devant l'apprenant, sur douze factures,
-et montrer que la version multi-agents perd. Puis changer l'échelle et montrer l'inversion.
-
-### Séance 7, sécurité, évaluation, observabilité
+## Séance 3, le prompting qui tient à la mesure
 
 | # | Capsule | Durée | À l'écran |
 |---|---|---|---|
-| 7.1 | L'injection indirecte, expliquée à un non-spécialiste | 5 min | visage, puis la note hostile dans le jeu de données |
-| 7.2 | Les trois défenses, dans le code | 8 min | les trois emplacements, montrés l'un après l'autre |
-| 7.3 | Prouver qu'une note n'influence rien | 7 min | deux jeux de données, deux exécutions, diff vide |
-| 7.4 | Tester des propriétés, pas des chaînes | 6 min | un test fragile, puis sa réécriture |
-| 7.5 | Lire une trace, et ce qu'elle ne doit pas contenir | 6 min | journal réel, champs commentés |
-| 7.6 | Budget et limites dures | 5 min | une exécution arrêtée par le budget |
-| 7.7 | Le registre des risques résiduels | 5 min | document rempli en direct, trois lignes |
+| I.3.1 | Un prompt est un composant, pas une conversation | 5 min | éditeur, le prompt sorti du code |
+| I.3.2 | Les cinq couches, et la trame C.L.A.I.R. | 7 min | schéma puis éditeur |
+| I.3.3 | La frontière entre consigne et donnée | 6 min | éditeur, une injection montrée qui passe |
+| I.3.4 | Obtenir des sorties structurées, et non ce qui y ressemble | 6 min | terminal, le JSON qui casse puis qui tient |
+| I.3.5 | Refonte d'un prompt réel, ligne à ligne | 9 min | éditeur |
+| I.3.6 | Versionner, tester et faire évoluer un prompt | 6 min | terminal, les tests d'abord |
 
-**7.3, intention :** la capsule la plus convaincante du parcours. Le `diff` vide à l'écran vaut toutes les
-explications. Montrez ensuite une version volontairement vulnérable, où le `diff` n'est pas vide.
+**I.3.3, intention :** la première rencontre avec l'injection. Montrer l'attaque qui marche avant
+de montrer la défense : un apprenant qui n'a pas vu une injection réussir ne protégera rien.
 
-### Séance 8, projet final
+**I.3.5, intention :** la capsule décisive de la partie. Partir d'un prompt réel et mauvais,
+le refaire ligne à ligne en disant ce qu'on retire et pourquoi, et finir sur la mesure qui prouve
+le gain. C'est la seule capsule où l'on voit une compétence s'exercer plutôt que s'expliquer.
+
+## Jalon I
 
 | # | Capsule | Durée | À l'écran |
 |---|---|---|---|
-| 8.1 | L'énoncé, lu et commenté | 7 min | la page du capstone, critère par critère |
-| 8.2 | Les cinq contrôles éliminatoires | 6 min | chacun vérifié en direct sur une copie d'exemple |
-| 8.3 | Comment est corrigée votre copie | 5 min | la grille, poste par poste |
-| 8.4 | Revue technique d'un projet rendu | 12 min | relecture commentée d'un projet complet |
+| I.J.1 | Le registre de prompts et le plafond de coût : ce qui est attendu | 5 min | **visage**, puis le rendu type à l'écran |
 
-**8.4, intention :** montrer la relecture d'un professionnel. C'est la capsule qui transforme un cours en
-formation : l'apprenant voit comment son travail sera lu, et ce qu'un relecteur remarque en premier.
+**I.J.1, intention :** montrer un rendu accepté et un rendu refusé, côte à côte, en disant ce qui
+les sépare. C'est la première des quatre pièces que la revue technique relira en partie IV, et
+l'apprenant doit savoir dès maintenant qu'elle sera relue.
 
-### Capsules transversales, tournées une fois
+---
+
+# Partie II — Construire un agent sans framework
+
+Cinq séances et un jalon, 18 h. **Trente et une capsules, 3 h 18.**
+
+## Séance 4, anatomie d'un agent IA
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.4.1 | Ce que vous allez écrire en cinq séances | 5 min | **visage**, puis le dépôt qui tourne |
+| II.4.2 | Le cas du fil rouge, et son domaine écrit en entier | 6 min | schéma puis éditeur |
+| II.4.3 | La boucle percevoir, raisonner, agir, observer | 6 min | schéma animé par étapes |
+| II.4.4 | La même demande, traitée par les quatre familles | 8 min | terminal partagé, quatre exécutions |
+| II.4.5 | Degrés d'autonomie et frontière de validation | 5 min | schéma, l'échelle construite action par action |
+| II.4.6 | Charger les données, et refuser celles qui sont douteuses | 6 min | éditeur et tests côte à côte |
+
+**II.4.4, intention :** la capsule décisive de la séance. Même demande, quatre résultats. Le
+spectateur doit voir le chatbot répondre sans lire les factures, le RAG citer une procédure, le
+workflow sortir un résultat exact, et l'agent prendre une initiative que personne n'avait écrite.
+Terminer sur la phrase qui compte : l'initiative est ce que l'on achète, et ce qui oblige à tracer.
+
+## Séance 5, tool calling et boucle d'agent
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.5.1 | Ce qu'un modèle voit d'un outil | 5 min | le contrat JSON, champ par champ |
+| II.5.2 | Le contrat, écrit avant le code | 6 min | éditeur, les tests en premier |
+| II.5.3 | Où se place la validation, et pourquoi là | 6 min | code exécuté avec des arguments fautifs |
+| II.5.4 | Ajouter un filtre de montant minimal, les quatre gestes | 9 min | éditeur et terminal côte à côte |
+| II.5.5 | Un appel tracé de bout en bout | 8 min | schéma puis le journal réel |
+| II.5.6 | Le plafond d'étapes, et ce qu'il révèle | 4 min | une exécution qui boucle, et son journal |
+| II.5.7 | Séparer ce qui lit de ce qui écrit | 5 min | **visage** |
+
+**II.5.4, intention :** la capsule la plus imitée du parcours. Quatre gestes, dans l'ordre, sans
+en sauter un : le test, le contrat, l'implémentation, la trace. L'apprenant rejouera cette capsule
+chaque fois qu'il ajoutera un outil, pendant tout le reste de la filière.
+
+**II.5.7, intention :** la mise en garde de la partie. Un outil qui écrit et un outil qui lit ne se
+traitent pas pareil, et c'est la confusion des deux qui produit les incidents dont on parle en
+partie IV. Face caméra, et court.
+
+## Séance 6, l'orchestrateur sans framework
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.6.1 | Quatre patterns, quatre signes dans le besoin | 6 min | schéma |
+| II.6.2 | Routage, parallélisation, réflexion, chaînage | 8 min | schéma animé, un pattern par temps |
+| II.6.3 | Quand ne pas prendre d'agent du tout | 5 min | schéma, l'arbre de décision |
+| II.6.4 | Composer trois patterns sur le fil rouge | 9 min | éditeur |
+| II.6.5 | La boucle, enfin écrite en entier | 8 min | éditeur |
+| II.6.6 | Le modèle simulé, pour tester sans dépenser un franc | 6 min | terminal |
+
+**II.6.3, intention :** une capsule qui dit de ne pas acheter ce qu'on vend est la plus crédible du
+parcours. Elle doit être nette, chiffrée, et sans ironie.
+
+## Séance 7, brancher un vrai modèle sur votre boucle
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.7.1 | La configuration et les secrets | 5 min | éditeur |
+| II.7.2 | L'interface que votre code connaîtra | 5 min | éditeur |
+| II.7.3 | L'adaptateur distant, écrit en entier | 8 min | éditeur |
+| II.7.4 | La première exécution avec un vrai modèle | 7 min | terminal |
+| II.7.5 | L'adaptateur local, pour travailler sans budget | 6 min | terminal |
+| II.7.6 | Tester sans dépenser un centime, puis mesurer le coût réel | 7 min | terminal |
+
+**II.7.4, intention :** le moment où le projet devient réel. Ne pas couper l'attente : laisser voir
+la latence, et la commenter. Un apprenant qui découvre seul que c'est lent se croit en panne.
+
+## Séance 8, état, mémoire et reprise sur erreur
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.8.1 | Trois mémoires qu'il ne faut pas confondre | 5 min | schéma |
+| II.8.2 | L'état écrit avant d'agir, et la clé d'idempotence | 7 min | éditeur puis schéma |
+| II.8.3 | Couper le courant au bon moment | 8 min | terminal, l'exécution tuée puis reprise |
+| II.8.4 | Le contexte qui enfle, et trois façons de le contenir | 6 min | schéma |
+| II.8.5 | L'état durable, écrit en entier | 7 min | éditeur |
+
+**II.8.3, intention :** la capsule que personne d'autre ne tourne. Tuer l'exécution en plein appel
+d'outil, relancer, et montrer que rien n'est fait deux fois. C'est ce qui sépare un agent d'une
+démonstration, et cela ne se raconte pas.
+
+## Jalon II
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| II.J.1 | L'agent complet, de la boucle à la reprise : ce qui est attendu | 6 min | **visage**, puis le rendu type |
+
+---
+
+# Partie III — Mémoire, documents, cadres et interopérabilité
+
+Six séances et un jalon, 21 h. **Trente-quatre capsules, 3 h 26.**
+
+## Séance 9, mémoire longue et recherche documentaire
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.9.1 | Ce que votre agent ne sait pas encore faire | 5 min | **visage**, puis l'agent qui oublie |
+| III.9.2 | Trois mémoires, trois durées de vie | 5 min | schéma |
+| III.9.3 | Découper les documents en passages | 6 min | éditeur, le corpus du fil rouge |
+| III.9.4 | L'index lexical, écrit à la main | 7 min | éditeur |
+| III.9.5 | Les vecteurs, et la fusion des deux recherches | 8 min | schéma puis terminal |
+| III.9.6 | La recherche exposée comme un outil, citations obligatoires | 7 min | éditeur et terminal |
+| III.9.7 | Mesurer la qualité de la recherche | 6 min | terminal |
+
+**III.9.1, intention :** l'ouverture de la partie. Montrer l'agent de la partie II poser deux fois
+la même question, parce qu'il a tout oublié entre les deux. Le besoin se voit en vingt secondes ;
+il ne se décrit pas.
+
+**III.9.6, intention :** citations obligatoires veut dire que la réponse sans source est refusée
+par le code, pas déconseillée dans un prompt. Montrer le refus.
+
+## Séance 10, les chaînes LangChain
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.10.1 | Pourquoi refaire avec un cadre ce que vous venez d'écrire | 5 min | schéma |
+| III.10.2 | Installer et figer les versions | 4 min | terminal |
+| III.10.3 | Votre première chaîne, et ce qu'elle remplace | 7 min | éditeur, votre code à gauche, la chaîne à droite |
+| III.10.4 | La chaîne de recherche augmentée, citations comprises | 8 min | éditeur |
+| III.10.5 | Voir enfin ce qui part vraiment au modèle | 6 min | terminal, la trace complète |
+| III.10.6 | Ce que le cadre vous donne, et ce qu'il vous prend | 5 min | schéma |
+
+**III.10.3, intention :** l'écran partagé est tout l'enseignement de la séance. Vingt lignes à
+gauche, trois à droite, et la question posée à voix haute : qu'avez-vous perdu en route ?
+
+## Séance 11, le même orchestrateur avec LangGraph
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.11.1 | Pourquoi réécrire ce qui marche déjà | 4 min | schéma |
+| III.11.2 | L'état du graphe, et les nœuds qui sont vos fonctions | 7 min | éditeur |
+| III.11.3 | Assembler, compiler, exécuter | 7 min | éditeur et terminal |
+| III.11.4 | Interrompre et reprendre | 6 min | terminal |
+| III.11.5 | Tester le graphe sans réseau | 5 min | terminal |
+
+## Séance 12, CrewAI, PydanticAI, GenAI, et le comparatif
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.12.1 | La règle qui rend la comparaison honnête | 5 min | schéma |
+| III.12.2 | CrewAI, penser en équipe de rôles | 6 min | éditeur |
+| III.12.3 | PydanticAI, penser en types garantis | 6 min | éditeur |
+| III.12.4 | GenAI, au plus près du modèle | 5 min | éditeur |
+| III.12.5 | Les cinq écritures passées aux mêmes critères | 8 min | tableau construit en direct |
+| III.12.6 | Choisir, et savoir défendre son choix | 5 min | **visage** |
+
+**III.12.1, intention :** la règle est que les cinq écritures font exactement la même chose, sur le
+même jeu d'essai. Sans elle, le comparatif est une opinion. La dire avant de montrer une ligne.
+
+**III.12.6, intention :** la mise en garde de la partie. Le choix de cadre est la décision que
+l'apprenant devra justifier en entretien, et la seule bonne réponse est une mesure, jamais une
+préférence. Face caméra, parce que c'est un conseil de carrière autant que de technique.
+
+## Séance 13, MCP et interopérabilité
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.13.1 | Le problème N fois M, et ce qu'un protocole y change | 6 min | schéma animé |
+| III.13.2 | Ce qu'un serveur peut exposer, et qui le contrôle | 6 min | schéma |
+| III.13.3 | Le serveur MCP du fil rouge, écrit en entier | 8 min | éditeur |
+| III.13.4 | Le client, et la frontière de confiance | 7 min | éditeur et terminal |
+| III.13.5 | Un serveur MCP est du code tiers | 5 min | navigateur, le chiffre affiché |
+
+**III.13.5, intention :** courte et sèche. Un serveur MCP installé est du code tiers qui tourne
+avec vos droits. Montrer le chiffre de la séance, et s'arrêter là.
+
+## Séance 14, architectures multi-agents et A2A
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.14.1 | Pourquoi plusieurs agents, et pourquoi rarement | 6 min | schéma |
+| III.14.2 | Le superviseur passe un contrat, pas une conversation | 7 min | éditeur |
+| III.14.3 | Les trois pannes propres au multi-agents | 6 min | schéma, une panne reproduite par temps |
+| III.14.4 | Mesurer le surcoût du superviseur | 6 min | terminal |
+
+**III.14.4, intention :** le surcoût se mesure en jetons et en secondes, et il est souvent
+rédhibitoire. C'est la capsule qui évite à l'apprenant de proposer du multi-agents en entretien
+sans savoir ce que cela coûte.
+
+## Jalon III
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| III.J.1 | La recherche citée et le choix de cadre : ce qui est attendu | 6 min | **visage**, puis le rendu type |
+
+---
+
+# Partie IV — Sécuriser, déployer et exploiter un agent
+
+Quatre séances et le projet final, 15 h. **Vingt-sept capsules, 2 h 44.**
+
+## Séance 15, sécurité, évaluation et observabilité
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| IV.15.1 | Ici, un projet d'agent se gagne ou se perd | 5 min | **visage** |
+| IV.15.2 | L'injection indirecte, expliquée simplement | 6 min | terminal, l'attaque qui réussit |
+| IV.15.3 | La triade fatale, un test en trois questions | 5 min | schéma |
+| IV.15.4 | Les trois défenses qui tiennent | 7 min | éditeur |
+| IV.15.5 | Évaluer un agent, c'est tester des propriétés | 7 min | terminal |
+| IV.15.6 | Prouver qu'une note n'influence rien | 7 min | terminal |
+| IV.15.7 | La trace, et ce qu'elle ne doit jamais contenir | 6 min | éditeur, une trace expurgée en direct |
+| IV.15.8 | L'OWASP Top 10 agentique, et ce que votre projet couvre | 6 min | tableau, couverture construite ligne à ligne |
+| IV.15.9 | Les contrôles éliminatoires | 5 min | **visage** |
+
+**IV.15.1, intention :** l'ouverture de la partie, et la plus facile à rater. Ne pas promettre de
+la sécurité : annoncer que tout ce qui a été construit en trois parties va maintenant être
+attaqué, et que c'est le programme.
+
+**IV.15.2, intention :** l'attaque doit réussir à l'écran avant qu'une seule défense soit montrée.
+Une injection racontée ne se croit pas ; une injection qui exfiltre devant l'apprenant se retient.
+
+**IV.15.9, intention :** la mise en garde de la partie. Les contrôles éliminatoires le sont
+vraiment : un projet qui en rate un ne passe pas la revue technique, quelle que soit sa qualité
+par ailleurs. Le dire en face, une fois, sans l'adoucir.
+
+## Séance 16, empaqueter et déployer par pipeline
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| IV.16.1 | Pourquoi « ça marche chez moi » ne suffit plus | 4 min | schéma |
+| IV.16.2 | Une porte d'entrée HTTP, écrite en entier | 7 min | éditeur |
+| IV.16.3 | Le conteneur, ligne par ligne | 7 min | éditeur et terminal |
+| IV.16.4 | Les secrets, et la seule façon correcte de les passer | 6 min | éditeur |
+| IV.16.5 | Le pipeline qui refuse de déployer | 7 min | navigateur, un pipeline rouge puis vert |
+| IV.16.6 | Le retour arrière, répété avant d'en avoir besoin | 5 min | terminal |
+
+**IV.16.5, intention :** le pipeline doit d'abord refuser. Montrer le rouge, lire le motif, le
+corriger, et seulement alors le vert. Un pipeline qui passe du premier coup n'enseigne rien.
+
+## Séance 17, exploiter l'agent en production
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| IV.17.1 | Les quatre questions auxquelles vous devez pouvoir répondre | 5 min | schéma |
+| IV.17.2 | Les mesures, écrites en entier | 7 min | éditeur |
+| IV.17.3 | Le plafond de dépense, qui coupe vraiment | 6 min | terminal, le budget atteint et l'agent arrêté |
+| IV.17.4 | Un journal qu'on peut interroger, sans fuite | 6 min | navigateur |
+| IV.17.5 | La fiabilité composée, la loi la plus ignorée du métier | 6 min | schéma, le calcul fait à l'écran |
+| IV.17.6 | La marche à suivre en incident | 6 min | navigateur, un incident rejoué |
+
+**IV.17.3, intention :** le plafond doit couper pour de vrai pendant la capsule. Un plafond qu'on
+décrit sans le voir se déclencher n'est jamais implémenté par l'apprenant.
+
+**IV.17.5, intention :** quatre-vingt-dix-neuf pour cent par étape, vingt étapes, et il reste
+quatre-vingt-deux. Faire le calcul à l'écran, lentement. C'est la capsule la plus citée des
+retours d'anciens apprenants sur ce type de cours.
+
+## Séance 18, brancher l'agent sur un système d'information réel
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| IV.18.1 | Le port d'abord, les ERP ensuite | 6 min | éditeur |
+| IV.18.2 | L'adaptateur Odoo, écrit en entier | 8 min | éditeur et navigateur |
+| IV.18.3 | Le bac à sable, et pourquoi on ne branche jamais la production | 5 min | navigateur |
+| IV.18.4 | Les tests, sans ERP allumé | 6 min | terminal |
+| IV.18.5 | Le pilotage : Metabase, n8n et Grafana | 6 min | navigateur |
+
+**IV.18.1, intention :** la séance entière tient dans l'ordre des deux. Écrire le port avant de
+regarder le premier ERP est ce qui rend les trois adaptateurs interchangeables, et c'est
+l'architecture hexagonale enseignée sans la nommer.
+
+## Projet final et revue technique
+
+| # | Capsule | Durée | À l'écran |
+|---|---|---|---|
+| IV.J.1 | Ce que la revue technique regarde, et dans quel ordre | 7 min | **visage**, puis les quatre pièces à l'écran |
+
+**IV.J.1, intention :** la dernière capsule de la filière. Reprendre les trois jalons déposés,
+montrer comment ils s'assemblent, et dire ce qui se passe en revue. Finir sur ce que l'apprenant
+peut montrer à un recruteur : non pas un certificat, mais un dépôt qui tourne.
+
+---
+
+## Capsules transversales, tournées une fois
 
 | # | Capsule | Durée | Usage |
 |---|---|---|---|
-| T.1 | Préparer son poste de travail | 6 min | avant la séance 1 |
-| T.2 | Lire une trace d'exécution | 5 min | rappelée en séances 2, 4 et 7 |
-| T.3 | Écrire un test avant le code | 5 min | rappelée en séances 2, 4 et 7 |
-| T.4 | Rendre son travail sur la plateforme | 3 min | avant le premier livrable |
+| T.1 | Préparer son poste de travail | 6 min | avant la séance 1, servie dans les quatre parties |
+| T.2 | Lire une trace d'exécution | 5 min | rappelée en séances 5, 8, 15 et 17 |
+| T.3 | Écrire un test avant le code | 5 min | rappelée en séances 5, 8 et 15 |
+| T.4 | Rendre son travail sur la plateforme | 3 min | avant chacun des quatre jalons |
 
-## Un script complet, comme modèle
+Ces quatre-là ne sont rattachées à aucune partie : elles sont servies à l'identique dans les
+quatre, parce qu'un apprenant qui n'achète que la partie III a besoin des mêmes gestes que les
+autres.
 
-Voici le script de la capsule 1.2, à lire tel quel. Les indications entre crochets ne se lisent pas.
+## Le compte
 
-> [écran : schéma `quatre-familles`, seule la colonne « Chatbot » visible]
->
-> Quatre mots reviennent dans toutes les conversations sur l'IA, et ils désignent quatre choses différentes.
-> Chatbot. RAG. Workflow. Agent. Les confondre coûte cher, dans les deux sens : on paie la complexité d'un
-> agent pour un besoin qu'un workflow traitait mieux, ou bien on bricole un workflow là où il fallait un agent.
->
-> Une seule question les départage, et je vais vous la donner tout de suite : qui choisit l'étape suivante.
->
-> [apparition de la colonne « Chatbot »]
->
-> Dans un chatbot, la question ne se pose pas. Vous écrivez, il répond. Un message, une réponse. Il ne lit
-> rien d'autre que ce que vous lui donnez, et il n'agit sur rien.
->
-> [apparition de la colonne « RAG »]
->
-> Dans un RAG, le code impose toujours le même ordre : chercher dans vos documents, puis rédiger à partir de
-> ce qui a été trouvé. Un seul passage. C'est le développeur qui a décidé de cet ordre, une fois pour toutes.
->
-> [apparition de la colonne « Workflow »]
->
-> Dans un workflow, c'est encore le développeur qui décide, mais sur plusieurs étapes. Extraire, calculer,
-> rédiger. L'enchaînement est écrit à l'avance. Il est exact, reproductible, et il se teste. Retenez ce
-> dernier point, on y reviendra souvent.
->
-> [apparition de la colonne « Agent », puis de la flèche de retour]
->
-> Dans un agent, le modèle décide à chaque tour. Il regarde où il en est, choisit l'action suivante, observe
-> le résultat, et recommence. Personne n'a écrit cet enchaînement.
->
-> [plein écran sur la flèche de retour]
->
-> Cette flèche, c'est toute la différence. Et c'est aussi tout le problème : puisque personne n'a écrit
-> l'enchaînement, personne ne sait d'avance combien de tours il prendra. D'où la deuxième question, qui est
-> la suite logique de la première : combien de passages. Un, pour le RAG. Un nombre connu, pour le workflow.
-> Un nombre variable pour l'agent, et c'est pour cela qu'il faudra le borner.
->
-> Dans la prochaine capsule, nous prenons une seule demande, celle de la directrice financière de notre fil
-> rouge, et nous la faisons traiter par les quatre. Vous allez voir les quatre réponses, et vous comprendrez
-> en trois minutes ce qu'aucun tableau ne peut expliquer.
+| Partie | Séances | Capsules | Vidéo | Travail | Rapport |
+| --- | --- | --- | --- | --- | --- |
+| I | 3 + jalon | 20 | 2 h 00 | 12 h | 1 : 6,0 |
+| II | 5 + jalon | 31 | 3 h 18 | 18 h | 1 : 5,5 |
+| III | 6 + jalon | 34 | 3 h 26 | 21 h | 1 : 6,1 |
+| IV | 4 + projet | 27 | 2 h 44 | 15 h | 1 : 5,5 |
+| Transversales | — | 4 | 19 min | — | — |
+| **Total** | **18 + 4** | **116** | **11 h 47** | **66 h** | **1 : 5,6** |
 
-## Outils gratuits pour produire les capsules
+Douze capsules face caméra, cent quatre sans visage.
 
-### Capture d'écran et montage
+**Le plan sort à 1 : 5,6, et non au 1 : 7 visé.** C'est écrit ici plutôt que maquillé en
+raccourcissant les durées sur le papier : les durées annoncées sont celles qu'il faut réellement.
+Pour revenir à 1 : 7, il faut retirer deux heures, et les capsules à retirer en premier sont
+celles qui montrent du code **écrit en entier** — II.6.5, II.7.3, III.9.4, III.13.3, IV.16.2,
+IV.17.2, IV.18.2. Le texte de la leçon porte déjà ce code ligne à ligne ; la vidéo n'y ajoute que
+le plaisir de le voir apparaître. Ce sont aussi les plus longues à tourner.
 
-**OBS Studio**, gratuit, Windows, macOS, Linux, sans compte ni filigrane. C'est l'outil de capture de
-référence. Deux usages suffisent pour ce parcours : capture d'une fenêtre avec le micro, et scènes
-préparées à l'avance pour basculer entre l'éditeur et le terminal sans toucher aux fenêtres pendant
-l'enregistrement. Compter une demi-journée d'apprentissage, une fois pour toutes. Limite réelle : le montage
-n'est pas son métier, il faut un second outil.
+Ne retirez jamais à la place une capsule de mesure ou d'échec montré : ce sont celles qu'aucun
+texte ne remplace.
 
-**Kdenlive**, gratuit, les trois systèmes. Montage complet : coupes, titres, incrustation de la webcam,
-export. Suffisant pour tout ce parcours. Limite réelle : l'interface demande une semaine d'habitude, et il
-vaut mieux enregistrer souvent, le programme ayant mauvaise réputation sur la stabilité en projet long.
+## Ordre de tournage
 
-**Shotcut**, gratuit, les trois systèmes. Plus simple que Kdenlive, un peu moins puissant. Si vous ne faites
-que couper, assembler et ajouter un titre, c'est le meilleur rapport entre le temps d'apprentissage et le
-résultat. C'est celui que je recommanderais pour commencer.
+Ne tournez pas dans l'ordre des séances.
 
-**DaVinci Resolve**, version gratuite, les trois systèmes. Qualité professionnelle, étalonnage et montage
-audio inclus. Limites de la version gratuite, à connaître avant de s'engager : pas d'export au-delà du 4K
-Ultra HD, certains effets réservés à la version payante, et une machine robuste exigée. À réserver si vous
-visez une finition soignée et acceptez une courbe d'apprentissage de plusieurs semaines.
+1. **T.1, préparer son poste.** C'est la capsule la plus regardée de toute la filière, celle qui
+   demande le plus de reprises, et celle dont la qualité décide du taux d'abandon. Vous
+   apprendrez l'outillage dessus, et vous la retournerez une fois le reste en boîte.
+2. **Les capsules de schéma**, les plus faciles, pour prendre le rythme : I.1.2, I.2.1, II.4.3,
+   II.6.2, III.13.1, IV.15.3. Aucune lumière, aucune prise de risque, et le montage fait tout.
+3. **Les capsules de terminal et d'éditeur**, qui demandent de préparer l'état du dépôt avant
+   d'enregistrer. Tournez-les partie par partie, dans l'ordre du cours, parce que l'état du dépôt
+   d'une capsule est celui que la précédente a laissé.
+4. **Les douze capsules face caméra en dernier**, quand le reste est en boîte et que vous savez
+   exactement ce que l'apprenant aura vu avant. Elles se tournent en une seule séance de plateau,
+   avec la même lumière et le même cadrage, ce qui est la seule façon d'obtenir une série qui se
+   tient.
 
-### Son
-
-**Audacity**, gratuit, les trois systèmes. Réduction de bruit, normalisation, compression. Deux gestes
-suffisent : capturer deux secondes de silence pour établir le profil de bruit, puis appliquer la réduction,
-et normaliser à un niveau constant d'une capsule à l'autre.
-
-**Matériel** : un micro-casque USB correct change tout, et coûte moins qu'une journée de montage. À défaut,
-le micro d'un téléphone récent tenu à vingt centimètres bat le micro intégré d'un ordinateur portable.
-Enregistrez dans une pièce meublée, jamais dans un local vide ou carrelé, et coupez la climatisation le
-temps de la prise.
-
-### Sous-titres
-
-**Whisper d'OpenAI**, version libre exécutable sur votre machine, gratuite, sans envoi de vos fichiers à un
-service. La transcription du français est bonne, les noms propres techniques demandent une relecture.
-Produisez un fichier de sous-titres par capsule, relisez-le, et déposez-le avec la vidéo. Limite réelle :
-une machine sans carte graphique transcrit lentement, comptez environ le temps réel de la vidéo.
-
-**Sous-titres ou transcription ?** Faites les deux. Les sous-titres servent pendant la lecture ; la
-transcription, déposée dans la leçon, sert à retrouver un passage et à rendre le cours consultable par
-quelqu'un qui ne peut pas regarder une vidéo.
-
-### Schémas et illustrations
-
-Les neuf schémas du parcours sont déjà construits par le dépôt et exportables en SVG, en clair et en sombre.
-Pour les animer par étapes dans une capsule, exportez une variante par étape et enchaînez-les au montage :
-c'est plus simple et plus net qu'une animation, et cela reste reproductible.
-
-Pour un croquis fait en direct devant l'apprenant, **Excalidraw** convient : gratuit, utilisable sans compte,
-et son trait manuel se distingue nettement des schémas définitifs, ce qui aide le spectateur à comprendre
-qu'il regarde un brouillon.
-
-### Hébergement et diffusion
-
-Les capsules se déposent sur la plateforme, leçon par leçon. Si vous les hébergez ailleurs, vérifiez trois
-points avant de choisir : que la lecture ne soit pas précédée de publicité, que l'adresse reste valable sans
-compte, et que vous puissiez remplacer un fichier sans changer l'adresse. Le troisième point est celui qu'on
-oublie, et c'est celui qui coûte le plus cher quand une capsule doit être retournée.
-
-## Ordre de tournage recommandé
-
-Ne tournez pas dans l'ordre des séances. Tournez d'abord **2.2**, l'installation : c'est la capsule la plus
-regardée, celle qui demande le plus de reprises, et celle dont la qualité décide du taux d'abandon. Vous
-apprendrez l'outillage dessus.
-
-Tournez ensuite les capsules de schéma, qui sont les plus faciles, afin de prendre le rythme : 1.2, 3.1, 5.1,
-6.1. Puis les capsules de code, qui demandent une préparation du terminal et de l'éditeur. Gardez pour la fin
-les capsules face caméra, 1.1, 3.6 et 8.4, qui se tournent bien quand le reste est déjà en boîte et que vous
-savez exactement ce que l'apprenant aura vu avant.
+Les conducteurs des capsules face caméra se génèrent avec `outils/video/conducteurs.py` ; le reste
+de la chaîne, découpe, sous-titres et habillage, est décrit dans `docs/produire-une-video.md`.

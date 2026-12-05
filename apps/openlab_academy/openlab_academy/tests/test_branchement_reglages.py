@@ -115,3 +115,71 @@ class TestBranchementReglages(FrappeTestCase):
         regler(nom_plateforme="Académie Test", devise="XOF", langue="fr")
         reglages_frappe.appliquer()
         self.assertEqual(frappe.db.get_single_value("Website Settings", "app_name"), "Académie Test")
+
+
+LOGO = "/assets/openlab_academy/images/logo.svg"
+SECOND_LOGO = "/assets/openlab_academy/images/logo-horizontal.svg"
+
+
+class TestLeLogoRecopieDansLesFichiersPublics(FrappeTestCase):
+    """Le LMS ne résout `banner_image` que par une fiche File, et Frappe n'en accepte pas sur /assets.
+
+    Un logo livré par l'app est donc recopié une fois dans les fichiers publics. Trois chemins, et
+    deux d'entre eux n'étaient pas éprouvés : le passage d'une adresse qui n'est pas un asset, et la
+    première recopie. Une erreur ici ne casse pas un test, elle fait disparaître le logo du site.
+    """
+
+    def tearDown(self):
+        frappe.db.rollback()
+
+    def test_une_adresse_qui_n_est_pas_un_asset_passe_telle_quelle(self):
+        """Un logo déjà hébergé ailleurs, ou déjà dans /files : rien à recopier."""
+        for adresse in ("https://exemple.test/logo.png", "/files/logo.png", ""):
+            with self.subTest(adresse):
+                self.assertEqual(reglages_frappe._fichier_public(adresse), adresse)
+
+    def test_un_asset_est_recopie_en_fiche_publique(self):
+        """La lecture se fait dans le dossier public de l'app, et non dans sites/assets : celui-ci
+        n'existe pas encore pendant `install-app`, moment ou ce code tourne pour la premiere fois.
+
+        Le cas vise `logo-horizontal.svg` et non le logo de la marque : l'installation a deja
+        recopie celui-ci, et l'eprouver ici suivrait le chemin du second appel au lieu de celui de
+        la recopie. Verifie sur le banc : la fiche du premier existe, celle du second non.
+        """
+        url = reglages_frappe._fichier_public(SECOND_LOGO)
+        self.assertEqual(url, "/files/marque-logo-horizontal.svg")
+        self.assertEqual(frappe.db.get_value("File", {"file_url": url}, "is_private"), 0)
+
+    def test_le_second_appel_reprend_la_fiche_deja_posee(self):
+        """Sans cela, chaque passage de l'installation laisserait une fiche de plus."""
+        self.assertEqual(reglages_frappe._fichier_public(LOGO),
+                         reglages_frappe._fichier_public(LOGO))
+
+
+class TestOuLeCatalogueRenvoie(FrappeTestCase):
+    """`cible_du_catalogue` lit la redirection dans Website Settings, et non dans le code.
+
+    C'est la ligne que l'administrateur voit et peut corriger. Absente, il n'y a rien à faire — et
+    c'est ce cas-là qui n'était pas éprouvé : la case décochée retire la ligne, et la fonction doit
+    rendre None plutôt que de renvoyer vers une page qui n'existe plus.
+    """
+
+    def tearDown(self):
+        frappe.db.rollback()
+        frappe.clear_cache(doctype="Website Settings")
+
+    def test_sans_redirection_du_catalogue_il_n_y_a_pas_de_cible(self):
+        site = frappe.get_single("Website Settings")
+        site.set("route_redirects", [])
+        site.save(ignore_permissions=True)
+        frappe.clear_cache(doctype="Website Settings")
+        self.assertIsNone(reglages_frappe.cible_du_catalogue())
+
+    def test_une_redirection_etrangere_ne_tient_pas_lieu_de_cible(self):
+        """Une autre redirection posée par l'administrateur ne doit pas être prise pour la nôtre."""
+        site = frappe.get_single("Website Settings")
+        site.set("route_redirects", [{"source": "/autre-chose", "target": "/ailleurs",
+                                      "redirect_http_status": 301}])
+        site.save(ignore_permissions=True)
+        frappe.clear_cache(doctype="Website Settings")
+        self.assertIsNone(reglages_frappe.cible_du_catalogue())

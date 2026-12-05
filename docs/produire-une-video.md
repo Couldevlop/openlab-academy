@@ -78,12 +78,17 @@ dehors.
 Règle de nommage, qui décide de tout le reste de la chaîne :
 
 ```
-<numero-parcours>-<parcours>/s<seance>-intro.mp4
+<numero-parcours>-<parcours>/intro.mp4            <- l'introduction du parcours
+<numero-parcours>-<parcours>/s<seance>-intro.mp4  <- l'introduction d'une seance
 <numero-parcours>-<parcours>/s<seance>-demo-<n>.mp4
 
+01-developpeur-python/intro.mp4
 01-developpeur-python/s03-intro.mp4
 01-developpeur-python/s03-demo-1.mp4
 ```
+
+Le premier n'a pas de `s` et pas de numéro de séance, parce qu'il n'appartient à aucune :
+c'est l'introduction du parcours entier.
 
 C'est ce chemin, exactement, que le YAML du parcours référencera.
 
@@ -364,6 +369,31 @@ sous les fichiers publics du site :
 sites/<site>/public/files/videos/00-fondamentaux-data-science/s01-intro.mp4
                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ce qu'écrit le YAML
 ```
+
+
+### L'introduction du parcours
+
+La même clé, posée **à la racine** du fichier et non sous un module, donne la vidéo que la
+carte du parcours joue avant d'ouvrir la moindre leçon :
+
+```yaml
+couverture: couverture-agents-ia-i.svg
+video: 19-agents-ia-comprendre/intro.mp4
+```
+
+Même forme et même contrôle d'existence que pour une séance, mais **c'est une vidéo à tourner
+à part**. Ce n'est pas celle de la séance 01, et les confondre reviendrait à promettre l'une
+pour servir l'autre :
+
+| | Introduction du parcours | Introduction de la séance 01 |
+|---|---|---|
+| À qui elle parle | à qui hésite encore à s'inscrire | à l'inscrit qui ouvre sa première séance |
+| Ce qu'elle dit | à qui le parcours s'adresse, ce qu'on en repart sachant faire, comment les sous-parcours s'enchaînent | de quoi parle cette séance-là et ce qu'on y fabrique |
+| Où elle joue | sur la carte, avant toute leçon | dans la leçon 01 |
+| Durée visée | 60 à 90 secondes | comme les autres intros de séance |
+
+Tant que le fichier n'est pas tourné, **laisse la clé absente** : la carte affiche alors sa
+couverture. Mieux vaut pas de vidéo qu'une vidéo qui tient une autre promesse.
 
 Publiques, à la différence des archives et des figures : une vidéo se lit en flux, par
 intervalles, et le contrôle des médias sert un fichier d'un bloc — une vidéo privée se
