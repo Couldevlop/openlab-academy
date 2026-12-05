@@ -9,9 +9,12 @@ On les prend sur la bande. Le transcripteur se trompe beaucoup : « Yamsukro » 
 est donc approchée, et c'est le seul endroit de ce module qui ait le droit de l'être.
 
 Deux refus plutôt qu'un calage muet. Un bloc introuvable arrête tout — poser ses images au hasard
-coûte un remontage, s'arrêter coûte une minute. Des repères qui reculent arrêtent tout aussi : deux
-blocs qui se ressemblent peuvent s'apparier à l'envers, ce qui ne se lit pas et se voit très bien
-à l'écran.
+coûte un remontage, s'arrêter coûte une minute. Et une bande dont la durée ne vient pas de la même
+prise arrête tout aussi, parce que le dernier bloc y durerait moins que rien.
+
+Un script dans un autre ordre que la prise se refuse par le premier de ces deux chemins, et non
+par le second : la recherche étant linéaire, un bloc dont la phrase n'est dite qu'avant le point où
+l'on cherche n'est pas trouvé du tout, au lieu d'être calé à rebours.
 
 Rien ici n'appelle whisper ni ffmpeg : ce qui décide est pur, et s'éprouve sans bande son.
 """
@@ -22,7 +25,11 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-# En deçà, ce n'est plus une faute de transcription mais une autre phrase.
+# Ce seuil ne détecte que l'absence, et il faut le dire : mesuré sur les deux prises du
+# sous-parcours I, la pire correspondance juste vaut 0,63 et la meilleure fausse 0,77. Il ne sépare
+# donc pas le juste du faux — c'est le rang qui le fait, l'écart au second valant partout 0,23 au
+# moins. Monter le seuil vers 0,77 rejetterait une correspondance juste ; le baisser ne coûte rien.
+# Il ne sert qu'à refuser un bloc dont la phrase n'est dite nulle part.
 RESSEMBLANCE_MINIMALE = 0.55
 
 
@@ -35,7 +42,7 @@ class BlocIntrouvable(CalageImpossible):
 
 
 class ReperesDesordonnes(CalageImpossible):
-    """Les repères trouvés ne vont pas en croissant, ou débordent la fin de la bande."""
+    """Les repères débordent la fin de la bande — en pratique, une durée d'une autre prise."""
 
 
 @dataclass(frozen=True)

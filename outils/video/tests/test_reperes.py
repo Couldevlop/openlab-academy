@@ -11,8 +11,8 @@ le seul endroit où ce module a le droit d'être approximatif.
 Deux refus valent mieux qu'un calage muet :
 
 * un bloc qu'on ne retrouve pas dans la bande arrête tout, plutôt que de poser ses images au hasard ;
-* des repères qui ne vont pas en croissant arrêtent tout aussi, parce qu'un bloc calé avant son
-  prédécesseur ne se voit pas à la lecture et se voit très bien à l'écran.
+* une durée de bande qui ne vient pas de la même prise arrête tout aussi, parce que le dernier bloc
+  y durerait moins que rien.
 
 Rien ici n'appelle whisper ni ffmpeg : ce qui décide est pur, et s'éprouve sans bande son.
 """
