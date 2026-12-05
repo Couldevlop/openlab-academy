@@ -7,7 +7,8 @@
       "44693933320",
       "46311293676",
       "46332983006",
-      "local-2026-12-04-poste"
+      "local-2026-12-04-poste",
+      "local-2026-12-05-poste"
     ],
     "amorcage_par_module_s": 6.0
   },
@@ -102,6 +103,7 @@
     "test_parcours_python_rh": 3.5,
     "test_parties_frappe": 50.4,
     "test_patch_parcours_d_un_bloc": 4.8,
+    "test_patches_reglages": 3.0,
     "test_pre_corriger": 0.0,
     "test_progression": 0.0,
     "test_publier_filieres": 0.8,
