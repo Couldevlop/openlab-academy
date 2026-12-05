@@ -41,8 +41,12 @@ for _flux in (sys.stdout, sys.stderr):
 # `intro.mp4` posé à la racine du dossier du parcours est son **ouverture** : le film qui présente
 # le parcours entier, et non la première de ses séances. Les deux coexistent dans le même dossier,
 # et c'est l'absence de numéro de séance qui les distingue.
+# `jalon-intro.mp4` vit a la meme racine : le jalon n est l introduction d aucune seance, mais il
+# n est pas non plus l ouverture du parcours. Les deux fichiers n ont pas de numero de seance, d ou
+# un groupe nomme pour les distinguer — sans lui, le jalon s habillait sous « Introduction du
+# parcours », qui promet autre chose a qui clique.
 NOM = re.compile(r"(?P<parcours>\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)/"
-                 r"(?:intro|s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2}))\.mp4$")
+                 r"(?:(?P<jalon>jalon-)?intro|s(?P<seance>\d{2})-(?P<nature>intro|demo-\d{1,2}))\.mp4$")
 
 COMPOSITION = "seance"
 RACINE_HABILLAGE = pathlib.Path(__file__).parent / "habillage"
@@ -93,10 +97,12 @@ class Habillage:
         }
 
     def mention(self) -> str:
-        """Le bandeau : « Séance 03 · Démonstration 2 », « Séance 01 · Introduction », ou,
-        pour l'ouverture d'un parcours, « Introduction du parcours »."""
+        """Le bandeau : « Séance 03 · Démonstration 2 », « Séance 01 · Introduction », ou, pour les
+        deux films du parcours lui-même, « Introduction du parcours » et « Jalon du parcours »."""
         if not self.seance:
-            return "Introduction du parcours"
+            # Les deux vivent a la racine du dossier et n ont pas de numero : c est la nature, et
+            # elle seule, qui dit lequel des deux films on habille.
+            return "Jalon du parcours" if self.nature == "jalon" else "Introduction du parcours"
         libelle = NATURES[self.nature]
         if self.nature == "demo":
             libelle = f"{libelle} {self.numero_demo}"
@@ -114,15 +120,15 @@ def lire_nom(chemin: pathlib.Path | str) -> dict:
         raise NomHorsRegle(
             f"« {chemin} » ne suit pas la règle de nommage de docs/produire-une-video.md : "
             "<numero-parcours>-<parcours>/s<seance>-intro.mp4, .../s<seance>-demo-<n>.mp4, "
-            "ou .../intro.mp4 pour l'ouverture du parcours")
-    nature = trouve["nature"] or "intro"
+            ".../intro.mp4 pour l'ouverture du parcours, ou .../jalon-intro.mp4 pour son jalon")
+    nature = trouve["nature"] or ("jalon" if trouve["jalon"] else "intro")
     return {
         "parcours_dossier": trouve["parcours"],
         # Zéro pour l'ouverture d'un parcours : elle n'est l'introduction d'aucune séance, et la
         # confondre avec la séance 01 est précisément l'erreur que la règle sert à éviter.
         "seance": int(trouve["seance"]) if trouve["seance"] else 0,
-        "nature": "intro" if nature == "intro" else "demo",
-        "numero_demo": 0 if nature == "intro" else int(nature.split("-")[1]),
+        "nature": nature if nature in ("intro", "jalon") else "demo",
+        "numero_demo": 0 if nature in ("intro", "jalon") else int(nature.split("-")[1]),
     }
 
 

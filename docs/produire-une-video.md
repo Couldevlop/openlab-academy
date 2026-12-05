@@ -78,14 +78,25 @@ dehors.
 Règle de nommage, qui décide de tout le reste de la chaîne :
 
 ```
-<numero-parcours>-<parcours>/intro.mp4            <- l'introduction du parcours
+<numero-parcours>-<parcours>/intro.mp4             <- l'introduction du parcours
+<numero-parcours>-<parcours>/jalon-intro.mp4      <- la presentation du jalon
 <numero-parcours>-<parcours>/s<seance>-intro.mp4  <- l'introduction d'une seance
 <numero-parcours>-<parcours>/s<seance>-demo-<n>.mp4
 
 01-developpeur-python/intro.mp4
+01-developpeur-python/jalon-intro.mp4
 01-developpeur-python/s03-intro.mp4
 01-developpeur-python/s03-demo-1.mp4
 ```
+
+Les deux premiers n'ont pas de `s` et pas de numéro de séance, parce qu'ils n'appartiennent à
+aucune. Ils ne disent pas la même chose pour autant : l'introduction dit à qui le parcours
+s'adresse et où il mène, le jalon dit ce qu'il faut rendre et comment c'est noté. Le bandeau les
+distingue — « Introduction du parcours » et « Jalon du parcours ».
+
+Il n'y a **qu'un** `jalon-intro.mp4` par parcours, et la règle ne permet pas d'en numéroter : c'est
+ce qui fait que le domaine refuse une clé `video:` sur un projet du portfolio, dont il existe un par
+module et dont les fichiers se marcheraient dessus.
 
 Le premier n'a pas de `s` et pas de numéro de séance, parce qu'il n'appartient à aucune :
 c'est l'introduction du parcours entier.

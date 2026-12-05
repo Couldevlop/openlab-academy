@@ -25,9 +25,19 @@ _NOM_FIGURE = re.compile(r"[a-z0-9][a-z0-9-]{0,79}\.(?:svg|jpg|png|webp)")
 #     chaîne de montage ; un chemin qui s'en écarte publierait un lecteur que la vérification ne saurait
 #     pas contrôler. Aucun segment libre, donc aucune remontée (« .. »), aucun chemin absolu, aucun
 #     schéma (« javascript: ») : OWASP A01, la valeur vient d'un fichier de parcours.
+#     « …/jalon-intro.mp4 » pour le jalon, posé à la racine du dossier comme l'introduction du
+#     parcours. Un jalon n'est pas une séance : le nommer « sNN-intro.mp4 » lui inventerait un rang
+#     dans la suite des séances. Il n'est pas non plus l'introduction du parcours, qui dit à qui
+#     celui-ci s'adresse — le jalon dit ce qu'on doit rendre et comment c'est noté. La forme
+#     n'admet **qu'un fichier par parcours**, et c'est elle qui décide que seul le jalon porte une
+#     vidéo : les projets du portfolio, un par module, se marcheraient dessus.
 #   - une adresse complète, en https seulement : une vidéo de cours servie en clair se laisse remplacer
 #     en chemin.
-_CHEMIN_VIDEO = re.compile(r"\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*/(?:intro|s\d{2}-(?:intro|demo-\d{1,2}))\.mp4")
+# Sur une seule ligne, et ce n'est pas un choix de style : `outils/video/tests/test_montage.py`
+# confronte cette regle a sa copie de l'outil en relisant la ligne qui commence par son nom. Coupee,
+# elle ne serait plus relue, et les deux copies pourraient diverger sans un mot — ce qui est
+# arrive une fois deja.
+_CHEMIN_VIDEO = re.compile(r"\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*/(?:intro|jalon-intro|s\d{2}-(?:intro|demo-\d{1,2}))\.mp4")
 _ADRESSE_VIDEO = re.compile(r"https://[A-Za-z0-9.-]+(?::\d+)?/[A-Za-z0-9._~\-/]*")
 # langages colorés par le bloc codeBox du LMS ; au-delà, le bloc s'affiche sans coloration et sans alerte
 LANGAGES = frozenset({"python", "json", "yaml", "bash", "sql", "text"})
@@ -125,7 +135,8 @@ def valider_video(valeur: str) -> str:
         return chemin
     raise ParcoursInvalide(
         f"vidéo invalide : {valeur!r} (attendu « 06-ia-agentique/intro.mp4 », "
-        "« …/s01-intro.mp4 », « …/s03-demo-2.mp4 », ou une adresse https complète)")
+        "« …/jalon-intro.mp4 », « …/s01-intro.mp4 », « …/s03-demo-2.mp4 », "
+        "ou une adresse https complète)")
 
 
 @dataclass(frozen=True)
@@ -279,11 +290,23 @@ class Projet(AvecCours):
     extraits: tuple[Extrait, ...] = ()
     grille: Grille | None = None  # sinon grille dérivée du barème des réglages
     correction: Chaine | None = None
+    # Vidéo du jalon, et du jalon seul : même forme que celle d'une séance (voir `valider_video`),
+    # au nom « …/jalon-intro.mp4 » que la règle n'autorise qu'une fois par parcours.
+    video: str = ""
 
     def __post_init__(self):
         _titre_court(self.titre)
         if self.duree_h <= 0:
             raise ParcoursInvalide(f"{self.titre}: duree_h doit être positive")
+        if self.video:
+            valider_video(self.video)
+            # Un projet du portfolio consolide un module : il y en a un par module, et la règle de
+            # nommage n'admet qu'un « jalon-intro.mp4 » par parcours. Les laisser tous en porter
+            # ferait que le dernier publié gagnerait, sans qu'on sache lequel.
+            if self.apres_module is not None:
+                raise ParcoursInvalide(
+                    f"{self.titre}: seul le jalon porte une vidéo ; ce projet suit le module "
+                    f"{self.apres_module}, et la règle n'admet qu'un jalon-intro.mp4 par parcours")
 
 
 @dataclass(frozen=True)
@@ -474,6 +497,10 @@ class Parcours:
             for module in bloc.modules:
                 if module.video:
                     vues.setdefault(module.video)
+        # Le jalon y figure comme une séance : sans cela `_refuser_videos_absentes` ne chercherait
+        # jamais son fichier, et la publication poserait un lecteur sur rien.
+        if self.capstone.video:
+            vues.setdefault(self.capstone.video)
         return tuple(vues)
 
     def chapitres(self) -> list[Chapitre]:

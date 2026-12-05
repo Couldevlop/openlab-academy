@@ -986,6 +986,31 @@ class TestLIntroductionDUnParcours(unittest.TestCase):
             seance=1, nature="intro", numero_demo=0, titre="t", parcours="p")
         self.assertEqual(props.mention(), "Séance 01 · Introduction")
 
+    def test_le_fichier_du_jalon_est_accepte(self):
+        """Il vit a la racine du dossier, comme l ouverture, et n est l introduction d aucune seance."""
+        lu = habiller.lire_nom("19-agents-ia-comprendre/jalon-intro.mp4")
+        self.assertEqual(lu["parcours_dossier"], "19-agents-ia-comprendre")
+        self.assertEqual(lu["seance"], 0)
+
+    def test_le_bandeau_du_jalon_dit_le_jalon_et_non_le_parcours(self):
+        """Les deux fichiers sont a la racine et n ont pas de numero de seance : sans distinction,
+        le jalon s habillait sous « Introduction du parcours », qui promet autre chose."""
+        props = habiller.Habillage(
+            video="jalon-intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=0, nature="jalon", numero_demo=0, titre="Jalon I", parcours="Agents IA I")
+        self.assertEqual(props.mention(), "Jalon du parcours")
+
+    def test_l_ouverture_garde_le_sien(self):
+        props = habiller.Habillage(
+            video="intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=0, nature="intro", numero_demo=0, titre="t", parcours="p")
+        self.assertEqual(props.mention(), "Introduction du parcours")
+
+    def test_la_cle_video_du_jalon_est_rendue(self):
+        self.assertEqual(
+            habiller.chemin_de_parcours("D:/x/19-agents-ia-comprendre/jalon-intro.mp4"),
+            "19-agents-ia-comprendre/jalon-intro.mp4")
+
     def test_la_cle_video_a_coller_est_rendue(self):
         self.assertEqual(habiller.chemin_de_parcours("D:/x/19-agents-ia-comprendre/intro.mp4"),
                          "19-agents-ia-comprendre/intro.mp4")
@@ -1000,13 +1025,17 @@ class TestLesDeuxCopiesDeLaRegle(unittest.TestCase):
     """
 
     CHEMINS = ("19-agents-ia-comprendre/intro.mp4",
+               "19-agents-ia-comprendre/jalon-intro.mp4",
                "19-agents-ia-comprendre/s01-intro.mp4",
                "09-initiation-a-l-ia/s03-demo-2.mp4",
                "00-fondamentaux-data-science/s12-demo-10.mp4")
     HORS_REGLE = ("agents-ia-comprendre/intro.mp4",   # pas de numéro de parcours
                   "19-agents-ia-comprendre/intro.mov",
                   "19-agents-ia-comprendre/s1-intro.mp4",  # séance sur un seul chiffre
-                  "19-agents-ia-comprendre/sommaire.mp4")
+                  "19-agents-ia-comprendre/sommaire.mp4",
+                  "19-agents-ia-comprendre/jalon.mp4",        # sans sa nature
+                  "19-agents-ia-comprendre/jalon-1-intro.mp4",  # il n y a qu un jalon par parcours
+                  "19-agents-ia-comprendre/s01-jalon.mp4")
 
     @staticmethod
     def _regle_de_l_application() -> re.Pattern:

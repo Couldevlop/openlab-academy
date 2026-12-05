@@ -326,11 +326,12 @@ class DepotFrappe:
         }).insert(ignore_permissions=True)
 
     @staticmethod
-    def _video_de(m: Module, retenue: str) -> str:
+    def _video_de(m, retenue: str) -> str:
         """Le fichier de parcours a le dernier mot ; sans clé `video:`, celle posée à la main reste.
 
         Même règle que les retouches : l'application garde ce qu'on y a mis tant que le fichier ne le
-        reprend pas."""
+        reprend pas. Vaut pour une séance comme pour le jalon : les deux portent la clé `video:`, et
+        l'une des deux leçons ne doit pas obéir à une règle différente de l'autre."""
         return videos_frappe.adresse(m.video) if m.video else retenue
 
     def _lecon_projet(self, cours_id: str, chapitre: str, ch: Chapitre, videos: dict[str, str]) -> str:
@@ -344,7 +345,7 @@ class DepotFrappe:
         lecon = self._nouvelle_lecon(cours_id, chapitre, titre,
                                      editorjs.lecon_projet(sans_media, devoir, self._reglages),
                                      [{"assessment_type": "LMS Assignment", "assessment_name": devoir}],
-                                     videos.get(titre, ""))
+                                     self._video_de(ch.projet, videos.get(titre, "")))
         figures = {f.nom: ressources_frappe.joindre(lecon.name, f.nom) for f in ch.projet.toutes_les_figures}
         rubriques = editorjs.rubriques_projet(ch.projet, devoir, self._reglages, figures)
         self._poser_parties(lecon, rubriques)
