@@ -18,7 +18,8 @@ Ce qui est tenu ici :
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from openlab_academy.entrypoints.avis import noter_lecon
+from openlab_academy.domain.progression import AVIS
+from openlab_academy.entrypoints.avis import etat_de_la_lecon, noter_lecon
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.infrastructure.progression_frappe import DOCTYPE_AVIS
 from openlab_academy.tests.fabriques import parcours
@@ -138,3 +139,87 @@ class TestNoterUneLecon(FrappeTestCase):
         noter_lecon(self.lecon, 2)
         pose = frappe.get_all(DOCTYPE_AVIS, {"lecon": self.lecon}, ["apprenant", "cours"])
         self.assertEqual([(a.apprenant, a.cours) for a in pose], [(APPRENANT, self.cours)])
+
+
+class TestUnNonInscrit(FrappeTestCase):
+    """Le même parcours, mais personne n'y est inscrit : la note doit être refusée.
+
+    La classe est à part parce que son absence d'inscription *est* le cas : le socle au-dessus
+    inscrit l'apprenant dans son `setUp`, et l'y désinscrire ensuite reviendrait à éprouver un
+    chemin que la base ne connaît pas.
+
+    Sans cette barrière, qui devinait un nom de leçon pouvait noter un parcours qu'il n'a pas acheté.
+    """
+
+    def setUp(self):
+        self.cours = DepotFrappe(commit=False).creer(parcours(title=TITRE + " sans inscrit"))
+        self.lecon = frappe.get_all("Course Lesson", {"course": self.cours},
+                                    pluck="name", order_by="creation")[0]
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+        frappe.db.rollback()
+
+    def test_il_ne_note_pas(self):
+        with self.assertRaises(frappe.PermissionError):
+            noter_lecon(self.lecon, 4)
+
+    def test_et_rien_n_est_ecrit(self):
+        """Le refus doit précéder l'écriture, pas la suivre."""
+        with self.assertRaises(frappe.PermissionError):
+            noter_lecon(self.lecon, 4)
+        self.assertEqual(frappe.get_all(DOCTYPE_AVIS, {"lecon": self.lecon}, pluck="name"), [])
+
+
+class TestCeQueLaPageApprendDUneLecon(FrappeTestCase):
+    """`etat_de_la_lecon` : ce qui reste à faire, rendu par le serveur et non deviné par la page.
+
+    Ce point d'entrée ne dessine qu'un bouton et un popup, et c'est ce qui le rend facile à
+    sous-estimer : il rend l'avancement de celui qui demande. Il n'avait aucun test.
+
+    Deux choses s'y tiennent, et la seconde est la plus fine :
+
+    * **un refus est muet, pas en erreur** — un visiteur ou une leçon inconnue reçoit un état vide,
+      parce qu'un bouton absent vaut mieux qu'une page en échec ;
+    * **l'avis ne compte pas comme du travail** — il ferme l'ouverture de la suivante, pas la leçon
+      elle-même. Les confondre grisait le bouton d'une séance dont tout le travail était rendu.
+    """
+
+    VIDE = {"manques": [], "travail_acheve": False, "avis_requis": False}
+
+    def setUp(self):
+        self.cours = DepotFrappe(commit=False).creer(parcours(title=TITRE + " etat"))
+        self.lecon = frappe.get_all("Course Lesson", {"course": self.cours},
+                                    pluck="name", order_by="creation")[0]
+        frappe.get_doc({"doctype": "LMS Enrollment", "course": self.cours,
+                        "member": APPRENANT, "member_type": "Student"}).insert(ignore_permissions=True)
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+        frappe.db.rollback()
+
+    def test_un_visiteur_n_apprend_rien(self):
+        frappe.set_user("Guest")
+        self.assertEqual(etat_de_la_lecon(self.lecon), self.VIDE)
+
+    def test_une_lecon_inconnue_rend_un_etat_vide_et_non_une_erreur(self):
+        """Le nom vient de l'adresse : une page qui échoue sur un nom tordu est une page de moins."""
+        for valeur in ("lecon-qui-n-existe-pas", ""):
+            with self.subTest(valeur):
+                self.assertEqual(etat_de_la_lecon(valeur), self.VIDE)
+
+    def test_le_refus_ne_laisse_filtrer_aucun_titre(self):
+        """L'état d'un visiteur est exactement celui d'une leçon inconnue : rien à comparer."""
+        frappe.set_user("Guest")
+        self.assertNotIn(TITRE, str(etat_de_la_lecon(self.lecon)))
+
+    def test_une_lecon_dont_le_travail_reste_a_faire_le_dit(self):
+        etat = etat_de_la_lecon(self.lecon)
+        self.assertFalse(etat["travail_acheve"])
+        self.assertTrue(etat["manques"])
+
+    def test_l_avis_ne_compte_pas_comme_du_travail(self):
+        """Il est annoncé à part, par `avis_requis` : le bouton et le popup ne sont pas la même porte."""
+        etat = etat_de_la_lecon(self.lecon)
+        self.assertEqual(etat["avis_requis"], AVIS in etat["manques"])
+        self.assertEqual(etat["travail_acheve"], not [m for m in etat["manques"] if m != AVIS])

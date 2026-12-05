@@ -222,6 +222,14 @@ class _Lecteur(HTMLParser):
         elif tag in ("ul", "ol"):
             if not self._listes:
                 self._nouveau_bloc()
+            else:
+                # Liste imbriquee dans un `<li>` encore ouvert, soit la forme canonique et celle que
+                # produit tout copier-coller : le texte du parent devient son item des maintenant.
+                # Sans cela, le `<li>` interieur le moissonne, le parent se retrouve sans item a la
+                # fermeture, et la liste entiere est perdue — item parent compris, sans un mot.
+                contenu = self._recolte()
+                if contenu:
+                    self._listes[-1]["items"].append({"content": contenu, "items": []})
             self._listes.append({"style": "ordered" if tag == "ol" else "unordered", "items": []})
         elif tag == "li":
             self._collecter()
