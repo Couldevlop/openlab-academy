@@ -12,7 +12,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from openlab_academy.domain.parcours import ParcoursInvalide, valider_video
+from openlab_academy.domain.parcours import Niveau, ParcoursInvalide, valider_video
+from openlab_academy.tests.fabriques import parcours, projet
 from openlab_academy.infrastructure import depot_frappe, videos_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.infrastructure.yaml_source import FormatInvalide, depuis_dict
@@ -37,6 +38,32 @@ class TestLaFormeDUneVideo(unittest.TestCase):
         for chemin in (PARCOURS, "00-fondamentaux-data-science/intro.mp4"):
             with self.subTest(chemin):
                 self.assertEqual(valider_video(chemin), chemin)
+
+    def test_le_jalon_a_son_nom_a_lui(self):
+        """`jalon-intro.mp4`, posé à la racine du dossier du parcours comme son introduction.
+
+        Un jalon n'est pas une séance : il n'a pas de numéro dans la suite des séances, et le
+        nommer `sNN-intro.mp4` lui en inventerait un. Il n'est pas non plus l'introduction du
+        parcours, qui dit à qui il s'adresse — le jalon dit ce qu'on doit rendre et comment c'est
+        noté.
+
+        La forme n'admet qu'un seul fichier par parcours, et c'est ce qui décide du reste : le
+        domaine refuse donc une vidéo sur un projet de portfolio, qui en compte un par module et
+        dont les fichiers se marcheraient dessus.
+        """
+        for chemin in ("19-agents-ia-comprendre/jalon-intro.mp4",
+                       "09-initiation-a-l-ia/jalon-intro.mp4"):
+            with self.subTest(chemin):
+                self.assertEqual(valider_video(chemin), chemin)
+
+    def test_un_jalon_numerote_est_refuse(self):
+        """Il n'y a qu'un jalon par parcours : un numéro laisserait croire le contraire."""
+        for chemin in ("19-agents-ia-comprendre/jalon-1-intro.mp4",
+                       "19-agents-ia-comprendre/s01-jalon.mp4",
+                       "19-agents-ia-comprendre/jalon.mp4",
+                       "19-agents-ia-comprendre/jalon-demo-1.mp4"):
+            with self.subTest(chemin), self.assertRaises(ParcoursInvalide):
+                valider_video(chemin)
 
     def test_un_chemin_d_atelier_a_la_regle_passe(self):
         for chemin in (INTRO, DEMO, "00-fondamentaux-data-science/s18-demo-10.mp4"):
@@ -357,3 +384,51 @@ class TestLaVideoDuParcours(_SurUnSiteOuLesVideosSontDeposees):
         """Même règle que pour la gratuité : le fichier qui se tait n'efface pas ce qui a été posé à la
         main dans l'application."""
         self.assertNotIn(depot_frappe.CHAMP_VIDEO_PARCOURS, DepotFrappe._champs(self.parcours(), None))
+
+
+class TestLaVideoDuJalon(unittest.TestCase):
+    """Le jalon peut porter une vidéo. Les projets du portfolio, non — et c'est la règle qui tranche.
+
+    `jalon-intro.mp4` n'admet qu'un fichier par parcours. Si chaque projet du portfolio pouvait en
+    déclarer un, ils viseraient tous le même nom : le dernier publié gagnerait, sans qu'on sache
+    lequel, et les autres leçons porteraient un lecteur jouant le film d'un autre projet.
+
+    Le refus est donc dans le domaine, au plus près de l'invariant, et non dans le lecteur de YAML :
+    un parcours construit en mémoire doit se heurter à la même règle qu'un parcours lu d'un fichier.
+    """
+
+    JALON = "19-agents-ia-comprendre/jalon-intro.mp4"
+
+    def test_le_jalon_porte_sa_video(self):
+        self.assertEqual(projet(apres_module=None, video=self.JALON).video, self.JALON)
+
+    def test_un_projet_du_portfolio_la_refuse(self):
+        """Il suit un module : il y en a un par module, et un seul nom pour tous."""
+        with self.assertRaises(ParcoursInvalide) as refus:
+            projet(apres_module="03", video=self.JALON)
+        self.assertIn("seul le jalon", str(refus.exception))
+        self.assertIn("03", str(refus.exception))
+
+    def test_une_video_hors_regle_sur_le_jalon_est_refusee(self):
+        """La même forme que pour une séance : le domaine ne fait pas deux poids deux mesures."""
+        with self.assertRaises(ParcoursInvalide):
+            projet(apres_module=None, video="../ailleurs/jalon-intro.mp4")
+
+    def test_un_jalon_sans_video_reste_valide(self):
+        """La clé est facultative : aucun jalon n'est obligé d'avoir son film."""
+        self.assertEqual(projet(apres_module=None).video, "")
+
+    def test_la_video_du_jalon_compte_parmi_celles_du_parcours(self):
+        """Sinon la publication ne chercherait jamais son fichier et poserait un lecteur sur rien.
+
+        C'est `videos()` que `_refuser_videos_absentes` interroge avant d'écrire : un fichier qui
+        n'y figure pas n'est jamais contrôlé, et l'absence ne se voit qu'à l'écran, après coup.
+        """
+        cours = parcours(capstone=projet(titre="Cap", apres_module=None, niveau=Niveau.AUTONOME,
+                                         duree_h=60, video=self.JALON))
+        self.assertIn(self.JALON, cours.videos())
+
+    def test_elle_n_y_figure_qu_une_fois(self):
+        self.assertEqual(sum(1 for v in parcours(
+            capstone=projet(titre="Cap", apres_module=None, niveau=Niveau.AUTONOME, duree_h=60,
+                            video=self.JALON)).videos() if v == self.JALON), 1)
