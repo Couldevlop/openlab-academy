@@ -153,7 +153,8 @@ class _Lecteur:
         return nom
 
     def video(self, brut, chemin: str) -> str:
-        """Clé facultative `video:` : vidéo de la séance, affichée en tête de la leçon.
+        """Clé facultative `video:` : vidéo d'une séance, affichée en tête de la leçon, ou vidéo
+        d'introduction du parcours quand la clé est à la racine du fichier.
 
         La forme est tenue par le domaine (`valider_video`) : un chemin de l'atelier à la règle de
         nommage, ou une adresse https. Le fichier lui-même est contrôlé à la publication, pas ici."""
@@ -353,6 +354,7 @@ class _Lecteur:
             tags=self.textes(d.get("tags") or (), "tags"), card_gradient=str(d.get("card_gradient", "Blue")),
             domaine=str(d.get("domaine", "")).strip(),
             couverture=self.couverture(d.get("couverture")),
+            video=self.video(d.get("video"), "video"),
             blocs=blocs, portfolio=portfolio,
             capstone=self.projet(self.exiger(d, "capstone", ""), "capstone.", False),
             gratuit=self.booleen(d, "gratuit"),

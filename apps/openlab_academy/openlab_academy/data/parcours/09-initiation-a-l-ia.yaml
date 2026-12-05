@@ -35,6 +35,7 @@ blocs:
     modules:
       - num: "01"
         title: "L'IA n'est pas un cerveau : ce que fait une machine qui « apprend »"
+        video: 09-initiation-a-l-ia/s01-intro.mp4
         contenu: >-
           Avant tout vocabulaire, une mise au point. Le mot « intelligence » fait croire à une pensée,
           et le mot « apprendre » fait croire à une compréhension. Cette séance remplace ces deux

@@ -361,7 +361,10 @@ class TestLeNomDeLaSeance(unittest.TestCase):
         self.assertEqual(lu["parcours_dossier"], "06-ia-agentique")
 
     def test_un_nom_hors_regle_est_refuse(self):
-        for nom in ("ma-video.mp4", "06-ia-agentique/intro.mp4", "06-ia-agentique/s1-intro.mp4",
+        # « 06-ia-agentique/intro.mp4 » figurait ici : il désigne désormais l'ouverture du parcours,
+        # que l'application accepte depuis qu'elle distingue les deux portées. Voir
+        # TestLIntroductionDUnParcours.
+        for nom in ("ma-video.mp4", "06-ia-agentique/s1-intro.mp4",
                     "ia-agentique/s01-intro.mp4", "06-ia-agentique/s01-intro.mkv",
                     "06-ia-agentique/s01-demo.mp4", "06-IA-Agentique/s01-intro.mp4"):
             with self.subTest(nom), self.assertRaises(habiller.NomHorsRegle):
@@ -508,6 +511,22 @@ class TestLaCommandeDeRendu(unittest.TestCase):
         locale et Remotion refuse le rendu — « Écosystème » suffit. Et une démonstration de douze minutes
         porte deux cents sous-titres, bien au-delà de la longueur de ligne permise."""
         commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"), "/un/dossier")
+
+    def test_le_rendu_peut_etre_bride_a_un_seul_fil(self):
+        """Ce poste a 16 Go et le rendu y meurt quand Docker et le navigateur sont ouverts.
+
+        Remotion ouvre par defaut autant d'onglets que de coeurs, et chacun porte une copie du
+        decodeur video. Un seul fil rend plus lentement, mais il rend : mieux vaut vingt minutes
+        qu'un rendu tue a la quinzieme.
+        """
+        commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"),
+                                              "/un/dossier", concurrence=1)
+        self.assertIn("--concurrency=1", commande)
+
+    def test_sans_bride_aucune_option_de_concurrence(self):
+        """Par defaut, on laisse Remotion decider : il connait la machine mieux que nous."""
+        commande = habiller.commande_de_rendu(pathlib.Path("s.mp4"), pathlib.Path("p.json"), "/un/dossier")
+        self.assertEqual([o for o in commande if o.startswith("--concurrency")], [])
         self.assertIn("--props=p.json", commande)
         for argument in commande:
             with self.subTest(argument):
@@ -766,7 +785,7 @@ class TestLeFondDeMarque(unittest.TestCase):
     def test_la_video_passe_par_le_fond_et_non_plus_a_plein_cadre(self):
         """Le défaut qu'on ne verrait qu'au rendu : une vidéo posée directement recouvre le fond, logo
         compris, et le plateau disparaît sans que rien n'échoue."""
-        corps = self.source("Seance").split("<Sequence from={carton}")[1]
+        corps = self.source("Seance").split("<Sequence from={ouverture}")[1]
         self.assertIn("<Fond", corps)
         self.assertLess(corps.index("<Fond"), corps.index("OffthreadVideo"),
                         "la vidéo est posée avant le fond : elle le recouvrirait")
@@ -780,3 +799,235 @@ class TestLeFondDeMarque(unittest.TestCase):
                 self.assertEqual(habiller.preparer(seance, fond=nature).en_props()["fond"], nature)
         with self.assertRaises(ValueError):
             habiller.preparer(seance, fond="transparent")
+
+
+class TestLeGenerique(unittest.TestCase):
+    """Le générique d'ouverture, et le défaut qu'il apporte avec lui.
+
+    La durée du rendu est calculée dans `Racine.tsx`, en additionnant les durées des séquences de
+    `Seance.tsx`. Ajouter une séquence sans l'ajouter à ce total ne casse rien : Remotion rend, la
+    chaîne reste verte, et c'est la **plaque de fin** qui est tronquée — la dernière seconde du
+    fichier, celle que personne ne regarde avant de publier. Ce test ferme cette porte pour toute
+    séquence à venir, pas seulement pour le générique.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_chaque_duree_de_sequence_est_comptee_dans_le_total(self):
+        seance = self.source("Seance.tsx")
+        racine = self.source("Racine.tsx")
+        total = racine.split("const total =")[1].split(";")[0]
+        posees = set(re.findall(r"\bDUREE_\w+_S\b", seance.split("return (")[1]))
+        # Le bandeau se superpose au corps : il ne s'additionne pas, et c'est la seule exception.
+        posees.discard("DUREE_BANDEAU_S")
+        for constante in sorted(posees):
+            with self.subTest(constante):
+                self.assertIn(constante, total,
+                              f"{constante} allonge la composition sans allonger le rendu : "
+                              "la fin sera tronquée")
+
+    def test_le_generique_ouvre_la_seance_avant_le_carton(self):
+        """Un générique posé après le carton n'est plus un générique."""
+        corps = self.source("Seance.tsx").split("return (")[1]
+        self.assertIn("<Generique", corps)
+        self.assertLess(corps.index("<Generique"), corps.index("<Carton"))
+
+    def test_le_generique_porte_le_pictogramme_et_le_filet(self):
+        generique = self.source("Generique.tsx")
+        self.assertIn("PICTOGRAMME", generique)
+        self.assertIn("FILET", generique)
+        self.assertIn("COULEURS.marine", generique)
+
+    def test_la_plaque_de_fin_porte_aussi_le_pictogramme(self):
+        """Générique avant et après : la fin se referme sur la même marque que l'ouverture."""
+        self.assertIn("PICTOGRAMME", self.source("Plaque.tsx"))
+
+    def test_le_generique_reste_court(self):
+        """Au-delà de deux secondes et demie, un générique de cours se saute. Il précède déjà un
+        carton de titre : l'apprenant attend le contenu, pas une bande-annonce."""
+        seance = self.source("Seance.tsx")
+        valeur = float(re.search(r"DUREE_GENERIQUE_S = ([\d.]+)", seance).group(1))
+        self.assertLessEqual(valeur, 2.5)
+        self.assertGreaterEqual(valeur, 1.0)
+
+
+class TestLesTransitionsEtLeMouvement(unittest.TestCase):
+    """L'habillage ne se contente plus de juxtaposer des plans : il les enchaîne.
+
+    Le piège d'une transition, et c'est le seul que du code puisse attraper : elle **chevauche** les
+    séquences qu'elle relie. Si elle s'additionne au total, la fin est repoussée hors du rendu ; si on
+    l'additionne dans `Racine.tsx`, on rallonge la vidéo d'un volet noir. Elle se pose donc en
+    surimpression, et sa durée n'entre jamais dans le total.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_le_volet_ne_rallonge_pas_le_rendu(self):
+        total = self.source("Racine.tsx").split("const total =")[1].split(";")[0]
+        self.assertNotIn("DUREE_VOLET_S", total,
+                         "le volet chevauche les séquences : l'ajouter au total rallonge la vidéo")
+
+    def test_le_volet_est_pose_sur_les_jointures(self):
+        """Un volet posé ailleurs qu'à la jointure est un éclair au milieu d'une phrase."""
+        corps = self.source("Seance.tsx").split("return (")[1]
+        poses = re.findall(r"<Sequence from=\{([^}]+)\}[^<]*<Volet", corps.replace("\n", " "))
+        self.assertTrue(poses, "aucun volet posé")
+        for pose in poses:
+            with self.subTest(pose):
+                self.assertRegex(pose, r"generique|ouverture|corps",
+                                 "le volet ne tombe pas sur une jointure de séquence")
+
+    def test_le_volet_porte_les_couleurs_de_la_charte(self):
+        volet = self.source("Volet.tsx")
+        self.assertIn("FILET", volet)
+        self.assertIn("COULEURS.marine", volet)
+
+    def test_la_barre_de_progression_ne_marche_pas_sur_les_sous_titres(self):
+        """Les sous-titres occupent le bas de l'écran du début à la fin. Une barre posée là-dedans
+        recouvrirait la dernière ligne — le défaut que le bandeau avait déjà fait une fois."""
+        barre = self.source("Progression.tsx")
+        enveloppe = barre.split("<AbsoluteFill")[1].split(">")[0]
+        self.assertIn("justifyContent: 'flex-end'", enveloppe)
+        hauteur = float(re.search(r"hauteur = (\d+)", barre).group(1))
+        self.assertLessEqual(hauteur, 10, "une barre épaisse mord sur le pavé de sous-titres")
+
+    def test_le_fond_respire(self):
+        """Un aplat fixe pendant trois minutes se lit comme une image figée, et l'apprenant vérifie
+        que la vidéo n'est pas bloquée. Une lueur qui dérive lentement suffit à dire qu'elle tourne."""
+        fond = self.source("Fond.tsx")
+        self.assertIn("useCurrentFrame", fond)
+
+    def test_chaque_replique_de_sous_titre_parait_au_lieu_d_apparaitre(self):
+        """Un sous-titre qui s'allume d'un coup saute aux yeux à chaque phrase. Un fondu de trois
+        images ne se remarque pas, et c'est tout l'intérêt."""
+        self.assertIn("interpolate", self.source("SousTitres.tsx"))
+
+
+class TestLaMarqueDansLImageEtLaConstellation(unittest.TestCase):
+    """Le logo descend dans l'image, et ce qu'il laisse en haut à droite doit valoir mieux que du vide.
+
+    Le mur derrière l'orateur est brûlé à 255 sur toute la moitié gauche du cadre, du début à la fin des
+    deux prises (mesuré image par image). C'est une place perdue : on y pose le pictogramme **en
+    couleurs**, en grand. En blanc il y serait invisible, en marine il ferait une tache morte.
+
+    À l'emplacement libéré en haut à droite vient une constellation — nœuds et liaisons, le motif de
+    circuit que porte déjà le pictogramme de la charte. Son seul vrai risque est qu'elle soit tirée au
+    hasard : une disposition retirée à chaque image stroboscope, et c'est précisément ce qu'aucune
+    relecture de code ne rattrape — il faut l'avoir vu bouger.
+    """
+
+    def source(self, fichier: str) -> str:
+        return (RACINE / "habillage" / "src" / fichier).read_text(encoding="utf-8")
+
+    def test_le_pictogramme_couleur_est_celui_de_la_charte(self):
+        charte = RACINE.parents[1] / "docs" / "charte" / "logo" / "pictogramme-couleur.svg"
+        if not charte.is_file():
+            self.skipTest("charte graphique absente de ce poste")
+        self.assertIn(charte.read_text(encoding="utf-8").strip(), self.source("logo.ts"),
+                      "le pictogramme couleur de l'habillage a dérivé de celui de la charte")
+
+    def test_la_marque_posee_dans_l_image_est_celle_en_couleurs(self):
+        self.assertIn("PICTOGRAMME_COULEUR", self.source("Fond.tsx"))
+
+    def test_le_coin_haut_droit_ne_porte_plus_le_logo(self):
+        """Deux fois la même marque à l'écran, c'est une marque qui flotte."""
+        entete = self.source("Fond.tsx").split("nature === 'cadre'")[0]
+        self.assertNotIn("OpenLab Academy", entete,
+                         "le nom de l'académie est resté en haut à droite")
+
+    def test_la_constellation_ne_tire_rien_au_hasard(self):
+        """Une position tirée à chaque image change à chaque image : la constellation stroboscope.
+        Le défaut ne se voit pas sur une image fixe, et c'est pour ça qu'il passe les relectures."""
+        constellation = self.source("Constellation.tsx")
+        self.assertNotIn("Math.random", constellation)
+        self.assertNotIn("random(", constellation)
+
+    def test_la_constellation_porte_les_couleurs_de_la_charte(self):
+        constellation = self.source("Constellation.tsx")
+        self.assertIn("COULEURS.", constellation)
+        self.assertNotRegex(constellation, r"#[0-9a-fA-F]{6}",
+                            "une couleur écrite en dur dérive de la charte sans que rien n'échoue")
+
+    def test_la_constellation_reste_dans_le_coin_laisse_libre(self):
+        """Elle ne doit ni couvrir la prise, centrée, ni descendre sur les sous-titres."""
+        constellation = self.source("Constellation.tsx")
+        enveloppe = constellation.split("<AbsoluteFill")[1].split("/>")[0]
+        self.assertIn("right", enveloppe)
+        self.assertIn("top", enveloppe)
+
+
+class TestLIntroductionDUnParcours(unittest.TestCase):
+    """Un parcours s'ouvre sur son propre film, qui n'est l'introduction d'aucune séance.
+
+    L'application a appris cette distinction ; l'outil de montage, lui, refusait encore le fichier.
+    On habillait donc l'ouverture d'un parcours sous le bandeau « Séance 01 », ou pas du tout.
+    """
+
+    def test_le_fichier_d_introduction_est_accepte(self):
+        lu = habiller.lire_nom("19-agents-ia-comprendre/intro.mp4")
+        self.assertEqual(lu["parcours_dossier"], "19-agents-ia-comprendre")
+        self.assertEqual(lu["nature"], "intro")
+
+    def test_elle_ne_porte_aucun_numero_de_seance(self):
+        """Zéro, et non un : la confondre avec la séance 01 est précisément l'erreur à éviter."""
+        self.assertEqual(habiller.lire_nom("19-agents-ia-comprendre/intro.mp4")["seance"], 0)
+
+    def test_son_bandeau_annonce_le_parcours_et_non_une_seance(self):
+        props = habiller.Habillage(
+            video="intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=0, nature="intro", numero_demo=0, titre="Agents IA I", parcours="Agents IA I")
+        self.assertEqual(props.mention(), "Introduction du parcours")
+
+    def test_la_seance_garde_son_bandeau(self):
+        props = habiller.Habillage(
+            video="s01-intro.mp4", dossier=".", parcours_dossier="19-agents-ia-comprendre",
+            seance=1, nature="intro", numero_demo=0, titre="t", parcours="p")
+        self.assertEqual(props.mention(), "Séance 01 · Introduction")
+
+    def test_la_cle_video_a_coller_est_rendue(self):
+        self.assertEqual(habiller.chemin_de_parcours("D:/x/19-agents-ia-comprendre/intro.mp4"),
+                         "19-agents-ia-comprendre/intro.mp4")
+
+
+class TestLesDeuxCopiesDeLaRegle(unittest.TestCase):
+    """La règle de nommage est écrite deux fois : ici et dans le domaine de l'application.
+
+    L'outil ne peut pas importer Frappe, d'où le doublon — assumé par `habiller.py`, qui promet
+    que ce test les confronte. Il ne le faisait pas, et les deux copies ont divergé sans un mot :
+    l'application acceptait l'introduction d'un parcours que l'outil refusait encore de rendre.
+    """
+
+    CHEMINS = ("19-agents-ia-comprendre/intro.mp4",
+               "19-agents-ia-comprendre/s01-intro.mp4",
+               "09-initiation-a-l-ia/s03-demo-2.mp4",
+               "00-fondamentaux-data-science/s12-demo-10.mp4")
+    HORS_REGLE = ("agents-ia-comprendre/intro.mp4",   # pas de numéro de parcours
+                  "19-agents-ia-comprendre/intro.mov",
+                  "19-agents-ia-comprendre/s1-intro.mp4",  # séance sur un seul chiffre
+                  "19-agents-ia-comprendre/sommaire.mp4")
+
+    @staticmethod
+    def _regle_de_l_application() -> re.Pattern:
+        chemin = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "domain"
+                  / "parcours.py")
+        source = chemin.read_text(encoding="utf-8")
+        ligne = next(l for l in source.splitlines() if l.startswith("_CHEMIN_VIDEO"))
+        # Relire la ligne plutôt qu'importer le module : le domaine tire des dépendances que cet
+        # outil n'a pas, et c'est bien la règle *écrite* qu'on veut confronter.
+        return re.compile(eval(ligne.split("=", 1)[1].strip(), {"re": re}).pattern)
+
+    def test_les_deux_acceptent_les_memes_chemins(self):
+        application = self._regle_de_l_application()
+        for chemin in self.CHEMINS:
+            with self.subTest(chemin):
+                self.assertIsNotNone(habiller.NOM.search(chemin))
+                self.assertIsNotNone(application.fullmatch(chemin))
+
+    def test_les_deux_refusent_les_memes_chemins(self):
+        application = self._regle_de_l_application()
+        for chemin in self.HORS_REGLE:
+            with self.subTest(chemin):
+                self.assertIsNone(habiller.NOM.search(chemin))
+                self.assertIsNone(application.fullmatch(chemin))

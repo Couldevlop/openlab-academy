@@ -38,6 +38,8 @@
   "col_plateforme",
   "langue",
   "devise",
+  "catalogue_unique",
+  "progression_verrouillee",
   "section_lancement",
   "phase_lancement",
   "inscriptions_ouvertes",
@@ -249,6 +251,20 @@
    "fieldtype": "Link",
    "label": "Devise",
    "options": "Currency"
+  },
+  {
+   "default": "1",
+   "description": "La liste des cours du LMS renvoie au catalogue de l'académie, qui range les sous-parcours sous une carte de filière. Décocher rend la liste d'origine du LMS, à plat.",
+   "fieldname": "catalogue_unique",
+   "fieldtype": "Check",
+   "label": "Catalogue unique"
+  },
+  {
+   "fieldname": "progression_verrouillee",
+   "fieldtype": "Check",
+   "label": "Progression verrouillée",
+   "default": "1",
+   "description": "Une leçon ne se termine que si son quiz est réussi au score exigé, son livrable déposé et son avis donné ; le LMS garde alors la suivante fermée. Décocher rend son comportement d'origine : un clic suffit."
   },
   {
    "fieldname": "section_lancement",

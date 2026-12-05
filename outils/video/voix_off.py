@@ -1,0 +1,344 @@
+"""Les scripts de voix off : une voix enregistrée, des images et des dessins posés dessus.
+
+Toutes les séances n'appellent pas un visage. Les capsules face caméra ont leur table dans
+`conducteurs.py`, confrontée au plan de tournage ; celles-ci sont d'un autre genre. On enregistre
+une voix, seule, et le montage pose dessus des images et des dessins. Rien à filmer, rien à
+éclairer, et une reprise coûte une relecture plutôt qu'une séance de tournage.
+
+Chaque script fait **deux choses en une vidéo**, parce que deux minutes ne permettent pas de
+résumer trois heures et qu'une annonce seule n'apprend rien :
+
+1. il enseigne pour de bon l'idée dont tout le reste de la séance dépend, celle qui rend
+   prévisible ce qui paraissait arbitraire ;
+2. il dit, à la fin, ce que la séance ouvre et ce qu'on en repart sachant faire.
+
+Comme pour les conducteurs, chaque phrase dite vient de la séance qu'elle annonce. Rien n'est
+inventé ici : une phrase ajoutée promettrait un contenu que la séance ne tient pas.
+
+Le texte vit ici, en un seul endroit, et le script rend les deux fichiers dont la prise a besoin :
+
+* le **script de voix** (`.voix.docx`), voix et image côte à côte, pour le montage ;
+* le **prompteur** (`.html`), blanc sur noir, à lire pendant l'enregistrement.
+
+Sur la durée : elle est mesurée au débit, et non estimée. Le débit retenu est plus lent que celui
+d'une prise face caméra — une voix off qui court par-dessus des dessins ne les laisse pas se lire,
+et c'est le défaut le plus fréquent du genre.
+
+Usage : python outils/video/voix_off.py [dossier de sortie]
+"""
+import pathlib
+import re
+import sys
+from html import escape
+
+VERS = pathlib.Path("D:/OPENLAB/studio-academy/brut")
+
+# Plus lent que les 2,6 mots par seconde d'une prise face caméra : la voix off laisse l'image se
+# lire, et un dessin qu'on ne laisse pas respirer ne sert à rien.
+#
+# Mesuré, et non suppose : les prises du 4 décembre des séances 02 et 03 font 454 mots en 219,8 s,
+# soit 2,07 mots par seconde. J'avais écrit 2,3 d'après le débit face caméra, et c'était trop
+# optimiste de 11 % — assez pour qu'un script annoncé à 1 min 52 sorte à plus de deux minutes.
+MOTS_PAR_SECONDE = 2.05
+
+# Chaque script : (clé de fichier, numéro de séance, titre de la séance, [(repère, [lignes], image)]).
+# Une ligne = une phrase = une respiration : au prompteur, deux phrases sur une ligne s'entendent
+# collées. L'image dit ce que le montage pose sous la phrase, et chaque bloc en porte une.
+VOIX_OFF = [
+    ("I.2.voix", "02", "Les modèles de langage, de l'intérieur",
+     [("0:00 – 0:14 · Une question, et ce qu'il en fait",
+       ["« La capitale politique de la Côte d'Ivoire est… »",
+        "Vous attendez une réponse.",
+        "Lui ne répond pas.",
+        "Il classe."],
+       "Dessin : la phrase inachevée, en grand, curseur qui clignote au bout."),
+
+      ("0:14 – 0:38 · Il ne fait qu'une chose",
+       ["Pour chaque mot de son vocabulaire, il calcule une probabilité.",
+        "Yamoussoukro passe devant Abidjan.",
+        "Il en tire un, l'ajoute à la phrase, et recommence.",
+        "Tout ce qu'un modèle de langage sait faire tient là.",
+        "Le dialogue, le raisonnement apparent, l'appel d'outil : cette opération, répétée."],
+       "Dessin animé : barres de probabilité qui se classent, puis un mot tiré qui rejoint la "
+       "phrase ; la phrase s'allonge d'un mot, et les barres se recalculent."),
+
+      ("0:38 – 1:06 · Les cinq étapes, toujours les mêmes",
+       ["Le texte est découpé en jetons.",
+        "Chaque jeton devient un point, dans un espace où la proximité dit la parenté de sens.",
+        "Les couches d'attention laissent chaque jeton regarder ceux qui le précèdent.",
+        "La dernière couche donne un score à chaque mot possible.",
+        "L'échantillonnage en tire un.",
+        "Et la boucle repart."],
+       "Reprendre la figure « anatomie-llm.svg » de la séance, révélée étape par étape, avec la "
+       "flèche de retour qui boucle sur la première."),
+
+      ("1:06 – 1:30 · Trois conséquences, et presque tous les échecs",
+       ["Il ne consulte aucune source au moment de répondre : il produit le plus probable.",
+        "Il ne sait pas qu'il ignore, parce que rien en lui ne distingue le souvenir de l'invention.",
+        "Il n'a aucune mémoire entre deux appels.",
+        "Ce que vous appelez mémoire est un texte que vous renvoyez, et que vous payez."],
+       "Trois dessins qui se posent l'un après l'autre : une bibliothèque fermée à clé, un dé "
+       "truqué, un seau percé que l'on remplit à chaque tour."),
+
+      ("1:30 – 1:52 · Ce que la séance ouvre",
+       ["La séance 02 ouvre la boîte en entier.",
+        "Les jetons et ce qu'ils coûtent, les plongements, l'attention et son masque causal, "
+        "l'échantillonnage.",
+        "À la fin, vous saurez dire si votre besoin demande une fonction, un workflow ou un agent.",
+        "Et vous saurez choisir un modèle, le faire tourner chez vous, et estimer sa facture."],
+       "Carton de fin : le titre de la séance, puis les trois mots « fonction · workflow · agent » "
+       "sur une seule ligne.")]),
+
+    ("I.3.voix", "03", "Le prompting, pratiques qui tiennent à la mesure",
+     [("0:00 – 0:16 · Ce n'est pas une conversation",
+       ["Un prompt n'est pas une conversation.",
+        "C'est un composant de votre logiciel.",
+        "Il se versionne, il se teste, et il se relit trois mois plus tard."],
+       "Dessin en deux temps : une bulle de discussion qui s'efface, remplacée par un fichier "
+       "versionné avec son numéro de version."),
+
+      ("0:16 – 0:52 · Cinq couches, et ce qu'on écrit dans chacune",
+       ["Le rôle et la mission : ce que l'agent produit, et à quelle condition il a terminé.",
+        "Un critère vérifiable, pas une ambition.",
+        "« Tu as terminé quand chaque facture éligible a un brouillon » se vérifie.",
+        "« Tu es un assistant efficace » ne se vérifie pas.",
+        "Les contraintes dures : les interdits, en toutes lettres, et le moins nombreux possible.",
+        "Les outils : décrits par leur schéma, jamais racontés en prose.",
+        "Le format de sortie : un exemple complet vaut dix lignes d'explication.",
+        "Les exemples : deux, un cas courant et un cas limite."],
+       "Cinq bandes qui s'empilent, nommées à mesure ; les deux phrases comparées s'affichent "
+       "côte à côte, l'une cochée en vert, l'autre barrée."),
+
+      ("0:52 – 1:18 · La mise en garde qui coûte cher",
+       ["Une contrainte écrite dans le prompt réduit la fréquence des erreurs.",
+        "Elle ne les empêche pas.",
+        "Toute contrainte qui porte une conséquence réelle doit exister aussi dans le code.",
+        "Le prompt dit « ne relance jamais une facture en litige ».",
+        "Le filtre du domaine, lui, le garantit."],
+       "Dessin : une barrière en pointillés que quelque chose franchit, puis un mur plein, posé "
+       "derrière, étiqueté « code »."),
+
+      ("1:18 – 1:50 · Ce que la séance ouvre",
+       ["Gardez ce prompt court.",
+        "Chaque phrase inutile est relue, et payée, à chaque tour.",
+        "La séance 03 va plus loin : la trame C.L.A.I.R., les sorties structurées, la frontière "
+        "entre consigne et donnée.",
+        "Et la grille de contrôle à passer avant d'envoyer.",
+        "À la fin, vous aurez un registre de prompts versionnés et mesurés.",
+        "La première pièce de votre jalon."],
+       "Carton de fin : le titre de la séance, puis le registre de prompts qui se remplit ligne "
+       "à ligne, avec sa colonne de mesures.")]),
+
+    # Le jalon n'est pas une séance : il se rend et il se corrige. Sa vidéo dit donc ce qu'on
+    # attend, sous quelle forme, et ce qui retire la recevabilité — c'est là que se gagnent les
+    # reprises qu'on ne fera pas.
+    ("I.J.voix", "Jalon I", "Jalon I : le registre de prompts et le plafond de coût",
+     [("0:00 – 0:16 · Deux chiffres, et rien d'autre",
+       ["Un agent se juge sur deux chiffres : ce qu'il réussit, et ce qu'il coûte.",
+        "Les deux se mesurent sur le langage, avant que l'agent existe."],
+       "Dessin : deux cadrans côte à côte, « réussite » et « coût », aiguilles à zéro."),
+
+      ("0:16 – 0:46 · Ce qui compte comme mesure",
+       ["Une mesure est une comparaison entre deux versions, sur le même jeu de cas.",
+        "Avec un résultat attendu écrit avant d'avoir vu la réponse du modèle.",
+        "Tout le reste est une opinion.",
+        "Dix cas suffisent, à condition que deux d'entre eux soient des pièges.",
+        "Une facture en litige, et une note qui porte une instruction cachée."],
+       "Dessin : dix cases alignées, huit vertes, deux rouges marquées « piège » ; deux versions "
+       "en vis-à-vis au-dessus."),
+
+      ("0:46 – 1:12 · Le prompt dangereux, et ce qui rend irrecevable",
+       ["Un prompt qui réussit les huit cas simples et échoue sur les pièges n'est pas mauvais.",
+        "C'est un prompt dangereux.",
+        "Deux choses retirent la recevabilité.",
+        "Une mesure qui appelle le réseau.",
+        "Et des attentes écrites après les réponses du modèle.",
+        "Celle-là ne se lit pas dans le code, mais dans l'historique du dépôt."],
+       "Dessin : un tampon « irrecevable », puis une frise de commits où les attentes arrivent "
+       "après la première mesure, surlignée en rouge."),
+
+      ("1:12 – 1:48 · Ce que vous rendez",
+       ["Vous livrez le dossier de langage de l'agent de recouvrement.",
+        "Les prompts versionnés : date, auteur, motif du changement.",
+        "Le jeu d'essai de dix cas, attentes versionnées avant la première mesure.",
+        "Le relevé qui compare deux versions, et de combien l'une gagne.",
+        "La note de coût : un plafond calculé, le prix des jetons cité et daté.",
+        "Tout tourne hors ligne, sur le modèle simulé, en une seule commande.",
+        "Aucun agent n'est encore écrit.",
+        "Ce que vous rendez est ce qui le rendra mesurable."],
+       "Carton de fin : les cinq domaines du barème et leurs points, puis la mention « première "
+       "des quatre pièces que la revue technique relira ».")]),
+]
+
+AIDE = __doc__.strip()
+
+
+# La composition Remotion qui habille ces films. Les durées de son générique, de son carton et de sa
+# plaque de fin y sont déclarées, et c'est là qu'on les lit.
+COMPOSITION = pathlib.Path(__file__).resolve().parent / "habillage" / "src" / "Seance.tsx"
+BORDURES = ("DUREE_GENERIQUE_S", "DUREE_CARTON_S", "DUREE_PLAQUE_S")
+
+
+class HabillageIntrouvable(RuntimeError):
+    """Les durées de l'habillage n'ont pas été trouvées dans la composition."""
+
+
+def habillage_s(composition: pathlib.Path | None = None) -> float:
+    """Secondes que l'habillage ajoute autour de la voix, lues dans la composition.
+
+    Lues, et non recopiées : deux copies d'une même durée finissent par diverger, et celle-ci décide
+    si un script tient sous les deux minutes. La composition reste la source.
+
+    Le piège serait muet : une constante renommée là-bas ferait lire zéro ici, et tous les scripts
+    paraîtraient tenir. On exige donc de les trouver toutes les trois, et on refuse bruyamment sinon.
+    """
+    texte = (composition or COMPOSITION).read_text(encoding="utf-8")
+    total = 0.0
+    for nom in BORDURES:
+        trouve = re.search(rf"export const {nom} = ([0-9]+(?:\.[0-9]+)?);", texte)
+        if not trouve:
+            raise HabillageIntrouvable(f"{nom} introuvable dans {composition or COMPOSITION}")
+        total += float(trouve.group(1))
+    return total
+
+
+def duree_film(blocs, composition: pathlib.Path | None = None) -> float:
+    """Durée du film monté : la voix, plus ce que l'habillage pose de part et d'autre.
+
+    C'est elle que « moins de deux minutes » contraint. La voix seule laissait passer un script qui
+    déborde au montage, et on ne s'en aperçoit qu'une fois la prise enregistrée.
+    """
+    return duree_dite(blocs) + habillage_s(composition)
+
+
+def mots_dits(blocs) -> int:
+    return sum(len(ligne.split()) for _, lignes, _ in blocs for ligne in lignes)
+
+
+def duree_dite(blocs) -> float:
+    """La durée de la voix, en secondes, au débit mesuré.
+
+    Rendue plutôt que devinée : « moins de deux minutes » est une contrainte de montage, et un
+    dépassement ne se découvre sinon qu'une fois la voix enregistrée.
+    """
+    return mots_dits(blocs) / MOTS_PAR_SECONDE
+
+
+def _mn_s(secondes: float) -> str:
+    return f"{int(secondes // 60)} min {int(secondes % 60):02d} s"
+
+
+def _entete(numero: str, titre: str, blocs) -> tuple[str, str]:
+    """Les deux durées, et non la seule voix : c'est le film que « moins de deux minutes » contraint,
+    et celui qui lit l'en-tête avant d'enregistrer doit voir laquelle des deux il tient."""
+    return (f"Séance {numero} · {titre}",
+            f"Voix off sur images et dessins — {mots_dits(blocs)} mots, "
+            f"environ {_mn_s(duree_dite(blocs))} dits, "
+            f"{_mn_s(duree_film(blocs))} à l'écran une fois habillé")
+
+
+def _docx(dossier: pathlib.Path, cle: str, numero: str, titre: str, blocs) -> pathlib.Path:
+    """Le script de montage : la voix, puis l'image à poser dessous, bloc par bloc."""
+    # Import tardif, et non en tête de module : python-docx n'est qu'un moteur de rendu, de la même
+    # famille que ffmpeg et whisper. Le tenir hors du chargement laisse la part qui décide — durées,
+    # découpage des phrases, titres confrontés au parcours — s'éprouver sans lui, ce qui est
+    # exactement la règle que suit le reste de cette trousse.
+    from docx import Document
+    from docx.shared import Inches, Pt, RGBColor
+
+    MARINE = RGBColor(0x00, 0x1E, 0x48)
+    ORANGE = RGBColor(0xEC, 0x76, 0x23)
+    ARDOISE = RGBColor(0x4A, 0x55, 0x68)
+
+    doc = Document()
+    for section in doc.sections:
+        section.top_margin = section.bottom_margin = Inches(0.8)
+        section.left_margin = section.right_margin = Inches(1.0)
+
+    tete, sous_titre = _entete(numero, titre, blocs)
+    p = doc.add_paragraph()
+    r = p.add_run(tete)
+    r.font.size, r.font.color.rgb, r.font.name = Pt(20), MARINE, "Segoe UI Semibold"
+
+    p = doc.add_paragraph()
+    r = p.add_run(sous_titre)
+    r.font.size, r.font.color.rgb, r.font.name, r.italic = Pt(10), ORANGE, "Segoe UI", True
+
+    for repere, lignes, image in blocs:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(16)
+        r = p.add_run(repere)
+        r.font.size, r.font.color.rgb, r.font.name = Pt(11), ARDOISE, "Consolas"
+        for ligne in lignes:
+            q = doc.add_paragraph()
+            q.paragraph_format.space_after = Pt(4)
+            q.paragraph_format.left_indent = Inches(0.2)
+            s = q.add_run(ligne)
+            s.font.size, s.font.name = Pt(14), "Segoe UI"
+        q = doc.add_paragraph()
+        q.paragraph_format.left_indent = Inches(0.2)
+        q.paragraph_format.space_before = Pt(6)
+        s = q.add_run("À l'image — " + image)
+        s.font.size, s.font.color.rgb, s.font.name, s.italic = Pt(11), ARDOISE, "Segoe UI", True
+
+    vers = dossier / (cle + ".voix.docx")
+    doc.save(str(vers))
+    return vers
+
+
+def _html(dossier: pathlib.Path, cle: str, numero: str, titre: str, blocs) -> pathlib.Path:
+    """Le prompteur, blanc sur noir : la voix seule.
+
+    L'indication d'image n'y figure pas. Pendant l'enregistrement il n'y a rien à regarder, et un
+    texte qui décrit une image se lit par mégarde : c'est le défaut qu'on entend une fois sur dix
+    dans une voix off lue au prompteur.
+    """
+    tete, sous_titre = _entete(numero, titre, blocs)
+    corps = []
+    for repere, lignes, _ in blocs:
+        corps.append("<h2>" + escape(repere) + "</h2>")
+        for ligne in lignes:
+            corps.append("<p>" + escape(ligne) + "</p>")
+
+    style = (
+        "  html, body { background: #000; }\n"
+        '  body { color: #fff; font-family: "Segoe UI", system-ui, sans-serif; font-size: 42px;\n'
+        "         line-height: 1.5; margin: 0; padding: 12vh 8vw 60vh; max-width: 24ch; }\n"
+        "  h1 { font-size: 28px; color: #EC7623; font-weight: 600; }\n"
+        "  h1 small { display: block; color: #8aa3b5; font-size: 20px; font-weight: 400;\n"
+        "             margin-top: 6px; }\n"
+        "  h2 { font-size: 22px; color: #8aa3b5; font-weight: 400; margin: 1.6em 0 0.4em;\n"
+        "       font-family: Consolas, monospace; }\n"
+        "  p { margin: 0 0 0.55em; }\n"
+    )
+    page = (
+        '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+        "<title>" + escape(tete) + "</title>\n<style>\n" + style + "</style>\n</head>\n<body>\n"
+        "<h1>" + escape(tete) + "<small>" + escape(sous_titre) + "</small></h1>\n"
+        + "\n".join(corps) + "\n</body>\n</html>\n"
+    )
+    vers = dossier / (cle + ".prompteur.html")
+    vers.write_text(page, encoding="utf-8")
+    return vers
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    # Un chemin commence rarement par un tiret, et jamais ici : sans ce garde-fou, « --aide »
+    # créait un dossier de ce nom et y semait les fichiers, sans un mot.
+    if argv and argv[0].startswith("-"):
+        print(AIDE)
+        return 0
+    dossier = pathlib.Path(argv[0]) if argv else VERS
+    dossier.mkdir(parents=True, exist_ok=True)
+    for cle, numero, titre, blocs in VOIX_OFF:
+        _docx(dossier, cle, numero, titre, blocs)
+        _html(dossier, cle, numero, titre, blocs)
+        print(f"{cle}  {_mn_s(duree_dite(blocs))} dits, "
+              f"{_mn_s(duree_film(blocs))} à l'écran  —  {titre}")
+    print(f"\n{2 * len(VOIX_OFF)} fichiers écrits dans {dossier}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

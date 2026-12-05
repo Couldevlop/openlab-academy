@@ -156,6 +156,11 @@ def after_install(commit: bool = True) -> None:
     depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
+    # Le verrou de progression se pose APRES le semis : `enforce_lesson_completion` vit sur le
+    # parcours, et republier un parcours le remet a zero. Pose avant, il etait efface par la
+    # republication sans un mot — la case restait cochee dans la console pendant que les parcours,
+    # eux, ne verrouillaient plus rien.
+    reglages_frappe.appliquer_progression_verrouillee()
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont
     # découpées depuis le contenu en base, pour qu'elles s'éditent une par une sans rien changer à l'affichage
     parties_frappe.rattraper()
@@ -182,6 +187,11 @@ def after_migrate(commit: bool = True) -> None:
     depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
     seed.run(commit=commit)
+    # Le verrou de progression se pose APRES le semis : `enforce_lesson_completion` vit sur le
+    # parcours, et republier un parcours le remet a zero. Pose avant, il etait efface par la
+    # republication sans un mot — la case restait cochee dans la console pendant que les parcours,
+    # eux, ne verrouillaient plus rien.
+    reglages_frappe.appliquer_progression_verrouillee()
     # leçons publiées avant les parties, ou qu'une cohorte en cours interdit de republier : leurs rubriques sont
     # découpées depuis le contenu en base, pour qu'elles s'éditent une par une sans rien changer à l'affichage
     parties_frappe.rattraper()

@@ -1,4 +1,4 @@
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Replique} from './Seance';
 import {TEXTE, echelle} from './charte';
 
@@ -24,6 +24,17 @@ export const SousTitres: React.FC<{repliques: Replique[]}> = ({repliques}) => {
     return null;
   }
 
+  /*
+    Trois images de fondu, et huit pixels de levee, a chaque replique.
+
+    Un sous-titre qui s'allume d'un coup saute aux yeux a chaque phrase : sur trois minutes, c'est une
+    trentaine de sursauts. Trois images ne se remarquent pas — et c'est exactement ce qu'on cherche. Plus
+    long, le texte arriverait en retard sur la voix, ce qui se remarque beaucoup.
+  */
+  const depuis = (seconde - courante.debut) * fps;
+  const paru = interpolate(depuis, [0, 3], [0, 1], {extrapolateRight: 'clamp'});
+  const monte = interpolate(paru, [0, 1], [8 * e, 0]);
+
   return (
     <AbsoluteFill
       style={{
@@ -44,6 +55,8 @@ export const SousTitres: React.FC<{repliques: Replique[]}> = ({repliques}) => {
           padding: `${14 * e}px ${28 * e}px`,
           borderRadius: 12 * e,
           maxWidth: '78%',
+          opacity: paru,
+          transform: `translateY(${monte}px)`,
         }}
       >
         {courante.texte}
