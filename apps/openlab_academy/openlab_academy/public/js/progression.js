@@ -28,6 +28,10 @@
   var REFUS = 'SeanceInachevee'
   var AVIS = 'avis'
   var NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
+  // Le verrou natif ne refuse pas : il rend 200 avec `locked`, le titre de la lecon demandee et
+  // l'adresse de repli. Seule cette demande-la est relue ; cloner chaque reponse reussie du LMS
+  // couterait cher pour rien.
+  var OUVERTURE = 'lms.lms.utils.get_lesson'
   var ETOILES = 5
   // Le LMS lance plusieurs demandes pour une même page : sans ce garde-fou, deux refus ouvriraient
   // deux popups l'un sur l'autre, et la seconde note écraserait la première.
@@ -53,6 +57,15 @@
     '.ol-avis-valider{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:9px 22px;',
     'font-size:14px;cursor:pointer;margin-bottom:12px;width:100%}',
     '.ol-avis-valider:hover{background:#0f172a}',
+    '.ol-mot{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147482500;',
+    'background:#1e293b;color:#fff;border-radius:10px;padding:14px 18px;max-width:560px;',
+    'box-shadow:0 10px 30px rgba(15,23,42,.35);font-family:inherit;font-size:14px;line-height:1.4}',
+    '.ol-mot-texte{margin:0 0 10px}',
+    '.ol-mot-actions{display:flex;gap:14px;align-items:center}',
+    '.ol-mot-noter{background:#fff;color:#1e293b;border:0;border-radius:8px;padding:7px 16px;',
+    'font-size:13px;font-family:inherit;cursor:pointer}',
+    '.ol-mot-fermer{background:none;border:0;color:#cbd5e1;font-size:13px;font-family:inherit;',
+    'cursor:pointer;text-decoration:underline}',
     '.ol-suite{position:fixed;right:24px;bottom:24px;z-index:2147482000}',
     '.ol-suite-bouton{background:#1e293b;color:#fff;border:0;border-radius:10px;padding:12px 20px;',
     'font-size:14px;font-family:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.25);',
@@ -67,6 +80,57 @@
     balise.id = 'ol-avis-style'
     balise.textContent = STYLE // constante littérale : aucune valeur du serveur n'entre ici
     ;(d.head || d.documentElement).appendChild(balise)
+  }
+
+  /** Un mot a l'apprenant, en haut de la page. Un seul a la fois, et jamais de balisage.
+   *
+   * Le refus du verrou n'est pas une erreur : le serveur rend 200 avec `locked`, et l'interface du
+   * LMS suit l'adresse de repli sans rien dire. L'apprenant tape une adresse, atterrit ailleurs, et
+   * ne sait ni qu'il a ete refuse ni pourquoi. Le mot ne remplace pas le renvoi, il le nomme.
+   *
+   * Il vit hors de la barre du bouton : `poser()` efface `[data-ol-barre]` chaque seconde, et le
+   * mot partirait avec elle.
+   */
+  function dire(texte, action) {
+    if (!d) return null
+    feuille()
+    var ancien = d.querySelector('[data-ol-mot]')
+    if (ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien)
+    var boite = d.createElement('div')
+    boite.className = 'ol-mot'
+    boite.setAttribute('data-ol-mot', '1')
+    boite.setAttribute('role', 'status')
+    var ligne = d.createElement('p')
+    ligne.className = 'ol-mot-texte'
+    // textContent, jamais innerHTML : le titre de la lecon vient du serveur.
+    ligne.textContent = texte
+    boite.appendChild(ligne)
+    var actions = d.createElement('div')
+    actions.className = 'ol-mot-actions'
+    if (action) {
+      var faire = d.createElement('button')
+      faire.type = 'button'
+      faire.className = 'ol-mot-noter'
+      faire.setAttribute('data-ol-mot-noter', '1')
+      faire.textContent = action.libelle
+      faire.addEventListener('click', function () {
+        if (boite.parentNode) boite.parentNode.removeChild(boite)
+        action.faire()
+      })
+      actions.appendChild(faire)
+    }
+    var fermer = d.createElement('button')
+    fermer.type = 'button'
+    fermer.className = 'ol-mot-fermer'
+    fermer.setAttribute('data-ol-mot-fermer', '1')
+    fermer.textContent = 'Fermer'
+    fermer.addEventListener('click', function () {
+      if (boite.parentNode) boite.parentNode.removeChild(boite)
+    })
+    actions.appendChild(fermer)
+    boite.appendChild(actions)
+    ;(d.body || d.documentElement).appendChild(boite)
+    return boite
   }
 
   /** Vrai si le refus ne tient qu'à l'avis : le travail de la séance, lui, ne se rachète pas. */
@@ -241,6 +305,58 @@
       })
   }
 
+  /** Nomme le refus du verrou, et rend la reponse intacte pour que le LMS fasse son renvoi.
+   *
+   * `not_found` voyage avec `locked` exactement pour qu'on ne mente pas ici : envoyer travailler
+   * les lecons precedentes pour ouvrir une lecon qui n'existe pas serait un mensonge, et le LMS
+   * distingue les deux cas precisement pour qu'on puisse le dire.
+   */
+  function dire_le_verrou(adresse, reponse) {
+    if (adresse.indexOf(OUVERTURE) === -1) return reponse
+    return reponse
+      .clone()
+      .json()
+      .then(function (corps) {
+        var etat = corps && corps.message
+        if (!etat || etat.locked !== 1) return reponse
+        if (etat.not_found === 1) {
+          dire('Cette leçon n’existe pas. Vous êtes ramené à votre leçon en cours.')
+          return reponse
+        }
+        var nom = typeof etat.title === 'string' ? etat.title : ''
+        dire(
+          (nom ? '« ' + nom + ' » est encore verrouillée' : 'Cette leçon est encore verrouillée') +
+            ' : terminez la leçon précédente pour l’ouvrir. Vous êtes ramené à votre leçon en cours.',
+        )
+        return reponse
+      })
+      .catch(function () {
+        return reponse
+      })
+  }
+
+  /** Le mot qui remplace la page vide apres « Plus tard », et rouvre les etoiles. */
+  function reprendre(lecon, titre, propositions, soi, args) {
+    dire(
+      'Pour ouvrir cette leçon, il reste à noter ' +
+        (titre ? '« ' + titre + ' »' : 'la leçon précédente') +
+        '. Tant qu’elle n’est pas notée, cette page reste vide.',
+      {
+        libelle: 'Noter maintenant',
+        faire: function () {
+          demander(titre, propositions).then(function (avis) {
+            if (!avis || !avis.etoiles) return reprendre(lecon, titre, propositions, soi, args)
+            return noter(lecon, avis).then(function (depose) {
+              // Depose : la lecon s'ouvre maintenant. On relit l'adresse courante, que le LMS
+              // n'a jamais quittee, plutot que de deviner ou renvoyer.
+              if (depose && w.location) w.location.reload ? w.location.reload() : null
+            })
+          })
+        },
+      },
+    )
+  }
+
   // Posé plus bas, quand le bouton existe : l'enveloppe le prévient qu'un envoi vient de passer.
   var apres_envoi = null
 
@@ -253,7 +369,8 @@
       // Après un envoi, la progression a pu bouger : le bouton redemande son état.
       if (envoi && apres_envoi) apres_envoi()
       var type = (reponse.headers && reponse.headers.get('content-type')) || ''
-      if (reponse.ok || type.indexOf('application/json') === -1) return reponse
+      if (type.indexOf('application/json') === -1) return reponse
+      if (reponse.ok) return dire_le_verrou(String(args[0] || ''), reponse)
       return reponse
         .clone()
         .json()
@@ -265,7 +382,13 @@
           var propositions = Array.isArray(corps.points) ? corps.points : []
           var titre = typeof corps.titre === 'string' ? corps.titre : ''
           return demander(titre, propositions).then(function (avis) {
-            if (!avis || !avis.etoiles) return reponse // « Plus tard » : le refus reste le refus
+            if (!avis || !avis.etoiles) {
+              // « Plus tard » laissait l'apprenant sur la lecon refusee, dont le LMS n'a jamais
+              // recu le contenu : une page entierement vide, sans la moindre issue. Le refus reste
+              // un refus, mais il se voit, et la note se reprend d'un clic.
+              reprendre(corps.lecon, titre, propositions, soi, args)
+              return reponse
+            }
             return noter(corps.lecon, avis).then(function (depose) {
               if (!depose) return reponse
               // Rejeu : c'est la réponse de la seconde demande que reçoit le LMS, qui enchaîne.

@@ -406,3 +406,165 @@ describe('le bouton vers la séance suivante', () => {
     expect(bouton()).toBeNull()
   })
 })
+
+// --- Le refus du verrou, dit à l'apprenant -----------------------------------------------------
+//
+// Demander une leçon verrouillée ne renvoie aucune erreur : le serveur rend 200 avec `locked: 1` et
+// l'adresse où retourner, et l'interface du LMS suit cette adresse sans un mot. L'apprenant tape
+// « 1-2 », se retrouve sur « 1-1 », et rien ne lui dit qu'il a été refusé ni pourquoi — il croit
+// avoir mal cliqué, ou la plateforme cassée.
+//
+// Et quand le refus est l'avis, « Plus tard » le laisse sur la leçon refusée, dont le LMS n'a jamais
+// reçu le contenu : une page entièrement vide, sans la moindre issue.
+
+const VERROUILLEE = {
+  message: { locked: 1, title: '02 · Les modèles de langage', course_title: 'Agents IA I', redirect_to: '1-1' },
+}
+const INEXISTANTE = {
+  message: { locked: 1, not_found: 1, title: 'Lesson not found', course_title: 'Agents IA I', redirect_to: '1-1' },
+}
+
+function mot(): HTMLElement | null {
+  return globalThis.document.querySelector('[data-ol-mot]')
+}
+
+function texte_du_mot(): string {
+  return mot()?.textContent ?? ''
+}
+
+describe('le refus du verrou, dit à l’apprenant', () => {
+  beforeEach(() => {
+    globalThis.document.body.innerHTML = ''
+    etatRendu = { travail_acheve: true, manques: [], suivante: '', titre_suivante: '' }
+  })
+
+  it('dit que la leçon est verrouillée, et la nomme', async () => {
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    expect(mot()).not.toBeNull()
+    expect(texte_du_mot()).toContain('02 · Les modèles de langage')
+    expect(texte_du_mot()).toContain('verrouillée')
+  })
+
+  it('ne prétend pas qu’une leçon inexistante s’ouvrira en travaillant', async () => {
+    // Le LMS renvoie `not_found` avec `locked` précisément pour qu'on ne mente pas ici : dire
+    // « terminez les leçons précédentes » d'une leçon qui n'existe pas enverrait l'apprenant
+    // travailler pour rien.
+    const w = fenetre(json(INEXISTANTE, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    expect(mot()).not.toBeNull()
+    expect(texte_du_mot()).toContain('n’existe pas')
+    expect(texte_du_mot()).not.toContain('verrouillée')
+    expect(texte_du_mot()).not.toContain('Lesson not found')
+  })
+
+  it('rend la réponse intacte, pour que le LMS fasse son renvoi', async () => {
+    // On dit le refus, on ne le remplace pas : le renvoi vers la leçon en cours reste au LMS.
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    const reponse = await ouvrir(w)
+    expect(reponse.status).toBe(200)
+    expect(await reponse.json()).toEqual(VERROUILLEE)
+  })
+
+  it('n’affiche qu’un seul mot quand le LMS redemande la même leçon', async () => {
+    // Le LMS lance plusieurs demandes par page : deux mots empilés se recouvriraient.
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    await ouvrir(w)
+    await ouvrir(w)
+    await souffler()
+    expect(globalThis.document.querySelectorAll('[data-ol-mot]').length).toBe(1)
+  })
+
+  it('survit au battement qui redessine le bouton', async () => {
+    // `poser()` efface la barre du bouton chaque seconde : le mot ne doit pas partir avec elle.
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '03 · Le prompting' }
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    await souffler()
+    expect(mot()).not.toBeNull()
+  })
+
+  it('se referme quand l’apprenant le renvoie', async () => {
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    globalThis.document.querySelector<HTMLElement>('[data-ol-mot-fermer]')?.click()
+    expect(mot()).toBeNull()
+  })
+
+  it('garde le titre en texte, jamais en balisage', async () => {
+    const piege = { message: { ...VERROUILLEE.message, title: '<img src=x onerror=alert(1)>' } }
+    const w = fenetre(json(piege, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    expect(mot()?.querySelector('img')).toBeNull()
+    expect(texte_du_mot()).toContain('<img src=x onerror=alert(1)>')
+  })
+
+  it('ne dit rien d’une leçon qui s’ouvre normalement', async () => {
+    const w = fenetre(json({ message: { name: 'lecon-01-02', content: '{}' } }, 200))
+    charger(w)
+    await ouvrir(w)
+    await souffler()
+    expect(mot()).toBeNull()
+  })
+
+  it('n’inspecte pas les réponses des autres appels', async () => {
+    // Cloner et lire chaque réponse réussie du LMS coûterait cher pour rien.
+    const w = fenetre(json(VERROUILLEE, 200))
+    charger(w)
+    await w.fetch('/api/method/lms.lms.utils.get_course_outline', { method: 'POST' })
+    await souffler()
+    expect(mot()).toBeNull()
+  })
+
+  it('rend la réponse telle quelle quand le corps n’est pas lisible', async () => {
+    const w = fenetre(new Response('pas du json', { status: 200, headers: { 'content-type': 'application/json' } }))
+    charger(w)
+    const reponse = await ouvrir(w)
+    await souffler()
+    expect(reponse.status).toBe(200)
+    expect(mot()).toBeNull()
+  })
+
+  it('après « Plus tard », laisse de quoi noter au lieu d’une page vide', async () => {
+    // Le LMS n'a jamais reçu le contenu de la leçon refusée : sans ce mot, l'apprenant reste
+    // devant une page blanche, sur une adresse qui ne s'ouvrira jamais.
+    const w = fenetre(json(REFUS))
+    charger(w)
+    void ouvrir(w)
+    await souffler()
+    globalThis.document.querySelector<HTMLElement>('.ol-avis [data-fermer]')?.click()
+    await souffler()
+    expect(mot()).not.toBeNull()
+    expect(texte_du_mot()).toContain('01 · Histoire')
+    expect(globalThis.document.querySelector('[data-ol-mot-noter]')).not.toBeNull()
+  })
+
+  it('rouvre les étoiles de la même leçon depuis ce mot', async () => {
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    charger(w)
+    void ouvrir(w)
+    await souffler()
+    globalThis.document.querySelector<HTMLElement>('.ol-avis [data-fermer]')?.click()
+    await souffler()
+    globalThis.document.querySelector<HTMLElement>('[data-ol-mot-noter]')?.click()
+    await souffler()
+    expect(popup()).not.toBeNull()
+    etoile(5)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    expect(JSON.parse(depot(w)?.body ?? 'null').lecon).toBe(PRECEDENTE)
+  })
+})
