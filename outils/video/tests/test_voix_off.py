@@ -59,17 +59,39 @@ def titres_du_parcours() -> set[str]:
 
 
 class TestLaDureeTenue(unittest.TestCase):
-    def test_chaque_script_tient_sous_deux_minutes(self):
-        """Mesurée au débit, et non estimée : un dépassement se découvre sinon après la prise."""
+    def test_chaque_film_tient_sous_deux_minutes(self):
+        """« Moins de deux minutes » porte sur le film, pas sur la voix.
+
+        L'habillage n'est pas gratuit : générique, carton et plaque de fin s'ajoutent de part et
+        d'autre de la voix. Mesurer la seule voix laissait passer un script qui sort au montage
+        au-delà de la limite — et on ne s'en aperçoit qu'une fois la prise enregistrée, donc trop
+        tard pour couper une phrase.
+        """
         for cle, _, _, blocs in voix_off.VOIX_OFF:
             with self.subTest(cle):
-                self.assertLess(voix_off.duree_dite(blocs), LIMITE)
+                self.assertLess(voix_off.duree_film(blocs), LIMITE)
+
+    def test_le_cout_de_l_habillage_est_lu_dans_la_composition(self):
+        """Lu dans `Seance.tsx`, et non recopié : deux copies d'une même durée finissent par diverger.
+
+        Le piège est muet : une constante renommée dans la composition ferait lire zéro ici, et tous
+        les scripts paraîtraient tenir. On exige donc d'en trouver trois, et une somme plausible.
+        """
+        self.assertEqual(voix_off.habillage_s(), 7.0)
+
+    def test_une_composition_sans_ses_constantes_est_refusee_bruyamment(self):
+        with tempfile.TemporaryDirectory() as dossier:
+            muette = pathlib.Path(dossier) / "Seance.tsx"
+            muette.write_text("export const AUTRE_CHOSE = 3;", encoding="utf-8")
+            with self.assertRaises(voix_off.HabillageIntrouvable):
+                voix_off.habillage_s(muette)
 
     def test_aucun_script_n_est_trop_court_pour_dire_quelque_chose(self):
         """Sous quarante secondes, la vidéo annonce sans rien enseigner : ce n'est pas le lot."""
         for cle, _, _, blocs in voix_off.VOIX_OFF:
             with self.subTest(cle):
                 self.assertGreater(voix_off.duree_dite(blocs), 40.0)
+
 
 
 class TestChaqueLigneADeQuoiEtreMontree(unittest.TestCase):

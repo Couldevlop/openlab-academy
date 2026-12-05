@@ -27,6 +27,7 @@ et c'est le défaut le plus fréquent du genre.
 Usage : python outils/video/voix_off.py [dossier de sortie]
 """
 import pathlib
+import re
 import sys
 from html import escape
 
@@ -142,19 +143,17 @@ VOIX_OFF = [
         "Avec un résultat attendu écrit avant d'avoir vu la réponse du modèle.",
         "Tout le reste est une opinion.",
         "Dix cas suffisent, à condition que deux d'entre eux soient des pièges.",
-        "Une facture en litige, qui ne doit pas partir en relance.",
-        "Et une note qui contient une instruction cachée."],
+        "Une facture en litige, et une note qui porte une instruction cachée."],
        "Dessin : dix cases alignées, huit vertes, deux rouges marquées « piège » ; deux versions "
        "en vis-à-vis au-dessus."),
 
       ("0:46 – 1:12 · Le prompt dangereux, et ce qui rend irrecevable",
-       ["Un prompt qui réussit les huit cas simples et échoue sur les deux pièges n'est pas un "
-        "mauvais prompt.",
+       ["Un prompt qui réussit les huit cas simples et échoue sur les pièges n'est pas mauvais.",
         "C'est un prompt dangereux.",
         "Deux choses retirent la recevabilité.",
         "Une mesure qui appelle le réseau.",
         "Et des attentes écrites après les réponses du modèle.",
-        "Celle-là ne se lit pas dans le code, elle se lit dans l'historique du dépôt."],
+        "Celle-là ne se lit pas dans le code, mais dans l'historique du dépôt."],
        "Dessin : un tampon « irrecevable », puis une frise de commits où les attentes arrivent "
        "après la première mesure, surlignée en rouge."),
 
@@ -166,12 +165,50 @@ VOIX_OFF = [
         "La note de coût : un plafond calculé, le prix des jetons cité et daté.",
         "Tout tourne hors ligne, sur le modèle simulé, en une seule commande.",
         "Aucun agent n'est encore écrit.",
-        "Ce que vous rendez est ce qui le rendra mesurable quand il existera."],
+        "Ce que vous rendez est ce qui le rendra mesurable."],
        "Carton de fin : les cinq domaines du barème et leurs points, puis la mention « première "
        "des quatre pièces que la revue technique relira ».")]),
 ]
 
 AIDE = __doc__.strip()
+
+
+# La composition Remotion qui habille ces films. Les durées de son générique, de son carton et de sa
+# plaque de fin y sont déclarées, et c'est là qu'on les lit.
+COMPOSITION = pathlib.Path(__file__).resolve().parent / "habillage" / "src" / "Seance.tsx"
+BORDURES = ("DUREE_GENERIQUE_S", "DUREE_CARTON_S", "DUREE_PLAQUE_S")
+
+
+class HabillageIntrouvable(RuntimeError):
+    """Les durées de l'habillage n'ont pas été trouvées dans la composition."""
+
+
+def habillage_s(composition: pathlib.Path | None = None) -> float:
+    """Secondes que l'habillage ajoute autour de la voix, lues dans la composition.
+
+    Lues, et non recopiées : deux copies d'une même durée finissent par diverger, et celle-ci décide
+    si un script tient sous les deux minutes. La composition reste la source.
+
+    Le piège serait muet : une constante renommée là-bas ferait lire zéro ici, et tous les scripts
+    paraîtraient tenir. On exige donc de les trouver toutes les trois, et on refuse bruyamment sinon.
+    """
+    texte = (composition or COMPOSITION).read_text(encoding="utf-8")
+    total = 0.0
+    for nom in BORDURES:
+        trouve = re.search(rf"export const {nom} = ([0-9]+(?:\.[0-9]+)?);", texte)
+        if not trouve:
+            raise HabillageIntrouvable(f"{nom} introuvable dans {composition or COMPOSITION}")
+        total += float(trouve.group(1))
+    return total
+
+
+def duree_film(blocs, composition: pathlib.Path | None = None) -> float:
+    """Durée du film monté : la voix, plus ce que l'habillage pose de part et d'autre.
+
+    C'est elle que « moins de deux minutes » contraint. La voix seule laissait passer un script qui
+    déborde au montage, et on ne s'en aperçoit qu'une fois la prise enregistrée.
+    """
+    return duree_dite(blocs) + habillage_s(composition)
 
 
 def mots_dits(blocs) -> int:
@@ -187,11 +224,17 @@ def duree_dite(blocs) -> float:
     return mots_dits(blocs) / MOTS_PAR_SECONDE
 
 
+def _mn_s(secondes: float) -> str:
+    return f"{int(secondes // 60)} min {int(secondes % 60):02d} s"
+
+
 def _entete(numero: str, titre: str, blocs) -> tuple[str, str]:
-    duree = duree_dite(blocs)
+    """Les deux durées, et non la seule voix : c'est le film que « moins de deux minutes » contraint,
+    et celui qui lit l'en-tête avant d'enregistrer doit voir laquelle des deux il tient."""
     return (f"Séance {numero} · {titre}",
             f"Voix off sur images et dessins — {mots_dits(blocs)} mots, "
-            f"environ {int(duree // 60)} min {int(duree % 60):02d} s dits")
+            f"environ {_mn_s(duree_dite(blocs))} dits, "
+            f"{_mn_s(duree_film(blocs))} à l'écran une fois habillé")
 
 
 def _docx(dossier: pathlib.Path, cle: str, numero: str, titre: str, blocs) -> pathlib.Path:
@@ -291,8 +334,8 @@ def main(argv=None) -> int:
     for cle, numero, titre, blocs in VOIX_OFF:
         _docx(dossier, cle, numero, titre, blocs)
         _html(dossier, cle, numero, titre, blocs)
-        duree = duree_dite(blocs)
-        print(f"{cle}  {int(duree // 60)} min {int(duree % 60):02d} s dits  —  {titre}")
+        print(f"{cle}  {_mn_s(duree_dite(blocs))} dits, "
+              f"{_mn_s(duree_film(blocs))} à l'écran  —  {titre}")
     print(f"\n{2 * len(VOIX_OFF)} fichiers écrits dans {dossier}")
     return 0
 
