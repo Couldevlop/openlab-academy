@@ -15,6 +15,10 @@ from lms.lms.permissions import can_access_lesson
 
 from openlab_academy.application.acces_exercices import EnregistrerOuverture, VerifierAccesExercices
 from openlab_academy.application.acces_parcours import cours_bloques, parcours_bloque, redirection_paiement
+from openlab_academy.application.achevement import AutoriserAchevement, seance_a_noter
+from openlab_academy.domain.progression import AVIS, POINTS, SeanceVerrouillee
+from openlab_academy.infrastructure import reglages_source_frappe
+from openlab_academy.infrastructure.progression_frappe import DepotProgressionFrappe
 from openlab_academy.application.visibilite import Refus, Visibilite, redirection
 from openlab_academy.domain.verrou import ExercicesVerrouilles
 from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
@@ -324,6 +328,7 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
     """Surcharge de lms.lms.utils.get_lesson : refus d'un parcours bloqué avant toute lecture, puis même réponse
     et première ouverture enregistrée."""
     _refuser(course)
+    _exiger_avis_de_la_precedente(course, contenus.lecon_numerotee(course, chapter, lesson))
     details = lms_utils.get_lesson(course, chapter, lesson)
     utilisateur = frappe.session.user
     if utilisateur != "Guest" and isinstance(details, dict) and details.get("name"):
@@ -333,6 +338,46 @@ def get_lesson(course: str, chapter: int, lesson: int) -> dict:
         if bloc:  # vidéo en tête du contenu servi, sans écrire en base
             details["content"] = editorjs.avec_video_en_tete(details.get("content"), bloc)
     return details
+
+
+def _exiger_avis_de_la_precedente(cours: str, lecon: str | None) -> None:
+    """Ouvrir une séance demande l'avis de celle qui la précède, quand celle-ci est achevée.
+
+    C'est **ici** que « obliger à laisser un avis » se tient, et nulle part ailleurs. Terminer une
+    séance ne le demande pas : l'apprenant la finit et l'envoie comme n'importe quelle autre. La
+    question se pose au passage à la suivante, qui est aussi le seul moment où elle a du sens — on
+    note une leçon qu'on vient de faire, pas une qu'on n'a pas encore ouverte.
+
+    Le navigateur reçoit `manques`, `lecon` et `titre`, et en fait le choix des cinq étoiles ; la
+    demande refusée est rejouée dès la note déposée. Sans ce script, le refus reste un refus : la
+    règle est tenue par le serveur, pas par l'écran.
+
+    L'ordre, les séances achevées et les exemptions (auteur, modérateur, non-inscrit) viennent du
+    LMS, qui en est la seule source.
+    """
+    from lms.lms.permissions import enforces_lesson_completion
+    from lms.lms.utils import get_completed_lessons, get_ordered_lesson_rows
+
+    if not isinstance(cours, str) or not isinstance(lecon, str) or not lecon:
+        return
+    if not enforces_lesson_completion(cours):
+        return
+    lignes = get_ordered_lesson_rows(cours)
+    precedente = seance_a_noter([l.name for l in lignes], get_completed_lessons(cours, lignes), lecon)
+    if not precedente:
+        return
+    apprenant = frappe.session.user
+    autorisation = AutoriserAchevement(DepotProgressionFrappe(), reglages_source_frappe.charger().score_min)
+    if not autorisation.avis_manquant(apprenant, precedente):
+        return
+    # Même mécanique que `redirection` : la charge est posée sur la réponse avant de lever.
+    frappe.local.response["manques"] = [AVIS]
+    frappe.local.response["lecon"] = precedente
+    frappe.local.response["titre"] = frappe.db.get_value("Course Lesson", precedente, "title") or ""
+    # Les propositions voyagent avec le refus : le script les affiche sans les connaître, et il n'y
+    # a qu'un endroit où les écrire, les relire ou les traduire.
+    frappe.local.response["points"] = [{"code": code, "libelle": _(libelle)} for code, libelle in POINTS]
+    raise SeanceInachevee(_("Donnez votre avis sur la leçon précédente pour continuer."), (AVIS,))
 
 
 @frappe.whitelist(allow_guest=True)
@@ -365,17 +410,61 @@ def check_answer(quiz: str, question: str, question_type: str, answers: str):
     return lms_quiz.check_answer(quiz, question, question_type, answers)
 
 
+class SeanceInachevee(frappe.ValidationError):
+    """Séance inachevée : le navigateur reçoit exc_type « SeanceInachevee » et `manques`, la liste
+    de ce qui reste à faire, pour allumer le bouton et le popup au bon moment."""
+
+    def __init__(self, message: str, restant: tuple):
+        self.manques = list(restant)
+        super().__init__(message)
+
+
+def _exiger_achevement(cours: str | None, lecon: str | None) -> None:
+    """Refuse d'écrire la progression d'une séance dont le travail n'est pas fait.
+
+    Le LMS verrouille déjà la leçon suivante tant que la précédente n'est pas « Complete », et il le
+    fait bien : côté serveur, en exemptant auteurs et modérateurs, en ignorant les non-inscrits, et
+    en couvrant l'adresse tapée à la main. Ce qu'il ne fait pas, c'est exiger quoi que ce soit avant
+    d'écrire « Complete » : un clic suffit.
+
+    On ne pose donc pas un second verrou à côté du sien. Deux verrous, ce sont deux vérités à tenir
+    d'accord, et un jour elles divergent. On resserre ce que « Complete » veut dire, et le verrou
+    natif devient exigeant sans qu'une ligne de son code change.
+
+    L'exemption est la sienne, `enforces_lesson_completion` : s'en écarter rendrait l'un sévère là
+    où l'autre est clément, et l'apprenant ne saurait plus lequel lui parle.
+    """
+    from lms.lms.permissions import enforces_lesson_completion
+
+    if not isinstance(cours, str) or not isinstance(lecon, str) or not lecon:
+        return
+    if not enforces_lesson_completion(cours):
+        return
+    autorisation = AutoriserAchevement(DepotProgressionFrappe(),
+                                       reglages_source_frappe.charger().score_min)
+    apprenant = frappe.session.user
+    try:
+        autorisation.executer(apprenant, lecon)
+    except SeanceVerrouillee as refus:
+        restant = autorisation.travail_manquant(apprenant, lecon)
+        frappe.local.response["manques"] = list(restant)
+        raise SeanceInachevee(str(refus), restant) from None
+
+
 @frappe.whitelist()
 def mark_lesson_progress(course: str, chapter_number: int, lesson_number: int):
-    """Surcharge : pas de progression enregistrée sur un parcours bloqué."""
+    """Surcharge : pas de progression sur un parcours bloqué, ni sur une séance inachevée."""
     _refuser(course)
+    _exiger_achevement(course, contenus.lecon_numerotee(course, chapter_number, lesson_number))
     return lms_api.mark_lesson_progress(course, chapter_number, lesson_number)
 
 
 @frappe.whitelist()
 def save_progress(lesson: str, course: str | None = None, scorm_details: dict = None):
     """Surcharge : idem pour l'enregistrement direct (SCORM) ; le parcours retenu est celui de la leçon."""
-    _refuser(contenus.cours_de_la_lecon(lesson))
+    cours = contenus.cours_de_la_lecon(lesson)
+    _refuser(cours)
+    _exiger_achevement(cours, lesson)
     return course_lesson.save_progress(lesson, course, scorm_details)
 
 

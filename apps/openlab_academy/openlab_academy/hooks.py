@@ -32,6 +32,7 @@ website_route_rules = [{"from_route": "/espace/<path:app_path>", "to_route": "es
                        # page d'une filière : un seul segment, la clé ne sort pas du préfixe
                        {"from_route": "/filiere/<filiere>", "to_route": "filiere-publique"}]
 
+
 # parcours en retard de paiement : présentation, leçons, quiz et réponses refusés par l'API (ParcoursBloque), documents
 # et listes retirés par les permissions, progression et certificat refusés. Nos hooks has_permission ne font que
 # refuser (None sinon) : Frappe retient le premier avis non nul, un True court-circuiterait les refus du LMS.

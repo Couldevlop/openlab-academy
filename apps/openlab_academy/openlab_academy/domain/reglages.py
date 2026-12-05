@@ -136,6 +136,14 @@ class Reglages:
     places_par_cohorte: int = 30  # sans places, le LMS n'offre pas l'inscription autonome
     ouverture_lancement: datetime.date | None = None  # ouverture du parcours de lancement (vide = date du jour)
     source_pyodide: str = SOURCE_PYODIDE_DEFAUT  # d'où l'atelier charge son interpréteur Python
+    # Catalogue unique : la liste du LMS renvoie au catalogue de l'académie, qui range les sous-parcours
+    # sous une carte de filière au lieu de les lister à plat. Décocher laisse la liste d'origine du LMS.
+    catalogue_unique: bool = True
+
+    # Progression verrouillee : une leçon ne se declare terminee que si tout ce qu'elle porte est fait
+    # (quiz au score exige, livrable depose, avis donne), et le LMS garde alors la suivante fermee.
+    # Decocher rend au LMS son comportement d'origine : un clic suffit a passer.
+    progression_verrouillee: bool = True
 
     def __post_init__(self):
         for champ in ("projets_par_portfolio", "heures_par_module", "questions_par_quiz", "tentatives_max",

@@ -12,6 +12,7 @@ from openlab_academy.application.visibilite import CATALOGUE, redirection
 from openlab_academy.domain.langues import resoudre
 from openlab_academy.entrypoints import lms
 from openlab_academy.infrastructure.habillage import injecter
+from openlab_academy.infrastructure.reglages_frappe import cible_du_catalogue
 
 # pages d'un parcours dans l'interface LMS : /lms/courses/<cours>[/learn/…|/chapter/…|/certification|…]
 PAGE_DE_PARCOURS = re.compile(r"^/lms/courses/([^/]+)(?:/|$)")
@@ -56,7 +57,10 @@ def after_request(response, request) -> None:
         response.headers["Location"] = PAGE_DE_CONNEXION
     if response.direct_passthrough or response.mimetype != "text/html" or not _est_page_lms(request.path):
         return
-    response.set_data(injecter(response.get_data(as_text=True)))
+    # Le catalogue unique est aussi affaire de navigateur : le menu du LMS change d'adresse sans
+    # requête, et la redirection du serveur ne le voit pas. La destination vient du réglage, et le
+    # script n'est posé que si elle existe.
+    response.set_data(injecter(response.get_data(as_text=True), catalogue=cible_du_catalogue()))
 
 
 def _page_demandee(request, motif: re.Pattern, exclus: set[str]) -> str | None:

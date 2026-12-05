@@ -6,9 +6,16 @@ from werkzeug.wrappers import Request, Response
 
 from openlab_academy import hooks
 from openlab_academy.entrypoints import http
-from openlab_academy.infrastructure.habillage import FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT, injecter
+from openlab_academy.infrastructure.reglages_frappe import cible_du_catalogue
+from openlab_academy.infrastructure.habillage import (AVIS, FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT,
+                                                      SCRIPT_PROGRESSION, injecter)
 
 PAGE = "<html><head><title>x</title></head><body></body></html>"
+# Les blocs posés sans condition, dans leur ordre, et collés à la fin du <head> : c'est la propriété
+# que l'injection tient, et c'est ici qu'on l'écrit une fois. Un bloc de plus se déclare ici, et les
+# assertions qui s'y réfèrent suivent — elles figeaient l'adjacence de deux blocs, et le script du
+# catalogue puis celui de la progression les ont rendues fausses sans que personne ne les relise.
+SANS_CONDITION = LIEN + SCRIPT + AVIS
 CSS = pathlib.Path(__file__).parents[1] / "public" / "css" / "openlab.css"
 
 
@@ -19,7 +26,7 @@ def requete(chemin: str) -> Request:
 class TestInjection(unittest.TestCase):
     def test_lien_insere_avant_fin_de_head(self):
         html = injecter(PAGE)
-        self.assertIn(f"{LIEN}{SCRIPT}</head>", html)
+        self.assertIn(f"{SANS_CONDITION}</head>", html)
         self.assertEqual(html.count(FEUILLE), 1)
 
     def test_idempotent(self):
@@ -29,7 +36,12 @@ class TestInjection(unittest.TestCase):
         html = injecter(injecter(PAGE))
         self.assertEqual(SCRIPT, f'<script src="{SCRIPT_PAIEMENT}" defer></script>')
         self.assertEqual(html.count(SCRIPT_PAIEMENT), 1)
-        self.assertIn(f"{SCRIPT}</head>", html)
+        self.assertIn(f"{SANS_CONDITION}</head>", html)
+
+    def test_script_de_progression_injecte_une_seule_fois(self):
+        """Sans lui, le refus d'ouvrir la séance suivante reste un refus : rien n'offre de noter."""
+        html = injecter(injecter("<head></head>"))
+        self.assertEqual(html.count(SCRIPT_PROGRESSION), 1)
 
     def test_script_ajoute_si_la_feuille_est_deja_la(self):
         html = injecter(PAGE.replace("</head>", f"{LIEN}</head>"))
@@ -85,7 +97,9 @@ class TestHookAfterRequest(unittest.TestCase):
         corps = r.get_data(as_text=True)
         self.assertNotIn("<script>", corps)
         self.assertNotIn("<img", corps)
-        self.assertEqual(corps, injecter(PAGE))
+        # Le même catalogue que celui que le crochet lit : comparer à une injection sans catalogue
+        # faisait dépendre ce test d'un réglage du site, et il tombait dès que la case était cochée.
+        self.assertEqual(corps, injecter(PAGE, catalogue=cible_du_catalogue()))
 
 
 class TestCacheNavigateurVideAuChangementDUtilisateur(unittest.TestCase):

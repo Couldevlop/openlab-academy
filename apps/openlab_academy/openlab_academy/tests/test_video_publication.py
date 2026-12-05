@@ -10,20 +10,33 @@ lui donne.
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from openlab_academy.domain.parcours import ParcoursInvalide, valider_video
 from openlab_academy.infrastructure import depot_frappe, videos_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
-from openlab_academy.infrastructure.yaml_source import depuis_dict
+from openlab_academy.infrastructure.yaml_source import FormatInvalide, depuis_dict
 from openlab_academy.tests.fabriques import parcours_brut
 
 INTRO = "06-ia-agentique/s01-intro.mp4"
 DEMO = "01-developpeur-python/s03-demo-2.mp4"
+PARCOURS = "06-ia-agentique/intro.mp4"  # l'introduction du parcours, distincte de celle de la séance 01
 
 
 class TestLaFormeDUneVideo(unittest.TestCase):
     """La règle de nommage de `docs/produire-une-video.md` décide de toute la chaîne de montage : c'est
     elle qui permet au contrôle de retrouver le fichier."""
+
+    def test_l_introduction_d_un_parcours_a_son_nom_a_elle(self):
+        """Sans « s » et sans numéro de séance : c'est le parcours qu'elle ouvre, pas une séance.
+
+        Les deux vidéos ne disent pas la même chose et ne durent pas la même chose. L'introduction
+        du parcours dit à qui il s'adresse et où il mène ; l'intro de la séance 01 entre dans la
+        matière. Les confondre, c'est promettre l'une et servir l'autre.
+        """
+        for chemin in (PARCOURS, "00-fondamentaux-data-science/intro.mp4"):
+            with self.subTest(chemin):
+                self.assertEqual(valider_video(chemin), chemin)
 
     def test_un_chemin_d_atelier_a_la_regle_passe(self):
         for chemin in (INTRO, DEMO, "00-fondamentaux-data-science/s18-demo-10.mp4"):
@@ -41,7 +54,7 @@ class TestLaFormeDUneVideo(unittest.TestCase):
     def test_une_remontee_de_dossier_est_refusee(self):
         """OWASP A01 : la valeur vient d'un fichier de parcours, elle ne doit désigner que l'atelier."""
         for chemin in ("../../etc/passwd", "06-ia/../../secret.mp4", "/etc/passwd",
-                       "06-ia-agentique/s01-intro.mp4/../../x.mp4"):
+                       "06-ia-agentique/s01-intro.mp4/../../x.mp4", "06-ia-agentique/../intro.mp4"):
             with self.subTest(chemin), self.assertRaises(ParcoursInvalide):
                 valider_video(chemin)
 
@@ -125,6 +138,67 @@ class TestLAdresseServie(unittest.TestCase):
             videos_frappe.adresse(INTRO, racine=self.racine)
 
 
+class TestUnSiteOuAucunMediaNEstDepose(unittest.TestCase):
+    """Le dossier des vidéos n'existe pas encore : ce n'est pas une faute de frappe, c'est un site neuf.
+
+    Le refus ci-dessus protège d'une vraie faute : un chemin mal écrit publiait un lecteur vide, et
+    personne ne le voyait avant l'apprenant. Mais il ne distinguait pas cette faute d'un site où aucun
+    média n'a encore été déposé — et c'est l'état de tout site à son installation, chaîne d'intégration
+    comprise. L'installation y mourait : la publication des parcours échouait, puis l'ouverture de la
+    cohorte pilote ne retrouvait pas son cours.
+
+    Les deux cas se distinguent par le dossier lui-même. Absent, aucun média n'est déposé : la leçon se
+    publie sans vidéo — pas un lecteur vide, pas de vidéo du tout. Présent, les vidéos sont déposées et
+    celle qui manque manque vraiment : le refus reste entier.
+    """
+
+    def setUp(self):
+        self.dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dossier.cleanup)
+        # le dossier des vidéos sous un parent qui existe, et qu'on ne crée pas
+        self.jamais = pathlib.Path(self.dossier.name) / "videos"
+
+    def test_sans_dossier_de_videos_la_lecon_se_publie_sans_video(self):
+        self.assertEqual(videos_frappe.adresse(INTRO, racine=self.jamais), "")
+
+    def test_sans_dossier_de_videos_rien_n_est_porte_manquant(self):
+        self.assertEqual(videos_frappe.manquantes((INTRO, DEMO, PARCOURS), racine=self.jamais), ())
+
+    def test_un_dossier_present_mais_vide_refuse_toujours(self):
+        """Le contraste, et la raison d'être du garde-fou : là, la vidéo manque vraiment."""
+        self.jamais.mkdir()
+        with self.assertRaises(videos_frappe.VideoAbsente):
+            videos_frappe.adresse(INTRO, racine=self.jamais)
+
+    def test_la_tolerance_n_ouvre_pas_la_sortie_du_dossier(self):
+        """Un chemin qui remonte ne doit pas devenir recevable parce que le dossier manque : ce serait
+        échanger un garde-fou de publication contre un contournement de sécurité."""
+        for chemin in ("../s01-intro.mp4", "/etc/passwd", "06-ia/../../s01-intro.mp4"):
+            with self.subTest(chemin), self.assertRaises(videos_frappe.VideoAbsente):
+                videos_frappe.adresse(chemin, racine=self.jamais)
+
+
+class _SurUnSiteOuLesVideosSontDeposees(unittest.TestCase):
+    """Les tests qui éprouvent le refus passent par `racine_par_defaut()`, donc par le dossier réel du
+    site. Ils tenaient tant que l'absence d'un fichier suffisait à refuser, et ils sont devenus
+    dépendants de l'environnement le jour où le dossier *absent* est devenu un cas à part : verts sur
+    un poste où les films sont déposés, rouges sur un site neuf — la chaîne d'intégration — qui n'a
+    pas de dossier du tout.
+
+    Le dossier leur est donc donné : il existe, et il est vide. C'est l'état qu'ils veulent éprouver,
+    et ils le disent maintenant au lieu de l'emprunter au poste qui les lance.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self._videos = tempfile.TemporaryDirectory()
+        self.addCleanup(self._videos.cleanup)
+        depose = pathlib.Path(self._videos.name)
+        patch = mock.patch.object(videos_frappe, "racine_par_defaut", return_value=depose)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+
 class TestCeQuUnParcoursReference(unittest.TestCase):
     def parcours(self, *videos):
         brut = parcours_brut()
@@ -168,7 +242,7 @@ class TestLeManquantSeDit(unittest.TestCase):
         self.assertEqual(videos_frappe.manquantes([INTRO, ""], racine=self.racine), ())
 
 
-class TestLaPublicationRefuseUneVideoAbsente(unittest.TestCase):
+class TestLaPublicationRefuseUneVideoAbsente(_SurUnSiteOuLesVideosSontDeposees):
     """Le garde-fou du lot. Il s'exécute AVANT la purge du parcours : echouer apres avoir detruit le
     contenu existant laisserait le catalogue dans un etat pire qu'avant."""
 
@@ -204,7 +278,7 @@ class TestLaPublicationRefuseUneVideoAbsente(unittest.TestCase):
         self.assertLess(corps.index("_refuser_videos_absentes"), corps.index("self._purger("))
 
 
-class TestLeFichierDeParcoursALeDernierMot(unittest.TestCase):
+class TestLeFichierDeParcoursALeDernierMot(_SurUnSiteOuLesVideosSontDeposees):
     """Même règle que les retouches : ce qu'on a posé à la main dans l'application reste tant que le
     fichier ne le reprend pas."""
 
@@ -224,3 +298,62 @@ class TestLeFichierDeParcoursALeDernierMot(unittest.TestCase):
     def test_une_cle_video_absente_du_serveur_leve_plutot_que_de_poser_un_lecteur_vide(self):
         with self.assertRaises(videos_frappe.VideoAbsente):
             DepotFrappe._video_de(self.module(INTRO), "")
+
+
+class TestLaVideoDuParcours(_SurUnSiteOuLesVideosSontDeposees):
+    """La vidéo d'introduction du parcours : celle que sa carte joue, avant d'ouvrir la moindre leçon.
+
+    Elle ne suit pas une règle de nommage à elle. Un parcours n'a pas de vidéo propre à produire : son
+    introduction *est* celle de sa première séance, et c'est ce fichier-là qu'on désigne. La même forme
+    que pour une séance, donc, et le même contrôle d'existence.
+    """
+
+    def parcours(self, video=None, *videos_de_seances):
+        brut = parcours_brut()
+        brut.pop("domaine", None)  # le domaine irait lire la base ; il ne regarde pas la vidéo
+        if video is not None:
+            brut["video"] = video
+        modules = brut["blocs"][0]["modules"]
+        while len(modules) < len(videos_de_seances):
+            modules.append({**modules[0], "num": f"{len(modules) + 1:02d}"})
+        for module, v in zip(modules, videos_de_seances):
+            module["video"] = v
+        return depuis_dict(brut, "t.yaml")
+
+    def test_sans_la_cle_le_parcours_n_a_pas_de_video(self):
+        self.assertEqual(self.parcours().video, "")
+
+    def test_la_cle_du_parcours_est_lue(self):
+        self.assertEqual(self.parcours(INTRO).video, INTRO)
+
+    def test_elle_suit_la_meme_regle_que_celle_d_une_seance(self):
+        for valeur in ("../../etc/passwd", "http://video.openlab.ci/s01.mp4", "s01-intro.mp4"):
+            with self.subTest(valeur), self.assertRaises(FormatInvalide):
+                self.parcours(valeur)
+
+    def test_elle_compte_parmi_les_videos_a_retrouver_sur_le_serveur(self):
+        self.assertEqual(self.parcours(INTRO).videos(), (INTRO,))
+
+    def test_elle_vient_avant_celles_des_seances(self):
+        self.assertEqual(self.parcours(INTRO, DEMO).videos(), (INTRO, DEMO))
+
+    def test_une_seance_qui_la_reprend_ne_la_compte_pas_deux_fois(self):
+        """Le cas courant : l'introduction du parcours est la vidéo de sa séance 01."""
+        self.assertEqual(self.parcours(INTRO, INTRO).videos(), (INTRO,))
+
+    def test_son_absence_du_serveur_arrete_la_publication(self):
+        with self.assertRaises(videos_frappe.VideoAbsente) as refus:
+            DepotFrappe._refuser_videos_absentes(self.parcours(INTRO))
+        self.assertIn(INTRO, str(refus.exception))
+
+    def test_le_champ_video_du_cours_porte_son_adresse(self):
+        """`video_link` est natif : la carte du parcours sait déjà jouer un fichier. Rien à dessiner."""
+        with mock.patch.object(videos_frappe, "adresse", return_value="/files/videos/" + INTRO) as pose:
+            champs = DepotFrappe._champs(self.parcours(INTRO), None)
+        pose.assert_called_once_with(INTRO)
+        self.assertEqual(champs[depot_frappe.CHAMP_VIDEO_PARCOURS], "/files/videos/" + INTRO)
+
+    def test_sans_video_le_champ_n_est_pas_ecrit(self):
+        """Même règle que pour la gratuité : le fichier qui se tait n'efface pas ce qui a été posé à la
+        main dans l'application."""
+        self.assertNotIn(depot_frappe.CHAMP_VIDEO_PARCOURS, DepotFrappe._champs(self.parcours(), None))

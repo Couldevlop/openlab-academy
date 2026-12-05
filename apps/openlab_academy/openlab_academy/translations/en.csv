@@ -26,12 +26,14 @@ Compte d'essai,Test account
 Compte déjà existant,Account already exists
 Confirmation en cours…,Confirming…
 Confirmer mon inscription,Confirm my registration
+Connectez-vous pour laisser un avis.,Sign in to leave a rating.
 Connectez-vous pour ouvrir l'atelier.,Log in to open the workshop.
 Créer,Create
 Créer un compte apprenant,Create a learner account
 Date d'ouverture du parcours de lancement,Launch course opening date
 Demander mon inscription,Request my registration
 "Des parcours encadrés, des projets corrigés un par un, et un certificat qui atteste de ce que vous savez faire.","Mentored courses, projects marked one by one, and a certificate that attests to what you can do."
+Donnez votre avis sur la leçon précédente pour continuer.,Rate the previous lesson to continue.
 Du,From
 En préparation,In preparation
 Fermé,Closed
@@ -40,6 +42,7 @@ Filtrer par famille,Filter by field
 Gratuit,Free
 Inscriptions fermées,Enrollment closed
 Inscriptions ouvertes,Enrollment open
+Inscrivez-vous au parcours pour laisser un avis.,Enrol in the course to leave a rating.
 Je confirme mon inscription,I confirm my registration
 "La cle doit s'ecrire sans accent ni espace : lettres, chiffres, tiret ou tiret bas.","The key must be written without accents or spaces: letters, digits, hyphen or underscore."
 La cle s'ecrit en minuscules.,The key is written in lower case.
@@ -63,6 +66,7 @@ Les inscriptions à ce parcours sont fermées.,Enrollment for this course is clo
 Les parcours,The courses
 Les parcours — Openlab Academy,Courses — Openlab Academy
 "Les séances ont lieu à heure fixe, en ligne. Les parcours en accès libre se suivent à votre rythme.",Sessions take place online at fixed times. Open-access courses are followed at your own pace.
+Leçon inconnue.,Unknown lesson.
 Leçon introuvable,Lesson not found
 "Lien YouTube, Vimeo ou fichier vidéo ; affichée en tête de la leçon.","YouTube or Vimeo link, or video file; shown at the top of the lesson."
 Liens de bas de page,Footer links
@@ -83,6 +87,7 @@ Openlab Academy,Openlab Academy
 "Openlab Academy — se former à l'IA et à la data, depuis Abidjan","Openlab Academy — learn AI and data, from Abidjan"
 "Openlab Academy — se former à l'IA et à la data, depuis Abidjan.","Openlab Academy — learn AI and data, from Abidjan."
 "Openlab Academy — se former à l’IA et à la data, à Abidjan","Openlab Academy — learn AI and data, in Abidjan"
+Paiement requis,Payment required
 Parcours,Course
 Parcours Lancement OpenLab,OpenLab launch course
 "Parcours de l'académie Openlab : data science, intelligence artificielle, développement, cybersécurité. Formations en ligne, à Abidjan.","Courses of the Openlab academy: data science, artificial intelligence, software development, cybersecurity. Online training, from Abidjan."
@@ -102,6 +107,7 @@ Réservé à l'administrateur et à l'intendant.,Restricted to the administrator
 Sans dossier,No payment file
 Se connecter,Log in
 "Se former à l’IA et à la data, depuis Abidjan.","Learn AI and data, from Abidjan."
+Terminez d'abord cette leçon.,Complete this lesson first.
 Tous,All
 Tous les parcours,All courses
 Téléphone,Phone
@@ -121,6 +127,7 @@ Vous rejoignez une promotion,You join a cohort
 en accès libre,open access
 ouverts aux inscriptions,open for registration
 parcours,courses
+paye,paid
 sous-parcours,sub-courses
 séances,sessions
 "{0} a déjà un compte : il est repris tel quel, son mot de passe n'a pas été touché.","{0} already has an account: it is reused as is, and the password was left untouched."

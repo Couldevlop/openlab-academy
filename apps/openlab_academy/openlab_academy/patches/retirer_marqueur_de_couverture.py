@@ -16,7 +16,12 @@ from openlab_academy.infrastructure.depot_filieres_frappe import DOCTYPE as FILI
 
 def execute():
     for doctype, champ in (("LMS Course", "image"), (FILIERE, IMAGE)):
-        if not frappe.db.exists("DocType", doctype):
+        # Le DocType ne suffit pas : `ol_image` est un champ *personnalisé*, posé par `after_migrate`,
+        # qui passe après les patches. Sur un site dont l'application vient d'être mise à jour, la
+        # colonne n'existe donc pas encore et le SELECT échouait — « Unknown column 'ol_image' ».
+        # La migration s'arrêtait là, avant le semis des domaines, et tous les parcours échouaient
+        # ensuite sur « domaine inconnu », très loin de la cause.
+        if not frappe.db.exists("DocType", doctype) or not frappe.db.has_column(doctype, champ):
             continue
         for fiche in frappe.get_all(doctype, {champ: ["like", "%?v=%"]}, ["name", champ]):
             adresse = fiche[champ].split("?", 1)[0]

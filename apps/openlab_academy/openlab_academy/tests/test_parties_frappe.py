@@ -249,3 +249,54 @@ class TestChampsFiges(_Socle):
         partie.save(ignore_permissions=True)
         partie.reload()
         self.assertEqual((partie.titre, partie.contenu), ("Ouverture", "<p>Nouveau</p>"))
+
+
+class TestCeQuiEstAbime(_Socle):
+    """Les chemins de dégât : une colonne touchée à la main, une séance ou une rubrique disparue.
+
+    Aucun n'arrive dans un passage normal, et c'est précisément pourquoi aucun n'était éprouvé.
+    Ils arrivent quand un parcours change de forme entre deux publications, ou qu'un administrateur
+    corrige une ligne en base — et alors ils décident si la leçon s'affiche ou si elle casse.
+    """
+
+    def test_une_colonne_de_blocs_abimee_ne_casse_pas_la_lecon(self):
+        """La partie ne rend rien plutôt que de faire échouer la page entière.
+
+        Un JSON invalide en base n'est pas une faute du code : c'est une ligne corrigée à la main,
+        ou une migration à moitié passée. La leçon doit rester lisible sans cette rubrique.
+        """
+        self.assertEqual(parties_frappe.blocs({"blocs": "{ceci n est pas du json"}), [])
+
+    def test_une_colonne_de_blocs_qui_n_est_pas_une_liste_est_ignoree(self):
+        """Du JSON valide mais de la mauvaise forme : un objet là où on attend une liste."""
+        self.assertEqual(parties_frappe.blocs({"blocs": '{"bloc": 1}'}), [])
+
+    def test_les_entrees_qui_ne_sont_pas_des_blocs_sont_ecartees(self):
+        """Une liste mêlée ne doit pas livrer ses intrus à l'éditeur, qui ne sait qu'en faire."""
+        self.assertEqual(parties_frappe.blocs({"blocs": '[{"type": "paragraph"}, 3, null]'}),
+                         [{"type": "paragraph"}])
+
+    def test_une_lecon_sans_partie_n_est_pas_reecrite(self):
+        """Les leçons d'une publication ancienne n'ont pas de parties : leur contenu doit survivre.
+
+        `assembler` rend None, et `appliquer` s'arrête là. Sans cet arrêt, la leçon serait réécrite
+        avec un document vide — on perdrait le texte d'une leçon qui s'affichait très bien.
+        """
+        lecon = frappe.get_doc({"doctype": "Course Lesson", "title": "Sans parties",
+                                "course": self.cours, "chapter": self.lecon().chapter,
+                                "content": '{"blocks": [{"type": "paragraph"}]}'}).insert(
+            ignore_permissions=True)
+        self.assertIsNone(parties_frappe.assembler(lecon.name))
+        parties_frappe.appliquer(lecon.name)
+        lecon.reload()
+        self.assertIn("paragraph", lecon.content)
+
+    def test_une_seance_disparue_du_fichier_n_arrete_pas_la_reconduction(self):
+        """Un parcours peut perdre une séance entre deux publications. Les retouches des autres
+        doivent quand même revenir : s'arrêter là les perdrait toutes."""
+        parties_frappe.reconduire(self.cours, {("Séance qui n existe plus", "contenu"): "<p>x</p>"})
+
+    def test_une_rubrique_disparue_de_la_seance_n_arrete_pas_la_reconduction(self):
+        """Même raison, un cran plus bas : la séance est là, la rubrique ne l'est plus."""
+        titre = self.lecon().title
+        parties_frappe.reconduire(self.cours, {(titre, "cle-qui-n-existe-plus"): "<p>x</p>"})
