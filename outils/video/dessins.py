@@ -14,7 +14,7 @@ Les quatre notes du script decrivent toutes un mouvement : « en deux temps », 
 a mesure », « une barriere que quelque chose franchit, puis un mur pose derriere », « se remplit
 ligne a ligne ». Une image fixe perd exactement ce que la voix est en train de dire.
 
-Chaque figure est donc une liste de couches, et `rendre_les_etapes` produit une image par couche,
+Chaque figure est donc une liste de couches, et `ecrire` pose une image par couche,
 cumulative : l'etape 3 porte les couches 1 a 3. La composition les enchaine dans le temps du bloc,
 et le dessin se construit sous l'oeil pendant que la voix l'explique. Le fichier sans numero reste
 ecrit : c'est l'image complete, celle qu'on relit pour juger la figure d'un coup d'oeil.
@@ -151,7 +151,9 @@ def _b2_ambition(d: Dessin) -> None:
     d.texte(580, 266, "« Tu es un assistant efficace. »", taille=14, ancre="start")
     d.texte(580, 300, "ne se vérifie pas", taille=14, gras=True, ancre="start", couleur="critique")
     # La barre reste dans la boite : debordante, elle se lisait comme un trait egare.
-    d.ajouter('<line x1="572" y1="276" x2="898" y2="262" stroke="var(--critique)"'
+    # Horizontale, et sur la ligne de base de la phrase : en biais elle survolait le texte sans le
+    # toucher a droite, et se lisait comme un trait egare plutot que comme une rature.
+    d.ajouter('<line x1="574" y1="261" x2="800" y2="261" stroke="var(--critique)"'
               ' stroke-width="2.5" stroke-linecap="round"/>')
     d.texte(735, 360, "Un critère vérifiable, pas une ambition.", taille=17, gras=True,
             couleur="encre2")

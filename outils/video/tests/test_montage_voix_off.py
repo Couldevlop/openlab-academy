@@ -229,3 +229,36 @@ class TestLaCommandeDeRendu(unittest.TestCase):
         props = [a for a in commande if a.startswith("--props=")]
         self.assertEqual(len(props), 1)
         self.assertIn('"vues"', props[0])
+
+
+class TestLesEtapesRelevees(unittest.TestCase):
+    """`_etapes_declarees` decide seule qu'une figure est animee ou fixe, et ne le dit jamais."""
+
+    def _dossier(self):
+        import tempfile, pathlib as _p
+        self.brouillon = tempfile.TemporaryDirectory()
+        self.addCleanup(self.brouillon.cleanup)
+        return _p.Path(self.brouillon.name)
+
+    def test_elle_releve_les_etapes_dans_l_ordre_des_numeros(self):
+        """`10` apres `9`, et non entre `1` et `2` : un tri de texte casserait l'ordre du dessin."""
+        dossier = self._dossier()
+        for rang in list(range(1, 12)):
+            (dossier / f"s02-01.{rang}.svg").write_text("<svg/>", encoding="utf-8")
+        releve = monter_voix_off._etapes_declarees({"Dessin A": "s02-01.svg"}, dossier)
+        self.assertEqual(releve["s02-01.svg"],
+                         [f"s02-01.{rang}.svg" for rang in range(1, 12)])
+
+    def test_une_figure_sans_etape_reste_absente_du_releve(self):
+        """Elle gardera son image entiere, fixe, plutot que de disparaitre du film."""
+        dossier = self._dossier()
+        (dossier / "s02-01.svg").write_text("<svg/>", encoding="utf-8")
+        self.assertEqual(monter_voix_off._etapes_declarees({"Dessin A": "s02-01.svg"}, dossier), {})
+
+    def test_elle_ne_confond_pas_deux_figures_de_prefixe_commun(self):
+        """`s02-01.svg` et `s02-01-bis.svg` : le motif doit s'arreter au point, pas au tiret."""
+        dossier = self._dossier()
+        (dossier / "s02-01.1.svg").write_text("<svg/>", encoding="utf-8")
+        (dossier / "s02-01-bis.1.svg").write_text("<svg/>", encoding="utf-8")
+        releve = monter_voix_off._etapes_declarees({"A": "s02-01.svg"}, dossier)
+        self.assertEqual(releve["s02-01.svg"], ["s02-01.1.svg"])
