@@ -128,3 +128,50 @@ class TestLaLectureDUneTranscription(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLeCalageDesEtapes(unittest.TestCase):
+    """Chaque trait d'un dessin se pose quand sa phrase est dite, et non a intervalle egal.
+
+    Reparties uniformement, les etapes derivent : mesure sur la prise de la seance 03, la phrase
+    « ne se verifie pas » etait dite a 27,8 s et son trait arrivait a 37 s. Neuf secondes de
+    decalage, c'est a dire un dessin qui illustre la phrase d'avant.
+    """
+
+    BANDE = ((0.0, "Un prompt n'est pas une conversation."),
+             (7.4, "Il se versionne, il se teste et se relit trois mois plus tard."),
+             (12.2, "Le role et la mission, ce que l'agent produit."),
+             (19.0, "Un critere verifiable, pas une ambition."),
+             (27.8, "Tu es un assistant efficace, ne se verifie pas."))
+
+    def test_chaque_amorce_se_pose_sur_l_instant_ou_elle_est_dite(self):
+        poses = reperes.caler_etapes(
+            ("Le rôle et la mission", "Un critère vérifiable, pas une ambition.",
+             "« Tu es un assistant efficace » ne se vérifie pas."),
+            self.BANDE, debut=12.2, fin=32.0)
+        self.assertEqual(poses, (12.2, 19.0, 27.8))
+
+    def test_la_premiere_etape_ouvre_le_bloc_quoi_qu_il_arrive(self):
+        """Le bloc commence, son premier trait est deja la : un fond nu serait pire."""
+        poses = reperes.caler_etapes(("Le rôle et la mission",), self.BANDE, debut=12.5, fin=20.0)
+        self.assertEqual(poses[0], 12.5)
+
+    def test_une_amorce_dite_hors_du_bloc_est_refusee(self):
+        """La poser au hasard coute un remontage ; s'arreter coute une minute."""
+        with self.assertRaises(reperes.CalageImpossible):
+            reperes.caler_etapes(("Le rôle et la mission", "une phrase que personne ne prononce"),
+                                 self.BANDE, debut=12.2, fin=32.0)
+
+    def test_les_etapes_restent_croissantes(self):
+        """Un trait pose avant le precedent ferait clignoter le dessin a rebours."""
+        poses = reperes.caler_etapes(
+            ("Le rôle et la mission", "Un critère vérifiable, pas une ambition.",
+             "« Tu es un assistant efficace » ne se vérifie pas."),
+            self.BANDE, debut=12.2, fin=32.0)
+        self.assertEqual(list(poses), sorted(poses))
+
+    def test_aucune_etape_ne_deborde_la_fin_du_bloc(self):
+        """Une etape posee apres la coupe n'apparaitrait jamais a l'ecran."""
+        with self.assertRaises(reperes.CalageImpossible):
+            reperes.caler_etapes(("Le rôle et la mission", "Un critère vérifiable, pas une ambition."),
+                                 self.BANDE, debut=12.2, fin=15.0)

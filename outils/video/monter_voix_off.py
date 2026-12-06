@@ -55,7 +55,7 @@ def _mn_s(secondes: float) -> str:
 
 def proprietes(titre: str, parcours: str, mention: str, audio: str, duree_audio: float,
                blocs, bande, dessins: dict[str, str],
-               etapes: dict[str, list[str]] | None = None) -> dict:
+               etapes: dict[str, list[dict]] | None = None) -> dict:
     """Les propriétés que la composition `voix-off` attend, et rien de plus.
 
     Une clé en trop est ignorée par Remotion sans un mot ; une clé manquante rend du vide. Le test
@@ -81,12 +81,28 @@ def proprietes(titre: str, parcours: str, mention: str, audio: str, duree_audio:
         "audio": audio,
         "dureeAudio": duree_audio,
         "vues": [{"debut": p.debut, "fin": p.fin, "fichier": dessins[p.image],
-                  # Les etapes du dessin, qui le construisent sous l'oeil pendant que la voix
-                  # l'explique. Une figure encore sans decoupage garde son image entiere, fixe :
-                  # elle ne doit pas disparaitre du film sous pretexte qu'elle n'est pas animee.
-                  "etapes": (etapes or {}).get(dessins[p.image], [dessins[p.image]]),
+                  "etapes": _etapes_calees(etapes, dessins[p.image], p, bande),
                   "titre": p.titre.split(" · ")[-1]} for p in poses],
     }
+
+
+def _etapes_calees(etapes, fichier: str, pose, bande) -> list[dict]:
+    """Les traits d'un dessin, chacun pose a l'instant ou sa ligne est dite sur la prise.
+
+    L'amorce d'une etape est la ligne du script qu'elle dessine, et `reperes.caler_etapes` la
+    cherche dans l'intervalle du bloc. Reparties a intervalle egal, les etapes derivaient : mesure
+    sur la seance 03, « ne se verifie pas » etait dit a 27,8 s et son trait arrivait a 37 s, c'est
+    a dire un dessin qui illustrait la phrase precedente.
+
+    Une figure encore sans decoupage garde son image entiere, posee a l'ouverture du bloc. Elle
+    reste fixe, elle ne disparait pas du film sous pretexte qu'elle n'est pas animee.
+    """
+    decoupage = (etapes or {}).get(fichier)
+    if not decoupage:
+        return [{"fichier": fichier, "debut": pose.debut}]
+    instants = reperes.caler_etapes([e["amorce"] for e in decoupage], bande, pose.debut, pose.fin)
+    return [{"fichier": e["fichier"], "debut": quand}
+            for e, quand in zip(decoupage, instants)]
 
 
 def duree_de_la_bande(audio: pathlib.Path, ffprobe: str = "ffprobe") -> float:
@@ -140,23 +156,20 @@ def _dessins_declares(cle: str, dossier: pathlib.Path) -> dict[str, str]:
     return json.loads(fichier.read_text(encoding="utf-8"))
 
 
-def _etapes_declarees(table: dict[str, str], dossier: pathlib.Path) -> dict[str, list[str]]:
-    """Les etapes de chaque figure, relevees sur le disque plutot que demandees a `dessins.py`.
+def _etapes_declarees(cle: str, dossier: pathlib.Path) -> dict[str, list[dict]]:
+    """Le decoupage des figures, lu dans `<dossier>/<cle>.etapes.json`, ou rien s'il est absent.
 
     Le montage ne connait pas la trousse de dessin, et c'est voulu : il monte ce qu'on lui pose,
-    d'ou que viennent les images. Une figure dessinee a la main et deposee en trois fichiers
-    numerotes s'anime donc exactement comme une figure ecrite en code.
+    d'ou que viennent les images. Une figure dessinee a la main, deposee en trois fichiers avec la
+    ligne que chacun illustre, s'anime exactement comme une figure ecrite en code.
 
-    Une figure sans etape garde son image entiere : elle reste fixe, elle ne disparait pas.
+    Le fichier est facultatif : sans lui, chaque figure garde son image entiere et reste fixe. Un
+    explicatif deja monte ne cesse donc pas de se monter parce que ce module a appris a animer.
     """
-    trouvees = {}
-    for fichier in dict.fromkeys(table.values()):
-        tige, _, extension = fichier.rpartition(".")
-        suite = sorted(dossier.glob(f"{tige}.*.{extension}"),
-                       key=lambda c: int(c.name[len(tige) + 1:-len(extension) - 1]))
-        if suite:
-            trouvees[fichier] = [c.name for c in suite]
-    return trouvees
+    fichier = dossier / f"{cle}.etapes.json"
+    if not fichier.is_file():
+        return {}
+    return json.loads(fichier.read_text(encoding="utf-8"))
 
 
 def _console_en_utf8() -> None:
@@ -200,7 +213,7 @@ def main(argv=None) -> int:
             audio=args.audio.name, duree_audio=duree_de_la_bande(args.audio), blocs=blocs,
             bande=reperes.segments(json.loads(args.transcription.read_text(encoding="utf-8"))),
             dessins=_dessins_declares(args.cle, args.dessins),
-            etapes=_etapes_declarees(_dessins_declares(args.cle, args.dessins), args.dessins))
+            etapes=_etapes_declarees(args.cle, args.dessins))
     except (MontageImpossible, reperes.CalageImpossible) as refus:
         print(f"montage refusé : {refus}", file=sys.stderr)
         return 1
@@ -209,7 +222,7 @@ def main(argv=None) -> int:
           f"{len(props['vues'])} vues")
     for vue in props["vues"]:
         print(f"  {vue['debut']:6.1f}s → {vue['fin']:6.1f}s  "
-              f"{len(vue['etapes']):>2} etapes  {vue['titre']}")
+              f"{len(vue['etapes']):>2} traits  {vue['titre']}")
 
     args.vers.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(commande_de_rendu(args.vers, props, args.dessins, args.concurrence),

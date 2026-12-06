@@ -118,6 +118,41 @@ def _instant_du_bloc(lignes, bande, depuis: float) -> float | None:
     return quand if meilleur >= RESSEMBLANCE_MINIMALE else None
 
 
+class EtapeIntrouvable(CalageImpossible):
+    """L'amorce d'une étape n'est dite nulle part dans l'intervalle de son bloc."""
+
+
+def caler_etapes(amorces, bande, debut: float, fin: float) -> tuple[float, ...]:
+    """Les instants où poser les traits successifs d'un dessin, pris sur la prise.
+
+    Une étape est un trait de plus sur la même feuille, et son amorce est la ligne du script qu'elle
+    dessine. La poser quand cette ligne est dite est le seul calage qui ait un sens : réparties à
+    intervalle égal, les étapes dérivent. Mesuré sur la séance 03, « ne se vérifie pas » était dit à
+    27,8 s et son trait arrivait à 37 s — le dessin illustrait la phrase précédente.
+
+    La première étape ouvre le bloc quoi qu'en dise la bande, comme le premier bloc ouvre le film :
+    au moment où le bloc commence, son premier trait est déjà là, et un fond nu serait pire.
+
+    La recherche est linéaire et bornée par le bloc. Une amorce introuvable arrête tout plutôt que
+    de se poser au hasard : un trait au mauvais moment coûte un remontage, et ne se voit qu'en
+    regardant le film en entier.
+    """
+    poses = [debut]
+    for amorce in list(amorces)[1:]:
+        meilleur, quand = 0.0, None
+        for instant, texte in bande:
+            if instant < poses[-1] or instant >= fin:
+                continue
+            score = _ressemblance(amorce, texte)
+            if score > meilleur:
+                meilleur, quand = score, instant
+        if quand is None or meilleur < RESSEMBLANCE_MINIMALE:
+            raise EtapeIntrouvable(
+                f"étape « {amorce[:50]} » introuvable entre {poses[-1]:.1f}s et {fin:.1f}s")
+        poses.append(quand)
+    return tuple(poses)
+
+
 def caler(blocs, bande, duree: float) -> tuple[Repere, ...]:
     """Les blocs du script posés sur la bande : début, fin et image de chacun.
 

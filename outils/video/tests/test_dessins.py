@@ -129,6 +129,39 @@ class TestChaqueFigure(unittest.TestCase):
                 self.assertRegex(titre, r"[a-z]")
 
 
+class TestLeTexteSuitLaVoix(unittest.TestCase):
+    """La garde centrale : une couche de dessin est une ligne du script, mot pour mot.
+
+    Sans elle, le texte affiche derive de ce qui est dit, et personne ne le voit avant de regarder
+    le film en entier. C'est arrive sur cette seance : la figure du dernier bloc montrait un
+    registre chiffre quand la voix annoncait la trame C.L.A.I.R. et la grille de controle, et la
+    chute du deuxieme bloc affichait une phrase prononcee une minute plus tard.
+    """
+
+    def test_les_amorces_d_une_figure_sont_les_lignes_de_son_bloc(self):
+        for cle, table in dessins.TABLES.items():
+            blocs = [b for c, _, _, b in VOIX_OFF if c == cle][0]
+            for _titre, lignes, note in blocs:
+                with self.subTest(note=note[:40]):
+                    self.assertEqual(dessins.AMORCES[table[note]], list(lignes))
+
+    def test_chaque_figure_a_autant_d_etapes_que_son_bloc_a_de_lignes(self):
+        """Une ligne sans trait passe inapercue : la voix parle et rien ne bouge a l'ecran."""
+        for cle, table in dessins.TABLES.items():
+            blocs = [b for c, _, _, b in VOIX_OFF if c == cle][0]
+            for _titre, lignes, note in blocs:
+                with self.subTest(note=note[:40]):
+                    self.assertEqual(dessins.ETAPES[table[note]], len(lignes))
+
+    def test_la_table_des_etapes_porte_fichier_et_amorce(self):
+        for cle in dessins.TABLES:
+            for fichier, etapes in dessins.table_des_etapes(cle).items():
+                with self.subTest(fichier=fichier):
+                    self.assertEqual([e["fichier"] for e in etapes],
+                                     dessins.etapes_d_une_figure(fichier))
+                    self.assertEqual([e["amorce"] for e in etapes], dessins.AMORCES[fichier])
+
+
 class TestLesEtapes(unittest.TestCase):
     """Une figure est une suite de couches : c'est ce qui la rend animee plutot que fixe."""
 
@@ -188,14 +221,16 @@ class TestEcrire(unittest.TestCase):
             for chemin in ecrits:
                 self.assertTrue(chemin.exists())
 
-    def test_la_table_ecrite_se_relit_par_le_montage(self):
-        """Meme lecture que `monter_voix_off._dessins_declares`, pour qu'ils ne divergent pas."""
+    def test_les_tables_ecrites_se_relisent_par_le_montage(self):
+        """Meme lecture que le montage, pour que les deux ne divergent pas en silence."""
         with tempfile.TemporaryDirectory() as brouillon:
             dossier = pathlib.Path(brouillon)
             dessins.ecrire(dossier)
             for cle, table in dessins.TABLES.items():
                 with self.subTest(cle=cle):
                     self.assertEqual(monter_voix_off._dessins_declares(cle, dossier), table)
+                    self.assertEqual(monter_voix_off._etapes_declarees(cle, dossier),
+                                     dessins.table_des_etapes(cle))
 
 
 if __name__ == "__main__":

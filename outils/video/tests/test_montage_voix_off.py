@@ -17,6 +17,7 @@ Ce qui est tenu ici, et pourquoi chaque point a coûté quelque chose :
 * **toute durée de séquence entre dans le total du rendu**, sans quoi la fin est tronquée en silence.
 """
 import pathlib
+import json
 import re
 import sys
 import unittest
@@ -159,52 +160,91 @@ if __name__ == "__main__":
 
 
 class TestLesEtapesDUnDessin(unittest.TestCase):
-    """Un dessin se construit sous l'oeil pendant que la voix l'explique.
+    """Un dessin se construit pendant que la voix l'explique, trait par trait.
 
-    Les notes du script decrivent toutes un mouvement : « en deux temps », « s'empilent, nommees a
-    mesure », « se remplit ligne a ligne ». Une image fixe perd exactement ce que la voix dit au
-    moment ou elle le dit. Chaque vue porte donc la suite de ses etapes, et la composition les
-    enchaine dans le temps du bloc.
+    Chaque etape porte l'amorce de son trait, c'est a dire la ligne du script qu'il dessine, et le
+    montage la pose a l'instant ou cette ligne est prononcee sur la prise. Reparties a intervalle
+    egal, les etapes derivaient : mesure sur la seance 03, « ne se verifie pas » etait dit a 27,8 s
+    et son trait arrivait a 37 s.
     """
 
-    ETAPES = {"s02-01.svg": ["s02-01.1.svg", "s02-01.2.svg"],
-              "s02-02.svg": ["s02-02.1.svg", "s02-02.2.svg", "s02-02.3.svg"]}
+    # Un bloc de deux lignes, pour qu'un trait puisse se poser ailleurs qu'a son ouverture. Les
+    # deux lignes sont dites dans le meme bloc : une amorce dite apres la coupe appartient au bloc
+    # suivant, et `caler_etapes` la refuse — c'est le propos du test qui suit.
+    BLOCS = (("0:00 – 0:10 · Un", ["La première phrase du film.",
+                                   "Et sa suite, dite dans le même bloc."], "Dessin A"),
+             ("0:10 – 0:20 · Deux", ["La seconde phrase, plus loin."], "Dessin B"))
+    BANDE = ((0.0, "La première phrase du film."),
+             (4.0, "Et sa suite, dite dans le même bloc."),
+             (9.5, "La seconde phrase, plus loin."))
+    ETAPES = {
+        "s02-01.svg": [{"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                       {"fichier": "s02-01.2.svg", "amorce": "Et sa suite, dite dans le même bloc."}],
+    }
 
-    def _avec_etapes(self):
+    def _avec_etapes(self, etapes=None):
         return monter_voix_off.proprietes(
             titre="T", parcours="P", mention="M", audio="a.m4a", duree_audio=DUREE,
-            blocs=BLOCS, bande=BANDE, dessins=DESSINS, etapes=self.ETAPES)
+            blocs=self.BLOCS, bande=self.BANDE, dessins=DESSINS,
+            etapes=self.ETAPES if etapes is None else etapes)
 
-    def test_chaque_vue_porte_ses_etapes_dans_l_ordre(self):
-        vues = self._avec_etapes()["vues"]
-        self.assertEqual([v["etapes"] for v in vues],
-                         [self.ETAPES["s02-01.svg"], self.ETAPES["s02-02.svg"]])
+    def test_chaque_etape_est_posee_quand_sa_ligne_est_dite(self):
+        """4 s est l'instant ou la bande dit la seconde ligne, et non la moitie du bloc."""
+        vue = self._avec_etapes()["vues"][0]
+        self.assertEqual([e["debut"] for e in vue["etapes"]], [0.0, 4.0])
+
+    def test_la_premiere_etape_ouvre_le_bloc(self):
+        vue = self._avec_etapes()["vues"][0]
+        self.assertEqual(vue["etapes"][0]["debut"], vue["debut"])
+
+    def test_une_amorce_que_la_prise_ne_dit_pas_arrete_le_montage(self):
+        """La poser au hasard coute un remontage, et ne se voit qu'en regardant le film entier."""
+        import reperes
+        with self.assertRaises(reperes.CalageImpossible):
+            self._avec_etapes({"s02-01.svg": [
+                {"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                {"fichier": "s02-01.2.svg", "amorce": "une phrase que personne ne prononce"}]})
+
+    def test_une_amorce_dite_apres_la_coupe_du_bloc_est_refusee(self):
+        """Elle appartient au bloc suivant : son trait n'apparaitrait jamais a l'ecran."""
+        import reperes
+        with self.assertRaises(reperes.CalageImpossible):
+            self._avec_etapes({"s02-01.svg": [
+                {"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                {"fichier": "s02-01.2.svg", "amorce": "La seconde phrase, plus loin."}]})
 
     def test_sans_etapes_declarees_la_vue_garde_son_image_entiere(self):
         """Une figure encore sans decoupage ne doit pas disparaitre du film : elle reste fixe."""
         for vue in _proprietes()["vues"]:
             with self.subTest(vue["fichier"]):
-                self.assertEqual(vue["etapes"], [vue["fichier"]])
+                self.assertEqual(vue["etapes"],
+                                 [{"fichier": vue["fichier"], "debut": vue["debut"]}])
 
     def test_aucune_etape_n_est_un_chemin_de_disque(self):
         """Remotion telecharge les ressources : une URL `file:` echoue a la lecture."""
         for vue in self._avec_etapes()["vues"]:
             for etape in vue["etapes"]:
-                with self.subTest(etape):
-                    self.assertNotIn("/", etape)
-                    self.assertNotIn("\\", etape)
+                with self.subTest(etape["fichier"]):
+                    self.assertNotIn("/", etape["fichier"])
+                    self.assertNotIn("\\", etape["fichier"])
 
     def test_la_composition_declare_exactement_les_cles_d_une_vue(self):
         """Une cle en trop est ignoree sans un mot ; une cle manquante rend du vide."""
         source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
-        corps = source.split("export type Vue = {")[1].split("\n};")[0]
+        corps = source.split("export type Vue = {")[1].split(chr(10) + "};")[0]
         attendues = set(re.findall(r"^\s*(\w+)\??:", corps, re.M))
         self.assertEqual(set(self._avec_etapes()["vues"][0]), attendues)
 
-    def test_la_composition_enchaine_les_etapes_dans_le_temps_du_bloc(self):
-        """Sans cela, les etapes existent dans les proprietes et rien ne bouge a l'ecran."""
+    def test_la_composition_declare_exactement_les_cles_d_une_etape(self):
         source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
-        self.assertIn("etapes", source)
+        corps = source.split("export type Etape = {")[1].split(chr(10) + "};")[0]
+        attendues = set(re.findall(r"^\s*(\w+)\??:", corps, re.M))
+        self.assertEqual(set(self._avec_etapes()["vues"][0]["etapes"][0]), attendues)
+
+    def test_la_composition_pose_les_etapes_sur_leur_instant(self):
+        """Sans cela, les instants existent dans les proprietes et le dessin reste uniforme."""
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        self.assertIn("etape.debut", source)
         self.assertIn("useCurrentFrame", source)
 
 
@@ -231,7 +271,7 @@ class TestLaCommandeDeRendu(unittest.TestCase):
         self.assertIn('"vues"', props[0])
 
 
-class TestLesEtapesRelevees(unittest.TestCase):
+class TestLeDecoupageLu(unittest.TestCase):
     """`_etapes_declarees` decide seule qu'une figure est animee ou fixe, et ne le dit jamais."""
 
     def _dossier(self):
@@ -240,25 +280,13 @@ class TestLesEtapesRelevees(unittest.TestCase):
         self.addCleanup(self.brouillon.cleanup)
         return _p.Path(self.brouillon.name)
 
-    def test_elle_releve_les_etapes_dans_l_ordre_des_numeros(self):
-        """`10` apres `9`, et non entre `1` et `2` : un tri de texte casserait l'ordre du dessin."""
+    def test_elle_lit_le_decoupage_pose_a_cote_des_dessins(self):
         dossier = self._dossier()
-        for rang in list(range(1, 12)):
-            (dossier / f"s02-01.{rang}.svg").write_text("<svg/>", encoding="utf-8")
-        releve = monter_voix_off._etapes_declarees({"Dessin A": "s02-01.svg"}, dossier)
-        self.assertEqual(releve["s02-01.svg"],
-                         [f"s02-01.{rang}.svg" for rang in range(1, 12)])
+        decoupage = {"s02-01.svg": [{"fichier": "s02-01.1.svg", "amorce": "Une ligne."}]}
+        (dossier / "I.2.voix.etapes.json").write_text(
+            json.dumps(decoupage, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(monter_voix_off._etapes_declarees("I.2.voix", dossier), decoupage)
 
-    def test_une_figure_sans_etape_reste_absente_du_releve(self):
-        """Elle gardera son image entiere, fixe, plutot que de disparaitre du film."""
-        dossier = self._dossier()
-        (dossier / "s02-01.svg").write_text("<svg/>", encoding="utf-8")
-        self.assertEqual(monter_voix_off._etapes_declarees({"Dessin A": "s02-01.svg"}, dossier), {})
-
-    def test_elle_ne_confond_pas_deux_figures_de_prefixe_commun(self):
-        """`s02-01.svg` et `s02-01-bis.svg` : le motif doit s'arreter au point, pas au tiret."""
-        dossier = self._dossier()
-        (dossier / "s02-01.1.svg").write_text("<svg/>", encoding="utf-8")
-        (dossier / "s02-01-bis.1.svg").write_text("<svg/>", encoding="utf-8")
-        releve = monter_voix_off._etapes_declarees({"A": "s02-01.svg"}, dossier)
-        self.assertEqual(releve["s02-01.svg"], ["s02-01.1.svg"])
+    def test_sans_fichier_de_decoupage_elle_ne_refuse_pas(self):
+        """Un explicatif deja monte ne cesse pas de se monter parce qu'on a appris a animer."""
+        self.assertEqual(monter_voix_off._etapes_declarees("I.2.voix", self._dossier()), {})
