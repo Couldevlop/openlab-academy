@@ -2,6 +2,7 @@
 """Monte un explicatif de voix off : une bande son, des dessins calés dessus, l'habillage autour.
 
     python outils/video/monter_voix_off.py I.2.voix --audio .../1.2.voix.m4a --vers sorties/...
+        --parcours "Agents IA I : comprendre et piloter un modèle de langage"
 
 La séance 01 est filmée : `habiller.py` l'habille, et la composition `seance` encadre la prise. Les
 séances 02 et 03 ne le sont pas — il n'y a qu'une voix et des dessins — d'où une seconde composition
@@ -15,6 +16,10 @@ Trois choses se décident ici, et aucune ne se voit dans un rendu vert :
   et la composition décale déjà la séquence entière : les ajouter ici les compterait deux fois ;
 * **le film doit tenir sous deux minutes habillé**. La séance 02 sort à 1 min 58 : la marge est de
   deux secondes, et personne ne regarde un rendu jusqu'au bout avant de le publier.
+* **le parcours n'a pas de valeur par défaut**. Le premier montage de la séance 03 est sorti avec
+  « Initiation à l'IA » en plaque de fin, parce que la commande portait ce nom en défaut : le film
+  annonçait la suite dans un parcours qui n'est pas le sien. Les séances voisines appartiennent à
+  des sous-parcours différents, donc aucun défaut n'est vrai plus d'une fois.
 
 Tout ce qui décide est pur. `ffprobe` ne mesure que la bande, et `npx remotion` ne vient qu'au bout.
 """
@@ -195,7 +200,9 @@ def main(argv=None) -> int:
                        help="le JSON de whisper.cpp pour cette prise")
     parse.add_argument("--dessins", required=True, type=pathlib.Path,
                        help="le dossier des dessins, servi comme dossier public du rendu")
-    parse.add_argument("--parcours", default="Initiation à l'IA")
+    parse.add_argument("--parcours", required=True,
+                       help="le titre exact du parcours, tel qu'il est dans son YAML : il "
+                            "s'affiche en générique, en carton, en bandeau et en plaque de fin")
     parse.add_argument("--mention", default="")
     parse.add_argument("--concurrence", type=int, default=1)
     args = parse.parse_args(argv)

@@ -271,6 +271,29 @@ class TestLaCommandeDeRendu(unittest.TestCase):
         self.assertIn('"vues"', props[0])
 
 
+class TestLeNomDuParcours(unittest.TestCase):
+    """Le parcours s'affiche quatre fois dans le film, et il n'a aucune valeur par defaut.
+
+    Le premier montage de la seance 03 est sorti avec « Initiation a l'IA » en plaque de fin, parce
+    que la commande portait ce nom en defaut et que personne ne l'avait passe : la video annoncait
+    la suite dans un parcours qui n'est pas le sien. Un defaut est ici un mensonge silencieux, une
+    seance sur quatre appartenant a un sous-parcours different ; l'absence d'argument doit donc
+    arreter la commande, et non choisir a notre place.
+    """
+
+    def test_sans_parcours_la_commande_refuse(self):
+        with self.assertRaises(SystemExit):
+            monter_voix_off.main([
+                "I.3.voix", "--audio", "a.m4a", "--vers", "v.mp4",
+                "--transcription", "t.json", "--dessins", "d"])
+
+    def test_la_commande_ne_porte_aucun_parcours_par_defaut(self):
+        lignes = [l.strip() for l in (RACINE / "monter_voix_off.py").read_text(
+            encoding="utf-8").splitlines() if "add_argument(\"--parcours\"" in l]
+        self.assertEqual(len(lignes), 1, lignes)
+        self.assertNotIn("default=", lignes[0])
+
+
 class TestLeDecoupageLu(unittest.TestCase):
     """`_etapes_declarees` decide seule qu'une figure est animee ou fixe, et ne le dit jamais."""
 

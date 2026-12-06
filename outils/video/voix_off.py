@@ -168,6 +168,50 @@ VOIX_OFF = [
         "Ce que vous rendez est ce qui le rendra mesurable."],
        "Carton de fin : les cinq domaines du barème et leurs points, puis la mention « première "
        "des quatre pièces que la revue technique relira ».")]),
+
+    # Première séance de la partie II, et donc d'un autre sous-parcours : « Agents IA II :
+    # construire un agent sans framework ». C'est pour cela que le nom du parcours se passe à
+    # chaque montage et n'a pas de valeur par défaut.
+    ("II.4.voix", "04", "Anatomie d'un agent IA",
+     [("0:00 – 0:16 · Une boucle, et qui décide dedans",
+       ["Un agent n'est pas un modèle qui parle mieux.",
+        "C'est une boucle : le modèle choisit une action, le code l'exécute, le résultat revient.",
+        "Et l'étape suivante appartient au modèle, pas au développeur."],
+       "Dessin : la boucle en quatre temps, contexte, décision, exécution, observation, et la "
+       "flèche qui revient au point de départ."),
+
+      ("0:16 – 0:48 · Qui choisit l'étape suivante",
+       ["Chatbot, recherche documentaire, workflow, agent.",
+        "Qui choisit l'étape suivante.",
+        "Le chatbot répond, et ne décide de rien.",
+        "La recherche documentaire suit toujours le même ordre.",
+        "Le workflow suit l'enchaînement écrit à l'avance.",
+        "L'agent, lui, décide à chaque tour.",
+        "Un seul passage, puis un nombre connu, puis un nombre variable qu'il faut borner."],
+       "Dessin : quatre familles en colonnes, avec sous chacune qui décide et combien de "
+       "passages ; la dernière colonne porte un compteur ouvert."),
+
+      ("0:48 – 1:14 · Le plafond est du code",
+       ["Rien n'oblige cette boucle à s'arrêter.",
+        "Un outil en erreur, un modèle qui réessaie, et le tour se répète jusqu'au budget.",
+        "Le plafond d'étapes est un argument de la fonction, pas une consigne au modèle.",
+        "Un modèle à qui l'on demande huit tours en dépassera huit un jour.",
+        "Et le plafond atteint lève une erreur, plutôt qu'une réponse incomplète en silence."],
+       "Dessin : la boucle qui tourne sans fin, puis le compteur posé dans le code qui l'arrête, "
+       "et l'erreur nommée qu'il lève."),
+
+      ("1:14 – 1:48 · Ce que la séance ouvre",
+       ["Avant d'écrire une ligne, demandez-vous s'il faut un agent.",
+        "Quatre conditions ensemble : chemin imprévisible, valeur réelle, erreurs réparables, "
+        "outils existants.",
+        "La séance 04 va plus loin : les quatre composants, les cinq niveaux d'autonomie, la "
+        "frontière de validation.",
+        "Elle se trace sur le coût d'une annulation, pas sur la difficulté technique.",
+        "À la fin, vous aurez le cadrage écrit de votre agent : mission, actions autorisées, "
+        "interdites, critères de réussite.",
+        "Une page, votre référence jusqu'au projet final."],
+       "Carton de fin : la page de cadrage, ses quatre rubriques nommées, et la frontière de "
+       "validation tracée au travers.")]),
 ]
 
 AIDE = __doc__.strip()

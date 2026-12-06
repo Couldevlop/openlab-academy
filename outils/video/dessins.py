@@ -248,6 +248,213 @@ def _b4_jalon(d: Dessin) -> None:
             taille=20, gras=True, couleur="s1")
 
 
+# --- Seance 04, bloc 1 : une boucle, et qui decide dedans ---------------------------------------
+
+_S4T1 = "La boucle d'un agent : le modèle choisit, le code exécute"
+
+_TOUR = [
+    (420, 118, "le contexte"),
+    (700, 118, "le modèle choisit une action"),
+    (700, 298, "le code l'exécute"),
+    (420, 298, "le résultat revient"),
+]
+
+
+def _c1_parle_mieux(d: Dessin) -> None:
+    """Ce qu'un agent n'est pas : un modèle seul, une question, une réponse."""
+    d.texte(LARGEUR / 2, 46, "Un agent n'est pas un modèle qui parle mieux.", taille=25, gras=True)
+    d.boite(60, 160, 250, 170, teinte="attenue", tirets=True, rayon=14)
+    d.texte(185, 205, "une question", taille=16, couleur="attenue")
+    d.fleche(185, 222, 185, 262, teinte="attenue")
+    d.texte(185, 292, "une réponse", taille=16, couleur="attenue")
+    d.texte(185, 360, "un modèle qui parle", taille=15, gras=True, couleur="attenue")
+
+
+def _c1_boucle(d: Dessin) -> None:
+    """Les quatre temps du tour, et la flèche qui revient au point de départ."""
+    for x, y, quoi in _TOUR:
+        d.boite(x, y, 220, 58, teinte="s1", rayon=10)
+        d.texte(x + 110, y + 34, quoi, taille=14, gras=True, couleur="s1")
+    d.fleche(640, 147, 696, 147, teinte="s1")
+    d.fleche(810, 180, 810, 294, teinte="s1")
+    d.fleche(700, 327, 644, 327, teinte="s1")
+    d.fleche(530, 294, 530, 180, teinte="s1")
+    d.texte(615, 240, "un tour", taille=15, gras=True, couleur="encre2")
+
+
+def _c1_appartient_au_modele(d: Dessin) -> None:
+    """Le seul temps du tour que le développeur n'écrit pas."""
+    d.ajouter('<rect x="694" y="112" width="232" height="70" rx="14" fill="none"'
+              ' stroke="var(--critique)" stroke-width="3"/>')
+    d.texte(670, 412, "l'étape suivante appartient au modèle,", taille=18, gras=True,
+            couleur="critique")
+    d.texte(670, 438, "pas au développeur", taille=18, gras=True, couleur="critique")
+
+
+# --- Seance 04, bloc 2 : qui choisit l'etape suivante -------------------------------------------
+
+_S4T2 = "Chatbot, recherche documentaire, workflow, agent : qui choisit l'étape suivante"
+
+_FAMILLES = [
+    (25, "Chatbot", "attenue", ["personne :", "il répond"], "un par message"),
+    (260, "Recherche documentaire", "s2", ["le code, toujours", "le même ordre"], "un seul"),
+    (495, "Workflow", "s3", ["le développeur,", "écrit à l'avance"], "un nombre connu"),
+    (730, "Agent", "s1", ["le modèle,", "à chaque tour"], "un nombre variable"),
+]
+
+
+def _c2_familles(d: Dessin) -> None:
+    """Les quatre noms, posés en colonnes, avant qu'on sache ce qui les sépare."""
+    for x, nom, teinte, _qui, _passages in _FAMILLES:
+        d.boite(x, 100, 205, 52, teinte=teinte, rayon=10)
+        d.texte(x + 102, 131, nom, taille=13, gras=True, couleur=teinte)
+
+
+def _c2_la_question(d: Dessin) -> None:
+    d.texte(LARGEUR / 2, 54, "Qui choisit l'étape suivante ?", taille=27, gras=True)
+
+
+def _c2_qui_decide(rang: int) -> Poser:
+    """Ce qu'une famille répond à la question, à sa colonne."""
+    x, _nom, teinte, qui, _passages = _FAMILLES[rang]
+
+    def poser(d: Dessin) -> None:
+        d.boite(x, 172, 205, 86, teinte=teinte, rayon=10)
+        for i, ligne in enumerate(qui):
+            d.texte(x + 102, 206 + i * 24, ligne, taille=14, couleur="encre2")
+
+    return poser
+
+
+def _c2_passages(d: Dessin) -> None:
+    """Le second départage : combien de fois on passe, et celui qu'il faut borner."""
+    d.texte(LARGEUR / 2, 318, "Combien de passages", taille=20, gras=True)
+    for x, _nom, teinte, _qui, passages in _FAMILLES:
+        d.boite(x, 340, 205, 50, teinte=teinte, rayon=10)
+        d.texte(x + 102, 370, passages, taille=14, gras=True, couleur=teinte)
+    d.texte(832, 440, "qu'il faut donc borner", taille=15, gras=True, couleur="critique")
+    d.fleche(832, 420, 832, 396, teinte="critique")
+
+
+# --- Seance 04, bloc 3 : le plafond est du code -------------------------------------------------
+
+_S4T3 = "Le plafond d'étapes est un argument de la fonction, pas une consigne"
+
+
+def _c3_rien_n_oblige(d: Dessin) -> None:
+    """La boucle qui tourne, et rien au bout."""
+    d.texte(LARGEUR / 2, 44, "Rien n'oblige cette boucle à s'arrêter.", taille=25, gras=True)
+    d.ajouter('<circle cx="170" cy="186" r="68" fill="none" stroke="var(--critique)"'
+              ' stroke-width="2.5" stroke-dasharray="7 5"/>')
+    d.ajouter('<path d="M 158 120 L 176 112 L 180 132 z" fill="var(--critique)"/>')
+    d.texte(170, 182, "le même tour", taille=15, gras=True, couleur="critique")
+    d.texte(170, 204, "se répète", taille=15, couleur="encre2")
+
+
+def _c3_jusqu_au_budget(d: Dessin) -> None:
+    """Ce qui fait tourner la boucle pour rien, et ce que cela consomme."""
+    d.fleche(242, 150, 300, 136, teinte="critique")
+    d.boite(310, 112, 270, 44, teinte="attenue", rayon=8)
+    d.texte(445, 139, "l'outil renvoie une erreur", taille=14, couleur="encre2")
+    d.fleche(445, 158, 445, 180, teinte="attenue")
+    d.boite(310, 184, 270, 44, teinte="attenue", rayon=8)
+    d.texte(445, 211, "le modèle réessaie", taille=14, couleur="encre2")
+    d.fleche(445, 230, 445, 252, teinte="critique")
+    d.boite(310, 256, 270, 44, teinte="critique", rayon=8)
+    d.texte(445, 283, "jusqu'au budget", taille=14, gras=True, couleur="critique")
+
+
+def _c3_argument_de_la_fonction(d: Dessin) -> None:
+    """Le plafond, à l'endroit où il tient : dans la signature."""
+    d.boite(40, 328, 560, 96, teinte="s1", rayon=10)
+    d.texte(60, 358, "def executer(objectif, outils, etapes_max=8):", taille=16, gras=True,
+            ancre="start", couleur="s1")
+    d.texte(92, 386, "for tour in range(etapes_max):", taille=16, ancre="start",
+            couleur="encre2")
+    d.texte(60, 412, "un argument de la fonction, donc du code", taille=13, gras=True,
+            ancre="start", couleur="s1")
+
+
+def _c3_huit_tours(d: Dessin) -> None:
+    """La même borne demandée au modèle, et ce qu'elle vaut."""
+    d.boite(630, 328, 300, 96, teinte="attenue", tirets=True, rayon=14)
+    d.texte(780, 368, "« ne dépasse pas huit tours »", taille=15, couleur="attenue")
+    d.ajouter('<line x1="648" y1="363" x2="912" y2="363" stroke="var(--critique)"'
+              ' stroke-width="2.5" stroke-linecap="round"/>')
+    d.texte(780, 400, "il en dépassera huit un jour", taille=14, gras=True, couleur="critique")
+
+
+def _c3_erreur_explicite(d: Dessin) -> None:
+    """Ce que fait le plafond atteint, plutôt que de se taire."""
+    d.boite(40, 444, 890, 72, teinte="critique", rayon=10)
+    d.texte(60, 476, 'raise PlafondAtteint("8 étapes sans conclure")', taille=16, gras=True,
+            ancre="start", couleur="critique")
+    d.texte(60, 502, "une erreur explicite, plutôt qu'une réponse incomplète en silence",
+            taille=14, ancre="start", couleur="encre2")
+
+
+# --- Seance 04, bloc 4 : ce que la seance ouvre -------------------------------------------------
+
+_S4T4 = "Le cadrage écrit de votre agent, et ce qui le justifie"
+
+_CONDITIONS = ["chemin imprévisible", "valeur réelle", "erreurs réparables", "outils existants"]
+_RUBRIQUES = ["mission", "actions autorisées", "actions interdites", "critères de réussite"]
+
+
+def _c4_faut_il_un_agent(d: Dessin) -> None:
+    d.texte(LARGEUR / 2, 46, "Avant d'écrire une ligne, demandez-vous s'il faut un agent.",
+            taille=23, gras=True)
+
+
+def _c4_quatre_conditions(d: Dessin) -> None:
+    """Les quatre conditions, côte à côte : c'est leur conjonction qui compte."""
+    for i, quoi in enumerate(_CONDITIONS):
+        x = 25 + i * 235
+        d.boite(x, 84, 205, 46, teinte="s1", rayon=10)
+        d.texte(x + 102, 112, quoi, taille=14, gras=True, couleur="s1")
+    d.texte(LARGEUR / 2, 152, "elles doivent tenir ensemble", taille=15, couleur="encre2")
+
+
+def _c4_va_plus_loin(d: Dessin) -> None:
+    """Ce que la séance ajoute, dit dans l'ordre où elle le fait."""
+    d.texte(40, 196, "La séance 04 va plus loin :", taille=17, gras=True, ancre="start")
+    for i, quoi in enumerate(["les quatre composants", "les cinq niveaux d'autonomie",
+                              "la frontière de validation"]):
+        y = 210 + i * 40
+        d.boite(40, y, 380, 34, teinte="s2", rayon=8)
+        d.texte(60, y + 23, quoi, taille=14, ancre="start", couleur="s2")
+
+
+def _c4_cout_d_une_annulation(d: Dessin) -> None:
+    """Là où passe la frontière, et sur quoi elle se décide."""
+    d.texte(700, 200, "la frontière se trace sur le coût d'une annulation", taille=14, gras=True)
+    d.ajouter('<line x1="490" y1="262" x2="910" y2="262" stroke="var(--trait)"'
+              ' stroke-width="2"/>')
+    d.texte(548, 246, "lire une facture", taille=13, couleur="encre2")
+    d.texte(860, 246, "envoyer", taille=13, couleur="encre2")
+    d.ajouter('<line x1="800" y1="222" x2="800" y2="302" stroke="var(--critique)"'
+              ' stroke-width="2.5" stroke-dasharray="6 4"/>')
+    d.texte(800, 320, "accord humain", taille=14, gras=True, couleur="critique")
+    d.texte(612, 290, "pas sur la difficulté technique", taille=13, couleur="attenue")
+
+
+def _c4_le_cadrage(d: Dessin) -> None:
+    """La page rendue en fin de séance, montrée par ses rubriques et non par un contenu inventé."""
+    d.boite(300, 350, 360, 150, teinte="s1", rayon=10)
+    d.texte(480, 378, "Cadrage de l'agent", taille=16, gras=True, couleur="s1")
+    d.ajouter('<line x1="300" y1="390" x2="660" y2="390" stroke="var(--s1)" stroke-width="1.5"/>')
+    for i, quoi in enumerate(_RUBRIQUES):
+        y = 414 + i * 24
+        d.texte(318, y, quoi, taille=13, ancre="start", couleur="encre2")
+        d.ajouter(f'<line x1="470" y1="{y - 4}" x2="642" y2="{y - 4}" stroke="var(--attenue)"'
+                  ' stroke-width="1.5" stroke-dasharray="4 4"/>')
+
+
+def _c4_une_page(d: Dessin) -> None:
+    d.texte(LARGEUR / 2, 524, "une page, votre référence jusqu'au projet final", taille=15,
+            gras=True, couleur="encre2")
+
+
 # --- Le registre des figures --------------------------------------------------------------------
 #
 # Chaque couche porte la ligne du script qu'elle dessine. `test_dessins.py` refuse une figure dont
@@ -290,6 +497,46 @@ _COUCHES: dict[str, tuple[str, list[Couche]]] = {
         ("À la fin, vous aurez un registre de prompts versionnés et mesurés.", _b4_registre),
         ("La première pièce de votre jalon.", _b4_jalon),
     ]),
+    "la-boucle-d-un-agent.svg": (_S4T1, [
+        ("Un agent n'est pas un modèle qui parle mieux.", _c1_parle_mieux),
+        ("C'est une boucle : le modèle choisit une action, le code l'exécute, le résultat "
+         "revient.", _c1_boucle),
+        ("Et l'étape suivante appartient au modèle, pas au développeur.",
+         _c1_appartient_au_modele),
+    ]),
+    "qui-choisit-l-etape-suivante.svg": (_S4T2, [
+        ("Chatbot, recherche documentaire, workflow, agent.",
+         _c2_familles),
+        ("Qui choisit l'étape suivante.", _c2_la_question),
+        ("Le chatbot répond, et ne décide de rien.", _c2_qui_decide(0)),
+        ("La recherche documentaire suit toujours le même ordre.", _c2_qui_decide(1)),
+        ("Le workflow suit l'enchaînement écrit à l'avance.", _c2_qui_decide(2)),
+        ("L'agent, lui, décide à chaque tour.", _c2_qui_decide(3)),
+        ("Un seul passage, puis un nombre connu, puis un nombre variable qu'il faut borner.",
+         _c2_passages),
+    ]),
+    "le-plafond-est-du-code.svg": (_S4T3, [
+        ("Rien n'oblige cette boucle à s'arrêter.", _c3_rien_n_oblige),
+        ("Un outil en erreur, un modèle qui réessaie, et le tour se répète jusqu'au budget.",
+         _c3_jusqu_au_budget),
+        ("Le plafond d'étapes est un argument de la fonction, pas une consigne au modèle.",
+         _c3_argument_de_la_fonction),
+        ("Un modèle à qui l'on demande huit tours en dépassera huit un jour.", _c3_huit_tours),
+        ("Et le plafond atteint lève une erreur, plutôt qu'une réponse incomplète en silence.",
+         _c3_erreur_explicite),
+    ]),
+    "le-cadrage-de-votre-agent.svg": (_S4T4, [
+        ("Avant d'écrire une ligne, demandez-vous s'il faut un agent.", _c4_faut_il_un_agent),
+        ("Quatre conditions ensemble : chemin imprévisible, valeur réelle, erreurs réparables, "
+         "outils existants.", _c4_quatre_conditions),
+        ("La séance 04 va plus loin : les quatre composants, les cinq niveaux d'autonomie, la "
+         "frontière de validation.", _c4_va_plus_loin),
+        ("Elle se trace sur le coût d'une annulation, pas sur la difficulté technique.",
+         _c4_cout_d_une_annulation),
+        ("À la fin, vous aurez le cadrage écrit de votre agent : mission, actions autorisées, "
+         "interdites, critères de réussite.", _c4_le_cadrage),
+        ("Une page, votre référence jusqu'au projet final.", _c4_une_page),
+    ]),
 }
 
 
@@ -319,6 +566,20 @@ TABLES = {
 
         "Carton de fin : le titre de la séance, puis le registre de prompts qui se remplit ligne "
         "à ligne, avec sa colonne de mesures.": "ce-que-la-seance-ouvre.svg",
+    },
+    "II.4.voix": {
+        "Dessin : la boucle en quatre temps, contexte, décision, exécution, observation, et la "
+        "flèche qui revient au point de départ.": "la-boucle-d-un-agent.svg",
+
+        "Dessin : quatre familles en colonnes, avec sous chacune qui décide et combien de "
+        "passages ; la dernière colonne porte un compteur ouvert.":
+            "qui-choisit-l-etape-suivante.svg",
+
+        "Dessin : la boucle qui tourne sans fin, puis le compteur posé dans le code qui l'arrête, "
+        "et l'erreur nommée qu'il lève.": "le-plafond-est-du-code.svg",
+
+        "Carton de fin : la page de cadrage, ses quatre rubriques nommées, et la frontière de "
+        "validation tracée au travers.": "le-cadrage-de-votre-agent.svg",
     },
 }
 
