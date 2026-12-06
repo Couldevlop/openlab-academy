@@ -55,3 +55,56 @@ class TestVideoLecon(FrappeTestCase):
                 details = lms.get_lesson(self.cours, 1, 1)
                 self.assertEqual(details["content"], lms_utils.get_lesson(self.cours, 1, 1)["content"])
                 self.assertNotIn(lien, json.dumps(details, default=str))
+
+
+class TestLaVideoDuJalonALaPublication(FrappeTestCase):
+    """La vidéo déclarée sur le jalon doit arriver sur sa leçon, comme celle d'une séance.
+
+    Le domaine sait depuis peu la porter, et la règle de nommage lui donne un nom. Restait le
+    dernier maillon : la leçon du jalon est créée par un autre chemin que celle d'une séance
+    (`_lecon_projet` et non `_lecon_module`), et ce chemin ignorait la clé. Un jalon pouvait donc
+    déclarer sa vidéo, le fichier être contrôlé présent, et la leçon sortir sans lecteur — un
+    silence parfait, du fichier de parcours jusqu'à l'écran.
+
+    L'adresse est en https et non un chemin d'atelier : le contrôle de présence ne touche alors pas
+    au disque, et ce cas n'a pas besoin qu'un fichier soit déposé sur ce banc.
+    """
+
+    JALON = "https://video.openlab.ci/jalon-i.mp4"
+
+    def _publier(self, **sur_le_jalon):
+        from openlab_academy.domain.parcours import Niveau
+        from openlab_academy.domain.reglages import Reglages
+        from openlab_academy.tests.fabriques import projet
+        cours = DepotFrappe(commit=False, reglages=Reglages()).creer(parcours(
+            title="Parcours jalon video", questions_par_quiz=5, blocs=(Bloc("B1", (module(),)),),
+            capstone=projet(titre="Jalon I", apres_module=None, niveau=Niveau.AUTONOME,
+                            duree_h=60, **sur_le_jalon)))
+        return cours
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+        frappe.db.rollback()
+
+    def test_la_lecon_du_jalon_porte_la_video_declaree(self):
+        cours = self._publier(video=self.JALON)
+        pose = frappe.db.get_value("Course Lesson",
+                                   {"course": cours, "title": ["like", "Énoncé — Jalon I%"]},
+                                   CHAMP_VIDEO)
+        self.assertEqual(pose, self.JALON)
+
+    def test_un_jalon_sans_video_laisse_sa_lecon_sans_lecteur(self):
+        """La clé est facultative : son absence ne doit pas écrire une chaîne vide qui vaut vidéo."""
+        cours = self._publier()
+        pose = frappe.db.get_value("Course Lesson",
+                                   {"course": cours, "title": ["like", "Énoncé — Jalon I%"]},
+                                   CHAMP_VIDEO)
+        self.assertFalse(pose)
+
+    def test_la_seance_du_meme_parcours_n_herite_pas_de_la_video_du_jalon(self):
+        """Les deux leçons passent par le même dictionnaire de vidéos retenues : il ne doit pas
+        servir de fourre-tout où la vidéo de l'un retombe sur l'autre."""
+        cours = self._publier(video=self.JALON)
+        seance = frappe.db.get_value("Course Lesson",
+                                     {"course": cours, "title": ["like", "01 ·%"]}, CHAMP_VIDEO)
+        self.assertFalse(seance)

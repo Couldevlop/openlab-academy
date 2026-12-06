@@ -483,3 +483,38 @@ class TestSectionsDeCours(unittest.TestCase):
         with self.assertRaises(FormatInvalide) as e:
             depuis_dict(self._brut_avec_section({"titre": "t", "texte": "p", "extraits": []}), "t.yaml")
         self.assertIn("extraits", str(e.exception))
+
+
+class TestLaVideoDuJalonDansLeFichier(unittest.TestCase):
+    """La clé `video:` sur le jalon, lue comme celle d'une séance.
+
+    Le lecteur ne juge pas : il traduit. La forme et l'interdiction faite aux projets du portfolio
+    sont tenues par le domaine, et ce qui est éprouvé ici est que l'erreur du domaine ressort bien
+    en `FormatInvalide` nommant la clé fautive — sinon l'auteur du fichier reçoit une trace de
+    dataclass et doit deviner quelle ligne de son YAML est en cause.
+    """
+
+    JALON = "19-agents-ia-comprendre/jalon-intro.mp4"
+
+    def test_la_cle_est_lue_sur_le_jalon(self):
+        brut = parcours_brut()
+        brut["capstone"]["video"] = self.JALON
+        self.assertEqual(depuis_dict(brut, "t.yaml").capstone.video, self.JALON)
+
+    def test_son_absence_ne_vaut_rien_et_non_une_erreur(self):
+        self.assertEqual(depuis_dict(parcours_brut(), "t.yaml").capstone.video, "")
+
+    def test_la_cle_sur_un_projet_du_portfolio_est_refusee_en_nommant_le_fichier(self):
+        brut = parcours_brut()
+        brut["portfolio"][0]["video"] = self.JALON
+        with self.assertRaises(FormatInvalide) as refus:
+            depuis_dict(brut, "t.yaml")
+        self.assertIn("t.yaml", str(refus.exception))
+        self.assertIn("seul le jalon", str(refus.exception))
+
+    def test_une_forme_hors_regle_est_refusee_en_nommant_la_cle(self):
+        brut = parcours_brut()
+        brut["capstone"]["video"] = "jalon.mov"
+        with self.assertRaises(FormatInvalide) as refus:
+            depuis_dict(brut, "t.yaml")
+        self.assertIn("video", str(refus.exception))

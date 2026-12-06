@@ -153,8 +153,9 @@ class _Lecteur:
         return nom
 
     def video(self, brut, chemin: str) -> str:
-        """Clé facultative `video:` : vidéo d'une séance, affichée en tête de la leçon, ou vidéo
-        d'introduction du parcours quand la clé est à la racine du fichier.
+        """Clé facultative `video:` : vidéo d'une séance, affichée en tête de la leçon, vidéo
+        d'introduction du parcours quand la clé est à la racine du fichier, ou vidéo du jalon quand
+        elle est sur lui.
 
         La forme est tenue par le domaine (`valider_video`) : un chemin de l'atelier à la règle de
         nommage, ou une adresse https. Le fichier lui-même est contrôlé à la publication, pas ici."""
@@ -299,7 +300,11 @@ class _Lecteur:
             tableaux=self.tableaux(p.get("tableaux"), f"{chemin}tableaux"),
             extraits=self.extraits(p.get("code"), f"{chemin}code"),
             grille=self.grille(p.get("grille"), f"{chemin}grille"),
-            correction=self.correction(p.get("correction"), f"{chemin}correction"), **listes,
+            correction=self.correction(p.get("correction"), f"{chemin}correction"),
+            # Le domaine refuse cette cle sur un projet du portfolio : la regle de nommage n admet
+            # qu un « jalon-intro.mp4 » par parcours, et le dernier publie gagnerait sans qu on sache
+            # lequel. L erreur du domaine est traduite en FormatInvalide par `self.video`.
+            video=self.video(p.get("video"), f"{chemin}video"), **listes,
         )
 
     def bloc_annonce(self, b, chemin: str) -> BlocAnnonce:
