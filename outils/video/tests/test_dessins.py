@@ -1,0 +1,156 @@
+"""Gardes des dessins d'explicatif : la table couvre le script, et chaque figure se relit.
+
+Les deux defauts que ce module attrape sont muets. Une note d'image sans entree dans la table fait
+echouer le montage, mais seulement apres la transcription et le calage, c'est a dire au bout de la
+chaine ; et une entree qui nomme une figure absente du registre passe le montage pour finir en
+image cassee dans le rendu, ce qu'on ne voit qu'en regardant le film jusqu'au bout.
+
+Ecrit en `unittest`, et non en `pytest` : la chaine d'integration lance
+`python -m unittest discover -s outils/video/tests`. Un fichier ecrit en `pytest` y est collecte sans
+erreur et ses cas ne sont jamais executes — la garde existe, elle est verte en local, et elle ne
+protege rien. Constate ici meme : 193 cas en `unittest` contre 223 en `pytest`.
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE))
+sys.path.insert(0, str(RACINE.parents[1] / "docs" / "Ressources" / "schemas"))
+
+import dessins  # noqa: E402
+import monter_voix_off  # noqa: E402
+from voix_off import VOIX_OFF  # noqa: E402
+
+# Les mots dont l'orthographe sans accent a ete posee une fois, et refusee a la relecture. La regle
+# du depot est generale : tout le texte vu par un apprenant est en francais, accents compris. Une
+# figure y echappait, parce qu'elle est ecrite dans du code source ou les accents se perdent vite.
+#
+# N'entre ici qu'un mot dont la forme sans accent n'existe pas en francais. « il se versionne » et
+# « il donne » sont des verbes corrects : les inscrire rendrait la garde fausse, et on la
+# desactiverait au premier faux positif.
+SANS_ACCENT_INTERDITS = frozenset((
+    "resume", "role", "criteres", "termine", "eligible", "verifie", "verifiable", "critere",
+    "decrits", "schema", "racontes", "payee", "ecrite", "frequence", "empeche", "modele",
+    "consequence", "reelle", "reussite", "reussit", "coute", "premiere", "arrete",
+))
+
+
+def notes_du_script(cle: str) -> list[str]:
+    """Les notes d'image du script, dans l'ordre : ce que le montage cherchera dans la table."""
+    blocs = [b for c, _, _, b in VOIX_OFF if c == cle]
+    assert blocs, f"script inconnu : {cle}"
+    return [note for _titre, _lignes, note in blocs[0]]
+
+
+def mots_affiches(nom: str) -> set[str]:
+    """Les mots du texte rendu, titre compris, en minuscules et sans ponctuation.
+
+    Les noms de fichiers sont retires avant le decoupage : `resume.prompt.md` s'ecrit sans accent
+    parce que c'est un nom de fichier, et le compter comme du francais rendrait la garde illisible.
+    """
+    svg = dessins.FIGURES[nom]().rendre()
+    textes = re.findall(r">([^<>]+)</text>", svg) + re.findall(r"<title>([^<]*)</title>", svg)
+    sans_fichiers = [re.sub(r"\S+\.\S+", " ", texte) for texte in textes]
+    return {m.lower() for texte in sans_fichiers for m in re.findall(r"[^\W\d_]+", texte, re.UNICODE)}
+
+
+class TestLaTableDesDessins(unittest.TestCase):
+    def test_elle_couvre_toutes_les_notes_du_script(self):
+        """Une note sans dessin rend un fond nu : le montage le refuse, mais tout a la fin."""
+        for cle, table in dessins.TABLES.items():
+            with self.subTest(cle=cle):
+                self.assertEqual(list(table), notes_du_script(cle))
+
+    def test_elle_ne_nomme_que_des_figures_connues(self):
+        """Un nom de fichier sans figure derriere passe le montage et casse l'image dans le film."""
+        for cle, table in dessins.TABLES.items():
+            for note, fichier in table.items():
+                with self.subTest(cle=cle, note=note[:40]):
+                    self.assertIn(fichier, dessins.FIGURES)
+
+    def test_toutes_les_figures_du_registre_servent(self):
+        """Une figure que personne ne montre est du code mort, et se repere ici."""
+        servies = {f for table in dessins.TABLES.values() for f in table.values()}
+        self.assertEqual(set(dessins.FIGURES), servies)
+
+
+class TestChaqueFigure(unittest.TestCase):
+    def test_rend_un_svg_complet(self):
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                svg = faire().rendre()
+                self.assertTrue(svg.startswith("<svg "))
+                self.assertTrue(svg.rstrip().endswith("</svg>"))
+                self.assertIn("<title>", svg)
+
+    def test_est_reproductible(self):
+        """Deux rendus donnent le meme octet : une correction se lit alors dans un diff."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                self.assertEqual(faire().rendre(), faire().rendre())
+
+    def test_ne_porte_aucun_tiret_cadratin(self):
+        """Interdit dans tout le texte vu par un apprenant, y compris dans une figure."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                self.assertNotIn("—", faire().rendre())
+
+    def test_tient_dans_le_cadre_du_film(self):
+        """La composition contient l'image dans 72 % de la hauteur : une figure plus haute que
+        large y sort minuscule, et son texte devient illisible."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                figure = faire()
+                self.assertGreaterEqual(figure.largeur / figure.hauteur, 1.3)
+
+    def test_n_a_aucun_mot_francais_prive_de_ses_accents(self):
+        for nom in dessins.FIGURES:
+            with self.subTest(nom=nom):
+                fautes = sorted(mots_affiches(nom) & SANS_ACCENT_INTERDITS)
+                self.assertEqual(fautes, [], f"{nom} : {', '.join(fautes)} sans accent")
+
+    def test_porte_des_accents(self):
+        """Un garde-fou grossier, mais qui attrape une figure entiere ecrite sans accents."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                self.assertRegex(faire().rendre(), r"[àâäéèêëîïôöùûüç]")
+
+    def test_porte_un_titre_en_francais(self):
+        """Le titre est l'etiquette lue par un lecteur d'ecran : il ne se laisse pas en abrege."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                titre = faire().titre
+                self.assertGreater(len(titre), 12)
+                self.assertRegex(titre, r"[a-z]")
+
+
+class TestEcrire(unittest.TestCase):
+    def test_pose_les_svg_et_les_tables(self):
+        with tempfile.TemporaryDirectory() as brouillon:
+            dossier = pathlib.Path(brouillon)
+            ecrits = dessins.ecrire(dossier)
+            self.assertTrue(ecrits)
+            for cle, table in dessins.TABLES.items():
+                self.assertTrue((dossier / f"{cle}.json").is_file())
+                for fichier in table.values():
+                    self.assertTrue((dossier / fichier).is_file())
+            for chemin in ecrits:
+                self.assertTrue(chemin.exists())
+
+    def test_la_table_ecrite_se_relit_par_le_montage(self):
+        """Meme lecture que `monter_voix_off._dessins_declares`, pour qu'ils ne divergent pas."""
+        with tempfile.TemporaryDirectory() as brouillon:
+            dossier = pathlib.Path(brouillon)
+            dessins.ecrire(dossier)
+            for cle, table in dessins.TABLES.items():
+                with self.subTest(cle=cle):
+                    self.assertEqual(monter_voix_off._dessins_declares(cle, dossier), table)
+
+
+if __name__ == "__main__":
+    unittest.main()
