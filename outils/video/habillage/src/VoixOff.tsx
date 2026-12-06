@@ -21,6 +21,18 @@ import {DUREE_BANDEAU_S, DUREE_CARTON_S, DUREE_GENERIQUE_S} from './Seance';
 /** Le fondu d'un dessin a l'autre. Court : il relie deux idees, il ne les separe pas. */
 const FONDU_S = 0.4;
 
+/** Le fondu d'une etape a la suivante, a l'interieur d'un meme dessin. Plus court encore : ce
+ * n'est pas un changement d'idee, c'est un trait de plus sur la meme feuille. */
+const ETAPE_S = 0.35;
+
+/**
+ * La part du bloc pendant laquelle le dessin se construit. Le reste le laisse entier a l'ecran.
+ *
+ * Sans ce reste, la derniere etape apparaitrait juste avant la coupe et personne ne la lirait :
+ * le dessin complet est justement celui que la voix vient de finir d'expliquer.
+ */
+const CONSTRUCTION = 0.72;
+
 export type Vue = {
   /** Secondes depuis le debut de la bande son, et non depuis le debut du rendu. */
   debut: number;
@@ -28,6 +40,17 @@ export type Vue = {
   /** Nom du fichier dans le dossier public du rendu. Jamais un chemin de disque : une URL `file:`
    * echoue a la lecture, Remotion telechargeant les ressources d'une composition. */
   fichier: string;
+  /**
+   * Les etapes du dessin, dans l'ordre, et cumulatives : l'etape 3 porte les couches 1 a 3.
+   *
+   * C'est ce qui rend l'explicatif anime plutot que fixe. Les notes du script decrivent toutes un
+   * mouvement — « en deux temps », « s'empilent, nommees a mesure », « se remplit ligne a ligne » —
+   * et une image posee d'un coup perd exactement ce que la voix est en train de dire.
+   *
+   * Une figure pas encore decoupee porte ici son seul fichier entier : elle reste fixe, elle ne
+   * disparait pas du film.
+   */
+  etapes: string[];
   titre: string;
 };
 
@@ -55,6 +78,13 @@ const Vue: React.FC<{vue: Vue; hauteur: number}> = ({vue, hauteur}) => {
   const fondu = Math.round(FONDU_S * fps);
   const k = echelle(hauteur);
 
+  const etapes = vue.etapes.length > 0 ? vue.etapes : [vue.fichier];
+  // La premiere etape est la a l'ouverture du bloc ; les suivantes se posent a intervalle egal sur
+  // la part construite. `Math.max(1, …)` garde un intervalle non nul quand le bloc est tres court,
+  // auquel cas les etapes se succedent image par image plutot que de se superposer toutes.
+  const pas = Math.max(1, Math.round((duree * CONSTRUCTION) / etapes.length));
+  const fonduEtape = Math.max(1, Math.round(ETAPE_S * fps));
+
   return (
     <AbsoluteFill
       style={{
@@ -72,10 +102,37 @@ const Vue: React.FC<{vue: Vue; hauteur: number}> = ({vue, hauteur}) => {
         }),
       }}
     >
-      <Img
-        src={staticFile(vue.fichier)}
-        style={{maxWidth: '100%', maxHeight: '72%', objectFit: 'contain'}}
-      />
+      {/*
+        Les etapes sont empilees et non echangees : chacune contient les precedentes, et la nouvelle
+        se pose par-dessus en fondu. Rien ne disparait jamais de l'ecran, ce qui est le propre d'un
+        dessin qu'on complete — un echange ferait clignoter le dessin entier a chaque trait.
+
+        La hauteur est portee par le conteneur et non par chaque image : des images en position
+        absolue n'ont pas de hauteur propre, et la pile s'effondrerait sous le titre.
+      */}
+      <div style={{position: 'relative', width: '100%', height: '72%'}}>
+        {etapes.map((etape, rang) => (
+          <Img
+            key={etape}
+            src={staticFile(etape)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              opacity:
+                rang === 0
+                  ? 1
+                  : interpolate(frame, [rang * pas, rang * pas + fonduEtape], [0, 1], {
+                      extrapolateLeft: 'clamp',
+                      extrapolateRight: 'clamp',
+                      easing: Easing.bezier(0.16, 1, 0.3, 1),
+                    }),
+            }}
+          />
+        ))}
+      </div>
       <div
         style={{
           color: COULEURS.ivoire,

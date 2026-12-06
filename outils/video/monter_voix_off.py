@@ -54,7 +54,8 @@ def _mn_s(secondes: float) -> str:
 
 
 def proprietes(titre: str, parcours: str, mention: str, audio: str, duree_audio: float,
-               blocs, bande, dessins: dict[str, str]) -> dict:
+               blocs, bande, dessins: dict[str, str],
+               etapes: dict[str, list[str]] | None = None) -> dict:
     """Les propriétés que la composition `voix-off` attend, et rien de plus.
 
     Une clé en trop est ignorée par Remotion sans un mot ; une clé manquante rend du vide. Le test
@@ -80,6 +81,10 @@ def proprietes(titre: str, parcours: str, mention: str, audio: str, duree_audio:
         "audio": audio,
         "dureeAudio": duree_audio,
         "vues": [{"debut": p.debut, "fin": p.fin, "fichier": dessins[p.image],
+                  # Les etapes du dessin, qui le construisent sous l'oeil pendant que la voix
+                  # l'explique. Une figure encore sans decoupage garde son image entiere, fixe :
+                  # elle ne doit pas disparaitre du film sous pretexte qu'elle n'est pas animee.
+                  "etapes": (etapes or {}).get(dessins[p.image], [dessins[p.image]]),
                   "titre": p.titre.split(" · ")[-1]} for p in poses],
     }
 
@@ -97,15 +102,27 @@ def duree_de_la_bande(audio: pathlib.Path, ffprobe: str = "ffprobe") -> float:
     return float(rendu.stdout.strip())
 
 
+def npx_du_poste() -> str:
+    """`npx` sous Unix, `npx.cmd` sous Windows : le nom nu n'y est pas un executable.
+
+    `subprocess` sans `shell=True` appelle `CreateProcess`, qui ne connait pas PATHEXT et ne trouve
+    donc pas `npx`. L'echec arrive apres le calage, juste avant le rendu, et ne dit que
+    « fichier introuvable » sans nommer lequel. Et `shell=True` n'est pas la reponse : les
+    proprietes passees contiennent du JSON avec des guillemets et du texte francais, que le shell
+    recouperait.
+    """
+    return "npx.cmd" if sys.platform == "win32" else "npx"
+
+
 def commande_de_rendu(vers: pathlib.Path, props: dict, dossier: pathlib.Path,
-                      concurrence: int = 1, npx: str = "npx") -> list[str]:
+                      concurrence: int = 1, npx: str | None = None) -> list[str]:
     """La commande de rendu, séparée de son exécution pour être lisible par un test.
 
     `--concurrency=1` par défaut, et non le défaut de Remotion : ce poste n'a pas la mémoire pour
     plusieurs onglets de rendu, et un rendu tué à mi-course laisse un fichier qui s'ouvre et qui
     s'arrête au milieu.
     """
-    return [npx, "remotion", "render", COMPOSITION, str(vers),
+    return [npx or npx_du_poste(), "remotion", "render", COMPOSITION, str(vers),
             f"--props={json.dumps(props, ensure_ascii=False)}",
             f"--public-dir={dossier}", f"--concurrency={concurrence}"]
 
@@ -123,6 +140,39 @@ def _dessins_declares(cle: str, dossier: pathlib.Path) -> dict[str, str]:
     return json.loads(fichier.read_text(encoding="utf-8"))
 
 
+def _etapes_declarees(table: dict[str, str], dossier: pathlib.Path) -> dict[str, list[str]]:
+    """Les etapes de chaque figure, relevees sur le disque plutot que demandees a `dessins.py`.
+
+    Le montage ne connait pas la trousse de dessin, et c'est voulu : il monte ce qu'on lui pose,
+    d'ou que viennent les images. Une figure dessinee a la main et deposee en trois fichiers
+    numerotes s'anime donc exactement comme une figure ecrite en code.
+
+    Une figure sans etape garde son image entiere : elle reste fixe, elle ne disparait pas.
+    """
+    trouvees = {}
+    for fichier in dict.fromkeys(table.values()):
+        tige, _, extension = fichier.rpartition(".")
+        suite = sorted(dossier.glob(f"{tige}.*.{extension}"),
+                       key=lambda c: int(c.name[len(tige) + 1:-len(extension) - 1]))
+        if suite:
+            trouvees[fichier] = [c.name for c in suite]
+    return trouvees
+
+
+def _console_en_utf8() -> None:
+    """La console Windows est en cp1252, et le compte rendu du montage est en francais.
+
+    Sans cela, la fleche d'un intervalle fait lever `UnicodeEncodeError` au moment d'afficher le
+    recapitulatif, c'est a dire apres le calage et juste avant de lancer le rendu : tout le travail
+    est fait, rien n'est produit, et la trace ne parle que d'encodage. `errors` reste a "replace"
+    pour qu'une console vraiment incapable degrade l'affichage au lieu d'arreter un rendu.
+    """
+    for flux in (sys.stdout, sys.stderr):
+        essai = getattr(flux, "reconfigure", None)
+        if essai is not None:
+            essai(encoding="utf-8", errors="replace")
+
+
 def main(argv=None) -> int:
     parse = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parse.add_argument("cle", help="la clé du script dans voix_off.VOIX_OFF, par exemple I.2.voix")
@@ -136,6 +186,7 @@ def main(argv=None) -> int:
     parse.add_argument("--mention", default="")
     parse.add_argument("--concurrence", type=int, default=1)
     args = parse.parse_args(argv)
+    _console_en_utf8()
 
     trouve = [(c, t, b) for c, _, t, b in VOIX_OFF if c == args.cle]
     if not trouve:
@@ -148,7 +199,8 @@ def main(argv=None) -> int:
             titre=titre, parcours=args.parcours, mention=args.mention or args.cle,
             audio=args.audio.name, duree_audio=duree_de_la_bande(args.audio), blocs=blocs,
             bande=reperes.segments(json.loads(args.transcription.read_text(encoding="utf-8"))),
-            dessins=_dessins_declares(args.cle, args.dessins))
+            dessins=_dessins_declares(args.cle, args.dessins),
+            etapes=_etapes_declarees(_dessins_declares(args.cle, args.dessins), args.dessins))
     except (MontageImpossible, reperes.CalageImpossible) as refus:
         print(f"montage refusé : {refus}", file=sys.stderr)
         return 1
@@ -156,7 +208,8 @@ def main(argv=None) -> int:
     print(f"{args.cle} : {_mn_s(props['dureeAudio'] + habillage_s())} à l'écran, "
           f"{len(props['vues'])} vues")
     for vue in props["vues"]:
-        print(f"  {vue['debut']:6.1f}s → {vue['fin']:6.1f}s  {vue['fichier']:<22} {vue['titre']}")
+        print(f"  {vue['debut']:6.1f}s → {vue['fin']:6.1f}s  "
+              f"{len(vue['etapes']):>2} etapes  {vue['titre']}")
 
     args.vers.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(commande_de_rendu(args.vers, props, args.dessins, args.concurrence),

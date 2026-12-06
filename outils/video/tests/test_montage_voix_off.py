@@ -156,3 +156,76 @@ class TestLaCompositionDeVoixOff(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLesEtapesDUnDessin(unittest.TestCase):
+    """Un dessin se construit sous l'oeil pendant que la voix l'explique.
+
+    Les notes du script decrivent toutes un mouvement : « en deux temps », « s'empilent, nommees a
+    mesure », « se remplit ligne a ligne ». Une image fixe perd exactement ce que la voix dit au
+    moment ou elle le dit. Chaque vue porte donc la suite de ses etapes, et la composition les
+    enchaine dans le temps du bloc.
+    """
+
+    ETAPES = {"s02-01.svg": ["s02-01.1.svg", "s02-01.2.svg"],
+              "s02-02.svg": ["s02-02.1.svg", "s02-02.2.svg", "s02-02.3.svg"]}
+
+    def _avec_etapes(self):
+        return monter_voix_off.proprietes(
+            titre="T", parcours="P", mention="M", audio="a.m4a", duree_audio=DUREE,
+            blocs=BLOCS, bande=BANDE, dessins=DESSINS, etapes=self.ETAPES)
+
+    def test_chaque_vue_porte_ses_etapes_dans_l_ordre(self):
+        vues = self._avec_etapes()["vues"]
+        self.assertEqual([v["etapes"] for v in vues],
+                         [self.ETAPES["s02-01.svg"], self.ETAPES["s02-02.svg"]])
+
+    def test_sans_etapes_declarees_la_vue_garde_son_image_entiere(self):
+        """Une figure encore sans decoupage ne doit pas disparaitre du film : elle reste fixe."""
+        for vue in _proprietes()["vues"]:
+            with self.subTest(vue["fichier"]):
+                self.assertEqual(vue["etapes"], [vue["fichier"]])
+
+    def test_aucune_etape_n_est_un_chemin_de_disque(self):
+        """Remotion telecharge les ressources : une URL `file:` echoue a la lecture."""
+        for vue in self._avec_etapes()["vues"]:
+            for etape in vue["etapes"]:
+                with self.subTest(etape):
+                    self.assertNotIn("/", etape)
+                    self.assertNotIn("\\", etape)
+
+    def test_la_composition_declare_exactement_les_cles_d_une_vue(self):
+        """Une cle en trop est ignoree sans un mot ; une cle manquante rend du vide."""
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        corps = source.split("export type Vue = {")[1].split("\n};")[0]
+        attendues = set(re.findall(r"^\s*(\w+)\??:", corps, re.M))
+        self.assertEqual(set(self._avec_etapes()["vues"][0]), attendues)
+
+    def test_la_composition_enchaine_les_etapes_dans_le_temps_du_bloc(self):
+        """Sans cela, les etapes existent dans les proprietes et rien ne bouge a l'ecran."""
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        self.assertIn("etapes", source)
+        self.assertIn("useCurrentFrame", source)
+
+
+class TestLaCommandeDeRendu(unittest.TestCase):
+    def test_elle_appelle_le_npx_du_poste(self):
+        """Sous Windows, `npx` nu n'est pas un executable : `CreateProcess` ignore PATHEXT.
+
+        L'echec tombe apres le calage, juste avant le rendu, et ne dit que « fichier introuvable »
+        sans nommer lequel. Constate sur ce poste, un rendu entier perdu a cette ligne.
+        """
+        import pathlib as _p
+        commande = monter_voix_off.commande_de_rendu(
+            _p.Path("film.mp4"), _proprietes(), _p.Path("dessins"))
+        attendu = "npx.cmd" if sys.platform == "win32" else "npx"
+        self.assertEqual(commande[0], attendu)
+
+    def test_les_proprietes_restent_un_argument_entier(self):
+        """Elles portent du JSON et du texte francais : un passage par le shell les recouperait."""
+        import pathlib as _p
+        commande = monter_voix_off.commande_de_rendu(
+            _p.Path("film.mp4"), _proprietes(), _p.Path("dessins"))
+        props = [a for a in commande if a.startswith("--props=")]
+        self.assertEqual(len(props), 1)
+        self.assertIn('"vues"', props[0])

@@ -129,6 +129,50 @@ class TestChaqueFigure(unittest.TestCase):
                 self.assertRegex(titre, r"[a-z]")
 
 
+class TestLesEtapes(unittest.TestCase):
+    """Une figure est une suite de couches : c'est ce qui la rend animee plutot que fixe."""
+
+    def test_chaque_figure_declare_son_nombre_d_etapes(self):
+        self.assertEqual(set(dessins.ETAPES), set(dessins.FIGURES))
+
+    def test_une_etape_de_plus_ajoute_du_dessin_et_n_en_retire_jamais(self):
+        """Une image qui se vide d'un plan a l'autre se lit comme une erreur, pas comme un propos."""
+        for nom, faire in dessins.FIGURES.items():
+            for rang in range(1, dessins.ETAPES[nom]):
+                with self.subTest(nom=nom, rang=rang):
+                    avant = faire(rang).elements
+                    apres = faire(rang + 1).elements
+                    self.assertEqual(apres[:len(avant)], avant)
+                    self.assertGreater(len(apres), len(avant))
+
+    def test_la_derniere_etape_est_l_image_complete(self):
+        """Sans cela, le film s'arreterait avant la fin du dessin que la voix vient d'expliquer."""
+        for nom, faire in dessins.FIGURES.items():
+            with self.subTest(nom=nom):
+                self.assertEqual(faire(dessins.ETAPES[nom]).rendre(), faire().rendre())
+
+    def test_aucune_etape_n_est_vide(self):
+        for nom, faire in dessins.FIGURES.items():
+            for rang in range(1, dessins.ETAPES[nom] + 1):
+                with self.subTest(nom=nom, rang=rang):
+                    self.assertTrue(faire(rang).elements)
+
+    def test_le_nom_d_une_etape_reste_un_svg(self):
+        """Un fichier qui ne finit pas par .svg n'est pas servi comme une image, et sort blanc."""
+        for nom in dessins.FIGURES:
+            for etape in dessins.etapes_d_une_figure(nom):
+                with self.subTest(etape=etape):
+                    self.assertTrue(etape.endswith(".svg"))
+                    self.assertNotEqual(etape, nom)
+
+    def test_les_etapes_sont_dans_l_ordre_d_apparition(self):
+        for nom in dessins.FIGURES:
+            with self.subTest(nom=nom):
+                etapes = dessins.etapes_d_une_figure(nom)
+                self.assertEqual(len(etapes), dessins.ETAPES[nom])
+                self.assertEqual(etapes[0], dessins.nom_d_etape(nom, 1))
+
+
 class TestEcrire(unittest.TestCase):
     def test_pose_les_svg_et_les_tables(self):
         with tempfile.TemporaryDirectory() as brouillon:
@@ -139,6 +183,8 @@ class TestEcrire(unittest.TestCase):
                 self.assertTrue((dossier / f"{cle}.json").is_file())
                 for fichier in table.values():
                     self.assertTrue((dossier / fichier).is_file())
+                    for etape in dessins.etapes_d_une_figure(fichier):
+                        self.assertTrue((dossier / etape).is_file(), etape)
             for chemin in ecrits:
                 self.assertTrue(chemin.exists())
 
