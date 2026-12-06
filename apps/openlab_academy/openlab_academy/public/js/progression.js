@@ -28,9 +28,9 @@
   var REFUS = 'SeanceInachevee'
   var AVIS = 'avis'
   var NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
-  // Le verrou natif ne refuse pas : il rend 200 avec `locked`, le titre de la lecon demandee et
-  // l'adresse de repli. Seule cette demande-la est relue ; cloner chaque reponse reussie du LMS
-  // couterait cher pour rien.
+  // Le verrou natif ne refuse pas : il rend 200 avec `locked`, le titre de la leçon demandée et
+  // l'adresse de repli. Seule cette demande-là est relue ; cloner chaque réponse réussie du LMS
+  // coûterait cher pour rien.
   var OUVERTURE = 'lms.lms.utils.get_lesson'
   var ETOILES = 5
   // Le LMS lance plusieurs demandes pour une même page : sans ce garde-fou, deux refus ouvriraient
@@ -82,11 +82,18 @@
     ;(d.head || d.documentElement).appendChild(balise)
   }
 
-  /** Un mot a l'apprenant, en haut de la page. Un seul a la fois, et jamais de balisage.
+  /** Retire le mot courant, s'il y en a un. La leçon vient de s'ouvrir : le laisser dire
+   * « cette page reste vide » par-dessus serait un mensonge de plus. */
+  function oter_le_mot() {
+    var ancien = d && d.querySelector('[data-ol-mot]')
+    if (ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien)
+  }
+
+  /** Un mot à l'apprenant, en haut de la page. Un seul à la fois, et jamais de balisage.
    *
    * Le refus du verrou n'est pas une erreur : le serveur rend 200 avec `locked`, et l'interface du
    * LMS suit l'adresse de repli sans rien dire. L'apprenant tape une adresse, atterrit ailleurs, et
-   * ne sait ni qu'il a ete refuse ni pourquoi. Le mot ne remplace pas le renvoi, il le nomme.
+   * ne sait ni qu'il a été refusé ni pourquoi. Le mot ne remplace pas le renvoi, il le nomme.
    *
    * Il vit hors de la barre du bouton : `poser()` efface `[data-ol-barre]` chaque seconde, et le
    * mot partirait avec elle.
@@ -102,7 +109,7 @@
     boite.setAttribute('role', 'status')
     var ligne = d.createElement('p')
     ligne.className = 'ol-mot-texte'
-    // textContent, jamais innerHTML : le titre de la lecon vient du serveur.
+    // textContent, jamais innerHTML : le titre de la leçon vient du serveur.
     ligne.textContent = texte
     boite.appendChild(ligne)
     var actions = d.createElement('div')
@@ -305,11 +312,11 @@
       })
   }
 
-  /** Nomme le refus du verrou, et rend la reponse intacte pour que le LMS fasse son renvoi.
+  /** Nomme le refus du verrou, et rend la réponse intacte pour que le LMS fasse son renvoi.
    *
    * `not_found` voyage avec `locked` exactement pour qu'on ne mente pas ici : envoyer travailler
-   * les lecons precedentes pour ouvrir une lecon qui n'existe pas serait un mensonge, et le LMS
-   * distingue les deux cas precisement pour qu'on puisse le dire.
+   * les leçons précédentes pour ouvrir une leçon qui n'existe pas serait un mensonge, et le
+   * LMS distingue les deux cas précisément pour qu'on puisse le dire.
    */
   function dire_le_verrou(adresse, reponse) {
     if (adresse.indexOf(OUVERTURE) === -1) return reponse
@@ -335,7 +342,7 @@
       })
   }
 
-  /** Le mot qui remplace la page vide apres « Plus tard », et rouvre les etoiles. */
+  /** Le mot qui remplace la page vide après « Plus tard », et rouvre les étoiles. */
   function reprendre(lecon, titre, propositions, soi, args) {
     dire(
       'Pour ouvrir cette leçon, il reste à noter ' +
@@ -345,11 +352,14 @@
         libelle: 'Noter maintenant',
         faire: function () {
           demander(titre, propositions).then(function (avis) {
+            if (avis === 0) return null
             if (!avis || !avis.etoiles) return reprendre(lecon, titre, propositions, soi, args)
             return noter(lecon, avis).then(function (depose) {
-              // Depose : la lecon s'ouvre maintenant. On relit l'adresse courante, que le LMS
-              // n'a jamais quittee, plutot que de deviner ou renvoyer.
-              if (depose && w.location) w.location.reload ? w.location.reload() : null
+              if (!depose) return reprendre(lecon, titre, propositions, soi, args)
+              oter_le_mot()
+              // Déposée : la leçon s'ouvre maintenant. On recharge l'adresse courante, que le
+              // LMS n'a jamais quittée, plutôt que de deviner où renvoyer.
+              if (w.location && w.location.reload) w.location.reload()
             })
           })
         },
@@ -382,15 +392,24 @@
           var propositions = Array.isArray(corps.points) ? corps.points : []
           var titre = typeof corps.titre === 'string' ? corps.titre : ''
           return demander(titre, propositions).then(function (avis) {
+            // `demander` rend 0 quand un popup est déjà ouvert : le LMS lance plusieurs
+            // demandes par page, et la seconde n'est pas un refus de l'apprenant. L'annoncer
+            // comme tel écrirait « cette page reste vide » sous un popup qu'il remplit.
+            if (avis === 0) return reponse
             if (!avis || !avis.etoiles) {
-              // « Plus tard » laissait l'apprenant sur la lecon refusee, dont le LMS n'a jamais
-              // recu le contenu : une page entierement vide, sans la moindre issue. Le refus reste
+              // « Plus tard » laissait l'apprenant sur la leçon refusée, dont le LMS n'a jamais
+              // reçu le contenu : une page entièrement vide, sans la moindre issue. Le refus reste
               // un refus, mais il se voit, et la note se reprend d'un clic.
               reprendre(corps.lecon, titre, propositions, soi, args)
               return reponse
             }
             return noter(corps.lecon, avis).then(function (depose) {
-              if (!depose) return reponse
+              if (!depose) {
+                // Rien n'est parti, et la page restera vide : le dire, et laisser de quoi reprendre.
+                reprendre(corps.lecon, titre, propositions, soi, args)
+                return reponse
+              }
+              oter_le_mot()
               // Rejeu : c'est la réponse de la seconde demande que reçoit le LMS, qui enchaîne.
               return origine.apply(soi, args)
             })

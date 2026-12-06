@@ -22,6 +22,10 @@ let etatRendu: { travail_acheve: boolean; manques: string[]; suivante: string; t
   titre_suivante: '',
 }
 
+/** Ce que rend le depot d'une note. Les tests qui eprouvent l'echec le remplacent ; partout
+    ailleurs il reussit, comme le serveur le fait. */
+let depotRendu: () => Response = () => new Response(JSON.stringify({ message: 'ok' }), { status: 200 })
+
 function etatParDefaut(): Response {
   return new Response(JSON.stringify({ message: etatRendu }), {
     status: 200,
@@ -69,7 +73,7 @@ const REFUS = {
 function fenetre(...reponses: Response[]): Fenetre {
   const file = [...reponses]
   const espion = vi.fn(async (url: string) => {
-    if (String(url).indexOf(NOTER) !== -1) return json({ message: 'ok' }, 200)
+    if (String(url).indexOf(NOTER) !== -1) return depotRendu()
     // Le script demande aussi l'état de la séance au chargement, pour dessiner le bouton. Cet
     // appel répond à part : sans cela il consommerait la file et décalerait tous les autres.
     if (String(url).indexOf(ETAT_SEANCE) !== -1) return etatParDefaut()
@@ -566,5 +570,60 @@ describe('le refus du verrou, dit à l’apprenant', () => {
     valider()?.click()
     await souffler()
     expect(JSON.parse(depot(w)?.body ?? 'null').lecon).toBe(PRECEDENTE)
+  })
+})
+
+describe('le mot ne doit pas mentir', () => {
+  beforeEach(() => {
+    globalThis.document.body.innerHTML = ''
+    etatRendu = { travail_acheve: true, manques: [], suivante: '', titre_suivante: '' }
+    depotRendu = () => new Response(JSON.stringify({ message: 'ok' }), { status: 200 })
+  })
+
+  it('ne pose rien quand un second refus arrive sous un popup déjà ouvert', async () => {
+    // Le LMS lance plusieurs demandes par page. La seconde trouve le popup ouvert et n'en
+    // rouvre pas : ce n'est pas un refus de l'apprenant, et l'annoncer comme tel écrirait
+    // « cette page reste vide » sous un popup qu'il est en train de remplir.
+    const w = fenetre(json(REFUS))
+    charger(w)
+    void ouvrir(w)
+    await souffler()
+    expect(popup()).not.toBeNull()
+    void ouvrir(w)
+    await souffler()
+    expect(mot()).toBeNull()
+  })
+
+  it('efface le mot dès que la note est déposée', async () => {
+    // Sinon « cette page reste vide » reste affiché au-dessus de la leçon qui vient de s'ouvrir.
+    const w = fenetre(json(REFUS), json({ message: 'ok' }, 200))
+    charger(w)
+    void ouvrir(w)
+    await souffler()
+    globalThis.document.querySelector<HTMLElement>('.ol-avis [data-fermer]')?.click()
+    await souffler()
+    expect(mot()).not.toBeNull()
+    globalThis.document.querySelector<HTMLElement>('[data-ol-mot-noter]')?.click()
+    await souffler()
+    etoile(5)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    expect(mot()).toBeNull()
+  })
+
+  it('laisse de quoi reprendre quand le dépôt de la note échoue', async () => {
+    // Sans cela, l'apprenant retrouve la page blanche sans savoir que rien n'est parti.
+    depotRendu = () => json({ exc_type: 'ValidationError' }, 500)
+    const w = fenetre(json(REFUS))
+    charger(w)
+    void ouvrir(w)
+    await souffler()
+    etoile(3)?.click()
+    await souffler()
+    valider()?.click()
+    await souffler()
+    expect(mot()).not.toBeNull()
+    expect(globalThis.document.querySelector('[data-ol-mot-noter]')).not.toBeNull()
   })
 })
