@@ -122,6 +122,10 @@ def deposer(dossier: str, seance: str, contenu: bytes) -> str:
     try:
         with os.fdopen(poignee, "wb") as flux:
             flux.write(contenu)
+        # `mkstemp` cree en 0600, pour que personne ne lise un fichier en cours d'ecriture. Un
+        # fichier servi doit l'etre : la ou nginx tourne sous un autre compte que l'application,
+        # un 0600 donne un 404 muet, et la lecon jouerait un film que le disque porte pourtant.
+        os.chmod(provisoire, 0o644)
         os.replace(provisoire, cible)
     except BaseException:
         pathlib.Path(provisoire).unlink(missing_ok=True)

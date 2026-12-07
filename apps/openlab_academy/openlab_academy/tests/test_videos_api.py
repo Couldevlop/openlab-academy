@@ -171,6 +171,13 @@ class TestLeDepot(FrappeTestCase):
             pose = inventaire_videos_frappe.deposer_et_poser(dossier, "", MP4)
         self.assertTrue((self.racine / pose["chemin"]).is_file())
 
+    def test_le_fichier_depose_est_lisible_par_le_serveur_de_fichiers(self):
+        """0600 ici donnerait un 404 muet la ou nginx ne tourne pas sous le compte de l'application."""
+        dossier, _livre = next(iter(inventaire_videos_frappe._parcours_livres()))
+        inventaire_videos_frappe.deposer(dossier, "02", MP4)
+        mode = (self.racine / dossier / "s02-intro.mp4").stat().st_mode & 0o777
+        self.assertEqual(mode & 0o044, 0o044, f"mode {mode:o}")
+
     def test_la_deuxieme_barriere_tient_si_le_domaine_cede(self):
         """Elle est injoignable depuis l'API : c'est tout l'interet de la verifier ici."""
         with mock.patch.object(inventaire_videos_frappe, "chemin_de_video", return_value="../dehors.mp4"), \
