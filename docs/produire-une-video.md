@@ -256,8 +256,15 @@ d'emploi :
 | | |
 | --- | --- |
 | `decouper.py` | silences retirés, reprises coupées, son à −16 LUFS, rendu `.mp4` |
+| `nettoyer_voix.py` | grondement, souffles et niveau d'une prise de voix off, avant montage |
 | `sous_titrer.py` | transcription whisper.cpp, `.srt` à corriger, liste de relecture guidée |
 | `habiller.py` | carton, bandeau, sous-titres, plaque de fin, par Remotion |
+
+Un explicatif de voix off ne passe pas par `decouper.py`, et c'est par là qu'il perdait son
+nettoyage : la prise entrait dans Remotion telle qu'elle sortait du micro, donc sans passe-haut,
+sans porte sur les respirations et sans normalisation. `nettoyer_voix.py` fait ce travail-là, et
+seulement celui-là — il ne coupe ni ne décale rien, parce que les instants des dessins sont
+calculés sur la transcription de la prise.
 
 Chacun s'exécute seul et affiche ce qu'il va faire avant de le faire. Aucun ne décide à votre place :
 `decouper` écrit sa liste de coupes pour que vous la relisiez, `sous_titrer` rend une proposition et la
