@@ -162,6 +162,41 @@ class TestLeTexteSuitLaVoix(unittest.TestCase):
                     self.assertEqual([e["amorce"] for e in etapes], dessins.AMORCES[fichier])
 
 
+class TestLesEtiquettesDeBarre(unittest.TestCase):
+    """Une etiquette ne deborde jamais de sa barre : elle sort a cote, ou elle n'est pas posee.
+
+    « … le reste du vocabulaire » debordait de sa barre dans le film de la seance 02, et le film
+    etait en ligne quand on l'a vu. La trousse refuse un texte qui sort du dessin, jamais un texte
+    qui sort de la boite ou on a voulu le mettre : c'est le seul debordement qu'aucune garde
+    n'attrapait.
+    """
+
+    def test_une_etiquette_qui_tient_est_posee_dans_la_barre(self):
+        d = dessins.Dessin(960, 540, "essai")
+        dessins._etiquette_de_barre(d, 100, 50, 300, "Abidjan", taille=15, gras=False,
+                                    couleur="s1")
+        self.assertIn('x="116"', d.elements[0])
+
+    def test_une_etiquette_trop_longue_sort_apres_la_barre(self):
+        d = dessins.Dessin(960, 540, "essai")
+        dessins._etiquette_de_barre(d, 100, 50, 160, "… le reste du vocabulaire", taille=15,
+                                    gras=False, couleur="attenue")
+        self.assertIn('x="276"', d.elements[0])
+
+    def test_aucune_etiquette_du_classement_ne_deborde_de_sa_barre(self):
+        """La garde porte sur les donnees reelles : un mot rallonge se deplacera tout seul."""
+        for mot, longueur in dessins._CLASSEMENT:
+            d = dessins.Dessin(960, 540, "essai")
+            dessins._etiquette_de_barre(d, 50, 50, longueur, mot, taille=15, gras=False,
+                                        couleur="attenue")
+            depart = float(re.search(r'x="([\d.]+)"', d.elements[0]).group(1))
+            fin = depart + dessins.largeur_estimee(mot, 15)
+            dedans = depart < 50 + longueur
+            self.assertFalse(dedans and fin > 50 + longueur,
+                             f"« {mot} » commence dans sa barre et en sort : {fin:.0f} > "
+                             f"{50 + longueur:.0f}")
+
+
 class TestLesEtapes(unittest.TestCase):
     """Une figure est une suite de couches : c'est ce qui la rend animee plutot que fixe."""
 

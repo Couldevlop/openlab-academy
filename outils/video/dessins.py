@@ -42,7 +42,7 @@ from typing import Callable
 RACINE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE.parents[1] / "docs" / "Ressources" / "schemas"))
 
-from trousse import Dessin  # noqa: E402
+from trousse import Dessin, largeur_estimee  # noqa: E402
 
 # Le cadre commun : seize neuviemes, la pleine largeur utile de la composition.
 LARGEUR, HAUTEUR = 960.0, 540.0
@@ -489,6 +489,26 @@ def _d1_ne_repond_pas(d: Dessin) -> None:
     d.texte(235, 400, "lui ne répond pas", taille=17, gras=True, couleur="critique")
 
 
+MARGE_D_ETIQUETTE = 16.0
+
+
+def _etiquette_de_barre(d: Dessin, x: float, y: float, largeur: float, mot: str, *,
+                        taille: float, gras: bool, couleur: str) -> None:
+    """Le mot dans sa barre, ou juste apres elle quand la barre est trop courte pour le tenir.
+
+    « … le reste du vocabulaire » debordait de sa barre dans le film de la seance 02, et personne ne
+    l'a vu avant que le film soit en ligne : la trousse refuse un texte qui sort du dessin, jamais
+    un texte qui sort de la boite ou on a voulu le mettre.
+
+    La longueur d'une barre dit un rang ; elle n'est donc pas negociable, et c'est l'etiquette qui
+    sort. Le choix se fait sur la mesure, et non a l'oeil : un mot rallonge d'une syllabe se
+    deplacera tout seul la prochaine fois.
+    """
+    tient = largeur_estimee(mot, taille) * (1.04 if gras else 1.0) + 2 * MARGE_D_ETIQUETTE <= largeur
+    depart = x + MARGE_D_ETIQUETTE if tient else x + largeur + MARGE_D_ETIQUETTE
+    d.texte(depart, y, mot, taille=taille, gras=gras, ancre="start", couleur=couleur)
+
+
 # La seance met en garde contre le pourcentage : « le but n'est pas de deviner un pourcentage, qui
 # depend du modele et de son entrainement ». Le dessin montre donc un rang, jamais un chiffre, et
 # ne nomme que les deux villes dont la seance parle. Le reste du vocabulaire reste le reste.
@@ -501,9 +521,10 @@ def _d1_il_classe(d: Dessin) -> None:
     d.texte(700, 196, "il classe", taille=22, gras=True, couleur="s1")
     for rang, (mot, longueur) in enumerate(_CLASSEMENT):
         y = 230 + rang * 52
-        d.boite(545, y, longueur, 38, teinte="s1" if rang == 0 else "attenue", rayon=6)
-        d.texte(560, y + 25, mot, taille=15, gras=(rang == 0), ancre="start",
-                couleur="s1" if rang == 0 else "attenue")
+        teinte = "s1" if rang == 0 else "attenue"
+        d.boite(545, y, longueur, 38, teinte=teinte, rayon=6)
+        _etiquette_de_barre(d, 545, y + 25, longueur, mot, taille=15, gras=(rang == 0),
+                            couleur=teinte)
     d.texte(730, 400, "un score pour chaque mot de son vocabulaire", taille=14, couleur="encre2")
 
 
@@ -520,13 +541,14 @@ def _d2_une_probabilite(d: Dessin) -> None:
     for rang, (mot, longueur) in enumerate(_MOTS):
         y = 140 + rang * 62
         d.boite(50, y, longueur, 40, teinte="attenue", rayon=6)
-        d.texte(66, y + 26, mot, taille=15, ancre="start", couleur="attenue")
+        _etiquette_de_barre(d, 50, y + 26, longueur, mot, taille=15, gras=False,
+                            couleur="attenue")
 
 
 def _d2_passe_devant(d: Dessin) -> None:
     """Le classement a un gagnant, et c'est tout ce qui le distingue."""
     d.boite(50, 140, _MOTS[0][1], 40, teinte="s1", rayon=6)
-    d.texte(66, 166, _MOTS[0][0], taille=15, gras=True, ancre="start", couleur="s1")
+    _etiquette_de_barre(d, 50, 166, _MOTS[0][1], _MOTS[0][0], taille=15, gras=True, couleur="s1")
     d.texte(240, 350, "Yamoussoukro passe devant Abidjan", taille=16, gras=True, couleur="s1")
 
 

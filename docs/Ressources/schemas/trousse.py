@@ -68,6 +68,11 @@ def _largeur_estimee(texte: str, taille: float) -> float:
     return 0.55 * taille * len(texte)
 
 
+# Publique sous ce nom : la trousse refuse un texte qui sort du dessin, jamais un texte qui sort de
+# la boite ou on a voulu le mettre. Un appelant qui place lui-meme doit donc pouvoir mesurer avant.
+largeur_estimee = _largeur_estimee
+
+
 @dataclass
 class Dessin:
     """Accumulateur d'éléments SVG. L'ordre d'ajout est l'ordre de rendu."""
