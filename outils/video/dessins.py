@@ -461,7 +461,269 @@ def _c4_une_page(d: Dessin) -> None:
 # ces amorces ne sont pas, mot pour mot et dans l'ordre, les lignes du bloc qui la montre : c'est
 # ce qui empeche le texte affiche de deriver de ce qui est dit.
 
+# --- Seance 02, bloc 1 : une question, et ce qu'il en fait --------------------------------------
+
+_S2T1 = "Une question posée à un modèle, et ce qu'il en fait"
+
+
+def _d1_phrase(d: Dessin) -> None:
+    """La phrase inachevee, en grand, et le curseur au bout : rien n'a encore ete repondu."""
+    d.texte(LARGEUR / 2, 108, "« La capitale politique de la Côte d'Ivoire est", taille=25,
+            gras=True)
+    d.ajouter('<rect x="760" y="88" width="4" height="28" fill="var(--encre)"/>')
+
+
+def _d1_vous_attendez(d: Dessin) -> None:
+    """Ce que l'humain croit demander : une reponse, en bulle de discussion."""
+    d.boite(70, 200, 330, 130, teinte="attenue", tirets=True, rayon=22)
+    d.ajouter('<path d="M 130 330 L 130 368 L 180 330 z" fill="var(--surface)"'
+              ' stroke="var(--attenue)" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    d.texte(235, 250, "vous attendez", taille=18, couleur="attenue")
+    d.texte(235, 280, "une réponse", taille=20, gras=True, couleur="attenue")
+
+
+def _d1_ne_repond_pas(d: Dessin) -> None:
+    """La barre qui raye l'attente : ce n'est pas ce qui se passe dans la machine."""
+    d.ajouter('<line x1="96" y1="272" x2="374" y2="272" stroke="var(--critique)"'
+              ' stroke-width="3" stroke-linecap="round"/>')
+    d.texte(235, 400, "lui ne répond pas", taille=17, gras=True, couleur="critique")
+
+
+def _d1_il_classe(d: Dessin) -> None:
+    """Ce qu'il fait reellement : un classement de mots, du plus probable au moins probable."""
+    d.fleche(420, 265, 520, 265, teinte="s1")
+    d.texte(700, 196, "il classe", taille=22, gras=True, couleur="s1")
+    for rang, (mot, part) in enumerate(
+            [("Yamoussoukro", 0.62), ("Abidjan", 0.21), ("Bouaké", 0.05)]):
+        y = 230 + rang * 52
+        d.boite(545, y, 150 + 190 * part, 38, teinte="s1" if rang == 0 else "attenue",
+                rayon=6)
+        d.texte(560, y + 25, mot, taille=15, gras=(rang == 0), ancre="start",
+                couleur="s1" if rang == 0 else "attenue")
+        d.texte(915, y + 25, f"{part:.2f}".replace(".", ","), taille=14, ancre="end",
+                couleur="encre2")
+    d.texte(730, 400, "un score pour chaque mot de son vocabulaire", taille=14, couleur="encre2")
+
+
+# --- Seance 02, bloc 2 : il ne fait qu'une chose ------------------------------------------------
+
+_S2T2 = "La seule opération : classer les mots possibles, en tirer un, recommencer"
+_MOTS = [("Yamoussoukro", 0.62), ("Abidjan", 0.21), ("Bouaké", 0.05), ("Korhogo", 0.02)]
+
+
+def _d2_une_probabilite(d: Dessin) -> None:
+    """Le vocabulaire entier recoit un score, a chaque tour."""
+    d.texte(240, 58, "Pour chaque mot du vocabulaire,", taille=19, gras=True)
+    d.texte(240, 84, "une probabilité.", taille=19, gras=True, couleur="encre2")
+    for rang, (mot, part) in enumerate(_MOTS):
+        y = 120 + rang * 54
+        d.boite(50, y, 130 + 190 * part, 40, teinte="attenue", rayon=6)
+        d.texte(66, y + 26, mot, taille=15, ancre="start", couleur="attenue")
+        d.texte(420, y + 26, f"{part:.2f}".replace(".", ","), taille=14, ancre="end",
+                couleur="encre2")
+
+
+def _d2_passe_devant(d: Dessin) -> None:
+    """Le classement a un gagnant, et c'est tout ce qui le distingue."""
+    d.boite(50, 120, 130 + 190 * _MOTS[0][1], 40, teinte="s1", rayon=6)
+    d.texte(66, 146, _MOTS[0][0], taille=15, gras=True, ancre="start", couleur="s1")
+    d.texte(240, 350, "Yamoussoukro passe devant Abidjan", taille=16, gras=True, couleur="s1")
+
+
+def _d2_il_en_tire_un(d: Dessin) -> None:
+    """Le mot tire rejoint la phrase, et le tour recommence : la boucle est la, entiere."""
+    d.fleche(450, 140, 560, 180, teinte="s1", courbe=0.3)
+    d.boite(560, 160, 350, 70, teinte="s1", rayon=10)
+    d.texte(580, 192, "… est Yamoussoukro", taille=17, gras=True, ancre="start", couleur="s1")
+    d.texte(735, 250, "la phrase s'allonge d'un mot", taille=14, couleur="encre2")
+    d.fleche(880, 280, 480, 280, teinte="s2", courbe=0.35)
+    d.texte(680, 318, "et tout recommence", taille=15, gras=True, couleur="s2")
+
+
+def _d2_tient_la(d: Dessin) -> None:
+    d.texte(735, 392, "Tout ce qu'un modèle sait faire tient là.", taille=18, gras=True)
+
+
+def _d2_le_dialogue(d: Dessin) -> None:
+    """Les trois usages qu'on prend pour des facultes distinctes, et qui sont la meme boucle."""
+    for rang, nom in enumerate(["le dialogue", "le raisonnement apparent", "l'appel d'outil"]):
+        d.texte(575 + rang * 155, 432, nom, taille=13, couleur="encre2")
+    d.texte(735, 468, "la même opération, répétée", taille=16, gras=True, couleur="encre2")
+
+
+# --- Seance 02, bloc 3 : les cinq etapes, toujours les memes ------------------------------------
+
+_S2T3 = "Les cinq étapes d'un passage, et la boucle qui les reprend"
+_ETAPES_LLM = [
+    ("1 · Jetons", "le texte est découpé", "s1"),
+    ("2 · Plongements", "chaque jeton, un point", "s2"),
+    ("3 · Attention", "regarder ce qui précède", "s3"),
+    ("4 · Dernière couche", "un score par mot", "critique"),
+    ("5 · Échantillonnage", "un mot est tiré", "bon"),
+]
+
+
+def _d3_etape(rang: int) -> Poser:
+    """Une etape de la chaine, a sa place fixe, avec la fleche qui mene a la suivante."""
+    nom, quoi, teinte = _ETAPES_LLM[rang]
+
+    def poser(d: Dessin) -> None:
+        x = 36 + rang * 184
+        d.boite(x, 150, 160, 110, teinte=teinte, rayon=10)
+        d.texte(x + 80, 186, nom, taille=15, gras=True, couleur=teinte)
+        d.texte(x + 80, 216, quoi, taille=12, couleur="encre2")
+        if rang:
+            d.fleche(x - 22, 205, x - 4, 205, teinte="attenue")
+
+    return poser
+
+
+def _d3_la_boucle_repart(d: Dessin) -> None:
+    """La fleche de retour : c'est elle qui fait une phrase, et non un mot."""
+    d.fleche(876, 300, 116, 300, teinte="s1", courbe=0.3)
+    d.texte(496, 380, "et la boucle repart, un mot à la fois", taille=17, gras=True,
+            couleur="s1")
+    d.texte(496, 412, "rien d'autre ne se passe entre deux mots", taille=13, couleur="encre2")
+
+
+# --- Seance 02, bloc 4 : trois consequences -----------------------------------------------------
+
+_S2T4 = "Trois conséquences, et presque tous les échecs qu'on lui reproche"
+
+
+def _d4_aucune_source(d: Dessin) -> None:
+    """Rien n'est consulte : la bibliotheque est fermee pendant la reponse."""
+    d.texte(LARGEUR / 2, 56, "Il ne consulte aucune source au moment de répondre.", taille=20,
+            gras=True)
+    d.boite(50, 110, 270, 150, teinte="attenue", tirets=True, rayon=10)
+    for rang in range(4):
+        x = 76 + rang * 58
+        d.ajouter(f'<rect x="{x}" y="140" width="34" height="90" rx="3" fill="none"'
+                  ' stroke="var(--attenue)" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    d.texte(185, 286, "fermée pendant la réponse", taille=13, couleur="attenue")
+    d.texte(185, 312, "il produit le plus probable", taille=15, gras=True, couleur="critique")
+
+
+def _d4_souvenir_et_invention(d: Dessin) -> None:
+    """Les deux etiquettes sont identiques de l'interieur : c'est tout le probleme."""
+    d.boite(360, 110, 240, 92, teinte="s1", rayon=8)
+    d.texte(480, 162, "souvenir", taille=17, gras=True, couleur="s1")
+    d.boite(360, 222, 240, 92, teinte="s1", rayon=8)
+    d.texte(480, 274, "invention", taille=17, gras=True, couleur="s1")
+    d.texte(480, 348, "rien en lui ne les distingue", taille=14, couleur="encre2")
+    d.texte(480, 374, "il ne sait pas qu'il ignore", taille=15, gras=True, couleur="critique")
+
+
+def _d4_aucune_memoire(d: Dessin) -> None:
+    """Deux appels, et rien entre les deux : pas un oubli, une absence."""
+    d.boite(640, 110, 130, 80, teinte="s2", rayon=8)
+    d.texte(705, 156, "appel 1", taille=15, gras=True, couleur="s2")
+    d.boite(790, 110, 130, 80, teinte="s2", rayon=8)
+    d.texte(855, 156, "appel 2", taille=15, gras=True, couleur="s2")
+    d.ajouter('<line x1="772" y1="150" x2="788" y2="150" stroke="var(--attenue)"'
+              ' stroke-width="2" stroke-dasharray="4 4"/>')
+    d.texte(780, 216, "aucune mémoire entre les deux", taille=13, couleur="encre2")
+
+
+def _d4_un_texte_que_vous_payez(d: Dessin) -> None:
+    """Ce qu'on appelle memoire : l'historique renvoye en entier, et facture en entier."""
+    d.boite(640, 250, 280, 104, teinte="attention", rayon=8)
+    d.texte(780, 282, "tout l'historique, renvoyé", taille=15, gras=True, couleur="attention")
+    d.texte(780, 310, "à chaque appel", taille=14, couleur="encre2")
+    d.texte(780, 340, "et facturé à chaque appel", taille=14, gras=True, couleur="critique")
+    d.fleche(900, 200, 900, 244, teinte="critique")
+
+
+# --- Seance 02, bloc 5 : ce que la seance ouvre -------------------------------------------------
+
+_S2T5 = "Ce que la séance 02 ouvre, et ce que vous saurez faire à la fin"
+_DANS_LA_BOITE = [
+    ("les jetons", "et ce qu'ils coûtent", "s1"),
+    ("les plongements", "le sens par la proximité", "s2"),
+    ("l'attention", "et son masque causal", "s3"),
+    ("l'échantillonnage", "le hasard, réglé", "bon"),
+]
+
+
+def _d5_la_boite_en_entier(d: Dessin) -> None:
+    d.texte(LARGEUR / 2, 70, "La séance 02 ouvre la boîte en entier.", taille=26, gras=True)
+
+
+def _d5_ce_qu_elle_contient(d: Dessin) -> None:
+    """Les quatre pieces nommees dans la phrase, dans l'ordre ou elle les nomme."""
+    for rang, (nom, quoi, teinte) in enumerate(_DANS_LA_BOITE):
+        x = 36 + rang * 228
+        d.boite(x, 118, 204, 96, teinte=teinte, rayon=10)
+        d.texte(x + 102, 152, nom, taille=16, gras=True, couleur=teinte)
+        d.texte(x + 102, 182, quoi, taille=12, couleur="encre2")
+
+
+def _d5_fonction_workflow_agent(d: Dessin) -> None:
+    """Le premier acquis : savoir nommer ce que le besoin demande, avant d'ecrire du code."""
+    d.texte(LARGEUR / 2, 276, "À la fin, vous saurez dire ce que votre besoin demande.",
+            taille=17, couleur="encre2")
+    for rang, mot in enumerate(["une fonction", "un workflow", "un agent"]):
+        x = 180 + rang * 230
+        d.boite(x, 300, 190, 54, teinte="s1", rayon=27)
+        d.texte(x + 95, 333, mot, taille=17, gras=True, couleur="s1")
+
+
+def _d5_choisir_et_chiffrer(d: Dessin) -> None:
+    """Le second acquis : trois gestes, et le dernier est une facture."""
+    for rang, geste in enumerate(
+            ["choisir un modèle", "le faire tourner chez vous", "estimer sa facture"]):
+        x = 180 + rang * 230
+        d.ajouter(f'<circle cx="{x + 95}" cy="386" r="5" fill="var(--s2)"/>')
+        d.texte(x + 95, 418, geste, taille=14, couleur="encre2")
+    d.texte(LARGEUR / 2, 486, "02 · Les modèles de langage, de l'intérieur", taille=18, gras=True)
+
+
 _COUCHES: dict[str, tuple[str, list[Couche]]] = {
+    "une-question-et-ce-qu-il-en-fait.svg": (_S2T1, [
+        ("« La capitale politique de la Côte d'Ivoire est… »", _d1_phrase),
+        ("Vous attendez une réponse.", _d1_vous_attendez),
+        ("Lui ne répond pas.", _d1_ne_repond_pas),
+        ("Il classe.", _d1_il_classe),
+    ]),
+    "il-ne-fait-qu-une-chose.svg": (_S2T2, [
+        ("Pour chaque mot de son vocabulaire, il calcule une probabilité.", _d2_une_probabilite),
+        ("Yamoussoukro passe devant Abidjan.", _d2_passe_devant),
+        ("Il en tire un, l'ajoute à la phrase, et recommence.", _d2_il_en_tire_un),
+        ("Tout ce qu'un modèle de langage sait faire tient là.", _d2_tient_la),
+        ("Le dialogue, le raisonnement apparent, l'appel d'outil : cette opération, répétée.",
+         _d2_le_dialogue),
+    ]),
+    "les-cinq-etapes-d-un-passage.svg": (_S2T3, [
+        ("Le texte est découpé en jetons.", _d3_etape(0)),
+        ("Chaque jeton devient un point, dans un espace où la proximité dit la parenté de sens.",
+         _d3_etape(1)),
+        ("Les couches d'attention laissent chaque jeton regarder ceux qui le précèdent.",
+         _d3_etape(2)),
+        ("La dernière couche donne un score à chaque mot possible.", _d3_etape(3)),
+        ("L'échantillonnage en tire un.", _d3_etape(4)),
+        ("Et la boucle repart.", _d3_la_boucle_repart),
+    ]),
+    "trois-consequences.svg": (_S2T4, [
+        ("Il ne consulte aucune source au moment de répondre : il produit le plus probable.",
+         _d4_aucune_source),
+        ("Il ne sait pas qu'il ignore, parce que rien en lui ne distingue le souvenir de "
+         "l'invention.",
+         _d4_souvenir_et_invention),
+        ("Il n'a aucune mémoire entre deux appels.", _d4_aucune_memoire),
+        ("Ce que vous appelez mémoire est un texte que vous renvoyez, et que vous payez.",
+         _d4_un_texte_que_vous_payez),
+    ]),
+    "la-boite-ouverte-en-entier.svg": (_S2T5, [
+        ("La séance 02 ouvre la boîte en entier.", _d5_la_boite_en_entier),
+        ("Les jetons et ce qu'ils coûtent, les plongements, l'attention et son masque causal, "
+         "l'échantillonnage.",
+         _d5_ce_qu_elle_contient),
+        ("À la fin, vous saurez dire si votre besoin demande une fonction, un workflow ou un "
+         "agent.",
+         _d5_fonction_workflow_agent),
+        ("Et vous saurez choisir un modèle, le faire tourner chez vous, et estimer sa facture.",
+         _d5_choisir_et_chiffrer),
+    ]),
     "prompt-n-est-pas-une-conversation.svg": (_T1, [
         ("Un prompt n'est pas une conversation.", _b1_conversation),
         ("C'est un composant de votre logiciel.", _b1_composant),
@@ -554,6 +816,27 @@ AMORCES = {nom: [amorce for amorce, _poser in couches]
 # quelles jusqu'a `monter_voix_off`, qui cherche chacune ici. Une note retouchee dans `voix_off.py`
 # et pas ici fait echouer le montage, et `test_dessins.py` le dit avant.
 TABLES = {
+    "I.2.voix": {
+        "Dessin : la phrase inachevée avec son curseur, la réponse attendue rayée, et le "
+        "classement de mots qui la remplace.":
+            "une-question-et-ce-qu-il-en-fait.svg",
+
+        "Dessin : le vocabulaire classé par probabilité, le mot tiré qui rejoint la phrase, et la "
+        "flèche qui ramène au début.":
+            "il-ne-fait-qu-une-chose.svg",
+
+        "Dessin : les cinq étapes d'un passage posées l'une après l'autre, et la flèche de retour "
+        "qui les reprend.":
+            "les-cinq-etapes-d-un-passage.svg",
+
+        "Dessin : la source fermée pendant la réponse, le souvenir et l'invention indiscernables, "
+        "et l'historique renvoyé puis facturé à chaque appel.":
+            "trois-consequences.svg",
+
+        "Carton de fin : les quatre pièces de la boîte, puis les trois mots « fonction · workflow "
+        "· agent », et les trois gestes qui restent.":
+            "la-boite-ouverte-en-entier.svg",
+    },
     "I.3.voix": {
         "Dessin en deux temps : une bulle de discussion qui s'efface, remplacée par un fichier "
         "versionné avec son numéro de version.": "prompt-n-est-pas-une-conversation.svg",

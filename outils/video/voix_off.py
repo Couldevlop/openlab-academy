@@ -51,7 +51,8 @@ VOIX_OFF = [
         "Vous attendez une réponse.",
         "Lui ne répond pas.",
         "Il classe."],
-       "Dessin : la phrase inachevée, en grand, curseur qui clignote au bout."),
+       "Dessin : la phrase inachevée avec son curseur, la réponse attendue rayée, et le "
+       "classement de mots qui la remplace."),
 
       ("0:14 – 0:38 · Il ne fait qu'une chose",
        ["Pour chaque mot de son vocabulaire, il calcule une probabilité.",
@@ -59,8 +60,8 @@ VOIX_OFF = [
         "Il en tire un, l'ajoute à la phrase, et recommence.",
         "Tout ce qu'un modèle de langage sait faire tient là.",
         "Le dialogue, le raisonnement apparent, l'appel d'outil : cette opération, répétée."],
-       "Dessin animé : barres de probabilité qui se classent, puis un mot tiré qui rejoint la "
-       "phrase ; la phrase s'allonge d'un mot, et les barres se recalculent."),
+       "Dessin : le vocabulaire classé par probabilité, le mot tiré qui rejoint la phrase, et "
+       "la flèche qui ramène au début."),
 
       ("0:38 – 1:06 · Les cinq étapes, toujours les mêmes",
        ["Le texte est découpé en jetons.",
@@ -69,16 +70,16 @@ VOIX_OFF = [
         "La dernière couche donne un score à chaque mot possible.",
         "L'échantillonnage en tire un.",
         "Et la boucle repart."],
-       "Reprendre la figure « anatomie-llm.svg » de la séance, révélée étape par étape, avec la "
-       "flèche de retour qui boucle sur la première."),
+       "Dessin : les cinq étapes d'un passage posées l'une après l'autre, et la flèche de "
+       "retour qui les reprend."),
 
       ("1:06 – 1:30 · Trois conséquences, et presque tous les échecs",
        ["Il ne consulte aucune source au moment de répondre : il produit le plus probable.",
         "Il ne sait pas qu'il ignore, parce que rien en lui ne distingue le souvenir de l'invention.",
         "Il n'a aucune mémoire entre deux appels.",
         "Ce que vous appelez mémoire est un texte que vous renvoyez, et que vous payez."],
-       "Trois dessins qui se posent l'un après l'autre : une bibliothèque fermée à clé, un dé "
-       "truqué, un seau percé que l'on remplit à chaque tour."),
+       "Dessin : la source fermée pendant la réponse, le souvenir et l'invention "
+       "indiscernables, et l'historique renvoyé puis facturé à chaque appel."),
 
       ("1:30 – 1:52 · Ce que la séance ouvre",
        ["La séance 02 ouvre la boîte en entier.",
@@ -86,8 +87,8 @@ VOIX_OFF = [
         "l'échantillonnage.",
         "À la fin, vous saurez dire si votre besoin demande une fonction, un workflow ou un agent.",
         "Et vous saurez choisir un modèle, le faire tourner chez vous, et estimer sa facture."],
-       "Carton de fin : le titre de la séance, puis les trois mots « fonction · workflow · agent » "
-       "sur une seule ligne.")]),
+       "Carton de fin : les quatre pièces de la boîte, puis les trois mots « fonction · "
+       "workflow · agent », et les trois gestes qui restent.")]),
 
     ("I.3.voix", "03", "Le prompting, pratiques qui tiennent à la mesure",
      [("0:00 – 0:16 · Ce n'est pas une conversation",
