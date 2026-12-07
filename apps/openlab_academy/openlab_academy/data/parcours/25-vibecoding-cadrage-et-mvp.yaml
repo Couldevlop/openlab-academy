@@ -1,0 +1,29 @@
+# Sous-parcours 3 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 3 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding III : de l'idée au MVP, cadrage produit et interface"
+short_introduction: >-
+  Définir ce qui doit être construit avant de demander à l'IA de le construire :
+  utilisateurs, parcours, critères d'acceptation, écrans et états.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un agent construit ce qu'on lui décrit, y compris le flou. Cette partie produit le cahier qui rend la suite vérifiable : problème, utilisateurs, périmètre minimal, récits utilisateurs, critères d'acceptation, parcours et états d'interface.</p>
+  <p><b>Prérequis :</b> les deux premières parties, ou savoir piloter un agent dans un dépôt cadré.</p>
+  <p><b>Format :</b> cinq séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 3 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de design graphique. L'interface y est traitée comme un contrat de parcours et d'états, pas comme une charte visuelle.</p>
+couverture: couverture-vibecoding-cadrage-et-mvp.svg
+tags: [Vibecoding, Cadrage produit, MVP, Parcours utilisateur, Accessibilité]
+card_gradient: Purple
+programme:
+  - titre: "Bloc 1 — Le produit avant le code"
+    seances:
+      - "01 · Utilisateur, problème, valeur : écrire un brief qu'on peut contester"
+      - "02 · MVP, priorités et exclusions : décider ce qu'on ne fera pas"
+      - "03 · Récits utilisateurs, critères d'acceptation et règles métier"
+  - titre: "Bloc 2 — Les écrans et leurs états"
+    seances:
+      - "04 · Parcours, navigation, écrans : chargement, vide, erreur, succès, droits manquants"
+      - "05 · Accessibilité de base, et maquettes données à l'agent comme référence"

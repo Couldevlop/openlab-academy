@@ -1,0 +1,30 @@
+# Sous-parcours 2 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 2 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding II : prompting, contexte et prise en main de Claude Code"
+short_introduction: >-
+  Donner des instructions qu'un agent peut exécuter, tenir un contexte utile et
+  l'enfermer dans un périmètre que l'on a choisi.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un prompt vague produit du code vague, et une session qui dérive produit des contradictions. Cette partie installe la séquence qui tient : cadrer, planifier, faire valider le plan, implémenter, relire. Elle configure ensuite l'agent pour qu'il agisse dans un périmètre écrit et revu.</p>
+  <p><b>Prérequis :</b> la première partie, ou son équivalent : savoir ce qu'est un jeton, une fenêtre de contexte et un agent. Un poste avec Node.js, Git et un accès à Claude Code.</p>
+  <p><b>Format :</b> six séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 2 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un catalogue de formules magiques. Les prompts qui tiennent sont ceux qui disent le résultat attendu et ses critères, pas ceux qui dictent une solution.</p>
+couverture: couverture-vibecoding-prompting-et-claude-code.svg
+tags: [Vibecoding, Prompting, Contexte, Claude Code, Permissions]
+card_gradient: Blue
+programme:
+  - titre: "Bloc 1 — Écrire pour un agent"
+    seances:
+      - "01 · L'anatomie d'un prompt : contexte, objectif, contraintes, format, critères de réussite"
+      - "02 · Séparer les phases : exploration, clarification, plan, implémentation, revue"
+      - "03 · Le contexte comme ressource : ce qu'on donne, ce qu'on résume, ce qu'on jette"
+  - titre: "Bloc 2 — Borner l'agent"
+    seances:
+      - "04 · Installer Claude Code et écrire son premier CLAUDE.md"
+      - "05 · Permissions, sandbox et points de reprise : ce que chacun couvre, et ce qu'il ne couvre pas"
+      - "06 · Git comme filet : branche par tâche, diff relu, restauration"

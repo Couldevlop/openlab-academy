@@ -1,0 +1,30 @@
+# Sous-parcours 7 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 7 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding VII : sécurité du code, des données et de la chaîne agentique"
+short_introduction: >-
+  Prévenir les failles que le code généré introduit, et celles qu'une extension tierce
+  fait entrer avec les droits du développeur.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un skill, un plugin ou un serveur MCP est du code et des instructions tiers qui s'exécutent avec vos droits. Cette partie traite les deux chaînes à la fois : celle de l'application, et celle de l'agent qui l'écrit.</p>
+  <p><b>Prérequis :</b> les six premières parties. Les ateliers se font sur du code de laboratoire, marqué et inoffensif.</p>
+  <p><b>Format :</b> six séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 7 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de test d'intrusion. L'application en fonctionnement est le sujet de la partie suivante.</p>
+couverture: couverture-vibecoding-securite-du-code.svg
+tags: [Vibecoding, OWASP, Secrets, Dépendances, Injection de prompt]
+card_gradient: Red
+programme:
+  - titre: "Bloc 1 — La chaîne applicative"
+    seances:
+      - "01 · Modéliser une menace simple : actifs, acteurs, surfaces, impacts"
+      - "02 · OWASP Top 10 appliqué à ce que l'agent écrit"
+      - "03 · Secrets et dépendances : rotation, révocation, typosquatting et noms hallucinés"
+  - titre: "Bloc 2 — La chaîne agentique"
+    seances:
+      - "04 · Injection de prompt directe et indirecte : un fichier, une issue, une page web"
+      - "05 · La triade dangereuse, et comment en casser un côté"
+      - "06 · Auditer un skill, un plugin ou un serveur MCP avant de l'installer"

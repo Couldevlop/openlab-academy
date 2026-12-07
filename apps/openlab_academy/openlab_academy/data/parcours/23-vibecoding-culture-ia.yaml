@@ -1,0 +1,29 @@
+# Sous-parcours 1 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 1 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding I : la culture IA dont un développeur a besoin"
+short_introduction: >-
+  Comprendre ce que calcule un modèle de langage, ce qu'est un agent et où s'arrête sa
+  fiabilité. Avant de lui confier une ligne de code.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un développeur qui confie du code à un agent sans savoir ce que l'agent calcule accepte ses erreurs sans les voir. Cette partie donne le vocabulaire et les repères qui permettent de juger une réponse : jetons, fenêtre de contexte, hallucination, outils, boucle, permissions. Elle ne forme pas des ingénieurs en apprentissage automatique.</p>
+  <p><b>Prérequis :</b> savoir lire du code, comprendre les bases d'une application web et utiliser un terminal. Aucun prérequis en apprentissage automatique ni en mathématiques.</p>
+  <p><b>Format :</b> cinq séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 1 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours d'ingénierie des modèles. Entraînement, affinage, calcul sur processeur graphique et architecture des transformeurs restent hors sujet ici.</p>
+couverture: couverture-vibecoding-culture-ia.svg
+tags: [Vibecoding, Culture IA, Modèles de langage, Agents, Limites]
+card_gradient: Green
+programme:
+  - titre: "Bloc 1 — Ce que calcule un modèle de langage"
+    seances:
+      - "01 · IA, apprentissage automatique, apprentissage profond, IA générative : quatre mots, quatre choses"
+      - "02 · Jetons et fenêtre de contexte : ce que coûte une question, ce qui tient dedans"
+      - "03 · Plongements, recherche sémantique et RAG : chercher avant de répondre"
+  - titre: "Bloc 2 — De l'assistant à l'agent"
+    seances:
+      - "04 · Hallucinations, connaissances datées et vérification : la grille de lecture"
+      - "05 · Agent, outils, boucle et permissions : l'anatomie, et pourquoi l'autonomie se borne"

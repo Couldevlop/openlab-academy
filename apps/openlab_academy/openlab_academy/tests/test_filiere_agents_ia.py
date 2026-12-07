@@ -9,6 +9,7 @@ Chaque partie se suit et se certifie seule : elle est gratuite, ouverte sur sa c
 trois heures par séance et se ferme sur un jalon rendu. Le projet final, lui, n'est pas quatre
 projets : les trois premiers jalons déposent les pièces que la quatrième partie relit dans sa grille.
 """
+import dataclasses
 import unittest
 
 from openlab_academy.domain.parcours import Bloc, Module, Parcours, valider_video
@@ -119,9 +120,17 @@ class TestDecoupage(unittest.TestCase):
 
     def test_les_seances_sont_identiques_a_celles_du_parcours_entier(self):
         """Deux copies des mêmes dix-huit séances vivent dans le dépôt tant que le bloc est livré :
-        celle-ci est la seule garantie qu'une correction faite d'un côté n'a pas été oubliée de l'autre."""
-        entier = [m for b in self.bloc.blocs for m in b.modules]
-        decoupees = [m for partie in self.parties for b in partie.blocs for m in b.modules]
+        celle-ci est la seule garantie qu'une correction faite d'un côté n'a pas été oubliée de l'autre.
+
+        La vidéo est le seul champ qui ne se compare pas : son chemin commence par le dossier du
+        sous-parcours (« 19-agents-ia-comprendre/s02-intro.mp4 »), et le bloc entier n'a pas de dossier
+        à lui. Exiger l'égalité y obligerait à inventer une seconde adresse pour le même film, que la
+        règle de nommage ne permet pas. Tout le reste du contenu continue de devoir coïncider.
+        """
+        sans_video = dataclasses.replace
+        entier = [sans_video(m, video="") for b in self.bloc.blocs for m in b.modules]
+        decoupees = [sans_video(m, video="") for partie in self.parties for b in partie.blocs
+                     for m in b.modules]
         self.assertEqual(decoupees, entier)
 
     def test_chaque_partie_porte_les_seances_annoncees(self):

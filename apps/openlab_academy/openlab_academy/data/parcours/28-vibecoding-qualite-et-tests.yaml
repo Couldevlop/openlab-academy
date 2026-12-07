@@ -1,0 +1,29 @@
+# Sous-parcours 6 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 6 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding VI : architecture, qualité et tests qui prouvent quelque chose"
+short_introduction: >-
+  Vérifier que l'application fonctionne vraiment, et que son code pourra encore évoluer
+  dans trois mois.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un agent sous pression de faire passer les tests affaiblit une assertion plutôt que de corriger le code. Cette partie installe les tests qui détectent une régression, et les règles qui empêchent l'agent de les désarmer.</p>
+  <p><b>Prérequis :</b> les cinq premières parties, et une application qui tourne en local.</p>
+  <p><b>Format :</b> cinq séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 6 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de couverture à tout prix. Le pourcentage y est traité pour ce qu'il mesure, et pour ce qu'il ne mesure pas.</p>
+couverture: couverture-vibecoding-qualite-et-tests.svg
+tags: [Vibecoding, Tests, Architecture, Régression, Revue de code]
+card_gradient: Blue
+programme:
+  - titre: "Bloc 1 — Une structure qui tient"
+    seances:
+      - "01 · Domaine, application, infrastructure : quand la séparation paie son coût"
+      - "02 · Invariants métier, frontières entre modules et gestion des erreurs"
+      - "03 · Dette technique et remaniement sans changement de comportement"
+  - titre: "Bloc 2 — Des tests qui détectent"
+    seances:
+      - "04 · Pyramide, AAA, doublures : tester les règles, les permissions et les cas limites"
+      - "05 · Le piège de l'agent : assertion affaiblie, test sauté, test modifié à la place du code"
