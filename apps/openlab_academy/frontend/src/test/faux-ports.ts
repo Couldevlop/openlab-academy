@@ -7,6 +7,7 @@ import type {
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
+  DepotVideos,
   DepotRelecture,
   DepotRetour,
   Horloge,
@@ -70,6 +71,14 @@ export function fauxDepotPilotage() {
   } satisfies DepotPilotage
 }
 
+/** Vidéos : inventaire vide et dépôt retenu, pour que l'écran s'éprouve sans réseau. */
+export function fauxDepotVideos() {
+  return {
+    inventaire: vi.fn<DepotVideos['inventaire']>(async () => []),
+    deposer: vi.fn<DepotVideos['deposer']>(async () => ({ chemin: '19-a/s03-intro.mp4', adresse: '/files/x.mp4' })),
+  } satisfies DepotVideos
+}
+
 /** Session sans droit d'agent, sauf mention contraire. */
 export function fausseSession() {
   return {
@@ -114,6 +123,7 @@ export function fauxPorts() {
     paiement: fauxDepotPaiement(),
     intendance: fauxDepotIntendance(),
     pilotage: fauxDepotPilotage(),
+    videos: fauxDepotVideos(),
     compte: fauxCompte(),
     session: fausseSession(),
     navigateur: fauxNavigateur(),
