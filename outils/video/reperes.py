@@ -150,7 +150,44 @@ def caler_etapes(amorces, bande, debut: float, fin: float) -> tuple[float, ...]:
             raise EtapeIntrouvable(
                 f"étape « {amorce[:50]} » introuvable entre {poses[-1]:.1f}s et {fin:.1f}s")
         poses.append(quand)
-    return tuple(poses)
+    return _etaler_dans_le_souffle(poses, list(amorces), bande, fin)
+
+
+def _fin_du_segment(instant: float, bande, fin: float) -> float:
+    """La fin du segment qui commence a `instant` : le segment suivant, ou la coupe du bloc."""
+    suivants = [i for i, _ in bande if i > instant]
+    return min(suivants[0], fin) if suivants else fin
+
+
+def _etaler_dans_le_souffle(poses, amorces, bande, fin: float) -> tuple[float, ...]:
+    """Plusieurs lignes du script dans un seul segment : elles se partagent sa duree.
+
+    whisper decoupe sur la respiration, pas sur la ponctuation. « Vous attendez une reponse, lui ne
+    repond pas, il classe. » est un seul segment de la prise de la seance 02, et ses trois traits se
+    posaient donc tous sur son premier instant : le dessin se completait d'un coup, et « il classe »
+    etait a l'ecran cinq secondes avant d'etre dit.
+
+    Le partage est au prorata du texte, parce que c'est ce que la voix passe a le dire. C'est une
+    approximation, et elle n'a cours qu'a l'interieur d'un segment : des que la bande distingue deux
+    instants, ce sont eux qui decident, et rien n'est reparti.
+    """
+    etales = list(poses)
+    rang = 0
+    while rang < len(etales):
+        suite = rang
+        while suite + 1 < len(etales) and etales[suite + 1] == etales[rang]:
+            suite += 1
+        if suite > rang:
+            depart = etales[rang]
+            borne = _fin_du_segment(depart, bande, fin)
+            parts = [max(len(amorce), 1) for amorce in amorces[rang:suite + 1]]
+            total = sum(parts)
+            avance = 0
+            for pas, part in enumerate(parts[:-1]):
+                avance += part
+                etales[rang + pas + 1] = depart + (borne - depart) * avance / total
+        rang = suite + 1
+    return tuple(etales)
 
 
 def caler(blocs, bande, duree: float) -> tuple[Repere, ...]:

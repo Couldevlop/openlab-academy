@@ -170,6 +170,29 @@ class TestLeCalageDesEtapes(unittest.TestCase):
             self.BANDE, debut=12.2, fin=32.0)
         self.assertEqual(list(poses), sorted(poses))
 
+    BANDE_D_UN_SEUL_SOUFFLE = (
+        (0.0, "La capitale politique de la Cote d'Ivoire est"),
+        (3.8, "Vous attendez une reponse, lui ne repond pas, il classe."),
+        (10.4, "Pour chaque mot de son vocabulaire, il calcule une probabilite."))
+
+    def test_trois_lignes_dans_un_souffle_se_partagent_sa_duree(self):
+        """whisper decoupe sur la respiration, pas sur la ponctuation.
+
+        « Vous attendez une reponse, lui ne repond pas, il classe. » est un seul segment, et les
+        trois traits se posaient tous sur son premier instant : le dessin se completait d'un coup,
+        et « il classe » etait a l'ecran cinq secondes avant d'etre dit. Ils se partagent desormais
+        la duree du segment, au prorata de leur texte.
+        """
+        poses = reperes.caler_etapes(
+            ("« La capitale politique de la Côte d'Ivoire est… »", "Vous attendez une réponse.",
+             "Lui ne répond pas.", "Il classe."),
+            self.BANDE_D_UN_SEUL_SOUFFLE, debut=0.0, fin=10.4)
+        self.assertEqual(poses[0], 0.0)
+        self.assertEqual(list(poses), sorted(set(poses)), poses)
+        for quand in poses[1:]:
+            self.assertGreaterEqual(quand, 3.8)
+            self.assertLess(quand, 10.4)
+
     def test_aucune_etape_ne_deborde_la_fin_du_bloc(self):
         """Une etape posee apres la coupe n'apparaitrait jamais a l'ecran."""
         with self.assertRaises(reperes.CalageImpossible):

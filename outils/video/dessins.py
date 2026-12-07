@@ -489,50 +489,50 @@ def _d1_ne_repond_pas(d: Dessin) -> None:
     d.texte(235, 400, "lui ne répond pas", taille=17, gras=True, couleur="critique")
 
 
+# La seance met en garde contre le pourcentage : « le but n'est pas de deviner un pourcentage, qui
+# depend du modele et de son entrainement ». Le dessin montre donc un rang, jamais un chiffre, et
+# ne nomme que les deux villes dont la seance parle. Le reste du vocabulaire reste le reste.
+_CLASSEMENT = [("Yamoussoukro", 320.0), ("Abidjan", 230.0), ("… le reste du vocabulaire", 160.0)]
+
+
 def _d1_il_classe(d: Dessin) -> None:
     """Ce qu'il fait reellement : un classement de mots, du plus probable au moins probable."""
     d.fleche(420, 265, 520, 265, teinte="s1")
     d.texte(700, 196, "il classe", taille=22, gras=True, couleur="s1")
-    for rang, (mot, part) in enumerate(
-            [("Yamoussoukro", 0.62), ("Abidjan", 0.21), ("Bouaké", 0.05)]):
+    for rang, (mot, longueur) in enumerate(_CLASSEMENT):
         y = 230 + rang * 52
-        d.boite(545, y, 150 + 190 * part, 38, teinte="s1" if rang == 0 else "attenue",
-                rayon=6)
+        d.boite(545, y, longueur, 38, teinte="s1" if rang == 0 else "attenue", rayon=6)
         d.texte(560, y + 25, mot, taille=15, gras=(rang == 0), ancre="start",
                 couleur="s1" if rang == 0 else "attenue")
-        d.texte(915, y + 25, f"{part:.2f}".replace(".", ","), taille=14, ancre="end",
-                couleur="encre2")
     d.texte(730, 400, "un score pour chaque mot de son vocabulaire", taille=14, couleur="encre2")
 
 
 # --- Seance 02, bloc 2 : il ne fait qu'une chose ------------------------------------------------
 
 _S2T2 = "La seule opération : classer les mots possibles, en tirer un, recommencer"
-_MOTS = [("Yamoussoukro", 0.62), ("Abidjan", 0.21), ("Bouaké", 0.05), ("Korhogo", 0.02)]
+_MOTS = _CLASSEMENT
 
 
 def _d2_une_probabilite(d: Dessin) -> None:
     """Le vocabulaire entier recoit un score, a chaque tour."""
     d.texte(240, 58, "Pour chaque mot du vocabulaire,", taille=19, gras=True)
     d.texte(240, 84, "une probabilité.", taille=19, gras=True, couleur="encre2")
-    for rang, (mot, part) in enumerate(_MOTS):
-        y = 120 + rang * 54
-        d.boite(50, y, 130 + 190 * part, 40, teinte="attenue", rayon=6)
+    for rang, (mot, longueur) in enumerate(_MOTS):
+        y = 140 + rang * 62
+        d.boite(50, y, longueur, 40, teinte="attenue", rayon=6)
         d.texte(66, y + 26, mot, taille=15, ancre="start", couleur="attenue")
-        d.texte(420, y + 26, f"{part:.2f}".replace(".", ","), taille=14, ancre="end",
-                couleur="encre2")
 
 
 def _d2_passe_devant(d: Dessin) -> None:
     """Le classement a un gagnant, et c'est tout ce qui le distingue."""
-    d.boite(50, 120, 130 + 190 * _MOTS[0][1], 40, teinte="s1", rayon=6)
-    d.texte(66, 146, _MOTS[0][0], taille=15, gras=True, ancre="start", couleur="s1")
+    d.boite(50, 140, _MOTS[0][1], 40, teinte="s1", rayon=6)
+    d.texte(66, 166, _MOTS[0][0], taille=15, gras=True, ancre="start", couleur="s1")
     d.texte(240, 350, "Yamoussoukro passe devant Abidjan", taille=16, gras=True, couleur="s1")
 
 
 def _d2_il_en_tire_un(d: Dessin) -> None:
     """Le mot tire rejoint la phrase, et le tour recommence : la boucle est la, entiere."""
-    d.fleche(450, 140, 560, 180, teinte="s1", courbe=0.3)
+    d.fleche(400, 160, 560, 185, teinte="s1", courbe=0.3)
     d.boite(560, 160, 350, 70, teinte="s1", rayon=10)
     d.texte(580, 192, "… est Yamoussoukro", taille=17, gras=True, ancre="start", couleur="s1")
     d.texte(735, 250, "la phrase s'allonge d'un mot", taille=14, couleur="encre2")
