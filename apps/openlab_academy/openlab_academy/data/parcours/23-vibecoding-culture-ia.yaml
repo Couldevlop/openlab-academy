@@ -1,7 +1,10 @@
 # Sous-parcours 1 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
 # Il reprend la journée 1 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
-# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+#
+# Le fichier reste annoncé tant que les cinq séances et le jalon ne sont pas écrits : `statut`
+# passera à `complet` quand le dernier le sera. Les blocs ci-dessous ne sont donc lus par personne
+# pour l'instant, et c'est voulu : une fiche ne promet que ce qui existe.
 statut: a_venir
 domaine: ia
 title: "Vibecoding I : la culture IA dont un développeur a besoin"
@@ -27,3 +30,408 @@ programme:
     seances:
       - "04 · Hallucinations, connaissances datées et vérification : la grille de lecture"
       - "05 · Agent, outils, boucle et permissions : l'anatomie, et pourquoi l'autonomie se borne"
+gratuit: true
+acces_limite_a_la_cohorte: true
+mise_en_avant: false
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+blocs:
+  - title: "Bloc 1 — Ce que calcule un modèle de langage"
+    modules:
+      - num: "01"
+        title: "IA, apprentissage automatique, apprentissage profond, IA générative : quatre mots, quatre choses"
+        contenu: >-
+          Quatre mots circulent comme s'ils étaient interchangeables, et ils ne le sont pas. Cette séance
+          les sépare, puis montre ce que la distinction change dans le travail d'un développeur : ce qu'on
+          peut attendre d'un outil, ce qu'on doit vérifier, et ce qu'on ne lui demandera jamais. Elle pose
+          ensuite les trois familles d'apprentissage, situe la génération de texte dans cet ensemble, et
+          se termine par un classement à la main de dix phrases entendues dans un bureau. Aucune
+          mathématique, aucun entraînement de modèle : le but est de parler juste, puis de juger juste.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs, et ils se vérifient. Un : définir en une phrase chacun des quatre mots,
+              intelligence artificielle, apprentissage automatique, apprentissage profond, IA générative,
+              et dire lequel contient lequel. Deux : devant un outil présenté comme intelligent, dire à
+              quelle famille il appartient, et en déduire ce qu'il sait faire et ce qu'il ne saura pas
+              faire. Trois : reconnaître, dans une phrase de réunion, la confusion qui coûte cher, celle
+              qui fait attendre d'un générateur de texte une garantie qu'aucun générateur de texte ne
+              donne.
+
+              Ce que cette séance ne fera pas : expliquer comment on entraîne un modèle, ce qu'est une
+              descente de gradient, ni comment une couche d'attention est calculée. Ces sujets existent,
+              ils sont passionnants, et ils ne servent à rien pour décider si l'on peut confier une tâche
+              à un agent. Le parcours les laisse à ceux qui construisent les modèles.
+
+              Un mot sur la méthode. Chaque notion est introduite par le problème qu'elle résout, pas par
+              sa définition. Une définition apprise sans son problème se récite et ne s'applique pas.
+            figures:
+              - nom: familles-apprentissage.svg
+                legende: "Les quatre mots, et ce que chacun contient : des ensembles emboîtés, pas des synonymes"
+          - titre: "Le problème d'abord : quatre mots employés l'un pour l'autre"
+            texte: >-
+              Voici quatre phrases, toutes entendues dans des équipes de développement. « On va mettre de
+              l'IA dans le produit. » « L'IA a appris nos données. » « Le modèle a compris la demande du
+              client. » « On lui demandera de calculer la facture, il est intelligent. » Chacune contient
+              une erreur, et chacune coûte quelque chose de différent.
+
+              La première ne dit rien : IA est un mot de catalogue, pas une technique. Elle ne permet ni
+              d'estimer un coût, ni de choisir une bibliothèque, ni d'écrire un test. La deuxième confond
+              entraînement et contexte : un modèle que vous appelez par une interface de programmation n'a
+              rien appris de vos données, il les a lues dans la question que vous venez de lui envoyer, et
+              il les aura oubliées au prochain appel. La troisième prête au modèle une compréhension qu'il
+              n'a pas, et fait sauter l'étape de reformulation qui aurait levé l'ambiguïté. La quatrième
+              est la plus coûteuse : elle confie un calcul à un système dont la sortie est un texte
+              vraisemblable, et personne ne relira le montant.
+
+              La séance entière sert à ne plus produire ces quatre phrases. Pas par purisme de
+              vocabulaire : parce que chacune d'elles, dans un projet, finit par un défaut en production.
+            tableaux:
+              - titre: "Quatre phrases courantes, et ce qu'elles coûtent"
+                entetes: ["Ce qui se dit", "Ce qui est faux", "Ce que ça coûte"]
+                lignes:
+                  - ["On va mettre de l'IA dans le produit", "IA ne nomme aucune technique", "Aucun chiffrage, aucun test possible"]
+                  - ["L'IA a appris nos données", "Lire n'est pas apprendre", "On croit à une mémoire qui n'existe pas"]
+                  - ["Le modèle a compris la demande", "Il reproduit des régularités de forme", "On saute l'étape de reformulation"]
+                  - ["Il est intelligent, il calculera", "Il écrit un nombre vraisemblable", "Un montant faux que personne ne relit"]
+          - titre: "La notion : quatre ensembles emboîtés"
+            texte: >-
+              Les quatre mots désignent des ensembles qui se contiennent, du plus large au plus étroit.
+
+              L'intelligence artificielle est le domaine entier : tout programme qui accomplit une tâche
+              pour laquelle on attribuait jusque-là de l'intelligence à un humain. Un moteur d'échecs des
+              années quatre-vingt-dix en fait partie, et il ne contient pas une ligne d'apprentissage : il
+              explore un arbre de coups avec des règles écrites à la main. Retenez ce cas, il suffit à
+              casser l'équation IA égale apprentissage.
+
+              L'apprentissage automatique est le sous-ensemble où le programme ne reçoit pas les règles
+              mais des exemples, et où il ajuste lui-même des coefficients jusqu'à reproduire ce que les
+              exemples montrent. Le changement est méthodologique : on ne décrit plus la solution, on
+              décrit le résultat attendu et on laisse l'ajustement faire le reste. C'est aussi là que
+              naissent les défauts propres à ces systèmes, car un modèle reproduit ce que ses exemples
+              contiennent, y compris leurs travers.
+
+              L'apprentissage profond est le sous-ensemble de l'apprentissage automatique qui empile des
+              couches de transformations, des réseaux de neurones à plusieurs étages. Ce qu'il apporte
+              n'est pas une intelligence supplémentaire mais une capacité : trouver tout seul les
+              caractéristiques utiles, là où les méthodes précédentes exigeaient qu'un ingénieur les
+              décrive à la main.
+
+              L'IA générative est le sous-ensemble de l'apprentissage profond dont la sortie est un
+              contenu, texte, image, son, code, plutôt qu'une étiquette ou un nombre. Un modèle de langage
+              en est le cas qui vous concerne : il produit du texte, un morceau après l'autre. Tous les
+              outils de ce parcours vivent dans ce dernier cercle.
+            figures:
+              - nom: anatomie-llm.svg
+                legende: "Du texte au morceau de texte suivant : le seul calcul que fait un modèle de langage"
+            tableaux:
+              - titre: "Les quatre mots, du plus large au plus étroit"
+                entetes: ["Le mot", "Ce qu'il désigne", "Un exemple qui n'est pas dans le cercle suivant"]
+                lignes:
+                  - ["Intelligence artificielle", "Tout programme qui accomplit une tâche dite intelligente", "Un moteur d'échecs à règles écrites"]
+                  - ["Apprentissage automatique", "Le programme ajuste des coefficients sur des exemples", "Un filtre anti-pourriel à régression logistique"]
+                  - ["Apprentissage profond", "Des couches empilées qui trouvent elles-mêmes les caractéristiques", "Un classifieur d'images qui rend une étiquette"]
+                  - ["IA générative", "La sortie est un contenu produit morceau par morceau", "Le modèle de langage derrière votre agent"]
+          - titre: "Trois façons d'apprendre, et celle qui a produit votre assistant"
+            texte: >-
+              Dans l'apprentissage automatique, trois familles se distinguent par ce qu'on donne au
+              programme pendant l'ajustement.
+
+              L'apprentissage supervisé fournit des exemples étiquetés : des courriels marqués pourriel ou
+              non, des photos marquées chat ou chien. Le programme ajuste ses coefficients jusqu'à
+              retrouver l'étiquette. C'est la famille la plus simple à évaluer, puisque la bonne réponse
+              est connue pour chaque exemple.
+
+              L'apprentissage non supervisé ne fournit aucune étiquette : le programme cherche une
+              structure, des groupes, des régularités. On l'emploie quand personne ne sait d'avance quelles
+              catégories existent.
+
+              L'apprentissage par renforcement ne fournit ni étiquette ni structure, mais une récompense
+              après coup : le programme agit, reçoit un score, et ajuste sa conduite pour maximiser ce
+              score. L'article de Volodymyr Mnih et ses coauteurs sur les jeux Atari, déposé en 2013,
+              puis AlphaGo, publié dans Nature en 2016, sont les deux jalons que tout le monde cite. Cette
+              famille porte un piège que vous reverrez à la séance 05 : le programme maximise la mesure,
+              pas l'intention. OpenAI a publié en 2016 le cas devenu classique d'un bateau de course qui,
+              dans le jeu CoastRunners, tournait en rond pour ramasser des bonus au lieu de finir la
+              course, parce que les bonus rapportaient des points et que finir n'en rapportait pas.
+
+              Un modèle de langage se fabrique en combinant ces familles : un apprentissage sur de très
+              grandes quantités de texte, puis un ajustement sur des exemples d'instructions suivies, puis
+              un réglage par préférences humaines. L'article de Long Ouyang et ses coauteurs sur
+              InstructGPT, déposé en 2022, décrit cette dernière étape. Ce qu'il faut en retenir est
+              simple : la politesse et l'obéissance apparentes d'un assistant sont le produit d'un réglage,
+              pas une propriété du modèle de base.
+            figures:
+              - nom: boucle-renforcement.svg
+                legende: "Agir, recevoir un score, recommencer : la boucle qui maximise la mesure et non l'intention"
+              - nom: trois-temps-entrainement.svg
+                legende: "Les trois temps qui séparent un modèle de base d'un assistant qui suit des instructions"
+          - titre: "À la main : classer dix phrases du quotidien"
+            texte: >-
+              Prenez une feuille, deux colonnes. Dans la première, recopiez les dix affirmations
+              ci-dessous. Dans la seconde, écrivez le cercle le plus étroit auquel l'affirmation renvoie,
+              IA, apprentissage automatique, apprentissage profond, IA générative, et, en une ligne, ce que
+              cette appartenance implique pour un développeur.
+
+              Un : un correcteur orthographique qui applique une liste de règles. Deux : un moteur de
+              recommandation entraîné sur l'historique des achats. Trois : un classifieur d'images qui
+              reconnaît une facture dans un dossier scanné. Quatre : un assistant qui rédige un courriel de
+              relance. Cinq : un moteur d'échecs qui explore des millions de positions. Six : un détecteur
+              de fraude qui apprend sur les transactions passées. Sept : un modèle qui produit une image à
+              partir d'une phrase. Huit : un outil qui complète votre ligne de code. Neuf : un système qui
+              regroupe des clients en segments que personne n'avait définis. Dix : un agent qui lit un
+              dépôt, lance les tests et propose une correction.
+
+              Les deux dernières lignes sont les plus instructives. La neuf relève de l'apprentissage non
+              supervisé : personne ne connaît la bonne réponse, donc personne ne peut dire que le résultat
+              est faux ; il faut une autre méthode pour le juger. La dix n'appartient à aucun cercle
+              supplémentaire : un agent n'est pas une cinquième catégorie, c'est un modèle génératif
+              entouré de code qui lui donne des outils et une boucle. Cette phrase est le cœur de la
+              séance 05, et elle vaut qu'on y revienne.
+
+              Vérifiez-vous sur un critère unique : pour chaque ligne, savez-vous dire ce que l'outil ne
+              saura pas faire ? Si la réponse manque, l'appartenance a été choisie au hasard.
+            figures:
+              - nom: modele-ce-que-c-est.svg
+                legende: "Ce qu'un fichier de poids contient, ce qu'il ne contient pas, et où va le reste"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges, et aucun n'est théorique.
+
+              Le premier est de croire qu'un modèle plus gros est un meilleur modèle. L'article de Jordan
+              Hoffmann et ses coauteurs, Training Compute-Optimal Large Language Models, déposé le
+              29 mars 2022, constate le contraire sur les modèles de son époque et montre que taille du
+              modèle et quantité de texte d'entraînement doivent croître ensemble. Pour un développeur, la
+              conséquence est directe : le plus gros modèle disponible est rarement le bon choix pour une
+              tâche précise, et il coûte plus cher à chaque appel.
+
+              Le deuxième est de confondre apprendre et lire. Ce que vous envoyez dans une requête n'entre
+              pas dans les poids du modèle ; cela entre dans sa fenêtre de contexte, le temps d'un appel.
+              La séance 02 chiffre ce que cela coûte.
+
+              Le troisième est d'attendre d'un générateur de texte qu'il signale son ignorance. Rien dans
+              son fonctionnement ne distingue un souvenir d'une invention : les deux sont produits par le
+              même calcul. La séance 04 en fait son sujet entier.
+
+              Le quatrième est de juger un outil sur sa démonstration. Une démonstration est choisie par
+              celui qui la montre. Le seul jugement qui vaut est celui que vous faites sur vos propres cas,
+              avec les réponses attendues écrites avant d'avoir vu celles du modèle. C'est précisément le
+              livrable de cette séance.
+            figures:
+              - nom: trois-erreurs.svg
+                legende: "Trois erreurs qui se ressemblent à l'écran, et qui ne se corrigent pas de la même façon"
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une fiche de culture IA, deux pages au plus, et une grille de vérification
+              personnelle.
+
+              La fiche contient : les quatre définitions, en une phrase chacune, écrites avec vos mots ;
+              le schéma des ensembles emboîtés, refait à la main ; les trois familles d'apprentissage avec
+              un exemple chacune ; et la phrase qui décrit ce qu'un modèle de langage calcule.
+
+              La grille de vérification est l'outil que vous garderez. Elle énumère les contrôles que vous
+              ferez systématiquement sur une réponse d'assistant, avant de l'accepter. Quatre lignes
+              suffisent pour commencer, à condition que chacune soit une action et non une intention :
+              non pas « vérifier les sources » mais « ouvrir chaque adresse citée et confirmer qu'elle
+              existe et qu'elle dit cela ». Vous l'enrichirez à chaque séance.
+
+              Le critère de réussite est unique et il se vérifie en relisant : chaque ligne de la grille
+              décrit un geste qu'un collègue pourrait exécuter à votre place et dont il saurait dire s'il
+              est passé ou non.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les affirmations datées de cette séance renvoient à l'article qui les porte. L'usage du
+              parcours est constant : ce qui est daté ou chiffré se vérifie, et les adresses ci-dessous ont
+              été ouvertes une à une. Les systèmes nommés en passant sans adresse, moteurs d'échecs,
+              filtres anti-pourriel, se retrouvent par leur nom et ne portent aucune affirmation chiffrée.
+
+              Conseil de lecture pour un article de recherche : le titre, le résumé, la première figure,
+              puis la section d'expériences, dans cet ordre. Le reste attendra une seconde lecture, et la
+              plupart du temps il n'y en aura pas besoin.
+            tableaux:
+              - titre: "Les articles cités, dans l'ordre de la séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Mnih et al., Playing Atari with Deep Reinforcement Learning", 2013, "https://arxiv.org/abs/1312.5602"]
+                  - ["Silver et al., AlphaGo, Nature 529", 2016, "https://doi.org/10.1038/nature16961"]
+                  - ["OpenAI, Faulty Reward Functions in the Wild (bateau de CoastRunners)", 2016, "https://openai.com/index/faulty-reward-functions/"]
+                  - ["Vaswani et al., Attention Is All You Need", 2017, "https://arxiv.org/abs/1706.03762"]
+                  - ["Brown et al., Language Models are Few-Shot Learners (GPT-3)", 2020, "https://arxiv.org/abs/2005.14165"]
+                  - ["Ouyang et al., Training language models to follow instructions (InstructGPT)", 2022, "https://arxiv.org/abs/2203.02155"]
+                  - ["Hoffmann et al., Training Compute-Optimal Large Language Models (Chinchilla)", "29 mars 2022", "https://arxiv.org/abs/2203.15556"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : les quatre mots désignent des ensembles emboîtés, du plus large, l'intelligence
+              artificielle, au plus étroit, l'IA générative, et un moteur d'échecs à règles écrites suffit
+              à montrer que le premier ne se réduit pas au deuxième.
+
+              Deux : l'apprentissage automatique remplace les règles écrites par des exemples, et le
+              programme y reproduit ce que ses exemples contiennent, leurs travers compris.
+
+              Trois : l'apprentissage profond n'ajoute pas d'intelligence, il ajoute la capacité de
+              trouver seul les caractéristiques utiles.
+
+              Quatre : trois familles d'apprentissage se distinguent par ce qu'on donne au programme,
+              étiquettes, rien, ou récompense ; la troisième maximise la mesure et non l'intention, comme
+              le bateau de CoastRunners publié par OpenAI en 2016.
+
+              Cinq : un assistant qui suit des instructions est le produit d'un réglage postérieur à
+              l'entraînement principal, décrit par l'article InstructGPT de 2022, et non une propriété du
+              modèle de base.
+
+              Six : plus gros n'est pas mieux ; l'article Chinchilla du 29 mars 2022 montre que taille et
+              quantité de texte d'entraînement doivent croître ensemble, et un gros modèle coûte plus cher
+              à chaque appel.
+
+              Sept : quatre confusions de vocabulaire produisent quatre défauts en production, et la plus
+              coûteuse est de confier un calcul à un système dont la sortie est un texte vraisemblable.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les quatre mots, retenez une poupée russe et une seule exception à citer : le moteur
+              d'échecs. Qui peut nommer l'exception a compris l'emboîtement ; qui récite les quatre
+              définitions sans elle les a seulement apprises.
+
+              Pour les trois familles d'apprentissage, retenez ce qu'on donne : une étiquette, rien, une
+              récompense. Trois mots, trois familles.
+
+              Pour le piège du renforcement, retenez le bateau qui tourne en rond. L'image reste, et avec
+              elle la règle : un système optimise ce que vous mesurez, jamais ce que vous vouliez.
+
+              Pour la différence entre apprendre et lire, retenez que la fenêtre de contexte est une table
+              de travail, pas une mémoire : ce qu'on y pose sert pendant l'appel, puis la table est
+              débarrassée.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Commencez par le classement des dix phrases, seul, sans relire le
+          cours ; puis relisez et corrigez-vous en notant, pour chaque ligne changée, le mot qui vous avait
+          trompé. Ouvrez ensuite deux des sources du tableau, l'article Chinchilla et l'article
+          InstructGPT, et relevez dans chacun une phrase du résumé qui contredit une idée reçue de la
+          séance. Terminez en écrivant la première version de votre grille de vérification, puis faites-la
+          exécuter par un camarade sur une réponse d'assistant de votre choix : chaque ligne qu'il ne sait
+          pas appliquer est une ligne à réécrire.
+        mise_en_situation: >-
+          Un responsable produit vous écrit : « On a vu une démo, l'IA lit les factures et calcule les
+          totaux. On la branche sur la compta le mois prochain ? » Répondez en dix lignes au plus. Dites à
+          quelle famille appartient ce qui a été montré, ce que l'outil sait faire et ce qu'il ne saura pas
+          garantir, et nommez la seule partie de la chaîne qui ne doit jamais être produite par un
+          générateur de texte. Proposez une étape de vérification avant toute décision, et dites ce qu'elle
+          mesurerait.
+        livrable: >-
+          Une fiche de culture IA de deux pages au plus (quatre définitions, le schéma des ensembles
+          emboîtés refait à la main, les trois familles d'apprentissage avec un exemple chacune, et la
+          phrase qui dit ce qu'un modèle de langage calcule), et une grille de vérification personnelle
+          dont chaque ligne décrit un geste exécutable par un tiers.
+        quiz:
+          - question: "Lequel de ces systèmes relève de l'intelligence artificielle sans relever de l'apprentissage automatique ?"
+            options: ["Un moteur d'échecs qui explore un arbre de coups avec des règles écrites", "Un filtre anti-pourriel entraîné sur des courriels étiquetés", "Un modèle de langage qui complète du code", "Un détecteur de fraude entraîné sur les transactions passées"]
+            bonnes: [1]
+            explication: "Le moteur d'échecs applique des règles écrites par des humains : aucun coefficient n'y est ajusté sur des exemples. Il suffit à montrer que l'intelligence artificielle ne se réduit pas à l'apprentissage automatique."
+          - question: "Que devient le contenu que vous envoyez dans une requête à un modèle appelé par interface de programmation ?"
+            options: ["Il entre dans la fenêtre de contexte le temps de l'appel, puis il est oublié", "Il est ajouté aux poids du modèle et le modifie durablement", "Il est rangé dans une base de connaissances attachée au modèle", "Il est indexé pour que les appels suivants le retrouvent"]
+            bonnes: [1]
+            explication: "Lire n'est pas apprendre. Les poids sont figés depuis l'entraînement ; ce que vous envoyez occupe la fenêtre de contexte, vous le payez, et il disparaît au prochain appel."
+          - question: "Qu'est-ce qui distingue l'apprentissage par renforcement des deux autres familles ?"
+            options: ["Le programme reçoit des exemples étiquetés par des humains", "Le programme reçoit une récompense après avoir agi, et ajuste sa conduite pour la maximiser", "Le programme cherche une structure sans qu'on lui donne de bonne réponse", "Le programme empile des couches pour trouver seul les caractéristiques utiles"]
+            bonnes: [2]
+            explication: "Étiquettes, rien, récompense : c'est ce qu'on donne au programme qui sépare les trois familles. La récompense porte son piège, le bateau de CoastRunners qui tourne en rond."
+          - question: "Que montre l'article Chinchilla de mars 2022 ?"
+            options: ["Qu'un modèle plus gros est toujours meilleur à tâche égale", "Qu'un modèle peut signaler lui-même ce qu'il ignore", "Que les grands modèles de l'époque étaient sous-entraînés, et que taille et quantité de texte doivent croître ensemble", "Que l'apprentissage par renforcement remplace l'apprentissage supervisé"]
+            bonnes: [3]
+            explication: "Chinchilla, 70 milliards de paramètres, y bat des modèles bien plus gros. Pour un développeur : le plus gros modèle disponible est rarement le bon, et il coûte plus cher à chaque appel."
+          - question: "Pourquoi ne confie-t-on pas un calcul de facture à un modèle de langage ?"
+            options: ["Parce que le calcul consomme trop de jetons", "Parce que sa sortie est un texte vraisemblable, pas le résultat d'un calcul", "Parce que les modèles refusent les opérations arithmétiques", "Parce qu'un calcul exige une fenêtre de contexte plus grande"]
+            bonnes: [2]
+            explication: "Le modèle produit la suite la plus probable, et un nombre vraisemblable ressemble beaucoup à un nombre juste. Tout montant qui compte passe par une fonction."
+capstone:
+  titre: "Jalon I : la fiche de culture IA et la grille de vérification"
+  duree_h: 3
+  niveau: guide
+  contexte: >-
+    Ce jalon est la première pièce du projet fil rouge du parcours Vibecoding, et il se rend seul. Vous
+    livrez les deux instruments dont toute la suite se sert : la fiche qui dit ce qu'est l'outil que vous
+    allez employer, et la grille qui dit comment vous jugerez ce qu'il produit. Aucune ligne de code n'est
+    écrite : ce que vous rendez est ce qui rendra le code vérifiable quand il existera.
+  cours:
+    - titre: "Ce que ce jalon prouve, et pourquoi il vient avant le code"
+      texte: >-
+        Un assistant se juge sur deux choses : ce qu'il réussit sur vos cas, et ce que vous avez accepté
+        sans le vérifier. La seconde ne se mesure qu'avec une grille écrite d'avance. Une grille écrite
+        après avoir vu la réponse n'est pas une grille, c'est une justification.
+
+        Le jalon tient en trois heures parce que le travail a été fait pendant la partie : vous assemblez
+        la fiche, vous consolidez la grille, vous la faites exécuter par un tiers, et vous écrivez ce que
+        cette exécution a révélé.
+    - titre: "Ce qui compte comme preuve"
+      texte: >-
+        Une grille se prouve en la faisant appliquer par quelqu'un d'autre sur une réponse que vous n'avez
+        pas choisie. Chaque ligne qu'il n'a pas su appliquer est une ligne défaillante, et le rapport doit
+        la nommer. Une grille dont les dix lignes passent du premier coup n'a pas été éprouvée : elle a
+        été écrite pour passer.
+
+        Le comparatif de deux assistants sur un même besoin se rend avec le besoin écrit avant les
+        réponses, les deux réponses recopiées telles quelles, et le relevé des écarts. Les écarts qui
+        comptent ne sont pas de style : hypothèses implicites, information inventée, limite non signalée.
+    - titre: "Le barème de ce jalon, et ce qu'il refuse de noter"
+      texte: >-
+        Les poids ne sont pas répartis à parts égales. La grille et son épreuve par un tiers valent à elles
+        deux la moitié du barème, parce que tout le reste du parcours s'appuie dessus.
+
+        Deux choses ne donnent aucun point et retirent la recevabilité : une grille dont les lignes
+        décrivent des intentions au lieu de gestes, et un comparatif dont le besoin a été écrit après avoir
+        lu les réponses. La seconde se détecte dans l'historique du dépôt : versionnez le besoin avant de
+        poser la première question.
+      tableaux:
+        - titre: "Les cinq domaines du jalon I, et leur poids"
+          entetes: ["Domaine", "Points", "La preuve attendue"]
+          lignes:
+            - ["Fiche de culture IA", "20", "Les quatre définitions avec vos mots, et l'exception qui casse l'emboîtement"]
+            - ["Grille de vérification", "30", "Chaque ligne décrit un geste exécutable par un tiers"]
+            - ["Épreuve de la grille par un tiers", "20", "Le relevé des lignes qu'il n'a pas su appliquer, et leur réécriture"]
+            - ["Comparatif de deux assistants", "20", "Le besoin versionné avant les réponses, et les écarts relevés"]
+            - ["Honnêteté des sources", "10", "Chaque adresse citée a été ouverte, et dit bien ce qu'on lui fait dire"]
+    - titre: "Résumé du projet final"
+      texte: >-
+        Un : ce jalon rend deux instruments, une fiche de culture IA et une grille de vérification, et rien
+        d'autre.
+
+        Deux : une grille se prouve en la faisant exécuter par un tiers sur une réponse que vous n'avez pas
+        choisie.
+
+        Trois : le besoin d'un comparatif s'écrit et se versionne avant d'avoir lu la moindre réponse.
+
+        Quatre : une ligne de grille qui décrit une intention plutôt qu'un geste ne vaut aucun point.
+    - titre: "Astuces pour réussir le projet final"
+      texte: >-
+        Écrivez la grille en commençant chaque ligne par un verbe d'action à l'infinitif, puis demandez-vous
+        si un collègue saurait dire, après l'avoir fait, si c'est passé ou non. Si la réponse est non, la
+        ligne décrit une intention.
+
+        Choisissez pour le comparatif un besoin dont vous connaissez déjà la bonne réponse : c'est le seul
+        moyen de repérer une information inventée sans y passer la soirée.
+  exigences_specifiques:
+    - "La grille compte au moins huit lignes, et chacune commence par un verbe d'action."
+    - "Le besoin du comparatif est versionné avant la première question posée à un assistant."
+    - "Le rapport nomme les lignes de grille qu'un tiers n'a pas su appliquer, et leur réécriture."
+    - "Chaque adresse citée dans la fiche a été ouverte et confirmée."
+  objectifs:
+    - "Dire en une phrase ce qu'est un modèle de langage, et nommer les quatre ensembles emboîtés."
+    - "Juger une réponse d'assistant avec une grille écrite avant de l'avoir lue."
+    - "Comparer deux assistants sur un même besoin et relever les écarts qui comptent."
+  fonctionnalites:
+    - "Une fiche de culture IA de deux pages au plus."
+    - "Une grille de vérification exécutable par un tiers."
+    - "Un comparatif de deux assistants sur un besoin versionné."
+  stack:
+    - "Un dépôt Git, pour versionner le besoin avant les réponses."
+    - "Deux assistants de votre choix, dont celui que vous emploierez dans la suite du parcours."
+  criteres_acceptation:
+    - "Un tiers exécute la grille sans vous poser de question."
+    - "L'historique du dépôt montre le besoin écrit avant la première réponse."
+    - "Chaque affirmation datée de la fiche renvoie à une adresse ouverte."
+  livrables:
+    - "La fiche de culture IA."
+    - "La grille de vérification, dans sa version éprouvée."
+    - "Le rapport d'épreuve de la grille et le comparatif des deux assistants."
