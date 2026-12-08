@@ -345,6 +345,572 @@ blocs:
             options: ["Parce que le calcul consomme trop de jetons", "Parce que sa sortie est un texte vraisemblable, pas le résultat d'un calcul", "Parce que les modèles refusent les opérations arithmétiques", "Parce qu'un calcul exige une fenêtre de contexte plus grande"]
             bonnes: [2]
             explication: "Le modèle produit la suite la plus probable, et un nombre vraisemblable ressemble beaucoup à un nombre juste. Tout montant qui compte passe par une fonction."
+      - num: "02"
+        title: "Jetons et fenêtre de contexte : ce que coûte une question, ce qui tient dedans"
+        contenu: >-
+          Un modèle ne lit pas des mots et ne compte pas des caractères : il manipule des jetons, et
+          c'est sur eux que tout se chiffre, le prix d'un appel comme la quantité de texte qui tient
+          dans une requête. Cette séance explique le découpage, mesure la fenêtre de contexte, montre
+          pourquoi une conversation coûte de plus en plus cher à mesure qu'elle avance, et finit par
+          un chiffrage à la main de trois scénarios de projet. Vous repartez avec une feuille de calcul
+          qui vous dira, avant d'écrire une ligne, ce que votre idée coûtera par mois.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : expliquer ce qu'est un jeton, pourquoi ce n'est ni un mot ni un
+              caractère, et estimer de tête le nombre de jetons d'un texte français. Deux : dire ce
+              que contient une fenêtre de contexte, ce qui en sort, et pourquoi un assistant qui
+              « oublie » le début d'une conversation ne souffre d'aucun défaut. Trois : chiffrer un
+              usage, en francs par mois, à partir d'un tarif d'entrée, d'un tarif de sortie et d'un
+              nombre d'appels par jour.
+
+              Ce que cette séance ne fera pas : expliquer l'algorithme d'apprentissage du vocabulaire
+              de découpage, ni le détail du calcul d'attention. Ce qui compte ici est la grandeur et
+              son prix, pas l'implémentation.
+            figures:
+              - nom: jetons-decoupage.svg
+                legende: "Le même texte découpé en mots, en caractères et en jetons : trois comptes différents"
+          - titre: "Le problème d'abord : une facture qui triple sans que le travail change"
+            texte: >-
+              Une équipe met en service un assistant interne. Le premier mois, la facture tient dans
+              l'estimation. Le deuxième, elle est trois fois plus haute, alors que le nombre de
+              questions posées n'a pas bougé. Personne ne comprend, et la réponse tient en une ligne :
+              les conversations se sont allongées.
+
+              Voici le mécanisme, et il surprend tout le monde la première fois. À chaque tour d'une
+              conversation, la requête envoyée ne contient pas seulement la nouvelle question : elle
+              contient toute la conversation depuis le début, puisque le modèle n'a aucune mémoire
+              entre deux appels. Au dixième tour, vous repayez neuf fois le même texte. La facture
+              ne croît pas avec le nombre de questions, elle croît avec le carré de la longueur des
+              conversations.
+
+              Deuxième effet, plus sournois : une consigne système de deux mille jetons, recopiée à
+              chaque appel, coûte deux mille jetons à chaque appel. Elle paraît gratuite parce qu'on
+              l'écrit une fois. Elle ne l'est pas.
+
+              La séance sert à voir ces deux mécanismes avant la facture, pas après.
+            figures:
+              - nom: cout-du-contexte.svg
+                legende: "Dix tours de conversation : ce qui est envoyé à chaque appel, et ce qui est repayé"
+          - titre: "La notion : le jeton, unité de découpage et unité de facturation"
+            texte: >-
+              Un modèle ne reçoit pas du texte mais une suite de nombres. Le passage de l'un à l'autre
+              est un découpage en jetons, selon un vocabulaire fixé une fois pour toutes avant
+              l'entraînement. Un jeton est un fragment fréquent : un mot entier s'il est courant, un
+              morceau de mot sinon, parfois une seule lettre, et toujours l'espace qui le précède.
+
+              Trois conséquences pratiques, et chacune se vérifie en une minute sur un compteur en
+              ligne. D'abord, un mot courant coûte un jeton, un mot rare en coûte trois ou quatre :
+              un nom propre ivoirien, un identifiant technique, un mot allemand composé se paient
+              plus cher qu'un mot du dictionnaire. Ensuite, le français coûte plus que l'anglais,
+              entre vingt et quarante pour cent de jetons en plus pour le même sens, parce que les
+              vocabulaires de découpage ont été construits sur des corpus à dominante anglaise.
+              Enfin, le code et le JSON sont chers : l'indentation, les accolades et les guillemets
+              sont des jetons comme les autres.
+
+              La règle de tête à retenir, pour du français courant : environ trois jetons pour quatre
+              mots, soit à peu près un jeton pour trois caractères. Elle suffit à chiffrer un projet
+              à vingt pour cent près, ce qui est largement assez pour décider.
+            figures:
+              - nom: cinq-phrases-jeton-suivant.svg
+                legende: "Le modèle ne produit qu'une chose : le jeton suivant, puis recommence avec sa propre sortie"
+            tableaux:
+              - titre: "Ce qui coûte cher en jetons, et pourquoi"
+                entetes: ["Ce que vous envoyez", "Le coût relatif", "La raison"]
+                lignes:
+                  - ["Du français courant", "Référence", "Les mots fréquents sont dans le vocabulaire"]
+                  - ["De l'anglais courant", "Moins cher de 20 à 40 %", "Les vocabulaires sont bâtis sur des corpus anglophones"]
+                  - ["Des noms propres, des identifiants", "Trois à quatre fois plus", "Absents du vocabulaire, découpés lettre par lettre"]
+                  - ["Du code, du JSON", "Beaucoup plus", "Indentation, accolades et guillemets sont des jetons"]
+                  - ["Un fichier recopié en entier", "Proportionnel à sa taille", "Rien n'est filtré : vous payez ce que vous collez"]
+          - titre: "La fenêtre de contexte : une table de travail, pas une mémoire"
+            texte: >-
+              La fenêtre de contexte est le nombre maximum de jetons qu'un appel peut porter, entrée
+              et sortie confondues. Elle se compte aujourd'hui en centaines de milliers de jetons
+              chez les principaux fournisseurs, parfois davantage. Ce chiffre impressionne, et il
+              induit deux erreurs opposées.
+
+              La première erreur est de croire que la fenêtre est une mémoire. Elle ne l'est pas :
+              elle est vidée à la fin de chaque appel. Ce qui donne l'illusion d'une mémoire, dans
+              une interface de discussion, est que le programme renvoie à chaque tour tout l'historique.
+              Enlevez ce programme, appelez l'interface directement, et l'assistant ne sait plus rien
+              de la phrase précédente.
+
+              La seconde erreur est de croire qu'une grande fenêtre dispense de choisir ce qu'on y
+              met. Liu et ses coauteurs, dans Lost in the Middle, publié dans TACL en 2024, ont mesuré
+              le contraire : quand l'information utile se trouve au milieu d'un long contexte, les
+              modèles la retrouvent nettement moins bien qu'au début ou à la fin. Remplir la fenêtre
+              dégrade la réponse en même temps qu'elle augmente la facture. C'est le principal argument
+              en faveur de la recherche documentaire, le sujet de la séance 03 : chercher les trois
+              passages utiles coûte moins et répond mieux que coller les trois cents pages.
+            figures:
+              - nom: source-lost-in-the-middle.png
+                legende: "Exactitude selon la position de l'information dans le contexte, d'après Liu et al., TACL 2024"
+          - titre: "Ce que coûte vraiment une conversation"
+            texte: >-
+              Trois chiffres suffisent à chiffrer n'importe quel usage : le prix de mille jetons
+              d'entrée, le prix de mille jetons de sortie, et le nombre d'appels par jour. La sortie
+              coûte typiquement trois à cinq fois l'entrée, parce qu'elle est produite jeton par jeton
+              alors que l'entrée est traitée d'un bloc.
+
+              Un exemple complet, avec des grandeurs plausibles plutôt que des tarifs qui auront changé
+              quand vous lirez ceci. Un assistant de support traite deux cents demandes par jour. Chaque
+              demande fait six tours. La consigne système pèse mille jetons, chaque message en pèse
+              deux cents, chaque réponse trois cents. L'entrée du sixième tour vaut donc mille, plus les
+              cinq échanges précédents, plus la question du jour : l'entrée cumulée sur les six tours
+              approche dix-huit mille jetons, pour trois mille six cents jetons de sortie. Multipliez
+              par deux cents demandes, par vingt-deux jours ouvrés, et vous obtenez votre facture
+              mensuelle en jetons. Le reste n'est qu'une multiplication par le tarif du jour.
+
+              Deux leviers réduisent cette facture sans rien enlever au service. Le premier est la mise
+              en cache du préfixe : les fournisseurs facturent nettement moins cher la partie d'une
+              requête identique à la précédente, à condition qu'elle soit en tête et inchangée au
+              caractère près. Votre consigne système, placée au début et jamais modifiée en cours de
+              conversation, devient alors presque gratuite. Le second est le choix du modèle : un petit
+              modèle suffit pour classer, extraire ou reformuler, et coûte souvent dix fois moins.
+            figures:
+              - nom: tarif-entree-sortie.svg
+                legende: "Entrée et sortie ne se facturent pas au même prix, et l'écart décide de l'architecture"
+            tableaux:
+              - titre: "Les trois chiffres d'un chiffrage, et où les trouver"
+                entetes: ["Le chiffre", "Comment l'obtenir", "L'erreur courante"]
+                lignes:
+                  - ["Jetons d'entrée par appel", "Compter la consigne et tout l'historique renvoyé", "N'avoir compté que la dernière question"]
+                  - ["Jetons de sortie par appel", "Longueur de réponse attendue, en jetons", "Oublier qu'elle se facture plus cher"]
+                  - ["Appels par jour", "Demandes par jour multipliées par le nombre de tours", "Compter les demandes et non les tours"]
+          - titre: "À la main : chiffrer trois scénarios"
+            texte: >-
+              Ouvrez un tableur. Trois colonnes de paramètres, trois lignes de scénarios, une colonne
+              de résultat en jetons par mois.
+
+              Scénario un, le classement de courriels : cinq cents courriels par jour, un seul tour,
+              huit cents jetons d'entrée, cinquante de sortie. Scénario deux, l'assistant de support
+              décrit plus haut. Scénario trois, l'analyse de documents : vingt documents par jour, un
+              tour, quarante mille jetons d'entrée, mille de sortie.
+
+              Calculez les trois, puis classez-les par coût. La surprise attend presque tout le monde :
+              le scénario trois, qui ne traite que vingt demandes par jour, coûte plus que le scénario
+              un qui en traite cinq cents. Ce n'est pas le nombre d'utilisateurs qui fait la facture,
+              c'est le nombre de jetons.
+
+              Refaites ensuite le scénario deux en supposant la consigne système mise en cache, puis le
+              scénario trois en supposant que vous envoyez trois extraits de mille jetons au lieu du
+              document entier. Notez les deux écarts. Ce sont les deux décisions d'architecture que les
+              séances suivantes vont outiller.
+            figures:
+              - nom: trois-chiffres-arbitrage.svg
+                legende: "Le même besoin, trois architectures : ce que chacune coûte et ce qu'elle exige"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de compter les jetons en mots. L'écart atteint trente pour cent en
+              français, et il va toujours dans le sens qui vous dessert. Comptez avec un compteur,
+              ou appliquez la règle de trois jetons pour quatre mots.
+
+              Le deuxième est d'oublier la consigne système dans le chiffrage. Elle ne se voit pas
+              dans l'interface, elle part à chaque appel, et sur un volume élevé elle représente
+              souvent la moitié de la facture.
+
+              Le troisième est de confondre la fenêtre de contexte et la limite de sortie. Un modèle
+              annonçant deux cent mille jetons de fenêtre ne produira pas deux cent mille jetons de
+              réponse : la sortie a sa propre limite, bien plus basse, et un travail long se découpe
+              en plusieurs appels.
+
+              Le quatrième est de croire la mise en cache acquise. Elle ne s'applique qu'à un préfixe
+              strictement identique : un horodatage inséré en tête de consigne, et le cache ne sert
+              plus jamais. Vérifiez-le sur la facture, pas dans la documentation.
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une feuille de chiffrage, et elle doit servir à décider.
+
+              Elle contient : les trois scénarios calculés, en jetons par mois ; les mêmes trois
+              recalculés avec mise en cache du préfixe ; le scénario trois recalculé avec extraits
+              au lieu du document entier ; et, en bas, une phrase qui dit lequel des trois leviers,
+              cache, extraits ou choix du modèle, change le plus la facture dans votre cas.
+
+              Elle contient aussi la mesure qui vous évitera de vous tromper : prenez un texte réel
+              de votre projet, passez-le dans un compteur de jetons, et notez le rapport entre jetons
+              et mots que vous obtenez. C'est votre coefficient à vous, et il vaut mieux que la règle
+              générale.
+
+              Le critère de réussite : en changeant une seule cellule de paramètre, le total se
+              recalcule. Une feuille où les totaux sont tapés à la main ne sert pas à décider, elle
+              sert à justifier.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux documentations de mise en cache sont des pages de fournisseurs, pas des
+              articles : elles changent, et c'est la raison pour laquelle cette séance ne cite aucun
+              tarif. Lisez-y le mécanisme, le minimum de jetons exigé et la durée de vie du cache,
+              puis vérifiez les prix du jour sur la page de tarification du fournisseur que vous
+              aurez choisi.
+
+              Les trois articles, eux, expliquent pourquoi un long contexte coûte ce qu'il coûte :
+              l'attention relie chaque jeton à tous les autres, ce qui fait croître le calcul avec
+              le carré de la longueur.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Vaswani et al., Attention Is All You Need", 2017, "https://arxiv.org/abs/1706.03762"]
+                  - ["Su et al., RoFormer : Rotary Position Embedding", 2021, "https://arxiv.org/abs/2104.09864"]
+                  - ["Dao et al., FlashAttention", 2022, "https://arxiv.org/abs/2205.14135"]
+                  - ["Liu et al., Lost in the Middle, TACL", 2024, "https://aclanthology.org/2024.tacl-1.9/"]
+                  - ["Anthropic, documentation de la mise en cache de prompts", "consultée en 2026", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]
+                  - ["OpenAI, guide de la mise en cache de prompts", "consulté en 2026", "https://developers.openai.com/api/docs/guides/prompt-caching"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : un jeton est un fragment fréquent de texte, ni un mot ni un caractère, et pour du
+              français courant il faut compter environ trois jetons pour quatre mots.
+
+              Deux : le français coûte de vingt à quarante pour cent de jetons de plus que l'anglais
+              pour le même sens, et les noms propres, les identifiants et le code coûtent bien
+              davantage.
+
+              Trois : la fenêtre de contexte est une table de travail vidée après chaque appel, pas
+              une mémoire ; l'illusion de mémoire vient du programme qui renvoie l'historique.
+
+              Quatre : parce que l'historique est renvoyé à chaque tour, la facture d'une conversation
+              croît avec le carré de sa longueur, et non avec le nombre de questions.
+
+              Cinq : remplir une grande fenêtre dégrade la réponse autant qu'elle augmente le coût ;
+              Lost in the Middle, TACL 2024, mesure la perte quand l'information utile est au milieu.
+
+              Six : trois chiffres suffisent à chiffrer un usage, prix d'entrée, prix de sortie et
+              nombre d'appels, et la sortie coûte trois à cinq fois l'entrée.
+
+              Sept : deux leviers réduisent la facture sans rien retirer au service, la mise en cache
+              d'un préfixe strictement inchangé et le choix d'un petit modèle pour les tâches simples.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour le jeton, retenez trois pour quatre : trois jetons pour quatre mots de français.
+              C'est faux de quelques pour cent et c'est assez pour décider.
+
+              Pour la fenêtre de contexte, gardez l'image de la table de travail qu'on débarrasse
+              après chaque appel. Elle répond d'un coup à « pourquoi il a oublié ? » et à « pourquoi
+              ça coûte si cher ? ».
+
+              Pour le coût d'une conversation, retenez que le dixième tour repaie neuf fois le début.
+              Qui a cette phrase en tête conçoit spontanément des conversations courtes.
+
+              Pour le cache, retenez le mot « inchangé » : un seul caractère de différence en tête,
+              et il ne s'applique plus.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Commencez par mesurer : passez cinq textes de votre projet dans
+          un compteur de jetons, dont un en anglais et un contenant du code, et notez les rapports
+          obtenus. Construisez ensuite la feuille de chiffrage des trois scénarios, puis ajoutez les
+          deux variantes, cache et extraits. Terminez par une vérification contradictoire : donnez
+          votre feuille à un camarade avec la consigne de trouver le paramètre que vous avez sous
+          estimé. Il en trouvera un, et le plus souvent ce sera la consigne système.
+        mise_en_situation: >-
+          Votre responsable technique vous annonce : « On passe au modèle avec la plus grande fenêtre,
+          comme ça on envoie toute la documentation à chaque question et on n'a plus de problème de
+          pertinence. » Répondez en dix lignes au plus. Chiffrez ce que coûterait cette décision dans
+          votre scénario trois, citez ce que Lost in the Middle mesure sur la position de l'information,
+          et proposez l'alternative en indiquant ce qu'elle demanderait de construire.
+        livrable: >-
+          Une feuille de chiffrage recalculable : trois scénarios en jetons par mois, les mêmes avec
+          mise en cache du préfixe, le scénario documentaire avec extraits au lieu du document entier,
+          votre coefficient jetons par mot mesuré sur un texte réel du projet, et la phrase qui désigne
+          le levier le plus efficace dans votre cas.
+        quiz:
+          - question: "Pour du français courant, à combien de jetons correspondent environ quatre mots ?"
+            options: ["Quatre jetons, un par mot", "Trois jetons", "Un jeton", "Douze jetons, un par syllabe"]
+            bonnes: [2]
+            explication: "La règle de tête est trois pour quatre. Elle suffit à chiffrer un projet à vingt pour cent près, et un compteur de jetons donne le chiffre exact quand il le faut."
+          - question: "Pourquoi la facture d'une conversation croît-elle plus vite que le nombre de questions ?"
+            options: ["Parce que le modèle ralentit et facture le temps", "Parce que tout l'historique est renvoyé à chaque tour et donc repayé", "Parce que la fenêtre de contexte se loue au mois", "Parce que les réponses s'allongent automatiquement"]
+            bonnes: [2]
+            explication: "Le modèle n'a aucune mémoire entre deux appels : le programme lui renvoie toute la conversation. Au dixième tour, vous repayez neuf fois le début."
+          - question: "Que mesure l'article Lost in the Middle, publié dans TACL en 2024 ?"
+            options: ["Que les modèles retrouvent moins bien une information placée au milieu d'un long contexte", "Que la fenêtre de contexte peut être agrandie sans limite", "Que la mise en cache divise le coût par dix", "Que le français coûte plus de jetons que l'anglais"]
+            bonnes: [1]
+            explication: "L'exactitude est meilleure au début et à la fin du contexte qu'au milieu. Remplir la fenêtre dégrade donc la réponse en même temps qu'elle augmente la facture."
+          - question: "À quelle condition la mise en cache du préfixe s'applique-t-elle ?"
+            options: ["Si la requête contient moins de mille jetons", "Si le préfixe est en tête et strictement identique au précédent", "Si le même utilisateur pose deux fois la question", "Si le modèle est le plus grand de la gamme"]
+            bonnes: [2]
+            explication: "Un horodatage inséré en tête de consigne suffit à rendre le cache inopérant. Le mot à retenir est « inchangé », et la preuve est sur la facture."
+          - question: "Qu'est-ce qui distingue la fenêtre de contexte d'une mémoire ?"
+            options: ["Elle est vidée à la fin de chaque appel", "Elle conserve les conversations pendant trente jours", "Elle est partagée entre tous les utilisateurs", "Elle n'accepte que du texte en anglais"]
+            bonnes: [1]
+            explication: "C'est une table de travail, pas une mémoire. L'illusion de mémoire vient du programme qui renvoie l'historique à chaque tour, pas du modèle."
+      - num: "03"
+        title: "Plongements, recherche sémantique et RAG : chercher avant de répondre"
+        contenu: >-
+          La séance précédente a montré qu'on ne peut pas tout mettre dans la fenêtre, et qu'on n'y
+          gagnerait rien. Celle-ci donne la réponse courante à ce problème : transformer les textes en
+          points dans un espace, chercher les plus proches de la question, et ne donner au modèle que
+          ces passages. C'est le mécanisme qu'on appelle RAG. La séance explique le plongement, la
+          mesure de proximité, le découpage en passages et les six étapes d'une chaîne complète, puis
+          fait construire à la main, sans aucune bibliothèque, une recherche sémantique sur vingt
+          phrases.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : expliquer ce qu'est un plongement, et pourquoi deux textes qui ne
+              partagent aucun mot peuvent y être voisins. Deux : décrire les six étapes d'une chaîne
+              de recherche documentaire, et dire ce qui se casse à chacune. Trois : juger une réponse
+              produite par une telle chaîne, c'est-à-dire savoir distinguer une mauvaise génération
+              d'une mauvaise récupération, parce que les deux ne se corrigent pas au même endroit.
+
+              Ce que cette séance ne fera pas : construire une chaîne de production. Le découpage fin,
+              le reclassement, les bases vectorielles et leur exploitation appartiennent aux parcours
+              suivants. Ici, on monte le mécanisme à la main pour le comprendre.
+            figures:
+              - nom: plongements-geometrie.svg
+                legende: "Des textes devenus des points : la proximité dans l'espace remplace le partage de mots"
+          - titre: "Le problème d'abord : la recherche par mots-clés ne trouve pas ce qu'on cherche"
+            texte: >-
+              Une entreprise met sa documentation interne derrière un moteur de recherche classique.
+              Un employé tape « je n'arrive pas à me connecter ». La page qui répond s'intitule
+              « Réinitialisation du mot de passe ». Elle ne contient ni « connecter » ni « arrive » :
+              le moteur ne la trouve pas.
+
+              Le défaut n'est pas dans le moteur, il est dans sa définition de la ressemblance. Un
+              moteur par mots-clés considère que deux textes se ressemblent s'ils partagent des mots.
+              Or deux textes peuvent dire la même chose sans partager un seul mot, et partager
+              beaucoup de mots sans dire la même chose.
+
+              Maintenant la variante qui nous concerne. Vous branchez un modèle de langage sur cette
+              documentation. Deux options s'offrent : tout lui envoyer, ce que la séance 02 a chiffré
+              et que Lost in the Middle a disqualifié, ou chercher d'abord et n'envoyer que l'utile.
+              La seconde option suppose une recherche qui trouve « Réinitialisation du mot de passe »
+              quand on écrit « je n'arrive pas à me connecter ». C'est exactement ce que le plongement
+              apporte.
+          - titre: "La notion : un plongement est un texte devenu un point"
+            texte: >-
+              Un plongement est un vecteur de nombres, quelques centaines à quelques milliers, calculé
+              à partir d'un texte par un modèle entraîné pour cela. La propriété qui compte est la
+              suivante : deux textes de sens proche reçoivent des vecteurs proches, même sans mot
+              commun.
+
+              L'idée vient de l'étude des mots. Mikolov et ses coauteurs, en 2013, ont montré qu'un
+              modèle entraîné à prédire les mots d'un contexte produit des vecteurs où les relations
+              de sens deviennent des directions géométriques, l'exemple devenu célèbre étant celui des
+              analogies. Reimers et Gurevych, avec Sentence-BERT en 2019, ont étendu cela à des phrases
+              entières et rendu la comparaison assez rapide pour être utilisable : comparer deux phrases
+              devient le calcul d'un angle entre deux vecteurs.
+
+              La mesure employée est presque toujours la similarité cosinus, c'est-à-dire le cosinus de
+              l'angle entre les deux vecteurs. Elle vaut 1 pour deux textes de même direction, 0 pour
+              deux textes sans rapport. Elle ignore la longueur des vecteurs, ce qui est voulu : un
+              paragraphe et une phrase qui disent la même chose doivent se ressembler.
+
+              Un avertissement qui évite beaucoup de perte de temps. Les vecteurs d'un modèle ne
+              signifient rien pour un autre : on ne mélange pas deux modèles de plongement dans le même
+              index, et changer de modèle oblige à tout recalculer.
+            figures:
+              - nom: source-plongements-cbow.png
+                legende: "L'architecture d'entraînement des premiers plongements de mots, d'après Mikolov et al., 2013"
+            tableaux:
+              - titre: "Deux façons de chercher, et ce que chacune trouve"
+                entetes: ["La méthode", "Ce qu'elle trouve bien", "Ce qu'elle rate"]
+                lignes:
+                  - ["Par mots-clés", "Un identifiant, un code d'erreur, un nom propre exact", "Une reformulation sans mot commun"]
+                  - ["Par plongement", "Une reformulation, un synonyme, une question posée autrement", "Un numéro de référence précis"]
+                  - ["Les deux combinées", "Les deux cas, au prix d'une étape de fusion", "Rien, mais il faut régler la fusion"]
+          - titre: "Les six étapes d'une chaîne de recherche documentaire"
+            texte: >-
+              La chaîne complète, celle que l'on nomme RAG depuis l'article de Lewis et ses coauteurs
+              en 2020, tient en six étapes, et chacune a son mode de panne.
+
+              Un, le découpage. Les documents sont coupés en passages de quelques centaines de jetons.
+              Trop gros, un passage noie l'information utile ; trop petit, il perd le contexte qui la
+              rendait compréhensible. C'est l'étape la plus sous-estimée et celle qui décide le plus.
+
+              Deux, le plongement des passages. Chaque passage devient un vecteur, une fois pour toutes,
+              et ce calcul se paie.
+
+              Trois, l'indexation. Les vecteurs sont rangés dans une structure qui sait retrouver les
+              plus proches sans tout comparer. Malkov et Yashunin ont décrit en 2016 la structure
+              aujourd'hui la plus répandue, un graphe de petit monde navigable et hiérarchique, et c'est
+              elle que la plupart des bases vectorielles mettent en oeuvre.
+
+              Quatre, le plongement de la question, par le même modèle que les passages, sans exception.
+
+              Cinq, la récupération. On demande les k passages les plus proches, k valant typiquement
+              trois à dix. Karpukhin et ses coauteurs, avec Dense Passage Retrieval en 2020, ont montré
+              qu'une récupération par plongements bat nettement la récupération par mots-clés sur des
+              questions ouvertes.
+
+              Six, la génération. Les passages récupérés sont insérés dans la requête, avec la question
+              et une consigne qui ordonne de répondre à partir d'eux seuls et de dire quand ils ne
+              suffisent pas.
+            figures:
+              - nom: rag-six-etapes.svg
+                legende: "Les six étapes, du document au texte produit, et ce qui se paie à chacune"
+          - titre: "Lire une panne : mauvaise récupération ou mauvaise génération"
+            texte: >-
+              Quand la réponse est fausse, une seule question compte : le bon passage était-il dans ce
+              qu'on a donné au modèle ? Elle se tranche en regardant les passages récupérés, et elle
+              partage toutes les pannes en deux familles qui ne se corrigent pas au même endroit.
+
+              Si le bon passage n'y était pas, la panne est en récupération, et le modèle n'y est pour
+              rien. On corrige en amont : revoir le découpage, augmenter k, ajouter une recherche par
+              mots-clés en parallèle, changer de modèle de plongement.
+
+              Si le bon passage y était et que la réponse est quand même fausse, la panne est en
+              génération. On corrige la consigne, on exige la citation du passage employé, on réduit
+              le nombre de passages pour ne pas noyer celui qui compte.
+
+              Cette séparation est le réflexe professionnel que cette séance vous laisse. Sans elle, on
+              règle la consigne pendant des heures pour un défaut qui était dans le découpage, et c'est
+              le scénario le plus courant.
+            figures:
+              - nom: pipeline-rag.svg
+                legende: "Où se décide la qualité d'une réponse : deux endroits, deux corrections différentes"
+          - titre: "À la main : une recherche sémantique sur vingt phrases"
+            texte: >-
+              Sans bibliothèque de recherche, sans base vectorielle, et c'est le but : tout cela tient
+              en vingt lignes, et l'avoir écrit une fois vous rend libre devant n'importe quel outil.
+
+              Écrivez vingt phrases sur un sujet que vous connaissez, dont deux qui disent la même chose
+              avec des mots différents, et deux qui partagent beaucoup de mots en disant le contraire.
+              Calculez le plongement de chacune avec le modèle de votre choix. Écrivez la fonction de
+              similarité cosinus, c'est un produit scalaire divisé par le produit des deux normes.
+              Posez une question, plongez-la, calculez les vingt similarités, et affichez le classement
+              avec les scores.
+
+              Regardez d'abord vos deux paires piégées : la paire de reformulations doit se retrouver en
+              tête, la paire trompeuse doit être séparée. Puis faites le test qui apprend le plus :
+              posez une question dont la réponse n'est dans aucune des vingt phrases. Notez le score du
+              premier résultat. Il ne sera pas nul, et rien dans le classement ne dira que la réponse
+              est absente. C'est pour cela qu'une chaîne sérieuse fixe un seuil de similarité en dessous
+              duquel elle répond qu'elle ne sait pas, plutôt que de servir le moins mauvais passage.
+            figures:
+              - nom: source-index-hnsw.png
+                legende: "Le graphe hiérarchique qui permet de trouver les plus proches voisins sans tout comparer"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges, et le premier coûte des journées.
+
+              Le premier est de mélanger deux modèles de plongement, ou d'en changer sans recalculer
+              l'index. Les résultats deviennent incohérents sans qu'aucune erreur ne s'affiche.
+
+              Le deuxième est de ne pas fixer de seuil. Une recherche rend toujours un premier résultat,
+              même pour une question hors sujet, et un modèle à qui l'on donne un passage hors sujet en
+              tire volontiers une réponse.
+
+              Le troisième est de croire que le RAG supprime les erreurs d'invention. Il les réduit en
+              donnant la matière, il ne les supprime pas : c'est le sujet entier de la séance 04.
+
+              Le quatrième est de découper les documents au hasard de leur longueur, en coupant au milieu
+              des tableaux et des procédures. Un passage doit rester compréhensible seul, et cela se
+              vérifie en le lisant.
+            figures:
+              - nom: source-base-vectorielle.png
+                legende: "Ce qu'une base vectorielle range réellement : des vecteurs, leur texte et leurs métadonnées"
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez votre recherche sémantique sur vingt phrases, et un court rapport de mesure.
+
+              Le code contient : les vingt phrases, la fonction de similarité cosinus écrite par vous,
+              le classement affiché avec les scores, et un seuil en dessous duquel le programme répond
+              qu'il ne sait pas.
+
+              Le rapport tient en une page : le classement obtenu pour trois questions, dont une
+              reformulation et une question hors sujet ; le score du premier résultat dans chacun des
+              trois cas ; le seuil que vous avez choisi et la raison de ce choix ; et, en une phrase,
+              ce que vous feriez d'abord si une réponse était fausse.
+
+              Le critère de réussite : votre seuil écarte la question hors sujet sans écarter la
+              reformulation. Si aucun seuil ne fait les deux, dites-le, c'est une mesure et c'est un
+              résultat.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les cinq articles se lisent dans l'ordre historique, et cet ordre raconte comment le
+              problème s'est déplacé : d'abord représenter des mots, puis des phrases, puis les ranger
+              assez vite pour chercher dedans, puis s'en servir pour répondre.
+
+              Pour l'article RAG de 2020, lisez la figure 1 avant le texte : elle contient à peu près
+              tout ce dont vous avez besoin aujourd'hui.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Mikolov et al., Efficient Estimation of Word Representations in Vector Space", 2013, "https://arxiv.org/abs/1301.3781"]
+                  - ["Malkov et Yashunin, graphes HNSW pour la recherche de voisins", 2016, "https://arxiv.org/abs/1603.09320"]
+                  - ["Reimers et Gurevych, Sentence-BERT", 2019, "https://arxiv.org/abs/1908.10084"]
+                  - ["Karpukhin et al., Dense Passage Retrieval", 2020, "https://arxiv.org/abs/2004.04906"]
+                  - ["Lewis et al., Retrieval-Augmented Generation", 2020, "https://arxiv.org/abs/2005.11401"]
+                  - ["Liu et al., Lost in the Middle, TACL", 2024, "https://aclanthology.org/2024.tacl-1.9/"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : un plongement est un vecteur calculé à partir d'un texte, tel que deux textes de sens
+              proche reçoivent des vecteurs proches, même sans mot commun.
+
+              Deux : la proximité se mesure par la similarité cosinus, qui ignore la longueur des
+              vecteurs et ne retient que leur direction.
+
+              Trois : les vecteurs d'un modèle ne valent rien pour un autre ; on ne mélange pas deux
+              modèles dans un index, et changer de modèle oblige à tout recalculer.
+
+              Quatre : une chaîne de recherche documentaire tient en six étapes, découpage, plongement
+              des passages, indexation, plongement de la question, récupération, génération, et le
+              découpage est l'étape la plus décisive.
+
+              Cinq : devant une réponse fausse, la première question est de savoir si le bon passage
+              était dans ce qu'on a donné au modèle ; la réponse désigne laquelle des deux moitiés de
+              la chaîne corriger.
+
+              Six : une recherche rend toujours un premier résultat, même pour une question hors sujet,
+              et c'est pourquoi un seuil de similarité est nécessaire.
+
+              Sept : le RAG réduit les inventions en fournissant la matière, il ne les supprime pas.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour le plongement, retenez l'image du point sur une carte : deux textes voisins sur la
+              carte parlent de la même chose, et les mots n'ont plus rien à y voir.
+
+              Pour les six étapes, retenez qu'elles se divisent en deux moitiés : avant la question et
+              après. Découper, plonger, indexer se font une fois ; plonger la question, récupérer,
+              générer se font à chaque demande.
+
+              Pour le diagnostic, retenez la seule question qui compte : le bon passage était-il là ?
+              Elle évite de régler la consigne pour un défaut de découpage.
+
+              Pour le seuil, retenez qu'un moteur ne dit jamais « je ne trouve rien » tout seul : c'est
+              vous qui devez lui donner le droit de le dire.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Écrivez d'abord les vingt phrases, avec les deux paires piégées,
+          avant d'écrire la moindre ligne de code : un jeu d'essai conçu après coup ne piège plus rien.
+          Montez ensuite la recherche, puis mesurez les trois questions et choisissez votre seuil.
+          Terminez par une épreuve croisée : échangez vos vingt phrases avec un camarade et faites
+          tourner votre code sur ses phrases à lui. Un seuil réglé sur son propre jeu d'essai ne
+          survit presque jamais au jeu d'un autre, et c'est précisément ce qu'il faut avoir vu une fois.
+        mise_en_situation: >-
+          Une collègue vous montre un assistant branché sur la documentation interne. Elle lui demande
+          le délai de remboursement d'une note de frais ; il répond trente jours, et la vraie réponse
+          est quinze. Vous avez accès aux passages qui lui ont été fournis. Décrivez en dix lignes au
+          plus la démarche : ce que vous regardez en premier, ce que chacune des deux réponses possibles
+          vous ferait corriger, et la mesure que vous mettriez en place pour que la prochaine erreur de
+          ce type se voie avant la collègue.
+        livrable: >-
+          Une recherche sémantique écrite sans bibliothèque de recherche : vingt phrases dont deux paires
+          piégées, la similarité cosinus écrite à la main, un classement affiché avec les scores, un
+          seuil de refus, et un rapport d'une page donnant les scores obtenus sur trois questions, le
+          seuil choisi, sa raison, et le premier geste de diagnostic devant une réponse fausse.
+        quiz:
+          - question: "Pourquoi deux textes sans aucun mot commun peuvent-ils être proches dans un espace de plongements ?"
+            options: ["Parce que le plongement compte les lettres partagées", "Parce que le plongement représente le sens, appris sur les contextes d'usage", "Parce que les deux textes ont la même longueur", "Parce que la similarité cosinus ignore le contenu"]
+            bonnes: [2]
+            explication: "Le modèle de plongement a appris sur d'immenses corpus que ces formulations apparaissent dans les mêmes contextes. La proximité est de sens, pas de surface."
+          - question: "Que se passe-t-il si vous changez de modèle de plongement sans recalculer l'index ?"
+            options: ["Rien, les vecteurs sont normalisés entre modèles", "Les résultats deviennent incohérents, sans qu'aucune erreur ne s'affiche", "L'index refuse les nouvelles requêtes", "Seule la vitesse de recherche change"]
+            bonnes: [2]
+            explication: "Les vecteurs d'un modèle ne signifient rien pour un autre. La panne est muette, ce qui en fait l'une des plus coûteuses de la chaîne."
+          - question: "Une réponse est fausse. Quelle est la première chose à vérifier ?"
+            options: ["La température du modèle", "Si le bon passage figurait dans ce qui a été donné au modèle", "La taille de la fenêtre de contexte", "Le nombre de documents dans la base"]
+            bonnes: [2]
+            explication: "Cette question partage toutes les pannes en deux familles : récupération ou génération. Elles ne se corrigent pas au même endroit de la chaîne."
+          - question: "Pourquoi une chaîne de recherche documentaire a-t-elle besoin d'un seuil de similarité ?"
+            options: ["Pour accélérer la recherche", "Parce qu'une recherche rend toujours un premier résultat, même pour une question hors sujet", "Pour limiter le nombre de documents indexés", "Parce que les scores dépassent parfois 1"]
+            bonnes: [2]
+            explication: "Sans seuil, le moins mauvais passage est servi comme s'il répondait, et le modèle en tire volontiers une réponse. Le seuil lui donne le droit de dire qu'il ne sait pas."
+          - question: "Quelle étape de la chaîne est la plus souvent sous-estimée ?"
+            options: ["Le découpage des documents en passages", "Le choix de la base de données", "Le calcul de la similarité cosinus", "L'affichage du classement"]
+            bonnes: [1]
+            explication: "Trop gros, le passage noie l'information ; trop petit, il perd le contexte qui la rendait compréhensible. C'est l'étape qui décide le plus de la qualité finale."
 capstone:
   titre: "Jalon I : la fiche de culture IA et la grille de vérification"
   duree_h: 3
