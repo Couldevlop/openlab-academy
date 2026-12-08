@@ -27,3 +27,1022 @@ programme:
     seances:
       - "04 · Parcours, navigation, écrans : chargement, vide, erreur, succès, droits manquants"
       - "05 · Accessibilité de base, et maquettes données à l'agent comme référence"
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+blocs:
+  - title: "Bloc 1 — Le produit avant le code"
+    modules:
+      - num: "01"
+        title: "Utilisateur, problème, valeur : écrire un brief qu'on peut contester"
+        contenu: >-
+          Un agent construit ce qu'on lui décrit, et il construit aussi le flou qu'on lui laisse.
+          Cette séance écrit la première page du projet : qui s'en sert, quel problème observé, quelle
+          valeur, et à quoi on verra que c'est gagné. Elle apprend surtout à reconnaître une ligne
+          qu'aucun fait ne peut contredire, parce que c'est toujours celle-là que l'agent remplira à
+          votre place. Elle se termine en faisant contester le brief par l'agent lui-même, sans lui
+          céder un seul arbitrage.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : écrire un brief de cinq lignes dont chacune peut être contredite
+              par un fait, et repérer dans un brief existant celles qui ne peuvent pas l'être. Deux :
+              distinguer un énoncé de problème d'un énoncé de solution, et savoir pourquoi le second
+              ferme la question avant de l'avoir posée. Trois : faire travailler l'agent sur votre
+              cadrage en lui demandant des objections, et non des décisions.
+
+              Ce que cette séance ne fera pas : vous donner un modèle de document à remplir. Un
+              formulaire se remplit sans réfléchir, et c'est précisément le geste qu'on veut rendre
+              impossible. Vous repartez avec cinq questions et un test, pas avec un gabarit.
+            figures:
+              - nom: vcp-brief-contestable.svg
+                legende: "Les cinq lignes d'un brief, et le fait qui doit pouvoir contredire chacune"
+          - titre: "Le problème d'abord : un brief que personne ne peut contredire"
+            texte: >-
+              Voici un brief réel, raccourci de deux lignes : « Développer une application de gestion
+              de caisse moderne et intuitive pour améliorer l'expérience des utilisateurs et gagner en
+              efficacité. » Lisez-le en cherchant une phrase qu'un fait pourrait démentir. Il n'y en a
+              pas une. Moderne, intuitive, améliorer, efficacité : rien là-dedans ne peut être faux.
+
+              Donnez ce brief à un agent et il produira quelque chose. Il choisira une pile, un nombre
+              d'écrans, un modèle de données, un vocabulaire, un parcours de connexion. Chacun de ces
+              choix est un arbitrage produit, et vous ne les verrez qu'une fois le code écrit, au
+              moment où les défaire coûte cher. Le flou ne disparaît pas quand on délègue : il se
+              transforme en décisions que personne n'a prises consciemment.
+
+              Le test de cette séance, posé une fois pour toutes : pour chaque ligne du brief, quel
+              fait la rendrait fausse ? Si vous ne trouvez pas, la ligne est une intention. Les
+              intentions ont leur place dans une présentation, pas dans un cadrage.
+          - titre: "Un énoncé de problème, et non de solution"
+            texte: >-
+              La littérature de conception appelle cela un énoncé de besoin, et elle est explicite sur
+              ce qu'il sert à faire : dire ce qu'on veut obtenir, pas comment. Le Nielsen Norman Group
+              le formule en une phrase qui vaut d'être retenue : une excellente solution au mauvais
+              problème échouera. La même page conseille de voir les besoins comme des verbes, des buts
+              et des états d'arrivée, plutôt que comme des noms qui décrivent déjà une solution.
+
+              « Il faut une application mobile avec un tableau de bord » est un nom, donc une
+              solution. On ne peut qu'exécuter. « Le caissier découvre l'écart de caisse le lendemain
+              matin, quand le client est parti » est un verbe, donc un problème. Il admet au moins
+              trois solutions, et il fournit du même coup le critère pour les comparer : celle qui
+              fait découvrir l'écart avant que le client ne parte.
+
+              Cela ne veut pas dire qu'on n'a pas d'idée de solution, ni qu'il faut la taire. Cela
+              veut dire qu'elle se note ailleurs, comme une hypothèse datée, et qu'elle ne prend pas
+              la place du problème dans le brief. Une hypothèse se vérifie ; un brief qui est déjà
+              une hypothèse ne se vérifie plus.
+            figures:
+              - nom: vcp-probleme-ou-solution.svg
+                legende: "Le même besoin écrit en solution, puis en problème : seul le second se vérifie"
+          - titre: "Qui, précisément"
+            texte: >-
+              « L'utilisateur » n'existe pas. Devant une caisse de pharmacie il y a au moins trois
+              personnes : le caissier, qui fait le geste vingt fois par jour, debout, avec un client
+              qui attend ; la gérante, qui regarde deux fois par semaine, assise, le soir, pour
+              comprendre un écart ; le comptable, qui veut un fichier une fois par mois et ne verra
+              jamais l'écran. Le caissier veut deux gestes ; la gérante accepte dix clics si elle
+              comprend ; le comptable ne veut pas d'écran du tout.
+
+              Le même écran les sert tous les trois, ou n'en sert qu'un. C'est une décision, et elle
+              appartient au brief. L'écrire, c'est écrire pour qui on arbitre quand leurs besoins
+              s'opposent, parce qu'ils s'opposeront. Ne pas l'écrire, c'est laisser l'agent choisir,
+              et il choisira plausiblement : en général l'utilisateur dont la description était la
+              plus détaillée dans votre message.
+
+              Le format qui tient en une ligne, et que l'énoncé de besoin recommande : qui est cette
+              personne, de quoi elle a besoin, et pourquoi ce besoin compte pour elle. Trois morceaux.
+              Le troisième est celui qu'on oublie, et c'est celui qui permet plus tard de refuser une
+              fonctionnalité sans débat.
+            figures:
+              - nom: vcp-utilisateur-nomme.svg
+                legende: "Trois personnes au même écran : ni le même geste, ni la même urgence"
+          - titre: "La valeur n'est pas la fonctionnalité"
+            texte: >-
+              Trois maillons, et un seul se mesure. Ce qu'on construit : un écran de saisie qui
+              calcule le total. Ce que cela change pour quelqu'un : le caissier ne recopie plus les
+              prix. Ce qu'on mesure : zéro écart de caisse sur dix jours ouvrés.
+
+              La plupart des briefs s'arrêtent au premier maillon et appellent cela la valeur. Le
+              deuxième maillon est celui qu'on peut contester : quelqu'un peut dire « non, il recopie
+              toujours, parce que l'étiquette est illisible et qu'il tape de mémoire ». Le troisième
+              est celui qui rend le projet jugeable après coup, et c'est pour cela qu'il est le plus
+              évité.
+
+              « Améliorer l'expérience » n'est pas un résultat : aucun fait ne le contredit jamais,
+              donc aucun lot ne peut échouer, donc aucun lot ne peut réussir. Un résultat attendu
+              s'écrit avec un nombre, une période et une source de mesure, même grossière. « Moins de
+              deux écarts de caisse par semaine, relevés dans le cahier de clôture, sur quatre
+              semaines » est plus faible scientifiquement qu'une mesure instrumentée, et infiniment
+              plus utile qu'une intention.
+            figures:
+              - nom: vcp-valeur-et-resultat.svg
+                legende: "Trois maillons de la valeur, dont seul le dernier se mesure"
+          - titre: "Faire contester le brief par l'agent"
+            texte: >-
+              C'est le point où un agent est réellement bon, et il est bon pour une raison précise :
+              il n'a aucun intérêt dans votre projet. Il ne craint pas de vous contrarier, il n'a pas
+              défendu ce périmètre en réunion, et il lit votre brief sans le contexte qui vous le fait
+              paraître évident. C'est exactement le profil d'un relecteur utile.
+
+              Trois demandes qui produisent du travail exploitable. « Liste les hypothèses de ce brief
+              qu'aucun fait cité ne soutient. » « Quels utilisateurs ce périmètre exclut-il sans le
+              dire ? » « Quel résultat attendu de ce brief ne se mesure pas, et qu'est-ce qui le
+              remplacerait ? » Chacune demande des objections, c'est-à-dire des choses que vous allez
+              pouvoir vérifier ou rejeter.
+
+              Trois demandes qui produisent du vide plausible. « Ce périmètre te semble-t-il bon ? »
+              « Choisis les trois priorités. » « Écris le brief à ma place. » Il répondra aux trois,
+              et bien. Vous obtiendrez un document que personne n'a décidé, et dont vous découvrirez
+              les arbitrages implicites au moment de les tenir devant un client.
+
+              La différence tient en un mot : une objection se vérifie contre un fait, un arbitrage
+              s'assume devant quelqu'un.
+            figures:
+              - nom: vcp-agent-qui-conteste.svg
+                legende: "Trois demandes qui produisent des objections, trois qui produisent du vide plausible"
+          - titre: "Ce qui ne se délègue pas, et pourquoi"
+            texte: >-
+              Trois décisions restent à vous, et pas parce que l'agent les prendrait mal. Il les
+              prendrait souvent raisonnablement. Elles restent à vous parce qu'elles engagent
+              quelqu'un, et qu'un engagement sans personne derrière n'est pas un engagement.
+
+              Qui on sert d'abord, quand le caissier et la gérante veulent l'inverse. Ce qu'on ne fera
+              pas, sachant qu'une exclusion coûte toujours un client ou un usage. Le seuil qui rend un
+              lot livrable, parce que c'est celui que vous défendrez à la recette quand on vous
+              demandera de passer outre.
+
+              Ce qui se délègue sans réserve, en revanche, est tout le travail d'instruction : chercher
+              les contradictions internes, proposer trois découpages différents, lister les cas
+              oubliés, rédiger un premier jet qu'on corrige, retrouver ce qu'une version précédente du
+              brief disait. C'est beaucoup, et c'est précisément le travail que les équipes ne font
+              jamais faute de temps.
+            figures:
+              - nom: vcp-arbitrage-qui-reste.svg
+                legende: "Trois décisions qui engagent quelqu'un, et le travail d'instruction qui se délègue"
+          - titre: "Le brief complet, ligne par ligne"
+            texte: >-
+              Voici le brief de l'exemple suivi par tout ce sous-parcours, dans sa forme finale. Il
+              tient en cinq lignes et il a été réécrit quatre fois. Lisez-le en cherchant, pour chaque
+              ligne, le fait qui la rendrait fausse : vous le trouverez à chaque fois, et c'est le
+              seul critère qui compte.
+
+              Il servira de fil rouge aux cinq séances : la séance 02 en tire un périmètre, la séance
+              03 des récits et des règles, la séance 04 des écrans et leurs états, la séance 05 un
+              contrat visuel. Rien de ce qui suit n'est inventé en cours de route, et c'est l'intérêt
+              d'avoir écrit la première page avant de toucher au reste.
+            tableaux:
+              - titre: "Le brief, et le fait qui contredirait chaque ligne"
+                entetes: ["Ligne du brief", "Ce qu'elle dit", "Le fait qui la rendrait fausse"]
+                lignes:
+                  - ["Qui", "Le caissier d'une pharmacie de quartier, trois employés, pas de service informatique", "Ils sont douze, avec un prestataire qui gère déjà la caisse"]
+                  - ["Problème observé", "L'écart de caisse se découvre le lendemain matin, client parti", "Le cahier de clôture montre qu'il se découvre le soir même"]
+                  - ["Pourquoi ça compte", "Chaque écart non expliqué est pris sur la paie du caissier", "Les écarts sont absorbés par la pharmacie sans conséquence"]
+                  - ["Résultat attendu", "Moins de deux écarts par semaine, cahier de clôture, sur quatre semaines", "Le cahier n'existe pas, donc rien n'est mesurable aujourd'hui"]
+                  - ["Hors champ", "Stocks, fidélité, commandes fournisseurs. Raison : traités à la main sans gêne", "Les commandes prennent déjà deux heures par semaine au caissier"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : confondre un brief contestable avec un brief contesté. Écrire une ligne
+              qu'un fait peut démentir ne garantit pas qu'elle soit vraie. Elle devient vraie, ou
+              fausse, quand quelqu'un va voir. Le cahier de clôture de la pharmacie, dans l'exemple
+              ci-dessus, se regarde ; personne ne l'avait regardé avant la troisième réécriture, et il
+              disait autre chose que ce que la gérante croyait.
+
+              Le deuxième : écrire un résultat attendu que vous ne pourrez pas mesurer. Un résultat
+              dont la mesure demande un outil qui n'existe pas encore est un résultat reporté.
+              Préférez une mesure grossière disponible aujourd'hui à une mesure propre disponible
+              après la livraison.
+
+              Le troisième, et c'est celui des cinq séances qui suivent : garder le brief pour vous. Un
+              brief qui n'est lu par personne du métier n'est pas un cadrage, c'est une note. Il se
+              relit à voix haute devant la personne nommée à la première ligne, et les deux phrases
+              qu'elle corrige valent les trois heures de la séance.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un brief se juge à ce qu'on peut lui opposer. Cinq lignes : qui, quel problème observé,
+              pourquoi ça compte pour cette personne, quel résultat attendu mesurable, ce qui est hors
+              champ et pour quelle raison. Chaque ligne doit pouvoir être contredite par un fait, et
+              une ligne qu'aucun fait ne contredit est une intention qui laissera l'agent décider.
+
+              Un énoncé de problème se formule comme un verbe, un but, un état d'arrivée ; un énoncé de
+              solution se formule comme un nom, et il ferme la question. « L'utilisateur » n'existe
+              pas : on nomme la personne pour qui on arbitre quand les besoins s'opposent. La valeur
+              tient en trois maillons, et seul le troisième se mesure.
+
+              L'agent est un bon contestataire parce qu'il n'a aucun intérêt dans le projet : on lui
+              demande des objections vérifiables, jamais un arbitrage. Trois décisions ne se délèguent
+              pas, parce qu'elles engagent quelqu'un : qui on sert d'abord, ce qu'on ne fera pas, le
+              seuil de livrabilité.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Le test de la contradiction. Devant n'importe quelle ligne de cadrage, posez-vous une
+              seule question : quel fait la rendrait fausse ? Si rien ne vient en dix secondes,
+              réécrivez-la. Cette question remplace à elle seule toutes les grilles de qualité de
+              brief.
+
+              Verbes contre noms. Un besoin écrit avec un nom est déjà une solution : tableau de bord,
+              notification, application mobile. Un besoin écrit avec un verbe reste un besoin :
+              découvrir, retrouver, expliquer, éviter. Relisez votre brief en soulignant les noms.
+
+              La règle du troisième maillon. Construire, changer, mesurer. Si votre brief s'arrête à
+              « construire », vous avez écrit une commande, pas un cadrage. S'il s'arrête à
+              « changer », il manque le seul maillon qui permettra de dire plus tard que c'était la
+              peine.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux pages ci-dessous ont été ouvertes et lues le 8 décembre 2026. Elles ne sont pas
+              citées pour l'autorité mais pour les phrases précises que cette séance reprend : la
+              définition d'un énoncé de besoin en trois morceaux, et la raison de préférer des verbes
+              à des noms.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Nielsen Norman Group, « User Need Statements », nngroup.com/articles/user-need-statements", "Un énoncé de besoin résume qui est la personne, de quoi elle a besoin, et pourquoi ce besoin compte pour elle. Il dit ce qu'on veut obtenir, pas comment. Une excellente solution au mauvais problème échouera", "Les sections « énoncé de problème » et « qui, précisément »"]
+                  - ["Agile Alliance, glossaire, « User Stories », agilealliance.org/glossary/user-stories", "Le récit utilisateur formule le besoin du point de vue de la personne servie, avant toute solution technique", "La forme en une ligne du brief, reprise et développée en séance 03"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : prenez un projet que vous
+          connaissez, le vôtre ou celui de votre employeur, et écrivez son brief en cinq lignes. Puis
+          passez chaque ligne au test de la contradiction et notez, en face, le fait qui la rendrait
+          fausse. Vous aurez entre une et trois lignes sans fait : réécrivez-les.
+
+          Deuxième, trente minutes : échangez votre brief avec un camarade. Sa seule tâche est de
+          trouver les lignes qu'aucun fait ne contredit, et les utilisateurs que votre périmètre
+          exclut sans le dire. Il ne corrige rien : il signale.
+
+          Troisième, cinquante minutes : donnez votre brief à l'agent avec les trois demandes
+          d'objection de la séance, une par une, et non les trois ensemble. Pour chaque objection
+          retournée, écrivez dans un fichier « je vérifie », « je rejette parce que » ou « je ne sais
+          pas ». La troisième colonne est la plus instructive : elle liste ce que vous ne savez pas de
+          votre propre projet.
+
+          Quatrième, quarante minutes : posez à l'agent, une seule fois, la question interdite,
+          « choisis les trois priorités », et comparez sa réponse à ce que vous auriez choisi. Non
+          pour l'appliquer, mais pour voir à quoi ressemble un arbitrage plausible que personne
+          n'assume. Gardez les deux versions côte à côte dans votre rendu.
+        mise_en_situation: >-
+          Une gérante de pharmacie vous appelle : « j'ai besoin d'une application de caisse, comme
+          celle de la pharmacie du centre, mais en mieux ». Vous avez vingt minutes au téléphone et
+          elle n'a pas de temps la semaine prochaine.
+
+          Vous n'avez pas le temps d'écrire les cinq lignes avec elle, et vous n'avez pas le droit de
+          les écrire sans elle. Ce que vous pouvez faire en vingt minutes : lui faire décrire le
+          dernier écart de caisse qu'elle a constaté, en détail, avec la date, qui l'a vu, quand, et
+          ce qui s'est passé ensuite. Un incident raconté donne les cinq lignes ; une demande
+          d'application n'en donne aucune.
+
+          Rédigez les cinq lignes après l'appel, envoyez-les-lui en lui demandant seulement de
+          corriger ce qui est faux, et notez ce qu'elle corrige. Le piège de cette situation n'est pas
+          de mal cadrer : c'est de cadrer vite et de ne jamais faire relire.
+        livrable: >-
+          Un dossier `cadrage/` contenant quatre fichiers. `brief.md` : les cinq lignes, chacune
+          suivie du fait qui la rendrait fausse. `objections.md` : les objections retournées par
+          l'agent, chacune classée en vérifiée, rejetée avec sa raison, ou inconnue. `arbitrages.md` :
+          les trois décisions que vous avez prises vous-même, avec en face ce que l'agent aurait
+          choisi. `relecture.md` : les phrases corrigées par la personne nommée à la première ligne du
+          brief, recopiées telles quelles.
+
+          Est irrecevable : un brief dont une ligne n'a pas de fait contradictoire en face ; un fichier
+          d'objections sans aucune ligne « je ne sais pas » ; un brief qu'aucune personne du métier
+          n'a relu.
+        quiz:
+          - question: "Pourquoi la ligne « améliorer l'expérience des utilisateurs » est-elle inutilisable dans un brief ?"
+            options:
+              - "Parce qu'elle est trop longue et que l'agent perdra le fil"
+              - "Parce qu'aucun fait ne peut la contredire, donc aucun lot ne peut échouer ni réussir"
+              - "Parce qu'elle emploie le mot « utilisateurs » au pluriel"
+              - "Parce qu'elle devrait figurer dans le périmètre et non dans le brief"
+            bonnes: [2]
+            explication: >-
+              C'est le test de la séance. Une ligne qu'aucun fait ne rend fausse ne se vérifie pas,
+              donc elle ne départage rien : ni à la recette, ni au moment d'arbitrer. Sa longueur et
+              son emplacement n'y changent rien.
+          - question: "Quelle différence le Nielsen Norman Group fait-il entre un besoin et une solution ?"
+            options:
+              - "Le besoin vient du client, la solution vient de l'équipe technique"
+              - "Le besoin est chiffré, la solution est qualitative"
+              - "Un besoin se formule comme un verbe, un but, un état d'arrivée ; une solution se formule comme un nom"
+              - "Le besoin est écrit avant le devis, la solution après"
+            bonnes: [3]
+            explication: >-
+              La page recommande de voir les besoins comme des verbes, c'est-à-dire des buts et des
+              états d'arrivée, plutôt que comme des noms qui décrivent déjà une solution. D'où
+              « découvrir l'écart avant que le client ne parte » plutôt que « tableau de bord ».
+          - question: "Trois personnes se servent du même écran de caisse. Que doit faire le brief ?"
+            options:
+              - "Nommer celle pour qui on arbitre quand leurs besoins s'opposent"
+              - "Décrire les trois en détail égal pour n'en léser aucune"
+              - "Laisser l'agent proposer un compromis entre les trois"
+              - "Créer trois écrans, un par personne"
+            bonnes: [1]
+            explication: >-
+              Leurs besoins s'opposeront, c'est certain. Si le brief ne dit pas pour qui on tranche,
+              quelqu'un tranchera : l'agent, et en général en faveur de la personne dont la
+              description était la plus détaillée. Trois écrans est une décision de périmètre, pas une
+              réponse à cette question.
+          - question: "Laquelle de ces demandes à l'agent produit du travail exploitable sur un brief ?"
+            options:
+              - "« Ce périmètre te semble-t-il raisonnable ? »"
+              - "« Écris-moi le brief à partir de ces notes. »"
+              - "« Choisis les trois fonctionnalités les plus importantes. »"
+              - "« Liste les hypothèses de ce brief qu'aucun fait cité ne soutient. »"
+            bonnes: [4]
+            explication: >-
+              Elle demande des objections, qui se vérifient une par une contre un fait. Les trois
+              autres demandent un jugement ou un arbitrage : l'agent répondra de façon plausible, et
+              personne ne sera en mesure d'assumer le résultat devant un client.
+          - question: "Quel est le troisième maillon de la valeur, celui qui manque presque toujours ?"
+            options:
+              - "Ce qu'on construit"
+              - "Ce que cela change pour quelqu'un"
+              - "Ce qu'on mesure, avec un nombre, une période et une source"
+              - "Combien de temps cela prendra"
+            bonnes: [3]
+            explication: >-
+              Construire, changer, mesurer. La plupart des briefs s'arrêtent au premier et appellent
+              cela la valeur. Sans le troisième, on ne pourra jamais dire que le projet a servi, ni
+              qu'il a manqué son but.
+      - num: "02"
+        title: "MVP, priorités et exclusions : décider ce qu'on ne fera pas"
+        contenu: >-
+          Un périmètre où tout est prioritaire ne dit rien. Cette séance apprend à couper : ce que
+          « minimal » veut dire au sens où le terme a été défini, pourquoi « le plus petit » tout court
+          est l'erreur que les sources nomment, comment découper en tranches verticales plutôt qu'en
+          couches, et pourquoi une exclusion non écrite revient toujours la veille de la livraison.
+          Elle produit un périmètre que vous pouvez défendre ligne par ligne, et une liste de ce que
+          vous refusez, avec les raisons.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : écrire un périmètre minimal au sens d'un apprentissage, c'est-à-dire
+              en disant ce que ce lot permettra de savoir et quand. Deux : trier une liste de besoins en
+              quatre sorts dont un seul engage, et tenir la part du premier. Trois : écrire une
+              exclusion complète, c'est-à-dire avec sa raison et la condition qui la rouvrirait.
+
+              Ce que cette séance ne fera pas : vous donner une méthode d'estimation. Estimer est un
+              autre métier, et un périmètre bien coupé rend l'estimation moins décisive. Vous repartez
+              avec une découpe et des refus écrits, pas avec des chiffres de charge.
+            figures:
+              - nom: vcp-perimetre-minimal.svg
+                legende: "Trop petit, minimal, trop gros : le critère est ce que le lot permet d'apprendre"
+          - titre: "Le problème d'abord : « minimal » a été défini, et pas comme on le croit"
+            texte: >-
+              Le terme vient du Lean Startup. Eric Ries le définit comme la version d'un nouveau produit
+              qui permet de recueillir le maximum d'apprentissage validé sur les clients pour le moindre
+              effort. Deux moitiés, donc, et la première est celle qu'on oublie : l'apprentissage. Le
+              glossaire de l'Agile Alliance nomme explicitement l'erreur courante, qui est de croire qu'un produit
+              minimal viable est simplement la plus petite quantité de fonctionnalités qu'on puisse
+              livrer, sans le critère supplémentaire d'en apprendre assez sur la viabilité du produit.
+
+              La même page distingue le produit minimal viable, tourné vers l'apprentissage, de la
+              fonctionnalité ou du produit minimal commercialisable, tournés vers le revenu. Ce n'est
+              pas une querelle de vocabulaire. Les deux se découpent différemment : on coupe un lot
+              d'apprentissage là où une hypothèse se vérifie, et un lot commercialisable là où un
+              client accepte de payer.
+
+              Ce que cette séance construit, pour être exact, est le plus souvent le second : un premier
+              lot qui sert vraiment quelqu'un. Mais le critère d'apprentissage reste le plus utile des
+              deux à l'intérieur du lot, parce qu'il dit où couper. « Saisir un prix » ne vous apprend
+              rien sur l'écart de caisse. « Saisir, totaliser, clôturer » vous apprend si l'écart venait
+              bien de la recopie des prix, et c'était toute l'hypothèse du brief.
+          - titre: "Quatre sorts, et un seul qui engage"
+            texte: >-
+              Indispensable : sans lui, le résultat attendu du brief ne se produit pas. Utile : le lot
+              reste livrable sans lui. Souhaité : noté, daté, non promis. Exclu : écrit noir sur blanc,
+              avec la raison. Quatre sorts, et le premier seul est un engagement.
+
+              La contrainte qui fait travailler cette classification est la part du premier sort. Si
+              tout ce qui est indispensable représente la totalité du périmètre, vous n'avez pas trié,
+              vous avez renommé. Un ordre de grandeur praticable : au plus six dixièmes du lot en
+              indispensable, le reste en utile. Le chiffre n'a pas d'autorité ; la contrainte, elle, en
+              a : elle vous oblige à regarder deux fois chaque ligne, et à en déclasser.
+
+              Le sort se relit à chaque lot, et il se négocie dans un seul sens. Un indispensable qui
+              glisse en utile est une décision explicite, qu'on peut défendre. Un utile qui remonte en
+              indispensable sans que rien n'ait changé est un périmètre qui fuit, et personne ne s'en
+              aperçoit parce que chaque remontée, prise seule, paraît raisonnable.
+            figures:
+              - nom: vcp-quatre-sorts-du-backlog.svg
+                legende: "Quatre sorts, la part tenable du premier, et le sens dans lequel ils se négocient"
+          - titre: "Découper en tranches, non en couches"
+            texte: >-
+              La découpe par couches est la plus naturelle et la pire : tous les écrans, puis toute
+              l'interface de programmation, puis toute la base. Trois couches finies ne se montrent à
+              personne. L'erreur de cadrage, s'il y en a une, se découvre à la dernière, c'est-à-dire
+              au moment où elle coûte le plus cher à défaire.
+
+              La découpe par tranches prend un résultat à la fois et traverse toutes les couches pour
+              lui : « saisir un prix » avec son écran, son enregistrement et sa table ; puis
+              « totaliser » ; puis « clôturer ». Chaque tranche se montre au caissier, et ce qu'il en
+              dit change les deux suivantes.
+
+              La découpe verticale n'est pas plus rapide. Elle est même souvent plus lente en nombre de
+              jours, parce qu'on ouvre trois fois le même fichier. Ce qu'elle change est la date de la
+              mauvaise nouvelle, et c'est tout l'enjeu : une erreur de cadrage découverte à la première
+              tranche coûte une demi-journée, la même découverte à la dernière couche coûte le lot.
+            figures:
+              - nom: vcp-tranche-verticale.svg
+                legende: "Par couches, rien d'utilisable avant la fin ; par tranches, la première se montre"
+          - titre: "Pourquoi les gros lots coûtent plus que proportionnellement"
+            texte: >-
+              C'est une mesure du domaine, et elle tient à une raison simple : ce qui coûte dans un lot
+              n'est pas le nombre de changements mais le nombre d'interactions entre eux, et ce nombre
+              croît bien plus vite que le lot. Deux fois plus de changements, bien plus que deux fois
+              plus de risque.
+
+              Le travail de Forsgren, Humble et Kim sur les pratiques de livraison l'établit dans son
+              domaine, et le résultat vaut d'être retenu dans le nôtre : les équipes qui livrent par
+              petits lots fréquents ne sont pas seulement plus rapides, elles sont aussi plus stables.
+              Il n'y a pas d'arbitrage à faire entre vitesse et sûreté, contrairement à ce que
+              l'intuition souffle.
+
+              La conséquence pour un cadrage produit : un périmètre qui tient en deux semaines et un
+              périmètre qui tient en deux mois ne sont pas le même objet à deux échelles. Le second
+              porte un risque qu'aucune relecture ne rattrape, parce que le risque ne vient pas d'une
+              ligne mais de leurs croisements.
+            figures:
+              - nom: devops-taille-du-lot.svg
+                legende: "Le risque croît plus vite que la taille du lot, parce que ce sont les croisements qui coûtent"
+          - titre: "Commencer n'est pas livrer"
+            texte: >-
+              Le symétrique du lot trop gros est le nombre de choses ouvertes en même temps. Avec dix
+              travaux commencés et aucun fini, dix efforts sont payés et aucune valeur n'est livrée.
+              Avec trois travaux ouverts au plus, le même effort donne sept travaux terminés : rien n'a
+              changé que la limite.
+
+              Cela s'applique directement au cadrage produit, et pas seulement à l'exécution. Un
+              périmètre qui liste huit fonctionnalités de même priorité est une invitation à les ouvrir
+              toutes. Un périmètre qui dit « ces trois-là d'abord, dans cet ordre, et les cinq autres
+              ne commencent pas avant que les trois soient closes » est un cadrage.
+
+              L'agent amplifie exactement ce défaut : il est capable d'ouvrir huit chantiers dans la
+              même session, et de les laisser tous à 80 %. Le périmètre est le seul endroit où cette
+              limite peut être posée, parce qu'au moment du travail il est déjà trop tard.
+            figures:
+              - nom: devops-limite-travail-en-cours.svg
+                legende: "Même effort, même durée : seule la limite de travaux ouverts change le nombre de livrés"
+          - titre: "Une exclusion non écrite revient toujours"
+            texte: >-
+              Elle revient au pire moment, et sous la forme la plus désagréable : une évidence. « On
+              n'avait pas prévu les retours clients. » Puis : « Ah bon ? Je pensais que c'était inclus. »
+              Personne n'a tort, rien ne tranche, et la discussion se règle au rapport de force.
+
+              Une exclusion complète a trois morceaux. Ce qui est hors champ : les retours clients. La
+              raison : trois cas par mois, traités à la main sans gêne constatée. La condition qui la
+              rouvrirait : si le volume triple, ou si un retour traîne plus d'une semaine. Le troisième
+              morceau est celui qui transforme un refus en décision révisable, et il coûte une ligne.
+
+              Sans sa raison, une exclusion est indistinguable d'un oubli. Au lot suivant, personne ne
+              sait plus si c'était une décision ou une négligence, et on la rouvre « pour être sûr ».
+              C'est ainsi qu'un périmètre refermé six mois plus tôt revient intégralement.
+            figures:
+              - nom: vcp-exclusions-ecrites.svg
+                legende: "La même exclusion, non écrite puis écrite avec sa raison et sa condition de réouverture"
+          - titre: "Le périmètre du fil rouge, trié"
+            texte: >-
+              Appliqué au brief de la séance 01, le tri donne le tableau ci-dessous. Lisez-le en
+              regardant d'abord la dernière colonne : c'est elle qui fait le travail. Un sort sans
+              justification se renégocie à la première réunion ; un sort justifié par le résultat
+              attendu du brief tient.
+
+              Notez que deux lignes jugées évidentes au départ sont descendues en « utile » : l'écran de
+              recherche d'article et l'impression du ticket. Ni l'un ni l'autre n'est nécessaire pour
+              apprendre si l'écart de caisse venait de la recopie des prix, et c'était l'hypothèse.
+            tableaux:
+              - titre: "Le périmètre du premier lot, et ce qui justifie chaque sort"
+                entetes: ["Besoin", "Sort", "Justification tirée du brief"]
+                lignes:
+                  - ["Saisir les articles d'une vente", "Indispensable", "Sans saisie, aucun total, donc aucune mesure d'écart"]
+                  - ["Totaliser et encaisser", "Indispensable", "L'écart se constate à l'encaissement, pas avant"]
+                  - ["Clôturer la journée avec le total attendu", "Indispensable", "C'est la mesure du résultat attendu, relevée au cahier"]
+                  - ["Rechercher un article par son nom", "Utile", "Le caissier connaît ses vingt références par cœur"]
+                  - ["Imprimer le ticket", "Utile", "Le ticket manuscrit actuel ne cause aucun écart"]
+                  - ["Comptes par employé", "Souhaité", "Noté le 8 décembre 2026. À revoir s'ils passent à six employés"]
+                  - ["Gestion des stocks", "Exclu", "Deux heures par semaine à la main, sans gêne. Rouvrir si plus de quatre heures"]
+                  - ["Programme de fidélité", "Exclu", "Aucun lien avec l'écart de caisse. Rouvrir si la gérante le chiffre"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : appeler « minimal » un périmètre dont on a seulement retiré le confort. Un
+              lot dont on a enlevé les messages d'erreur, la navigation au clavier et les états de
+              chargement n'est pas minimal, il est inachevé. Les séances 04 et 05 reviendront là-dessus :
+              ces éléments ne sont pas du confort, ils sont des états du produit.
+
+              Le deuxième : écrire les exclusions une fois, au début, et ne plus y toucher. La liste des
+              exclusions est le document le plus relu du projet, et le plus souvent augmenté. Chaque
+              fois qu'une demande nouvelle est refusée, elle y entre avec sa raison. Une liste
+              d'exclusions qui n'a pas bougé en deux mois est une liste que personne n'utilise.
+
+              Le troisième : faire trier le périmètre par l'agent. Il triera, raisonnablement, et il
+              produira les justifications avec. Vous obtiendrez un périmètre argumenté que personne
+              n'assume, et vous découvrirez au premier conflit que vous ne pouvez défendre aucune des
+              lignes. Demandez-lui plutôt : « quelles lignes de ce périmètre ne contribuent pas au
+              résultat attendu du brief ? » C'est une objection, elle se vérifie.
+          - titre: "Résumé de la séance"
+            texte: >-
+              « Minimal » a été défini comme la version qui apporte le maximum d'apprentissage validé
+              pour le moindre effort, et retenir « le plus petit » sans le critère d'apprentissage est
+              l'erreur que les sources nomment. Le critère utile pour couper est donc : qu'est-ce que ce
+              lot permet d'apprendre, et quand ?
+
+              Quatre sorts, un seul qui engage : indispensable, utile, souhaité, exclu. La part de
+              l'indispensable est la contrainte qui force le tri. Les sorts se négocient à la baisse,
+              jamais à la hausse sans décision explicite.
+
+              On découpe en tranches verticales et non en couches, non pour aller plus vite mais pour
+              faire arriver la mauvaise nouvelle plus tôt. Le risque croît plus vite que la taille du
+              lot, parce que ce sont les croisements qui coûtent, et les équipes qui livrent par petits
+              lots sont à la fois plus rapides et plus stables. Enfin, une exclusion complète porte sa
+              raison et la condition qui la rouvrirait, sans quoi elle est indistinguable d'un oubli.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question de la coupe. Devant un périmètre, une seule question : qu'est-ce que ce lot
+              permet d'apprendre, et quand ? Si la réponse est « on le saura au lot suivant », la coupe
+              est au mauvais endroit.
+
+              La règle des trois morceaux d'une exclusion. Quoi, pourquoi, à quelle condition on
+              rouvre. Il manque presque toujours le troisième, et c'est le seul qui empêche la demande
+              de revenir intacte dans six mois.
+
+              Le test du déclassement. Prenez la ligne la plus évidemment indispensable de votre
+              périmètre et cherchez pendant deux minutes comment livrer le lot sans elle. Une fois sur
+              trois, vous trouvez. C'est la méthode la plus rentable de cette séance, et la plus
+              désagréable.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux sources ci-dessous ont été consultées le 8 décembre 2026. La première est citée
+              pour une définition et, surtout, pour l'erreur qu'elle nomme explicitement ; la seconde
+              pour un résultat mesuré dans son domaine, dont cette séance reprend la conclusion et non
+              les chiffres.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Agile Alliance, glossaire, « Minimum Viable Product », agilealliance.org/glossary/mvp", "Définition d'Eric Ries : la version qui permet de recueillir le maximum d'apprentissage validé pour le moindre effort. La page nomme l'erreur de retenir « le plus petit » sans ce critère, et distingue le produit minimal viable du produit minimal commercialisable", "Les sections « minimal a été défini » et « la question de la coupe »"]
+                  - ["Forsgren, Humble, Kim, « Accelerate », IT Revolution, 2018, itrevolution.com/product/accelerate", "Les équipes qui livrent par petits lots fréquents sont à la fois plus rapides et plus stables : il n'y a pas d'arbitrage à faire entre vitesse et sûreté", "Les sections sur la taille du lot et la limite de travaux ouverts"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : reprenez le brief de la séance 01
+          et listez tout ce qui vous vient, sans trier, quinze à vingt-cinq lignes. Puis donnez un sort
+          à chacune, avec en face une justification tirée du brief et non de votre intuition. Comptez
+          la part de l'indispensable : si elle dépasse six dixièmes, déclassez jusqu'à y revenir.
+
+          Deuxième, quarante minutes : découpez l'indispensable en trois tranches verticales, et pour
+          chacune écrivez ce qu'elle permet d'apprendre et à qui vous la montrerez. Une tranche dont
+          vous ne pouvez pas nommer la personne à qui vous la montrez n'est pas une tranche.
+
+          Troisième, trente minutes : écrivez les exclusions au format complet, les trois morceaux pour
+          chacune. Faites-en au moins quatre, dont une qui vous coûte réellement quelque chose.
+
+          Quatrième, cinquante minutes : soumettez le périmètre à l'agent avec la seule question
+          autorisée, « quelles lignes de ce périmètre ne contribuent pas au résultat attendu du
+          brief ? », puis appliquez le test du déclassement à la ligne qu'il désigne et à celle que
+          vous jugez la plus évidente. Notez ce que vous avez déclassé, et ce que vous avez refusé de
+          déclasser avec votre raison.
+        mise_en_situation: >-
+          Le périmètre est signé depuis trois semaines. La gérante vous appelle : « juste un petit
+          ajout, un écran pour voir les ventes par employé, c'est important pour les primes ». La ligne
+          existe dans votre liste, au sort « souhaité », avec la mention « à revoir s'ils passent à six
+          employés ». Ils sont toujours trois.
+
+          Deux mauvaises réponses. Accepter, parce que c'est petit : le périmètre fuit, et la prochaine
+          demande arrivera avec le même argument. Refuser en citant le document : vous avez raison et
+          vous perdez la relation.
+
+          La troisième réponse tient dans la condition de réouverture que vous avez écrite. Elle n'est
+          pas remplie, et vous pouvez le dire sans opposer un document : « on s'était dit que ça
+          devenait utile à six employés. Vous en avez trois. Si les primes sont le vrai sujet,
+          regardons ce que la clôture de journée donne déjà, et si ça ne suffit pas, on l'ajoute au lot
+          suivant avec le reste. » Le périmètre tient parce que la décision était datée et justifiée,
+          pas parce qu'elle était écrite.
+        livrable: >-
+          Un dossier `perimetre/` contenant trois fichiers. `sorts.md` : le tableau complet, un sort et
+          une justification tirée du brief par ligne, avec la part de l'indispensable calculée en bas.
+          `tranches.md` : trois tranches verticales, et pour chacune ce qu'elle permet d'apprendre et
+          la personne à qui elle sera montrée. `exclusions.md` : au moins quatre exclusions au format
+          des trois morceaux, quoi, pourquoi, à quelle condition on rouvre.
+
+          Est irrecevable : une justification qui ne renvoie à aucune ligne du brief ; une part
+          d'indispensable supérieure à six dixièmes sans un paragraphe expliquant pourquoi le tri a
+          échoué ; une exclusion sans condition de réouverture ; une découpe en « écran », « interface
+          de programmation » et « base ».
+        quiz:
+          - question: "Comment un produit minimal viable a-t-il été défini, et quelle erreur les sources nomment-elles ?"
+            options:
+              - "La plus petite quantité de fonctionnalités livrables ; l'erreur est d'en livrer trop"
+              - "La version qui apporte le maximum d'apprentissage validé pour le moindre effort ; l'erreur est de retenir « le plus petit » sans le critère d'apprentissage"
+              - "La première version payante ; l'erreur est de la livrer gratuitement"
+              - "La version qui tient dans une itération ; l'erreur est de dépasser l'itération"
+            bonnes: [2]
+            explication: >-
+              C'est la définition d'Eric Ries, et le glossaire de l'Agile Alliance nomme explicitement
+              l'erreur : croire qu'il s'agit de la plus petite quantité de fonctionnalités, sans le
+              critère supplémentaire d'en apprendre assez sur la viabilité.
+          - question: "Pourquoi découper en tranches verticales plutôt qu'en couches ?"
+            options:
+              - "Parce que c'est plus rapide en nombre de jours"
+              - "Parce que les couches demandent plus de développeurs"
+              - "Parce qu'une erreur de cadrage se découvre à la première tranche et non à la dernière couche"
+              - "Parce que les tranches évitent d'écrire une base de données"
+            bonnes: [3]
+            explication: >-
+              La découpe verticale est souvent plus lente en jours, puisqu'on ouvre trois fois les
+              mêmes fichiers. Ce qu'elle change est la date de la mauvaise nouvelle, et c'est tout son
+              intérêt.
+          - question: "Que contient une exclusion complète ?"
+            options:
+              - "Ce qui est hors champ, et la date de la décision"
+              - "Ce qui est hors champ, la raison, et la condition qui la rouvrirait"
+              - "Ce qui est hors champ, et le coût estimé de l'ajouter"
+              - "Ce qui est hors champ, et le nom de celui qui l'a demandé"
+            bonnes: [2]
+            explication: >-
+              Trois morceaux. Le troisième est celui qui manque presque toujours, et c'est le seul qui
+              permette de refuser une réouverture sans opposer un document : la condition n'est pas
+              remplie, et tout le monde peut le vérifier.
+          - question: "Que montre le travail de Forsgren, Humble et Kim sur la taille des lots ?"
+            options:
+              - "Qu'il faut arbitrer entre vitesse de livraison et stabilité"
+              - "Que les petits lots conviennent aux petites équipes seulement"
+              - "Que la stabilité s'obtient en ralentissant la cadence de livraison"
+              - "Que les équipes qui livrent par petits lots fréquents sont à la fois plus rapides et plus stables"
+            bonnes: [4]
+            explication: >-
+              C'est le résultat contre-intuitif de ce travail : il n'y a pas d'arbitrage à faire entre
+              les deux. Ce qui coûte dans un gros lot n'est pas le nombre de changements mais le nombre
+              de leurs croisements.
+          - question: "Un périmètre liste huit fonctionnalités de même priorité. Quel est le défaut ?"
+            options:
+              - "Il invite à ouvrir les huit, et à les laisser toutes inachevées"
+              - "Il est trop long à lire pour un agent"
+              - "Il manque les estimations de charge"
+              - "Huit est un nombre trop élevé pour une itération"
+            bonnes: [1]
+            explication: >-
+              Même effort et même durée : seule la limite de travaux ouverts change le nombre de
+              travaux terminés. L'agent amplifie ce défaut, puisqu'il peut ouvrir huit chantiers dans
+              une session. Le périmètre est le seul endroit où la limite peut être posée.
+      - num: "03"
+        title: "Récits utilisateurs, critères d'acceptation et règles métier"
+        contenu: >-
+          Un périmètre dit ce qu'on fait ; il ne dit pas à quoi on verra que c'est fait. Cette séance
+          écrit les trois documents qui rendent la suite vérifiable : des récits qui passent la grille
+          INVEST, des critères d'acceptation qui peuvent échouer, et un fichier de règles métier lié
+          depuis `CLAUDE.md`. C'est la séance qui décide si les parties IV à X seront pilotables ou si
+          chaque lot se discutera à la recette.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : écrire un récit utilisateur et le passer aux six questions de la
+              grille INVEST, puis découper celui qui échoue à « petit ». Deux : écrire un critère
+              d'acceptation sous une forme qui peut échouer, et reconnaître une préférence déguisée en
+              critère. Trois : consigner les règles métier dans un fichier de référence, et le lier
+              depuis `CLAUDE.md` de façon que l'agent les applique sans les réinventer.
+
+              Ce que cette séance ne fera pas : automatiser les critères. Les transformer en tests
+              exécutables est le sujet de la partie IV. Ici on les écrit pour des humains, et c'est
+              déjà la moitié du travail.
+            figures:
+              - nom: vcp-recit-invest.svg
+                legende: "Les six questions de la grille INVEST, et ce que chacune refuse"
+          - titre: "Le problème d'abord : le récit qui ne peut pas échouer"
+            texte: >-
+              « En tant qu'utilisateur, je veux une interface intuitive afin d'être plus efficace. »
+              Ce récit est dans de vrais carnets de projet, par milliers. Il a la forme canonique :
+              un rôle, un souhait, un bénéfice. Et il ne peut pas échouer, donc il ne peut pas être
+              livré.
+
+              Trois défauts se cumulent. Le rôle n'est pas un rôle : « utilisateur » ne désigne
+              personne, et la séance 01 a montré que trois personnes au même écran ne veulent pas la
+              même chose. Le souhait est un adjectif, pas un geste : intuitive. Le bénéfice n'est pas
+              observable : plus efficace, à quelle mesure ?
+
+              La forme canonique ne protège de rien. C'est pour cela qu'une grille existe, et qu'on
+              lui soumet chaque récit avant de l'estimer.
+          - titre: "Les six questions de la grille INVEST"
+            texte: >-
+              La grille vient d'un article de Bill Wake publié en 2003, et le glossaire de l'Agile
+              Alliance en donne les six libellés. Indépendant : le récit se livre sans attendre un
+              autre. Négociable : il dit le besoin, pas la solution retenue. Porteur de valeur :
+              quelqu'un remarque qu'il est livré. Estimable : assez clair pour qu'on ose un ordre de
+              grandeur. Petit : il tient dans une itération. Testable : un critère existe, même si
+              aucun test n'est encore écrit.
+
+              La grille ne juge pas l'idée. Elle dit si le récit est prêt à être estimé et livré, ce
+              qui est une autre question. Un récit excellent et trop gros est un bon récit qu'il faut
+              couper ; un récit petit et sans valeur est une tâche technique qui n'a rien à faire là.
+
+              Deux questions font le plus de travail en pratique. « Négociable » élimine les récits qui
+              sont déjà des spécifications techniques, et il y en a beaucoup quand c'est un développeur
+              qui les écrit. « Testable » élimine les récits d'ambiance, et c'est le filtre qui tient
+              toute cette séance : s'il n'existe aucun critère concevable, il n'y a rien à livrer.
+          - titre: "Un critère d'acceptation se lit comme un scénario"
+            texte: >-
+              Trois mots-clés, et l'ordre compte. Un état de départ, un seul geste, un résultat
+              observable. « Étant donné une caisse ouverte et trois articles saisis, quand le caissier
+              clôture la caisse, alors le total affiché vaut la somme des trois. »
+
+              Cette forme vient de Gherkin, le langage de la famille Cucumber, dont la référence
+              présente les mots-clés comme la structure de spécifications exécutables. Deux détails de
+              cette référence valent d'être retenus ici. Les mots-clés existent traduits en de
+              nombreuses langues, donc le critère se lit par la gérante et pas seulement par vous. Et
+              la partie de la phrase qui suit le mot-clé est mise en correspondance avec un bloc de
+              code appelé définition de pas : la forme n'est pas décorative, elle est ce qui permettra
+              à la partie IV d'exécuter ces critères sans les réécrire.
+
+              La faute la plus fréquente est de mettre deux « quand » dans le même scénario. Deux
+              gestes, c'est deux critères ; réunis, l'un des deux échouera sans qu'on sache lequel,
+              et le diagnostic coûtera plus que la séparation n'aurait coûté.
+            figures:
+              - nom: vcp-critere-executable.svg
+                legende: "Les trois mots-clés d'un critère, et l'exemple du fil rouge dans cette forme"
+          - titre: "Critère ou préférence : le test est la contradiction"
+            texte: >-
+              Un critère peut échouer. Une préférence ne peut que déplaire. C'est tout le départage, et
+              c'est le même test que celui de la séance 01 appliqué une rangée plus bas.
+
+              « Un article sans prix bloque la clôture, et le message nomme l'article » a deux façons
+              visibles d'échouer : la clôture passe quand même, ou le message ne nomme rien. « L'écran
+              doit être simple et agréable à utiliser » n'en a aucune. Le second n'est pas une bêtise :
+              c'est une intention de conception, et elle compte. Elle n'a simplement rien à faire dans
+              une liste qui conditionne une livraison.
+
+              Les préférences ne se jettent donc pas, elles se rangent : dans les règles de style de la
+              séance 05, d'où elles orientent sans bloquer. Mélangées aux critères, elles produisent la
+              recette interminable que tout le monde a vécue, où l'on discute d'un arrondi de bouton
+              pendant qu'une règle de calcul fausse passe inaperçue.
+            figures:
+              - nom: vcp-critere-ou-preference.svg
+                legende: "Le même attendu en critère puis en préférence : seul le premier peut échouer"
+          - titre: "Découper un récit trop gros"
+            texte: >-
+              « Gérer la caisse » est un bon récit et il est inutilisable : deux semaines de travail,
+              rien à montrer avant la fin. Il se découpe, et la façon de le découper est la même que
+              celle de la séance 02 : par le résultat, et jamais par la couche.
+
+              Trois morceaux, chacun servant une personne nommée. « Saisir et totaliser » : le caissier
+              sert un client. « Clôturer la journée » : la gérante voit l'écart. « Exporter le mois » :
+              le comptable reçoit un fichier. Chacun se livre seul, chacun est remarqué par quelqu'un,
+              donc chacun passe « porteur de valeur » et « petit ».
+
+              Le découpage interdit, et c'est celui que propose spontanément un agent à qui l'on
+              demande de découper : « l'écran », « l'interface de programmation », « la base ». Aucun
+              des trois ne sert personne, et les trois doivent être finis pour que le premier compte.
+              Si vous demandez un découpage à l'agent, demandez-lui explicitement un découpage par
+              résultat observable, avec la personne servie par chaque morceau.
+            figures:
+              - nom: vcp-recit-trop-gros.svg
+                legende: "Un récit de deux semaines coupé en trois morceaux, chacun servant une personne nommée"
+          - titre: "Les règles métier se dessinent avant de s'écrire"
+            texte: >-
+              Une règle à seuils est le lieu où les bugs se logent, et ils se logent aux bornes. « La
+              remise fidélité s'applique à partir de douze mois d'ancienneté » : à onze mois, à douze
+              mois, à treize mois. La borne appartient-elle à la première zone ou à la seconde ? La
+              phrase française ne le dit pas, et c'est pour cela qu'elle se dessine.
+
+              Dessinée, la règle se relit par la personne du métier en dix secondes, et elle corrige.
+              Écrite en prose, elle se relit par personne et elle s'implémente trois fois
+              différemment : une fois dans l'écran, une fois dans le calcul, une fois dans l'export.
+              La partie IV montrera que la règle doit vivre à un seul endroit du code ; cette séance
+              montre qu'elle doit d'abord vivre à un seul endroit du cadrage.
+
+              La question à poser à chaque seuil, et il n'y en a qu'une : la valeur de la borne
+              appartient à quelle zone ? Posez-la à la gérante, pas à l'agent. L'agent choisira une
+              convention raisonnable, et elle sera invisible jusqu'au premier client à douze mois
+              pile.
+            figures:
+              - nom: python-seuils-conges.svg
+                legende: "Une règle à seuils dessinée : la borne appartient à la seconde zone, et c'est une décision"
+          - titre: "Où vit une règle, et qui la relit"
+            texte: >-
+              Trois endroits, trois durées de vie. Dans le message de la session : la règle vit le
+              temps d'une conversation et elle est oubliée à la suivante. Dans `CLAUDE.md` : elle est
+              chargée à chaque session, pour tout le dépôt, donc elle doit rester courte sous peine de
+              cesser d'être lue. Dans un fichier de règles, par exemple `docs/regles-metier.md`, lié
+              depuis `CLAUDE.md` : elle est versionnée, datée, et relue par la personne du métier.
+
+              Le troisième est le seul des trois qu'une gérante accepte de relire, et c'est sa raison
+              d'être. Pas d'économiser des lignes dans `CLAUDE.md`, même si c'est un effet utile : de
+              rendre les règles relisibles par celui qui les connaît.
+
+              Deux précautions sur le lien. Il doit dire quoi faire, pas seulement où regarder : « les
+              règles de remise sont dans `docs/regles-metier.md` ; les appliquer, et signaler toute
+              contradiction au lieu de trancher ». Et il faut se rappeler ce que la partie II a établi :
+              `CLAUDE.md` et les fichiers qu'il lie sont du contexte, pas une configuration appliquée.
+              Une règle de calcul qui ne doit jamais être violée finit dans le code et dans un test, pas
+              dans un fichier d'instructions.
+            figures:
+              - nom: vcp-ou-vivent-les-regles.svg
+                legende: "Trois endroits où poser une règle métier, et ce que chacun garantit"
+            code:
+              - titre: "docs/regles-metier.md, le fichier que la personne du métier relit"
+                langage: text
+                source: |
+                  # Règles métier de la caisse de la pharmacie
+
+                  Dernière relecture par la gérante : 8 décembre 2026.
+                  Toute contradiction entre ce fichier et le code est un défaut du code.
+
+                  ## Clôture de journée
+
+                  R1. Un article sans prix bloque la clôture. Le message nomme l'article.
+                  R2. Le total de clôture est la somme des lignes saisies, sans arrondi.
+                  R3. Une clôture est définitive : on ne la rouvre pas, on saisit une correction.
+
+                  ## Remise fidélité
+
+                  R4. À partir de douze mois d'ancienneté révolus. Douze mois pile ouvrent le droit.
+                  R5. Plafonnée à 20 % du total, jamais au-delà, même cumulée avec une promotion.
+                  R6. Jamais appliquée sur un article dont le prix a été saisi à la main.
+
+                  ## Ce que ce fichier ne décide pas
+
+                  L'apparence des écrans, les libellés, l'ordre des champs : voir regles-de-style.md.
+              - titre: "La ligne de CLAUDE.md qui lie le fichier, et dit quoi en faire"
+                langage: text
+                source: |
+                  ## Règles métier
+
+                  Les règles de caisse et de remise sont dans `docs/regles-metier.md`, numérotées R1
+                  à R6. Les appliquer telles qu'elles sont écrites. En cas de contradiction entre une
+                  règle et ce que demande une tâche, s'arrêter et la signaler : ne pas trancher.
+
+                  Ce fichier est du contexte, pas une garantie. Toute règle de calcul est aussi
+                  couverte par un test, et c'est le test qui fait foi.
+          - titre: "Les trois documents du fil rouge, assemblés"
+            texte: >-
+              À la fin de cette séance, le fil rouge dispose de trois documents et d'un lien. Le
+              tableau ci-dessous montre comment un récit, ses critères et les règles qu'il mobilise
+              s'articulent sur un seul exemple, celui de la clôture de journée.
+
+              Lisez la troisième colonne : chaque critère renvoie à une règle numérotée, ou à aucune.
+              Un critère qui ne renvoie à aucune règle est soit une évidence, soit une règle que
+              personne n'a écrite. C'est la vérification la moins coûteuse de la séance, et elle trouve
+              toujours quelque chose.
+            tableaux:
+              - titre: "Un récit, ses critères, et les règles qu'ils mobilisent"
+                entetes: ["Récit ou critère", "Formulation", "Règle"]
+                lignes:
+                  - ["Récit", "En tant que caissier, je clôture la journée pour que l'écart soit constaté le soir même", "aucune"]
+                  - ["Critère 1", "Étant donné trois articles saisis, quand je clôture, alors le total vaut leur somme", "R2"]
+                  - ["Critère 2", "Étant donné un article sans prix, quand je clôture, alors la clôture est refusée et le message nomme l'article", "R1"]
+                  - ["Critère 3", "Étant donné une journée clôturée, quand je tente de la rouvrir, alors l'action est refusée et une correction est proposée", "R3"]
+                  - ["Critère 4", "Étant donné un total de 10 000 et un client à douze mois pile, quand la remise s'applique, alors elle vaut au plus 2 000", "R4, R5"]
+                  - ["Critère 5", "Étant donné un prix saisi à la main, quand la remise s'applique, alors elle est nulle", "R6"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : faire écrire les critères par l'agent à partir du récit. Il en écrira huit,
+              bien formés, et plausibles. Deux manqueront, ce sont les deux qui portent sur un cas que
+              seule la gérante connaît, et vous ne vous en apercevrez pas, parce que les huit autres
+              sont bons. Demandez-lui plutôt : « quels cas limites ce récit laisse-t-il ouverts ? » Vous
+              obtenez une liste de questions à poser, ce qui est exactement ce dont vous avez besoin.
+
+              Le deuxième : numéroter les règles et ne jamais mettre à jour les numéros. Une règle
+              supprimée laisse son numéro vacant, et le numéro ne se réemploie pas. Un critère qui
+              renvoie à R4 doit renvoyer à la même règle dans six mois, sinon la table de
+              correspondance devient fausse en silence.
+
+              Le troisième, et il reprend une leçon de la partie II : croire qu'une règle écrite dans
+              `CLAUDE.md` sera respectée. C'est du contexte, et le contexte s'oublie, se contredit, se
+              tronque. Une règle qui ne doit jamais être violée a besoin d'un test, et la partie IV
+              l'écrira. Ici, on écrit la règle pour que le test ait quelque chose à vérifier.
+          - titre: "Résumé de la séance"
+            texte: >-
+              La forme canonique d'un récit ne protège de rien : un rôle qui ne désigne personne, un
+              adjectif en guise de geste et un bénéfice non observable passent la forme sans difficulté.
+              D'où la grille INVEST, de Bill Wake, 2003 : indépendant, négociable, porteur de valeur,
+              estimable, petit, testable. « Négociable » et « testable » font le plus de travail.
+
+              Un critère d'acceptation s'écrit avec trois mots-clés, un état, un seul geste, un résultat
+              observable, selon la forme de Gherkin que la partie IV pourra exécuter sans la réécrire.
+              Un critère peut échouer ; une préférence ne peut que déplaire, et elle se range dans les
+              règles de style au lieu de bloquer une livraison.
+
+              Un récit trop gros se coupe par le résultat, avec une personne servie par morceau, jamais
+              par couche. Une règle à seuils se dessine avant de s'écrire, parce que la prose ne dit pas
+              à quelle zone appartient la borne. Les règles vivent dans un fichier versionné, lié depuis
+              `CLAUDE.md` par une consigne qui dit quoi en faire, et ce fichier reste du contexte : ce
+              qui ne doit jamais être violé a besoin d'un test.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Deux lettres sur six. Dans INVEST, commencez toujours par « négociable » et « testable ».
+              Si le récit est une spécification technique, ou s'il n'existe aucun critère concevable, les
+              quatre autres questions ne servent à rien.
+
+              Un seul « quand ». Relisez chaque critère en comptant les « quand ». Deux, c'est deux
+              critères. Cette seule habitude supprime la moitié des diagnostics pénibles à la recette.
+
+              La question de la borne. Devant tout seuil, une question et une seule : la valeur de la
+              borne appartient à quelle zone ? Douze mois pile ouvrent-ils le droit ? Posez-la à la
+              personne du métier, notez la réponse dans le fichier de règles, et numérotez-la.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux sources ci-dessous ont été consultées le 8 décembre 2026. La grille est citée pour
+              ses six libellés et son attribution ; la référence Gherkin pour la structure des mots-clés
+              et deux détails qui comptent pour la suite du parcours.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Agile Alliance, glossaire, « INVEST », agilealliance.org/glossary/invest", "La grille vient d'un article de Bill Wake, 2003. Six critères : indépendant, négociable, porteur de valeur, estimable, petit (tient dans une itération), testable (en principe, même sans test écrit)", "Les sections sur la grille et le découpage"]
+                  - ["Cucumber, « Gherkin Reference », cucumber.io/docs/gherkin/reference", "Les mots-clés structurent des spécifications exécutables ; ils existent traduits en de nombreuses langues ; la partie de la phrase qui suit le mot-clé est mise en correspondance avec une définition de pas", "La section sur les critères, et le lien avec la partie IV"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : écrivez cinq récits à partir du
+          périmètre de la séance 02, puis passez-les tous les cinq aux six questions INVEST, en notant
+          pour chacun la ou les lettres qui échouent. Au moins un échouera à « petit » : découpez-le par
+          résultat, avec la personne servie par morceau.
+
+          Deuxième, cinquante minutes : écrivez les critères d'acceptation de deux récits, dans la forme
+          à trois mots-clés, en comptant les « quand ». Puis relisez votre liste et rayez ce qui est une
+          préférence. Rangez les préférences rayées dans un fichier à part, elles serviront en séance 05.
+
+          Troisième, quarante minutes : écrivez `docs/regles-metier.md` avec au moins six règles
+          numérotées, dont deux à seuils. Dessinez les deux seuils à la main avant de les écrire, et
+          notez à quelle zone appartient chaque borne. Ajoutez la section « ce que ce fichier ne décide
+          pas ».
+
+          Quatrième, trente minutes : ajoutez à `CLAUDE.md` la section qui lie le fichier et dit quoi en
+          faire, puis demandez à l'agent, dans une session neuve, d'appliquer une règle à seuil sur un
+          cas à la borne exacte. Notez s'il applique votre convention ou s'il en invente une. Puis
+          posez-lui la question utile : « quels cas limites ces six règles laissent-elles ouverts ? »
+        mise_en_situation: >-
+          Vous présentez les critères d'acceptation à la gérante. À la troisième ligne elle vous arrête :
+          « ah non, une clôture on la rouvre, ça arrive une fois par mois quand le caissier a oublié une
+          vente ». Votre règle R3 dit le contraire, et votre critère 3 la vérifie.
+
+          Le réflexe à éviter : corriger la règle sur-le-champ et passer à la suite. Vous venez
+          d'apprendre quelque chose de plus intéressant que la règle, à savoir qu'il existe un geste
+          mensuel que personne n'avait mentionné, et que ce geste a sans doute sa propre règle non
+          écrite : qui peut rouvrir, jusqu'à quand, avec quelle trace.
+
+          Le réflexe utile : noter la contradiction, demander le dernier cas réel, et ne réécrire R3
+          qu'après. Deux minutes de questions valent la règle, et elles valent surtout les deux règles
+          que vous ne saviez pas devoir écrire. C'est pour cela que le fichier porte une date de
+          relecture : il dit quand, pour la dernière fois, quelqu'un du métier l'a confronté au réel.
+        livrable: >-
+          Un dossier `cadrage/` complété de trois fichiers. `recits.md` : cinq récits au moins, chacun
+          suivi des six lettres INVEST avec les échecs signalés, et le découpage du récit trop gros.
+          `criteres.md` : les critères de deux récits dans la forme à trois mots-clés, avec en face le
+          numéro de règle que chacun mobilise, ou un tiret. `docs/regles-metier.md` : six règles
+          numérotées, deux à seuils avec la zone de la borne explicite, une date de relecture, et la
+          section de ce que le fichier ne décide pas. Plus la section de `CLAUDE.md` qui lie le fichier.
+
+          Est irrecevable : un récit dont le rôle est « utilisateur » ; un critère contenant deux
+          « quand » ; un critère qui ne mobilise aucune règle sans que ce soit justifié en une ligne ;
+          une règle à seuil dont on ne peut pas dire à quelle zone appartient la borne ; un lien dans
+          `CLAUDE.md` qui dit où regarder sans dire quoi faire.
+        quiz:
+          - question: "D'où vient la grille INVEST, et que juge-t-elle ?"
+            options:
+              - "D'un article de Bill Wake, 2003 ; elle dit si le récit est prêt à être estimé et livré"
+              - "Du manifeste agile, 2001 ; elle juge la valeur de l'idée"
+              - "De la référence Gherkin ; elle vérifie la forme des critères d'acceptation"
+              - "Du Lean Startup, 2009 ; elle mesure l'apprentissage validé"
+            bonnes: [1]
+            explication: >-
+              Le glossaire de l'Agile Alliance attribue la grille à un article de Bill Wake de 2003.
+              Elle ne juge pas l'idée : un récit excellent et trop gros reste un bon récit, qu'il faut
+              couper.
+          - question: "Pourquoi deux « quand » dans un même critère d'acceptation posent-ils un problème ?"
+            options:
+              - "Parce que la référence Gherkin interdit la répétition d'un mot-clé"
+              - "Parce que le critère devient trop long pour être lu"
+              - "Parce que l'un des deux gestes échouera sans qu'on sache lequel"
+              - "Parce qu'il faut un « étant donné » par « quand »"
+            bonnes: [3]
+            explication: >-
+              Deux gestes, c'est deux critères. Réunis, l'échec ne désigne plus sa cause, et le
+              diagnostic coûte plus cher que la séparation n'aurait coûté.
+          - question: "Comment distinguer un critère d'acceptation d'une préférence ?"
+            options:
+              - "Le critère est chiffré, la préférence est qualitative"
+              - "Le critère vient du client, la préférence vient du concepteur"
+              - "Le critère porte sur le code, la préférence sur l'interface"
+              - "Le critère peut échouer de façon visible ; la préférence ne peut que déplaire"
+            bonnes: [4]
+            explication: >-
+              C'est le même test que celui du brief, appliqué une rangée plus bas. Les préférences ne
+              se jettent pas : elles vont dans les règles de style, d'où elles orientent sans bloquer
+              une livraison.
+          - question: "Une règle dit « la remise s'applique à partir de douze mois d'ancienneté ». Que faut-il décider ?"
+            options:
+              - "À quelle zone appartient la borne : douze mois pile ouvrent-ils le droit ?"
+              - "Si la remise se calcule avant ou après la taxe"
+              - "Qui a le droit de modifier la règle"
+              - "Si la règle s'applique aussi aux nouveaux clients"
+            bonnes: [1]
+            explication: >-
+              Les bugs des règles à seuils se logent aux bornes. La prose française ne dit pas à quelle
+              zone appartient la valeur de la borne, et un agent choisira une convention raisonnable
+              qui restera invisible jusqu'au premier client à douze mois pile.
+          - question: "Que garantit une règle métier écrite dans un fichier lié depuis `CLAUDE.md` ?"
+            options:
+              - "Qu'elle sera appliquée à chaque session, puisque le fichier est chargé"
+              - "Qu'elle ne peut plus être contredite par le code"
+              - "Qu'elle est relisible et versionnée, rien de plus : ce qui ne doit jamais être violé a besoin d'un test"
+              - "Qu'elle vaut comme configuration, l'agent ne pouvant pas s'en écarter"
+            bonnes: [3]
+            explication: >-
+              C'est la leçon de la partie II, appliquée au cadrage produit : un fichier d'instructions
+              est du contexte, pas une configuration appliquée. Le fichier sert à rendre les règles
+              relisibles par la personne du métier ; le test, lui, fait foi.
