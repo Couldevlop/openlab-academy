@@ -1386,7 +1386,9 @@ blocs:
               Une mise en garde que la documentation souligne, et qui s'applique mot pour mot aux
               permissions comme aux exclusions : un motif qui couvre un interpréteur, un script de
               votre dossier de travail, ou un outil qui agit sur un fichier de ce dossier, laisse
-              l'agent écrire ce fichier puis le faire exécuter. Un motif étroit laisse moins de place.
+              l'agent écrire ce fichier puis le faire exécuter. Resserrer le motif n'y suffit pas,
+              parce que le défaut n'est pas sa largeur mais l'indirection de la commande : ces
+              gestes-là restent en demande, ou dans un bac à sable, jamais en autorisation.
             code:
               - titre: ".claude/settings.json, écrit dans l'ordre de la séance"
                 langage: json
@@ -1394,18 +1396,19 @@ blocs:
                   {
                     "permissions": {
                       "deny": [
-                        "Read(./.env*)",
-                        "Read(./secrets/**)",
-                        "Write(./.claude/**)",
-                        "Write(./Makefile)",
+                        "Read(**/.env*)",
+                        "Read(**/secrets/**)",
+                        "Write(**/.claude/**)",
+                        "Write(**/[Mm]akefile)",
                         "Bash(rm -rf *)",
                         "Bash(git push --force*)"
                       ],
                       "ask": [
-                        "Bash(docker *)"
+                        "Bash(docker *)",
+                        "Bash(python -m pytest*)",
+                        "Bash(npm run*)"
                       ],
                       "allow": [
-                        "Bash(python -m pytest tests)",
                         "Bash(git status)",
                         "Bash(git diff)"
                       ]
@@ -1423,21 +1426,28 @@ blocs:
                   Donc « Bash(docker compose up) » placé dans allow ne passe pas : la demande
                   « Bash(docker *) » correspond aussi, et elle est évaluée avant.
 
-                  Trois choses que cette configuration n'est pas :
+                  Quatre choses que cette configuration n'est pas :
 
                   Elle n'est pas un bac à sable. Un refus porte sur l'appel qu'il décrit, et sur
-                  rien d'autre : « Read(./.env) » ne couvre pas « .env.local », ni une lecture
-                  faite par une commande de terminal.
+                  rien d'autre : il n'empêche pas une commande de terminal de lire le même fichier.
 
-                  Elle n'autorise aucune commande qui passe par un fichier du projet. « make test »
-                  et « npm run test » en sont : l'agent peut écrire le Makefile, puis le faire
-                  exécuter par l'autorisation que vous venez de poser. D'où l'invocation concrète
-                  ci-dessus, et un refus d'écriture sur « .claude/** » et « Makefile » si vous
-                  tenez à la cible nommée.
+                  Ses motifs ne sont pas tous ancrés au même endroit, et c'est l'erreur la plus
+                  fréquente. Un motif qui commence par « ./ » ne correspond qu'à la racine du
+                  projet : « Read(./.env) » laisse passer « services/api/.env ». Un nom nu suit la
+                  sémantique de .gitignore et correspond à toute profondeur, si bien que
+                  « Read(.env) » et « Read(**/.env) » sont équivalents. D'où les « ** » ci-dessus.
 
-                  Elle n'est pas finie. On la corrige après le troisième oui identique, en
-                  ajoutant le motif le plus étroit qui couvre le geste, et jamais un caractère
-                  de plus.
+                  Elle n'autorise aucune commande qui exécute du code du dépôt, et c'est pourquoi
+                  les tests sont en demande et non en autorisation. Un lanceur de tests collecte et
+                  exécute ce qu'il trouve dans le dépôt : les tests eux-mêmes, un fichier de
+                  configuration, un fichier de collecte. L'agent peut écrire l'un d'eux, puis le
+                  faire exécuter par l'autorisation que vous venez de poser. Le motif le plus étroit
+                  n'y change rien, parce que ce n'est pas le motif qui est trop large, c'est la
+                  commande qui est indirecte. Même raison pour « make », « npm run » et tout ce qui
+                  passe par une cible nommée dans un fichier.
+
+                  Elle n'est pas finie. On la corrige après le troisième oui identique, en ajoutant
+                  le motif le plus étroit qui couvre le geste, et jamais un caractère de plus.
             figures:
               - nom: vc-ecrire-les-permissions.svg
                 legende: "Du gros grain vers le fin : ce qu'on refuse, ce qu'on autorise, ce qu'on laisse en demande"
