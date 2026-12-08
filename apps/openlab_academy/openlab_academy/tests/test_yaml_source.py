@@ -271,7 +271,7 @@ class TestChargementDossier(unittest.TestCase):
         # d'un bloc dont ces quatre parties sont tirées n'est plus là : il vit dans `sources/`,
         # que ce `glob` ne descend pas, pour que le catalogue ne porte pas deux fois la même
         # matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
-        self.assertEqual(len(complets), 13)
+        self.assertEqual(len(complets), 14)
         for p in complets:
             # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
             # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,
@@ -292,7 +292,6 @@ class TestChargementDossier(unittest.TestCase):
             "Rust pour l'infrastructure de l'IA",
             "Supervision, observabilité et DevSecOps",
             "Terraform et infrastructure as code",
-            "Vibecoding II : prompting, contexte et prise en main de Claude Code",
             "Vibecoding III : de l'idée au MVP, cadrage produit et interface",
             "Vibecoding IV : construire l'application, du formulaire à la base",
             "Vibecoding IX : déploiement, exploitation et observabilité",

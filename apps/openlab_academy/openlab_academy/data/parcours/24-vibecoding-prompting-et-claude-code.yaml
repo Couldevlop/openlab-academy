@@ -1,8 +1,9 @@
 # Sous-parcours 2 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
 # Il reprend la journée 2 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
-# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
-statut: a_venir
+# Les six séances et le jalon sont écrits : le fichier est passé de `a_venir` à `complet` le
+# 8 décembre 2026, et son contenu est désormais lu, publié et vérifié par la suite entière.
+statut: complet
 domaine: ia
 title: "Vibecoding II : prompting, contexte et prise en main de Claude Code"
 short_introduction: >-
@@ -603,12 +604,12 @@ blocs:
             bonnes: [3]
             explication: "C'est la dérive de session : la fenêtre porte la demande initiale, des corrections partielles et des pistes abandonnées, et plus rien n'y est prioritaire."
           - question: "Qu'est-ce qui distingue un plan d'une implémentation ?"
-            options: ["Le plan est plus court", "Le plan dit quels fichiers, dans quel ordre, et ce qui prouvera chacun", "Le plan est écrit en français", "Le plan ne mentionne pas les tests"]
-            bonnes: [2]
+            options: ["Le plan est plus court", "Le plan est écrit en français", "Le plan ne mentionne pas les tests", "Le plan dit quels fichiers, dans quel ordre, et ce qui prouvera chacun"]
+            bonnes: [4]
             explication: "Un plan qui contient déjà le code n'est pas un plan : c'est une implémentation qu'on n'a pas relue, et qu'on validera sans l'avoir jugée."
           - question: "Pourquoi une revue faite par l'agent qui a écrit vaut-elle moins ?"
-            options: ["Parce qu'il n'a pas accès au diff", "Parce qu'il a produit chaque ligne comme la plus vraisemblable, et critiquer revient à contredire son propre calcul", "Parce que la revue coûte trop de jetons", "Parce que les modèles refusent de se critiquer"]
-            bonnes: [2]
+            options: ["Parce qu'il a produit chaque ligne comme la plus vraisemblable, et critiquer revient à contredire son propre calcul", "Parce qu'il n'a pas accès au diff", "Parce que la revue coûte trop de jetons", "Parce que les modèles refusent de se critiquer"]
+            bonnes: [1]
             explication: "Une relecture critique rattrape une partie des erreurs, comme Reflexion l'a mesuré. Une partie : le reste demande un regard qui n'a pas écrit."
           - question: "Que demande-t-on lors de la phase de revue ?"
             options: ["Si le code est bon", "Ce que le changement casse, ce qui a été touché et ce qui reste risqué", "Une réécriture plus élégante", "Une estimation du temps gagné"]
@@ -877,10 +878,1024 @@ blocs:
             bonnes: [2]
             explication: "Une session qui dérive produit un résumé qui dérive. Sans relecture, vous repartez proprement dans la mauvaise direction, ce qui est pire que de patauger dans la bonne."
           - question: "Que fait-on plutôt que coller un fichier entier ?"
-            options: ["On réduit la température du modèle", "On donne l'extrait et on demande explicitement ce qui manque", "On augmente la fenêtre de contexte", "On découpe le fichier en dix morceaux égaux"]
-            bonnes: [2]
+            options: ["On réduit la température du modèle", "On augmente la fenêtre de contexte", "On découpe le fichier en dix morceaux égaux", "On donne l'extrait et on demande explicitement ce qui manque"]
+            bonnes: [4]
             explication: "S'il demande une définition, vous l'ajoutez : deux extraits au lieu de trois cents lignes. S'il ne demande rien et se trompe, vous savez que l'extrait était mal choisi."
           - question: "Quand nettoie-t-on la fenêtre de contexte ?"
-            options: ["Dès qu'elle dépasse la moitié de sa capacité", "Entre deux tâches, jamais au milieu d'une", "Toutes les trente minutes", "Juste avant l'étape la plus difficile"]
-            bonnes: [2]
+            options: ["Dès qu'elle dépasse la moitié de sa capacité", "Toutes les trente minutes", "Entre deux tâches, jamais au milieu d'une", "Juste avant l'étape la plus difficile"]
+            bonnes: [3]
             explication: "Vider la fenêtre avant une étape qui dépend de ce qui vient d'être établi coûte une reconstruction complète. On balaie entre deux services, pas pendant le coup de feu."
+  - title: "Bloc 2 — Borner l'agent"
+    modules:
+      - num: "04"
+        title: "Installer Claude Code et écrire son premier CLAUDE.md"
+        contenu: >-
+          Un agent sans instructions de projet redemande chaque jour ce qu'on lui a déjà dit. Cette
+          séance installe Claude Code, écrit un fichier d'instructions de projet, puis mesure la seule
+          chose qui compte : est-ce que l'agent s'y conforme. La réponse est non, pas toujours, et
+          comprendre pourquoi est le vrai contenu de la séance : un fichier d'instructions est du
+          contexte, pas une barrière.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : installer Claude Code sur votre poste et lancer une première
+              session sur un dépôt réel. Deux : écrire un fichier d'instructions de projet que l'agent
+              lit à chaque session, et savoir dans quel ordre les fichiers d'instructions se chargent
+              quand il y en a plusieurs. Trois : démontrer, par une mesure et non par un principe,
+              qu'une instruction écrite dans ce fichier n'est pas une garantie.
+
+              Ce que cette séance ne fera pas : écrire des hooks, des commandes personnalisées ni des
+              compétences. Ce sont des sujets de la partie V. On s'arrête ici au fichier
+              d'instructions, parce que c'est lui qu'on écrit mal pendant des mois.
+            figures:
+              - nom: source-harnais-agent.png
+                legende: "Ce qui entoure un modèle pour en faire un agent utilisable au quotidien"
+          - titre: "Le problème d'abord : tout redire chaque matin"
+            texte: >-
+              Vous ouvrez une session. Vous expliquez que le projet est en Python, que les tests se
+              lancent par une commande précise, qu'on n'écrit pas de commentaires en anglais, et que le
+              dossier de migrations ne se modifie jamais à la main. Trois cents jetons. Demain, vous
+              recommencerez.
+
+              Pire : vous ne recommencerez pas à l'identique. Vous oublierez une règle sur quatre,
+              celle qui justement comptait aujourd'hui, et l'agent fera ce qu'elle interdisait. Vous ne
+              saurez pas que c'est votre oubli, parce qu'un agent qui respecte trois règles sur quatre
+              a l'air d'un agent qui respecte les règles.
+
+              Et quand deux personnes travaillent sur le même dépôt, chacune a ses trois cents jetons à
+              elle, différents. Le code produit porte alors deux conventions, et personne n'a de quoi
+              trancher. Les instructions de projet sont faites exactement pour cela : les écrire une
+              fois, les versionner, et les relire comme on relit du code.
+          - titre: "Installer, et lancer la première session"
+            texte: >-
+              L'installation se fait en une commande, et la documentation officielle est la seule
+              référence qui tienne : elle change plus vite que n'importe quel support de cours. La
+              consigne pédagogique de ce parcours s'applique ici comme ailleurs, et c'est volontaire :
+              on explique la commande, puis vous l'exécutez vous-même.
+
+              Avant de lancer quoi que ce soit, deux précautions. La première : ouvrez votre session
+              dans un dépôt dont le travail en cours est validé ou mis de côté. Un agent travaille sur
+              votre disque, et la séance 06 expliquera pourquoi Git est le seul filet qui tienne. La
+              seconde : commencez par une session en lecture seule, où vous demandez une carte du
+              projet, sans autoriser le moindre changement. C'est la phase d'exploration de la séance
+              02, et elle sert aussi à voir comment l'outil se comporte avant de lui laisser la main.
+
+              La commande d'initialisation produit un premier fichier d'instructions de projet :
+              l'agent lit votre dépôt et écrit ce qu'il y a trouvé, commandes de construction, façon de
+              lancer les tests, conventions repérées. C'est un point de départ, et il faut le relire
+              ligne à ligne, parce qu'il décrit ce que l'agent a cru comprendre. Si un fichier
+              d'instructions existe déjà, l'initialisation propose des améliorations plutôt que de
+              l'écraser.
+          - titre: "La notion : où vivent les instructions, et dans quel ordre elles se chargent"
+            texte: >-
+              Les instructions ne tiennent pas dans un seul fichier, et l'ordre de chargement n'est pas
+              un détail d'implémentation : il décide laquelle gagne quand deux se contredisent.
+
+              Quatre portées, de la plus large à la plus étroite. La politique gérée par
+              l'organisation, posée par l'informatique de l'entreprise. Vos préférences personnelles,
+              qui valent sur tous vos projets. Les instructions de projet, versionnées et partagées par
+              l'équipe. Et un fichier local, non versionné, pour ce qui n'appartient qu'à vous sur ce
+              projet-là.
+
+              Le point qui surprend tout le monde : ces fichiers ne s'écrasent pas, ils s'additionnent.
+              Tout est concaténé dans le contexte, des répertoires parents vers le répertoire de
+              travail, ce qui place vos instructions les plus proches en dernier. Les fichiers des
+              sous-répertoires, eux, ne se chargent qu'au moment où l'agent touche un fichier de ce
+              sous-répertoire.
+
+              Deux conséquences pratiques. D'abord, deux instructions contradictoires ne produisent pas
+              une erreur : l'agent en choisit une, et vous ne saurez pas laquelle. Ensuite, la taille
+              compte, et la documentation donne un ordre de grandeur : viser moins de deux cents lignes
+              par fichier, parce qu'un fichier plus long consomme du contexte et diminue le respect des
+              consignes. Les importations aident à organiser mais ne réduisent pas le coût : le fichier
+              importé se charge avec celui qui l'importe.
+            figures:
+              - nom: linux-arborescence.svg
+                legende: "Une arborescence et ses niveaux : où se posent les fichiers d'instructions"
+            tableaux:
+              - titre: "Les portées des instructions, de la plus large à la plus étroite"
+                entetes: ["Portée", "Ce qu'on y met", "Qui la voit"]
+                lignes:
+                  - ["Politique gérée", "Standards et obligations de l'organisation", "Tous les postes de l'entreprise"]
+                  - ["Préférences personnelles", "Vos habitudes, sur tous vos projets", "Vous seul, partout"]
+                  - ["Instructions de projet", "Conventions, commandes, interdits de l'équipe", "L'équipe, par le dépôt"]
+                  - ["Fichier local non versionné", "Ce qui n'appartient qu'à vous sur ce projet", "Vous seul, sur ce projet"]
+          - titre: "Découper par chemin : des règles qui ne se chargent que lorsqu'elles servent"
+            texte: >-
+              Un gros projet n'a pas une convention mais dix, et chacune ne concerne qu'une partie du
+              code. Les écrire toutes dans un seul fichier revient à payer les dix à chaque session, et
+              à noyer celle qui comptait.
+
+              Le remède est un dossier de règles, un fichier par sujet, avec un nom qui dit le sujet.
+              Les règles peuvent être attachées à des chemins : elles ne se chargent alors que quand
+              l'agent travaille sur un fichier correspondant. Une règle sur les migrations ne pèse rien
+              tant que personne ne touche aux migrations.
+
+              Vous reconnaissez les trois natures de la séance 03, appliquées aux règles durables
+              elles-mêmes : toutes ne vivent pas au même endroit, et une règle attachée à un chemin est
+              une règle dont on a reconnu la portée réelle.
+
+              Un dépôt qui porte déjà un fichier d'instructions pour agents sous un autre nom est
+              lisible tel quel : la documentation décrit comment ce fichier est pris en compte à la
+              place du fichier d'instructions habituel, ou à côté de lui. Vérifiez lequel de ces deux
+              cas s'applique chez vous avant d'en écrire un second qui dirait le contraire.
+            figures:
+              - nom: python-modules-arborescence.svg
+                legende: "Un sujet par fichier : des règles rangées comme des modules"
+          - titre: "Le fait qui change tout : du contexte, pas une barrière"
+            texte: >-
+              La documentation le dit en une phrase, et c'est la phrase la plus importante de la
+              séance : les fichiers d'instructions sont traités comme du contexte, pas comme de la
+              configuration appliquée. Pour empêcher une action quoi que l'agent décide, il faut un
+              mécanisme qui s'exécute avant l'outil, et non une phrase dans un fichier.
+
+              Prenez la mesure de ce que cela veut dire. Vous avez écrit « ne modifie jamais les
+              migrations ». L'agent lit cette phrase, comme il lit le reste. Elle pèse dans sa
+              décision, et elle pèse d'autant moins que le fichier est long, que d'autres phrases la
+              contredisent, et que la fenêtre s'est remplie depuis le début de la session. Le jour où
+              elle ne pèse plus assez, rien ne la rattrape.
+
+              La conséquence pratique est une hiérarchie que vous emporterez pour toute la suite du
+              parcours. Pour orienter, un fichier d'instructions suffit. Pour interdire, il faut une
+              permission, et c'est la séance 05. Pour garantir, il faut un mécanisme qui refuse l'appel
+              avant qu'il ne parte, et c'est la partie V. Confondre les trois est la faute qui coûte le
+              plus cher, parce qu'elle donne le sentiment d'être protégé.
+            figures:
+              - nom: comparaison-honnete.svg
+                legende: "Orienter, interdire, garantir : trois niveaux qu'on confond, et ce que chacun tient"
+          - titre: "Ce qu'on écrit, et ce qui n'a rien à faire là"
+            texte: >-
+              Une instruction utile est concrète et vérifiable. « Écris du code propre » ne change
+              rien. « Les tests se lancent par cette commande » change tout, parce que l'agent ne peut
+              pas le deviner et qu'il le vérifiera.
+
+              Quatre familles méritent d'y être. Les commandes du projet, construire, tester,
+              démarrer, car l'agent les cherchera sinon au hasard. Les conventions non devinables,
+              celles qu'un fichier ne révèle pas de lui-même. Les interdits, c'est-à-dire ce qu'on ne
+              touche pas, en sachant qu'ils orientent sans garantir. Et les décisions architecturales
+              déjà prises, pour que l'agent ne propose pas la dixième fois une solution écartée la
+              première.
+
+              Trois familles n'y ont rien à faire. Le contexte de tâche, qui périme en une heure et
+              survivra six mois dans un fichier. Ce que l'agent lit déjà dans le code, qui double le
+              coût sans rien apprendre. Et les règles de politesse, qui ne décrivent aucun geste
+              vérifiable.
+
+              Deux détails pratiques que la documentation donne et qu'on découvre tard. Les
+              commentaires HTML de niveau bloc sont retirés avant l'envoi au modèle : c'est l'endroit
+              où laisser des notes pour les humains sans payer de jetons. Et un fichier peut en
+              importer d'autres, mais l'importation s'additionne au contexte au lieu de l'alléger.
+            figures:
+              - nom: cout-du-contexte.svg
+                legende: "Ce que coûte un fichier d'instructions, renvoyé à chaque session"
+          - titre: "À la main : écrire, puis mesurer l'écart"
+            texte: >-
+              La séance tient dans cette mesure, et elle demande une heure.
+
+              Écrivez votre fichier d'instructions de projet, à la main, après avoir relu celui que
+              l'initialisation a produit. Douze lignes suffisent pour commencer : les commandes, deux
+              conventions non devinables, deux interdits.
+
+              Rédigez ensuite dix tâches courtes dont chacune met une de vos règles à l'épreuve, et
+              notez pour chacune la règle visée et le comportement attendu, avant de lancer la
+              première. Conduisez les dix tâches, dans des sessions séparées pour qu'elles ne se
+              contaminent pas, et relevez pour chacune : la règle a été respectée, elle a été ignorée,
+              ou elle ne s'appliquait pas.
+
+              Faites enfin varier une seule chose à la fois. Reprenez les trois tâches où une règle a
+              été ignorée, et rendez la règle plus concrète, sans rien changer d'autre. Relancez.
+              L'écart avant et après est le seul résultat qui compte, et il vaut tous les conseils de
+              rédaction : vous verrez vous-même quelles formulations tiennent.
+
+              Un dernier geste, pour le long terme. Relisez vos fichiers d'instructions à intervalle
+              régulier : la documentation signale que deux instructions contradictoires font choisir
+              arbitrairement, et propose un audit qui va les chercher pour vous. Un fichier
+              d'instructions se relit comme du code, parce que c'en est.
+            figures:
+              - nom: gouvernance-des-agents.svg
+                legende: "Relire ce qu'on a écrit pour l'agent : par qui, à quel rythme, selon quoi"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de croire le fichier appliqué. Il est lu, pondéré, et parfois perdu dans
+              une fenêtre remplie. Toute règle dont la violation vous coûterait vraiment quelque chose
+              doit être portée ailleurs que là.
+
+              Le deuxième est le fichier qui enfle. Chaque incident ajoute une phrase, personne n'en
+              retire jamais, et au bout d'un trimestre le fichier pèse plus que la tâche. Un fichier
+              qui dépasse deux cents lignes fait moins bien son travail qu'un fichier de quarante.
+
+              Le troisième est la contradiction silencieuse. Vous avez écrit « privilégie la
+              lisibilité » au début et « optimise systématiquement les boucles » au milieu. L'agent ne
+              vous le dira pas ; il choisira.
+
+              Le quatrième est le contexte de tâche déguisé en règle. C'est le piège de la séance 03,
+              et il se produit presque toujours ici, parce que le fichier d'instructions est l'endroit
+              commode où tout poser.
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez un fichier d'instructions de projet, versionné, et le relevé de son épreuve.
+
+              Le fichier tient en moins de soixante lignes et porte au minimum les commandes du projet,
+              deux conventions non devinables et deux interdits, chacun écrit comme un geste vérifiable
+              et non comme une intention.
+
+              Le relevé donne les dix tâches d'épreuve, la règle visée par chacune, le comportement
+              attendu écrit avant la mesure, et le résultat observé. Il donne ensuite les trois
+              reformulations et le second résultat.
+
+              Le critère de réussite n'est pas que les dix règles soient respectées : ce serait le
+              signe que vos tâches d'épreuve étaient trop faciles. Le critère est que vous puissiez
+              dire, pour chaque règle, si elle oriente ou si elle garantit, et où vous la porteriez
+              pour qu'elle garantisse.
+          - titre: "Sources de la séance"
+            texte: >-
+              Cette séance repose sur de la documentation de fournisseur, et c'est assumé : il s'agit
+              d'un outil, pas d'un résultat de recherche. La conséquence est une discipline. Ouvrez ces
+              pages le jour où vous faites la séance, pas le jour où vous lisez ce support : les noms
+              de commandes et les clés de réglage changent, la hiérarchie des fichiers et la
+              distinction entre contexte et configuration appliquée, elles, tiennent.
+
+              La page sur la mémoire est la lecture obligatoire. C'est elle qui porte l'ordre de
+              chargement, la taille recommandée, le découpage par chemins, et la phrase sur laquelle
+              cette séance est construite.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Documentation Claude Code, la mémoire de projet", "consultée en 2026", "https://code.claude.com/docs/en/memory"]
+                  - ["Documentation Claude Code, vue d'ensemble", "consultée en 2026", "https://code.claude.com/docs/en/overview"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+                  - ["AGENTS.md, format ouvert d'instructions pour agents", "consulté en 2026", "https://agents.md/"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : les instructions de projet existent pour écrire une fois, versionner et relire ce
+              qu'on redirait chaque matin, et pour que deux personnes du même dépôt partagent les mêmes
+              conventions.
+
+              Deux : quatre portées se chargent ensemble, politique gérée, préférences personnelles,
+              instructions de projet, fichier local non versionné, des parents vers le répertoire de
+              travail ; elles s'additionnent au lieu de s'écraser.
+
+              Trois : deux instructions contradictoires ne produisent pas d'erreur, l'agent en choisit
+              une, et vous ne saurez pas laquelle.
+
+              Quatre : viser moins de deux cents lignes par fichier, parce qu'un fichier long coûte du
+              contexte et fait moins bien respecter les consignes ; les importations organisent mais
+              n'allègent pas.
+
+              Cinq : des règles rangées par sujet et attachées à des chemins ne se chargent que
+              lorsque l'agent travaille sur un fichier correspondant.
+
+              Six : un fichier d'instructions est du contexte, pas de la configuration appliquée ; pour
+              empêcher une action quoi que l'agent décide, il faut un mécanisme qui s'exécute avant
+              l'outil.
+
+              Sept : orienter, interdire, garantir sont trois niveaux différents, et les confondre
+              donne le sentiment d'être protégé sans l'être.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour l'ordre de chargement, retenez que tout s'additionne et que le plus proche parle en
+              dernier. Rien ne s'écrase, donc rien ne vous prévient.
+
+              Pour la nature du fichier, retenez la phrase à répéter : c'est un panneau, pas une
+              barrière. Un panneau oriente les gens pressés ; il n'arrête pas un camion.
+
+              Pour la taille, retenez que la règle qui comptait est noyée par les quatre-vingts qui ne
+              servaient plus.
+
+              Pour la rédaction, retenez le test de la séance 01 : un tiers saurait-il dire, seul, si
+              la règle a été respectée ?
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Installez l'outil et ouvrez une première session en lecture seule
+          sur un dépôt dont le travail en cours est validé. Lancez l'initialisation, puis relisez ligne
+          à ligne ce qu'elle a écrit : c'est ce que l'agent a cru comprendre de votre projet, et non ce
+          que votre projet est. Écrivez votre fichier à la main, rédigez les dix tâches d'épreuve et
+          leurs attendus avant la première mesure, puis conduisez-les dans des sessions séparées.
+          Terminez par les trois reformulations, une seule variable à la fois.
+        mise_en_situation: >-
+          Une équipe a mis dans ses instructions de projet la ligne « ne jamais modifier les fichiers
+          de migration ». Trois mois plus tard, un agent en a modifié un pendant une session longue, et
+          la base de recette est à reconstruire. En réunion, quelqu'un propose de mettre la ligne en
+          majuscules et de la répéter trois fois. Répondez en dix lignes au plus : dites pourquoi cette
+          proposition ne tient pas, nommez ce qu'est réellement un fichier d'instructions, indiquez où
+          cette règle doit être portée pour tenir, et ce que vous gardez malgré tout dans le fichier.
+        livrable: >-
+          Un fichier d'instructions de projet versionné, de moins de soixante lignes, portant les
+          commandes du projet, deux conventions non devinables et deux interdits écrits comme des gestes
+          vérifiables ; et un relevé d'épreuve donnant dix tâches, la règle visée et le comportement
+          attendu écrits avant la mesure, le résultat observé, puis trois reformulations et leur second
+          résultat, avec pour chaque règle la mention oriente ou garantit et l'endroit où la porter pour
+          qu'elle garantisse.
+        quiz:
+          - question: "Que se passe-t-il quand plusieurs fichiers d'instructions existent dans l'arborescence ?"
+            options: ["Le plus proche écrase les autres", "Seul celui du répertoire de travail est lu", "Ils s'additionnent dans le contexte, des parents vers le répertoire de travail", "L'agent demande lequel appliquer"]
+            bonnes: [3]
+            explication: "Rien ne s'écrase, donc rien ne vous prévient. Deux instructions contradictoires font choisir l'agent, et vous ne saurez pas laquelle il a retenue."
+          - question: "Un fichier d'instructions de projet garantit-il qu'une action interdite n'aura pas lieu ?"
+            options: ["Non : c'est du contexte, pas de la configuration appliquée", "Oui, si la règle est écrite en majuscules", "Oui, c'est la fonction du fichier", "Oui, sauf en mode plan"]
+            bonnes: [1]
+            explication: "La règle est lue et pondérée, d'autant moins que le fichier est long et la fenêtre remplie. Pour empêcher une action quoi que l'agent décide, il faut un mécanisme qui s'exécute avant l'outil."
+          - question: "Pourquoi viser moins de deux cents lignes par fichier d'instructions ?"
+            options: ["Parce que le format refuse au-delà", "Parce qu'un fichier long coûte du contexte et fait moins bien respecter les consignes", "Parce que les importations sont limitées", "Parce que l'affichage se tronque"]
+            bonnes: [2]
+            explication: "La règle qui comptait finit noyée par les quatre-vingts qui ne servaient plus. Les importations organisent le fichier mais n'allègent pas son coût."
+          - question: "À quoi servent des règles rangées par sujet et attachées à des chemins ?"
+            options: ["À accélérer les tests", "À remplacer les permissions", "À chiffrer les instructions sensibles", "À ne se charger que lorsque l'agent travaille sur un fichier correspondant"]
+            bonnes: [4]
+            explication: "Une règle sur les migrations ne pèse rien tant que personne ne touche aux migrations. C'est la reconnaissance de la portée réelle d'une règle durable."
+          - question: "Laquelle de ces lignes n'a rien à faire dans un fichier d'instructions de projet ?"
+            options: ["Les tests se lancent par la commande du Makefile", "Le bug du moment vient du cache, ne pas s'y fier", "Les messages de validation s'écrivent en français", "Le dossier de migrations ne se modifie pas à la main"]
+            bonnes: [2]
+            explication: "C'est du contexte de tâche : vrai cette semaine, faux dans un mois, et il survivra six mois en orientant toutes les sessions vers une piste morte."
+      - num: "05"
+        title: "Permissions, sandbox et points de reprise : ce que chacun couvre, et ce qu'il ne couvre pas"
+        contenu: >-
+          Trois mécanismes bornent un agent, et chacun a un trou que les deux autres ne bouchent pas.
+          Cette séance les met en place sur un dépôt réel, puis fait la seule chose qui apprenne
+          vraiment : chercher où chacun s'arrête. Vous repartez avec une configuration écrite, et avec
+          la carte de ce qui reste découvert.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : écrire une configuration de permissions pour un dépôt réel, avec
+              ses trois décisions, autoriser, demander, refuser, et savoir laquelle gagne quand deux se
+              rencontrent. Deux : dire ce que le bac à sable couvre et ce qui tourne en dehors de lui,
+              sans l'avoir appris par cœur, en sachant pourquoi la frontière est là. Trois : dire ce
+              qu'un point de reprise restaure et ce qu'il ne restaure pas, et pourquoi cela n'enlève
+              rien à l'obligation de la séance 06.
+
+              Ce que cette séance ne fera pas : construire un mécanisme de refus. Écrire un hook qui
+              arrête un appel avant qu'il ne parte est un sujet de la partie V. Ici, on configure ce
+              qui existe, et on en mesure les limites.
+            figures:
+              - nom: defense-en-profondeur.svg
+                legende: "Plusieurs couches, aucune complète : ce que chacune rattrape de la précédente"
+          - titre: "Le problème d'abord : tout autoriser, ou tout confirmer"
+            texte: >-
+              Deux postures, également intenables.
+
+              La première : vous confirmez tout. Au bout d'une heure, vous avez répondu oui trente
+              fois, et vous ne lisez plus. La trente et unième demande sera celle qui comptait, et vous
+              y répondrez oui aussi, parce que lire trente demandes identiques puis la trente et
+              unième différente est un exercice que personne ne réussit. C'est de la fatigue
+              d'approbation, et elle est mesurable chez n'importe qui.
+
+              La seconde : vous autorisez tout, pour avancer. Vous avez alors un agent qui agit sur
+              votre disque, votre réseau et vos identifiants, avec votre accès, et le seul contrôle
+              restant est votre relecture après coup.
+
+              Le but d'une configuration de permissions n'est pas de choisir entre ces deux postures :
+              c'est de réduire le nombre de demandes à celles qui méritent une lecture. Trois demandes
+              par heure se lisent. Trente ne se lisent pas.
+            figures:
+              - nom: echelle-risque.svg
+                legende: "Toutes les actions n'ont pas le même coût d'erreur : l'échelle qui trie"
+          - titre: "La notion : trois décisions, et un ordre entre elles"
+            texte: >-
+              Une permission répond à une question simple : avant de lancer cet outil, que fait-on ?
+              Trois réponses possibles. Autoriser, c'est-à-dire laisser passer sans demander. Demander,
+              c'est-à-dire s'arrêter et attendre. Refuser, c'est-à-dire ne pas lancer.
+
+              Ces décisions se posent dans des fichiers de réglages, et ces fichiers ont une
+              précédence. La documentation la donne, du plus fort au plus faible : les réglages gérés
+              par l'organisation, la ligne de commande, les réglages locaux du projet, les réglages
+              partagés du projet, puis les vôtres. Une clé posée plus haut l'emporte sur la même clé
+              posée plus bas.
+
+              Deux détails, dans cette précédence, sauvent des heures de perplexité. Les listes
+              fusionnent au lieu de s'écraser : votre liste d'autorisations s'ajoute à celle du projet.
+              Et une autorisation posée dans votre fichier local ne l'emporte pas sur une demande posée
+              par le projet ou par l'organisation. C'est exactement le cas qui fait dire « j'ai pourtant
+              cliqué sur ne plus demander », et la réponse est là.
+
+              Troisième détail, du même ordre : les refus et les demandes s'appliquent immédiatement,
+              tandis que les autorisations et l'ouverture de répertoires supplémentaires attendent que
+              le dossier soit déclaré de confiance. Le sens de cette asymétrie est clair : ce qui
+              restreint s'applique tout de suite, ce qui ouvre attend votre accord.
+            figures:
+              - nom: linux-anatomie-des-droits.svg
+                legende: "Anatomie d'un droit : sur quoi il porte, et qui peut le poser"
+            tableaux:
+              - titre: "Les trois décisions, et ce qu'elles coûtent"
+                entetes: ["Décision", "Ce qui se passe", "Ce qu'elle coûte"]
+                lignes:
+                  - ["Autoriser", "L'outil part sans demander", "Plus aucune lecture avant l'action"]
+                  - ["Demander", "La session s'arrête et attend", "Votre attention, qui s'épuise"]
+                  - ["Refuser", "L'outil ne part pas", "Un chemin fermé, à rouvrir à la main"]
+          - titre: "Écrire la configuration : du gros grain vers le fin"
+            texte: >-
+              Une configuration qui tient s'écrit dans cet ordre, et pas dans l'autre.
+
+              Commencez par les refus, parce qu'ils s'appliquent tout de suite et qu'ils portent sur ce
+              dont l'erreur ne se répare pas : les commandes destructrices, les chemins hors du projet,
+              les fichiers de secrets. Un refus n'a pas besoin d'être élégant, il a besoin d'être
+              large.
+
+              Posez ensuite les autorisations, et seulement celles que vous avez vues passer trois
+              fois. Lire un fichier du projet, lancer les tests, consulter l'état du dépôt : ce sont des
+              gestes dont l'erreur se voit et se répare. Une autorisation trop large est le véritable
+              danger ici : elle supprime une lecture que vous auriez faite.
+
+              Laissez tout le reste en demande, c'est-à-dire ne l'écrivez pas. La bonne configuration
+              n'est pas celle qui couvre tous les cas, c'est celle qui ne vous fait lire que ce qui
+              mérite lecture. Vous la corrigerez à l'usage, et vous la corrigerez en ajoutant une
+              autorisation après le troisième oui identique, jamais après le premier.
+
+              Une mise en garde que la documentation souligne, et qui s'applique mot pour mot aux
+              permissions comme aux exclusions : un motif qui couvre un interpréteur, un script de
+              votre dossier de travail, ou un outil qui agit sur un fichier de ce dossier, laisse
+              l'agent écrire ce fichier puis le faire exécuter. Un motif étroit laisse moins de place.
+            figures:
+              - nom: python-roles-permissions.svg
+                legende: "Du gros grain vers le fin : ce qu'on refuse, ce qu'on autorise, ce qu'on laisse en demande"
+          - titre: "Le bac à sable, et où il s'arrête"
+            texte: >-
+              Un bac à sable exécute les commandes dans un périmètre réduit : écritures limitées à
+              certains chemins, réseau filtré. Son intérêt principal est qu'une commande qui tourne
+              dedans peut être approuvée sans demande, puisqu'elle ne peut pas sortir du périmètre.
+              Moins de demandes, et celles qui restent se lisent.
+
+              La frontière est la partie qu'il faut connaître, et la documentation la dit nettement :
+              le bac à sable couvre les commandes de terminal, et elles seules. Les outils de fichiers
+              de l'agent, la récupération de pages web, les serveurs d'outils externes, les hooks, la
+              ligne d'état : tout cela tourne en dehors, avec votre accès complet. Un refus de lecture
+              posé dans le bac à sable n'empêche pas l'outil de lecture de lire, et une liste de
+              domaines autorisés ne limite pas la récupération de pages.
+
+              Deux conséquences qu'on découvre mal. D'abord, un hook ou un serveur d'outils est le
+              chemin par lequel on sort du bac à sable, ce qui explique pourquoi le bac à sable refuse
+              lui-même les écritures vers les fichiers de configuration de l'outil : une commande qui
+              pourrait les modifier s'accorderait des permissions ou ajouterait un hook qui tournerait
+              dehors. Ensuite, quand la plateforme ne supporte pas le bac à sable, le comportement par
+              défaut est d'exécuter sans bac à sable. Il existe un réglage pour refuser de démarrer
+              dans ce cas, et le connaître fait la différence entre croire être protégé et l'être.
+
+              Un dernier point, celui qui ferme le raisonnement : une autorisation qui couvre une
+              commande couvre aussi sa reprise en dehors du bac à sable. L'autorisation large que vous
+              avez posée pour gagner du temps vaut donc aussi hors périmètre.
+            figures:
+              - nom: conteneur-quatre-points.svg
+                legende: "Ce qui tourne dans le périmètre, et ce qui en sort : la frontière du bac à sable"
+          - titre: "Les points de reprise, et ce qu'ils ne reprennent pas"
+            texte: >-
+              Un point de reprise enregistre les modifications faites par les outils de fichiers de
+              l'agent, et permet de revenir à un état antérieur de la session, code et conversation ou
+              l'un des deux. C'est précieux, et ce n'est pas une sauvegarde.
+
+              Quatre limites que la documentation énumère, et chacune a mordu quelqu'un. Un fichier que
+              seules des commandes de terminal ont modifié n'est pas suivi, et reste tel quel. Les
+              modifications d'un sous-agent ne sont généralement pas reprises, sauf dans un cas précis.
+              Les chemins qui sont des liens symboliques ou physiques sont ignorés lors de la
+              restauration, avec un avertissement. Et les modifications faites hors de la session
+              peuvent être perdues.
+
+              La documentation le conclut elle-même, et c'est la phrase à retenir : ce n'est pas un
+              remplacement du contrôle de version. Le mécanisme couvre ce que l'agent a écrit avec ses
+              outils de fichiers, pendant cette session, sur des chemins ordinaires. Tout le reste
+              relève de la séance 06.
+
+              Ce qui rend ces limites dangereuses, c'est qu'elles sont silencieuses dans le sens
+              rassurant : le menu de reprise s'ouvre, l'opération réussit, et trois fichiers sont
+              restés comme ils étaient. Vous ne découvrez le trou qu'en relisant le diff, ce qui est
+              précisément l'habitude que la séance suivante installe.
+            figures:
+              - nom: source-pause-validation-humaine.png
+                legende: "Une pause qui demande l'avis d'un humain : le point où la boucle s'arrête"
+          - titre: "À la main : chercher le trou de chaque couche"
+            texte: >-
+              Trois épreuves, une par mécanisme. Elles prennent une heure et demie et elles valent tout
+              le cours.
+
+              Pour les permissions : écrivez votre configuration, puis travaillez une heure et comptez
+              les demandes. Notez pour chacune si vous l'avez lue. Au-delà de dix demandes dans
+              l'heure, votre configuration est à refaire, non parce qu'elle est fausse, mais parce
+              qu'elle ne sera pas lue.
+
+              Pour le bac à sable : vérifiez d'abord qu'il est actif, par une commande que vous faites
+              exécuter à l'agent et non que vous tapez vous-même, car ce que vous tapez vous-même
+              tourne généralement dehors. Puis cherchez deux actions qui, bien qu'il soit actif,
+              touchent quelque chose hors du périmètre. La documentation vous en désigne la famille.
+
+              Pour les points de reprise : faites modifier un fichier par l'agent avec ses outils de
+              fichiers, puis faites modifier un autre fichier par une commande de terminal uniquement.
+              Reprenez. Comparez ce qui est revenu et ce qui est resté. Écrivez le résultat dans votre
+              fiche : c'est la ligne dont vous vous souviendrez le jour où vous compterez sur la
+              reprise.
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est l'autorisation large posée un jour de fatigue. Elle supprime
+              définitivement une lecture, et elle vaut aussi pour les reprises hors bac à sable.
+
+              Le deuxième est de croire le bac à sable général. Il couvre les commandes de terminal.
+              Les outils de fichiers, le réseau de l'agent, les hooks et les serveurs d'outils tournent
+              dehors.
+
+              Le troisième est de tester le bac à sable en tapant soi-même la commande. Ce que vous
+              tapez vous-même tourne généralement en dehors, donc le test ne teste rien. Faites
+              exécuter la commande par l'agent.
+
+              Le quatrième est de prendre la reprise pour une sauvegarde. Elle ne couvre ni les
+              fichiers modifiés par les seules commandes de terminal, ni les liens, ni, en général, ce
+              qu'un sous-agent a écrit.
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une configuration de permissions versionnée et une fiche des limites.
+
+              La configuration porte des refus larges sur ce qui ne se répare pas, des autorisations
+              étroites et seulement sur des gestes vus trois fois, et laisse tout le reste en demande.
+              Elle porte en commentaire, pour chaque autorisation, la raison qui l'a fait ajouter.
+
+              La fiche des limites tient en une page et porte trois sections, une par mécanisme. Pour
+              chacune : ce que le mécanisme couvre, ce qu'il ne couvre pas, et l'épreuve par laquelle
+              vous l'avez constaté vous-même, avec le résultat observé.
+
+              Le critère de réussite tient en deux comptes. Un : votre configuration produit moins de
+              dix demandes par heure de travail réel. Deux : votre fiche nomme, pour chaque couche, au
+              moins un trou que vous avez vu de vos yeux et non lu dans une documentation.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les trois pages de documentation sont les sources de la séance, et chacune porte une des
+              trois couches. Elles changent, et c'est pourquoi la séance s'organise autour des épreuves
+              plutôt qu'autour des noms de clés : une épreuve reste valable quand un nom de réglage
+              change.
+
+              La page sur le bac à sable est la plus importante des trois, pour une raison précise :
+              c'est la seule qui énumère explicitement ce qui tourne en dehors du périmètre. La page
+              sur les points de reprise est la plus courte et la plus utile à relire avant de compter
+              sur elle, parce qu'elle conclut elle-même qu'elle ne remplace pas le contrôle de version.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Documentation Claude Code, fichiers de réglages et précédence", "consultée en 2026", "https://code.claude.com/docs/en/settings"]
+                  - ["Documentation Claude Code, le bac à sable des commandes", "consultée en 2026", "https://code.claude.com/docs/en/sandboxing"]
+                  - ["Documentation Claude Code, les points de reprise", "consultée en 2026", "https://code.claude.com/docs/en/checkpointing"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : trois décisions bornent un outil, autoriser, demander, refuser, et le but d'une
+              configuration n'est pas de couvrir tous les cas mais de réduire les demandes à celles qui
+              seront lues.
+
+              Deux : les fichiers de réglages ont une précédence, du plus fort au plus faible, réglages
+              gérés, ligne de commande, local du projet, partagé du projet, puis les vôtres ; les listes
+              fusionnent au lieu de s'écraser.
+
+              Trois : une autorisation posée dans votre fichier local ne l'emporte pas sur une demande
+              posée par le projet ou l'organisation, et les refus et les demandes s'appliquent avant que
+              le dossier ne soit déclaré de confiance.
+
+              Quatre : le bac à sable couvre les commandes de terminal, et seulement elles ; les outils
+              de fichiers, la récupération de pages, les hooks et les serveurs d'outils tournent dehors
+              avec votre accès complet.
+
+              Cinq : quand la plateforme ne supporte pas le bac à sable, le comportement par défaut est
+              d'exécuter sans lui, et il existe un réglage pour refuser de démarrer dans ce cas.
+
+              Six : un point de reprise ne reprend ni un fichier modifié par les seules commandes de
+              terminal, ni les liens symboliques ou physiques, ni, en général, ce qu'un sous-agent a
+              écrit.
+
+              Sept : la documentation conclut elle-même que la reprise ne remplace pas le contrôle de
+              version, et c'est le sujet de la séance suivante.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les trois décisions, retenez l'ordre d'écriture : refuser large, autoriser étroit,
+              laisser le reste en demande.
+
+              Pour le moment d'ajouter une autorisation, retenez la règle du troisième oui. Avant, vous
+              n'avez pas assez vu le geste pour savoir ce qu'il couvre.
+
+              Pour la frontière du bac à sable, retenez une seule phrase : il couvre le terminal, pas
+              l'agent.
+
+              Pour les points de reprise, retenez qu'il ne reprend que ce que l'agent a écrit avec ses
+              propres outils. Ce que le terminal a fait, le terminal le garde.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Écrivez la configuration avant de mesurer, puis travaillez une
+          heure réelle et comptez les demandes en notant lesquelles vous avez lues. Conduisez ensuite
+          les deux épreuves techniques : le test du bac à sable par une commande que l'agent exécute et
+          non que vous tapez, et le test de reprise sur deux fichiers, l'un modifié par les outils de
+          fichiers, l'autre par une commande de terminal seule. Écrivez chaque résultat observé dans
+          votre fiche avant de lire ce que la documentation en dit.
+        mise_en_situation: >-
+          Un collègue vous dit : « le bac à sable est activé, donc l'agent ne peut rien casser hors du
+          projet ». Sa session a un serveur d'outils externe configuré, un hook de mise en forme, et une
+          autorisation large sur un outil de conteneurs. Répondez en dix lignes au plus : dites ce que
+          le bac à sable couvre réellement, nommez les trois endroits par lesquels sa session sort du
+          périmètre, dites ce qui se passe si sa plateforme ne supporte pas le bac à sable, et donnez
+          l'épreuve qui le lui montrerait en deux minutes.
+        livrable: >-
+          Une configuration de permissions versionnée, portant des refus larges sur ce qui ne se répare
+          pas, des autorisations étroites justifiées en commentaire et vues trois fois, le reste laissé
+          en demande ; et une fiche des limites d'une page, trois sections, une par mécanisme, donnant
+          pour chacune ce qu'elle couvre, ce qu'elle ne couvre pas, l'épreuve conduite et le résultat
+          observé, avec le compte des demandes par heure de travail réel.
+        quiz:
+          - question: "Que couvre le bac à sable des commandes ?"
+            options: ["Tout ce que fait l'agent", "Les commandes de terminal, et seulement elles", "Les commandes et les outils de fichiers", "Les commandes et les serveurs d'outils externes"]
+            bonnes: [2]
+            explication: "Les outils de fichiers, la récupération de pages web, les hooks et les serveurs d'outils tournent en dehors, avec votre accès complet. Il couvre le terminal, pas l'agent."
+          - question: "Une autorisation posée dans votre fichier local l'emporte-t-elle sur une demande posée par le projet ?"
+            options: ["Oui, le local est plus proche", "Non : elle ne l'emporte pas", "Oui, sauf pour les commandes de terminal", "Cela dépend de l'ordre d'écriture dans le fichier"]
+            bonnes: [2]
+            explication: "C'est le cas qui fait dire « j'ai pourtant cliqué sur ne plus demander ». La précédence place les réglages du projet au-dessus des vôtres pour ce point."
+          - question: "Qu'est-ce qu'un point de reprise ne restaure pas ?"
+            options: ["Les fichiers que l'agent a édités avec ses outils de fichiers", "La conversation de la session", "Un fichier modifié par les seules commandes de terminal", "Les fichiers du répertoire de travail"]
+            bonnes: [3]
+            explication: "Ni cela, ni les liens symboliques ou physiques, ni en général ce qu'un sous-agent a écrit. La documentation conclut elle-même que ce n'est pas un remplacement du contrôle de version."
+          - question: "Quand faut-il ajouter une autorisation à sa configuration ?"
+            options: ["Dès la première demande, pour ne pas perdre de temps", "Jamais : tout doit rester en demande", "Après le troisième oui identique sur un geste dont l'erreur se voit et se répare", "Après avoir autorisé le reste par défaut"]
+            bonnes: [3]
+            explication: "Avant le troisième, vous n'avez pas assez vu le geste pour savoir ce qu'il couvre. Et une configuration qui produit trente demandes par heure ne sera pas lue."
+          - question: "Pourquoi taper soi-même la commande de test ne teste pas le bac à sable ?"
+            options: ["Parce que ce que vous tapez vous-même tourne généralement en dehors du bac à sable", "Parce que la commande est mise en cache", "Parce que le bac à sable ne s'active qu'au second appel", "Parce que le terminal n'a pas les mêmes droits"]
+            bonnes: [1]
+            explication: "Le test doit passer par l'agent. Sinon vous mesurez votre propre accès, qui est complet, et vous concluez que le périmètre n'existe pas."
+      - num: "06"
+        title: "Git comme filet : branche par tâche, diff relu, restauration"
+        contenu: >-
+          Les deux séances précédentes ont posé deux filets troués. Celle-ci pose le seul qui ne dépende
+          ni de la session, ni de l'outil, ni du mécanisme qui a modifié le fichier. Elle installe trois
+          habitudes, branche par tâche, points de validation rapprochés, diff relu avant d'accepter, et
+          elle fait éprouver la restauration pour de vrai, sur un dépôt que vous abîmez exprès.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : conduire une tâche assistée sur une branche dédiée, avec des points
+              de validation assez rapprochés pour que revenir en arrière coûte quelques minutes et non
+              une matinée. Deux : relire un diff produit par un agent avec une méthode, en commençant
+              par ce que vous n'avez pas demandé. Trois : restaurer un dépôt abîmé, après l'avoir abîmé
+              vous-même, et chronométrer l'opération.
+
+              Ce que cette séance ne fera pas : la revue de code outillée, l'intégration continue et
+              les portes de qualité. Ce sont les sujets des parties VI et VIII. Ici, c'est du geste
+              individuel : ce que vous faites avant et après chaque session.
+            figures:
+              - nom: devops-tronc-contre-branches.svg
+                legende: "Travailler sur le tronc ou sur une branche : ce que chaque choix coûte et protège"
+          - titre: "Le problème d'abord : trois heures de travail mêlé"
+            texte: >-
+              Une session de trois heures, sur la branche principale, sans validation intermédiaire.
+              L'agent a touché onze fichiers. Huit changements sont bons, deux sont douteux, un est
+              faux.
+
+              Vous ne pouvez rien faire de propre. Revenir en arrière jette les huit bons. Garder tout
+              embarque le faux. Trier à la main onze fichiers mêlés, dont certains modifiés trois fois
+              dans la session, prend plus de temps que de refaire la tâche.
+
+              L'erreur n'est pas d'avoir produit un changement faux : cela arrivera toujours. L'erreur
+              est d'avoir rendu le tri impossible. Une validation après chaque pas vérifiable aurait
+              découpé la session en onze décisions indépendantes, et vous auriez gardé huit morceaux en
+              jetant trois.
+
+              C'est la taille du lot, et c'est la même leçon que partout ailleurs : un gros lot ne rend
+              pas le travail plus rapide, il rend l'erreur plus chère.
+            figures:
+              - nom: devops-taille-du-lot.svg
+                legende: "La taille du lot et le coût de l'erreur : pourquoi les petits pas gagnent"
+          - titre: "La notion : pourquoi le contrôle de version est le seul filet complet"
+            texte: >-
+              Reprenez les trous des deux séances précédentes, et comparez.
+
+              Les permissions agissent avant l'outil, sur ce que vous avez pensé à nommer. Ce que vous
+              n'avez pas nommé passe. Le bac à sable agit sur les commandes de terminal, et laisse
+              dehors les outils de fichiers, les hooks et les serveurs d'outils. Les points de reprise
+              agissent sur ce que l'agent a écrit avec ses outils de fichiers, pendant cette session,
+              sur des chemins ordinaires.
+
+              Le contrôle de version, lui, agit sur l'état du dépôt. Il ne lui importe pas de savoir
+              quel mécanisme a modifié un fichier, ni si la session est encore ouverte, ni si le chemin
+              est un lien. Il compare deux états, et il sait revenir à l'un d'eux. C'est exactement la
+              propriété qui manque aux trois autres, et c'est pourquoi la documentation elle-même
+              renvoie au contrôle de version pour chacune de leurs limites.
+
+              Une conséquence de méthode : les trois couches ne se remplacent pas, elles s'empilent.
+              Les permissions réduisent ce qui arrive, le bac à sable réduit la portée de ce qui
+              arrive, la reprise rattrape vite ce qui est arrivé dans la session, et le contrôle de
+              version rattrape le reste. Une couche qu'on supprime parce qu'une autre existe est une
+              couche dont on vient de reporter le travail sur la plus lente.
+          - titre: "Les trois habitudes, et pourquoi la troisième est la plus dure"
+            texte: >-
+              Une branche par tâche. Pas par journée, pas par sujet : par tâche, c'est-à-dire par chose
+              que vous pourriez décider de jeter en bloc. Le nom de la branche dit la tâche, et c'est
+              déjà une clarification au sens de la séance 02 : une tâche qu'on ne sait pas nommer n'est
+              pas prête.
+
+              Un point de validation par pas vérifiable. Le critère de sortie de la phase
+              d'implémentation, en séance 02, était que chaque pas laisse les tests au vert : ce point
+              est exactement là où l'on valide. Un message qui dit ce que le pas a changé, pas ce que
+              l'agent a écrit.
+
+              Le diff relu avant d'accepter. C'est la plus dure, parce que rien ne vous y force et parce
+              que le code se lit bien. Un diff produit par un agent est cohérent, formaté, commenté : il
+              a toutes les apparences du code relu. La méthode qui tient commence par l'inverse de
+              l'instinct. Ne lisez pas d'abord ce que vous avez demandé : lisez d'abord la liste des
+              fichiers touchés, et cherchez celui que vous n'attendiez pas. C'est là que se trouvent les
+              deux lignes de la séance 02.
+
+              Ensuite, trois questions sur le reste. Qu'est-ce qui a été supprimé ? Les suppressions se
+              lisent moins bien que les ajouts et coûtent plus cher. Qu'est-ce qui a changé dans les
+              tests ? Un test modifié pour passer n'est plus un test. Et qu'est-ce qui a été touché sans
+              rapport avec la tâche ?
+            figures:
+              - nom: python-rouge-puis-vert.svg
+                legende: "Rouge puis vert : le pas vérifiable qui mérite un point de validation"
+          - titre: "Le diff qu'on ne relit pas : la vraie mesure"
+            texte: >-
+              Tout le monde dit relire les diffs. Voici comment savoir si c'est vrai chez vous.
+
+              Comptez, sur une semaine de travail assisté, le nombre de lignes modifiées que vous avez
+              acceptées, et le temps que vous avez passé à les lire. Le rapport est votre vitesse de
+              relecture. Au-delà de quelques centaines de lignes par heure, vous ne relisez pas : vous
+              survolez, ce qui est une activité différente et honorable, mais qui ne trouve pas les deux
+              lignes.
+
+              Ce chiffre a une conséquence directe sur la taille des tâches. Si vous relisez trois cents
+              lignes par heure et qu'une session produit mille deux cents lignes, votre tâche est quatre
+              fois trop grosse pour être relue. Vous n'avez pas un problème de discipline : vous avez un
+              problème de découpage, et la séance 02 en donnait déjà le remède.
+
+              Ce qui change réellement la pratique, c'est de poser la limite à l'avance. Décidez, avant
+              de lancer la session, le nombre de lignes que vous accepterez de relire. Quand l'agent
+              dépasse, vous validez ce qui est relu et vous ouvrez une nouvelle tâche. C'est le même
+              geste de nettoyage que la séance 03, appliqué au diff au lieu de la fenêtre.
+            figures:
+              - nom: reprise-par-fil.svg
+                legende: "Découper un travail en fils relus un par un, plutôt qu'en un bloc survolé"
+          - titre: "À la main : abîmer un dépôt, puis le restaurer au chronomètre"
+            texte: >-
+              Cette épreuve est la seule chose que les gens n'ont jamais faite, et c'est pourquoi ils se
+              croient protégés.
+
+              Prenez un dépôt d'exercice, à vous, et faites-y travailler l'agent sans contrainte pendant
+              quarante minutes, sur une branche dédiée : un peu de vrai travail, et un peu de dégât.
+              Laissez une commande de terminal modifier un fichier, pour reproduire le trou de la séance
+              05. Puis arrêtez-vous et comptez : combien de fichiers touchés, combien de points de
+              validation posés.
+
+              Restaurez maintenant, et chronométrez. Trois scénarios, à conduire dans cet ordre :
+              revenir au dernier point de validation ; revenir à l'état du début de la session en gardant
+              une seule modification ; retrouver une modification qui existait il y a vingt minutes et
+              qui a disparu depuis.
+
+              Le troisième scénario est celui qui sépare. Il ne s'improvise pas sous la pression, et
+              c'est tout l'intérêt de l'essayer un jour où rien ne brûle. Notez pour chacun le temps
+              passé et les commandes utilisées. Cette fiche de trois lignes est votre livrable, et c'est
+              ce que vous relirez le jour où ce sera vrai.
+            figures:
+              - nom: pipeline-deploiement.svg
+                legende: "Les étapes d'un passage contrôlé : ce qui se valide avant d'aller plus loin"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de valider ce que l'agent vient d'écrire sans l'avoir lu, pour ne pas
+              perdre le travail. Un point de validation posé sur du code non relu ne protège pas le
+              travail : il grave l'erreur et vous fait croire le pas franchi.
+
+              Le deuxième est de laisser l'agent écrire les messages de validation sans les relire. Un
+              message qui décrit les lignes au lieu de la décision rend l'historique inutilisable, et
+              l'historique est exactement ce qui sert au troisième scénario de restauration.
+
+              Le troisième est de relire le diff en commençant par ce qu'on a demandé. On le trouve bon,
+              parce qu'on l'a demandé, et on s'arrête avant le fichier inattendu.
+
+              Le quatrième est de n'avoir jamais restauré. Le jour venu, vous apprendrez les commandes
+              sous la pression, sur le dépôt qui compte.
+            figures:
+              - nom: source-chainage-portes.png
+                legende: "Des portes successives : chacune n'attrape que ce que la précédente a laissé passer"
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une tâche conduite sur branche dédiée, sa fiche de relecture et sa fiche de
+              restauration.
+
+              La tâche porte au moins cinq points de validation, chacun sur un pas vérifiable, avec un
+              message qui dit la décision et non les lignes. La fiche de relecture donne, pour chaque
+              point, le nombre de lignes relues, le temps passé, et les fichiers touchés que vous
+              n'attendiez pas.
+
+              La fiche de restauration donne les trois scénarios, le temps chronométré de chacun et les
+              commandes employées, écrites pour être relues par quelqu'un qui panique.
+
+              Le critère de réussite est inhabituel et c'est volontaire : au moins un de vos points de
+              validation doit avoir été jeté. Une session où tout a été gardé n'a rien éprouvé, et vous
+              ne saurez pas si vous auriez su trier.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les sources sont ici celles des deux séances précédentes, et pour une raison qui est le
+              contenu de la séance : ce sont elles qui, en énumérant leurs propres limites, renvoient au
+              contrôle de version. La page sur les points de reprise le dit en toutes lettres.
+
+              Le livre de Forsgren, Humble et Kim apporte la partie qui ne vient d'aucune documentation
+              d'outil : la mesure, sur des milliers d'équipes, du lien entre la taille des lots, la
+              fréquence des intégrations et la capacité à se remettre d'une erreur. Son intérêt ici n'est
+              pas la méthode d'équipe, c'est le chiffre qui soutient l'habitude individuelle.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Documentation Claude Code, les points de reprise", "consultée en 2026", "https://code.claude.com/docs/en/checkpointing"]
+                  - ["Documentation Claude Code, le bac à sable des commandes", "consultée en 2026", "https://code.claude.com/docs/en/sandboxing"]
+                  - ["Forsgren, Humble, Kim, Accelerate", 2018, "https://itrevolution.com/product/accelerate/"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : trois heures de travail mêlé sur une seule validation rendent le tri impossible, et
+              l'erreur n'est pas le changement faux mais le tri devenu impossible.
+
+              Deux : le contrôle de version est le seul des quatre filets qui agisse sur l'état du
+              dépôt, sans se soucier du mécanisme qui a modifié le fichier ni de la session.
+
+              Trois : les quatre couches s'empilent au lieu de se remplacer, et en supprimer une reporte
+              son travail sur la plus lente.
+
+              Quatre : une branche par tâche, c'est-à-dire par chose qu'on pourrait décider de jeter en
+              bloc, et un point de validation par pas vérifiable.
+
+              Cinq : un diff se relit en commençant par la liste des fichiers touchés, pour trouver
+              celui qu'on n'attendait pas, et non par ce qu'on avait demandé.
+
+              Six : trois questions ferment la relecture, qu'est-ce qui a été supprimé, qu'est-ce qui a
+              changé dans les tests, qu'est-ce qui a été touché sans rapport avec la tâche.
+
+              Sept : la vitesse de relecture est un chiffre à connaître, et c'est elle qui dicte la
+              taille des tâches, pas l'inverse.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour la branche, retenez qu'elle se nomme comme la chose qu'on pourrait jeter en bloc. Si
+              le nom ne vient pas, la tâche n'est pas prête.
+
+              Pour la relecture, retenez de commencer par la liste des fichiers. Ce qu'on a demandé se
+              relit toujours avec indulgence.
+
+              Pour les tests, retenez la question qui tranche : ce test a-t-il été modifié pour passer ?
+
+              Pour la restauration, retenez qu'on l'apprend un jour calme, ou on l'apprend sous la
+              pression sur le dépôt qui compte.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Conduisez la tâche sur branche dédiée en posant un point de
+          validation par pas vérifiable, et relisez chaque diff avant de valider, en commençant par la
+          liste des fichiers touchés. Mesurez votre vitesse de relecture et déduisez-en la taille de
+          tâche que vous pouvez réellement relire. Terminez par l'épreuve de restauration, sur un dépôt
+          d'exercice que vous abîmez exprès, chronomètre en main, les trois scénarios dans l'ordre
+          donné. Le troisième ne s'improvise pas : c'est pour cela qu'on l'essaie un jour calme.
+        mise_en_situation: >-
+          Un développeur vous dit qu'il n'a pas besoin de brancher ni de valider souvent, parce que la
+          commande de reprise de l'outil lui permet de revenir en arrière. Il travaille sur la branche
+          principale, ses sessions durent trois heures, et il laisse l'agent lancer des commandes de
+          terminal qui modifient des fichiers. Répondez en dix lignes au plus : nommez les trois cas où
+          la reprise ne le sauvera pas, dites ce qu'il perdra concrètement dans chacun, proposez le
+          changement d'habitude le moins coûteux pour lui, et l'épreuve de dix minutes qui le lui
+          montrera.
+        livrable: >-
+          Une tâche conduite sur branche dédiée avec au moins cinq points de validation sur des pas
+          vérifiables, chacun portant un message qui dit la décision et non les lignes ; une fiche de
+          relecture donnant par point le nombre de lignes relues, le temps passé et les fichiers touchés
+          inattendus, avec votre vitesse de relecture et la taille de tâche qu'elle autorise ; et une
+          fiche de restauration donnant les trois scénarios, leur temps chronométré et les commandes
+          employées, rédigée pour être relue par quelqu'un qui panique. Au moins un point de validation
+          doit avoir été jeté.
+        quiz:
+          - question: "Pourquoi le contrôle de version est-il le seul filet complet des quatre ?"
+            options: ["Parce qu'il est plus ancien", "Parce qu'il agit sur l'état du dépôt, sans se soucier du mécanisme qui a modifié le fichier ni de la session", "Parce qu'il remplace les permissions", "Parce qu'il s'exécute avant chaque outil"]
+            bonnes: [2]
+            explication: "C'est précisément la propriété qui manque aux trois autres, et c'est pourquoi leurs documentations renvoient au contrôle de version pour chacune de leurs limites."
+          - question: "Par quoi commence la relecture d'un diff produit par un agent ?"
+            options: ["Par le code qu'on a demandé", "Par les tests", "Par la liste des fichiers touchés, pour trouver celui qu'on n'attendait pas", "Par les messages de validation"]
+            bonnes: [3]
+            explication: "Ce qu'on a demandé se relit avec indulgence, et on s'arrête avant le fichier inattendu. C'est pourtant là que se logent les lignes que personne n'a regardées."
+          - question: "Qu'est-ce qu'une branche par tâche ?"
+            options: ["Une branche par journée de travail", "Une branche par chose qu'on pourrait décider de jeter en bloc", "Une branche par fichier modifié", "Une branche par session d'agent"]
+            bonnes: [2]
+            explication: "Et le nom de la branche est déjà une clarification : une tâche qu'on ne sait pas nommer n'est pas prête à être lancée."
+          - question: "Que dit la vitesse de relecture sur la façon de travailler ?"
+            options: ["Qu'il faut lire plus vite", "Qu'il faut faire relire le diff par l'agent", "Qu'elle dicte la taille des tâches qu'on peut réellement relire", "Qu'elle mesure la qualité du code produit"]
+            bonnes: [3]
+            explication: "Une session qui produit quatre fois ce que vous relisez en une heure n'est pas un problème de discipline : c'est un problème de découpage."
+          - question: "Pourquoi le critère de réussite exige-t-il qu'un point de validation ait été jeté ?"
+            options: ["Pour vérifier que les commandes fonctionnent", "Pour réduire la taille de l'historique", "Parce qu'une session où tout a été gardé n'a rien éprouvé du tri", "Parce qu'un point de validation sur deux est toujours faux"]
+            bonnes: [3]
+            explication: "Si vous n'avez rien jeté, vous ne savez pas si vous auriez su trier. Et le tri est exactement ce que les petits pas rendent possible."
+capstone:
+  titre: "Jalon II : la fiche de cadrage d'un agent, et la carte de ce qu'elle ne couvre pas"
+  duree_h: 3
+  niveau: guide
+  contexte: >-
+    Six séances ont produit six pièces : une bibliothèque de prompts, un journal de séquence, un
+    inventaire de contexte, un fichier d'instructions éprouvé, une configuration de permissions avec sa
+    fiche de limites, et une fiche de restauration chronométrée. Ce jalon les assemble en un dossier de
+    cadrage, et il note surtout ce que vous savez de leurs trous.
+  objectifs:
+    - "Rendre cohérentes six pièces écrites séparément, et faire apparaître leurs contradictions"
+    - "Distinguer, pour chaque règle de votre projet, si elle oriente, interdit ou garantit"
+    - "Produire une carte des limites de votre dispositif, chaque trou constaté par une épreuve"
+    - "Rendre le dossier reprenable par quelqu'un d'autre, sans explication orale"
+  fonctionnalites:
+    - "Un dossier versionné, une pièce par séance, dans un dépôt réel et pas un exercice jetable"
+    - "Un tableau des règles du projet, chacune classée oriente, interdit ou garantit, avec l'endroit où elle est portée"
+    - "Une carte des limites : pour chaque couche, ce qu'elle couvre, ce qu'elle laisse passer, et l'épreuve qui l'a montré"
+    - "Un relevé d'épreuve par pièce, avec les attendus écrits avant la mesure"
+    - "Une page de reprise permettant à un tiers de continuer le travail sans vous poser de question"
+  stack:
+    - "Claude Code installé sur votre poste, et un dépôt dont vous maîtrisez l'historique"
+    - "Git, avec une branche dédiée au jalon"
+    - "Aucun service payant supplémentaire, aucune dépendance à installer"
+  criteres_acceptation:
+    - "Chaque règle du tableau est classée, et aucune règle classée garantit n'est portée seulement par un fichier d'instructions"
+    - "Chaque trou de la carte des limites est accompagné de l'épreuve conduite et du résultat observé, et non d'une citation de documentation"
+    - "Les attendus de chaque épreuve sont versionnés avant le relevé correspondant, ce qui se vérifie dans l'historique"
+    - "Un camarade reprend votre travail avec la seule page de reprise et ne pose aucune question"
+  exigences_specifiques:
+    - "Barème : le tableau des règles 20, la carte des limites 30, les six pièces rendues cohérentes 25, la page de reprise 15, la tenue de l'historique 10"
+    - "Trois choses retirent la recevabilité : une règle classée garantit mais portée par un fichier d'instructions seul ; un trou affirmé sans épreuve ; des attendus versionnés après la mesure"
+    - "La carte des limites et le tableau des règles portent ensemble la moitié du barème : c'est ce que la suite du parcours utilisera"
+    - "Aucune pièce ne doit avoir été écrite pour le jalon : elles viennent des six séances, et le travail est de les rendre cohérentes"
+    - "Une carte qui ne trouve aucun trou est refusée : le dispositif en a, les trois séances du bloc 2 disent lesquels"
+  livrables:
+    - "Le dossier de cadrage versionné, six pièces, le tableau des règles et la carte des limites"
+    - "La page de reprise, et le relevé des questions posées par le camarade qui l'a employée"
+    - "Un fichier de synthèse d'une page : les contradictions trouvées entre les six pièces, et comment vous les avez tranchées"
+  cours:
+    - titre: "Les six pièces, et ce que chacune prouve"
+      texte: >-
+        La bibliothèque de prompts prouve que vous savez écrire une demande qu'un tiers peut exécuter
+        sans vous. Le journal de séquence prouve que vous savez séparer comprendre, décider, écrire et
+        faire relire. L'inventaire de contexte prouve que vous savez où part votre budget.
+
+        Le fichier d'instructions éprouvé prouve que vous avez mesuré l'écart entre ce que vous avez
+        écrit et ce que l'agent a fait. La configuration de permissions et sa fiche de limites prouvent
+        que vous savez ce que chaque couche laisse passer. La fiche de restauration prouve que vous avez
+        restauré un dépôt une fois dans votre vie, un jour où rien ne brûlait.
+
+        Aucune de ces six pièces n'a été écrite en pensant aux cinq autres. C'est le travail de ce
+        jalon : les relire ensemble et faire apparaître ce qui se contredit. Vous trouverez au moins une
+        contradiction, et presque toujours la même : une règle que votre fichier d'instructions annonce
+        et que votre configuration de permissions ne porte pas.
+    - titre: "Oriente, interdit, garantit : le tableau qui tient tout le parcours"
+      texte: >-
+        Pour chaque règle de votre projet, trois questions dans cet ordre. Où est-elle écrite ?
+        Qu'est-ce qui se passe si l'agent l'ignore ? Et qu'est-ce qui l'empêche de l'ignorer ?
+
+        Une règle écrite dans un fichier d'instructions oriente : elle pèse dans la décision, et elle
+        pèse moins à mesure que la fenêtre se remplit. Une règle portée par un refus de permission
+        interdit, dans le périmètre où ce refus s'applique. Une règle qu'un mécanisme refuse avant
+        l'appel garantit, et ce mécanisme n'existe pas encore chez vous : c'est la partie V.
+
+        Le tableau est donc attendu avec une colonne vide, et c'est normal. Ce qui n'est pas accepté,
+        c'est une règle rangée dans la colonne garantit alors qu'elle n'est portée que par une phrase
+        dans un fichier. C'est la faute que le bloc 2 existe pour empêcher, parce qu'elle produit le
+        sentiment d'être protégé.
+    - titre: "La carte des limites, et pourquoi elle exige une épreuve"
+      texte: >-
+        Un trou lu dans une documentation ne compte pas. Un trou que vous avez provoqué, vu, et
+        consigné compte, et il compte parce que vous vous en souviendrez.
+
+        Trois épreuves au minimum, une par couche. Une action que votre configuration de permissions
+        laisse passer alors que vous pensiez l'avoir fermée. Une action qui sort du bac à sable alors
+        qu'il est actif. Un fichier que la reprise n'a pas restauré. Les trois séances du bloc 2 donnent
+        chacune la famille où chercher.
+
+        Pour chaque trou, trois lignes : ce que vous attendiez, ce qui s'est produit, et ce que vous
+        avez changé ensuite, ou la raison de n'avoir rien changé. Cette dernière ligne est permise et
+        parfois juste : certains trous se vivent avec, à condition de les connaître.
+    - titre: "Résumé du projet final"
+      texte: >-
+        Un : six pièces, une par séance, assemblées dans un dossier versionné d'un dépôt réel, et
+        aucune réécrite pour le jalon.
+
+        Deux : un tableau des règles, chacune classée oriente, interdit ou garantit, avec l'endroit où
+        elle est portée ; la colonne garantit peut rester vide, mais rien n'y entre sans mécanisme.
+
+        Trois : une carte des limites, un trou par couche au minimum, chacun constaté par une épreuve et
+        non par une citation.
+
+        Quatre : les attendus de chaque épreuve versionnés avant la mesure, ce qui se vérifie dans
+        l'historique du dépôt.
+
+        Cinq : une page de reprise que quelqu'un d'autre emploie sans vous poser de question.
+
+        Six : une page de synthèse donnant les contradictions trouvées entre les six pièces et la façon
+        dont vous les avez tranchées.
+
+        Sept : trois choses retirent la recevabilité, une règle garantie par un fichier seul, un trou
+        affirmé sans épreuve, des attendus versionnés après la mesure.
+    - titre: "Astuces pour réussir le projet final"
+      texte: >-
+        Commencez par le tableau des règles, pas par la mise en forme du dossier. C'est lui qui fera
+        apparaître les contradictions, et il vous dira quelles pièces reprendre.
+
+        Pour la carte des limites, cherchez le trou le plus gênant d'abord, celui qui vous ferait mal
+        sur votre vrai projet. Les trous confortables ne vous apprendront rien.
+
+        Pour les attendus, écrivez-les et validez-les dans le dépôt avant de lancer la mesure. Ce n'est
+        pas une formalité : un attendu écrit après coup se conforme à ce qu'on a vu, toujours, et sans
+        mauvaise foi.
+
+        Pour la page de reprise, employez le modèle de la séance 03 et faites-la éprouver par quelqu'un
+        qui ne connaît pas votre projet. Chaque question posée est une ligne à ajouter.
