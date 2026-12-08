@@ -958,11 +958,19 @@ blocs:
               - titre: "Installer, puis vérifier (commandes relevées le 8 décembre 2026)"
                 langage: bash
                 source: |
+                  # La documentation donne une ligne qui envoie le script distant directement dans
+                  # l'interpréteur. Ce parcours ne l'enseigne pas : on ne peut pas relire ce qui est
+                  # déjà en train de s'exécuter. Deux temps, donc, pour le même résultat.
+
                   # macOS, Linux, WSL
-                  curl -fsSL https://claude.ai/install.sh | bash
+                  curl -fsSL -o install.sh https://claude.ai/install.sh
+                  shasum -a 256 install.sh   # à comparer à l'empreinte publiée par l'éditeur
+                  less install.sh            # lire ce qu'il fait, et où il écrit
+                  bash install.sh
 
                   # Windows, dans PowerShell
-                  # irm https://claude.ai/install.ps1 | iex
+                  # irm https://claude.ai/install.ps1 -OutFile install.ps1
+                  # Get-FileHash install.ps1 ; notepad install.ps1 ; ./install.ps1
 
                   claude --version        # l'installation recommandée ne demande pas Node.js
                   cd mon-depot && claude  # ouvrir la session dans un dépôt dont le travail est validé
@@ -983,7 +991,10 @@ blocs:
                   - Ne pas modifier les fichiers de `migrations/` : ils sont rejoués en recette.
                   - Ne pas ajouter de dépendance sans l'avoir proposée dans le plan.
 
-                  <!-- Cette note est retirée avant l'envoi au modèle : elle ne coûte aucun jeton. -->
+                  <!-- Un commentaire HTML de niveau bloc est retiré avant l'envoi au modèle : il
+                       ne coûte aucun jeton. Ce n'est pas pour autant une cachette : le fichier est
+                       versionné, lu par toute l'équipe, et se relit comme du code. Aucun secret
+                       ici, jamais. -->
               - titre: ".claude/rules/migrations.md, une règle qui ne se charge que lorsqu'elle sert"
                 langage: text
                 source: |
@@ -1383,8 +1394,10 @@ blocs:
                   {
                     "permissions": {
                       "deny": [
-                        "Read(./.env)",
+                        "Read(./.env*)",
                         "Read(./secrets/**)",
+                        "Write(./.claude/**)",
+                        "Write(./Makefile)",
                         "Bash(rm -rf *)",
                         "Bash(git push --force*)"
                       ],
@@ -1392,9 +1405,9 @@ blocs:
                         "Bash(docker *)"
                       ],
                       "allow": [
-                        "Bash(make test)",
+                        "Bash(python -m pytest tests)",
                         "Bash(git status)",
-                        "Bash(git diff *)"
+                        "Bash(git diff)"
                       ]
                     }
                   }
@@ -1409,6 +1422,22 @@ blocs:
 
                   Donc « Bash(docker compose up) » placé dans allow ne passe pas : la demande
                   « Bash(docker *) » correspond aussi, et elle est évaluée avant.
+
+                  Trois choses que cette configuration n'est pas :
+
+                  Elle n'est pas un bac à sable. Un refus porte sur l'appel qu'il décrit, et sur
+                  rien d'autre : « Read(./.env) » ne couvre pas « .env.local », ni une lecture
+                  faite par une commande de terminal.
+
+                  Elle n'autorise aucune commande qui passe par un fichier du projet. « make test »
+                  et « npm run test » en sont : l'agent peut écrire le Makefile, puis le faire
+                  exécuter par l'autorisation que vous venez de poser. D'où l'invocation concrète
+                  ci-dessus, et un refus d'écriture sur « .claude/** » et « Makefile » si vous
+                  tenez à la cible nommée.
+
+                  Elle n'est pas finie. On la corrige après le troisième oui identique, en
+                  ajoutant le motif le plus étroit qui couvre le geste, et jamais un caractère
+                  de plus.
             figures:
               - nom: vc-ecrire-les-permissions.svg
                 legende: "Du gros grain vers le fin : ce qu'on refuse, ce qu'on autorise, ce qu'on laisse en demande"
