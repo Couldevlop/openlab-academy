@@ -1,0 +1,30 @@
+# Sous-parcours 5 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 5 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding V : industrialiser l'agent, skills, subagents, hooks et plugins"
+short_introduction: >-
+  Rendre le travail de l'agent prévisible et reproductible, puis le partager à une
+  équipe sous forme d'un kit versionné.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un apprenant qui sait seulement prompter reste dépendant de sa propre vigilance. Cette partie outille l'agent : mémoire de projet, skills, subagents, hooks et plugins, chacun choisi pour ce qu'il sait faire et pour rien d'autre.</p>
+  <p><b>Prérequis :</b> les quatre premières parties, et un dépôt de fil rouge en état de marche.</p>
+  <p><b>Format :</b> six séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 5 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une collection de recettes à copier. Chaque mécanisme y est choisi contre les autres, et le choix se justifie.</p>
+couverture: couverture-vibecoding-outiller-l-agent.svg
+tags: [Vibecoding, Skills, Subagents, Hooks, Plugins]
+card_gradient: Red
+programme:
+  - titre: "Bloc 1 — Choisir le bon mécanisme"
+    seances:
+      - "01 · Mémoire de projet et règles par dossier : court, précis, vérifiable"
+      - "02 · Skills : description, outils autorisés, invocation automatique et manuelle"
+      - "03 · Subagents : déléguer une revue sans polluer le contexte principal"
+  - titre: "Bloc 2 — Automatiser et partager"
+    seances:
+      - "04 · Hooks : garde-fous déterministes, et pourquoi ils s'exécutent hors de la sandbox"
+      - "05 · Plugins et place de marché : distribuer le kit à une équipe"
+      - "06 · Relire ce que l'agent propose : bibliothèque inventée, diff inattendu, API hallucinée"

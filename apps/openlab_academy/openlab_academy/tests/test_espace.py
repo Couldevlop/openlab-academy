@@ -40,10 +40,14 @@ class TestPageEspace(FrappeTestCase):
 
     def test_droits_des_ecrans_selon_les_roles(self):
         """Seuls les liens des écrans sont masqués ; l'API refuse elle-même les rôles non habilités."""
-        cas = {"Intendant OpenLab": {"intendance": True, "finances": False, "pilotage": False, "paiements": []},
-               "System Manager": {"intendance": True, "finances": True, "pilotage": True, "paiements": []},
-               ROLE: {"intendance": False, "finances": False, "pilotage": True, "paiements": []},
-               "LMS Student": {"intendance": False, "finances": False, "pilotage": False, "paiements": []}}
+        cas = {"Intendant OpenLab": {"intendance": True, "finances": False, "pilotage": False,
+                                     "videos": False, "paiements": []},
+               "System Manager": {"intendance": True, "finances": True, "pilotage": True,
+                                  "videos": True, "paiements": []},
+               ROLE: {"intendance": False, "finances": False, "pilotage": True,
+                      "videos": False, "paiements": []},
+               "LMS Student": {"intendance": False, "finances": False, "pilotage": False,
+                               "videos": False, "paiements": []}}
         for role, attendu in cas.items():
             with self.subTest(role=role), mock.patch.object(espace.frappe, "get_roles", return_value=[role]):
                 context, _ = self.contexte()

@@ -16,7 +16,8 @@ import frappe
 
 from openlab_academy.application.publier_filieres import PublierFilieres
 from openlab_academy.application.publier_parcours import PublierParcours
-from openlab_academy.infrastructure import reglages_evaluation_frappe, reglages_source_frappe
+from openlab_academy.infrastructure import (reglages_evaluation_frappe, reglages_frappe,
+                                            reglages_source_frappe)
 from openlab_academy.infrastructure import depot_filieres_frappe
 from openlab_academy.infrastructure.depot_filieres_frappe import DepotFilieresFrappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
@@ -48,6 +49,19 @@ def run(path: str | None = None, commit: bool = True,
     # Les filières viennent après, et jamais avant : une filière ne publie que les sous-parcours
     # déjà en catalogue, et les publier d'abord la laisserait vide au premier passage.
     resultat.update(_publier_filieres(path))
+
+    # Le verrou de progression se repose ici, et pour la même raison qu'il se reposait déjà dans
+    # `after_install` et `after_migrate` : il vit sur le parcours, et le dépôt le réécrit depuis le
+    # fichier à chaque publication, où il vaut faux par défaut. Les deux se sont contredits en
+    # silence — la case restait cochée dans la console pendant que les parcours republiés ne
+    # verrouillaient plus rien, ni le quiz, ni le livrable, ni l'avis. Ce que ne couvrait aucune des
+    # deux migrations, c'est `run` appelé seul, qui est pourtant la commande de la republication
+    # quotidienne. L'interrupteur d'administration fait donc foi, dans les deux sens, et le champ
+    # `progression_sequentielle` des fichiers ne décide plus rien à lui seul.
+    reglages_frappe.appliquer_progression_verrouillee()
+    if commit:
+        frappe.db.commit()
+
     print(resultat)
     return resultat
 

@@ -1,0 +1,30 @@
+# Sous-parcours 4 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 4 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding IV : construire l'application, du formulaire à la base"
+short_introduction: >-
+  Réaliser une première tranche verticale, de l'écran à la base de données, sans perdre
+  la lisibilité du code produit.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> C'est la partie où l'agent écrit beaucoup. Elle apprend à lui faire produire une structure qu'on peut relire : organisation par domaine, validation côté serveur, contrats d'API, modèle de données contraint, configuration par environnement.</p>
+  <p><b>Prérequis :</b> les trois premières parties. La pile du fil rouge est fixée avant la session.</p>
+  <p><b>Format :</b> six séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 4 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> un cours de microservices. Un MVP se tient en monolithe modulaire, et c'est ce qui est construit ici.</p>
+couverture: couverture-vibecoding-construire-l-application.svg
+tags: [Vibecoding, API, Base de données, Tranche verticale, MCP]
+card_gradient: Amber
+programme:
+  - titre: "Bloc 1 — Le squelette"
+    seances:
+      - "01 · Initialiser le dépôt, les scripts et la configuration"
+      - "02 · Une architecture proportionnée : organiser par domaine, séparer les responsabilités"
+      - "03 · Modèle de données, contraintes et migrations"
+  - titre: "Bloc 2 — La tranche verticale"
+    seances:
+      - "04 · API, validation côté serveur, erreurs et contrats"
+      - "05 · Interface, formulaires, navigation et états"
+      - "06 · Serveurs MCP utiles au développement, et la règle qui les borne"

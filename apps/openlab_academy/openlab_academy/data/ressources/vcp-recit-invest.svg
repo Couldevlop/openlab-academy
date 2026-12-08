@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="INVEST : six questions posées à un récit">
+<title>INVEST : six questions posées à un récit</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">INVEST : six questions posées à un récit</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Grille proposée par Bill Wake en 2003. Un récit qui échoue à l&#x27;une se réécrit.</text>
+<rect x="40" y="78" width="46" height="44" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="63" y="107" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">I</text>
+<rect x="98" y="78" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Indépendant</text>
+<rect x="340" y="78" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="106" text-anchor="middle" font-size="12" fill="var(--encre2)">se livre sans attendre un autre récit</text>
+<rect x="40" y="130" width="46" height="44" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="63" y="159" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">N</text>
+<rect x="98" y="130" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Négociable</text>
+<rect x="340" y="130" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="158" text-anchor="middle" font-size="12" fill="var(--encre2)">dit le besoin, pas la solution retenue</text>
+<rect x="40" y="182" width="46" height="44" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="63" y="211" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">V</text>
+<rect x="98" y="182" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="210" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Porteur de valeur</text>
+<rect x="340" y="182" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="210" text-anchor="middle" font-size="12" fill="var(--encre2)">quelqu&#x27;un remarque qu&#x27;il est livré</text>
+<rect x="40" y="234" width="46" height="44" rx="6" class="b-s3" fill="var(--surface)"/>
+<text x="63" y="263" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">E</text>
+<rect x="98" y="234" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Estimable</text>
+<rect x="340" y="234" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="262" text-anchor="middle" font-size="12" fill="var(--encre2)">assez clair pour qu&#x27;on ose un ordre de grandeur</text>
+<rect x="40" y="286" width="46" height="44" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="63" y="315" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">S</text>
+<rect x="98" y="286" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Petit</text>
+<rect x="340" y="286" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="314" text-anchor="middle" font-size="12" fill="var(--encre2)">tient dans une itération</text>
+<rect x="40" y="338" width="46" height="44" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="63" y="367" text-anchor="middle" font-size="17" font-weight="600" fill="var(--encre)">T</text>
+<rect x="98" y="338" width="230" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="213" y="366" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Testable</text>
+<rect x="340" y="338" width="520" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="366" text-anchor="middle" font-size="12" fill="var(--encre2)">un critère existe, même sans test écrit</text>
+<text x="450" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">La grille ne juge pas l&#x27;idée : elle dit si le récit est prêt à être estimé et livré.</text>
+</svg>

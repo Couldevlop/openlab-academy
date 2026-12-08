@@ -46,7 +46,13 @@ describe('adaptateurs', () => {
         method: 'GET',
       }),
     )
-    expect(ports.session.droits()).toEqual({ intendance: true, finances: false, pilotage: false, paiements: [] })
+    expect(ports.session.droits()).toEqual({
+      intendance: true,
+      finances: false,
+      pilotage: false,
+      videos: false,
+      paiements: [],
+    })
     ports.navigateur.aller('https://checkout.cinetpay.com/payment/abc')
     expect(lieu.assign).toHaveBeenCalledWith('https://checkout.cinetpay.com/payment/abc')
   })
@@ -61,7 +67,13 @@ describe('droits de la session', () => {
         () => ({ assign: vi.fn() }),
         () => valeur,
       )
-    const tous = { intendance: true, finances: true, pilotage: true, paiements: [{ cours: 'c', titre: 'C' }] }
+    const tous = {
+      intendance: true,
+      finances: true,
+      pilotage: true,
+      videos: true,
+      paiements: [{ cours: 'c', titre: 'C' }],
+    }
     expect(droits(tous).session.droits()).toEqual(tous)
     expect(droits({ intendance: true, finances: true, pilotage: true }).session.droits().paiements).toEqual([])
     const malformes = [
@@ -74,7 +86,13 @@ describe('droits de la session', () => {
       { intendance: true, finances: true, pilotage: true, paiements: [{ cours: 1 }] },
     ]
     for (const v of malformes) {
-      expect(droits(v).session.droits()).toEqual({ intendance: false, finances: false, pilotage: false, paiements: [] })
+      expect(droits(v).session.droits()).toEqual({
+        intendance: false,
+        finances: false,
+        pilotage: false,
+        videos: false,
+        paiements: [],
+      })
     }
   })
 })

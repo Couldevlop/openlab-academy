@@ -6,6 +6,7 @@ import type { FicheIntendance, MoyenConstate, ResumeFinances, VueIntendance } fr
 import type { DossierPaiement, Mode, MonPaiement } from '../domaine/paiement'
 import type { CopieEnSouffrance, ReglagesEffectifs } from '../domaine/pilotage'
 import type { AccuseDepot, Retour } from '../domaine/retour'
+import type { ParcoursVideos } from '../domaine/videos'
 
 export interface DepotCorrection {
   file(exercice?: string): Promise<FileCorrection>
@@ -79,6 +80,8 @@ export interface Droits {
   intendance: boolean
   finances: boolean
   pilotage: boolean
+  /** Écran des vidéos : administrateur. Absent d'une page rendue avant cet écran. */
+  videos?: boolean
   paiements?: ParcoursPayant[]
 }
 
@@ -106,4 +109,10 @@ export interface DepotBrouillons {
 
 export interface Horloge {
   maintenant(): Date
+}
+
+/** Vidéos des parcours : le serveur décide du chemin, l'écran ne nomme qu'un parcours et une séance. */
+export interface DepotVideos {
+  inventaire(): Promise<ParcoursVideos[]>
+  deposer(dossier: string, seance: string, fichier: File): Promise<{ chemin: string; adresse: string }>
 }

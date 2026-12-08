@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-label="L&#x27;ordre d&#x27;évaluation des règles de permission">
+<title>L&#x27;ordre d&#x27;évaluation des règles de permission</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="390" fill="var(--surface)"/>
+<rect x="90" y="118" width="210" height="76" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="195" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Refus</text>
+<text x="195" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;outil ne part pas</text>
+<text x="195" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--attenue)">1</text>
+<path d="M 302 156 L 336 156" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="340" y="118" width="210" height="76" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="445" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Demande</text>
+<text x="445" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">la session s&#x27;arrête et attend</text>
+<text x="445" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--attenue)">2</text>
+<path d="M 552 156 L 586 156" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="590" y="118" width="210" height="76" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="695" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Autorisation</text>
+<text x="695" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;outil part sans demander</text>
+<text x="695" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--attenue)">3</text>
+<text x="450" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Les règles de tous les niveaux de réglages sont réunies, puis évaluées dans cet ordre.</text>
+<text x="450" y="64" text-anchor="middle" font-size="12" fill="var(--encre2)">La première qui correspond décide, et la précision d&#x27;une règle ne change pas l&#x27;ordre.</text>
+<text x="450" y="220" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Deux conséquences qu&#x27;on découvre en se cognant dedans</text>
+<rect x="70" y="240" width="370" height="78" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="255" y="262" text-anchor="middle" font-size="12" font-weight="600" fill="var(--critique)">Une autorisation ne découpe pas</text>
+<text x="255" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="var(--critique)">d&#x27;exception dans un refus</text>
+<text x="255" y="306" text-anchor="middle" font-size="10.5" fill="var(--encre2)">un refus large bloque tout ce qu&#x27;il couvre</text>
+<rect x="470" y="240" width="370" height="78" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="655" y="262" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Une demande l&#x27;emporte sur une</text>
+<text x="655" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">autorisation plus précise</text>
+<text x="655" y="306" text-anchor="middle" font-size="10.5" fill="var(--encre2)">d&#x27;où le « j&#x27;ai pourtant cliqué sur ne plus demander »</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Ce n&#x27;est donc pas la précédence des fichiers qui tranche, mais l&#x27;ordre des trois décisions.</text>
+<text x="450" y="376" text-anchor="middle" font-size="11" fill="var(--attenue)">Refus et demandes s&#x27;appliquent tout de suite ; les autorisations attendent que le dossier soit de confiance.</text>
+</svg>

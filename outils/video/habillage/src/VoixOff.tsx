@@ -21,6 +21,29 @@ import {DUREE_BANDEAU_S, DUREE_CARTON_S, DUREE_GENERIQUE_S} from './Seance';
 /** Le fondu d'un dessin a l'autre. Court : il relie deux idees, il ne les separe pas. */
 const FONDU_S = 0.4;
 
+/**
+ * Le fondu d'une etape a la suivante, a l'interieur d'un meme dessin.
+ *
+ * Plus court que celui d'un dessin a l'autre : ce n'est pas un changement d'idee, c'est un trait
+ * de plus sur la meme feuille. Il demarre a l'instant ou la phrase est dite, et non avant : un
+ * trait qui apparait pendant qu'on l'annonce devance la voix au lieu de l'accompagner.
+ */
+const ETAPE_S = 0.35;
+
+export type Etape = {
+  /** Nom du fichier de cette etape dans le dossier public du rendu. */
+  fichier: string;
+  /**
+   * Secondes depuis le debut de la bande son, comme `Vue.debut` : l'instant ou la ligne du script
+   * que ce trait dessine est prononcee sur la prise.
+   *
+   * Cale cote Python sur la transcription, et non reparti a intervalle egal. Mesure sur la seance
+   * 03, l'ecart d'une repartition uniforme montait a neuf secondes : le dessin illustrait alors la
+   * phrase precedente, ce qui est pire que pas de dessin.
+   */
+  debut: number;
+};
+
 export type Vue = {
   /** Secondes depuis le debut de la bande son, et non depuis le debut du rendu. */
   debut: number;
@@ -28,6 +51,17 @@ export type Vue = {
   /** Nom du fichier dans le dossier public du rendu. Jamais un chemin de disque : une URL `file:`
    * echoue a la lecture, Remotion telechargeant les ressources d'une composition. */
   fichier: string;
+  /**
+   * Les traits du dessin, dans l'ordre, et cumulatifs : l'etape 3 porte les couches 1 a 3.
+   *
+   * C'est ce qui rend l'explicatif anime plutot que fixe. Une couche de dessin est une ligne du
+   * script, et elle se pose a l'instant ou cette ligne est dite. Une image posee d'un coup perd
+   * exactement ce que la voix est en train de dire.
+   *
+   * Une figure pas encore decoupee porte ici son seul fichier entier, date de l'ouverture du bloc :
+   * elle reste fixe, elle ne disparait pas du film.
+   */
+  etapes: Etape[];
   titre: string;
 };
 
@@ -55,6 +89,19 @@ const Vue: React.FC<{vue: Vue; hauteur: number}> = ({vue, hauteur}) => {
   const fondu = Math.round(FONDU_S * fps);
   const k = echelle(hauteur);
 
+  const etapes = vue.etapes.length > 0 ? vue.etapes : [{fichier: vue.fichier, debut: vue.debut}];
+  const fonduEtape = Math.max(1, Math.round(ETAPE_S * fps));
+  // Les instants sont comptes depuis la bande, comme `vue.debut` ; la sequence du bloc part de
+  // `vue.debut`, d'ou la soustraction. L'oublier poserait chaque trait avec le decalage du bloc
+  // entier, soit jusqu'a une minute et demie de retard sur le dernier.
+  //
+  // Calcules ici et non dans le rendu : un `return` de plus dans le corps du composant rendrait
+  // ambigu le decoupage du fichier sur lequel s'appuient les gardes de structure.
+  const traits = etapes.map((etape) => ({
+    fichier: etape.fichier,
+    quand: Math.round((etape.debut - vue.debut) * fps),
+  }));
+
   return (
     <AbsoluteFill
       style={{
@@ -72,10 +119,37 @@ const Vue: React.FC<{vue: Vue; hauteur: number}> = ({vue, hauteur}) => {
         }),
       }}
     >
-      <Img
-        src={staticFile(vue.fichier)}
-        style={{maxWidth: '100%', maxHeight: '72%', objectFit: 'contain'}}
-      />
+      {/*
+        Les etapes sont empilees et non echangees : chacune contient les precedentes, et la nouvelle
+        se pose par-dessus en fondu. Rien ne disparait jamais de l'ecran, ce qui est le propre d'un
+        dessin qu'on complete — un echange ferait clignoter le dessin entier a chaque trait.
+
+        La hauteur est portee par le conteneur et non par chaque image : des images en position
+        absolue n'ont pas de hauteur propre, et la pile s'effondrerait sous le titre.
+      */}
+      <div style={{position: 'relative', width: '100%', height: '72%'}}>
+        {traits.map((trait, rang) => (
+          <Img
+            key={trait.fichier}
+            src={staticFile(trait.fichier)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              opacity:
+                rang === 0
+                  ? 1
+                  : interpolate(frame, [trait.quand, trait.quand + fonduEtape], [0, 1], {
+                      extrapolateLeft: 'clamp',
+                      extrapolateRight: 'clamp',
+                      easing: Easing.bezier(0.16, 1, 0.3, 1),
+                    }),
+            }}
+          />
+        ))}
+      </div>
       <div
         style={{
           color: COULEURS.ivoire,

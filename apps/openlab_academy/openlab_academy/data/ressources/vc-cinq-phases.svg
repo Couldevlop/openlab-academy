@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Les cinq phases d&#x27;une tâche assistée et leurs critères de sortie">
+<title>Les cinq phases d&#x27;une tâche assistée et leurs critères de sortie</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<rect x="30" y="110" width="158" height="112" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="109" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Explorer</text>
+<text x="109" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">comprendre, ne rien changer</text>
+<line x1="46" y1="172" x2="172" y2="172" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="109" y="191" text-anchor="middle" font-size="10" fill="var(--attenue)">critère de sortie</text>
+<text x="109" y="210" text-anchor="middle" font-size="10.5" fill="var(--encre2)">le trajet d&#x27;une donnée</text>
+<path d="M 190 166 L 200 166" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="202" y="110" width="158" height="112" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="281" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Clarifier</text>
+<text x="281" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">hypothèses et manques</text>
+<line x1="218" y1="172" x2="344" y2="172" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="281" y="191" text-anchor="middle" font-size="10" fill="var(--attenue)">critère de sortie</text>
+<text x="281" y="210" text-anchor="middle" font-size="10.5" fill="var(--encre2)">chacune tranchée par vous</text>
+<path d="M 362 166 L 372 166" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="374" y="110" width="158" height="112" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="453" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Planifier</text>
+<text x="453" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;ordre, et les preuves</text>
+<line x1="390" y1="172" x2="516" y2="172" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="453" y="191" text-anchor="middle" font-size="10" fill="var(--attenue)">critère de sortie</text>
+<text x="453" y="210" text-anchor="middle" font-size="10.5" fill="var(--encre2)">vous savez quand ce sera faux</text>
+<path d="M 534 166 L 544 166" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="546" y="110" width="158" height="112" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="625" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Implémenter</text>
+<text x="625" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">le plan, par pas</text>
+<line x1="562" y1="172" x2="688" y2="172" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="625" y="191" text-anchor="middle" font-size="10" fill="var(--attenue)">critère de sortie</text>
+<text x="625" y="210" text-anchor="middle" font-size="10.5" fill="var(--encre2)">les tests restent au vert</text>
+<path d="M 706 166 L 716 166" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="718" y="110" width="158" height="112" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="797" y="136" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Faire relire</text>
+<text x="797" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">par qui n&#x27;a pas écrit</text>
+<line x1="734" y1="172" x2="860" y2="172" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="797" y="191" text-anchor="middle" font-size="10" fill="var(--attenue)">critère de sortie</text>
+<text x="797" y="210" text-anchor="middle" font-size="10.5" fill="var(--encre2)">vous savez ce que ça casse</text>
+<text x="450" y="44" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Comprendre, décider, écrire et faire relire sont quatre gestes.</text>
+<text x="450" y="66" text-anchor="middle" font-size="12" fill="var(--encre2)">Demandés dans le même message, chaque erreur passe dans le geste suivant sans que personne ne la voie.</text>
+<rect x="230" y="262" width="440" height="48" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="282" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--critique)">Celle qu&#x27;on saute : clarifier</text>
+<text x="450" y="300" text-anchor="middle" font-size="11" fill="var(--encre2)">elle ne rend aucun livrable, seulement des questions</text>
+<text x="450" y="342" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre2)">Chaque « non, je voulais dire… » est une clarification non faite, payée à l&#x27;historique complet.</text>
+<text x="450" y="364" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un plan faux se corrige en une phrase ; une implémentation fausse se corrige en relisant trois fichiers.</text>
+</svg>

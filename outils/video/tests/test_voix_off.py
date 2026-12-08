@@ -29,12 +29,21 @@ except ImportError:  # pragma: no cover - vrai sur la chaine, faux sur le poste
     RENDU_POSSIBLE = False
 
 
-PARCOURS = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "data"
-            / "parcours" / "19-agents-ia-comprendre.yaml")
+DATA = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "data" / "parcours")
+
+# Les scripts ne tiennent pas dans un seul sous-parcours. La partie I se ferme sur son jalon, et la
+# séance 04 ouvre la partie II : deux YAML, deux titres de parcours, et c'est précisément pour cela
+# que le montage exige qu'on lui nomme le parcours à chaque fois.
+PARCOURS_I = DATA / "19-agents-ia-comprendre.yaml"
+PARCOURS_II = DATA / "20-agents-ia-construire.yaml"
+# Une seconde filière vit dans la même table de scripts, sous le préfixe « VC. ». Ses titres se
+# lisent dans son propre YAML, et l'oublier ici ferait échouer la confrontation des titres sur
+# des séances qui existent pourtant.
+VIBECODING_I = DATA / "23-vibecoding-culture-ia.yaml"
 LIMITE = 120.0  # secondes : « moins de 2 min », la contrainte posée pour ces vidéos
 
 
-def titres_du_parcours() -> set[str]:
+def titres_du_parcours(*fichiers: pathlib.Path) -> set[str]:
     """Les titres des séances du parcours **et de son jalon**, lus dans son YAML.
 
     Le jalon n'est pas un module : il vit sous la clé `capstone`, et il se rend seul. Il porte
@@ -44,8 +53,15 @@ def titres_du_parcours() -> set[str]:
     Lecture ligne à ligne plutôt qu'avec un analyseur YAML : cet outil ne partage pas les
     dépendances de l'application, et c'est le titre *écrit* qu'on veut confronter.
     """
-    lignes = PARCOURS.read_text(encoding="utf-8").splitlines()
-    titres = set()
+    titres: set[str] = set()
+    for fichier in (fichiers or (PARCOURS_I,)):
+        titres |= _titres_d_un_yaml(fichier)
+    return titres
+
+
+def _titres_d_un_yaml(fichier: pathlib.Path) -> set[str]:
+    lignes = fichier.read_text(encoding="utf-8").splitlines()
+    titres: set[str] = set()
     for i, ligne in enumerate(lignes):
         if re.match(r"^      - num: \"\d+\"$", ligne) and i + 1 < len(lignes):
             suivante = lignes[i + 1].strip()
@@ -121,7 +137,7 @@ class TestChaqueLigneADeQuoiEtreMontree(unittest.TestCase):
 class TestLesScriptsSuiventLeParcours(unittest.TestCase):
     def test_chaque_script_porte_le_titre_d_une_seance_du_parcours(self):
         """Un script écrit pour une séance disparue se tournerait pour rien."""
-        titres = titres_du_parcours()
+        titres = titres_du_parcours(PARCOURS_I, PARCOURS_II, VIBECODING_I)
         for cle, _, seance, _ in voix_off.VOIX_OFF:
             with self.subTest(cle):
                 self.assertIn(seance, titres)
@@ -131,11 +147,17 @@ class TestLesScriptsSuiventLeParcours(unittest.TestCase):
         couvertes = {seance for _, _, seance, _ in voix_off.VOIX_OFF}
         self.assertIn("Jalon I : le registre de prompts et le plafond de coût", couvertes)
 
-    def test_les_seances_restantes_du_sous_parcours_sont_toutes_couvertes(self):
-        """La séance 01 a sa vidéo face caméra ; tout le reste passe par la voix off, jalon compris."""
+    def test_les_seances_restantes_de_la_partie_I_sont_toutes_couvertes(self):
+        """La séance 01 a sa vidéo face caméra ; tout le reste passe par la voix off, jalon compris.
+
+        L'égalité ne tient plus depuis que la séance 04 est écrite : elle appartient au
+        sous-parcours suivant, qui n'est pas encore couvert. C'est donc l'inclusion qui est tenue,
+        et le manque est nommé plutôt que compté.
+        """
         couvertes = {seance for _, _, seance, _ in voix_off.VOIX_OFF}
-        attendues = titres_du_parcours() - {"Histoire de l'IA agentique, de 1966 à aujourd'hui"}
-        self.assertEqual(sorted(couvertes), sorted(attendues))
+        attendues = (titres_du_parcours(PARCOURS_I)
+                     - {"Histoire de l'IA agentique, de 1966 à aujourd'hui"})
+        self.assertEqual(sorted(attendues - couvertes), [])
 
     def test_aucune_cle_en_double(self):
         cles = [cle for cle, *_ in voix_off.VOIX_OFF]
