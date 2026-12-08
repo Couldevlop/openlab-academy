@@ -446,7 +446,7 @@ blocs:
               passages utiles coûte moins et répond mieux que coller les trois cents pages.
             figures:
               - nom: source-lost-in-the-middle.png
-                legende: "Exactitude selon la position de l'information dans le contexte, d'après Liu et al., TACL 2024"
+                legende: "Exactitude selon la position de l'information dans le contexte. Lost in the Middle: How Language Models Use Long Contexts, figure 1, Liu et al., CC BY 4.0, https://aclanthology.org/2024.tacl-1.9/"
           - titre: "Ce que coûte vraiment une conversation"
             texte: >-
               Trois chiffres suffisent à chiffrer n'importe quel usage : le prix de mille jetons
@@ -703,7 +703,7 @@ blocs:
               index, et changer de modèle oblige à tout recalculer.
             figures:
               - nom: source-plongements-cbow.png
-                legende: "L'architecture d'entraînement des premiers plongements de mots, d'après Mikolov et al., 2013"
+                legende: "L'architecture d'entraînement des premiers plongements de mots. Word embeddings CBOW, Jeran Renz, CC BY-SA 4.0"
             tableaux:
               - titre: "Deux façons de chercher, et ce que chacune trouve"
                 entetes: ["La méthode", "Ce qu'elle trouve bien", "Ce qu'elle rate"]
@@ -781,7 +781,7 @@ blocs:
               duquel elle répond qu'elle ne sait pas, plutôt que de servir le moins mauvais passage.
             figures:
               - nom: source-index-hnsw.png
-                legende: "Le graphe hiérarchique qui permet de trouver les plus proches voisins sans tout comparer"
+                legende: "Le graphe hiérarchique qui permet de trouver les plus proches voisins sans tout comparer. Hierarchical Navigable Small World (HNSW), Rose electric, CC BY 4.0"
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges, et le premier coûte des journées.
@@ -801,7 +801,7 @@ blocs:
               vérifie en le lisant.
             figures:
               - nom: source-base-vectorielle.png
-                legende: "Ce qu'une base vectorielle range réellement : des vecteurs, leur texte et leurs métadonnées"
+                legende: "Ce qu'une base vectorielle range réellement : des vecteurs, leur texte et leurs métadonnées. Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
           - titre: "Le livrable de la séance"
             texte: >-
               Vous rendez votre recherche sémantique sur vingt phrases, et un court rapport de mesure.
@@ -978,7 +978,7 @@ blocs:
               - nom: temperature-echantillonnage.svg
                 legende: "La température ne corrige rien : elle resserre ou étale le tirage du jeton suivant"
               - nom: source-echantillonnage-mesure.png
-                legende: "Le tirage du jeton suivant, et ce que les réglages y changent"
+                legende: "Le tirage du jeton suivant, et ce que les réglages y changent. Top token probabilities, chain of thought response only, for GPT-OSS (20b), Hjhornbeck, CC BY-SA 4.0"
           - titre: "Trois défauts qu'on confond, et trois corrections différentes"
             texte: >-
               Le mot « hallucination » recouvre trois choses distinctes, et les confondre conduit à
@@ -1256,7 +1256,7 @@ blocs:
               - nom: boucle-agent.svg
                 legende: "Penser, agir, observer, recommencer : la boucle, et les quatre endroits où elle s'arrête"
               - nom: source-boucle-react.png
-                legende: "La forme canonique de la boucle, d'après Yao et al., ReAct, 2022"
+                legende: "La forme canonique de la boucle. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0, https://arxiv.org/abs/2210.03629"
           - titre: "L'outil est d'abord une surface d'attaque"
             texte: >-
               Un outil donné à un agent est une fonction que du texte peut déclencher. Cette phrase

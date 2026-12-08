@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="La frontière du bac à sable">
+<title>La frontière du bac à sable</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="880" height="390" fill="var(--surface)"/>
+<rect x="50" y="100" width="350" height="180" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="225" y="126" text-anchor="middle" font-size="15" font-weight="600" fill="var(--s3)">Dedans</text>
+<text x="225" y="148" text-anchor="middle" font-size="12" fill="var(--encre)">les commandes de terminal</text>
+<text x="225" y="176" text-anchor="middle" font-size="10.5" fill="var(--encre2)">écritures limitées à certains chemins</text>
+<text x="225" y="195" text-anchor="middle" font-size="10.5" fill="var(--encre2)">réseau filtré</text>
+<text x="225" y="214" text-anchor="middle" font-size="10.5" fill="var(--encre2)">approuvées sans demande, puisqu&#x27;elles</text>
+<text x="225" y="233" text-anchor="middle" font-size="10.5" fill="var(--encre2)">ne peuvent pas sortir du périmètre</text>
+<rect x="480" y="100" width="350" height="180" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="655" y="126" text-anchor="middle" font-size="15" font-weight="600" fill="var(--critique)">Dehors, avec votre accès</text>
+<text x="655" y="152" text-anchor="middle" font-size="10.5" fill="var(--encre2)">les outils de fichiers de l&#x27;agent</text>
+<text x="655" y="174" text-anchor="middle" font-size="10.5" fill="var(--encre2)">la récupération de pages web</text>
+<text x="655" y="196" text-anchor="middle" font-size="10.5" fill="var(--encre2)">les serveurs d&#x27;outils externes</text>
+<text x="655" y="218" text-anchor="middle" font-size="10.5" fill="var(--encre2)">les hooks et la ligne d&#x27;état</text>
+<text x="655" y="240" text-anchor="middle" font-size="10.5" fill="var(--encre2)">une commande reprise hors périmètre</text>
+<line x1="440" y1="92" x2="440" y2="292" stroke="var(--trait)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="440" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Le bac à sable couvre le terminal, pas l&#x27;agent.</text>
+<text x="440" y="64" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un refus de lecture posé ici n&#x27;empêche pas l&#x27;outil de lecture de lire, et une liste de domaines ne limite pas la récupération de pages.</text>
+<rect x="60" y="304" width="760" height="54" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="440" y="326" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre)">Quand la plateforme ne le supporte pas, le comportement par défaut</text>
+<text x="440" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="var(--encre)">est d&#x27;exécuter sans bac à sable : un réglage existe pour refuser de démarrer.</text>
+<text x="440" y="378" text-anchor="middle" font-size="11.5" fill="var(--attenue)">Le test ne vaut que si l&#x27;agent exécute la commande : ce que vous tapez vous-même tourne généralement dehors.</text>
+</svg>

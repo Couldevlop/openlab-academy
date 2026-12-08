@@ -11,7 +11,7 @@ short_introduction: >-
   l'enfermer dans un périmètre que l'on a choisi.
 description: >-
   <p><b>Pourquoi ce parcours.</b> Un prompt vague produit du code vague, et une session qui dérive produit des contradictions. Cette partie installe la séquence qui tient : cadrer, planifier, faire valider le plan, implémenter, relire. Elle configure ensuite l'agent pour qu'il agisse dans un périmètre écrit et revu.</p>
-  <p><b>Prérequis :</b> la première partie, ou son équivalent : savoir ce qu'est un jeton, une fenêtre de contexte et un agent. Un poste avec Node.js, Git et un accès à Claude Code.</p>
+  <p><b>Prérequis :</b> la première partie, ou son équivalent : savoir ce qu'est un jeton, une fenêtre de contexte et un agent. Un terminal et un accès à Claude Code ; Git devient indispensable à la séance 06. L'installation recommandée ne demande pas Node.js.</p>
   <p><b>Format :</b> six séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
   <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 2 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
   <p><b>Ce que ce parcours n'est pas :</b> un catalogue de formules magiques. Les prompts qui tiennent sont ceux qui disent le résultat attendu et ses critères, pas ceux qui dictent une solution.</p>
@@ -171,7 +171,9 @@ blocs:
               La seconde : pour toute tâche qui touche plusieurs fichiers, demandez un plan et
               faites-le valider avant l'implémentation. Un plan faux se corrige en une phrase ; une
               implémentation fausse se corrige en relisant trois fichiers. Claude Code porte un mode
-              dédié à cela, qui analyse et planifie sans rien modifier, et la séance 04 le met en main.
+              dédié à cela, le mode plan, qui lit, explore et rédige un plan sans modifier vos sources,
+              les modifications restant bloquées jusqu'à ce que vous approuviez le plan. La séance 05
+              le met en main.
 
               Wei et ses coauteurs, en 2022, ont mesuré qu'inviter un modèle à dérouler les étapes
               améliore ses résultats sur les tâches de raisonnement ; Kojima et ses coauteurs, la même
@@ -180,7 +182,7 @@ blocs:
               part d'un fait inventé reste faux de bout en bout.
             figures:
               - nom: source-chaine-de-pensee.png
-                legende: "L'effet du déroulé des étapes sur une tâche de raisonnement, d'après Wei et al., 2022"
+                legende: "L'effet du déroulé des étapes sur une tâche de raisonnement. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1, Wei et al., CC BY 4.0, https://arxiv.org/abs/2201.11903"
           - titre: "À la main : réécrire dix demandes"
             texte: >-
               Voici dix demandes telles qu'on les écrit vraiment. Réécrivez-les, chacune avec ses six
@@ -241,14 +243,17 @@ blocs:
               l'accompagner d'une explication orale, il n'est pas fini.
           - titre: "Sources de la séance"
             texte: >-
-              Les quatre articles portent sur le raisonnement, pas sur l'ingénierie des prompts : c'est
-              volontaire. La littérature sur les formules de prompting vieillit en quelques mois, tandis
-              que ces quatre-là expliquent un mécanisme qui, lui, tient.
+              Trois des quatre articles portent sur le raisonnement, et le quatrième, celui de Brown, sur
+              l'apprentissage à partir de quelques exemples donnés dans la requête. Aucun ne porte sur
+              l'ingénierie des prompts, et c'est volontaire : la littérature des formules vieillit en
+              quelques mois, tandis que ces quatre-là expliquent des mécanismes qui, eux, tiennent.
 
               Lisez l'article de Wei pour le mécanisme, celui de Kojima pour mesurer à quel point il
-              tient à peu de chose, et celui de Wang et ses coauteurs pour la nuance qui compte : ce qui
-              fait l'effet n'est pas la justesse des étapes montrées, mais leur structure. Cela se
-              retourne contre vous dès que vous lisez un raisonnement déroulé comme une preuve.
+              tient à peu de chose, et celui de Wang et ses coauteurs pour la nuance qui compte : avec
+              des étapes de raisonnement fausses dans les exemples, on conserve de 80 à 90 % du gain,
+              tandis que la pertinence des étapes par rapport à la question et leur bon ordre comptent
+              beaucoup plus. Autrement dit, l'effet tient plus à la structure qu'à la justesse, et cela
+              se retourne contre vous dès que vous lisez un raisonnement déroulé comme une preuve.
 
               Les notes d'ingénierie d'Anthropic sur Claude Code sont la lecture pratique à faire avant
               la séance 04.
@@ -335,7 +340,7 @@ blocs:
           - question: "Que montre l'article de Wang et ses coauteurs sur le déroulé des étapes ?"
             options: ["Que le déroulé garantit une réponse juste", "Que le déroulé remplace la vérification des faits", "Que le déroulé n'a aucun effet mesurable", "Que l'effet tient à la structure des étapes montrées, pas à leur justesse"]
             bonnes: [4]
-            explication: "La conséquence est directe : un raisonnement déroulé n'est pas une preuve. Un plan détaillé qui part d'un fait inventé reste faux de bout en bout."
+            explication: "Des exemples aux étapes fausses conservent de 80 à 90 % du gain ; la pertinence et l'ordre comptent beaucoup plus. Un raisonnement déroulé n'est donc pas une preuve, et un plan détaillé parti d'un fait inventé reste faux de bout en bout."
       - num: "02"
         title: "Séparer les phases : exploration, clarification, plan, implémentation, revue"
         contenu: >-
@@ -357,7 +362,7 @@ blocs:
               main, parce qu'on ne sait pas automatiser ce qu'on n'a pas conduit.
             figures:
               - nom: chaine-de-prompts.svg
-                legende: "Cinq phases, cinq prompts, cinq critères de sortie : la séquence qui tient"
+                legende: "Découper une tâche en appels séparés, chacun validé avant que le suivant ne parte"
           - titre: "Le problème d'abord : tout demander dans le même message"
             texte: >-
               « Regarde le projet, trouve pourquoi l'export est lent, corrige-le et ajoute un test. »
@@ -394,8 +399,8 @@ blocs:
               qui a été vérifié, et ce qui reste risqué. Critère de sortie : vous savez répondre à
               « qu'est-ce qui pourrait casser que personne n'a regardé ».
             figures:
-              - nom: cinq-strategies-raisonnement.svg
-                legende: "Cinq façons de conduire une tâche, et le moment où chacune convient"
+              - nom: vc-cinq-phases.svg
+                legende: "Les cinq phases, et le critère de sortie qui autorise à passer à la suivante"
             tableaux:
               - titre: "Les cinq phases, et ce qui doit être vrai pour passer à la suivante"
                 entetes: ["Phase", "Ce qu'on demande", "Le critère de sortie"]
@@ -442,7 +447,7 @@ blocs:
               seul contexte. C'est le sujet de la séance 03, et c'est le geste qui sépare une session de
               trois heures qui aboutit d'une session de trois heures qui s'enlise.
             figures:
-              - nom: bascule-et-retour-arriere.svg
+              - nom: vc-insister-ou-repartir.svg
                 legende: "Quand insister, quand repartir : les signes qui séparent la convergence de la dérive"
           - titre: "Faire relire par qui n'a pas écrit"
             texte: >-
@@ -462,9 +467,9 @@ blocs:
               sans risque : c'est exactement là que se logent les deux lignes que personne n'a regardées.
             figures:
               - nom: source-reflexion-reprise.png
-                legende: "Une relecture critique de sa propre sortie, et ce qu'elle rattrape, d'après Shinn et al., 2023"
+                legende: "Une relecture critique de sa propre sortie, et ce qu'elle rattrape. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0, https://arxiv.org/abs/2303.11366"
               - nom: source-arbre-de-pensees.png
-                legende: "Explorer plusieurs pistes avant d'en retenir une, d'après Yao et al., 2023"
+                legende: "Explorer plusieurs pistes avant d'en retenir une. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0, https://arxiv.org/abs/2305.10601"
           - titre: "À la main : conduire une tâche en cinq passages"
             texte: >-
               Prenez une tâche réelle de votre projet, modeste et vraie : ajouter un champ à un
@@ -483,8 +488,8 @@ blocs:
               les deux factures de jetons. L'écart vous servira d'argument le jour où quelqu'un vous
               dira que cette séquence est une perte de temps.
             figures:
-              - nom: methode-de-choix.svg
-                legende: "Décider avant d'exécuter : les questions qui ferment une décision"
+              - nom: vc-relire-sans-avoir-ecrit.svg
+                legende: "Pourquoi la revue demande un regard qui n'a pas produit le code"
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -636,8 +641,8 @@ blocs:
               documentaire. Ce sont des sujets des parties ultérieures. Ici on gère un budget, et on
               apprend à le dépenser.
             figures:
-              - nom: trois-memoires.svg
-                legende: "Trois natures d'information, trois durées de vie, trois endroits où les ranger"
+              - nom: vc-trois-natures-information.svg
+                legende: "Trois natures d'information, trois endroits où les ranger, trois durées de vie"
           - titre: "Le problème d'abord : la session qui ne sait plus"
             texte: >-
               Deux heures de travail. L'agent a lu douze fichiers, proposé trois approches, été corrigé
@@ -657,7 +662,7 @@ blocs:
               ce qu'il voit, y compris de ce que vous aviez écarté.
             figures:
               - nom: source-lost-in-the-middle.png
-                legende: "Exactitude selon la position de l'information dans le contexte, d'après Liu et al., TACL 2024"
+                legende: "Exactitude selon la position de l'information dans le contexte. Lost in the Middle: How Language Models Use Long Contexts, figure 1, Liu et al., CC BY 4.0, https://aclanthology.org/2024.tacl-1.9/"
           - titre: "La notion : trois natures d'information"
             texte: >-
               Tout ce que vous donnez à un agent appartient à l'une de trois familles, et les confondre
@@ -704,11 +709,14 @@ blocs:
               qui dérive porte la dérive. Trois : ouvrez une session neuve avec ce résumé pour seul
               contexte.
 
-              Claude Code porte les commandes qui servent ce geste : de quoi vider la fenêtre, de quoi
-              la condenser, et de quoi voir ce qui l'occupe. La séance 04 les met en main ; ce qui compte
-              ici est de savoir quand s'en servir, car aucune commande ne décide à votre place.
+              Claude Code porte les commandes qui servent ce geste, et voici leur nom au 8 décembre
+              2026 : `/clear` vide la fenêtre, `/compact` la condense en un résumé, `/context` montre ce
+              qui l'occupe, et `/rewind` revient à un point antérieur de la session. La séance 04 les met
+              en main. Ce qui compte ici est de savoir quand s'en servir, car aucune commande ne décide à
+              votre place, et `/compact` produit précisément le résumé qu'il faut relire avant de s'y
+              fier.
             figures:
-              - nom: etat-reprise.svg
+              - nom: vc-resume-de-reprise.svg
                 legende: "Ce qu'un résumé de reprise doit porter pour qu'une session neuve ne reparte pas de zéro"
           - titre: "Ce qu'on donne : l'extrait plutôt que le fichier"
             texte: >-
@@ -772,8 +780,8 @@ blocs:
               dépend de ce qui vient d'être établi coûte une reconstruction complète. On nettoie entre
               deux tâches, jamais au milieu d'une.
             figures:
-              - nom: graphe-recouvrement.svg
-                legende: "Ce qui se recouvre entre deux tâches, et ce qui peut être jeté sans rien perdre"
+              - nom: vc-trois-signes-de-derive.svg
+                legende: "Trois signes de dérive, et le geste en trois temps qui coupe"
           - titre: "Le livrable de la séance"
             texte: >-
               Vous rendez un inventaire de session, un modèle de résumé de reprise, et la mesure qui va
@@ -798,8 +806,9 @@ blocs:
 
               Les trois autres sources sont des références de fournisseur, qui changent. Ce qui compte
               dans la documentation sur la mémoire n'est pas la liste des commandes mais la hiérarchie
-              des fichiers, qui, elle, se retrouve de version en version. Vérifiez les noms de commande
-              le jour où vous vous en servez, pas le jour où vous lisez ceci.
+              des fichiers, qui, elle, se retrouve de version en version. Les noms cités ici ont été
+              relevés le 8 décembre 2026 : vérifiez-les le jour où vous vous en servez, pas le jour où
+              vous lisez ceci.
             tableaux:
               - titre: "Les sources de cette séance"
                 entetes: [Source, Date, Adresse]
@@ -807,7 +816,7 @@ blocs:
                   - ["Liu et al., Lost in the Middle, TACL", 2024, "https://aclanthology.org/2024.tacl-1.9/"]
                   - ["Documentation Claude Code, la mémoire de projet", "consultée en 2026", "https://code.claude.com/docs/en/memory"]
                   - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
-                  - ["Anthropic, documentation de la mise en cache de prompts", "consultée en 2026", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]
+                  - ["Documentation Claude Code, les points de reprise et la commande /rewind", "8 décembre 2026", "https://code.claude.com/docs/en/checkpointing"]
           - titre: "Résumé de la séance"
             texte: >-
               Un : toute information destinée à un agent est une règle durable, un contexte de tâche ou
@@ -909,7 +918,7 @@ blocs:
               d'instructions, parce que c'est lui qu'on écrit mal pendant des mois.
             figures:
               - nom: source-harnais-agent.png
-                legende: "Ce qui entoure un modèle pour en faire un agent utilisable au quotidien"
+                legende: "Ce qui entoure un modèle pour en faire un agent utilisable au quotidien. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1, Roitman, CC BY-SA 4.0"
           - titre: "Le problème d'abord : tout redire chaque matin"
             texte: >-
               Vous ouvrez une session. Vous expliquez que le projet est en Python, que les tests se
@@ -940,22 +949,66 @@ blocs:
               projet, sans autoriser le moindre changement. C'est la phase d'exploration de la séance
               02, et elle sert aussi à voir comment l'outil se comporte avant de lui laisser la main.
 
-              La commande d'initialisation produit un premier fichier d'instructions de projet :
-              l'agent lit votre dépôt et écrit ce qu'il y a trouvé, commandes de construction, façon de
-              lancer les tests, conventions repérées. C'est un point de départ, et il faut le relire
-              ligne à ligne, parce qu'il décrit ce que l'agent a cru comprendre. Si un fichier
-              d'instructions existe déjà, l'initialisation propose des améliorations plutôt que de
-              l'écraser.
+              La commande `/init`, à lancer dans la session, produit un premier `CLAUDE.md` : l'agent lit
+              votre dépôt et écrit ce qu'il y a trouvé, commandes de construction, façon de lancer les
+              tests, conventions repérées. C'est un point de départ, et il faut le relire ligne à ligne,
+              parce qu'il décrit ce que l'agent a cru comprendre. Si un `CLAUDE.md` existe déjà, `/init`
+              propose des améliorations plutôt que de l'écraser.
+            code:
+              - titre: "Installer, puis vérifier (commandes relevées le 8 décembre 2026)"
+                langage: bash
+                source: |
+                  # macOS, Linux, WSL
+                  curl -fsSL https://claude.ai/install.sh | bash
+
+                  # Windows, dans PowerShell
+                  # irm https://claude.ai/install.ps1 | iex
+
+                  claude --version        # l'installation recommandée ne demande pas Node.js
+                  cd mon-depot && claude  # ouvrir la session dans un dépôt dont le travail est validé
+              - titre: "Un CLAUDE.md qui tient en douze lignes"
+                langage: text
+                source: |
+                  # Mon projet
+
+                  ## Commandes
+                  - Tests : `make test` (et non pytest directement : une variable d'environnement manque)
+                  - Démarrer en local : `make dev`
+
+                  ## Conventions
+                  - Messages de validation en français, sujet à l'impératif, sans point final.
+                  - Toute fonction publique porte une annotation de type.
+
+                  ## Interdits
+                  - Ne pas modifier les fichiers de `migrations/` : ils sont rejoués en recette.
+                  - Ne pas ajouter de dépendance sans l'avoir proposée dans le plan.
+
+                  <!-- Cette note est retirée avant l'envoi au modèle : elle ne coûte aucun jeton. -->
+              - titre: ".claude/rules/migrations.md, une règle qui ne se charge que lorsqu'elle sert"
+                langage: text
+                source: |
+                  ---
+                  paths:
+                    - "migrations/**"
+                  ---
+
+                  # Migrations
+
+                  Une migration livrée ne se modifie jamais : on en écrit une nouvelle.
+                  Toute migration qui supprime une colonne se fait en deux livraisons.
           - titre: "La notion : où vivent les instructions, et dans quel ordre elles se chargent"
             texte: >-
               Les instructions ne tiennent pas dans un seul fichier, et l'ordre de chargement n'est pas
-              un détail d'implémentation : il décide laquelle gagne quand deux se contredisent.
+              un détail d'implémentation : il décide de ce que l'agent lit en dernier, ce qui n'est pas
+              la même chose que décider qui gagne.
 
-              Quatre portées, de la plus large à la plus étroite. La politique gérée par
-              l'organisation, posée par l'informatique de l'entreprise. Vos préférences personnelles,
-              qui valent sur tous vos projets. Les instructions de projet, versionnées et partagées par
-              l'équipe. Et un fichier local, non versionné, pour ce qui n'appartient qu'à vous sur ce
-              projet-là.
+              Quatre portées, de la plus large à la plus étroite, avec les chemins relevés le 8 décembre
+              2026. La politique gérée par l'organisation, posée par l'informatique de l'entreprise. Vos
+              préférences personnelles, dans `~/.claude/CLAUDE.md`, qui valent sur tous vos projets. Les
+              instructions de projet, dans `./CLAUDE.md` ou `./.claude/CLAUDE.md`, versionnées et
+              partagées par l'équipe. Et `CLAUDE.local.md`, non versionné, pour ce qui n'appartient qu'à
+              vous sur ce projet-là. Un dépôt qui porte un `AGENTS.md` peut être lu par lui à la place du
+              troisième, ou à côté : la documentation dit lequel des deux cas s'applique.
 
               Le point qui surprend tout le monde : ces fichiers ne s'écrasent pas, ils s'additionnent.
               Tout est concaténé dans le contexte, des répertoires parents vers le répertoire de
@@ -970,8 +1023,8 @@ blocs:
               consignes. Les importations aident à organiser mais ne réduisent pas le coût : le fichier
               importé se charge avec celui qui l'importe.
             figures:
-              - nom: linux-arborescence.svg
-                legende: "Une arborescence et ses niveaux : où se posent les fichiers d'instructions"
+              - nom: vc-portees-des-instructions.svg
+                legende: "Quatre portées qui s'additionnent, et le plus proche qui parle en dernier"
             tableaux:
               - titre: "Les portées des instructions, de la plus large à la plus étroite"
                 entetes: ["Portée", "Ce qu'on y met", "Qui la voit"]
@@ -986,22 +1039,24 @@ blocs:
               code. Les écrire toutes dans un seul fichier revient à payer les dix à chaque session, et
               à noyer celle qui comptait.
 
-              Le remède est un dossier de règles, un fichier par sujet, avec un nom qui dit le sujet.
-              Les règles peuvent être attachées à des chemins : elles ne se chargent alors que quand
-              l'agent travaille sur un fichier correspondant. Une règle sur les migrations ne pèse rien
-              tant que personne ne touche aux migrations.
+              Le remède est le dossier `.claude/rules/`, un fichier par sujet, avec un nom qui dit le
+              sujet, comme `tests.md` ou `migrations.md`. Les règles peuvent être attachées à des chemins
+              par un champ `paths` en tête de fichier : elles ne se chargent alors que quand l'agent
+              travaille sur un fichier correspondant. Une règle sur les migrations ne pèse rien tant que
+              personne ne touche aux migrations. Les règles sans `paths` se chargent au lancement, avec
+              la même priorité que `.claude/CLAUDE.md`.
 
               Vous reconnaissez les trois natures de la séance 03, appliquées aux règles durables
               elles-mêmes : toutes ne vivent pas au même endroit, et une règle attachée à un chemin est
               une règle dont on a reconnu la portée réelle.
 
-              Un dépôt qui porte déjà un fichier d'instructions pour agents sous un autre nom est
-              lisible tel quel : la documentation décrit comment ce fichier est pris en compte à la
-              place du fichier d'instructions habituel, ou à côté de lui. Vérifiez lequel de ces deux
-              cas s'applique chez vous avant d'en écrire un second qui dirait le contraire.
+              Deux commandes servent cette hygiène, et leurs noms datent du 8 décembre 2026 : `/memory`
+              ouvre les fichiers de mémoire pour les éditer, et `/doctor prompt-audit` va chercher les
+              instructions périmées ou contradictoires dans vos fichiers de règles. La seconde est celle
+              qu'on oublie, et c'est elle qui trouve la phrase écrite il y a six mois.
             figures:
-              - nom: python-modules-arborescence.svg
-                legende: "Un sujet par fichier : des règles rangées comme des modules"
+              - nom: vc-regles-par-chemin.svg
+                legende: "Un sujet par fichier, et des règles attachées à des chemins : ce qui ne se charge que lorsqu'il sert"
           - titre: "Le fait qui change tout : du contexte, pas une barrière"
             texte: >-
               La documentation le dit en une phrase, et c'est la phrase la plus importante de la
@@ -1021,7 +1076,7 @@ blocs:
               avant qu'il ne parte, et c'est la partie V. Confondre les trois est la faute qui coûte le
               plus cher, parce qu'elle donne le sentiment d'être protégé.
             figures:
-              - nom: comparaison-honnete.svg
+              - nom: vc-orienter-interdire-garantir.svg
                 legende: "Orienter, interdire, garantir : trois niveaux qu'on confond, et ce que chacun tient"
           - titre: "Ce qu'on écrit, et ce qui n'a rien à faire là"
             texte: >-
@@ -1067,13 +1122,19 @@ blocs:
               L'écart avant et après est le seul résultat qui compte, et il vaut tous les conseils de
               rédaction : vous verrez vous-même quelles formulations tiennent.
 
+              Mettez enfin en main les quatre commandes de fenêtre promises en séance 03, dans cet
+              ordre et sur une session réelle : `/context` pour voir ce qui occupe la fenêtre, `/compact`
+              pour la condenser, `/clear` pour la vider, `/rewind` pour revenir en arrière. Relevez ce
+              que `/context` affiche avant et après `/compact` : c'est la seule façon de savoir ce que la
+              condensation a jeté.
+
               Un dernier geste, pour le long terme. Relisez vos fichiers d'instructions à intervalle
               régulier : la documentation signale que deux instructions contradictoires font choisir
-              arbitrairement, et propose un audit qui va les chercher pour vous. Un fichier
+              arbitrairement, et `/doctor prompt-audit` va les chercher pour vous. Un fichier
               d'instructions se relit comme du code, parce que c'en est.
             figures:
-              - nom: gouvernance-des-agents.svg
-                legende: "Relire ce qu'on a écrit pour l'agent : par qui, à quel rythme, selon quoi"
+              - nom: vc-ecrire-ses-instructions.svg
+                legende: "Ce qui mérite d'être écrit pour l'agent, et ce qui n'a rien à y faire"
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -1258,25 +1319,33 @@ blocs:
               Trois réponses possibles. Autoriser, c'est-à-dire laisser passer sans demander. Demander,
               c'est-à-dire s'arrêter et attendre. Refuser, c'est-à-dire ne pas lancer.
 
-              Ces décisions se posent dans des fichiers de réglages, et ces fichiers ont une
-              précédence. La documentation la donne, du plus fort au plus faible : les réglages gérés
-              par l'organisation, la ligne de commande, les réglages locaux du projet, les réglages
-              partagés du projet, puis les vôtres. Une clé posée plus haut l'emporte sur la même clé
-              posée plus bas.
+              Ces décisions s'écrivent dans des fichiers de réglages, `.claude/settings.json` pour
+              l'équipe et `.claude/settings.local.json` pour vous, sous les clés `permissions.deny`,
+              `permissions.ask` et `permissions.allow`. La commande `/permissions` les montre dans la
+              session. Ces noms ont été relevés le 8 décembre 2026.
 
-              Deux détails, dans cette précédence, sauvent des heures de perplexité. Les listes
-              fusionnent au lieu de s'écraser : votre liste d'autorisations s'ajoute à celle du projet.
-              Et une autorisation posée dans votre fichier local ne l'emporte pas sur une demande posée
-              par le projet ou par l'organisation. C'est exactement le cas qui fait dire « j'ai pourtant
-              cliqué sur ne plus demander », et la réponse est là.
+              Vient ensuite la règle que presque tout le monde se représente de travers, et qui est le
+              cœur de cette séance. Les règles de tous les niveaux de réglages sont d'abord réunies, puis
+              évaluées dans un ordre fixe : refus, puis demandes, puis autorisations. La première règle
+              qui correspond à l'appel décide, et la précision d'une règle ne change pas cet ordre.
 
-              Troisième détail, du même ordre : les refus et les demandes s'appliquent immédiatement,
-              tandis que les autorisations et l'ouverture de répertoires supplémentaires attendent que
-              le dossier soit déclaré de confiance. Le sens de cette asymétrie est clair : ce qui
-              restreint s'applique tout de suite, ce qui ouvre attend votre accord.
+              Deux conséquences, et ce sont elles qu'on découvre en se cognant dedans. Une autorisation
+              ne découpe pas d'exception dans un refus : un refus large bloque tous les appels qu'il
+              couvre, même ceux qu'une autorisation plus étroite nomme. Et une demande l'emporte sur une
+              autorisation plus précise : c'est exactement le cas qui fait dire « j'ai pourtant cliqué
+              sur ne plus demander », quand une demande posée par le projet rencontre une autorisation
+              posée par vous.
+
+              Les fichiers ont bien une précédence, du plus fort au plus faible, réglages gérés, ligne de
+              commande, réglages locaux du projet, réglages partagés du projet, puis les vôtres ; mais
+              elle tranche une clé contre la même clé, pas une règle contre une autre. Et les listes
+              fusionnent au lieu de s'écraser. Dernier détail du même ordre : les refus et les demandes
+              s'appliquent immédiatement, tandis que les autorisations et l'ouverture de répertoires
+              supplémentaires attendent que le dossier soit déclaré de confiance. Ce qui restreint
+              s'applique tout de suite, ce qui ouvre attend votre accord.
             figures:
-              - nom: linux-anatomie-des-droits.svg
-                legende: "Anatomie d'un droit : sur quoi il porte, et qui peut le poser"
+              - nom: vc-ordre-des-regles.svg
+                legende: "Refus, puis demande, puis autorisation : la première règle qui correspond décide"
             tableaux:
               - titre: "Les trois décisions, et ce qu'elles coûtent"
                 entetes: ["Décision", "Ce qui se passe", "Ce qu'elle coûte"]
@@ -1307,8 +1376,41 @@ blocs:
               permissions comme aux exclusions : un motif qui couvre un interpréteur, un script de
               votre dossier de travail, ou un outil qui agit sur un fichier de ce dossier, laisse
               l'agent écrire ce fichier puis le faire exécuter. Un motif étroit laisse moins de place.
+            code:
+              - titre: ".claude/settings.json, écrit dans l'ordre de la séance"
+                langage: json
+                source: |
+                  {
+                    "permissions": {
+                      "deny": [
+                        "Read(./.env)",
+                        "Read(./secrets/**)",
+                        "Bash(rm -rf *)",
+                        "Bash(git push --force*)"
+                      ],
+                      "ask": [
+                        "Bash(docker *)"
+                      ],
+                      "allow": [
+                        "Bash(make test)",
+                        "Bash(git status)",
+                        "Bash(git diff *)"
+                      ]
+                    }
+                  }
+              - titre: "Lire la configuration comme l'outil la lit"
+                langage: text
+                source: |
+                  Les règles des quatre niveaux sont d'abord réunies, puis évaluées dans cet ordre :
+
+                    1. deny    le premier refus qui correspond arrête l'appel
+                    2. ask     une demande l'emporte sur une autorisation, même plus précise
+                    3. allow   l'appel part sans demander
+
+                  Donc « Bash(docker compose up) » placé dans allow ne passe pas : la demande
+                  « Bash(docker *) » correspond aussi, et elle est évaluée avant.
             figures:
-              - nom: python-roles-permissions.svg
+              - nom: vc-ecrire-les-permissions.svg
                 legende: "Du gros grain vers le fin : ce qu'on refuse, ce qu'on autorise, ce qu'on laisse en demande"
           - titre: "Le bac à sable, et où il s'arrête"
             texte: >-
@@ -1336,7 +1438,7 @@ blocs:
               commande couvre aussi sa reprise en dehors du bac à sable. L'autorisation large que vous
               avez posée pour gagner du temps vaut donc aussi hors périmètre.
             figures:
-              - nom: conteneur-quatre-points.svg
+              - nom: vc-frontiere-du-bac-a-sable.svg
                 legende: "Ce qui tourne dans le périmètre, et ce qui en sort : la frontière du bac à sable"
           - titre: "Les points de reprise, et ce qu'ils ne reprennent pas"
             texte: >-
@@ -1362,7 +1464,7 @@ blocs:
               précisément l'habitude que la séance suivante installe.
             figures:
               - nom: source-pause-validation-humaine.png
-                legende: "Une pause qui demande l'avis d'un humain : le point où la boucle s'arrête"
+                legende: "Une pause qui demande l'avis d'un humain : le point où la boucle s'arrête. Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2, Pearson et al., CC BY 4.0"
           - titre: "À la main : chercher le trou de chaque couche"
             texte: >-
               Trois épreuves, une par mécanisme. Elles prennent une heure et demie et elles valent tout
@@ -1380,9 +1482,15 @@ blocs:
 
               Pour les points de reprise : faites modifier un fichier par l'agent avec ses outils de
               fichiers, puis faites modifier un autre fichier par une commande de terminal uniquement.
-              Reprenez. Comparez ce qui est revenu et ce qui est resté. Écrivez le résultat dans votre
-              fiche : c'est la ligne dont vous vous souviendrez le jour où vous compterez sur la
-              reprise.
+              Ouvrez `/rewind` et restaurez. Comparez ce qui est revenu et ce qui est resté. Écrivez le
+              résultat dans votre fiche : c'est la ligne dont vous vous souviendrez le jour où vous
+              compterez sur la reprise.
+
+              Une quatrième épreuve, courte, ferme la séance et tient la promesse de la séance 01 :
+              passez la session en mode plan, demandez une modification qui touche trois fichiers, et
+              constatez que rien n'est écrit tant que vous n'avez pas approuvé le plan. Puis relisez le
+              plan pour de vrai. Le mode plan ne protège de rien si vous répondez oui sans l'ouvrir : il
+              déplace seulement le moment où l'erreur devient coûteuse.
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -1418,10 +1526,14 @@ blocs:
               moins un trou que vous avez vu de vos yeux et non lu dans une documentation.
           - titre: "Sources de la séance"
             texte: >-
-              Les trois pages de documentation sont les sources de la séance, et chacune porte une des
-              trois couches. Elles changent, et c'est pourquoi la séance s'organise autour des épreuves
-              plutôt qu'autour des noms de clés : une épreuve reste valable quand un nom de réglage
-              change.
+              Les pages de documentation sont les sources de la séance, et chacune porte une des
+              couches. Elles changent, et c'est pourquoi la séance s'organise autour des épreuves plutôt
+              qu'autour des noms de clés : une épreuve reste valable quand un nom de réglage change. Les
+              noms cités dans la séance ont été relevés le 8 décembre 2026.
+
+              La page sur les permissions est celle qui porte la règle centrale, l'ordre refus, demandes,
+              autorisations, et la première correspondance qui décide. C'est aussi celle qu'on ne lit
+              jamais, parce qu'on croit la deviner.
 
               La page sur le bac à sable est la plus importante des trois, pour une raison précise :
               c'est la seule qui énumère explicitement ce qui tourne en dehors du périmètre. La page
@@ -1431,7 +1543,9 @@ blocs:
               - titre: "Les sources de cette séance"
                 entetes: [Source, Date, Adresse]
                 lignes:
-                  - ["Documentation Claude Code, fichiers de réglages et précédence", "consultée en 2026", "https://code.claude.com/docs/en/settings"]
+                  - ["Documentation Claude Code, les permissions et l'ordre d'évaluation des règles", "8 décembre 2026", "https://code.claude.com/docs/en/permissions"]
+                  - ["Documentation Claude Code, les modes de permission et le mode plan", "8 décembre 2026", "https://code.claude.com/docs/en/permission-modes"]
+                  - ["Documentation Claude Code, fichiers de réglages et précédence", "8 décembre 2026", "https://code.claude.com/docs/en/settings"]
                   - ["Documentation Claude Code, le bac à sable des commandes", "consultée en 2026", "https://code.claude.com/docs/en/sandboxing"]
                   - ["Documentation Claude Code, les points de reprise", "consultée en 2026", "https://code.claude.com/docs/en/checkpointing"]
                   - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
@@ -1503,7 +1617,7 @@ blocs:
           - question: "Une autorisation posée dans votre fichier local l'emporte-t-elle sur une demande posée par le projet ?"
             options: ["Oui, le local est plus proche", "Non : elle ne l'emporte pas", "Oui, sauf pour les commandes de terminal", "Cela dépend de l'ordre d'écriture dans le fichier"]
             bonnes: [2]
-            explication: "C'est le cas qui fait dire « j'ai pourtant cliqué sur ne plus demander ». La précédence place les réglages du projet au-dessus des vôtres pour ce point."
+            explication: "Les règles de tous les niveaux sont réunies puis évaluées dans l'ordre refus, demandes, autorisations, et la première qui correspond décide. Une demande l'emporte donc sur une autorisation, même plus précise, quel que soit le fichier qui la porte."
           - question: "Qu'est-ce qu'un point de reprise ne restaure pas ?"
             options: ["Les fichiers que l'agent a édités avec ses outils de fichiers", "La conversation de la session", "Un fichier modifié par les seules commandes de terminal", "Les fichiers du répertoire de travail"]
             bonnes: [3]
@@ -1554,7 +1668,10 @@ blocs:
               jetant trois.
 
               C'est la taille du lot, et c'est la même leçon que partout ailleurs : un gros lot ne rend
-              pas le travail plus rapide, il rend l'erreur plus chère.
+              pas le travail plus rapide, il rend l'erreur plus chère. Forsgren, Humble et Kim, dans
+              Accelerate en 2018, mesurent sur des milliers d'équipes que les plus performantes intègrent
+              par petits lots et se remettent plus vite d'une erreur, et que ces deux faits vont
+              ensemble. Ce que leur enquête dit d'une équipe vaut ici pour une session.
             figures:
               - nom: devops-taille-du-lot.svg
                 legende: "La taille du lot et le coût de l'erreur : pourquoi les petits pas gagnent"
@@ -1571,20 +1688,24 @@ blocs:
               Le contrôle de version, lui, agit sur l'état du dépôt. Il ne lui importe pas de savoir
               quel mécanisme a modifié un fichier, ni si la session est encore ouverte, ni si le chemin
               est un lien. Il compare deux états, et il sait revenir à l'un d'eux. C'est exactement la
-              propriété qui manque aux trois autres, et c'est pourquoi la documentation elle-même
-              renvoie au contrôle de version pour chacune de leurs limites.
+              propriété qui manque aux trois autres, et la page de documentation sur les points de
+              reprise le dit elle-même : ce mécanisme n'est pas un remplacement du contrôle de version,
+              et pour un fichier qu'il ne suit pas, elle renvoie à Git.
 
               Une conséquence de méthode : les trois couches ne se remplacent pas, elles s'empilent.
               Les permissions réduisent ce qui arrive, le bac à sable réduit la portée de ce qui
               arrive, la reprise rattrape vite ce qui est arrivé dans la session, et le contrôle de
               version rattrape le reste. Une couche qu'on supprime parce qu'une autre existe est une
               couche dont on vient de reporter le travail sur la plus lente.
+            figures:
+              - nom: vc-limites-des-quatre-filets.svg
+                legende: "Quatre filets, et ce que chacun laisse passer"
           - titre: "Les trois habitudes, et pourquoi la troisième est la plus dure"
             texte: >-
-              Une branche par tâche. Pas par journée, pas par sujet : par tâche, c'est-à-dire par chose
-              que vous pourriez décider de jeter en bloc. Le nom de la branche dit la tâche, et c'est
-              déjà une clarification au sens de la séance 02 : une tâche qu'on ne sait pas nommer n'est
-              pas prête.
+              Une branche par tâche, ouverte par `git switch -c` avant la première demande. Pas par
+              journée, pas par sujet : par tâche, c'est-à-dire par chose que vous pourriez décider de
+              jeter en bloc. Le nom de la branche dit la tâche, et c'est déjà une clarification au sens
+              de la séance 02 : une tâche qu'on ne sait pas nommer n'est pas prête.
 
               Un point de validation par pas vérifiable. Le critère de sortie de la phase
               d'implémentation, en séance 02, était que chaque pas laisse les tests au vert : ce point
@@ -1602,6 +1723,30 @@ blocs:
               lisent moins bien que les ajouts et coûtent plus cher. Qu'est-ce qui a changé dans les
               tests ? Un test modifié pour passer n'est plus un test. Et qu'est-ce qui a été touché sans
               rapport avec la tâche ?
+
+              Quatre commandes suffisent pour tout cela : `git diff --stat` donne la liste des fichiers
+              touchés, par laquelle on commence ; `git diff` le détail ; `git add -p` permet de ne
+              valider que les morceaux relus ; `git switch -c` ouvre la branche. Deux autres servent au
+              rattrapage, et c'est l'objet de l'épreuve de fin de séance : `git restore` pour revenir, et
+              `git reflog` pour retrouver un état que plus rien n'affiche.
+            code:
+              - titre: "La séquence d'une tâche assistée, du début au rattrapage"
+                langage: bash
+                source: |
+                  git switch -c champ-telephone-formulaire   # une branche par chose qu'on peut jeter
+                  git status                                 # le dépôt est propre avant de demander
+
+                  # ... un pas de l'agent ...
+
+                  git diff --stat                            # d'abord la liste : quel fichier n'attendais-je pas ?
+                  git diff apps/formulaire.py                # puis le détail, fichier par fichier
+                  git add -p                                 # ne valider que les morceaux relus
+                  git commit                                 # le message dit la décision, pas les lignes
+
+                  # Rattrapage, à répéter un jour calme plutôt qu'à apprendre sous la pression
+                  git restore apps/formulaire.py             # jeter les modifications non validées
+                  git restore --source=HEAD~1 apps/          # revenir au pas précédent
+                  git reflog                                 # retrouver un état que plus rien n'affiche
             figures:
               - nom: python-rouge-puis-vert.svg
                 legende: "Rouge puis vert : le pas vérifiable qui mérite un point de validation"
@@ -1625,8 +1770,8 @@ blocs:
               dépasse, vous validez ce qui est relu et vous ouvrez une nouvelle tâche. C'est le même
               geste de nettoyage que la séance 03, appliqué au diff au lieu de la fenêtre.
             figures:
-              - nom: reprise-par-fil.svg
-                legende: "Découper un travail en fils relus un par un, plutôt qu'en un bloc survolé"
+              - nom: vc-relire-un-diff.svg
+                legende: "Par quoi commence une relecture, et la vitesse qui dicte la taille des tâches"
           - titre: "À la main : abîmer un dépôt, puis le restaurer au chronomètre"
             texte: >-
               Cette épreuve est la seule chose que les gens n'ont jamais faite, et c'est pourquoi ils se
@@ -1639,9 +1784,9 @@ blocs:
               validation posés.
 
               Restaurez maintenant, et chronométrez. Trois scénarios, à conduire dans cet ordre :
-              revenir au dernier point de validation ; revenir à l'état du début de la session en gardant
-              une seule modification ; retrouver une modification qui existait il y a vingt minutes et
-              qui a disparu depuis.
+              revenir au dernier point de validation, avec `git restore` ; revenir à l'état du début de
+              la session en gardant une seule modification ; retrouver, avec `git reflog`, une
+              modification qui existait il y a vingt minutes et que plus rien n'affiche.
 
               Le troisième scénario est celui qui sépare. Il ne s'improvise pas sous la pression, et
               c'est tout l'intérêt de l'essayer un jour où rien ne brûle. Notez pour chacun le temps
@@ -1669,7 +1814,7 @@ blocs:
               sous la pression, sur le dépôt qui compte.
             figures:
               - nom: source-chainage-portes.png
-                legende: "Des portes successives : chacune n'attrape que ce que la précédente a laissé passer"
+                legende: "Des portes successives : chacune n'attrape que ce que la précédente a laissé passer. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1, Roitman, CC BY-SA 4.0"
           - titre: "Le livrable de la séance"
             texte: >-
               Vous rendez une tâche conduite sur branche dédiée, sa fiche de relecture et sa fiche de
@@ -1791,6 +1936,10 @@ capstone:
     inventaire de contexte, un fichier d'instructions éprouvé, une configuration de permissions avec sa
     fiche de limites, et une fiche de restauration chronométrée. Ce jalon les assemble en un dossier de
     cadrage, et il note surtout ce que vous savez de leurs trous.
+
+    C'est aussi la pièce que cette partie dépose dans le projet fil rouge. Le dépôt que vous cadrez ici
+    est celui que la partie III remplira : son CLAUDE.md et son fichier de réglages resteront en place
+    jusqu'à la soutenance, et la partie X les relira. Vous ne cadrez donc pas un exercice.
   objectifs:
     - "Rendre cohérentes six pièces écrites séparément, et faire apparaître leurs contradictions"
     - "Distinguer, pour chaque règle de votre projet, si elle oriente, interdit ou garantit"
@@ -1818,6 +1967,7 @@ capstone:
     - "Aucune pièce ne doit avoir été écrite pour le jalon : elles viennent des six séances, et le travail est de les rendre cohérentes"
     - "Une carte qui ne trouve aucun trou est refusée : le dispositif en a, les trois séances du bloc 2 disent lesquels"
   livrables:
+    - "Le dépôt du projet fil rouge, créé ici, portant son CLAUDE.md et son fichier de réglages"
     - "Le dossier de cadrage versionné, six pièces, le tableau des règles et la carte des limites"
     - "La page de reprise, et le relevé des questions posées par le camarade qui l'a employée"
     - "Un fichier de synthèse d'une page : les contradictions trouvées entre les six pièces, et comment vous les avez tranchées"
