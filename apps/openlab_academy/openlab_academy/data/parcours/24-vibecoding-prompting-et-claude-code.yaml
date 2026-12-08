@@ -955,22 +955,23 @@ blocs:
               parce qu'il décrit ce que l'agent a cru comprendre. Si un `CLAUDE.md` existe déjà, `/init`
               propose des améliorations plutôt que de l'écraser.
             code:
-              - titre: "Installer, puis vérifier (commandes relevées le 8 décembre 2026)"
+              - titre: "Installer par un canal signé (relevé dans la documentation le 8 décembre 2026)"
                 langage: bash
                 source: |
-                  # La documentation donne une ligne qui envoie le script distant directement dans
-                  # l'interpréteur. Ce parcours ne l'enseigne pas : on ne peut pas relire ce qui est
-                  # déjà en train de s'exécuter. Deux temps, donc, pour le même résultat.
+                  # La documentation donne aussi une ligne qui envoie un script distant droit dans
+                  # l'interpréteur. Ce parcours ne l'enseigne pas, et pas parce qu'il faudrait relire
+                  # le script : l'éditeur ne publie aucune empreinte de ce script, donc il n'y aurait
+                  # rien à quoi comparer ce qu'on a téléchargé. Ce qui est signé, ce sont les dépôts
+                  # de paquets et le manifeste des binaires. On passe donc par un canal signé, qui
+                  # vérifie pour vous.
 
-                  # macOS, Linux, WSL
-                  curl -fsSL -o install.sh https://claude.ai/install.sh
-                  shasum -a 256 install.sh   # à comparer à l'empreinte publiée par l'éditeur
-                  less install.sh            # lire ce qu'il fait, et où il écrit
-                  bash install.sh
+                  brew install --cask claude-code      # macOS, Homebrew
+                  winget install Anthropic.ClaudeCode  # Windows, WinGet
+                  # Debian, Fedora, RHEL, Alpine : dépôt apt, dnf ou apk, dont la clé de signature
+                  # se vérifie avec gpg avant d'ajouter le dépôt.
 
-                  # Windows, dans PowerShell
-                  # irm https://claude.ai/install.ps1 -OutFile install.ps1
-                  # Get-FileHash install.ps1 ; notepad install.ps1 ; ./install.ps1
+                  # Ni Homebrew ni WinGet ne se mettent à jour tout seuls :
+                  # brew upgrade claude-code   /   winget upgrade Anthropic.ClaudeCode
 
                   claude --version        # l'installation recommandée ne demande pas Node.js
                   cd mon-depot && claude  # ouvrir la session dans un dépôt dont le travail est validé
@@ -1398,8 +1399,8 @@ blocs:
                       "deny": [
                         "Read(**/.env*)",
                         "Read(**/secrets/**)",
-                        "Write(**/.claude/**)",
-                        "Write(**/[Mm]akefile)",
+                        "Edit(**/.claude/**)",
+                        "Edit(**/Makefile)",
                         "Bash(rm -rf *)",
                         "Bash(git push --force*)"
                       ],
@@ -1417,7 +1418,8 @@ blocs:
               - titre: "Lire la configuration comme l'outil la lit"
                 langage: text
                 source: |
-                  Les règles des quatre niveaux sont d'abord réunies, puis évaluées dans cet ordre :
+                  Les règles de tous les niveaux de réglages, et celles passées en argument de
+                  ligne de commande, sont d'abord réunies, puis évaluées dans cet ordre :
 
                     1. deny    le premier refus qui correspond arrête l'appel
                     2. ask     une demande l'emporte sur une autorisation, même plus précise
@@ -1431,20 +1433,26 @@ blocs:
                   Elle n'est pas un bac à sable. Un refus porte sur l'appel qu'il décrit, et sur
                   rien d'autre : il n'empêche pas une commande de terminal de lire le même fichier.
 
-                  Ses motifs ne sont pas tous ancrés au même endroit, et c'est l'erreur la plus
-                  fréquente. Un motif qui commence par « ./ » ne correspond qu'à la racine du
-                  projet : « Read(./.env) » laisse passer « services/api/.env ». Un nom nu suit la
-                  sémantique de .gitignore et correspond à toute profondeur, si bien que
-                  « Read(.env) » et « Read(**/.env) » sont équivalents. D'où les « ** » ci-dessus.
+                  Ses motifs ne sont pas tous ancrés au même endroit. Un motif qui commence par
+                  « ./ » ne correspond qu'à la racine du projet : « Read(./.env) » laisse passer
+                  « services/api/.env ». Un nom nu suit la sémantique de .gitignore et correspond à
+                  toute profondeur, si bien que « Read(.env) » et « Read(**/.env) » sont
+                  équivalents. La documentation écrit l'une et l'autre forme selon ce qu'elle veut
+                  couvrir ; à vous de savoir laquelle vous venez d'écrire. Deux détails du même
+                  ordre, à vérifier plutôt qu'à deviner : une règle « Write(chemin) » n'est pas mise
+                  en correspondance du tout, c'est « Edit(chemin) » qu'il faut écrire, et un refus
+                  de lecture sur un chemin empêche aussi de l'écrire.
 
-                  Elle n'autorise aucune commande qui exécute du code du dépôt, et c'est pourquoi
-                  les tests sont en demande et non en autorisation. Un lanceur de tests collecte et
-                  exécute ce qu'il trouve dans le dépôt : les tests eux-mêmes, un fichier de
-                  configuration, un fichier de collecte. L'agent peut écrire l'un d'eux, puis le
-                  faire exécuter par l'autorisation que vous venez de poser. Le motif le plus étroit
-                  n'y change rien, parce que ce n'est pas le motif qui est trop large, c'est la
-                  commande qui est indirecte. Même raison pour « make », « npm run » et tout ce qui
-                  passe par une cible nommée dans un fichier.
+                  Elle ne ferme pas l'indirection, et aucune liste de motifs ne la fermera. Un
+                  lanceur de tests collecte et exécute ce qu'il trouve dans le dépôt : les tests
+                  eux-mêmes, un fichier de configuration, un fichier de collecte. L'agent peut
+                  écrire l'un d'eux, puis le faire exécuter par l'autorisation que vous venez de
+                  poser. Resserrer le motif n'y change rien, parce que ce n'est pas le motif qui est
+                  trop large, c'est la commande qui est indirecte. La liste ci-dessus évite les
+                  indirections visibles sans prouver qu'il n'en reste aucune : « git status » lui
+                  aussi lit un fichier du dépôt que l'agent peut écrire. C'est le bac à sable qui
+                  fait frontière, pas cette liste. D'où les tests en demande, et « make », « npm
+                  run » et tout ce qui passe par une cible nommée dans un fichier avec eux.
 
                   Elle n'est pas finie. On la corrige après le troisième oui identique, en ajoutant
                   le motif le plus étroit qui couvre le geste, et jamais un caractère de plus.
