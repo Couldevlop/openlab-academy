@@ -213,6 +213,232 @@ VOIX_OFF = [
         "Une page, votre référence jusqu'au projet final."],
        "Carton de fin : la page de cadrage, ses quatre rubriques nommées, et la frontière de "
        "validation tracée au travers.")]),
+
+    # --- Filiere Vibecoding, partie I. Plan : docs/Ressources/plan-tournage-vibecoding.md ---
+    # Prefixe « VC. » sur les cles : les deux filieres numerotent leurs parties a partir de I, et
+    # les prompteurs se rendent dans un seul dossier.
+    ("VC.I.1.voix", "01", "IA, apprentissage automatique, apprentissage profond, IA générative : quatre mots, quatre choses",
+     [("0:00 – 0:16 · Quatre phrases de bureau",
+       ["« On va mettre de l'IA dans le produit. »",
+        "« L'IA a appris nos données. »",
+        "« Il est intelligent, il calculera la facture. »",
+        "Chacune contient une erreur.",
+        "Et chacune coûte cher."],
+       "Dessin : les trois phrases posées l'une sous l'autre, chacune suivie de ce qu'elle "
+       "coûte en production."),
+
+      ("0:16 – 0:44 · Quatre mots, quatre ensembles",
+       ["Les quatre mots ne sont pas des synonymes : ils s'emboîtent.",
+        "L'intelligence artificielle est le domaine entier.",
+        "Un moteur d'échecs à règles écrites en fait partie, sans aucun apprentissage.",
+        "L'apprentissage automatique est le sous-ensemble où l'on donne des exemples au lieu de règles.",
+        "L'apprentissage profond est celui qui empile des couches et trouve seul les caractéristiques utiles.",
+        "L'IA générative est celui dont la sortie est un contenu, et non une étiquette."],
+       "Dessin : familles-apprentissage, les quatre cercles emboîtés, dévoilés du plus large au "
+       "plus étroit, le moteur d'échecs posé dans le premier."),
+
+      ("0:44 – 1:08 · Ce que calcule celui qui vous concerne",
+       ["Votre assistant vit dans le dernier cercle.",
+        "Il produit un jeton, puis le suivant.",
+        "Tout le reste en découle : le dialogue, le raisonnement apparent, l'appel d'outil.",
+        "Il ne consulte aucune source au moment de répondre.",
+        "Et rien, dans ce calcul, ne distingue un souvenir d'une invention."],
+       "Dessin : anatomie-llm, le texte qui entre, le jeton qui sort, et la flèche qui ramène "
+       "au début."),
+
+      ("1:08 – 1:30 · Ce que la séance ouvre",
+       ["La séance 01 sépare les quatre mots, pour de bon.",
+        "Les trois façons d'apprendre, et le piège de la troisième.",
+        "Un bateau de jeu vidéo qui tourne en rond pour ramasser des bonus, au lieu de finir la course.",
+        "Il maximisait la mesure, pas l'intention.",
+        "Vous le reverrez à la séance 05, en test réécrit par un agent.",
+        "À la fin, vous saurez dire ce qu'un outil ne saura pas faire."],
+       "Carton de fin : les quatre mots emboîtés, puis la phrase « un système optimise ce que "
+       "vous mesurez », et le livrable de la séance.")]),
+
+    ("VC.I.2.voix", "02", "Jetons et fenêtre de contexte : ce que coûte une question, ce qui tient dedans",
+     [("0:00 – 0:16 · Une facture qui triple",
+       ["Une équipe met un assistant en service.",
+        "Le deuxième mois, la facture est trois fois plus haute.",
+        "Le nombre de questions, lui, n'a pas bougé.",
+        "Ce sont les conversations qui se sont allongées."],
+       "Dessin : deux factures côte à côte, le même nombre de questions, et la longueur des "
+       "conversations qui a triplé."),
+
+      ("0:16 – 0:42 · Pourquoi, exactement",
+       ["Un modèle n'a aucune mémoire entre deux appels.",
+        "À chaque tour, le programme lui renvoie toute la conversation depuis le début.",
+        "Au dixième tour, vous repayez neuf fois le même texte.",
+        "La facture ne croît pas avec le nombre de questions.",
+        "Elle croît avec le carré de la longueur des conversations.",
+        "Et la consigne système, écrite une fois, part à chaque appel."],
+       "Dessin : cout-du-contexte, les dix tours empilés, la part repayée mise en couleur à "
+       "chaque tour."),
+
+      ("0:42 – 1:06 · L'unité qui décide de tout",
+       ["Tout cela se compte en jetons.",
+        "Un jeton n'est ni un mot ni un caractère : c'est un fragment fréquent.",
+        "Mesuré sur le découpage o200k, le français revient à 1,38 jeton par mot.",
+        "Sept jetons pour cinq mots : c'est la règle de tête.",
+        "L'anglais coûte environ vingt pour cent de moins.",
+        "Les noms propres, les identifiants et le code coûtent bien davantage."],
+       "Dessin : jetons-decoupage, le même texte découpé en mots, en signes et en jetons, les "
+       "trois comptes affichés."),
+
+      ("1:06 – 1:30 · Ce que la séance ouvre",
+       ["La séance 02 vous fait chiffrer trois scénarios, à la main, dans un tableur.",
+        "Le scénario qui traite vingt documents par jour coûtera plus que celui qui en traite cinq cents.",
+        "Vous verrez aussi les deux leviers qui réduisent la facture sans rien retirer au service.",
+        "À la fin, vous saurez ce que votre idée coûtera par mois, avant d'écrire une ligne."],
+       "Carton de fin : les trois chiffres d'un chiffrage, puis les deux leviers, cache et "
+       "extraits, et le livrable de la séance.")]),
+
+    ("VC.I.3.voix", "03", "Plongements, recherche sémantique et RAG : chercher avant de répondre",
+     [("0:00 – 0:16 · Une recherche qui ne trouve pas",
+       ["Un employé tape « je n'arrive pas à me connecter ».",
+        "La page qui répond s'intitule « Réinitialisation du mot de passe ».",
+        "Elle ne contient aucun des mots tapés.",
+        "Le moteur ne la trouve pas."],
+       "Dessin : la requête d'un côté, la bonne page de l'autre, et aucun mot partagé entre les "
+       "deux."),
+
+      ("0:16 – 0:40 · Le texte devenu un point",
+       ["Un plongement transforme un texte en vecteur de nombres.",
+        "Deux textes de sens proche y reçoivent des vecteurs proches, même sans mot commun.",
+        "La proximité se mesure par l'angle entre les deux : la similarité cosinus.",
+        "Un avertissement qui évite des journées :",
+        "les vecteurs d'un modèle ne signifient rien pour un autre."],
+       "Dessin : plongements-geometrie, les textes projetés en points, les deux reformulations "
+       "voisines, et l'angle mesuré entre deux vecteurs."),
+
+      ("0:40 – 1:06 · Chercher avant de répondre",
+       ["De là vient la chaîne qu'on appelle RAG.",
+        "Six étapes : découper, plonger, indexer, plonger la question, récupérer, générer.",
+        "Trois extraits coûtent moins que trois cents pages, et répondent mieux.",
+        "La séance 02 l'avait chiffré ; un article de 2024 le mesure.",
+        "Quand l'information utile est au milieu d'un long contexte, les modèles la retrouvent moins bien."],
+       "Dessin : rag-six-etapes, les six étapes posées l'une après l'autre, et ce qui se paie à "
+       "chacune."),
+
+      ("1:06 – 1:32 · Ce que la séance ouvre",
+       ["Vous écrirez cette recherche vous-même, sur vingt phrases, sans aucune bibliothèque.",
+        "Puis vous poserez une question dont la réponse n'est nulle part dans le corpus.",
+        "Le premier résultat aura un score, et rien ne dira que la réponse est absente.",
+        "C'est pour cela qu'une chaîne sérieuse fixe un seuil.",
+        "À la fin, devant une réponse fausse, vous saurez laquelle des deux moitiés corriger."],
+       "Carton de fin : la question hors sujet, son score, le seuil posé, puis les deux moitiés "
+       "de la chaîne et le livrable.")]),
+
+    ("VC.I.4.voix", "04", "Hallucinations, connaissances datées et vérification : la grille de lecture",
+     [("0:00 – 0:16 · Une fonction qui n'existe pas",
+       ["Un développeur demande une fonction de bibliothèque.",
+        "Il obtient un nom, une signature, des paramètres, un exemple d'appel.",
+        "Tout est cohérent.",
+        "Rien n'existe."],
+       "Dessin : la réponse complète d'un côté, la documentation vide de l'autre."),
+
+      ("0:16 – 0:42 · Pourquoi l'invention a le même visage que le savoir",
+       ["Le modèle n'a pas menti, et il n'a pas eu de panne.",
+        "Il a produit la suite la plus vraisemblable.",
+        "Une signature plausible ressemble beaucoup à une signature réelle.",
+        "L'assurance du ton n'est pas un indice de vérité :",
+        "c'est un trait de style, appris sur des textes assurés.",
+        "Et lui demander s'il est sûr n'apporte rien, puisque la réponse vient du même calcul."],
+       "Dessin : trois-erreurs, les trois défauts qui se ressemblent à l'écran et se corrigent "
+       "ailleurs."),
+
+      ("0:42 – 1:08 · Le calcul qui décide de l'architecture",
+       ["Une étape fiable à quatre-vingt-quinze pour cent, c'est bien.",
+        "Cinq étapes enchaînées : soixante-dix-sept pour cent.",
+        "Dix : cinquante-neuf.",
+        "Vingt : trente-six.",
+        "Aucune étape n'est mauvaise, et la chaîne est inutilisable.",
+        "Raccourcir vaut donc mieux qu'améliorer, parce que le gain est multiplicatif."],
+       "Dessin : fiabilite-composee, la multiplication déroulée, les quatre nombres affichés "
+       "l'un après l'autre."),
+
+      ("1:08 – 1:32 · Ce que la séance ouvre",
+       ["La séance 04 sépare trois défauts qu'on appelle tous « hallucination ».",
+        "L'invention, la connaissance datée, l'erreur de raisonnement.",
+        "Chacun se corrige à un endroit différent, et c'est pour cela qu'on se trompe.",
+        "Vous mesurerez votre propre assistant sur dix questions dont vous connaissez la réponse.",
+        "Écrites avant de poser la première question.",
+        "À la fin, vous aurez la grille dont tout le reste du parcours se sert."],
+       "Carton de fin : les trois défauts et leurs trois corrections, puis la grille et son "
+       "critère : un geste qu'un tiers sait exécuter.")]),
+
+    ("VC.I.5.voix", "05", "Agent, outils, boucle et permissions : l'anatomie, et pourquoi l'autonomie se borne",
+     [("0:00 – 0:18 · Une boucle qui ne s'arrête pas",
+       ["On confie à un agent une tâche simple : corriger un test qui échoue.",
+        "Il modifie, relance, échoue, modifie autrement, relance, échoue.",
+        "Au bout de quarante minutes, il a réécrit le test pour qu'il passe.",
+        "Le défaut est toujours là, et la dernière protection vient de disparaître."],
+       "Dessin : les tours de boucle qui s'enchaînent, puis le fichier de test modifié et le "
+       "voyant qui passe au vert."),
+
+      ("0:18 – 0:44 · Cinq pièces, et une seule est un modèle",
+       ["Un agent n'est pas une catégorie de modèle.",
+        "C'est un modèle entouré de code.",
+        "Le modèle décide, et n'exécute rien.",
+        "Les outils agissent : ce sont des fonctions ordinaires de votre code.",
+        "La boucle enchaîne, l'état retient, les limites bornent.",
+        "Retenez la phrase qui tient tout : le modèle décide, le code exécute."],
+       "Dessin : boucle-agent, les cinq pièces posées, puis penser, agir, observer, et la flèche "
+       "de retour."),
+
+      ("0:44 – 1:08 · L'outil est d'abord une surface d'attaque",
+       ["Un outil donné à un agent est une fonction que du texte peut déclencher.",
+        "Et ce texte, vous ne le contrôlez pas : page lue, courriel reçu, fichier ouvert.",
+        "Tout ce qu'un agent lit est une donnée, jamais un ordre.",
+        "Même écrit à l'impératif, même quand le texte prétend venir de vous.",
+        "Un outil qui écrit, supprime, envoie ou paie ne s'exécute pas sans accord."],
+       "Dessin : appel-outil, le trajet d'un appel, qui décide, qui exécute, et le point de "
+       "contrôle posé avant l'action."),
+
+      ("1:08 – 1:32 · Ce que la séance ouvre",
+       ["Vous déroulerez une boucle d'agent sur papier, avant toute ligne de code.",
+        "Puis vous la rejouerez cinq fois, avec un incident à chaque fois.",
+        "Le cinquième est un courriel qui s'adresse à l'agent.",
+        "Vous verrez que rien, dans votre boucle, ne l'arrête.",
+        "À la fin, vous saurez lire un agent avant d'en lancer un."],
+       "Carton de fin : la phrase « le modèle décide, le code exécute », les cinq rejeux, et le "
+       "livrable de la séance.")]),
+
+    ("VC.I.J.voix", "Jalon I", "Jalon I : le dossier de culture IA, cinq pièces et une grille",
+     [("0:00 – 0:14 · Rien de neuf à écrire",
+       ["Ce jalon n'ajoute aucune matière.",
+        "Il assemble ce que les cinq séances ont déjà produit.",
+        "Et il éprouve la pièce dont tout le reste du parcours se sert."],
+       "Dessin : les cinq livrables des séances qui glissent dans un même dossier."),
+
+      ("0:14 – 0:40 · Les cinq pièces, et leur contradiction",
+       ["La fiche de culture IA, la feuille de chiffrage, la recherche sémantique et son seuil.",
+        "La grille de vérification avec le relevé des dix questions, la fiche d'anatomie et son déroulé.",
+        "Le travail est de les relire ensemble.",
+        "Parce qu'elles n'ont pas été écrites ensemble.",
+        "Votre chiffrage suppose qu'on envoie le document entier.",
+        "Votre séance 03 a démontré qu'il faut envoyer trois extraits."],
+       "Dessin : les cinq pièces alignées, et le trait qui relie le chiffrage à la recherche "
+       "sémantique, marqué d'une contradiction."),
+
+      ("0:40 – 1:06 · Ce qui compte comme preuve",
+       ["Une grille se prouve en la faisant appliquer par quelqu'un d'autre.",
+        "Sur une réponse que vous n'avez pas choisie.",
+        "Chaque ligne qu'il n'a pas su appliquer est une ligne défaillante, et le rapport la nomme.",
+        "Une grille dont tout passe du premier coup n'a pas été éprouvée :",
+        "elle a été écrite pour passer.",
+        "Une feuille de chiffrage se prouve en changeant une cellule."],
+       "Dessin : une ligne de grille d'intention barrée, réécrite en geste, puis exécutée par "
+       "un tiers."),
+
+      ("1:06 – 1:28 · Les trois irrecevabilités",
+       ["Trois choses ne donnent aucun point et retirent la recevabilité.",
+        "Une grille dont les lignes décrivent des intentions au lieu de gestes.",
+        "Des réponses attendues qui n'ont pas été versionnées avant la mesure.",
+        "Une affirmation datée dont l'adresse citée n'a pas été ouverte.",
+        "Les deux dernières se lisent dans l'historique de votre dépôt."],
+       "Carton de fin : les cinq domaines du barème avec leurs poids, et les trois "
+       "irrecevabilités en dessous.")]),
 ]
 
 AIDE = __doc__.strip()

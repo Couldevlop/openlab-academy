@@ -36,6 +36,10 @@ DATA = (RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "da
 # que le montage exige qu'on lui nomme le parcours à chaque fois.
 PARCOURS_I = DATA / "19-agents-ia-comprendre.yaml"
 PARCOURS_II = DATA / "20-agents-ia-construire.yaml"
+# Une seconde filière vit dans la même table de scripts, sous le préfixe « VC. ». Ses titres se
+# lisent dans son propre YAML, et l'oublier ici ferait échouer la confrontation des titres sur
+# des séances qui existent pourtant.
+VIBECODING_I = DATA / "23-vibecoding-culture-ia.yaml"
 LIMITE = 120.0  # secondes : « moins de 2 min », la contrainte posée pour ces vidéos
 
 
@@ -133,7 +137,7 @@ class TestChaqueLigneADeQuoiEtreMontree(unittest.TestCase):
 class TestLesScriptsSuiventLeParcours(unittest.TestCase):
     def test_chaque_script_porte_le_titre_d_une_seance_du_parcours(self):
         """Un script écrit pour une séance disparue se tournerait pour rien."""
-        titres = titres_du_parcours(PARCOURS_I, PARCOURS_II)
+        titres = titres_du_parcours(PARCOURS_I, PARCOURS_II, VIBECODING_I)
         for cle, _, seance, _ in voix_off.VOIX_OFF:
             with self.subTest(cle):
                 self.assertIn(seance, titres)
