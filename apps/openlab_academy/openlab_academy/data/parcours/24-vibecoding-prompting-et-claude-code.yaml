@@ -28,3 +28,859 @@ programme:
       - "04 · Installer Claude Code et écrire son premier CLAUDE.md"
       - "05 · Permissions, sandbox et points de reprise : ce que chacun couvre, et ce qu'il ne couvre pas"
       - "06 · Git comme filet : branche par tâche, diff relu, restauration"
+gratuit: true
+acces_limite_a_la_cohorte: true
+mise_en_avant: false
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+blocs:
+  - title: "Bloc 1 — Écrire pour un agent"
+    modules:
+      - num: "01"
+        title: "L'anatomie d'un prompt : contexte, objectif, contraintes, format, critères de réussite"
+        contenu: >-
+          Un prompt n'est pas une question posée à quelqu'un qui vous connaît : c'est la totalité de
+          ce que le modèle saura de votre situation. Cette séance démonte les six pièces d'une
+          demande qu'un agent peut exécuter, montre ce que coûte chacune quand elle manque, et fait
+          réécrire dix demandes vagues en demandes vérifiables. Elle se termine par la seule mesure
+          qui compte : faire exécuter votre prompt par un camarade et compter ce qu'il a dû deviner.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : nommer les six pièces d'un prompt et dire, devant une demande
+              ratée, laquelle manquait. Deux : écrire un critère de réussite, c'est-à-dire une phrase
+              dont on peut dire après coup si elle est vraie ou fausse, et non une intention. Trois :
+              juger un prompt sans l'exécuter, en le faisant lire par quelqu'un qui ne connaît pas
+              votre projet.
+
+              Ce que cette séance ne fera pas : donner un catalogue de formules à recopier. Les
+              formules se périment avec les modèles ; la structure, elle, tient. Vous repartez avec
+              une structure et une mesure, pas avec un recueil.
+            figures:
+              - nom: anatomie-prompt.svg
+                legende: "Les six pièces d'une demande exécutable, et ce qui arrive quand l'une manque"
+          - titre: "Le problème d'abord : « améliore cette fonction »"
+            texte: >-
+              Trois mots, et toutes les réponses possibles sont correctes. L'agent peut la rendre plus
+              rapide, plus lisible, plus courte, plus sûre, mieux typée, mieux testée. Il choisira, et
+              il choisira mal, parce que vous seul saviez laquelle de ces six choses vous manquait.
+
+              Ce qui se passe ensuite est le vrai coût. Vous relancez avec « non, je voulais la rendre
+              plus rapide ». L'agent refait tout, en gardant une partie de sa première réponse qui ne
+              servait à rien. Au troisième tour, vous payez l'historique entier, et vous avez perdu
+              plus de temps qu'à écrire la demande correctement.
+
+              Le même défaut, à l'échelle d'une équipe, donne ceci : personne ne sait dire pourquoi le
+              code produit ressemble à ce qu'il est, parce que la demande qui l'a produit n'a jamais
+              été écrite. Un prompt est une décision technique, et une décision technique se versionne.
+          - titre: "La notion : six pièces, et ce que chacune empêche"
+            texte: >-
+              Un prompt exécutable porte six pièces. Elles ne sont pas décoratives : chacune ferme une
+              porte par laquelle l'agent s'échapperait.
+
+              Le contexte dit où l'on est : le dépôt, la pile technique, les contraintes déjà prises,
+              ce qui existe autour. Sans lui, l'agent invente un environnement plausible et écrit du
+              code pour cet environnement-là.
+
+              Le rôle utile dit depuis quelle compétence répondre. « Tu es un expert » ne sert à rien ;
+              « réponds comme la personne qui devra maintenir ce code dans deux ans » change la
+              réponse, parce que cela désigne un critère.
+
+              L'objectif dit le résultat attendu, et non la solution. Décrire la solution prive l'agent
+              de ce qu'il fait de mieux, et vous prive de la relecture : vous ne pourrez plus juger,
+              puisque vous avez dicté.
+
+              Les données sont la matière : les fichiers, les contrats d'interface, les extraits
+              pertinents. Pas le dépôt entier, pour la raison chiffrée à la partie I.
+
+              Les contraintes disent ce qui est interdit : ne pas toucher à ce fichier, ne pas ajouter
+              de dépendance, ne pas modifier les tests. C'est la pièce la plus souvent oubliée, et
+              celle qui aurait évité le plus de dégâts.
+
+              Le format de sortie et les critères de réussite ferment la demande. Le format dit sous
+              quelle forme rendre ; les critères disent comment on saura que c'est bon.
+            figures:
+              - nom: methode-clair.svg
+                legende: "Une méthode pour écrire une demande : les questions à se poser dans l'ordre"
+            tableaux:
+              - titre: "Les six pièces, et la porte que chacune ferme"
+                entetes: ["La pièce", "Ce qu'elle dit", "Ce qui arrive sans elle"]
+                lignes:
+                  - ["Contexte", "Le dépôt, la pile, ce qui existe autour", "L'agent invente un environnement plausible"]
+                  - ["Rôle utile", "Depuis quelle compétence répondre", "Une réponse de manuel, sans point de vue"]
+                  - ["Objectif", "Le résultat attendu, pas la solution", "Six réponses correctes, dont la vôtre n'est pas"]
+                  - ["Données", "Les fichiers et contrats pertinents", "Des hypothèses inventées sur votre code"]
+                  - ["Contraintes", "Ce qui est interdit de toucher", "Un fichier modifié que personne n'avait vu"]
+                  - ["Format et critères", "La forme du rendu, et comment juger", "Un rendu qu'on ne sait ni accepter ni refuser"]
+          - titre: "Le critère de réussite, la pièce que tout le monde rate"
+            texte: >-
+              Un critère de réussite est une phrase dont on peut dire, après avoir lu la réponse, si
+              elle est vraie ou fausse. Tout le reste est une intention.
+
+              « Le code doit être propre » n'est pas un critère : deux relecteurs en jugeront
+              différemment. « Aucune fonction ne dépasse vingt lignes » en est un. « Les performances
+              doivent être bonnes » n'en est pas ; « le traitement de dix mille lignes tient sous deux
+              secondes sur ma machine » en est un.
+
+              La règle pratique tient en une question : un collègue qui ne connaît pas le projet
+              saurait-il dire, seul, si le critère est rempli ? Si la réponse demande de vous
+              interroger, ce n'est pas un critère.
+
+              Deux critères suffisent, et trois commencent à se contredire. Choisissez ceux dont
+              l'échec vous coûterait vraiment quelque chose. Vous reconnaissez la grille de
+              vérification de la partie I : c'est la même exigence, appliquée en amont plutôt qu'en
+              aval.
+            figures:
+              - nom: contrat-tache-rapport.svg
+                legende: "Une tâche confiée, un rapport attendu : ce que le contrat fixe des deux côtés"
+          - titre: "Montrer plutôt que décrire : exemples et contre-exemples"
+            texte: >-
+              Un exemple vaut trois paragraphes de description, et un contre-exemple vaut un exemple.
+
+              Brown et ses coauteurs, en 2020, ont montré avec GPT-3 que donner quelques exemples dans
+              la requête suffit souvent à obtenir le comportement voulu, sans rien changer au modèle.
+              Pour vous, la conséquence est simple : quand une consigne se décrit mal, montrez une
+              entrée et la sortie attendue, puis une entrée et une sortie que vous refusez.
+
+              Le contre-exemple est le plus efficace parce qu'il ferme une porte que vous n'aviez pas
+              vue. « Voici ce que je ne veux pas, et voici pourquoi » supprime d'un coup une famille
+              entière de réponses.
+
+              Deux précautions. Un exemple mal choisi enseigne la mauvaise chose : si vos trois
+              exemples portent tous sur des listes, l'agent croira que la tâche ne concerne que des
+              listes. Et un exemple coûte des jetons à chaque appel, comme tout ce que vous mettez dans
+              la requête.
+            figures:
+              - nom: techniques-prompting.svg
+                legende: "Les techniques qui tiennent à la mesure, et le gain qu'on peut en attendre"
+          - titre: "Demander les hypothèses, et le plan avant le code"
+            texte: >-
+              Deux consignes changent plus de choses que tout le reste, et aucune ne coûte un mot de
+              plus que la place qu'elle prend.
+
+              La première : demandez à l'agent de signaler ses hypothèses, ses incertitudes et ce qui
+              lui manque, avant de répondre. Vous récupérez alors la liste exacte de ce que votre
+              demande n'a pas dit, et c'est le meilleur relecteur de prompt qui existe. Cette liste est
+              aussi, après coup, ce qu'il faut ajouter au prompt pour qu'il tienne la prochaine fois.
+
+              La seconde : pour toute tâche qui touche plusieurs fichiers, demandez un plan et
+              faites-le valider avant l'implémentation. Un plan faux se corrige en une phrase ; une
+              implémentation fausse se corrige en relisant trois fichiers. Claude Code porte un mode
+              dédié à cela, qui analyse et planifie sans rien modifier, et la séance 04 le met en main.
+
+              Wei et ses coauteurs, en 2022, ont mesuré qu'inviter un modèle à dérouler les étapes
+              améliore ses résultats sur les tâches de raisonnement ; Kojima et ses coauteurs, la même
+              année, que la seule phrase « réfléchissons étape par étape » y suffit souvent. Sachez que
+              ces gains portent sur le raisonnement et pas sur la connaissance : un plan détaillé qui
+              part d'un fait inventé reste faux de bout en bout.
+            figures:
+              - nom: source-chaine-de-pensee.png
+                legende: "L'effet du déroulé des étapes sur une tâche de raisonnement, d'après Wei et al., 2022"
+          - titre: "À la main : réécrire dix demandes"
+            texte: >-
+              Voici dix demandes telles qu'on les écrit vraiment. Réécrivez-les, chacune avec ses six
+              pièces, puis comptez ce qui manquait dans l'originale.
+
+              Un : « améliore cette fonction ». Deux : « ajoute des tests ». Trois : « corrige le bug ».
+              Quatre : « refactorise ce fichier ». Cinq : « rends l'application plus rapide ». Six :
+              « ajoute l'authentification ». Sept : « documente ce module ». Huit : « migre cette
+              table ». Neuf : « fais marcher ça sur mobile ». Dix : « sécurise cet endpoint ».
+
+              Deux d'entre elles sont des pièges, et c'est l'exercice le plus instructif de la séance.
+              La trois, « corrige le bug », ne peut pas être complétée : il manque le symptôme, et
+              aucun contexte ne le remplacera. La dix, « sécurise cet endpoint », ne peut pas l'être
+              non plus : sans modèle de menace, l'agent sécurisera contre ce qu'il imagine. Quand une
+              demande ne peut pas être écrite, ce n'est pas le prompt qui est mauvais : c'est que vous
+              ne savez pas encore ce que vous voulez, et c'est la bonne nouvelle de la journée.
+
+              Terminez par la mesure. Donnez trois de vos prompts réécrits à un camarade, sans
+              commentaire, et demandez-lui d'exécuter la demande comme il la comprend. Comptez ce qu'il
+              a dû deviner. C'est votre note.
+            figures:
+              - nom: prompt-reellement-envoye.svg
+                legende: "Ce que vous écrivez, et ce que le modèle reçoit réellement : les deux diffèrent"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de dicter la solution. « Utilise un dictionnaire et une boucle » vous prive
+              de la meilleure réponse et de votre capacité à juger la réponse obtenue. Dites ce que vous
+              voulez obtenir, et pourquoi.
+
+              Le deuxième est le rôle décoratif. « Tu es un développeur senior de classe mondiale »
+              n'ajoute aucune information. Un rôle n'est utile que s'il désigne un critère de jugement,
+              comme la personne qui maintiendra le code.
+
+              Le troisième est le prompt qui enfle. Chaque échec ajoute une phrase, et au bout d'un mois
+              la consigne pèse deux mille jetons dont personne ne sait lesquels servent encore. Vous
+              retrouverez ce mécanisme en séance 04 avec les fichiers de mémoire de projet : c'est la
+              même maladie, et le même remède, relire et couper.
+
+              Le quatrième est d'oublier que la politesse coûte. Les formules de politesse, les
+              remerciements et les reformulations se paient à chaque appel. Ce n'est pas une raison
+              d'être sec, c'en est une de ne pas répéter trois fois la même consigne.
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une bibliothèque de prompts, versionnée, et son rapport de mesure.
+
+              La bibliothèque contient au moins cinq prompts réutilisables, chacun avec ses six pièces,
+              rangés dans un fichier par famille de tâche : analyser, planifier, implémenter, relire,
+              déboguer. Chaque prompt porte en commentaire ce qu'il a coûté d'essais avant de tenir.
+
+              Le rapport tient en une page : les dix demandes réécrites, ce qui manquait dans chacune,
+              les deux qui ne peuvent pas être complétées et pourquoi, et le compte de ce qu'un camarade
+              a dû deviner sur trois de vos prompts.
+
+              Le critère de réussite est unique : un prompt de votre bibliothèque, donné tel quel à
+              quelqu'un d'autre, produit un résultat que vous auriez accepté. Si vous devez
+              l'accompagner d'une explication orale, il n'est pas fini.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les quatre articles portent sur le raisonnement, pas sur l'ingénierie des prompts : c'est
+              volontaire. La littérature sur les formules de prompting vieillit en quelques mois, tandis
+              que ces quatre-là expliquent un mécanisme qui, lui, tient.
+
+              Lisez l'article de Wei pour le mécanisme, celui de Kojima pour mesurer à quel point il
+              tient à peu de chose, et celui de Wang et ses coauteurs pour la nuance qui compte : ce qui
+              fait l'effet n'est pas la justesse des étapes montrées, mais leur structure. Cela se
+              retourne contre vous dès que vous lisez un raisonnement déroulé comme une preuve.
+
+              Les notes d'ingénierie d'Anthropic sur Claude Code sont la lecture pratique à faire avant
+              la séance 04.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Brown et al., Language Models are Few-Shot Learners", 2020, "https://arxiv.org/abs/2005.14165"]
+                  - ["Wei et al., Chain-of-Thought Prompting", 2022, "https://arxiv.org/abs/2201.11903"]
+                  - ["Kojima et al., Large Language Models are Zero-Shot Reasoners", 2022, "https://arxiv.org/abs/2205.11916"]
+                  - ["Wang et al., Towards Understanding Chain-of-Thought Prompting", 2022, "https://arxiv.org/abs/2212.10001"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : un prompt exécutable porte six pièces, contexte, rôle utile, objectif, données,
+              contraintes, format et critères de réussite, et chacune ferme une porte par laquelle
+              l'agent s'échapperait.
+
+              Deux : l'objectif dit le résultat attendu et non la solution ; dicter la solution vous
+              prive de la meilleure réponse et de votre capacité à juger.
+
+              Trois : un critère de réussite est une phrase dont un tiers peut dire si elle est vraie ou
+              fausse ; tout le reste est une intention.
+
+              Quatre : les contraintes, c'est-à-dire ce qu'il est interdit de toucher, sont la pièce la
+              plus souvent oubliée et celle qui évite le plus de dégâts.
+
+              Cinq : un exemple vaut trois paragraphes, un contre-exemple vaut un exemple, et trois
+              exemples qui se ressemblent enseignent la mauvaise chose.
+
+              Six : demander les hypothèses et les manques avant la réponse donne la liste exacte de ce
+              que votre demande n'a pas dit.
+
+              Sept : pour toute tâche multi-fichiers, un plan validé avant l'implémentation coûte une
+              phrase à corriger au lieu de trois fichiers à relire.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les six pièces, retenez la question qui les contient toutes : qu'est-ce qu'un nouveau
+              collègue devrait savoir pour faire ce travail sans me poser de question ?
+
+              Pour le critère de réussite, retenez le test du tiers : s'il faut vous interroger pour
+              savoir si c'est bon, ce n'est pas un critère.
+
+              Pour la différence entre objectif et solution, retenez que vous engagez quelqu'un pour son
+              jugement, pas pour sa frappe.
+
+              Pour les contraintes, retenez la phrase qui manque toujours : ne touche pas aux tests.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Réécrivez les dix demandes avant de lire quoi que ce soit d'autre,
+          et notez pour chacune la pièce manquante avant de la combler. Montez ensuite votre
+          bibliothèque, cinq prompts rangés par famille de tâche. Terminez par l'épreuve croisée : trois
+          de vos prompts exécutés par un camarade, sans un mot d'explication, et le compte de ce qu'il a
+          dû deviner. Si ce compte est nul, c'est que le camarade connaissait déjà le projet :
+          refaites-le avec quelqu'un d'autre.
+        mise_en_situation: >-
+          Un collègue vous montre une session où l'agent a réécrit un fichier qu'il ne fallait pas
+          toucher. Il vous dit : « je lui avais pourtant dit de faire attention ». Vous avez son prompt
+          sous les yeux. Répondez en dix lignes au plus : nommez la pièce qui manquait, dites pourquoi
+          « fais attention » n'en est pas une, écrivez la phrase que vous auriez mise à la place, et
+          proposez le geste qui aurait rattrapé l'erreur même avec un mauvais prompt.
+        livrable: >-
+          Une bibliothèque d'au moins cinq prompts réutilisables, versionnée, rangée par famille de
+          tâche, chacun portant ses six pièces et ce qu'il a coûté d'essais ; et un rapport d'une page
+          donnant les dix demandes réécrites, la pièce manquante de chacune, les deux qui ne peuvent pas
+          être complétées avec leur raison, et le compte de ce qu'un tiers a dû deviner sur trois de vos
+          prompts.
+        quiz:
+          - question: "Laquelle de ces formulations est un critère de réussite ?"
+            options: ["Le code doit être propre et maintenable", "Aucune fonction ne dépasse vingt lignes", "Les performances doivent être bonnes", "Le résultat doit être professionnel"]
+            bonnes: [2]
+            explication: "Un critère est une phrase dont un tiers peut dire, seul, si elle est vraie ou fausse. Les trois autres demandent de vous interroger, donc ce sont des intentions."
+          - question: "Pourquoi ne faut-il pas dicter la solution dans un prompt ?"
+            options: ["Parce que cela consomme trop de jetons", "Parce que les modèles refusent les instructions trop précises", "Parce que vous vous privez de la meilleure réponse et de votre capacité à juger", "Parce que la solution sera de toute façon ignorée"]
+            bonnes: [3]
+            explication: "Vous engagez l'agent pour son jugement, pas pour sa frappe. Et si vous avez dicté, vous ne pouvez plus relire : vous ne jugez que votre propre idée."
+          - question: "Quelle pièce du prompt est la plus souvent oubliée ?"
+            options: ["Les contraintes, c'est-à-dire ce qu'il est interdit de toucher", "Le contexte", "L'objectif", "Le format de sortie"]
+            bonnes: [1]
+            explication: "C'est aussi celle qui évite le plus de dégâts. « Ne touche pas aux tests » est la phrase qui manque presque toujours."
+          - question: "Que gagne-t-on à demander les hypothèses et les manques avant la réponse ?"
+            options: ["Une réponse plus courte", "La liste exacte de ce que votre demande n'a pas dit", "Une facture réduite", "Un plan d'implémentation"]
+            bonnes: [2]
+            explication: "C'est le meilleur relecteur de prompt qui existe, et cette liste est précisément ce qu'il faut ajouter pour que le prompt tienne la prochaine fois."
+          - question: "Que montre l'article de Wang et ses coauteurs sur le déroulé des étapes ?"
+            options: ["Que le déroulé garantit une réponse juste", "Que le déroulé remplace la vérification des faits", "Que le déroulé n'a aucun effet mesurable", "Que l'effet tient à la structure des étapes montrées, pas à leur justesse"]
+            bonnes: [4]
+            explication: "La conséquence est directe : un raisonnement déroulé n'est pas une preuve. Un plan détaillé qui part d'un fait inventé reste faux de bout en bout."
+      - num: "02"
+        title: "Séparer les phases : exploration, clarification, plan, implémentation, revue"
+        contenu: >-
+          La plupart des sessions qui tournent mal ont la même forme : on a demandé à l'agent de
+          comprendre, décider, écrire et vérifier dans le même message. Cette séance sépare ces gestes
+          en cinq phases, donne à chacune son prompt et son critère de sortie, montre quand revenir en
+          arrière plutôt que d'insister, et fait conduire une tâche réelle de bout en bout en
+          respectant les cinq passages.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : nommer les cinq phases, et dire pour chacune ce qui doit être vrai
+              avant de passer à la suivante. Deux : reconnaître, dans une session qui patine, la phase
+              qu'on a sautée, parce que c'est presque toujours la même. Trois : décider entre insister
+              et repartir, sur un critère écrit plutôt qu'à la fatigue.
+
+              Ce que cette séance ne fera pas : automatiser la séquence. Les enchaînements outillés, les
+              sous-agents et les hooks appartiennent à la partie V. Ici, la séquence se conduit à la
+              main, parce qu'on ne sait pas automatiser ce qu'on n'a pas conduit.
+            figures:
+              - nom: chaine-de-prompts.svg
+                legende: "Cinq phases, cinq prompts, cinq critères de sortie : la séquence qui tient"
+          - titre: "Le problème d'abord : tout demander dans le même message"
+            texte: >-
+              « Regarde le projet, trouve pourquoi l'export est lent, corrige-le et ajoute un test. »
+              Quatre gestes en une phrase. L'agent les exécutera dans l'ordre, et chaque erreur se
+              propagera dans le suivant sans que personne ne la voie.
+
+              Voici le déroulé réel, et il est toujours le même. L'agent explore vite, parce que rien ne
+              lui demande de s'arrêter. Il retient une cause plausible, qui est la première trouvée et
+              non la bonne. Il écrit un correctif pour cette cause-là. Puis il écrit un test qui passe
+              avec ce correctif. À la fin, tout est vert, et l'export est toujours lent.
+
+              Vous reconnaissez le mécanisme de la partie I : le test a été écrit après le correctif,
+              par celui qui l'a écrit, donc il mesure le correctif et non le problème. Séparer les
+              phases n'est pas une question d'élégance : c'est ce qui rend chaque étape vérifiable avant
+              que la suivante ne s'appuie dessus.
+          - titre: "La notion : cinq phases, cinq critères de sortie"
+            texte: >-
+              Exploration. On cherche à comprendre, et on ne modifie rien. Le prompt demande une carte :
+              quels fichiers portent le sujet, qui appelle quoi, où sont les tests existants. Critère de
+              sortie : vous pourriez expliquer le trajet d'une donnée à quelqu'un d'autre.
+
+              Clarification. On transforme une demande en demande exécutable, avec les six pièces de la
+              séance 01. Le prompt demande à l'agent ce qui lui manque et ce qu'il suppose. Critère de
+              sortie : la liste des hypothèses est vide, ou chacune a été tranchée par vous.
+
+              Plan. On décide, sans écrire. Le prompt demande l'ordre des changements, fichier par
+              fichier, et ce qui prouvera chacun. Critère de sortie : vous savez dire ce qui sera faux
+              si le plan est mauvais, et à quel moment vous le verrez.
+
+              Implémentation. On exécute le plan, par pas vérifiables. Critère de sortie : chaque pas
+              laisse le dépôt dans un état où les tests passent.
+
+              Revue. On relit avec un œil qui n'a pas écrit. Le prompt demande ce qui a été touché, ce
+              qui a été vérifié, et ce qui reste risqué. Critère de sortie : vous savez répondre à
+              « qu'est-ce qui pourrait casser que personne n'a regardé ».
+            figures:
+              - nom: cinq-strategies-raisonnement.svg
+                legende: "Cinq façons de conduire une tâche, et le moment où chacune convient"
+            tableaux:
+              - titre: "Les cinq phases, et ce qui doit être vrai pour passer à la suivante"
+                entetes: ["Phase", "Ce qu'on demande", "Le critère de sortie"]
+                lignes:
+                  - ["Exploration", "Une carte du terrain, sans modification", "Vous sauriez expliquer le trajet d'une donnée"]
+                  - ["Clarification", "Les hypothèses et les manques", "Chaque hypothèse a été tranchée par vous"]
+                  - ["Plan", "L'ordre des changements et leurs preuves", "Vous savez quand vous verrez que le plan est faux"]
+                  - ["Implémentation", "Le plan exécuté, par pas", "Chaque pas laisse les tests au vert"]
+                  - ["Revue", "Ce qui a été touché, vérifié, risqué", "Vous savez ce que personne n'a regardé"]
+          - titre: "La phase qu'on saute, et pourquoi c'est toujours la même"
+            texte: >-
+              C'est la clarification. Elle ne produit rien de visible, elle ralentit, et elle oblige à
+              admettre qu'on ne savait pas exactement ce qu'on voulait. Les quatre autres phases rendent
+              un artefact ; celle-là ne rend que des questions.
+
+              Le symptôme est reconnaissable : à la troisième relance, vous écrivez « non, je voulais
+              dire… ». Chaque « je voulais dire » est une clarification que vous n'avez pas faite avant,
+              et que vous payez à l'historique complet.
+
+              Le remède tient en une habitude. Avant la phase de plan, demandez explicitement : « avant
+              de planifier, dis-moi ce que tu supposes, ce qui te manque, et les deux interprétations
+              possibles de ma demande. » Les deux interprétations sont la partie utile : tant qu'il n'y
+              en a qu'une, c'est que l'agent n'a pas cherché.
+
+              Deuxième symptôme, plus coûteux : vous vous apercevez en revue que l'agent a résolu un
+              autre problème, correctement. Personne n'a menti ; la demande portait deux lectures, et il
+              en a pris une.
+          - titre: "Insister ou repartir : le critère, et non la fatigue"
+            texte: >-
+              Au troisième essai raté, deux chemins s'ouvrent, et on choisit presque toujours le mauvais
+              parce qu'on choisit à la fatigue.
+
+              Insistez quand les essais convergent : la réponse se rapproche, chaque relance corrige un
+              point précis, et l'agent n'a pas contredit ce qu'il disait deux messages plus tôt.
+
+              Repartez quand les essais tournent : la réponse change de forme sans se rapprocher,
+              l'agent revient sur une piste déjà écartée, ou il affirme maintenant le contraire de ce
+              qu'il affirmait. Ce dernier signe est le plus fiable, et il a un nom : la session a
+              dérivé. La fenêtre contient à la fois votre demande initiale, trois corrections partielles
+              et deux pistes abandonnées, et plus rien n'y est prioritaire.
+
+              Repartir ne veut pas dire tout perdre. Vous demandez un résumé de ce qui a été établi,
+              vous le relisez, vous le corrigez, et vous ouvrez une session propre avec ce résumé pour
+              seul contexte. C'est le sujet de la séance 03, et c'est le geste qui sépare une session de
+              trois heures qui aboutit d'une session de trois heures qui s'enlise.
+            figures:
+              - nom: bascule-et-retour-arriere.svg
+                legende: "Quand insister, quand repartir : les signes qui séparent la convergence de la dérive"
+          - titre: "Faire relire par qui n'a pas écrit"
+            texte: >-
+              La revue par le même agent, dans la même session, vaut moins qu'on ne croit. Il a écrit ce
+              code, il l'a sous les yeux dans sa fenêtre, et il a produit chaque ligne comme la plus
+              vraisemblable : lui demander de la critiquer revient à lui demander de contredire son
+              propre calcul.
+
+              Shinn et ses coauteurs, avec Reflexion en 2023, ont montré qu'une relecture critique de sa
+              propre sortie rattrape une partie des erreurs. Une partie, et c'est le mot à retenir. Yao
+              et ses coauteurs, avec l'arbre de pensées en 2023, ont montré l'autre moitié du remède :
+              explorer plusieurs pistes avant d'en choisir une plutôt que de dérouler la première.
+
+              En pratique, trois gestes suffisent, et ils coûtent trois minutes. Ouvrez une session
+              neuve et donnez-lui le diff sans dire qui l'a écrit ni pourquoi. Demandez ce que ce
+              changement casse, pas s'il est bon. Et faites relire par un humain ce que l'agent déclare
+              sans risque : c'est exactement là que se logent les deux lignes que personne n'a regardées.
+            figures:
+              - nom: source-reflexion-reprise.png
+                legende: "Une relecture critique de sa propre sortie, et ce qu'elle rattrape, d'après Shinn et al., 2023"
+              - nom: source-arbre-de-pensees.png
+                legende: "Explorer plusieurs pistes avant d'en retenir une, d'après Yao et al., 2023"
+          - titre: "À la main : conduire une tâche en cinq passages"
+            texte: >-
+              Prenez une tâche réelle de votre projet, modeste et vraie : ajouter un champ à un
+              formulaire et le faire remonter jusqu'à la base, par exemple.
+
+              Écrivez les cinq prompts avant d'en envoyer un seul. Cette contrainte paraît artificielle
+              et c'est elle qui enseigne : en écrivant le prompt de revue avant d'avoir implémenté, vous
+              découvrez ce que vous auriez dû demander au plan.
+
+              Conduisez ensuite la séquence, et tenez un journal de bord de cinq lignes, une par phase :
+              ce que vous avez demandé, ce que vous avez obtenu, et ce qui a dû être corrigé avant de
+              passer à la suite. Ce journal est le livrable, pas le code.
+
+              Faites enfin le test qui tranche. Reprenez la même tâche depuis zéro, dans une session
+              neuve, en un seul message contenant tout. Comparez les deux résultats, et surtout comparez
+              les deux factures de jetons. L'écart vous servira d'argument le jour où quelqu'un vous
+              dira que cette séquence est une perte de temps.
+            figures:
+              - nom: methode-de-choix.svg
+                legende: "Décider avant d'exécuter : les questions qui ferment une décision"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de confondre le plan avec l'implémentation. Un plan qui contient déjà le
+              code n'est pas un plan : c'est une implémentation qu'on n'a pas relue. Un plan dit quels
+              fichiers, dans quel ordre, et ce qui prouvera chacun.
+
+              Le deuxième est de valider un plan sans le lire. Le mode plan ne protège de rien si vous
+              répondez oui sans l'ouvrir ; il déplace seulement le moment où l'erreur devient coûteuse.
+
+              Le troisième est d'enchaîner les cinq phases dans la même session sans jamais nettoyer. La
+              phase d'exploration a rempli la fenêtre de fichiers qui ne servent plus à
+              l'implémentation, et vous les payez à chaque tour.
+
+              Le quatrième est de sauter la revue parce que les tests passent. Les tests disent que ce
+              qui a été testé fonctionne. Ils ne disent rien de ce qui a été touché sans l'être, et
+              c'est exactement la question de la revue.
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez une tâche conduite en cinq passages, son journal de bord, et la comparaison
+              avec le passage unique.
+
+              Le journal porte une ligne par phase : la demande, le résultat, la correction qu'il a
+              fallu avant de continuer. Il porte aussi, pour la clarification, la liste des hypothèses
+              que l'agent a signalées et la façon dont vous les avez tranchées.
+
+              La comparaison tient en un tableau de trois lignes : le résultat obtenu par la séquence,
+              le résultat obtenu en un seul message, et les jetons consommés dans chaque cas.
+
+              Le critère de réussite : votre journal permet à quelqu'un d'autre de reprendre la tâche au
+              milieu, sans vous. Si la reprise exige une explication orale, le journal décrit ce que vous
+              avez ressenti et non ce que vous avez fait.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux articles de 2023 disent les deux moitiés du même remède : relire sa propre sortie
+              rattrape une partie des erreurs, explorer plusieurs pistes avant de choisir en rattrape
+              une autre. Aucun des deux ne rattrape tout, et c'est pourquoi la revue par un regard qui
+              n'a pas écrit reste nécessaire.
+
+              Les notes d'ingénierie d'Anthropic décrivent la séquence explorer, planifier, coder,
+              vérifier telle qu'elle se pratique avec Claude Code. Lisez-les avant la séance 04, et
+              relisez-les après : elles ne disent pas la même chose avant et après avoir installé
+              l'outil.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Wei et al., Chain-of-Thought Prompting", 2022, "https://arxiv.org/abs/2201.11903"]
+                  - ["Shinn et al., Reflexion", 2023, "https://arxiv.org/abs/2303.11366"]
+                  - ["Yao et al., Tree of Thoughts", 2023, "https://arxiv.org/abs/2305.10601"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+                  - ["Documentation Claude Code, vue d'ensemble", "consultée en 2026", "https://code.claude.com/docs/en/overview"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : comprendre, décider, écrire et vérifier sont quatre gestes, et les demander dans le
+              même message propage chaque erreur dans le geste suivant sans que personne ne la voie.
+
+              Deux : cinq phases, exploration, clarification, plan, implémentation, revue, et chacune
+              porte un critère de sortie qui dit ce qui doit être vrai avant de continuer.
+
+              Trois : la phase qu'on saute est toujours la clarification, parce qu'elle ne rend que des
+              questions, et chaque « je voulais dire » en est la facture.
+
+              Quatre : un plan qui contient déjà le code n'est pas un plan ; un plan dit quels fichiers,
+              dans quel ordre, et ce qui prouvera chacun.
+
+              Cinq : on insiste quand les essais convergent, on repart quand ils tournent, et le signe
+              le plus fiable de la dérive est l'agent qui contredit ce qu'il affirmait deux messages
+              plus tôt.
+
+              Six : repartir ne veut pas dire tout perdre ; on fait résumer, on relit, on corrige, et on
+              rouvre avec ce résumé pour seul contexte.
+
+              Sept : une revue faite par qui a écrit vaut moins qu'une revue faite par un regard neuf, à
+              qui on ne dit pas qui a écrit ni pourquoi.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les cinq phases, retenez quatre verbes et un regard : comprendre, clarifier, décider,
+              écrire, puis faire relire par quelqu'un d'autre.
+
+              Pour la clarification, retenez la phrase à copier : dis-moi les deux interprétations
+              possibles de ma demande. Tant qu'il n'y en a qu'une, c'est qu'il n'a pas cherché.
+
+              Pour le choix entre insister et repartir, retenez le signe de la contradiction. Un agent
+              qui dit maintenant le contraire de ce qu'il disait tout à l'heure ne se trompe pas : sa
+              fenêtre a dérivé.
+
+              Pour la revue, retenez qu'on ne demande pas si c'est bon. On demande ce que ça casse.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Écrivez les cinq prompts avant d'en envoyer un seul : c'est la
+          contrainte qui enseigne, parce qu'écrire le prompt de revue vous apprend ce qu'il fallait
+          demander au plan. Conduisez ensuite la tâche et tenez le journal de bord, une ligne par phase.
+          Terminez par le passage unique sur la même tâche, dans une session neuve, et relevez les deux
+          factures de jetons. Gardez cet écart : vous en aurez besoin le jour où on vous dira que la
+          séquence fait perdre du temps.
+        mise_en_situation: >-
+          Une collègue vous appelle au bout de deux heures de session : l'agent a maintenant trois
+          versions du même fichier, affirme que la bibliothèque n'expose pas la fonction qu'il utilisait
+          lui-même il y a vingt minutes, et chaque relance repart dans une direction différente.
+          Répondez en dix lignes au plus : nommez ce qui se passe, dites comment vous le reconnaissez
+          sans relire la session entière, indiquez ce que vous lui faites faire avant de fermer, et la
+          phase qu'elle avait sautée au départ.
+        livrable: >-
+          Une tâche réelle conduite en cinq passages, avec les cinq prompts écrits avant le premier
+          envoi ; un journal de bord d'une ligne par phase donnant la demande, le résultat et la
+          correction nécessaire avant de continuer, hypothèses signalées et tranchées comprises ; et un
+          tableau de comparaison avec la même tâche menée en un seul message, résultat et jetons
+          consommés de part et d'autre.
+        quiz:
+          - question: "Quelle phase est presque toujours celle qu'on saute ?"
+            options: ["L'exploration", "La clarification", "Le plan", "La revue"]
+            bonnes: [2]
+            explication: "Elle ne rend aucun artefact, seulement des questions, et elle oblige à admettre qu'on ne savait pas exactement ce qu'on voulait. Chaque « je voulais dire » en est la facture."
+          - question: "Quel signe indique le plus sûrement qu'il faut repartir plutôt qu'insister ?"
+            options: ["L'agent met plus de temps à répondre", "La réponse est plus longue qu'avant", "L'agent affirme le contraire de ce qu'il affirmait deux messages plus tôt", "Les tests échouent toujours"]
+            bonnes: [3]
+            explication: "C'est la dérive de session : la fenêtre porte la demande initiale, des corrections partielles et des pistes abandonnées, et plus rien n'y est prioritaire."
+          - question: "Qu'est-ce qui distingue un plan d'une implémentation ?"
+            options: ["Le plan est plus court", "Le plan dit quels fichiers, dans quel ordre, et ce qui prouvera chacun", "Le plan est écrit en français", "Le plan ne mentionne pas les tests"]
+            bonnes: [2]
+            explication: "Un plan qui contient déjà le code n'est pas un plan : c'est une implémentation qu'on n'a pas relue, et qu'on validera sans l'avoir jugée."
+          - question: "Pourquoi une revue faite par l'agent qui a écrit vaut-elle moins ?"
+            options: ["Parce qu'il n'a pas accès au diff", "Parce qu'il a produit chaque ligne comme la plus vraisemblable, et critiquer revient à contredire son propre calcul", "Parce que la revue coûte trop de jetons", "Parce que les modèles refusent de se critiquer"]
+            bonnes: [2]
+            explication: "Une relecture critique rattrape une partie des erreurs, comme Reflexion l'a mesuré. Une partie : le reste demande un regard qui n'a pas écrit."
+          - question: "Que demande-t-on lors de la phase de revue ?"
+            options: ["Si le code est bon", "Ce que le changement casse, ce qui a été touché et ce qui reste risqué", "Une réécriture plus élégante", "Une estimation du temps gagné"]
+            bonnes: [2]
+            explication: "Demander si c'est bon appelle une approbation. Demander ce que ça casse appelle une recherche, et c'est elle qui trouve les deux lignes que personne n'a regardées."
+      - num: "03"
+        title: "Le contexte comme ressource : ce qu'on donne, ce qu'on résume, ce qu'on jette"
+        contenu: >-
+          La fenêtre de contexte est un budget, et la plupart des sessions le dépensent sans le savoir.
+          Cette séance distingue trois natures d'information qui n'ont ni la même durée de vie ni la
+          même place, montre comment une session dérive et comment la couper proprement, puis fait
+          mesurer ce que contient réellement une fenêtre au bout d'une heure de travail. Vous repartez
+          avec un geste de nettoyage et un modèle de résumé de reprise.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : classer toute information destinée à un agent en trois natures,
+              règle durable, contexte de tâche, document de référence, et dire où chacune se range.
+              Deux : reconnaître une dérive de contexte à trois signes, avant qu'elle ne coûte une
+              session. Trois : écrire un résumé de reprise, c'est-à-dire le texte minimal qui permet de
+              rouvrir une session propre sans rien perdre de ce qui a été établi.
+
+              Ce que cette séance ne fera pas : construire une mémoire persistante ni une base
+              documentaire. Ce sont des sujets des parties ultérieures. Ici on gère un budget, et on
+              apprend à le dépenser.
+            figures:
+              - nom: trois-memoires.svg
+                legende: "Trois natures d'information, trois durées de vie, trois endroits où les ranger"
+          - titre: "Le problème d'abord : la session qui ne sait plus"
+            texte: >-
+              Deux heures de travail. L'agent a lu douze fichiers, proposé trois approches, été corrigé
+              deux fois, abandonné une piste. Vous lui demandez maintenant une modification simple, et
+              il la fait sur la version du fichier qu'il avait lue au début, pas sur celle qu'il a
+              lui-même écrite il y a quarante minutes.
+
+              Ce n'est ni une panne ni de la négligence. Tout est encore dans la fenêtre : la version
+              ancienne, la version nouvelle, la piste abandonnée, les deux corrections. Rien n'y est
+              marqué comme périmé. Et l'article Lost in the Middle, publié dans TACL en 2024, dit
+              l'autre moitié : ce qui se trouve au milieu d'un long contexte est moins bien retrouvé que
+              ce qui se trouve aux extrémités. Vos quarante minutes du milieu sont précisément la zone
+              la moins lue.
+
+              Il y a pire, et c'est silencieux. Plus la fenêtre est remplie de choses contradictoires,
+              plus la réponse devient plausible plutôt que juste : l'agent produit une synthèse de tout
+              ce qu'il voit, y compris de ce que vous aviez écarté.
+            figures:
+              - nom: source-lost-in-the-middle.png
+                legende: "Exactitude selon la position de l'information dans le contexte, d'après Liu et al., TACL 2024"
+          - titre: "La notion : trois natures d'information"
+            texte: >-
+              Tout ce que vous donnez à un agent appartient à l'une de trois familles, et les confondre
+              est l'erreur la plus coûteuse de la journée.
+
+              La règle durable vaut pour tout le projet et pour toutes les sessions : la pile technique,
+              les conventions, ce qui est interdit, la façon de lancer les tests. Elle ne se répète pas
+              dans chaque message : elle se range dans un fichier de mémoire de projet, que la séance 04
+              met en place. Sa durée de vie est celle du dépôt.
+
+              Le contexte de tâche vaut pour la session en cours et pour elle seule : le symptôme qu'on
+              cherche, les deux fichiers concernés, la décision qu'on vient de prendre. Sa durée de vie
+              est l'heure qui vient. Il n'a rien à faire dans un fichier de règles, et c'est l'erreur
+              inverse, tout aussi fréquente.
+
+              Le document de référence est volumineux et consultable : une spécification, un contrat
+              d'interface, une documentation. Il ne se colle pas dans la fenêtre ; on en donne l'extrait
+              utile, ou on le laisse là où l'agent peut aller le lire. La partie I a chiffré ce que coûte
+              le réflexe inverse.
+            tableaux:
+              - titre: "Trois natures, trois endroits, trois durées de vie"
+                entetes: ["Nature", "Où elle se range", "Combien de temps elle vit"]
+                lignes:
+                  - ["Règle durable", "Un fichier de mémoire de projet, versionné", "La vie du dépôt"]
+                  - ["Contexte de tâche", "Le fil de la session, et nulle part ailleurs", "L'heure qui vient"]
+                  - ["Document de référence", "Sur le disque, lu à la demande ou par extrait", "Jusqu'à la prochaine version du document"]
+          - titre: "Trois signes de dérive, et le geste qui coupe"
+            texte: >-
+              La dérive se reconnaît avant qu'elle ne coûte, à condition de savoir quoi regarder.
+
+              Premier signe : la contradiction. L'agent affirme maintenant le contraire de ce qu'il
+              affirmait tout à l'heure, sur un point qu'aucune information nouvelle n'a touché.
+
+              Deuxième signe : la régression. Il revient sur une piste que vous aviez explicitement
+              écartée, ou il réintroduit un code que vous aviez fait supprimer.
+
+              Troisième signe : la version périmée. Il modifie un fichier dans l'état où il l'a lu la
+              première fois, en ignorant ce qu'il y a écrit depuis.
+
+              Le geste qui coupe tient en trois temps, et il prend cinq minutes. Un : demandez un résumé
+              de ce qui a été établi, décisions prises, décisions écartées avec leur raison, état réel
+              des fichiers, prochaine étape. Deux : relisez ce résumé et corrigez-le, c'est la partie
+              que personne ne fait et c'est la seule qui compte, car un résumé produit par une session
+              qui dérive porte la dérive. Trois : ouvrez une session neuve avec ce résumé pour seul
+              contexte.
+
+              Claude Code porte les commandes qui servent ce geste : de quoi vider la fenêtre, de quoi
+              la condenser, et de quoi voir ce qui l'occupe. La séance 04 les met en main ; ce qui compte
+              ici est de savoir quand s'en servir, car aucune commande ne décide à votre place.
+            figures:
+              - nom: etat-reprise.svg
+                legende: "Ce qu'un résumé de reprise doit porter pour qu'une session neuve ne reparte pas de zéro"
+          - titre: "Ce qu'on donne : l'extrait plutôt que le fichier"
+            texte: >-
+              Le réflexe de coller un fichier entier vient d'une peur raisonnable : si je ne donne pas
+              tout, il va manquer quelque chose. Elle se corrige par une mesure et non par un principe.
+
+              Donnez l'extrait, et demandez explicitement à l'agent de dire ce qui lui manque. S'il
+              répond qu'il lui faudrait la définition de telle fonction, vous la lui donnez, et vous
+              aurez envoyé deux extraits au lieu de trois cents lignes. S'il ne demande rien et se
+              trompe, vous venez d'apprendre que votre extrait était mal choisi, ce qui est aussi une
+              information.
+
+              Trois choses se donnent presque toujours en entier, parce qu'elles sont courtes et
+              qu'elles portent le contrat : la signature publique du module concerné, le test qui
+              échoue, et le message d'erreur complet. Trois choses ne se donnent presque jamais en
+              entier : un fichier de plus de deux cents lignes, une documentation de bibliothèque, un
+              journal d'exécution.
+
+              Pour un découpage qui garde du sens, la règle de la partie I s'applique : un extrait doit
+              rester compréhensible seul. Un morceau de fonction coupé au milieu d'une condition coûte
+              plus cher qu'il ne rapporte.
+            figures:
+              - nom: decoupage-documents.svg
+                legende: "Découper sans perdre le sens : ce qu'un extrait doit emporter avec lui"
+          - titre: "À la main : ouvrir la fenêtre et compter"
+            texte: >-
+              Cette mesure change la façon de travailler, et elle prend vingt minutes.
+
+              Travaillez une heure sur une tâche réelle, normalement, sans vous surveiller. Puis
+              arrêtez-vous et faites l'inventaire de ce que contient votre session : combien de fichiers
+              lus, combien le sont encore utiles, combien de pistes abandonnées y traînent, combien de
+              fois la même information a été répétée.
+
+              Classez ensuite chaque élément dans les trois natures. Vous trouverez presque toujours la
+              même chose : des règles durables répétées à la main dans trois messages, et qui devraient
+              être dans un fichier ; du contexte de tâche périmé qui n'a jamais été marqué comme tel ;
+              et un ou deux documents de référence collés en entier dont trois lignes servaient.
+
+              Terminez par le calcul de la partie I appliqué à votre propre session : ce que pèse
+              l'ensemble en jetons, et ce que cela aura coûté, puisque tout cela est renvoyé à chaque
+              tour. C'est ce chiffre, et non un principe, qui vous fera nettoyer la prochaine fois.
+            figures:
+              - nom: cout-par-etapes.svg
+                legende: "Où part le budget d'une session : ce que chaque étape ajoute à la fenêtre"
+          - titre: "Les pièges de la séance"
+            texte: >-
+              Quatre pièges.
+
+              Le premier est de ranger du contexte de tâche dans les règles durables. « Attention, le
+              bug vient du cache » n'est vrai que cette semaine. Dans un fichier de règles, cette phrase
+              survivra au bug et orientera toutes les sessions suivantes vers une piste morte.
+
+              Le deuxième est de faire confiance à un résumé non relu. Une session qui dérive produit un
+              résumé qui dérive, et vous repartirez proprement dans la mauvaise direction, ce qui est
+              pire que de patauger dans la bonne.
+
+              Le troisième est de croire qu'une grande fenêtre dispense de choisir. Elle permet de
+              mettre plus de choses ; elle ne les fait pas mieux lire, et Lost in the Middle le mesure.
+
+              Le quatrième est de nettoyer au mauvais moment. Vider la fenêtre juste avant une étape qui
+              dépend de ce qui vient d'être établi coûte une reconstruction complète. On nettoie entre
+              deux tâches, jamais au milieu d'une.
+            figures:
+              - nom: graphe-recouvrement.svg
+                legende: "Ce qui se recouvre entre deux tâches, et ce qui peut être jeté sans rien perdre"
+          - titre: "Le livrable de la séance"
+            texte: >-
+              Vous rendez un inventaire de session, un modèle de résumé de reprise, et la mesure qui va
+              avec.
+
+              L'inventaire porte sur une heure de travail réelle : ce qui a été lu, ce qui servait
+              encore, ce qui était périmé, et le classement de chaque élément dans les trois natures. Il
+              se termine par le poids total en jetons et le coût que cela représente.
+
+              Le modèle de résumé de reprise est un texte à trous, le vôtre, que vous réemploierez :
+              décisions prises, décisions écartées avec leur raison, état réel des fichiers touchés,
+              prochaine étape, et ce qu'il ne faut surtout pas refaire.
+
+              Le critère de réussite se vérifie sans vous : donnez votre résumé de reprise à un camarade
+              et demandez-lui de poursuivre la tâche. S'il reprend sans vous poser de question, le
+              modèle tient. S'il en pose une, ajoutez un trou.
+          - titre: "Sources de la séance"
+            texte: >-
+              L'article de Liu et ses coauteurs est le seul article de recherche de cette séance, et il
+              porte toute la partie théorique : si remplir une grande fenêtre dégrade les réponses, tout
+              le reste en découle.
+
+              Les trois autres sources sont des références de fournisseur, qui changent. Ce qui compte
+              dans la documentation sur la mémoire n'est pas la liste des commandes mais la hiérarchie
+              des fichiers, qui, elle, se retrouve de version en version. Vérifiez les noms de commande
+              le jour où vous vous en servez, pas le jour où vous lisez ceci.
+            tableaux:
+              - titre: "Les sources de cette séance"
+                entetes: [Source, Date, Adresse]
+                lignes:
+                  - ["Liu et al., Lost in the Middle, TACL", 2024, "https://aclanthology.org/2024.tacl-1.9/"]
+                  - ["Documentation Claude Code, la mémoire de projet", "consultée en 2026", "https://code.claude.com/docs/en/memory"]
+                  - ["Anthropic, Best practices for Claude Code", "consulté en 2026", "https://www.anthropic.com/engineering/claude-code-best-practices"]
+                  - ["Anthropic, documentation de la mise en cache de prompts", "consultée en 2026", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : toute information destinée à un agent est une règle durable, un contexte de tâche ou
+              un document de référence, et chacune a son endroit et sa durée de vie.
+
+              Deux : une règle durable se range dans un fichier de mémoire de projet et ne se répète pas
+              dans les messages ; un contexte de tâche n'a rien à faire dans un fichier de règles.
+
+              Trois : une session dérive, et cela se reconnaît à trois signes, la contradiction, la
+              régression, et la modification faite sur une version périmée du fichier.
+
+              Quatre : le geste qui coupe tient en trois temps, faire résumer, relire et corriger le
+              résumé, rouvrir une session neuve avec lui pour seul contexte.
+
+              Cinq : la deuxième étape est celle que personne ne fait, et c'est la seule qui compte, car
+              une session qui dérive produit un résumé qui dérive.
+
+              Six : on donne l'extrait et on demande ce qui manque, plutôt que le fichier entier ; la
+              signature publique, le test qui échoue et le message d'erreur font exception.
+
+              Sept : on nettoie entre deux tâches, jamais au milieu d'une.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les trois natures, retenez trois durées : la vie du dépôt, l'heure qui vient, jusqu'à
+              la prochaine version. Une information mal rangée est une information dont vous vous êtes
+              trompé de durée.
+
+              Pour la dérive, retenez le fichier modifié dans sa version périmée. C'est le signe le plus
+              visible, et celui qui coûte le plus cher quand on le manque.
+
+              Pour le résumé de reprise, retenez qu'il doit porter ce qu'on a écarté, et pourquoi. Sans
+              cela, la session neuve repartira joyeusement sur la piste morte.
+
+              Pour le moment du nettoyage, retenez qu'on balaie entre deux services, pas pendant le coup
+              de feu.
+        travaux_pratiques: >-
+          Travail guidé, environ 3 h. Travaillez d'abord une heure normalement, sans vous surveiller :
+          une session qu'on soigne parce qu'on sait qu'on va la mesurer n'apprend rien. Faites ensuite
+          l'inventaire et le classement en trois natures, puis le calcul du poids en jetons. Écrivez
+          votre modèle de résumé de reprise, employez-le pour de bon sur la tâche en cours, et terminez
+          par l'épreuve : un camarade reprend la tâche avec votre seul résumé. Chaque question qu'il
+          pose est un trou à ajouter au modèle.
+        mise_en_situation: >-
+          Un développeur de votre équipe range dans le fichier de règles du projet la phrase : « le
+          module de facturation a un bug sur les arrondis, ne pas s'y fier ». Six mois plus tard le bug
+          est corrigé depuis longtemps, et toutes les sessions continuent d'éviter le module. Répondez
+          en dix lignes au plus : nommez l'erreur de classement, dites où cette phrase aurait dû vivre,
+          proposez une règle d'écriture qui empêche ce cas de se reproduire, et indiquez ce que vous
+          mettriez en place pour que les règles périmées se voient.
+        livrable: >-
+          Un inventaire d'une heure de session réelle (ce qui a été lu, ce qui servait encore, ce qui
+          était périmé, le classement de chaque élément dans les trois natures, le poids total en jetons
+          et son coût) ; un modèle de résumé de reprise à trous, le vôtre, portant décisions prises,
+          décisions écartées avec leur raison, état réel des fichiers, prochaine étape et ce qu'il ne
+          faut pas refaire ; et le relevé des questions posées par le camarade qui a repris la tâche
+          avec ce seul résumé.
+        quiz:
+          - question: "Où se range la phrase « les tests se lancent avec make test » ?"
+            options: ["Dans le fil de la session en cours", "Dans un fichier de mémoire de projet, versionné", "Dans un document de référence consultable à la demande", "Nulle part : l'agent le devine"]
+            bonnes: [2]
+            explication: "C'est une règle durable : elle vaut pour tout le projet et toutes les sessions. La répéter à la main dans chaque message la fait payer à chaque appel."
+          - question: "Quel signe de dérive coûte le plus cher quand on le manque ?"
+            options: ["L'agent modifie un fichier dans la version où il l'a lu la première fois", "L'agent répond plus lentement", "L'agent emploie un vocabulaire plus technique", "L'agent propose plusieurs options"]
+            bonnes: [1]
+            explication: "Tout est encore dans la fenêtre, l'ancienne version comme la nouvelle, et rien n'y est marqué périmé. La modification part sur un état qui n'existe plus."
+          - question: "Quelle étape du geste de reprise est celle que personne ne fait ?"
+            options: ["Demander un résumé", "Relire et corriger le résumé", "Ouvrir une session neuve", "Fermer l'ancienne session"]
+            bonnes: [2]
+            explication: "Une session qui dérive produit un résumé qui dérive. Sans relecture, vous repartez proprement dans la mauvaise direction, ce qui est pire que de patauger dans la bonne."
+          - question: "Que fait-on plutôt que coller un fichier entier ?"
+            options: ["On réduit la température du modèle", "On donne l'extrait et on demande explicitement ce qui manque", "On augmente la fenêtre de contexte", "On découpe le fichier en dix morceaux égaux"]
+            bonnes: [2]
+            explication: "S'il demande une définition, vous l'ajoutez : deux extraits au lieu de trois cents lignes. S'il ne demande rien et se trompe, vous savez que l'extrait était mal choisi."
+          - question: "Quand nettoie-t-on la fenêtre de contexte ?"
+            options: ["Dès qu'elle dépasse la moitié de sa capacité", "Entre deux tâches, jamais au milieu d'une", "Toutes les trente minutes", "Juste avant l'étape la plus difficile"]
+            bonnes: [2]
+            explication: "Vider la fenêtre avant une étape qui dépend de ce qui vient d'être établi coûte une reconstruction complète. On balaie entre deux services, pas pendant le coup de feu."
