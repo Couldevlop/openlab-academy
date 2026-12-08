@@ -199,3 +199,19 @@ class TestLegendeVisibleParLApprenant(unittest.TestCase):
         for bloc in self.blocs:
             self.assertIn("font-size", bloc)
             self.assertIn("color", bloc)
+
+    def test_la_legende_se_distingue_du_texte_dessine_dans_la_figure(self):
+        """Visible ne suffit pas : il faut qu'on voie que c'est une légende.
+
+        Les figures du parcours se terminent par une phrase explicative dessinée *dans* le SVG,
+        en petit gris. Rétablie juste dessous, dans le même registre et sans séparation, la
+        légende se lit comme la dernière ligne du dessin : l'apprenant ne sait plus où finit
+        l'image et où commence le commentaire. Deux marques typographiques suffisent à trancher,
+        et aucune ne demande de redessiner quoi que ce soit : l'italique, et un filet à gauche
+        qui donne à la légende un bord que le dessin n'a pas.
+        """
+        for bloc in self.blocs:
+            self.assertIn("font-style: italic", bloc,
+                          "la légende doit se distinguer du texte dessiné dans la figure")
+            self.assertIn("border-left", bloc,
+                          "un filet à gauche sépare la légende du bas du dessin")
