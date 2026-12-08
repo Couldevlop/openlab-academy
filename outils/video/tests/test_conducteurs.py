@@ -29,14 +29,28 @@ except ImportError:  # pragma: no cover - vrai sur la chaine, faux sur le poste
     RENDU_POSSIBLE = False
 
 
-PLAN = RACINE.parents[1] / "docs" / "Ressources" / "plan-tournage-ia-agentique.md"
-# Une ligne de capsule visage : « | I.1.4 | titre | 6 min | **visage** | »
-LIGNE_VISAGE = re.compile(r"^\|\s*([IV]+\.[0-9J]+\.[0-9]+)\s*\|[^|]*\|[^|]*\|\s*\*\*visage\*\*")
+RESSOURCES = RACINE.parents[1] / "docs" / "Ressources"
+
+# Un plan par filière, et le nombre de capsules visage qu'il doit annoncer. Le compte est écrit
+# ici plutôt que déduit : c'est le garde-fou de la lecture, et sans lui les deux tests suivants
+# passeraient tranquillement sur un plan dont la regex ne reconnaît plus une seule ligne.
+PLANS = {
+    "plan-tournage-ia-agentique.md": 12,  # quatre parties, trois capsules visage chacune
+    "plan-tournage-vibecoding.md": 3,     # partie I seule pour l'instant ; neuf parties à venir
+}
+# Une ligne de capsule visage : « | I.1.4 | titre | 6 min | **visage** | », et le même avec le
+# préfixe de filière : « | VC.I.4.4 | … ». Le préfixe existe parce que les deux filières
+# numérotent leurs parties en chiffres romains à partir de I, et que les clés vivent dans une
+# seule table.
+LIGNE_VISAGE = re.compile(
+    r"^\|\s*((?:[A-Z]{2}\.)?[IVX]+\.[0-9J]+\.[0-9]+)\s*\|[^|]*\|[^|]*\|\s*\*\*visage\*\*")
 
 
-def capsules_visage() -> set[str]:
-    """Les numéros de capsules que le plan veut face caméra."""
-    return {m.group(1) for ligne in PLAN.read_text(encoding="utf-8").splitlines()
+def capsules_visage(*plans: str) -> set[str]:
+    """Les numéros de capsules que les plans veulent face caméra."""
+    return {m.group(1)
+            for plan in (plans or tuple(PLANS))
+            for ligne in (RESSOURCES / plan).read_text(encoding="utf-8").splitlines()
             if (m := LIGNE_VISAGE.match(ligne))}
 
 
@@ -46,9 +60,15 @@ def capsules_ecrites() -> set[str]:
 
 
 class TestLePlanEtLesConducteursSeRepondent(unittest.TestCase):
-    def test_le_plan_annonce_bien_douze_capsules_face_camera(self):
-        """Garde-fou de la lecture : si ce compte bouge, les deux tests suivants perdent leur sens."""
-        self.assertEqual(len(capsules_visage()), 12)
+    def test_chaque_plan_annonce_le_nombre_de_capsules_visage_attendu(self):
+        """Garde-fou de la lecture : si un compte bouge, les deux tests suivants perdent leur sens.
+
+        Compté plan par plan, et non en bloc : une regex qui cesserait de reconnaître les lignes
+        d'un seul des deux passerait inaperçue dans un total, l'autre plan comblant le compte.
+        """
+        for plan, attendu in PLANS.items():
+            with self.subTest(plan):
+                self.assertEqual(len(capsules_visage(plan)), attendu)
 
     def test_chaque_capsule_visage_a_son_conducteur(self):
         """Sans conducteur, la capsule se découvre le jour de la prise, prompteur vide."""

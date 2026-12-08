@@ -33,10 +33,17 @@ def _paiements(user: str) -> list[dict[str, str]]:
 
 def droits(user: str) -> dict:
     """Écrans des agents : Intendance (intendant, administrateur), Finances (administrateur), Pilotage
-    (administrateur, responsable pédagogique) ; page de paiement de chaque parcours payant de l'apprenant."""
+    (administrateur, responsable pédagogique), Vidéos (administrateur) ; page de paiement de chaque
+    parcours payant de l'apprenant.
+
+    Ce que cette fonction rend décide de ce que la barre de navigation affiche, et rien d'autre :
+    chaque API refait le contrôle pour elle-même, parce qu'un lien caché n'a jamais protégé un
+    point d'entrée.
+    """
     roles = set(frappe.get_roles(user))
     return {"intendance": bool(ROLES_AGENTS & roles), "finances": "System Manager" in roles,
-            "pilotage": bool({"System Manager", RESPONSABLE_PEDAGOGIQUE} & roles), "paiements": _paiements(user)}
+            "pilotage": bool({"System Manager", RESPONSABLE_PEDAGOGIQUE} & roles),
+            "videos": "System Manager" in roles, "paiements": _paiements(user)}
 
 
 def get_context(context) -> None:

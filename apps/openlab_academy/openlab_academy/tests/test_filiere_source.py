@@ -125,9 +125,10 @@ class TestFilieresLivrees(unittest.TestCase):
                   for f, p in zip(sorted(PARCOURS_DIR.glob("*.yaml")),
                                   charger_dossier(PARCOURS_DIR))}
         filieres = charger_filieres(FILIERES_DIR, titres)
-        self.assertEqual([f.cle for f in filieres], ["agents-ia", "devops"])
-        self.assertEqual([f.nombre for f in filieres], [4, 9])
+        self.assertEqual([f.cle for f in filieres], ["agents-ia", "devops", "vibecoding"])
+        self.assertEqual([f.nombre for f in filieres], [4, 9, 10])
         self.assertEqual(filieres[1].rang_lisible(9), "9 sur 9")
+        self.assertEqual(filieres[2].rang_lisible(10), "10 sur 10")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="860" height="370" role="img" aria-label="Relire un diff produit par un agent">
+<title>Relire un diff produit par un agent</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="860" height="370" fill="var(--surface)"/>
+<text x="430" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un diff d&#x27;agent est cohérent, formaté, commenté : il a toutes les apparences du code relu.</text>
+<text x="430" y="64" text-anchor="middle" font-size="12" fill="var(--encre2)">La méthode qui tient commence donc par l&#x27;inverse de l&#x27;instinct.</text>
+<rect x="40" y="98" width="248" height="104" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="164" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">1 · La liste des fichiers</text>
+<text x="164" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">cherchez celui que vous</text>
+<text x="164" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">n&#x27;attendiez pas</text>
+<path d="M 290 150 L 304 150" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="308" y="98" width="248" height="104" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="432" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">2 · Les suppressions</text>
+<text x="432" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">elles se lisent moins bien</text>
+<text x="432" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">et coûtent plus cher</text>
+<path d="M 558 150 L 572 150" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="576" y="98" width="248" height="104" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="700" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">3 · Les tests</text>
+<text x="700" y="150" text-anchor="middle" font-size="11" fill="var(--encre2)">un test modifié pour passer</text>
+<text x="700" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">n&#x27;est plus un test</text>
+<text x="430" y="192" text-anchor="middle" font-size="10.5" fill="var(--attenue)">puis : qu&#x27;est-ce qui a été touché sans rapport avec la tâche ?</text>
+<rect x="90" y="226" width="680" height="86" rx="8" class="b-s3" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="430" y="250" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--s3)">Votre vitesse de relecture est un chiffre, et il dicte la taille des tâches</text>
+<text x="430" y="272" text-anchor="middle" font-size="11" fill="var(--encre2)">lignes acceptées sur une semaine, divisées par le temps passé à les lire</text>
+<text x="430" y="298" text-anchor="middle" font-size="10.5" fill="var(--encre2)">trois cents lignes par heure et une session qui en produit mille deux cents : la tâche est quatre fois trop grosse</text>
+<text x="430" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Ce n&#x27;est pas un problème de discipline, c&#x27;est un problème de découpage.</text>
+<text x="430" y="366" text-anchor="middle" font-size="11" fill="var(--attenue)">Posez la limite avant de lancer : au-delà, on valide ce qui est relu et on ouvre une nouvelle tâche.</text>
+</svg>

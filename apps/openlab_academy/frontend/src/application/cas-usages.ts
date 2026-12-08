@@ -28,12 +28,14 @@ import type {
   DepotPilotage,
   DepotRelecture,
   DepotRetour,
+  DepotVideos,
   Horloge,
   Navigateur,
   Session,
 } from './ports'
 import { ConsulterRelectures, EnvoyerRelecture, GarderBrouillon, OuvrirRelecture } from './relecture'
 import { ConsulterAccuse, ConsulterRetour } from './retour'
+import { ConsulterVideos, DeposerVideo } from './videos'
 
 export interface Ports {
   compte: Compte
@@ -43,6 +45,7 @@ export interface Ports {
   paiement: DepotPaiement
   intendance: DepotIntendance
   pilotage: DepotPilotage
+  videos: DepotVideos
   session: Session
   navigateur: Navigateur
   brouillons: DepotBrouillons
@@ -51,6 +54,8 @@ export interface Ports {
 
 export function creerCasUsages(p: Ports) {
   return {
+    consulterVideos: new ConsulterVideos(p.videos),
+    deposerVideo: new DeposerVideo(p.videos),
     consulterFile: new ConsulterFile(p.correction),
     ouvrirCopie: new OuvrirCopie(p.correction),
     enregistrerCorrection: new EnregistrerCorrection(p.correction),

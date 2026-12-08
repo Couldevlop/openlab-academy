@@ -1,0 +1,26 @@
+# Le parcours Vibecoding : dix sous-parcours autonomes, pris dans cet ordre.
+# Chacun reprend une journée du programme de référence
+# (docs/Programme_Vibecoding_Claude_Code_OpenLab_Academy.md), développée en séances de trois heures.
+# L'ordre de cette liste *est* la progression affichée. Aucun rang n'est écrit ailleurs.
+cle: vibecoding
+titre: "Vibecoding avec Claude Code : de l'idée à l'application testée, sécurisée et déployée"
+introduction: >-
+  Dix sous-parcours autonomes, de ce qu'un modèle de langage sait faire jusqu'à l'application déployée et
+  défendue. Chacun se suit seul et se certifie seul ; pris dans l'ordre, ils mènent de la première
+  instruction donnée à un agent au logiciel dont on sait prouver la qualité et la sécurité. Un projet fil
+  rouge commun les traverse : une application de gestion de demandes, cadrée, construite, testée, auditée,
+  déployée, puis soutenue.
+couverture: couverture-filiere-vibecoding.svg
+domaine: ia
+teinte: Green
+membres:
+  - 23-vibecoding-culture-ia
+  - 24-vibecoding-prompting-et-claude-code
+  - 25-vibecoding-cadrage-et-mvp
+  - 26-vibecoding-construire-l-application
+  - 27-vibecoding-outiller-l-agent
+  - 28-vibecoding-qualite-et-tests
+  - 29-vibecoding-securite-du-code
+  - 30-vibecoding-securite-en-fonctionnement
+  - 31-vibecoding-deploiement-et-exploitation
+  - 32-vibecoding-soutenance

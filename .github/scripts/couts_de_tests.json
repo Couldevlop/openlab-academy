@@ -8,7 +8,8 @@
       "46311293676",
       "46332983006",
       "local-2026-12-04-poste",
-      "local-2026-12-05-poste"
+      "local-2026-12-05-poste",
+      "local-2026-12-08-poste"
     ],
     "amorcage_par_module_s": 6.0
   },
@@ -120,6 +121,7 @@
     "test_retours": 0.0,
     "test_retrait_catalogue_frappe": 39.6,
     "test_securite": 8.1,
+    "test_semis": 7.5,
     "test_site_api_demande": 71.2,
     "test_site_public": 17.0,
     "test_soumettre_copie": 0.0,
@@ -132,6 +134,8 @@
     "test_verrou_frappe": 18.7,
     "test_video_lecon_frappe": 5.4,
     "test_video_publication": 0.1,
+    "test_videos_api": 122.1,
+    "test_videos_domaine": 0.1,
     "test_visibilite": 0.0,
     "test_visibilite_frappe": 141.4,
     "test_yaml_source": 3.9

@@ -1,0 +1,28 @@
+# Sous-parcours 10 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 10 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding X : finalisation, preuves et soutenance"
+short_introduction: >-
+  Livrer, puis expliquer ce qu'on a livré : le code, les preuves, l'outillage de l'agent
+  et ce qui reste à faire.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> La condition de réussite n'est pas que l'application marche : c'est que l'apprenant explique les parties du code qu'il livre, justifie chaque droit accordé à l'agent et qualifie ce que les scans ont rendu.</p>
+  <p><b>Prérequis :</b> les neuf premières parties, et le fil rouge déployé en démonstration.</p>
+  <p><b>Format :</b> quatre séances d'environ trois heures, un livrable par séance, et le projet final soutenu.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 10 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une répétition de présentation. Ce qui est noté est la preuve, pas la diapositive.</p>
+couverture: couverture-vibecoding-soutenance.svg
+tags: [Vibecoding, Soutenance, Preuves, Revue de dépôt, Retour d'expérience]
+card_gradient: Purple
+programme:
+  - titre: "Bloc 1 — Finir et prouver"
+    seances:
+      - "01 · Revue du dépôt et des changements produits par l'agent"
+      - "02 · Rejouer tests, scans et construction : connaître ses résultats"
+      - "03 · Qualifier les anomalies restantes et écrire les limites connues"
+  - titre: "Bloc 2 — Défendre"
+    seances:
+      - "04 · Projet final : démonstration, architecture, outillage de l'agent, preuves de sécurité"

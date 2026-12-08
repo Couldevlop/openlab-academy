@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Orienter, interdire, garantir">
+<title>Orienter, interdire, garantir</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="350" fill="var(--surface)"/>
+<rect x="36" y="100" width="270" height="150" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="171" y="128" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Orienter</text>
+<text x="171" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre)">un fichier d&#x27;instructions</text>
+<line x1="66" y1="168" x2="276" y2="168" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="171" y="192" text-anchor="middle" font-size="11" fill="var(--encre2)">lu et pondéré, d&#x27;autant moins</text>
+<text x="171" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">que la fenêtre se remplit</text>
+<text x="171" y="236" text-anchor="middle" font-size="10.5" fill="var(--attenue)">partie II, séance 04</text>
+<path d="M 308 175 L 324 175" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="326" y="100" width="270" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="461" y="128" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Interdire</text>
+<text x="461" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre)">un refus de permission</text>
+<line x1="356" y1="168" x2="566" y2="168" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="461" y="192" text-anchor="middle" font-size="11" fill="var(--encre2)">dans le périmètre où</text>
+<text x="461" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">ce refus s&#x27;applique</text>
+<text x="461" y="236" text-anchor="middle" font-size="10.5" fill="var(--attenue)">partie II, séance 05</text>
+<path d="M 598 175 L 614 175" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="616" y="100" width="270" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="751" y="128" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Garantir</text>
+<text x="751" y="152" text-anchor="middle" font-size="11.5" fill="var(--encre)">un mécanisme avant l&#x27;appel</text>
+<line x1="646" y1="168" x2="856" y2="168" stroke="var(--grille)" stroke-width="1.5"/>
+<text x="751" y="192" text-anchor="middle" font-size="11" fill="var(--encre2)">il refuse, quoi que</text>
+<text x="751" y="210" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;agent décide</text>
+<text x="751" y="236" text-anchor="middle" font-size="10.5" fill="var(--attenue)">partie V</text>
+<text x="450" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un fichier d&#x27;instructions est du contexte, pas de la configuration appliquée.</text>
+<text x="450" y="64" text-anchor="middle" font-size="12" fill="var(--encre2)">Pour empêcher une action quoi que l&#x27;agent décide, il faut un mécanisme qui s&#x27;exécute avant l&#x27;outil.</text>
+<rect x="150" y="276" width="600" height="50" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="var(--critique)">La faute qui coûte le plus cher</text>
+<text x="450" y="316" text-anchor="middle" font-size="11" fill="var(--encre2)">ranger une règle dans « garantir » alors qu&#x27;une phrase dans un fichier la porte seule</text>
+<text x="450" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre2)">Elle ne casse rien tout de suite : elle donne le sentiment d&#x27;être protégé.</text>
+</svg>

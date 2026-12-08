@@ -618,6 +618,7 @@ blocs:
             explication: "Rien n'empêche un agent de 2026 de tourner en rond : c'est la borne écrite qui l'arrête. L'histoire montre que la promesse « cette fois c'est différent » revient à chaque cycle, alors qu'une borne, elle, se vérifie."
       - num: "02"
         title: Les modèles de langage, de l'intérieur
+        video: 19-agents-ia-comprendre/s02-intro.mp4
         contenu: >-
           Un agent est un modèle de langage branché sur des outils. Tant que le modèle reste une boîte
           noire, ses échecs paraissent arbitraires. Cette séance ouvre la boîte : ce qu'est vraiment un
@@ -1658,6 +1659,7 @@ blocs:
             explication: "Un modèle ouvert de taille modeste appelle des outils et garde les données sur place. Ce qu'il perd se mesure : le suivi d'instructions et la tenue sur les tâches longues. Cela se compense par des consignes plus courtes et un contrôle humain plus présent."
       - num: "03"
         title: Le prompting, pratiques qui tiennent à la mesure
+        video: 19-agents-ia-comprendre/s03-intro.mp4
         contenu: >-
           Le prompt d'un agent n'est pas une conversation : c'est un composant versionné, testé et mesuré,
           qui décide du choix des outils et de la forme des sorties. Cette séance donne les couches d'un

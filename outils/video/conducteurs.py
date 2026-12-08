@@ -5,9 +5,12 @@ en compte douze sur cent seize, trois par sous-parcours — ouverture de la part
 remise du jalon. Tout le reste se tourne en capture d'écran avec voix, et n'a donc pas de
 conducteur à lire face caméra.
 
-Les douze y sont : quatre ouvertures de partie, quatre mises en garde, quatre remises de jalon.
-`tests/test_conducteurs.py` confronte cette table au plan ligne à ligne, dans les deux sens — une
-capsule visage sans conducteur se découvrirait sinon le jour de la prise, prompteur vide.
+Deux filières y vivent, et leurs clés ne se mélangent pas. IA agentique en compte douze : quatre
+ouvertures de partie, quatre mises en garde, quatre remises de jalon. Vibecoding apporte les
+siennes sous le préfixe `VC.`, trois par partie et dans le même ordre, à mesure que les parties
+s'écrivent. `tests/test_conducteurs.py` confronte cette table aux deux plans de tournage ligne à
+ligne, dans les deux sens — une capsule visage sans conducteur se découvrirait sinon le jour de la
+prise, prompteur vide.
 
 Chaque phrase dite vient de la séance ou de l'énoncé de jalon qu'elle annonce. Rien n'est ajouté
 ici : ces textes se lisent face caméra, sous le nom du formateur, et une phrase inventée coûterait
@@ -449,6 +452,140 @@ CONDUCTEURS = [
          ("1:16 – 1:24   La fin", [
              "Merci d'avoir fait ce chemin.",
              "À vous de jouer.",
+         ]),
+         ("Puis générique", [GENERIQUE]),
+     ]),
+
+    # --- Filiere Vibecoding, partie I. Plan : docs/Ressources/plan-tournage-vibecoding.md ---
+    # Les cles portent le prefixe « VC. » : sans lui, « I.1.1-ouverture » ecraserait le prompteur
+    # de la filiere IA agentique, qui porte deja cette cle, et le test des cles en double ne le
+    # verrait pas puisque les deux tables n'en font qu'une.
+    ("VC.I.1.1-ouverture",
+     "VC.I.1.1 — Ce que vous allez construire, et ce qu'on attend de vous",
+     "Ouverture de la filière Vibecoding et de la partie I, face caméra, plein cadre",
+     [
+         ("0:00 – 0:12   Qui parle", [
+             "Bonjour.",
+             "Je suis Waopron Coulibaly, passionné d'intelligence artificielle, comme vous.",
+             "Le parcours que je m'apprête à entamer avec vous s'intitule « Vibecoding ».",
+             SILENCE,
+         ]),
+         ("0:12 – 0:30   Ce que promet le parcours", [
+             "Il va de l'idée jusqu'à l'application testée, sécurisée et déployée.",
+             "Écrite avec un agent, pas à sa place.",
+             "Ce que vous venez de voir tourner, c'est ce que vous aurez à la fin.",
+             "Une application de gestion de demandes, avec ses tests et ses preuves.",
+         ]),
+         ("0:30 – 0:52   Comment il est fait", [
+             "Dix parties, cinquante-trois séances de trois heures.",
+             "Chaque partie se suit et se certifie seule.",
+             "Prises dans l'ordre, elles forment une progression complète.",
+             "Un projet fil rouge commun les traverse :",
+             "les neuf premières parties en déposent une pièce,",
+             "la dixième la rend et la défend.",
+             SILENCE,
+         ]),
+         ("0:52 – 1:14   Ce qu'on vous demande", [
+             "Savoir lire du code, comprendre une application web, ouvrir un terminal.",
+             "Aucun prérequis en apprentissage automatique, aucune mathématique.",
+             "Ce qu'on vous demande, c'est de tenir votre grille de vérification dès la première séance,",
+             "et de ne jamais accepter une réponse que vous n'avez pas vérifiée.",
+             "Je serai heureux de faire ce chemin avec vous.",
+             "Alors, sans tarder, on commence par la partie I.",
+         ]),
+         ("Puis générique", [GENERIQUE]),
+     ]),
+
+    ("VC.I.1.1-suite",
+     "VC.I.1.1 (suite) — Ce que fait la partie I, et ce qu'elle ne fait pas",
+     "Enchaîne sur l'ouverture, sans coupure de plan",
+     [
+         ("0:00 – 0:12   Ce que fait cette partie", [
+             "Première partie : la culture IA dont un développeur a besoin.",
+             "Avant de confier une ligne de code à un agent.",
+             SILENCE,
+         ]),
+         ("0:12 – 0:30   Ce que vous saurez faire", [
+             "À la fin, vous saurez dire ce que calcule un modèle de langage,",
+             "ce qu'il ignore, et ce qu'il invente.",
+             "Vous saurez chiffrer ce que votre idée coûtera, avant de l'écrire.",
+             "Et vous saurez juger une réponse avec une grille écrite avant de l'avoir lue.",
+         ]),
+         ("0:30 – 0:44   Ce qu'elle ne fait pas", [
+             "Aucune ligne de code ici, aucun agent lancé, aucun outil appelé.",
+             "Tout cela vient à partir de la partie II,",
+             "et se conduit mieux une fois qu'on sait ce qu'on manipule.",
+             "Cette partie se ferme sur votre dossier de culture IA,",
+             "première des dix pièces que la soutenance relira.",
+         ]),
+         ("Puis générique", [GENERIQUE]),
+     ]),
+
+    ("VC.I.4.4",
+     "VC.I.4.4 — Ce que votre assistant fera sur votre projet",
+     "Mise en garde de la partie I, face caméra",
+     [
+         ("0:00 – 0:14   La mise en garde", [
+             "Une démonstration ne vous apprend rien.",
+             "Elle a été choisie par celui qui la montre.",
+             SILENCE,
+         ]),
+         ("0:14 – 0:36   Pourquoi elle ne suffit pas", [
+             "Rien, dans le calcul d'un modèle, ne distingue un souvenir d'une invention.",
+             "Les deux sortent du même tirage, avec la même assurance de ton.",
+             "Et cette assurance n'est pas un indice de vérité :",
+             "c'est un trait de style, appris sur des textes assurés.",
+             "Lui demander s'il est sûr ne vous apprend rien non plus,",
+             "parce que la réponse vient du même calcul que la précédente.",
+         ]),
+         ("0:36 – 0:58   Ce qui vaut à la place", [
+             "La seule mesure qui compte est la vôtre, sur vos propres cas.",
+             "Dix questions de votre domaine, dont vous connaissez la réponse.",
+             "Les réponses attendues écrites avant de poser la première question.",
+             "Deux pièges dedans : une prémisse fausse, et une chose qui n'existe pas.",
+             "C'est là que vous verrez ce que cet assistant fera sur votre projet.",
+             SILENCE,
+         ]),
+         ("0:58 – 1:10   Ce qu'on en garde", [
+             "Une grille écrite après avoir lu la réponse n'est pas une grille.",
+             "C'est une justification.",
+             "Écrivez-la avant, et faites-la exécuter par quelqu'un d'autre.",
+             "Chaque ligne qu'il ne sait pas appliquer est une ligne à réécrire.",
+         ]),
+         ("Puis générique", [GENERIQUE]),
+     ]),
+
+    ("VC.I.J.1",
+     "VC.I.J.1 — Ce qu'on vous demande de déposer, et ce qui ne compte pas",
+     "Remise du jalon I, face caméra",
+     [
+         ("0:00 – 0:12   Ce que ce jalon demande", [
+             "Ce jalon n'ajoute aucune matière.",
+             "Il assemble ce que les cinq séances ont produit.",
+             SILENCE,
+         ]),
+         ("0:12 – 0:36   Les cinq pièces", [
+             "La fiche de culture IA, de la séance 01.",
+             "La feuille de chiffrage, de la séance 02.",
+             "La recherche sémantique et son seuil, de la séance 03.",
+             "La grille de vérification et le relevé des dix questions, de la séance 04.",
+             "La fiche d'anatomie et son déroulé commenté, de la séance 05.",
+             "Le travail est de les relire ensemble, et de les rendre cohérentes.",
+             "Parce qu'elles n'ont pas été écrites ensemble.",
+         ]),
+         ("0:36 – 1:00   Les trois irrecevabilités", [
+             "Trois choses ne donnent aucun point, et retirent la recevabilité.",
+             "Une grille dont les lignes décrivent des intentions au lieu de gestes.",
+             "Des réponses attendues qui n'ont pas été versionnées avant la mesure.",
+             "Une affirmation datée dont l'adresse citée n'a pas été ouverte.",
+             "Les deux dernières se voient dans l'historique de votre dépôt.",
+             SILENCE,
+         ]),
+         ("1:00 – 1:14   Ce que vous en gardez", [
+             "La grille et son épreuve pèsent la moitié du barème.",
+             "Ce n'est pas un hasard : tout le reste du parcours s'appuie dessus.",
+             "Une grille dont toutes les lignes passent du premier coup n'a pas été éprouvée.",
+             "Elle a été écrite pour passer.",
          ]),
          ("Puis générique", [GENERIQUE]),
      ]),

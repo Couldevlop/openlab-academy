@@ -8,6 +8,7 @@ import Paiement from './ecrans/Paiement.vue'
 import Pilotage from './ecrans/Pilotage.vue'
 import Relecture from './ecrans/Relecture.vue'
 import Retour from './ecrans/Retour.vue'
+import Videos from './ecrans/Videos.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -25,6 +26,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/intendance', name: 'intendance', component: Intendance, meta: { titre: 'Intendance' } },
   { path: '/finances', name: 'finances', component: Finances, meta: { titre: 'Finances' } },
   { path: '/pilotage', name: 'pilotage', component: Pilotage, meta: { titre: 'Pilotage' } },
+  { path: '/videos', name: 'videos', component: Videos, meta: { titre: 'Vidéos' } },
   { path: '/:chemin(.*)*', redirect: '/' },
 ]
 

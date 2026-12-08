@@ -1,0 +1,29 @@
+# Sous-parcours 8 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
+# Il reprend la journée 8 du programme de référence, développée en séances de trois heures.
+# Son rang est porté par la carte de filière, et par elle seule.
+# Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
+statut: a_venir
+domaine: ia
+title: "Vibecoding VIII : audits en fonctionnement, API et chaîne de contrôles"
+short_introduction: >-
+  Tester l'application qui tourne, qualifier ce que les outils rapportent, et poser les
+  contrôles qui tiennent à chaque fusion.
+description: >-
+  <p><b>Pourquoi ce parcours.</b> Un scan rend des alertes, pas des vérités. Cette partie apprend à les qualifier, à prouver une correction, et à placer les contrôles au bon endroit de la chaîne, y compris l'audit de tout fichier ajouté sous .claude.</p>
+  <p><b>Prérequis :</b> la partie précédente. Les scans ne se font que sur l'application de laboratoire autorisée.</p>
+  <p><b>Format :</b> cinq séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
+  <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 8 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
+  <p><b>Ce que ce parcours n'est pas :</b> une autorisation de scanner un système tiers. Le périmètre autorisé est fixé et écrit.</p>
+couverture: couverture-vibecoding-securite-en-fonctionnement.svg
+tags: [Vibecoding, DAST, API, CI/CD, Remédiation]
+card_gradient: Orange
+programme:
+  - titre: "Bloc 1 — Tester ce qui tourne"
+    seances:
+      - "01 · SAST, SCA, secrets, DAST : ce que chaque famille voit, et ce qu'elle manque"
+      - "02 · Tests de sécurité d'API : authentification, autorisation, exposition, limitation de débit"
+      - "03 · Qualifier une alerte : sévérité, exploitabilité, exposition, impact métier"
+  - titre: "Bloc 2 — La chaîne de contrôles"
+    seances:
+      - "04 · Pré-commit, pull request, préproduction, livraison : où placer quel contrôle"
+      - "05 · Claude Code en CI : mode non interactif, garde-fous, et l'humain qui fusionne"

@@ -17,6 +17,7 @@ Ce qui est tenu ici, et pourquoi chaque point a coûté quelque chose :
 * **toute durée de séquence entre dans le total du rendu**, sans quoi la fin est tronquée en silence.
 """
 import pathlib
+import json
 import re
 import sys
 import unittest
@@ -156,3 +157,159 @@ class TestLaCompositionDeVoixOff(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLesEtapesDUnDessin(unittest.TestCase):
+    """Un dessin se construit pendant que la voix l'explique, trait par trait.
+
+    Chaque etape porte l'amorce de son trait, c'est a dire la ligne du script qu'il dessine, et le
+    montage la pose a l'instant ou cette ligne est prononcee sur la prise. Reparties a intervalle
+    egal, les etapes derivaient : mesure sur la seance 03, « ne se verifie pas » etait dit a 27,8 s
+    et son trait arrivait a 37 s.
+    """
+
+    # Un bloc de deux lignes, pour qu'un trait puisse se poser ailleurs qu'a son ouverture. Les
+    # deux lignes sont dites dans le meme bloc : une amorce dite apres la coupe appartient au bloc
+    # suivant, et `caler_etapes` la refuse — c'est le propos du test qui suit.
+    BLOCS = (("0:00 – 0:10 · Un", ["La première phrase du film.",
+                                   "Et sa suite, dite dans le même bloc."], "Dessin A"),
+             ("0:10 – 0:20 · Deux", ["La seconde phrase, plus loin."], "Dessin B"))
+    BANDE = ((0.0, "La première phrase du film."),
+             (4.0, "Et sa suite, dite dans le même bloc."),
+             (9.5, "La seconde phrase, plus loin."))
+    ETAPES = {
+        "s02-01.svg": [{"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                       {"fichier": "s02-01.2.svg", "amorce": "Et sa suite, dite dans le même bloc."}],
+    }
+
+    def _avec_etapes(self, etapes=None):
+        return monter_voix_off.proprietes(
+            titre="T", parcours="P", mention="M", audio="a.m4a", duree_audio=DUREE,
+            blocs=self.BLOCS, bande=self.BANDE, dessins=DESSINS,
+            etapes=self.ETAPES if etapes is None else etapes)
+
+    def test_chaque_etape_est_posee_quand_sa_ligne_est_dite(self):
+        """4 s est l'instant ou la bande dit la seconde ligne, et non la moitie du bloc."""
+        vue = self._avec_etapes()["vues"][0]
+        self.assertEqual([e["debut"] for e in vue["etapes"]], [0.0, 4.0])
+
+    def test_la_premiere_etape_ouvre_le_bloc(self):
+        vue = self._avec_etapes()["vues"][0]
+        self.assertEqual(vue["etapes"][0]["debut"], vue["debut"])
+
+    def test_une_amorce_que_la_prise_ne_dit_pas_arrete_le_montage(self):
+        """La poser au hasard coute un remontage, et ne se voit qu'en regardant le film entier."""
+        import reperes
+        with self.assertRaises(reperes.CalageImpossible):
+            self._avec_etapes({"s02-01.svg": [
+                {"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                {"fichier": "s02-01.2.svg", "amorce": "une phrase que personne ne prononce"}]})
+
+    def test_une_amorce_dite_apres_la_coupe_du_bloc_est_refusee(self):
+        """Elle appartient au bloc suivant : son trait n'apparaitrait jamais a l'ecran."""
+        import reperes
+        with self.assertRaises(reperes.CalageImpossible):
+            self._avec_etapes({"s02-01.svg": [
+                {"fichier": "s02-01.1.svg", "amorce": "La première phrase du film."},
+                {"fichier": "s02-01.2.svg", "amorce": "La seconde phrase, plus loin."}]})
+
+    def test_sans_etapes_declarees_la_vue_garde_son_image_entiere(self):
+        """Une figure encore sans decoupage ne doit pas disparaitre du film : elle reste fixe."""
+        for vue in _proprietes()["vues"]:
+            with self.subTest(vue["fichier"]):
+                self.assertEqual(vue["etapes"],
+                                 [{"fichier": vue["fichier"], "debut": vue["debut"]}])
+
+    def test_aucune_etape_n_est_un_chemin_de_disque(self):
+        """Remotion telecharge les ressources : une URL `file:` echoue a la lecture."""
+        for vue in self._avec_etapes()["vues"]:
+            for etape in vue["etapes"]:
+                with self.subTest(etape["fichier"]):
+                    self.assertNotIn("/", etape["fichier"])
+                    self.assertNotIn("\\", etape["fichier"])
+
+    def test_la_composition_declare_exactement_les_cles_d_une_vue(self):
+        """Une cle en trop est ignoree sans un mot ; une cle manquante rend du vide."""
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        corps = source.split("export type Vue = {")[1].split(chr(10) + "};")[0]
+        attendues = set(re.findall(r"^\s*(\w+)\??:", corps, re.M))
+        self.assertEqual(set(self._avec_etapes()["vues"][0]), attendues)
+
+    def test_la_composition_declare_exactement_les_cles_d_une_etape(self):
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        corps = source.split("export type Etape = {")[1].split(chr(10) + "};")[0]
+        attendues = set(re.findall(r"^\s*(\w+)\??:", corps, re.M))
+        self.assertEqual(set(self._avec_etapes()["vues"][0]["etapes"][0]), attendues)
+
+    def test_la_composition_pose_les_etapes_sur_leur_instant(self):
+        """Sans cela, les instants existent dans les proprietes et le dessin reste uniforme."""
+        source = (RACINE / "habillage" / "src" / "VoixOff.tsx").read_text(encoding="utf-8")
+        self.assertIn("etape.debut", source)
+        self.assertIn("useCurrentFrame", source)
+
+
+class TestLaCommandeDeRendu(unittest.TestCase):
+    def test_elle_appelle_le_npx_du_poste(self):
+        """Sous Windows, `npx` nu n'est pas un executable : `CreateProcess` ignore PATHEXT.
+
+        L'echec tombe apres le calage, juste avant le rendu, et ne dit que « fichier introuvable »
+        sans nommer lequel. Constate sur ce poste, un rendu entier perdu a cette ligne.
+        """
+        import pathlib as _p
+        commande = monter_voix_off.commande_de_rendu(
+            _p.Path("film.mp4"), _proprietes(), _p.Path("dessins"))
+        attendu = "npx.cmd" if sys.platform == "win32" else "npx"
+        self.assertEqual(commande[0], attendu)
+
+    def test_les_proprietes_restent_un_argument_entier(self):
+        """Elles portent du JSON et du texte francais : un passage par le shell les recouperait."""
+        import pathlib as _p
+        commande = monter_voix_off.commande_de_rendu(
+            _p.Path("film.mp4"), _proprietes(), _p.Path("dessins"))
+        props = [a for a in commande if a.startswith("--props=")]
+        self.assertEqual(len(props), 1)
+        self.assertIn('"vues"', props[0])
+
+
+class TestLeNomDuParcours(unittest.TestCase):
+    """Le parcours s'affiche quatre fois dans le film, et il n'a aucune valeur par defaut.
+
+    Le premier montage de la seance 03 est sorti avec « Initiation a l'IA » en plaque de fin, parce
+    que la commande portait ce nom en defaut et que personne ne l'avait passe : la video annoncait
+    la suite dans un parcours qui n'est pas le sien. Un defaut est ici un mensonge silencieux, une
+    seance sur quatre appartenant a un sous-parcours different ; l'absence d'argument doit donc
+    arreter la commande, et non choisir a notre place.
+    """
+
+    def test_sans_parcours_la_commande_refuse(self):
+        with self.assertRaises(SystemExit):
+            monter_voix_off.main([
+                "I.3.voix", "--audio", "a.m4a", "--vers", "v.mp4",
+                "--transcription", "t.json", "--dessins", "d"])
+
+    def test_la_commande_ne_porte_aucun_parcours_par_defaut(self):
+        lignes = [l.strip() for l in (RACINE / "monter_voix_off.py").read_text(
+            encoding="utf-8").splitlines() if "add_argument(\"--parcours\"" in l]
+        self.assertEqual(len(lignes), 1, lignes)
+        self.assertNotIn("default=", lignes[0])
+
+
+class TestLeDecoupageLu(unittest.TestCase):
+    """`_etapes_declarees` decide seule qu'une figure est animee ou fixe, et ne le dit jamais."""
+
+    def _dossier(self):
+        import tempfile, pathlib as _p
+        self.brouillon = tempfile.TemporaryDirectory()
+        self.addCleanup(self.brouillon.cleanup)
+        return _p.Path(self.brouillon.name)
+
+    def test_elle_lit_le_decoupage_pose_a_cote_des_dessins(self):
+        dossier = self._dossier()
+        decoupage = {"s02-01.svg": [{"fichier": "s02-01.1.svg", "amorce": "Une ligne."}]}
+        (dossier / "I.2.voix.etapes.json").write_text(
+            json.dumps(decoupage, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(monter_voix_off._etapes_declarees("I.2.voix", dossier), decoupage)
+
+    def test_sans_fichier_de_decoupage_elle_ne_refuse_pas(self):
+        """Un explicatif deja monte ne cesse pas de se monter parce qu'on a appris a animer."""
+        self.assertEqual(monter_voix_off._etapes_declarees("I.2.voix", self._dossier()), {})
