@@ -128,7 +128,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://arxiv.org/abs/2606.24937",
       "sujet": "Le chaînage de prompts et ses portes de qualité : un appel par étape, et le retour en arrière quand la porte refuse",
-      "empreinte": "8d059021605a3d9a1e7cd2177a4a98b6ba27afaabec74f2b9a3c141c18c7d824",
+      "empreinte": "0db1db4db329a976c86a177cf6bff4526af112a46d1229fd94026e42129b41bf",
       "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.1, Roitman, CC BY-SA 4.0"
     },
     {
@@ -183,7 +183,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://arxiv.org/abs/2606.24937",
       "sujet": "Sept façons d'orchestrer, comparées sur la souplesse, la complexité et la maturité en production",
-      "empreinte": "b2070cb3b2fe9386557e2f97455b34e6a317992e73e6f78968f3055b64430993",
+      "empreinte": "85eb24842aaeeaca8eef4b13630f9e57e1a8a02c61f25e626ba35d643917b918",
       "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, tableau 18.1, Roitman, CC BY-SA 4.0"
     },
     {
@@ -238,7 +238,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://arxiv.org/abs/2606.24937",
       "sujet": "La boucle de réflexion, générateur et évaluateur, sans aucun entraînement",
-      "empreinte": "8d8655cd45dcf825876dfe3fcdf65febd4451224632f075b3edfe70327421b94",
+      "empreinte": "df75c416faf54368967711c6a577dbb30f19672ed492e4cb1f48b3a0b6997fc5",
       "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 21.4, Roitman, CC BY-SA 4.0"
     },
     {
@@ -259,7 +259,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://arxiv.org/abs/2606.24937",
       "sujet": "Un graphe d'exécution LangGraph : départ, nœuds, boucle d'outils, arêtes conditionnelles et sortie",
-      "empreinte": "7042fc021067e2db4a885d5117872b67c31e1e5eaa2b60c4df2f7a7833e93b27",
+      "empreinte": "fcb4c0fcadedb17586851b78cd77bd2ce437e09dc2c2d7aab00aa7fed9900788",
       "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3, Roitman, CC BY-SA 4.0"
     },
     {
@@ -301,7 +301,7 @@
       "licence": "CC BY-SA 4.0",
       "adresse": "https://arxiv.org/abs/2606.24937",
       "sujet": "Le modèle au dehors, le reste au dedans : le harnais ne demande au modèle que de raisonner",
-      "empreinte": "6645b7c0c9d022dce86f3e806e43209f30c32d7ad99a53c77a9283ccde11f0d2",
+      "empreinte": "ad766dafa6a092c40e247573fb3a8c6b1d30c040b0699cbc22822b61a687e191",
       "credit": "The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1, Roitman, CC BY-SA 4.0"
     },
     {

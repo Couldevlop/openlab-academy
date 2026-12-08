@@ -1,3 +1,18 @@
+# Trois illustrations sourcees sont deja appelees par les seances ci-dessous, licence relevee sur
+# Wikimedia Commons le 8 decembre 2026, image regardee et non seulement sa fiche :
+#   source-double-diamant.png         File:Double Diamond by the Design Council.png   CC BY 4.0
+#   source-produit-minimal-viable.png File:From minimum viable product to more complex product.png
+#                                                                                     CC BY-SA 4.0
+#   source-seuils-de-contraste.png    File:WCAG contrast ratio thresholds.svg         CC BY-SA 4.0
+# Elles n'entrent au catalogue `data/ressources/illustrations.json` qu'au passage de ce parcours en
+# `statut: complet` : tant qu'il est annonce, le chargeur ignore ses blocs, et une image livree que
+# nulle seance ne montre est un octet pour rien, ce que test_illustrations_sourcees refuse. A ce
+# moment la, reposer les trois entrees puis lancer `python docs/Ressources/illustrations.py`.
+#
+# Deux candidates ecartees apres examen de l'image, licence pourtant admise : le diagramme MoSCoW
+# (CC BY 4.0) porte la marque et le domaine d'un tiers dessines dedans, et la carte de recits
+# File:User Story Map in Action.png (CC BY-SA 3.0) est une capture d'un greffon JIRA, nomme dans
+# l'image, dont chaque fiche commence par le role « a User » que la seance 03 refuse.
 # Sous-parcours 3 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
 # Il reprend la journée 3 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
@@ -97,6 +112,8 @@ blocs:
             figures:
               - nom: vcp-probleme-ou-solution.svg
                 legende: "Le même besoin écrit en solution, puis en problème : seul le second se vérifie"
+              - nom: source-double-diamant.png
+                legende: "Le modèle que la profession emploie pour dire la même chose : le premier losange explore puis définit le problème, le second seulement explore puis livre la solution. Double Diamond, Design Council, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Double_Diamond_by_the_Design_Council.png"
           - titre: "Qui, précisément"
             texte: >-
               « L'utilisateur » n'existe pas. Devant une caisse de pharmacie il y a au moins trois
@@ -387,6 +404,8 @@ blocs:
             figures:
               - nom: vcp-perimetre-minimal.svg
                 legende: "Trop petit, minimal, trop gros : le critère est ce que le lot permet d'apprendre"
+              - nom: source-produit-minimal-viable.png
+                legende: "L'image que le domaine emploie pour la découpe par tranches : cinq étapes dont chacune roule, au lieu de pièces inutilisables jusqu'à la dernière. From minimum viable product to more complex product, Teemu, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:From_minimum_viable_product_to_more_complex_product.png"
           - titre: "Le problème d'abord : « minimal » a été défini, et pas comme on le croit"
             texte: >-
               Le terme vient du Lean Startup. Eric Ries le définit comme la version d'un nouveau produit
