@@ -182,5 +182,9 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-horizon-metr.png` | Measuring AI Ability to Complete Long Software Tasks, figure 1 | Thomas Kwa, Ben West, Joel Becker, Amy Deng et al. (METR) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2503.14499 |
 | `source-gqa-tetes.png` | GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, figure 2 | Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, Sumit Sanghai | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://arxiv.org/abs/2305.13245 |
 | `source-echantillonnage-mesure.png` | Top token probabilities, chain of thought response only, for GPT-OSS (20b) | Hjhornbeck | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Top_token_probabilities,_chain_of_thought_response_only,_for_GPT-OSS_(20b).svg |
+| `source-double-diamant.png` | Double Diamond | Design Council | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Double_Diamond_by_the_Design_Council.png |
+| `source-produit-minimal-viable.png` | From minimum viable product to more complex product | Teemu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:From_minimum_viable_product_to_more_complex_product.png |
+| `source-seuils-de-contraste.png` | WCAG contrast ratio thresholds | Cmglee | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:WCAG_contrast_ratio_thresholds.svg |
+| `source-etat-vide.png` | Computer-aided tagging - empty state (desktop) | PDrouin (WMF) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Computer-aided_tagging_-_empty_state_(desktop).png |
 
 <!-- illustrations-sourcees:fin -->

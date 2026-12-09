@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Un écran, cinq états, et celui qu&#x27;on oublie toujours">
+<title>Un écran, cinq états, et celui qu&#x27;on oublie toujours</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="440" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Un écran, cinq états, et celui qu&#x27;on oublie toujours</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Un écran n&#x27;est pas une image : c&#x27;est cinq images, et le succès est la plus rare.</text>
+<rect x="30" y="80" width="170" height="58" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="115" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Chargement</text>
+<rect x="212" y="80" width="220" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="322" y="113" text-anchor="middle" font-size="12" fill="var(--encre)">La donnée arrive</text>
+<rect x="444" y="80" width="426" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="657" y="113" text-anchor="middle" font-size="12" fill="var(--encre2)">Dire que ça travaille, pas une page blanche</text>
+<rect x="30" y="150" width="170" height="58" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="115" y="183" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Vide</text>
+<rect x="212" y="150" width="220" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="322" y="183" text-anchor="middle" font-size="12" fill="var(--encre)">Il n&#x27;y a rien à montrer</text>
+<rect x="444" y="150" width="426" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="657" y="183" text-anchor="middle" font-size="12" fill="var(--encre2)">Nommer la situation, proposer l&#x27;action suivante</text>
+<rect x="30" y="220" width="170" height="58" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="115" y="253" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Erreur</text>
+<rect x="212" y="220" width="220" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="322" y="253" text-anchor="middle" font-size="12" fill="var(--encre)">Le serveur a refusé</text>
+<rect x="444" y="220" width="426" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="657" y="253" text-anchor="middle" font-size="12" fill="var(--encre2)">Dire quoi, et comment reprendre</text>
+<rect x="30" y="290" width="170" height="58" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="115" y="323" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Succès</text>
+<rect x="212" y="290" width="220" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="322" y="323" text-anchor="middle" font-size="12" fill="var(--encre)">Tout va bien</text>
+<rect x="444" y="290" width="426" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="657" y="323" text-anchor="middle" font-size="12" fill="var(--encre2)">Le seul qu&#x27;on dessine d&#x27;ordinaire</text>
+<rect x="30" y="360" width="170" height="58" rx="6" class="b-attention" fill="var(--surface)"/>
+<text x="115" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Droits manquants</text>
+<rect x="212" y="360" width="220" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="322" y="393" text-anchor="middle" font-size="12" fill="var(--encre)">Ce n&#x27;est pas pour vous</text>
+<rect x="444" y="360" width="426" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="657" y="393" text-anchor="middle" font-size="12" fill="var(--encre2)">Jamais « introuvable » pour cacher un refus</text>
+<text x="450" y="428" text-anchor="middle" font-size="12" fill="var(--encre2)">L&#x27;agent ne dessine que le succès si vous ne lui demandez que le succès.</text>
+</svg>

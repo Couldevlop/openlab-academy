@@ -1,23 +1,8 @@
-# Trois illustrations sourcees sont deja appelees par les seances ci-dessous, licence relevee sur
-# Wikimedia Commons le 8 decembre 2026, image regardee et non seulement sa fiche :
-#   source-double-diamant.png         File:Double Diamond by the Design Council.png   CC BY 4.0
-#   source-produit-minimal-viable.png File:From minimum viable product to more complex product.png
-#                                                                                     CC BY-SA 4.0
-#   source-seuils-de-contraste.png    File:WCAG contrast ratio thresholds.svg         CC BY-SA 4.0
-# Elles n'entrent au catalogue `data/ressources/illustrations.json` qu'au passage de ce parcours en
-# `statut: complet` : tant qu'il est annonce, le chargeur ignore ses blocs, et une image livree que
-# nulle seance ne montre est un octet pour rien, ce que test_illustrations_sourcees refuse. A ce
-# moment la, reposer les trois entrees puis lancer `python docs/Ressources/illustrations.py`.
-#
-# Deux candidates ecartees apres examen de l'image, licence pourtant admise : le diagramme MoSCoW
-# (CC BY 4.0) porte la marque et le domaine d'un tiers dessines dedans, et la carte de recits
-# File:User Story Map in Action.png (CC BY-SA 3.0) est une capture d'un greffon JIRA, nomme dans
-# l'image, dont chaque fiche commence par le role « a User » que la seance 03 refuse.
 # Sous-parcours 3 sur 10 du parcours Vibecoding (voir data/filieres/vibecoding.yaml).
 # Il reprend la journée 3 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
 # Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
-statut: a_venir
+statut: complet
 domaine: ia
 title: "Vibecoding III : de l'idée au MVP, cadrage produit et interface"
 short_introduction: >-
@@ -1065,3 +1050,597 @@ blocs:
               C'est la leçon de la partie II, appliquée au cadrage produit : un fichier d'instructions
               est du contexte, pas une configuration appliquée. Le fichier sert à rendre les règles
               relisibles par la personne du métier ; le test, lui, fait foi.
+  - title: "Bloc 2 — Les écrans et leurs états"
+    modules:
+      - num: "04"
+        title: "Parcours, navigation, écrans : chargement, vide, erreur, succès, droits manquants"
+        contenu: |
+          Un agent à qui l'on demande un écran rend un écran. Il rend celui où tout va bien :
+          la liste pleine, le formulaire valide, le message de confirmation. C'est le seul état
+          que la demande nommait, et c'est le plus rare en production.
+
+          Cette séance remplace « fais-moi un écran » par une commande qui tient : les cinq états
+          de chaque écran, les trois seuils de temps au-delà desquels l'attente devient une panne
+          perçue, et la carte qui relie les écrans entre eux. Rien de tout cela ne relève du goût.
+          Ce sont des manques que l'on constate, et qui se nomment à l'avance.
+        cours:
+          - titre: "Ce que l'agent dessine quand la demande ne dit qu'un écran"
+            texte: |
+              Demandez « un écran de liste des factures » et vous obtiendrez une liste de factures.
+              Avec des factures dedans. L'agent complète par ce qui rend la demande satisfaisante,
+              et une liste vide ne satisfait pas une demande de liste.
+
+              Le défaut n'est pas dans le code produit : il est dans ce qui n'a pas été demandé.
+              Le premier jour d'utilisation, la liste est vide pour tout le monde. Le réseau tombe
+              un jour sur deux dans les contextes où nos apprenants déploient. Et quelqu'un finira
+              par ouvrir l'adresse d'un écran auquel il n'a pas droit.
+            figures:
+              - nom: vce-cinq-etats-d-un-ecran.svg
+                legende: "Les cinq états d'un écran, ce qui les déclenche, et ce que chacun doit dire"
+              - nom: source-etat-vide.png
+                legende: "Un état vide réel, pris dans un produit livré : l'illustration, la phrase qui nomme la situation, et le bouton qui donne la suite. Computer-aided tagging - empty state (desktop), PDrouin (WMF), CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Computer-aided_tagging_-_empty_state_(desktop).png"
+          - titre: "L'état vide n'est pas une page blanche"
+            texte: |
+              Un écran vide bien fait dit trois choses, dans cet ordre : ce qui se passe, pourquoi
+              ce n'est pas une panne, et quelle action vient ensuite. Une page blanche n'en dit
+              aucune, et l'utilisateur conclut que l'application est cassée.
+
+              La différence se joue en une phrase et un bouton. « Vous n'avez encore aucune
+              facture » dit la situation. « Importer un fichier » dit la suite. Sans eux, la même
+              page oblige l'utilisateur à deviner, et la moitié des gens devinent mal.
+          - titre: "L'erreur dit ce qui s'est passé, et comment reprendre"
+            texte: |
+              Un message d'erreur utile nomme ce qui a échoué et ce que l'utilisateur peut faire.
+              « Une erreur est survenue » ne fait ni l'un ni l'autre : il transmet l'échec sans
+              transmettre la reprise.
+
+              Deux règles tiennent la plupart des cas. La première : ne jamais afficher la trace
+              technique à l'utilisateur, qui n'en fera rien, tout en la consignant côté serveur,
+              où elle sert. La seconde : distinguer ce que l'utilisateur peut corriger, comme un
+              champ mal rempli, de ce qu'il ne peut pas, comme un service indisponible. Les deux
+              ne demandent pas la même phrase, et surtout pas le même bouton.
+            tableaux:
+              - titre: "Ce que chaque état doit porter"
+                entetes: ["État", "Ce qu'on affiche", "Ce qu'on n'affiche jamais"]
+                lignes:
+                  - ["Chargement", "Un signe que ça travaille, et sur quoi", "Une page vide qui ressemble à l'état vide"]
+                  - ["Vide", "La situation, et l'action suivante", "Rien, ou un tableau à zéro ligne sans un mot"]
+                  - ["Erreur", "Ce qui a échoué, et la reprise possible", "La trace technique, le nom de la table"]
+                  - ["Succès", "Ce qui a été fait, et où l'on va", "Un message qui reste à l'écran pour toujours"]
+                  - ["Droits manquants", "Que l'accès est refusé, et à qui s'adresser", "Une page « introuvable » qui ment"]
+          - titre: "Les droits manquants ne se déguisent pas en « introuvable »"
+            texte: |
+              L'habitude existe et elle a un argument : répondre « introuvable » à qui n'a pas le
+              droit évite de confirmer que la ressource existe. C'est un raisonnement de sécurité,
+              et il vaut pour une application publique où l'existence même d'un identifiant est un
+              secret.
+
+              Dans une application interne, il coûte plus qu'il ne rapporte. L'utilisateur qui
+              voit « introuvable » cherche un bogue, appelle le support, et le support cherche
+              aussi. Personne n'apprend que la réponse tient en une phrase : « cet écran est
+              réservé aux comptables ». Le choix se fait donc à l'écrit, dans la demande, et non
+              par défaut dans le code que l'agent produit.
+            figures:
+              - nom: python-parcours-connexion.svg
+                legende: "Le détour par la connexion, et le retour au point de départ : un droit manquant n'est pas une impasse"
+          - titre: "Trois seuils de temps, et ce qu'ils imposent"
+            texte: |
+              Les seuils d'attente ne sont pas une affaire de confort. Ils décrivent ce que la
+              perception humaine fait d'un délai, et ils n'ont pas bougé depuis trente ans parce
+              que c'est l'humain qui n'a pas bougé.
+
+              En deçà d'un dixième de seconde, la réaction paraît instantanée et rien n'a besoin
+              d'être affiché. Jusqu'à une seconde, le fil de la pensée tient, même si l'on
+              remarque le délai. Au-delà de dix secondes, l'attention part ailleurs : il faut
+              alors montrer une progression, et si possible laisser faire autre chose en
+              attendant.
+            figures:
+              - nom: vce-trois-limites-de-temps.svg
+                legende: "Les trois seuils, et la consigne qui va avec chacun"
+          - titre: "La carte des écrans se dessine avant le premier écran"
+            texte: |
+              Trois écrans parfaits qui ne se parlent pas ne font pas une application. La question
+              que l'agent tranchera tout seul si on ne la tranche pas est toujours la même : où
+              revient-on après avoir agi ?
+
+              Après avoir enregistré une facture, revient-on à la liste, reste-t-on sur la fiche,
+              ou passe-t-on à la suivante ? Les trois se défendent, et chacune donne une
+              application différente. Écrire la carte, c'est écrire ces retours. Cela tient en
+              quelques lignes et supprime la moitié des allers-retours avec l'agent.
+            figures:
+              - nom: vce-carte-des-ecrans.svg
+                legende: "Trois écrans, les chemins entre eux, et la question que porte chaque flèche"
+          - titre: "Le navigateur conseille, le serveur décide"
+            texte: |
+              La validation dans la page rend la saisie agréable : elle signale un champ vide
+              avant l'envoi, elle vérifie un format. Elle ne protège rien. Une requête peut
+              arriver sans jamais passer par votre page, et un outil en ligne de commande suffit
+              à le faire.
+
+              L'agent, lui, produit volontiers la première et oublie la seconde, parce que la
+              première se voit à l'écran et que la seconde ne se voit pas. C'est une consigne à
+              donner explicitement, et à vérifier en lisant le code du serveur, pas en essayant
+              le formulaire.
+            figures:
+              - nom: python-double-validation.svg
+                legende: "Deux validations, deux rôles : le confort d'un côté, la seule qui engage de l'autre"
+          - titre: "L'écran recueille, le cœur décide"
+            texte: |
+              Une règle métier écrite dans l'écran est une règle qui existera en deux exemplaires
+              le jour où un second écran en aura besoin. Et deux exemplaires finissent par
+              diverger, sans que rien ne le signale.
+
+              La consigne tient en une phrase : l'écran recueille et affiche, le cœur décide. Le
+              refus du cœur remonte dans l'écran, qui désigne le champ fautif et conserve la
+              saisie. C'est aussi ce qui rend la règle testable sans navigateur.
+            figures:
+              - nom: python-formulaire-vers-coeur.svg
+                legende: "Le formulaire appelle la règle au lieu de la réécrire, et le refus remonte jusqu'au champ"
+          - titre: "Écrire les cinq états dans la demande"
+            texte: |
+              La demande qui obtient les cinq états les nomme. Ce n'est pas une formule magique,
+              c'est une liste, et elle se recopie d'un écran à l'autre. Elle appelle aussi des
+              décisions que vous seul pouvez prendre : la liste vide, est-ce un message ou une
+              invitation à importer ? L'écran refusé renvoie-t-il vers la connexion ou vers une
+              page d'explication ?
+
+              Le texte ci-dessous est celui que l'on colle, et que l'on adapte. Sa dernière ligne
+              est la plus importante : elle demande à l'agent de dire ce qu'il a supposé.
+            code:
+              - titre: "La demande d'un écran, états compris"
+                langage: text
+                source: |
+                  Écran : liste des factures de l'utilisateur connecté.
+
+                  Les cinq états, tous rendus :
+                  - chargement : un squelette de tableau, pas une page blanche
+                  - vide : « Aucune facture pour le moment », et un bouton « Importer un fichier »
+                  - erreur : le message du serveur s'il est destiné à l'utilisateur,
+                    sinon « Le service est indisponible, réessayez dans un instant »,
+                    plus un bouton « Réessayer » ; la trace technique part dans les journaux
+                  - succès : le tableau, trié par date décroissante
+                  - droits manquants : « Cet écran est réservé aux comptables », avec le
+                    contact du responsable ; jamais une page « introuvable »
+
+                  Après enregistrement d'une facture, on revient à la liste, et la ligne
+                  modifiée est visible sans recherche.
+
+                  Toute validation faite dans la page est refaite sur le serveur.
+
+                  À la fin, liste ce que tu as supposé et que je n'avais pas écrit.
+          - titre: "Ce qui se vérifie, et comment"
+            texte: |
+              Les cinq états se vérifient à la main, et vite. Videz la table : l'état vide doit
+              apparaître. Coupez le serveur : l'état d'erreur doit apparaître, et nommer la
+              reprise. Ouvrez l'adresse avec un compte sans droits : le refus doit se dire, pas
+              se déguiser.
+
+              Ce passage prend quelques minutes et il est le seul qui prouve quelque chose. Une
+              revue de code ne montre pas un état vide : elle montre le code qui devrait le
+              produire. Ce n'est pas la même chose, et c'est précisément l'écart où se logent les
+              défauts d'un travail fait avec un agent.
+        travaux_pratiques: |
+          Reprenez l'écran principal de votre projet, celui que vous avez déjà fait produire.
+
+          1. Listez ses cinq états, et dites pour chacun ce qu'il affiche aujourd'hui. Il est
+             probable que trois soient absents.
+          2. Écrivez la demande complète sur le modèle de la séance, avec vos décisions à vous
+             pour l'état vide et pour le refus.
+          3. Faites produire les états manquants, puis vérifiez les trois qui se vérifient sans
+             code : table vidée, serveur coupé, compte sans droits.
+          4. Notez ce que l'agent a supposé, et ce que vous auriez dû écrire.
+        mise_en_situation: |
+          Un collègue vous montre son application : « elle marche ». Vous videz la base de
+          démonstration devant lui. L'écran affiche un tableau à zéro ligne, sans un mot.
+
+          Écrivez en cinq lignes ce que vous lui diriez : ce que l'utilisateur comprend à cet
+          instant, ce qui manque, et ce qu'il doit demander à son agent pour le corriger. Pas de
+          jugement sur le code : ce qui manque n'a jamais été demandé.
+        livrable: |
+          Un document court, trois pages au plus, qui porte pour votre projet :
+
+          - la carte des écrans, avec les retours après action ;
+          - le tableau des cinq états pour les deux écrans principaux, rempli avec vos décisions ;
+          - la demande écrite qui a servi à les produire ;
+          - la liste de ce que l'agent a supposé, et votre arbitrage sur chaque point.
+        quiz:
+          - question: "Pourquoi un agent produit-il presque toujours le seul état de succès ?"
+            options:
+              - "Parce que les autres états demandent des bibliothèques supplémentaires"
+              - "Parce que c'est le seul que la demande nommait, et qu'il complète pour satisfaire la demande"
+              - "Parce que les modèles sont entraînés sur des applications sans erreurs"
+              - "Parce que les autres états relèvent du serveur, pas de l'écran"
+            bonnes: [2]
+            explication: |
+              Le défaut n'est pas dans le code produit mais dans ce qui n'a pas été demandé. Une
+              demande de « liste des factures » est satisfaite par une liste pleine, et par rien
+              d'autre.
+          - question: "Au-delà de quel délai l'attention de l'utilisateur part-elle ailleurs ?"
+            options:
+              - "0,1 seconde"
+              - "1 seconde"
+              - "10 secondes"
+              - "30 secondes"
+            bonnes: [3]
+            explication: |
+              Dix secondes est la limite de l'attention, d'après les travaux repris par le Nielsen
+              Norman Group. En deçà d'un dixième de seconde la réaction paraît instantanée, et
+              jusqu'à une seconde le fil de la pensée tient.
+          - question: "Que doit porter un état vide bien fait ?"
+            options:
+              - "Un message d'erreur discret, pour que l'utilisateur sache que quelque chose a échoué"
+              - "Rien : une page vide est la représentation honnête d'une absence de données"
+              - "La situation nommée, et l'action qui vient ensuite"
+              - "Le nombre de lignes trouvées, soit zéro"
+            bonnes: [3]
+            explication: |
+              Un état vide dit ce qui se passe, que ce n'est pas une panne, et ce que l'on peut
+              faire. Une phrase et un bouton suffisent ; sans eux, l'utilisateur conclut que
+              l'application est cassée.
+          - question: "Pourquoi la validation faite dans le navigateur ne protège-t-elle rien ?"
+            options:
+              - "Parce qu'elle s'exécute trop tard, après l'envoi du formulaire"
+              - "Parce qu'une requête peut arriver au serveur sans jamais passer par la page"
+              - "Parce que les navigateurs appliquent des règles différentes"
+              - "Parce qu'elle ne sait pas lire les règles métier"
+            bonnes: [2]
+            explication: |
+              Un outil en ligne de commande suffit à envoyer une requête fabriquée à la main. La
+              validation du navigateur est un confort de saisie ; celle du serveur est la seule
+              qui engage.
+          - question: "Dans une application interne, pourquoi éviter de répondre « introuvable » à un accès refusé ?"
+            options:
+              - "Parce que la norme WCAG l'interdit"
+              - "Parce que c'est plus lent à produire"
+              - "Parce que le message ment, et envoie l'utilisateur et le support chercher un bogue qui n'existe pas"
+              - "Parce que les moteurs de recherche indexent mal ces pages"
+            bonnes: [3]
+            explication: |
+              Masquer l'existence d'une ressource est un raisonnement de sécurité qui vaut pour une
+              application publique. En interne, il coûte des heures de support alors que la réponse
+              tient en une phrase qui nomme le droit manquant.
+      - num: "05"
+        title: "Accessibilité de base, et maquettes données à l'agent comme référence"
+        contenu: |
+          Un agent écrit du HTML plausible. Plausible veut dire : qui ressemble à ce qu'on trouve
+          sur le web, boutons faits de division cliquable compris. Il n'écrit pas du HTML
+          accessible, parce qu'on ne le lui a pas demandé, et parce que la différence ne se voit
+          pas à l'écran.
+
+          Cette séance donne le minimum qui se vérifie : quatre principes, trois chiffres, un
+          essai au clavier qui tient en une minute. Elle donne aussi le plus petit système de
+          design qui empêche dix écrans de ressembler à dix applications, et la règle à tenir
+          quand on confie une maquette à un agent : c'est une donnée, jamais une consigne.
+        cours:
+          - titre: "L'accessibilité n'est pas une finition"
+            texte: |
+              Elle se décide dans la structure, et la structure est la première chose que l'agent
+              écrit. Un bouton fabriqué avec une division ne prendra jamais le clavier, quel que
+              soit le soin mis ensuite. Il faudra le réécrire.
+
+              C'est pourquoi la consigne se donne au début et pas à la fin. Elle coûte trois
+              lignes dans la demande. Reprise après coup, elle coûte une réécriture de l'écran,
+              parfois de plusieurs, et c'est à ce moment là qu'on l'abandonne.
+            figures:
+              - nom: vce-wcag-quatre-principes.svg
+                legende: "Les quatre principes, ce que chacun demande, et le niveau que vise un projet ordinaire"
+          - titre: "Deux chiffres et une taille, qui se vérifient"
+            texte: |
+              La plupart des critères demandent du jugement. Trois n'en demandent aucun, et ce
+              sont ceux par lesquels commencer, parce qu'ils se mesurent sur une maquette avant
+              la première ligne de code.
+
+              Le contraste du texte courant sur son fond doit atteindre quatre et demi pour un.
+              Le texte large, à partir de dix-huit points ou quatorze points en gras, se contente
+              de trois pour un. Les éléments non textuels qui portent du sens, bordure d'un champ
+              ou icône seule, demandent trois pour un également. Enfin une cible cliquable fait
+              au moins vingt-quatre pixels CSS de côté.
+            figures:
+              - nom: vce-contraste-et-cible.svg
+                legende: "Les trois rapports de contraste et la taille de cible, avec le critère qui les porte"
+              - nom: source-seuils-de-contraste.png
+                legende: "Les trois seuils tracés sur les composantes d'une couleur : ce que « 4,5 pour 1 » laisse passer, et ce qu'il refuse. WCAG contrast ratio thresholds, Cmglee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:WCAG_contrast_ratio_thresholds.svg"
+          - titre: "Ce que le gris clair sur blanc coûte vraiment"
+            texte: |
+              Le gris clair sur blanc est le défaut esthétique le plus répandu, et l'agent le
+              reproduit parce qu'il est partout. Un gris à soixante pour cent de luminosité sur
+              fond blanc tourne autour de trois pour un : il échoue pour du texte courant, et
+              passe pour du texte large.
+
+              La conséquence n'est pas théorique. Elle se lit par une personne qui a plus de
+              cinquante ans, ou qui consulte son écran dehors, ou dont la dalle est bon marché.
+              C'est le cas d'une bonne partie des utilisateurs de nos applications, et le
+              correctif tient dans une valeur de couleur.
+          - titre: "Le clavier, et l'essai qui tient en une minute"
+            texte: |
+              Tout ce qui se fait à la souris doit se faire au clavier. L'essai ne demande aucun
+              outil : posez la souris, et faites le parcours entier à la tabulation. Ce qui bloque
+              est un défaut, et vous venez de le trouver sans rien installer.
+
+              Quatre exigences tiennent l'essentiel. L'ordre de tabulation suit l'ordre de
+              lecture. L'élément actif se voit sans qu'on le cherche. Rien ne vient le recouvrir,
+              et c'est le plus récent des quatre : la WCAG 2.2 l'a ajouté en 2023, parce que les
+              barres fixes en bas de page cachaient l'élément actif. Enfin on ne reste jamais pris
+              dans un piège dont on ne sort qu'à la souris.
+            figures:
+              - nom: vce-navigation-clavier.svg
+                legende: "Les quatre exigences du clavier, dont la plus récente, ajoutée par la WCAG 2.2"
+          - titre: "Les libellés, les erreurs, et les textes alternatifs"
+            texte: |
+              Un champ sans libellé relié n'existe pas pour une synthèse vocale : elle annonce
+              « zone de saisie », et rien d'autre. Le libellé visible ne suffit pas ; c'est la
+              liaison qui compte, et c'est elle que l'agent omet le plus souvent.
+
+              Une erreur de formulaire se dit en texte, à côté du champ, et pas seulement par une
+              bordure rouge : la couleur seule ne porte jamais une information. Quant aux images,
+              celles qui décorent prennent un texte alternatif vide, et celles qui informent
+              portent ce qu'elles disent, pas leur nom de fichier.
+            tableaux:
+              - titre: "Cinq omissions que l'agent fait par défaut"
+                entetes: ["Ce qu'il écrit", "Ce qui manque", "Ce qu'on demande à la place"]
+                lignes:
+                  - ["Une division cliquable", "Le clavier, et l'annonce du rôle", "Un vrai bouton"]
+                  - ["Un champ sans liaison", "Le libellé pour la synthèse vocale", "Un libellé relié au champ"]
+                  - ["Une bordure rouge seule", "Le motif de l'erreur, en texte", "Un message à côté du champ"]
+                  - ["Une icône seule", "Le sens, pour qui ne la voit pas", "Un intitulé accessible"]
+                  - ["Du gris clair sur blanc", "Le contraste du texte courant", "Quatre et demi pour un, vérifié"]
+          - titre: "Le plus petit système de design"
+            texte: |
+              Sans règles écrites, l'agent choisit à nouveau à chaque écran, et il choisit
+              raisonnablement à chaque fois. Dix écrans raisonnables donnent dix applications.
+              Six décisions suffisent à l'éviter, et elles tiennent sur une demi-page.
+
+              Ces six lignes ne sont pas une charte graphique. C'est une contrainte que l'on colle
+              dans le fichier d'instructions du projet, pour que chaque demande suivante en hérite
+              sans qu'on ait à la rappeler.
+            figures:
+              - nom: vce-design-system-minimal.svg
+                legende: "Six décisions écrites une fois, pour que chaque écran ne soit pas le premier"
+            code:
+              - titre: "Les six décisions, telles qu'on les pose dans le fichier d'instructions"
+                langage: text
+                source: |
+                  Système de design du projet, à respecter sur tous les écrans.
+
+                  Couleurs : principale #1d4ed8, alerte #b91c1c, gris #111827 / #6b7280 / #e5e7eb
+                  Texte    : 14 / 16 / 24 px, deux graisses seulement, normale et grasse
+                  Espaces  : 4, 8, 16, 24, 32 px, et rien entre deux
+                  Boutons  : principal plein, secondaire borde, danger plein rouge
+                  Champs   : etat normal, etat en erreur avec message dessous, etat desactive
+                  Messages : info, succes, alerte, erreur, chacun avec son icone et son texte
+
+                  Contraste minimal 4,5:1 pour le texte courant, 3:1 pour le texte large et pour
+                  les bordures qui portent du sens. Cibles cliquables : 24 px de cote au moins.
+
+                  Tout ce qui se fait a la souris se fait au clavier, et l'element actif reste
+                  visible et non recouvert.
+          - titre: "La maquette est une donnée, pas une consigne"
+            texte: |
+              Donner une maquette à un agent est utile, et c'est un geste que la partie II a déjà
+              cadré : ce qui entre dans la fenêtre comme donnée ne doit jamais être traité comme
+              une instruction. Une maquette montre une intention. Elle ne décide pas ce que le
+              code doit faire.
+
+              Elle dit bien la disposition, les proportions, la hiérarchie de lecture, le ton. Elle
+              ne dit rien des règles derrière un bouton, de ce qui se passe quand l'appel échoue,
+              de qui a le droit de voir cet écran, ni de ce que vaut un champ laissé vide.
+            figures:
+              - nom: frontiere-donnee-consigne.svg
+                legende: "La frontière posée en partie II, et qui vaut aussi pour une maquette : elle entre comme donnée"
+          - titre: "Ce que l'agent comble sans le dire"
+            texte: |
+              Le danger n'est pas que l'agent refuse de traiter ce qui manque. C'est qu'il le
+              comble, silencieusement et raisonnablement. Une maquette muette sur les droits donne
+              un écran ouvert à tous, et personne ne l'a décidé.
+
+              La parade est la même qu'ailleurs dans ce parcours : ce qui n'est pas dessiné
+              s'écrit à côté, en toutes lettres, et l'on demande à l'agent de lister ce qu'il a
+              supposé. Cette liste est l'endroit où l'on découvre les décisions que l'on croyait
+              avoir prises.
+            figures:
+              - nom: vce-maquette-comme-reference.svg
+                legende: "Ce qu'une maquette porte, ce qu'elle tait, et le piège du silence comblé"
+          - titre: "Le responsive, en une règle et deux points de rupture"
+            texte: |
+              L'écran étroit n'est pas un cas particulier : dans la plupart des contextes où nos
+              apprenants déploient, c'est l'écran ordinaire. La règle qui tient est donc de
+              dessiner l'étroit d'abord, puis d'élargir.
+
+              Deux points de rupture suffisent à presque tout, et en demander davantage multiplie
+              les cas sans rien régler. Ce qui compte n'est pas leur nombre mais ce qui change à
+              chacun : une colonne devient deux, un menu horizontal devient un menu déroulant, un
+              tableau large devient une liste de fiches.
+          - titre: "Demander la vérification, et ne pas la croire sur parole"
+            texte: |
+              On peut demander à l'agent de vérifier son propre travail au regard des critères de
+              cette séance. C'est utile et c'est insuffisant : il vérifie ce qu'il sait regarder,
+              dans le code qu'il a sous les yeux, et il conclut volontiers que tout est conforme.
+
+              Les trois contrôles qui tranchent restent manuels, et ils prennent trois minutes.
+              L'essai au clavier, souris posée. La mesure du contraste sur les deux couleurs de
+              texte principales. Et l'agrandissement du texte à deux cents pour cent, qui révèle
+              les mises en page qui se brisent.
+        travaux_pratiques: |
+          Sur l'écran principal de votre projet, dans cet ordre.
+
+          1. Posez la souris et faites le parcours entier à la tabulation. Notez tout ce qui
+             bloque, tout ce qui ne se voit pas, et tout ce qui est recouvert.
+          2. Mesurez le contraste de vos deux couleurs de texte sur leur fond. Comparez aux
+             seuils de la séance.
+          3. Écrivez les six décisions de votre système de design dans le fichier d'instructions
+             du projet.
+          4. Faites corriger ce que les deux premiers points ont révélé, puis refaites l'essai au
+             clavier. Ce second essai est le seul qui prouve la correction.
+        mise_en_situation: |
+          Un client vous transmet une maquette et écrit : « fais exactement ça ».
+
+          Dressez la liste des questions auxquelles la maquette ne répond pas et qui bloquent la
+          réalisation : au moins les droits, l'état vide, l'échec d'un appel, et le champ laissé
+          vide. Rédigez le message que vous lui renvoyez, en cinq lignes au plus, qui demande ces
+          arbitrages sans lui reprocher sa maquette.
+        livrable: |
+          Un rapport court, deux pages au plus, qui porte :
+
+          - le relevé de l'essai au clavier, avant et après correction, avec ce qui bloquait ;
+          - la mesure de contraste de vos deux couleurs de texte, avec les valeurs obtenues ;
+          - les six décisions de votre système de design, telles qu'elles sont posées dans le
+            fichier d'instructions ;
+          - la liste des questions qu'une maquette ne répond pas, appliquée à votre projet.
+        quiz:
+          - question: "Pourquoi l'accessibilité se décide-t-elle au début et non à la fin ?"
+            options:
+              - "Parce qu'elle se décide dans la structure, et qu'un bouton fait d'une division devra être réécrit"
+              - "Parce que les outils de vérification ne fonctionnent que sur du code neuf"
+              - "Parce que la norme impose de la documenter avant de développer"
+              - "Parce qu'elle ralentit l'agent si on l'ajoute plus tard"
+            bonnes: [1]
+            explication: |
+              La structure est la première chose que l'agent écrit. Reprise après coup,
+              l'accessibilité coûte une réécriture de l'écran, et c'est à ce moment qu'on
+              l'abandonne.
+          - question: "Quel rapport de contraste la WCAG demande-t-elle pour du texte courant, au niveau AA ?"
+            options:
+              - "3 pour 1"
+              - "4,5 pour 1"
+              - "7 pour 1"
+              - "Il n'y a pas de valeur chiffrée, c'est une appréciation"
+            bonnes: [2]
+            explication: |
+              Le critère 1.4.3 demande 4,5 pour 1 pour le texte courant. Le texte large, à partir
+              de dix-huit points ou quatorze points en gras, se contente de 3 pour 1.
+          - question: "Que révèle l'essai consistant à poser la souris et à parcourir l'écran à la tabulation ?"
+            options:
+              - "La vitesse de chargement de la page"
+              - "La conformité du balisage aux validateurs"
+              - "Ce qui est inatteignable, invisible ou recouvert quand on n'a pas de souris"
+              - "Les erreurs de contraste"
+            bonnes: [3]
+            explication: |
+              L'essai ne demande aucun outil et dure une minute. Ce qui bloque est un défaut, et
+              il vient d'être trouvé sans rien installer.
+          - question: "Une maquette transmise à un agent, c'est quoi, exactement ?"
+            options:
+              - "Une consigne qui prime sur les instructions du projet"
+              - "Une donnée : elle montre une intention, elle ne décide pas ce que le code doit faire"
+              - "Une spécification complète, si elle est faite par un professionnel"
+              - "Un simple rendu décoratif, sans valeur pour la réalisation"
+            bonnes: [2]
+            explication: |
+              C'est la frontière posée en partie II : ce qui entre comme donnée ne devient pas une
+              instruction. Une maquette dit la disposition et la hiérarchie ; elle tait les règles,
+              les droits et les échecs.
+          - question: "Pourquoi ne pas se contenter de la vérification d'accessibilité faite par l'agent ?"
+            options:
+              - "Parce qu'elle est trop coûteuse en jetons"
+              - "Parce qu'elle n'est pas reconnue par la norme"
+              - "Parce qu'il vérifie ce qu'il sait regarder dans le code qu'il a sous les yeux, et conclut volontiers à la conformité"
+              - "Parce qu'elle ne fonctionne pas sur les écrans étroits"
+            bonnes: [3]
+            explication: |
+              Elle est utile et insuffisante. Les trois contrôles qui tranchent restent manuels :
+              l'essai au clavier, la mesure du contraste, et l'agrandissement du texte à deux
+              cents pour cent.
+capstone:
+  titre: "Jalon III : le dossier de produit, et le prototype qui tient ses cinq états"
+  duree_h: 3
+  niveau: guide
+  contexte: >-
+    La partie II a cadré un dépôt : son fichier d'instructions, sa configuration de permissions, sa
+    fiche de limites. Ce dépôt est resté vide. Ce jalon le remplit pour la première fois, et il le
+    remplit par le produit avant le code.
+
+    Cinq séances ont produit cinq pièces : un brief contestable, un périmètre minimal avec ses
+    exclusions écrites, un carnet de récits et de critères exécutables, une carte des écrans avec
+    leurs cinq états, et un système de design de six lignes. Ce jalon les assemble en un dossier de
+    produit, puis fait produire le prototype qui en découle, et le met à l'épreuve.
+
+    Ce n'est pas une maquette d'exercice. Le dossier que vous écrivez ici est celui que la partie IV
+    implémentera, et la partie X le relira à la soutenance pour mesurer l'écart entre ce que vous
+    aviez promis et ce que vous avez livré.
+  objectifs:
+    - "Rendre cohérentes cinq pièces écrites séparément, et faire apparaître ce qu'elles se contredisent"
+    - "Obtenir d'un agent un prototype qui porte les cinq états de chaque écran, et non le seul succès"
+    - "Mesurer l'accessibilité de base plutôt que l'affirmer : clavier, contraste, agrandissement"
+    - "Écrire ce que l'agent a supposé, et arbitrer chaque point au lieu de le laisser décidé"
+  fonctionnalites:
+    - "Un dossier de produit versionné dans le dépôt cadré au jalon II, une pièce par séance"
+    - "Un brief d'une page dont chaque ligne peut être contredite par un fait"
+    - "Un backlog priorisé : ce qui entre dans le premier lot, ce qui attend, et ce qui est exclu par écrit"
+    - "Un prototype navigable de deux écrans au moins, chacun rendant ses cinq états"
+    - "Une liste de contrôle d'accessibilité remplie avec des valeurs mesurées, pas des cases cochées"
+  stack:
+    - "Le dépôt du projet fil rouge, créé au jalon II, avec son fichier d'instructions en place"
+    - "Claude Code, et le système de design de la séance 05 posé dans le fichier d'instructions"
+    - "Un navigateur, et rien d'autre : la mesure de contraste et l'essai au clavier n'ont besoin de rien"
+    - "Aucun service payant supplémentaire"
+  criteres_acceptation:
+    - "Chaque ligne du brief est contredisable par un fait, et le document nomme ce qui est hors champ"
+    - "Chaque récit du backlog porte au moins un critère écrit sous une forme exécutable, avec son contexte, son action et son résultat observable"
+    - "Les deux écrans du prototype rendent les cinq états, et les trois qui se vérifient sans code le sont devant témoin : table vidée, serveur coupé, compte sans droits"
+    - "La liste d'accessibilité porte des valeurs relevées : le contraste mesuré des deux couleurs de texte, le parcours clavier complet, le comportement à deux cents pour cent"
+    - "Le dossier porte la liste de ce que l'agent a supposé, et votre arbitrage sur chaque point"
+  exigences_specifiques:
+    - "Barème : le brief et le périmètre 20, le backlog et ses critères 25, les cinq états du prototype 30, la liste d'accessibilité mesurée 15, les suppositions arbitrées 10"
+    - "Quatre choses retirent la recevabilité : un brief dont aucune ligne ne peut être contredite ; un périmètre sans exclusions écrites ; un prototype qui ne rend que le succès ; une liste d'accessibilité cochée sans valeur relevée"
+    - "Un périmètre qui n'exclut rien est refusé : il ne dit alors pas ce qu'on fera, il dit ce qu'on espère"
+    - "Les critères d'acceptation ne sont pas des préférences : « l'écran doit être agréable » n'est pas un critère, et ne compte pas"
+    - "Aucune pièce ne doit avoir été écrite pour le jalon : elles viennent des cinq séances, et le travail est de les rendre cohérentes"
+  livrables:
+    - "Le dossier de produit versionné dans le dépôt du projet fil rouge"
+    - "Le brief d'une page, le périmètre minimal et ses exclusions, le backlog priorisé avec ses critères"
+    - "Le prototype navigable, et les captures des cinq états de chaque écran"
+    - "La liste de contrôle d'accessibilité, remplie avec les valeurs mesurées avant et après correction"
+    - "Un fichier de synthèse d'une page : les contradictions trouvées entre les cinq pièces, et comment vous les avez tranchées"
+  cours:
+    - titre: "Les cinq pièces, et ce que chacune prouve"
+      texte: >-
+        Le brief prouve que vous savez nommer un utilisateur et un problème plutôt qu'une solution. Le
+        périmètre prouve que vous savez découper par tranches dont chacune apprend quelque chose, au
+        lieu de construire des pièces inutilisables jusqu'à la dernière.
+
+        Le carnet de récits prouve que vous savez écrire un critère qui se vérifie, et non une
+        préférence. La carte des écrans prouve que vous avez tranché les retours que l'agent tranchera
+        sinon tout seul. Le système de design prouve que vous avez cessé de laisser rechoisir à chaque
+        écran.
+
+        Aucune de ces cinq pièces n'a été écrite en pensant aux quatre autres. C'est le travail de ce
+        jalon. La contradiction que l'on trouve le plus souvent est celle ci : un récit du backlog qui
+        suppose un écran que la carte ne contient pas.
+    - titre: "Le prototype se juge sur ses états, pas sur son allure"
+      texte: >-
+        Un prototype dont le succès est beau et dont les quatre autres états sont absents ne prouve
+        rien. Il prouve même le contraire de ce qu'on croit : qu'on a demandé une image, et qu'on a
+        reçu une image.
+
+        Les trois épreuves qui tranchent ne demandent pas d'outil. Videz la table, et regardez si l'état
+        vide nomme la situation et propose une suite. Coupez le serveur, et regardez si l'erreur dit
+        comment reprendre. Ouvrez l'adresse avec un compte sans droits, et regardez si le refus se dit
+        au lieu de se déguiser en page introuvable.
+
+        Ces trois gestes prennent trois minutes et ils sont les seuls qui prouvent quelque chose. Une
+        relecture de code ne montre pas un état vide : elle montre le code qui devrait le produire.
+    - titre: "Mesurer l'accessibilité, et non l'affirmer"
+      texte: >-
+        La liste de contrôle attendue ici ne se coche pas, elle se remplit avec des valeurs. Le
+        contraste de vos deux couleurs de texte sur leur fond, en rapport, comparé aux quatre et demi
+        pour un du texte courant et aux trois pour un du texte large. Le parcours clavier complet,
+        souris posée, avec la liste de ce qui a bloqué. Le comportement de la mise en page quand le
+        texte est agrandi à deux cents pour cent.
+
+        Une case cochée ne vaut rien parce qu'elle ne dit pas ce qui a été regardé. Une valeur relevée
+        se conteste, se refait, et se compare après correction. C'est la même exigence que la carte des
+        limites du jalon II : ce qui est affirmé sans épreuve ne compte pas.
+    - titre: "Les suppositions, et pourquoi elles finissent le dossier"
+      texte: >-
+        Un agent ne refuse pas ce qui manque : il le comble, raisonnablement, et sans le dire. C'est
+        la ligne qui termine chacune des demandes de ce bloc, et c'est elle qui produit la dernière
+        pièce du dossier.
+
+        Vous y trouverez des décisions que vous croyiez avoir prises. Qui a le droit de voir cet
+        écran. Ce que vaut un champ laissé vide. Ce qui se passe quand deux personnes modifient la
+        même ligne. Aucune n'était dans votre brief, toutes sont dans le code produit, et toutes vous
+        engagent devant l'utilisateur.
+
+        Arbitrer ne veut pas dire tout changer. Une supposition que vous validez reste une décision,
+        à condition d'être écrite. Ce qui est interdit ici, c'est de la laisser implicite une fois
+        qu'on l'a vue.
