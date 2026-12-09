@@ -636,6 +636,42 @@
         0.82
       ],
       "empreinte": "b53b5e4d8554cd50dbffbee01b2fd701dfe8cfc97018798ca962fad9ba21164c"
+    },
+    {
+      "nom": "source-schema-entites.png",
+      "origine": "commons",
+      "ref": "File:Entity-Relationship Model (diagram).png",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Entity-Relationship_Model_(diagram).png",
+      "oeuvre": "Entity-Relationship Model (diagram)",
+      "auteur": "Wooptoo",
+      "licence": "Public domain",
+      "credit": "Entity-Relationship Model (diagram), Wooptoo, Public domain",
+      "sujet": "Un schema entite-association : tables, cles primaires, cles etrangeres et cardinalites",
+      "empreinte": "2c49b00f2e31e8c8c0bd96b12081af9c07df74072bfebb65720b6e24c0705038"
+    },
+    {
+      "nom": "source-pyramide-des-tests.png",
+      "origine": "commons",
+      "ref": "File:The test automation pyramid.png",
+      "adresse": "https://commons.wikimedia.org/wiki/File:The_test_automation_pyramid.png",
+      "oeuvre": "The test automation pyramid",
+      "auteur": "Croncal",
+      "licence": "CC BY-SA 4.0",
+      "credit": "The test automation pyramid, Croncal, CC BY-SA 4.0",
+      "sujet": "Les trois etages de la pyramide d'automatisation, sans aucun ratio chiffre",
+      "empreinte": "4fa397a0224debd2f71756d10f0ddb44e6b69ac7fec0d359d83fe5750b764b62"
+    },
+    {
+      "nom": "source-perception-dette.png",
+      "origine": "commons",
+      "ref": "File:2023 DSS code quality technical debt perception.png",
+      "adresse": "https://commons.wikimedia.org/wiki/File:2023_DSS_code_quality_technical_debt_perception.png",
+      "oeuvre": "2023 DSS code quality technical debt perception",
+      "auteur": "CMyrick-WMF et HGhani-WMF",
+      "licence": "CC BY-SA 4.0",
+      "credit": "2023 DSS code quality technical debt perception, CMyrick-WMF et HGhani-WMF, CC BY-SA 4.0",
+      "sujet": "La dette technique telle que la percoivent les repondants d'une enquete interne de 2023",
+      "empreinte": "e3ac452ed4a05bdd12a618ca868c5e0af1f6f0aa00c89d79bea6c46b4a072b36"
     }
   ]
 }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Les paquets inventés, mesurés sur 576 000 échantillons de code">
+<title>Les paquets inventés, mesurés sur 576 000 échantillons de code</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="360" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Les paquets inventés, mesurés sur 576 000 échantillons de code</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Spracklen et al., USENIX Security 2025 : 16 modèles, deux langages, 205 474 noms distincts.</text>
+<text x="268" y="133.5" text-anchor="end" font-size="12.5" fill="var(--encre)">Modèles commerciaux</text>
+<rect x="280" y="116.5" width="108.16" height="26" rx="3" fill="var(--s1)"/>
+<text x="398.16" y="133.5" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--encre)">5,2 %</text>
+<text x="268" y="208.5" text-anchor="end" font-size="12.5" fill="var(--encre)">Modèles ouverts</text>
+<rect x="280" y="191.5" width="451.36" height="26" rx="3" fill="var(--s2)"/>
+<text x="741.36" y="208.5" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--encre)">21,7 %</text>
+<path d="M 280 92 L 280 242" stroke="var(--trait)" stroke-width="1.5"/>
+<rect x="30" y="266" width="840" height="76" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="290" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Pourquoi cela se transforme en attaque</text>
+<text x="450" y="316" text-anchor="middle" font-size="11" fill="var(--encre2)">Un nom souvent inventé peut être publié par un tiers : le paquet existe alors, et il est à lui.</text>
+</svg>

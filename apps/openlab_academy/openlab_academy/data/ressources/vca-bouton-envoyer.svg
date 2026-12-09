@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Le bouton d&#x27;envoi a quatre états, et l&#x27;agent n&#x27;en dessine qu&#x27;un">
+<title>Le bouton d&#x27;envoi a quatre états, et l&#x27;agent n&#x27;en dessine qu&#x27;un</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le bouton d&#x27;envoi a quatre états, et l&#x27;agent n&#x27;en dessine qu&#x27;un</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Les seuils de perception sont mesurés depuis des décennies : 0,1 s, 1 s, 10 s.</text>
+<rect x="30" y="84" width="150" height="56" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="105" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Prêt</text>
+<rect x="194" y="84" width="270" height="56" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="329" y="118" text-anchor="middle" font-size="12" fill="var(--encre)">la saisie est complète</text>
+<rect x="478" y="84" width="392" height="56" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="674" y="118" text-anchor="middle" font-size="12" fill="var(--encre2)">le clic part</text>
+<rect x="30" y="152" width="150" height="56" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="105" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">En cours</text>
+<rect x="194" y="152" width="270" height="56" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="329" y="186" text-anchor="middle" font-size="12" fill="var(--encre)">la demande est partie</text>
+<rect x="478" y="152" width="392" height="56" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="674" y="186" text-anchor="middle" font-size="12" fill="var(--encre2)">le bouton ne repart pas deux fois</text>
+<rect x="30" y="220" width="150" height="56" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="105" y="254" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Réussi</text>
+<rect x="194" y="220" width="270" height="56" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="329" y="254" text-anchor="middle" font-size="12" fill="var(--encre)">le serveur a répondu</text>
+<rect x="478" y="220" width="392" height="56" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="674" y="254" text-anchor="middle" font-size="12" fill="var(--encre2)">on dit quoi, et où l&#x27;on va ensuite</text>
+<rect x="30" y="288" width="150" height="56" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="105" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Refusé</text>
+<rect x="194" y="288" width="270" height="56" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="329" y="322" text-anchor="middle" font-size="12" fill="var(--encre)">le serveur a refusé</text>
+<rect x="478" y="288" width="392" height="56" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="674" y="322" text-anchor="middle" font-size="12" fill="var(--encre2)">le message vit à côté du champ</text>
+<rect x="30" y="356" width="840" height="38" rx="6" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Sans l&#x27;état « en cours », un double clic crée deux ventes, et personne ne le voit.</text>
+</svg>

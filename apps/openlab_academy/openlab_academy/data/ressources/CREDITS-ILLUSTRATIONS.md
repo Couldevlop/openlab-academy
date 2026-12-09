@@ -186,5 +186,8 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-produit-minimal-viable.png` | From minimum viable product to more complex product | Teemu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:From_minimum_viable_product_to_more_complex_product.png |
 | `source-seuils-de-contraste.png` | WCAG contrast ratio thresholds | Cmglee | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:WCAG_contrast_ratio_thresholds.svg |
 | `source-etat-vide.png` | Computer-aided tagging - empty state (desktop) | PDrouin (WMF) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Computer-aided_tagging_-_empty_state_(desktop).png |
+| `source-schema-entites.png` | Entity-Relationship Model (diagram) | Wooptoo | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:Entity-Relationship_Model_(diagram).png |
+| `source-pyramide-des-tests.png` | The test automation pyramid | Croncal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:The_test_automation_pyramid.png |
+| `source-perception-dette.png` | 2023 DSS code quality technical debt perception | CMyrick-WMF et HGhani-WMF | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:2023_DSS_code_quality_technical_debt_perception.png |
 
 <!-- illustrations-sourcees:fin -->

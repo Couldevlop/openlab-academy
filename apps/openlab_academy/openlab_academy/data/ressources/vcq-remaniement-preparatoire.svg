@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Rendre le changement facile, puis faire le changement facile">
+<title>Rendre le changement facile, puis faire le changement facile</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="380" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--encre)">Rendre le changement facile, puis faire le changement facile</text>
+<text x="450" y="52" text-anchor="middle" font-size="11" fill="var(--encre2)">Kent Beck, cité par Martin Fowler dans « Preparatory Refactoring Example »</text>
+<rect x="40" y="84" width="230" height="86" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="155" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">La demande</text>
+<text x="155" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">accepter le mobile money</text>
+<rect x="335" y="84" width="230" height="86" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="450" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le détour</text>
+<text x="450" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">sortir l&#x27;encaissement</text>
+<text x="450" y="158" text-anchor="middle" font-size="11" fill="var(--encre2)">de l&#x27;écran</text>
+<rect x="630" y="84" width="230" height="86" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="745" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le changement</text>
+<text x="745" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">un moyen de paiement</text>
+<text x="745" y="158" text-anchor="middle" font-size="11" fill="var(--encre2)">de plus, et c&#x27;est tout</text>
+<path d="M 270 127 L 335 127" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<path d="M 565 127 L 630 127" fill="none" stroke="var(--bon)" stroke-width="2" marker-end="url(#pointe-bon)"/>
+<rect x="40" y="192" width="820" height="58" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le détour est plus long que le changement, et c&#x27;est normal</text>
+<text x="450" y="238" text-anchor="middle" font-size="12" fill="var(--encre2)">L&#x27;avertissement de Beck tient en quatre mots : cela peut être difficile.</text>
+<rect x="40" y="266" width="820" height="96" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="292" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que l&#x27;agent fait si on ne demande pas le détour</text>
+<text x="450" y="322" text-anchor="middle" font-size="11" fill="var(--encre2)">Il ajoute une condition de plus dans l&#x27;écran, parce que c&#x27;est ce qui marche aujourd&#x27;hui.</text>
+<text x="450" y="337" text-anchor="middle" font-size="11" fill="var(--encre2)">Au quatrième moyen de paiement, l&#x27;écran porte seize conditions imbriquées.</text>
+</svg>
