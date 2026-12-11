@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="Le même défaut, trouvé à quatre portes différentes">
+<title>Le même défaut, trouvé à quatre portes différentes</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="340" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le même défaut, trouvé à quatre portes différentes</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Ce n&#x27;est pas le défaut qui coûte, c&#x27;est le nombre de personnes qu&#x27;il dérange.</text>
+<rect x="30" y="80" width="210" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="135" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Au pré-commit</text>
+<rect x="252" y="80" width="300" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="402" y="110" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Vous, seul, dix secondes</text>
+<rect x="564" y="80" width="330" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="729" y="110" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Rien n&#x27;est parti, rien à défaire</text>
+<rect x="30" y="140" width="210" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="135" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">À la pull request</text>
+<rect x="252" y="140" width="300" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="402" y="170" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Vous, plus un relecteur</text>
+<rect x="564" y="140" width="330" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="729" y="170" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un commit de correction, un nouvel essai</text>
+<rect x="30" y="200" width="210" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="135" y="230" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">En préproduction</text>
+<rect x="252" y="200" width="300" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="402" y="230" text-anchor="middle" font-size="11.5" fill="var(--encre2)">L&#x27;équipe, plus une journée</text>
+<rect x="564" y="200" width="330" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="729" y="230" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un lot repoussé, une recette à refaire</text>
+<rect x="30" y="260" width="210" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="135" y="290" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">En production</text>
+<rect x="252" y="260" width="300" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="402" y="290" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les utilisateurs, et la gérante</text>
+<rect x="564" y="260" width="330" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="729" y="290" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une fuite possible, et une confiance à regagner</text>
+<text x="450" y="326" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Chaque porte franchie multiplie le nombre de gens qu&#x27;une correction dérange.</text>
+</svg>

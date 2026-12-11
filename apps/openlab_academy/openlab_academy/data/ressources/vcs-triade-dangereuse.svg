@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" role="img" aria-label="Les trois capacités de la triade dangereuse">
+<title>Les trois capacités de la triade dangereuse</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="392" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Les trois capacités de la triade dangereuse</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Formulation d&#x27;origine, publiée le 16 juin 2025. Chacune, seule, est inoffensive.</text>
+<path d="M 450 92 L 170 282" fill="none" stroke="var(--critique)" stroke-width="3"/>
+<path d="M 170 282 L 730 282" fill="none" stroke="var(--critique)" stroke-width="3"/>
+<path d="M 730 282 L 450 92" fill="none" stroke="var(--critique)" stroke-width="3"/>
+<rect x="290" y="62" width="320" height="60" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="450" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Access to your private data</text>
+<text x="450" y="108" text-anchor="middle" font-size="11" fill="var(--encre2)">Le dépôt, la configuration, les jetons</text>
+<rect x="20" y="252" width="300" height="60" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="170" y="276" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Exposure to untrusted content</text>
+<text x="170" y="298" text-anchor="middle" font-size="11" fill="var(--encre2)">Un ticket, une page, un fichier importé</text>
+<rect x="580" y="252" width="300" height="60" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="730" y="276" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">The ability to externally communicate</text>
+<text x="730" y="298" text-anchor="middle" font-size="11" fill="var(--encre2)">Pousser, publier, atteindre une adresse</text>
+<text x="450" y="200" text-anchor="middle" font-size="14" font-weight="600" fill="var(--critique)">Les trois ensemble</text>
+<text x="450" y="222" text-anchor="middle" font-size="12" fill="var(--encre2)">et vos données sortent</text>
+<text x="450" y="346" text-anchor="middle" font-size="12" fill="var(--encre2)">« LLMs are unable to reliably distinguish the importance of instructions</text>
+<text x="450" y="366" text-anchor="middle" font-size="12" fill="var(--encre2)">based on where they came from. »</text>
+</svg>

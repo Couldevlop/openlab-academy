@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Trois environnements, et les trois écarts qui font les surprises">
+<title>Trois environnements, et les trois écarts qui font les surprises</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Trois environnements, et les trois écarts qui font les surprises</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les douze facteurs nomment ces écarts : le temps, les personnes, les outils</text>
+<rect x="30" y="76" width="270" height="140" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="165" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Développement</text>
+<text x="165" y="128" text-anchor="middle" font-size="11.5" fill="var(--encre)">Votre poste</text>
+<text x="165" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">vous écrivez</text>
+<text x="165" y="169" text-anchor="middle" font-size="11" fill="var(--encre2)">et vous relancez</text>
+<text x="165" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">à la main</text>
+<rect x="315" y="76" width="270" height="140" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="450" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Recette</text>
+<text x="450" y="128" text-anchor="middle" font-size="11.5" fill="var(--encre)">La répétition</text>
+<text x="450" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">la même image</text>
+<text x="450" y="169" text-anchor="middle" font-size="11" fill="var(--encre2)">les mêmes données</text>
+<text x="450" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">d&#x27;exemple</text>
+<rect x="600" y="76" width="270" height="140" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="735" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Production</text>
+<text x="735" y="128" text-anchor="middle" font-size="11.5" fill="var(--encre)">De vrais clients</text>
+<text x="735" y="154" text-anchor="middle" font-size="11" fill="var(--encre2)">une pharmacie</text>
+<text x="735" y="169" text-anchor="middle" font-size="11" fill="var(--encre2)">qui encaisse</text>
+<text x="735" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">pendant ce temps</text>
+<path d="M 300 146 L 315 146" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
+<path d="M 585 146 L 600 146" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="30" y="236" width="840" height="72" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">L&#x27;écart qui coûte le plus cher est celui des services d&#x27;arrière plan</text>
+<text x="450" y="284" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une base de fichier en développement et une base en réseau en production ne lèvent pas</text>
+<text x="450" y="299" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les mêmes erreurs. Le texte des douze facteurs demande le même type et la même version.</text>
+<rect x="30" y="320" width="840" height="72" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="346" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Trois écarts nommés, et aucun n&#x27;est technique</text>
+<text x="450" y="368" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le temps : du code écrit aujourd&#x27;hui, livré dans trois semaines.</text>
+<text x="450" y="383" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les personnes : qui écrit n&#x27;est pas qui exploite. Les outils : ce n&#x27;est pas la même pile.</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Ce qu&#x27;une image contient, et ce que le contexte y envoie">
+<title>Ce qu&#x27;une image contient, et ce que le contexte y envoie</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="440" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Ce qu&#x27;une image contient, et ce que le contexte y envoie</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Chaque instruction ajoute une couche, et une couche écrite ne se reprend pas</text>
+<rect x="430" y="82" width="150" height="44" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="505" y="111" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">FROM</text>
+<rect x="596" y="82" width="274" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="733" y="110" text-anchor="middle" font-size="11.5" fill="var(--encre2)">L&#x27;image de base, épinglée</text>
+<rect x="430" y="134" width="150" height="44" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="505" y="163" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">COPY</text>
+<rect x="596" y="134" width="274" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="733" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le code, depuis le contexte</text>
+<rect x="430" y="186" width="150" height="44" rx="6" class="b-s3" fill="var(--surface)"/>
+<text x="505" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">RUN</text>
+<rect x="596" y="186" width="274" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="733" y="214" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Les dépendances installées</text>
+<rect x="430" y="238" width="150" height="44" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="505" y="267" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">USER</text>
+<rect x="596" y="238" width="274" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="733" y="266" text-anchor="middle" font-size="11.5" fill="var(--encre2)">L&#x27;utilisateur d&#x27;exécution</text>
+<rect x="430" y="290" width="150" height="44" rx="6" class="b-attention" fill="var(--surface)"/>
+<text x="505" y="319" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">CMD</text>
+<rect x="596" y="290" width="274" height="44" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="733" y="318" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Ce qui démarre au lancement</text>
+<rect x="30" y="82" width="360" height="200" rx="8" class="b-trait" fill="var(--surface)"/>
+<text x="210" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le contexte de construction</text>
+<text x="210" y="136" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Tout ce que le dossier contient part</text>
+<text x="210" y="151" text-anchor="middle" font-size="11.5" fill="var(--encre2)">au constructeur : le dossier de dépôt,</text>
+<text x="210" y="166" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les journaux locaux, le fichier .env,</text>
+<text x="210" y="181" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les clés oubliées dans un coin.</text>
+<text x="210" y="196" text-anchor="middle" font-size="11.5" fill="var(--encre2)"></text>
+<text x="210" y="211" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un `.dockerignore` les exclut du</text>
+<text x="210" y="226" text-anchor="middle" font-size="11.5" fill="var(--encre2)">contexte, dit la documentation.</text>
+<rect x="30" y="348" width="840" height="70" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="374" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le défaut qu&#x27;on ne voit jamais à l&#x27;écran</text>
+<text x="450" y="396" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un secret copié dans une couche y reste, même si une instruction suivante le supprime.</text>
+<text x="450" y="411" text-anchor="middle" font-size="11.5" fill="var(--encre2)">L&#x27;image est faite de couches empilées, et chacune se relit séparément.</text>
+</svg>

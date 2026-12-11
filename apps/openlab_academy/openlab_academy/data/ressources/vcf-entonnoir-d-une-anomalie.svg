@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 450" width="860" height="450" role="img" aria-label="De l&#x27;alerte a la decision">
+<title>De l&#x27;alerte a la decision</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="860" height="450" fill="var(--surface)"/>
+<text x="430" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">De l&#x27;alerte a la decision : quatre filtres, dans cet ordre</text>
+<text x="430" y="52" text-anchor="middle" font-size="12" fill="var(--attenue)">La severite entre en premier, et ne decide jamais seule</text>
+<rect x="80" y="80" width="700" height="66" rx="10" class="b-critique" fill="var(--surface)"/>
+<text x="104" y="108" text-anchor="start" font-size="13" font-weight="600" fill="var(--critique)">Severite</text>
+<text x="104" y="130" text-anchor="start" font-size="11" fill="var(--encre2)">Ce que le bareme annonce, hors de votre contexte</text>
+<rect x="135" y="170" width="590" height="66" rx="10" class="b-attention" fill="var(--surface)"/>
+<text x="159" y="198" text-anchor="start" font-size="13" font-weight="600" fill="var(--attention)">Exploitabilite</text>
+<text x="159" y="220" text-anchor="start" font-size="11" fill="var(--encre2)">Faut-il un acces, un droit, une condition rare ?</text>
+<rect x="190" y="260" width="480" height="66" rx="10" class="b-s3" fill="var(--surface)"/>
+<text x="214" y="288" text-anchor="start" font-size="13" font-weight="600" fill="var(--s3)">Exposition</text>
+<text x="214" y="310" text-anchor="start" font-size="11" fill="var(--encre2)">Le chemin atteint est-il joignable chez vous ?</text>
+<rect x="245" y="350" width="370" height="66" rx="10" class="b-bon" fill="var(--surface)"/>
+<text x="269" y="378" text-anchor="start" font-size="13" font-weight="600" fill="var(--bon)">Impact metier</text>
+<text x="269" y="400" text-anchor="start" font-size="11" fill="var(--encre2)">Qui perd quoi, et combien de temps ?</text>
+<text x="430" y="430" text-anchor="middle" font-size="11" fill="var(--attenue)">Une alerte qui sort a la fin est une anomalie qualifiee : elle se corrige, ou elle s&#x27;ecrit dans les limites</text>
+</svg>
