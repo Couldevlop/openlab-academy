@@ -2,7 +2,7 @@
 # Il reprend la journée 8 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
 # Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
-statut: a_venir
+statut: complet
 domaine: ia
 title: "Vibecoding VIII : audits en fonctionnement, API et chaîne de contrôles"
 short_introduction: >-
@@ -17,6 +17,13 @@ description: >-
 couverture: couverture-vibecoding-securite-en-fonctionnement.svg
 tags: [Vibecoding, DAST, API, CI/CD, Remédiation]
 card_gradient: Orange
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+
 programme:
   - titre: "Bloc 1 — Tester ce qui tourne"
     seances:
@@ -27,3 +34,2352 @@ programme:
     seances:
       - "04 · Pré-commit, pull request, préproduction, livraison : où placer quel contrôle"
       - "05 · Claude Code en CI : mode non interactif, garde-fous, et l'humain qui fusionne"
+
+blocs:
+  - title: "Bloc 1 — Tester ce qui tourne"
+    modules:
+      - num: "01"
+        title: "SAST, SCA, secrets, DAST : ce que chaque famille voit, et ce qu'elle manque"
+        contenu: >-
+          La partie précédente a modélisé les menaces et relu le code à la main. Cette séance met
+          des outils derrière cette relecture, et apprend d'abord ce qu'ils ne savent pas faire.
+          Quatre familles, quatre regards : le code au repos, la liste des dépendances,
+          l'historique du dépôt, l'application qui tourne. Chacune a un angle mort documenté par
+          ses propres auteurs, et il y a un défaut que les quatre laissent passer ensemble. On
+          sort de la séance avec quatre outils lancés sur l'application de laboratoire, et une
+          page qui dit, pour chaque famille, ce qu'elle a trouvé et ce qu'elle ne pouvait pas
+          trouver.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : nommer, pour chacune des quatre familles, ce qu'elle lit, ce
+              qu'elle rapporte et ce qu'elle ne peut pas voir, en citant la source qui le dit.
+              Deux : lancer les quatre sur l'application de laboratoire et obtenir quatre
+              rapports, dont vous saurez lire le code de sortie. Trois : écrire la page la plus
+              utile des quatre, celle qui liste ce qu'aucun des quatre outils ne cherche, et qui
+              reste donc à la revue humaine et aux tests.
+
+              Ce que cette séance ne fera pas : vous faire choisir un outil. Le choix d'un
+              produit dépend de votre langage, de votre budget et de votre chaîne, et il change
+              tous les ans. Le partage des rôles entre les quatre familles, lui, ne change pas,
+              et c'est ce que vous emportez.
+            figures:
+              - nom: vcu-quatre-familles.svg
+                legende: "Quatre familles, ce que chacune lit, et un exemple de ce qu'elle rapporte"
+          - titre: "Le problème d'abord : quatre tableaux verts, et une caisse vidée"
+            texte: >-
+              Une coopérative de producteurs de cacao, près de Daloa, fait développer une
+              application de pesée et de paiement des livraisons. La chaîne d'intégration porte
+              quatre contrôles, et les quatre sont verts le jour de la mise en service. Trois
+              semaines plus tard, un livreur s'aperçoit qu'en changeant un chiffre dans l'adresse
+              de la page de reçu, il voit les reçus des autres producteurs, puis qu'il peut
+              valider un paiement à son nom.
+
+              Aucun des quatre outils ne pouvait trouver cela, et aucun n'a eu tort. Le code qui
+              sert le reçu est correct : il lit un identifiant, il va chercher la ligne, il la
+              rend. Il manque une phrase, celle qui vérifie que la ligne demandée appartient bien
+              à la personne connectée. Un outil qui cherche des motifs dangereux ne voit pas une
+              phrase absente dont il ne connaît pas le sujet.
+
+              La leçon de la séance tient là. Un tableau de bord vert ne dit pas « cette
+              application est sûre ». Il dit « ces quatre regards n'ont rien trouvé ». La valeur
+              d'un contrôle se mesure à ce qu'il écarte, et la première chose à écrire sur un
+              outil est la liste de ce qu'il ne cherche pas.
+          - titre: "Quatre familles, et la question que chacune pose"
+            texte: >-
+              Les sigles viennent de l'anglais, et ils se traduisent par une question. SAST,
+              pour static application security testing, est l'analyse statique : elle lit le code
+              source sans l'exécuter. Sa question est « ce texte contient-il un motif
+              dangereux ? ». SCA, pour software composition analysis, est l'analyse de
+              composition : elle lit la liste des dépendances. Sa question est « l'une de ces
+              bibliothèques a-t-elle une faille publiée ? ».
+
+              La détection de secrets lit les fichiers et, c'est tout son intérêt, l'historique
+              complet du dépôt. Sa question est « un mot de passe, une clé ou un jeton
+              apparaît-il quelque part, aujourd'hui ou dans le passé ? ». DAST, pour dynamic
+              application security testing, est le test dynamique : il interroge l'application
+              qui tourne. Sa question est « que répond ce serveur à une requête qu'on ne lui a
+              pas préparée ? ».
+
+              Quatre questions, donc, et c'est pour cela qu'il en faut quatre. Le guide DevSecOps
+              de l'OWASP range d'ailleurs ces contrôles dans cet esprit : la gestion des secrets
+              et l'analyse de style arrivent au pré-commit, dans son chapitre 1, tandis que
+              l'analyse statique, l'analyse dynamique et l'analyse de composition arrivent
+              ensemble dans son chapitre 2, celui du balayage de vulnérabilités. La séance 04
+              reviendra sur cet ordre, qui n'est pas un détail de sommaire.
+            tableaux:
+              - titre: "Les quatre familles, leur question et leur matière"
+                entetes: ["Famille", "Ce qu'elle lit", "La question qu'elle pose", "Ce qu'elle rapporte"]
+                lignes:
+                  - ["Analyse statique (SAST)", "Le code source, sans l'exécuter", "Ce texte contient-il un motif dangereux ?", "Un fichier, une ligne, une règle enfreinte"]
+                  - ["Composition (SCA)", "La liste des dépendances, directes et transitives", "L'une de ces bibliothèques a-t-elle une faille publiée ?", "Un paquet, une version, un identifiant de faille"]
+                  - ["Secrets", "Les fichiers et tout l'historique du dépôt", "Un mot de passe ou une clé apparaît-il, même dans le passé ?", "Un commit, un fichier, le type de clé"]
+                  - ["Test dynamique (DAST)", "L'application qui tourne, vue de l'extérieur", "Que répond ce serveur à une requête imprévue ?", "Une adresse, une requête, la réponse obtenue"]
+          - titre: "L'analyse statique : ce qu'elle trouve, et ce qu'elle ne sait pas chercher"
+            texte: >-
+              La page de l'OWASP consacrée aux outils d'analyse de code source est inhabituelle,
+              et c'est pour cela qu'elle est citée ici : elle liste les faiblesses de ces outils
+              aussi longuement que leurs forces. Côté forces, trois choses. L'analyse statique
+              passe à l'échelle et se rejoue, nuit après nuit, sur un gros dépôt. Elle reconnaît
+              des familles de défauts bien connues, dont l'injection SQL et le débordement de
+              tampon. Et sa sortie est directement utilisable, parce qu'elle pointe le fichier,
+              l'emplacement et la ligne.
+
+              Côté faiblesses, la page est nette, et chacune de ses lignes a une conséquence
+              pratique. Il est difficile d'automatiser la recherche de trois choses :
+              les problèmes d'authentification, les défauts de contrôle d'accès, et le mauvais
+              usage de la cryptographie. Les outils actuels sont limités et n'identifient
+              automatiquement qu'un pourcentage relativement faible des défauts d'une
+              application. Ils produisent beaucoup de faux positifs. Ils sont souvent incapables
+              de trouver les défauts de configuration, puisque la configuration n'est pas dans le
+              code. Et il est difficile de prouver qu'un défaut signalé est une vraie
+              vulnérabilité, ce qui est exactement le travail de la séance 03.
+
+              Retenez les trois premières, car elles dessinent l'angle mort de la coopérative de
+              Daloa : authentification, contrôle d'accès, cryptographie. Les trois sujets où une
+              application de paiement se fait réellement vider, et les trois que l'analyse
+              statique annonce elle-même ne pas savoir chercher.
+            figures:
+              - nom: vcu-ce-que-sast-manque.svg
+                legende: "Les forces et les faiblesses de l'analyse statique, telles que la page de l'OWASP les énumère"
+          - titre: "Les secrets : le fichier se corrige, l'historique ne s'oublie pas"
+            texte: >-
+              Une clé d'envoi de SMS entre dans un commit un mardi de mars. En juin, quelqu'un la
+              remarque et la retire du fichier. Le dépôt est propre, le contrôle est vert, et la
+              clé est toujours valide : elle est dans le commit de mars, que toute copie du dépôt
+              porte avec elle. C'est pour cela que la détection de secrets lit l'historique et
+              pas seulement les fichiers présents.
+
+              Gitleaks est l'un des outils de cette famille, et deux détails de sa documentation
+              changent la façon de s'en servir. Il a deux modes qui ne cherchent pas au même
+              endroit : `gitleaks git` parcourt l'historique d'un dépôt, `gitleaks dir` parcourt
+              des fichiers et des dossiers sans rien savoir de git. Lancer le second sur une copie
+              de travail et croire l'historique propre est l'erreur la plus courante. Ses codes de
+              sortie, ensuite : 0 veut dire aucune fuite, 1 veut dire une fuite ou une erreur.
+              Le même 1 pour deux situations très différentes, ce qui oblige à lire le journal du
+              travail avant de conclure.
+
+              La correction, enfin, n'est pas dans le dépôt. Une clé qui est sortie est sortie :
+              le seul geste qui ferme la fuite est de la révoquer chez le fournisseur et d'en
+              créer une autre. Réécrire l'historique est long, casse les copies des collègues, et
+              ne récupère pas les clones déjà faits. On révoque d'abord, on nettoie ensuite si on
+              veut, et jamais dans l'autre ordre.
+            figures:
+              - nom: vcu-secret-dans-l-historique.svg
+                legende: "Quatre dates : la clé entre, la ligne disparaît, l'historique la garde, la rotation ferme la fuite"
+            code:
+              - titre: "Les deux modes de gitleaks, relevés dans sa documentation le 10 décembre 2026"
+                langage: bash
+                source: |
+                  # L'historique complet du dépôt : c'est le mode qui trouve la clé de mars.
+                  gitleaks git . --report-format json --report-path fuites-historique.json --redact
+
+                  # Les fichiers tels qu'ils sont, sans rien savoir de git : utile sur une archive
+                  # ou un dossier de configuration, insuffisant sur un dépôt.
+                  gitleaks dir . --report-format json --report-path fuites-fichiers.json --redact
+
+                  # --redact masque la valeur du secret dans la sortie et dans les journaux.
+                  # Sans lui, le rapport du travail d'intégration publie la clé qu'il signale.
+
+                  # Codes de sortie documentés : 0 aucune fuite, 1 fuite ou erreur, 126 option
+                  # inconnue. Le 1 couvrant les deux cas, un script qui ne lit que le code ne
+                  # distingue pas « une clé trouvée » de « l'outil n'a pas démarré ».
+          - titre: "Les dépendances : celle qui vous expose n'est pas celle que vous avez choisie"
+            texte: >-
+              Vous avez écrit trois noms de bibliothèques dans le fichier du projet. La machine en
+              a installé quarante, parce que chacune des trois en appelle d'autres, qui en
+              appellent d'autres. On appelle les trois des dépendances directes, et les
+              trente-sept autres des dépendances transitives. L'analyse de composition lit la
+              liste complète, et c'est presque toujours dans la seconde moitié qu'elle trouve
+              quelque chose.
+
+              La conséquence est désagréable à expliquer à un client. L'alerte nomme un paquet
+              dont vous n'avez jamais entendu parler, que vous n'avez pas choisi, et que vous ne
+              pouvez pas mettre à jour directement : c'est la bibliothèque qui en dépend qui doit
+              passer à une version plus récente. Le correctif consiste donc souvent à monter la
+              version d'une dépendance directe, ce qui change d'autres choses, ce qui demande des
+              tests. La partie VI a construit cette suite de tests ; c'est ici qu'elle se paie.
+
+              Une alerte de cette famille demande enfin deux vérifications qu'aucun outil ne fait
+              pour vous. La première : est-ce que votre application appelle vraiment la fonction
+              vulnérable, ou seulement une autre partie du paquet ? La seconde : est-ce que le
+              code vulnérable tourne sur le serveur, ou seulement sur la machine du développeur,
+              comme une dépendance de construction ou de test ? Les deux réponses peuvent faire
+              descendre une alerte critique au rang de ligne à noter, et la séance 03 en fait sa
+              méthode.
+            figures:
+              - nom: vcu-sca-arbre-de-dependances.svg
+                legende: "Trois dépendances directes, une transitive commune : c'est elle que l'alerte nomme"
+          - titre: "Le test dynamique : vu de l'extérieur, et son angle mort"
+            texte: >-
+              La page de l'OWASP sur les scanners de vulnérabilités les décrit en une phrase
+              utile : ce sont des outils automatisés qui balaient une application web,
+              normalement depuis l'extérieur, à la recherche de défauts comme le script entre
+              sites, l'injection SQL et l'injection de commandes. Deux mots comptent dans cette
+              phrase. « Automatisés » : l'outil explore tout seul, donc il ne verra que ce qui
+              est atteignable sans connaître le métier. « Depuis l'extérieur » : il ne lit pas une
+              ligne de votre code, donc il ne se trompe jamais sur ce que l'application fait
+              vraiment, et il ignore tout de ce qu'elle devrait faire.
+
+              Le balayage de base de ZAP est le bon point de départ, parce que sa documentation
+              dit exactement ce qu'il fait et ce qu'il ne fait pas. Il lance son explorateur une
+              minute par défaut, attend la fin de l'analyse passive, puis rend son rapport. Il ne
+              mène aucune attaque réelle, ce qui en fait un contrôle qu'on peut poser dans une
+              chaîne d'intégration sans discussion. Ses quatre codes de sortie se lisent sans
+              documentation : 0 pour un succès, 1 quand au moins une règle est en échec, 2 quand
+              il n'y a que des avertissements, 3 pour tout autre problème.
+
+              Son angle mort est le symétrique de celui de l'analyse statique. Il ne voit pas une
+              règle de calcul fausse, parce qu'il ne sait pas combien devrait faire le total. Il
+              ne voit pas un droit mal attribué, parce qu'il ne sait pas qui a le droit de quoi.
+              Et il ne voit pas la moitié de l'application, celle qui n'est atteignable qu'une
+              fois connecté, sauf si vous lui donnez un compte et lui apprenez à s'en servir.
+              C'est précisément le sujet de la séance 02.
+            figures:
+              - nom: vcu-dast-boite-noire.svg
+                legende: "L'outil interroge, l'application répond : aucune ligne de code n'est lue, et trois défauts restent invisibles"
+            code:
+              - titre: "Le balayage de base de ZAP, relevé dans sa documentation le 10 décembre 2026"
+                langage: bash
+                source: |
+                  # Le balayage passif : une minute d'exploration, puis l'attente de l'analyse.
+                  # La documentation précise qu'il ne mène aucune attaque réelle.
+                  docker run -t ghcr.io/zaproxy/zaproxy:stable \
+                    zap-baseline.py -t https://laboratoire.interne.exemple
+
+                  # -I : ne pas échouer sur un avertissement, le temps de trier les premiers.
+                  # -r : écrire le rapport complet en HTML dans un fichier.
+                  # -c : donner un fichier de règles, pour passer une règle en IGNORE ou en FAIL.
+
+                  # Codes de sortie documentés :
+                  #   0  aucune règle en échec
+                  #   1  au moins une règle en échec
+                  #   2  des avertissements, aucun échec
+                  #   3  autre problème, par exemple la cible injoignable
+                  # Le 2 est celui qui pose la question de la séance 04 : bloquant, ou informatif ?
+          - titre: "L'angle mort que les quatre partagent"
+            texte: >-
+              Mettez les quatre familles en colonnes et quelques défauts en rangées, et une
+              rangée reste vide. L'injection SQL est vue par l'analyse statique et par le test
+              dynamique. Une version vulnérable est vue par l'analyse de composition. Une clé en
+              clair est vue par la détection de secrets. Un droit mal attribué n'est vu par
+              aucune des quatre.
+
+              La raison est de fond, et elle vaut mieux qu'un conseil. Les quatre familles
+              cherchent une forme : un motif dans du texte, un numéro de version dans une liste,
+              une chaîne qui ressemble à une clé, une réponse inattendue à une requête. Un
+              contrôle d'accès faux n'a pas de forme particulière. C'est du code correct, qui
+              fonctionne, qui sert la mauvaise personne. Pour le voir, il faut savoir qui aurait
+              dû être servi, et cela n'est écrit nulle part dans le code : c'est dans le cahier
+              de la partie III.
+
+              Deux choses comblent donc cette rangée, et elles ne s'achètent pas. La revue de la
+              partie VII, où un humain lit le code en se demandant qui il sert. Et les tests
+              d'autorisation, qui jouent la même requête avec deux comptes différents et exigent
+              deux réponses différentes. L'OWASP le recommande explicitement pour les failles
+              d'autorisation au niveau de l'objet : écrire des tests qui évaluent le mécanisme
+              d'autorisation, et ne pas livrer un changement qui les fait échouer. C'est le
+              programme de la séance 02.
+            figures:
+              - nom: vcu-angle-mort-croise.svg
+                legende: "Quatre familles en colonnes, quatre défauts en rangées : la dernière rangée n'a personne"
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : prendre le nombre d'alertes pour une mesure. Un outil qui rend deux
+              cents lignes n'a pas trouvé deux cents problèmes, et un outil qui en rend trois
+              n'est pas forcément mieux réglé : il peut être mal branché. La seule question utile
+              devant un premier rapport est « combien de ces lignes concernent du code que nous
+              exécutons vraiment ? », et elle demande une heure de travail humain. La séance 03
+              en fait une méthode.
+
+              Le deuxième : demander à l'agent de corriger les alertes en lot. Il le fera, vite,
+              et il fera deux choses dont vous ne voudriez pas. Il écartera des règles plutôt que
+              de corriger du code, par un commentaire d'exclusion que la revue ne verra pas
+              passer dans un diff de trois cents lignes. Et il modifiera des appels pour faire
+              taire l'outil sans changer le comportement fautif. La partie VI a nommé ce geste
+              sur les tests ; c'est le même ici, appliqué aux contrôles de sécurité.
+
+              Le troisième : croire que ces outils remplacent la modélisation de menaces de la
+              partie VII. Ils travaillent tous sur ce qui existe déjà. Aucun ne vous dira qu'il
+              manque une fonctionnalité de journalisation, qu'un fichier de sauvegarde part en
+              clair chaque nuit, ou que la clé de l'application tourne sous le compte du
+              fondateur. Ce sont des questions de conception, et elles se posent avant d'écrire
+              le code.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les quatre pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles ne
+              sont pas citées pour l'autorité, mais pour les énoncés précis que cette séance
+              reprend : les faiblesses déclarées de l'analyse statique, la définition du balayage
+              depuis l'extérieur, les codes de sortie des deux outils de l'atelier, et l'ordre
+              dans lequel un guide reconnu range ces contrôles.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["OWASP, « Source Code Analysis Tools », https://community.owasp.org/Source_Code_Analysis_Tools", "Forces de l'analyse statique, et faiblesses déclarées : authentification, contrôle d'accès et cryptographie difficiles à automatiser, beaucoup de faux positifs, configuration hors du code, et un pourcentage relativement faible des défauts identifié automatiquement", "La section sur l'analyse statique, et la rangée vide de la matrice"]
+                  - ["OWASP, « Vulnerability Scanning Tools », https://community.owasp.org/Vulnerability_Scanning_Tools", "Un scanner d'application web est un outil automatisé qui balaie l'application normalement depuis l'extérieur, à la recherche de défauts comme le script entre sites et l'injection SQL", "La définition du test dynamique et son angle mort"]
+                  - ["ZAP, « ZAP Baseline Scan », https://www.zaproxy.org/docs/docker/baseline-scan/", "Une minute d'exploration par défaut, attente de l'analyse passive, aucune attaque réelle, et quatre codes de sortie : 0, 1, 2, 3", "L'extrait de commande du test dynamique, et la question du contrôle bloquant"]
+                  - ["Gitleaks, dépôt du projet, https://github.com/gitleaks/gitleaks", "Deux modes distincts, `gitleaks git` sur l'historique et `gitleaks dir` sur des fichiers ; codes de sortie 0, 1 et 126 ; `gitleaks detect` déprécié depuis la version 8.19.0", "L'extrait de commande de la détection de secrets"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : quatre familles posent quatre questions différentes. L'analyse statique lit le
+              code sans l'exécuter, l'analyse de composition lit la liste des dépendances, la
+              détection de secrets lit les fichiers et tout l'historique, le test dynamique
+              interroge l'application qui tourne. Il en faut quatre parce qu'aucune ne répond à la
+              question d'une autre.
+
+              Deux : chaque famille a un angle mort que ses propres auteurs décrivent. L'OWASP
+              écrit que l'analyse statique a du mal avec l'authentification, le contrôle d'accès
+              et la cryptographie, qu'elle rend beaucoup de faux positifs, et qu'elle ne voit pas
+              la configuration puisqu'elle n'est pas dans le code. Le test dynamique, lui, ne lit
+              aucune ligne de code et ignore ce que l'application devrait faire.
+
+              Trois : un secret retiré d'un fichier reste dans l'historique, donc dans toute copie
+              du dépôt. Le seul geste qui ferme la fuite est la révocation chez le fournisseur,
+              puis le remplacement de la clé. Le nettoyage de l'historique vient après, s'il
+              vient.
+
+              Quatre : la dépendance qui vous expose est le plus souvent transitive, donc jamais
+              choisie par vous, et elle se corrige en montant une dépendance directe. Deux
+              questions font descendre la plupart de ces alertes : la fonction vulnérable est-elle
+              appelée, et le paquet tourne-t-il sur le serveur ou seulement sur la machine du
+              développeur ?
+
+              Cinq : les quatre familles cherchent une forme, et un droit mal attribué n'en a
+              pas. Un contrôle d'accès faux est du code correct qui sert la mauvaise personne.
+              Seules la revue humaine et des tests d'autorisation le trouvent, et c'est pour cela
+              que la séance 02 existe.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question de l'angle mort. Devant n'importe quel outil de sécurité, posez une
+              seule question avant de lire son rapport : qu'est-ce qu'il ne cherche pas ? Si vous
+              ne savez pas répondre, vous ne savez pas ce que son résultat vert signifie. La
+              réponse est presque toujours dans la documentation de l'outil, souvent sur la même
+              page que ses forces.
+
+              Le test des deux comptes. Pour savoir si un défaut appartient à la rangée que
+              personne ne couvre, demandez-vous s'il faut deux comptes pour le voir. Un défaut
+              qui ne se montre qu'en comparant la réponse faite à deux personnes différentes ne
+              sera trouvé par aucun outil automatique : il demande un test que vous écrivez.
+
+              La règle de l'historique. Une clé qui a été commise une fois est une clé publique.
+              Dites-le dans ces termes, parce que c'est la seule formulation qui obtient une
+              rotation le jour même plutôt qu'un commit de suppression et une promesse.
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures, sur l'application de laboratoire du parcours et sur elle
+          seule. Première, quarante minutes : lancez l'analyse statique de votre langage sur le
+          dépôt, et comptez les alertes. Puis prenez les cinq premières et répondez en une ligne
+          chacune à la question « ce chemin est-il atteignable par un utilisateur ? ». Notez
+          combien des cinq vous n'arrivez pas à trancher.
+
+          Deuxième, quarante minutes : lancez la détection de secrets dans ses deux modes, sur
+          l'historique puis sur les fichiers, et comparez les deux rapports. Un secret de
+          laboratoire a été posé dans un commit ancien et retiré depuis : le mode fichiers ne le
+          verra pas. Écrivez les deux codes de sortie obtenus, et ce qu'ils ne vous disent pas.
+
+          Troisième, cinquante minutes : lancez l'analyse de composition, et choisissez l'alerte
+          dont le nom vous est le plus inconnu. Remontez la chaîne jusqu'à la dépendance directe
+          qui l'a fait entrer, puis répondez aux deux questions de la séance : la fonction
+          vulnérable est-elle appelée par votre code, et le paquet tourne-t-il sur le serveur ?
+
+          Quatrième, trente minutes : lancez le balayage de base contre l'application de
+          laboratoire démarrée en local, sans compte connecté, puis listez trois pages que l'outil
+          n'a jamais atteintes. Ces trois pages sont le périmètre de la séance 02. Terminez par la
+          page de l'angle mort : ce que vos quatre rapports réunis ne couvrent pas.
+        mise_en_situation: >-
+          La gérante de la coopérative vous transmet le rapport d'un prestataire : quatre-vingts
+          alertes, dont onze marquées critiques, et une facture pour les corriger. Elle vous
+          demande en une phrase si son application est dangereuse.
+
+          Deux mauvaises réponses. « Oui, onze critiques, il faut tout corriger » : vous venez de
+          vendre un travail dont vous ne savez pas s'il sert à quelque chose, et la confiance ne
+          survivra pas au premier correctif inutile. « Non, ce sont des faux positifs » : vous
+          n'en savez rien non plus, et une seule des onze peut vider la caisse.
+
+          La bonne réponse commence par une question sur l'outil : lequel a produit ce rapport, et
+          que cherche-t-il ? Si les quatre-vingts lignes viennent d'une seule analyse statique,
+          vous pouvez déjà dire ce qui n'a pas été regardé : les droits, l'authentification, la
+          configuration du serveur, et tout ce qui ne se voit que l'application en marche. Vous
+          proposez alors de trier les onze critiques en une demi-journée, et d'ajouter le contrôle
+          qui manque plutôt que de corriger en aveugle. Le piège de cette situation n'est pas
+          technique : c'est de répondre sur les alertes au lieu de répondre sur le périmètre de
+          l'outil.
+        livrable: >-
+          Un dossier `controles/` contenant cinq fichiers. Les quatre rapports bruts des quatre
+          familles, tels que les outils les ont écrits, avec le code de sortie de chacun noté en
+          en-tête. Et `angles-morts.md`, qui est la pièce notée : pour chacune des quatre
+          familles, trois lignes disant ce qu'elle lit, ce qu'elle a trouvé sur ce dépôt, et ce
+          qu'elle ne cherche pas, cette dernière ligne appuyée sur la documentation de l'outil
+          avec son adresse.
+
+          Le fichier se termine par la liste des défauts qu'aucun des quatre ne couvre sur ce
+          projet, et par la façon dont vous comptez les trouver autrement.
+
+          Est irrecevable : un rapport sans son code de sortie ; une ligne « ce qu'elle ne cherche
+          pas » rédigée de mémoire, sans adresse de documentation ; une détection de secrets
+          lancée sur les fichiers seulement ; un dossier qui ne nomme aucun défaut hors de portée
+          des quatre outils.
+        quiz:
+          - question: "Quatre contrôles sont verts et un livreur consulte les reçus des autres producteurs. Pourquoi aucun des quatre ne l'a vu ?"
+            options:
+              - "Parce que les outils étaient mal configurés"
+              - "Parce que le défaut est une vérification absente, et que les quatre familles cherchent une forme présente"
+              - "Parce que le test dynamique n'avait pas été lancé assez longtemps"
+              - "Parce que la faille venait d'une dépendance transitive"
+            bonnes: [2]
+            explication: >-
+              Le code qui sert le reçu est correct : il lit un identifiant et rend la ligne. Il
+              manque la phrase qui vérifie à qui elle appartient. Un motif dangereux se cherche,
+              une phrase absente dont on ignore le sujet ne se cherche pas.
+          - question: "Selon la page de l'OWASP sur les outils d'analyse de code source, quelles familles de défauts sont difficiles à chercher automatiquement ?"
+            options:
+              - "Les injections SQL et les débordements de tampon"
+              - "Les erreurs de syntaxe et les variables non utilisées"
+              - "L'authentification, le contrôle d'accès et le mauvais usage de la cryptographie"
+              - "Les dépendances vulnérables et les secrets commis"
+            bonnes: [3]
+            explication: >-
+              La page nomme ces trois familles dans ses faiblesses. Les injections SQL et les
+              débordements de tampon sont au contraire dans ses forces, cités comme exemples de
+              défauts bien connus qu'elle reconnaît.
+          - question: "Une clé d'API a été commise en mars et retirée du fichier en juin. Que faut-il faire d'abord ?"
+            options:
+              - "Révoquer la clé chez le fournisseur et la remplacer"
+              - "Réécrire l'historique du dépôt pour effacer le commit de mars"
+              - "Ajouter le fichier au `.gitignore` et recommencer"
+              - "Attendre le prochain balayage pour confirmer qu'elle a disparu"
+            bonnes: [1]
+            explication: >-
+              Le commit de mars est dans toutes les copies du dépôt, y compris celles déjà
+              clonées. La réécriture d'historique ne les rattrape pas et casse le travail des
+              collègues. On révoque d'abord, on nettoie ensuite si on veut.
+          - question: "Que dit la documentation du balayage de base de ZAP sur ce qu'il fait ?"
+            options:
+              - "Il mène des attaques réelles et doit rester hors de la chaîne d'intégration"
+              - "Il lit le code source en plus d'interroger l'application"
+              - "Il explore une minute par défaut, attend l'analyse passive, et ne mène aucune attaque réelle"
+              - "Il exige un compte connecté pour fonctionner"
+            bonnes: [3]
+            explication: >-
+              C'est ce qui le rend posable dans une chaîne d'intégration sans discussion. En
+              revanche, sans compte connecté, il ne verra que la partie publique de
+              l'application, et c'est son autre limite.
+          - question: "Une alerte de composition nomme un paquet que vous n'avez jamais choisi. Quelles deux questions la font souvent descendre ?"
+            options:
+              - "Combien de fichiers l'utilisent, et depuis quand"
+              - "Si la fonction vulnérable est appelée par votre code, et si le paquet tourne sur le serveur"
+              - "Si l'éditeur du paquet est connu, et s'il existe une alternative"
+              - "Si l'alerte est marquée critique, et par quel outil"
+            bonnes: [2]
+            explication: >-
+              Un paquet présent dans la liste n'est pas forcément un paquet exécuté, et une
+              dépendance de construction ou de test ne tourne pas en production. Ces deux
+              réponses ne sont données par aucun outil : elles demandent de lire le code et la
+              configuration de déploiement.
+      - num: "02"
+        title: "Tests de sécurité d'API : authentification, autorisation, exposition, limitation de débit"
+        contenu: >-
+          La séance 01 s'est terminée sur une rangée vide : le droit mal attribué, qu'aucun des
+          quatre outils ne cherche. Cette séance la remplit, et elle la remplit avec des tests
+          que vous écrivez. L'OWASP tient une liste dédiée à la sécurité des interfaces de
+          programmation, distincte de son Top 10 applicatif, et cinq de ses dix entrées parlent
+          d'autorisation ou d'authentification. On en tire quatre familles de tests, une matrice
+          de rôles, et la règle qui rend ces tests tenables : la même requête, deux comptes, deux
+          réponses attendues.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : écrire une matrice rôle par point d'entrée, et la remplir avec
+              les codes de réponse attendus plutôt qu'avec des intentions. Deux : écrire les
+              quatre familles de tests que cette matrice appelle, sur l'authentification,
+              l'autorisation au niveau de l'objet, l'autorisation au niveau de la fonction et les
+              propriétés rendues ou acceptées. Trois : vérifier une limite de débit en mesurant ce
+              qu'elle compte vraiment, et montrer comment elle se contourne.
+
+              Ce que cette séance ne fera pas : vous apprendre à attaquer une interface. Les
+              requêtes de cette séance se jouent contre l'application de laboratoire du parcours,
+              et contre elle seule. Le périmètre autorisé est écrit dans la fiche du dépôt depuis
+              la partie II, et il ne s'étend pas parce qu'un test serait intéressant.
+            figures:
+              - nom: vcu-api-top-10-2023.svg
+                legende: "Les dix entrées de la liste d'API de l'OWASP, édition 2023 : cinq parlent d'autorisation ou d'authentification"
+          - titre: "Le problème d'abord : le défaut que la séance 01 n'a pas trouvé"
+            texte: >-
+              Reprenons la coopérative de Daloa. Le livreur changeait un chiffre dans l'adresse
+              d'un reçu et voyait les reçus des autres. Mettons ce défaut par écrit en une seule
+              ligne de test : avec le jeton du producteur 4812, demander la livraison 4813, et
+              exiger un refus.
+
+              Le test tient en trois lignes et il échoue. C'est tout ce dont la coopérative avait
+              besoin, et personne ne l'avait écrit, pour une raison qui n'est pas la paresse :
+              personne n'avait écrit la phrase « un producteur ne voit que ses livraisons ». Elle
+              paraissait évidente. Les règles évidentes sont exactement celles que l'on ne teste
+              pas, et celles que l'agent n'implémente pas, parce qu'il ne devine pas une évidence
+              qu'on ne lui a pas dite.
+
+              D'où la forme de cette séance. On ne cherche pas des failles au hasard. On part du
+              cahier de la partie III, qui dit qui a le droit de quoi, et on en fait des tests. Un
+              droit non testé n'est pas un droit : c'est un espoir.
+          - titre: "Une liste dédiée aux interfaces, et pourquoi elle est distincte"
+            texte: >-
+              L'OWASP publie deux listes, et la confusion entre les deux coûte du temps. Le Top 10
+              applicatif parle de ce qu'un navigateur traverse : injections, mauvaise
+              configuration, composants vulnérables. La liste d'API a sa propre numérotation, et
+              son édition courante est celle de 2023. Elle existe parce qu'une interface de
+              programmation expose des objets nommés par des identifiants, à des clients qui ne
+              sont pas des navigateurs, et que ses défauts les plus fréquents ne sont pas ceux
+              d'une page web.
+
+              Le détail qui en dit le plus long est la répartition. Sur dix entrées, cinq portent
+              sur l'autorisation ou l'authentification : la première, la deuxième, la troisième,
+              la cinquième, et la sixième qui parle de flux métier accessibles sans contrôle. Ce
+              n'est pas un hasard de rédaction. Une interface, par construction, rend des objets
+              à qui les demande, et la seule chose qui empêche n'importe qui de les demander est
+              une vérification écrite à la main dans chaque fonction.
+
+              Deux éditions existent, celle de 2019 et celle de 2023. Citez l'année quand vous
+              citez une entrée : les numéros ont bougé entre les deux, et l'exposition excessive
+              de données, qui avait son propre rang en 2019, est aujourd'hui fondue dans
+              l'entrée 3 avec l'affectation de masse.
+            tableaux:
+              - titre: "Les dix entrées de l'édition 2023, et ce que chacune nomme"
+                entetes: ["Rang", "Intitulé d'origine", "Ce qu'elle nomme"]
+                lignes:
+                  - ["API1:2023", "Broken Object Level Authorization", "On accède à un objet qui n'est pas le sien, en changeant son identifiant"]
+                  - ["API2:2023", "Broken Authentication", "On se fait passer pour quelqu'un, ou on prend son compte"]
+                  - ["API3:2023", "Broken Object Property Level Authorization", "On lit ou on modifie une propriété qui ne devrait pas être accessible"]
+                  - ["API4:2023", "Unrestricted Resource Consumption", "On consomme sans limite : calcul, mémoire, stockage, services facturés"]
+                  - ["API5:2023", "Broken Function Level Authorization", "On appelle une fonction réservée à un autre rôle"]
+                  - ["API6:2023", "Unrestricted Access to Sensitive Business Flows", "On automatise un flux métier que l'interface laisse ouvert"]
+                  - ["API7:2023", "Server Side Request Forgery", "On fait émettre au serveur une requête vers une adresse qu'on choisit"]
+                  - ["API8:2023", "Security Misconfiguration", "Un réglage du serveur ou de la pile ouvre ce qui devait être fermé"]
+                  - ["API9:2023", "Improper Inventory Management", "Une version ancienne de l'interface tourne encore, oubliée"]
+                  - ["API10:2023", "Unsafe Consumption of APIs", "On fait confiance à la réponse d'une interface tierce"]
+          - titre: "Authentification : la liste de ce qui compte comme cassé"
+            texte: >-
+              L'entrée 2 de la liste est la plus concrète des dix, parce qu'elle énumère les
+              situations qui rendent une interface vulnérable. Elle commence par une phrase à
+              retenir : les points d'entrée et les flux d'authentification sont des biens à
+              protéger, et le flux de réinitialisation du mot de passe doit être traité comme la
+              connexion elle-même. C'est la faute la plus répandue : on protège la connexion avec
+              soin, et on laisse la demande d'oubli sans limite.
+
+              La liste nomme ensuite, entre autres, l'absence de protection contre le bourrage
+              d'identifiants et la force brute, les mots de passe faibles acceptés, les jetons ou
+              mots de passe exposés dans une adresse, le changement d'adresse de courriel ou de
+              mot de passe sans confirmation du mot de passe actuel, l'absence de vérification de
+              l'expiration d'un jeton, et l'acceptation de jetons non signés ou signés
+              faiblement, dont ceux qui déclarent l'algorithme « none ».
+
+              Deux recommandations de la page tranchent des débats fréquents. La première, mot
+              pour mot dans son esprit : OAuth n'est pas de l'authentification, et une clé d'API
+              n'en est pas non plus. La seconde : exiger une nouvelle authentification pour les
+              opérations sensibles, comme le changement d'une adresse de courriel ou d'un numéro
+              de téléphone de second facteur. La page ajoute de réserver les clés d'API à
+              l'authentification des clients logiciels, et jamais à celle des personnes.
+
+              L'application de ces lignes à la coopérative donne quatre tests immédiats, et aucun
+              ne demande d'outil : vingt tentatives de connexion successives sur un compte
+              existant, une demande d'oubli rejouée dix fois, un changement d'adresse de courriel
+              sans donner le mot de passe, et un jeton expiré rejoué une heure plus tard.
+          - titre: "Autorisation au niveau de l'objet : la violation tient dans un chiffre"
+            texte: >-
+              L'entrée 1 de la liste est celle de la coopérative, et elle est notée au plus
+              inquiétant de la grille de l'OWASP : exploitabilité facile, prévalence répandue,
+              détectabilité facile. Autrement dit, c'est facile à faire, c'est partout, et cela se
+              trouve en regardant. La page en donne la définition la plus utile en une phrase : la
+              violation se produit au niveau de l'objet, en manipulant l'identifiant.
+
+              La raison pour laquelle ce défaut survit à toutes les relectures est qu'il n'a pas
+              d'apparence. Le compte est authentifié, le point d'entrée est bien celui prévu, la
+              requête est bien formée. Seul l'identifiant demandé n'appartient pas à la personne
+              connectée, et c'est la seule chose que le code ne vérifie pas. La page de l'OWASP
+              appelle cela un mécanisme de contrôle d'accès qui s'implémente au niveau du code, ce
+              qui dit bien où il faut aller le chercher : dans chaque fonction, une par une.
+
+              Ses recommandations se transposent directement. Un mécanisme d'autorisation unique,
+              appuyé sur les rôles et la hiérarchie, appelé par tout le monde au lieu d'être
+              réécrit par endroits. Une vérification dans chaque fonction qui se sert d'une entrée
+              du client pour aller chercher un enregistrement. Des identifiants aléatoires et non
+              devinables, les identifiants uniques globaux par exemple, plutôt que des entiers qui
+              se suivent. Et, la plus importante pour ce parcours : écrire des tests qui évaluent
+              le mécanisme d'autorisation, et ne pas livrer un changement qui les fait échouer.
+            figures:
+              - nom: vcu-bola-un-identifiant.svg
+                legende: "La même requête, un chiffre changé : le serveur répond encore, parce qu'une phrase manque"
+          - titre: "Autorisation au niveau de la fonction : on change de verbe, pas d'identifiant"
+            texte: >-
+              L'entrée 5 est la jumelle de la première, et on les confond souvent. La première
+              demande « cet objet est-il le vôtre ? ». La cinquième demande « cette fonction est-elle
+              pour vous ? ». Son impact technique est noté sévère, un cran au-dessus de la
+              première, parce qu'une fonction d'administration ouvre d'un coup tout ce que les
+              objets protégeaient un par un.
+
+              Les deux scénarios de la page sont de bons exercices. Dans le premier, une
+              application sur invitation laisse un utilisateur passer de la lecture d'une
+              invitation à sa création, en changeant la méthode et le chemin : il se crée une
+              invitation de gérant, et prend la main sur le système. Dans le second, un point
+              d'entrée réservé aux gérants n'a aucune vérification de rôle, et il suffit d'en
+              deviner l'adresse pour obtenir la liste de tous les utilisateurs.
+
+              La page clôt ce raisonnement par un avertissement qu'il faut lire deux fois : ne
+              supposez pas qu'un point d'entrée est ordinaire ou réservé à l'administration en
+              vous fiant à son chemin. Autrement dit, un chemin qui ne contient pas le mot
+              « admin » n'est pas pour autant un chemin public, et le contraire est tout aussi
+              faux. Le rôle se lit dans le code de la fonction, pas dans son adresse.
+            figures:
+              - nom: vcu-bfla-une-methode.svg
+                legende: "Deux scénarios de l'OWASP : on change la méthode ou on devine le chemin, et la fonction répond"
+          - titre: "Exposition : trop de champs rendus, trop de champs acceptés"
+            texte: >-
+              L'entrée 3 réunit deux défauts qui avaient chacun leur rang en 2019, et le
+              rapprochement est juste : ce sont les deux sens d'une même négligence. En sortie, la
+              réponse rend des propriétés que la personne ne devrait pas lire. En entrée, la
+              requête accepte des propriétés que la personne ne devrait pas modifier. Le premier
+              défaut s'appelle exposition excessive de données, le second affectation de masse.
+
+              Les trois scénarios de la page sont parlants, et ils le sont parce qu'aucun n'est
+              spectaculaire. Une application de rencontres rend, dans la réponse à un
+              signalement, le nom complet et la position récente de la personne signalée. Un hôte
+              d'une place de marché rejoue la validation d'une réservation en y ajoutant le champ
+              du prix total, et le voyageur paie plus que convenu. Un utilisateur rejoue la mise à
+              jour de sa vidéo en y ajoutant un champ qui la déclare non bloquée, et la débloque.
+
+              La prévention tient en un mot, appliqué dans les deux sens : nommer. En sortie, la
+              page conseille d'éviter les méthodes génériques qui sérialisent l'objet entier, et
+              de choisir les propriétés rendues. En entrée, de n'autoriser que les propriétés que
+              le client a le droit de mettre à jour. Elle ajoute une validation du schéma de la
+              réponse comme couche supplémentaire, et de garder les structures rendues au minimum
+              dont le métier a besoin. Pour la coopérative, cela veut dire que la fiche d'un
+              producteur ne rend pas son numéro de compte bancaire parce qu'il se trouve dans la
+              même table.
+            figures:
+              - nom: vcu-propriete-exposee.svg
+                legende: "Deux défauts dans la même réponse, et le seul geste qui corrige les deux : nommer les champs"
+          - titre: "Limitation de débit : la question est ce que la limite compte"
+            texte: >-
+              L'entrée 4 commence par une phrase de bon sens : satisfaire une requête demande des
+              ressources, et la page les nomme, bande passante, processeur, mémoire, stockage. Puis
+              elle ajoute la catégorie que l'on oublie toujours : les services tiers facturés à la
+              requête, comme l'envoi de messages, de courriels, ou une validation biométrique.
+              C'est là que l'absence de limite ne produit pas une panne, mais une facture.
+
+              Les trois scénarios de la page sont à connaître. Le premier : un script rejoue des
+              dizaines de milliers de fois la demande d'oubli de mot de passe, et le fournisseur
+              envoie autant de messages payants. Le deuxième est le plus instructif, parce qu'il
+              casse une limite correctement posée : l'attaquant range un grand nombre
+              d'opérations dans une seule requête, par un lot, et passe donc sous une limite qui
+              compte les requêtes. Le troisième : un gros fichier mis à jour déclenche des
+              téléchargements en masse, sans alerte ni plafond de dépense, et la page chiffre le
+              passage d'une facture moyenne de treize dollars à huit mille.
+
+              La page liste aussi les limites dont l'absence ou le mauvais réglage rend une
+              interface vulnérable, et cette liste est une liste de contrôle toute faite : délai
+              maximal d'exécution, mémoire allouable, nombre de descripteurs de fichiers et de
+              processus, taille maximale d'un fichier déposé, nombre d'opérations dans une seule
+              requête, nombre d'enregistrements par page, et plafond de dépense chez les tiers.
+
+              Sa prévention se résume en cinq gestes : limiter la fréquence d'interaction d'un
+              client sur une période définie, et resserrer sur les points d'entrée sensibles ;
+              définir et imposer une taille maximale pour tous les paramètres et toutes les
+              charges reçues, longueur des chaînes et nombre d'éléments comprises ; valider côté
+              serveur le paramètre qui fixe le nombre d'enregistrements rendus ; plafonner les
+              ressources par un conteneur ou une plate-forme sans serveur ; configurer des
+              plafonds de dépense chez chaque fournisseur, ou à défaut des alertes de facturation.
+            figures:
+              - nom: vcu-limitation-de-debit.svg
+                legende: "Trois limites posées, trois façons documentées de les contourner, et ce qui les répare"
+          - titre: "La matrice, et les tests qui en découlent"
+            texte: >-
+              Tout ce qui précède se range dans un seul tableau, et c'est ce tableau qui devient
+              votre plan de test. En colonnes, les rôles de votre application : anonyme,
+              producteur, gérante. En rangées, les points d'entrée. Dans chaque case, le code de
+              réponse attendu, et non une intention. Une case vide est un test qui manque ; une
+              case qui dit « ça dépend » est une règle métier à écrire avant d'aller plus loin.
+
+              Deux points de méthode font la différence entre une matrice utile et un exercice.
+              Le premier : distinguer 401 et 403. Le premier dit « je ne sais pas qui vous êtes »,
+              le second dit « je sais, et ce n'est pas pour vous ». Un 401 là où un 403 était
+              attendu cache souvent une authentification qui n'a pas été vérifiée du tout. Le
+              second : décider si un refus se dit 403 ou se déguise en 404. Les deux se défendent,
+              et la partie III a déjà posé la règle pour votre projet. Ce qui n'est pas défendable
+              est d'en avoir deux selon le point d'entrée, parce qu'alors la différence elle-même
+              renseigne l'attaquant.
+
+              La matrice se remplit une fois et se rejoue à chaque pull request. C'est la séance 04
+              qui dira à quelle porte elle se place ; retenez pour l'instant qu'elle n'a de valeur
+              que rejouée, parce que le défaut qu'elle attrape est celui qu'une modification
+              innocente réintroduit six mois plus tard.
+            figures:
+              - nom: vcu-matrice-role-point-d-entree.svg
+                legende: "Une matrice rôle par point d'entrée : chaque case est un test, et le code attendu est écrit"
+            code:
+              - titre: "La matrice jouée à la main, avant d'être jouée par la suite de tests"
+                langage: bash
+                source: |
+                  # Trois jetons obtenus une fois pour toutes, sur l'application de laboratoire.
+                  ANON=""
+                  PROD="$(cat jetons/producteur-4812.txt)"
+                  GERANTE="$(cat jetons/gerante.txt)"
+
+                  # Une fonction qui ne rend que le code de réponse : c'est tout ce que la matrice veut.
+                  code() {
+                    curl -s -o /dev/null -w '%{http_code}' \
+                      -H "Authorization: Bearer $1" "http://localhost:8000$2"
+                  }
+
+                  # Sa propre livraison : 200 attendu pour le producteur, 401 pour l'anonyme.
+                  code "$PROD"    /livraisons/4812
+                  code "$ANON"    /livraisons/4812
+
+                  # La livraison d'un autre : c'est la case qui a échoué chez la coopérative.
+                  code "$PROD"    /livraisons/4813
+
+                  # Une fonction réservée : on change de rôle, pas d'identifiant.
+                  code "$PROD"    /admin/producteurs
+                  code "$GERANTE" /admin/producteurs
+
+                  # Un 200 là où la matrice attend 403 est une faille, et la ligne suffit à le dire.
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : tester l'autorisation avec un seul compte. Un test joué avec le compte
+              de la gérante passe toujours, et il ne prouve rien. La forme minimale d'un test
+              d'autorisation demande deux comptes et deux réponses différentes attendues. Si votre
+              jeu d'essai ne contient qu'un utilisateur, le travail commence par en créer un
+              second, et c'est une demi-heure bien dépensée.
+
+              Le deuxième : demander à l'agent d'écrire ces tests à partir du code. Il les
+              écrira, et ils passeront tous, parce qu'il aura lu dans le code ce que
+              l'application fait et en aura déduit ce qu'elle doit faire. Un test d'autorisation
+              dérivé du code ne peut pas détecter une autorisation manquante : il l'entérine.
+              Ces tests se dérivent du cahier de la partie III, et de lui seul. Donnez le cahier
+              à l'agent, pas le code.
+
+              Le troisième : croire qu'une limite de débit posée est une limite de débit
+              vérifiée. L'entrée 4 de la liste le montre par son deuxième scénario : une limite
+              qui compte les requêtes ne voit pas cent opérations rangées dans une seule. La
+              vérification consiste à mesurer, pas à relire la configuration. Comptez combien
+              d'envois de messages vous obtenez en une minute, et comparez au nombre que vous
+              croyiez avoir autorisé.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les cinq pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Ce sont les
+              entrées de l'édition 2023 de la liste d'API de l'OWASP, dans leur rédaction
+              d'origine. Elles sont citées pour leurs grilles de notation, leurs scénarios
+              d'attaque et leurs recommandations, que cette séance reprend sans les durcir.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["OWASP API Security Top 10, édition 2023, sommaire, https://api-security.owasp.org/editions/2023/en/0x11-t10/", "Les dix entrées de l'édition 2023, dans l'ordre et sous leur intitulé d'origine ; la liste est distincte du Top 10 applicatif et deux éditions existent, 2019 et 2023", "La section sur la liste dédiée, et son tableau"]
+                  - ["API1:2023 Broken Object Level Authorization, https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/", "Exploitabilité facile, prévalence répandue, détectabilité facile, impact technique modéré ; la violation se produit au niveau de l'objet, en manipulant l'identifiant ; prévention par un mécanisme unique, des identifiants non devinables et des tests qui bloquent la livraison", "La section sur l'autorisation au niveau de l'objet"]
+                  - ["API2:2023 Broken Authentication, https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication/", "Impact technique sévère ; la liste des situations qui rendent une interface vulnérable ; le flux de réinitialisation se protège comme la connexion ; OAuth n'est pas de l'authentification et une clé d'API non plus", "La section sur l'authentification, et ses quatre tests"]
+                  - ["API3:2023 Broken Object Property Level Authorization, https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/", "Réunit l'exposition excessive de données et l'affectation de masse ; trois scénarios ; prévention en nommant les propriétés rendues et acceptées, plus une validation du schéma de la réponse", "La section sur l'exposition"]
+                  - ["API4:2023 Unrestricted Resource Consumption, https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/", "Les ressources concernées, la liste des limites à régler, le contournement d'une limite par le lot, et les plafonds de dépense chez les tiers", "La section sur la limitation de débit"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : l'OWASP tient une liste dédiée aux interfaces de programmation, distincte du
+              Top 10 applicatif, et son édition courante est celle de 2023. Cinq de ses dix
+              entrées portent sur l'autorisation ou l'authentification, parce qu'une interface
+              rend des objets à qui les demande et que seule une vérification écrite à la main
+              l'en empêche.
+
+              Deux : l'autorisation au niveau de l'objet se viole en manipulant l'identifiant, et
+              l'OWASP la note facile à exploiter, répandue et facile à détecter. L'autorisation au
+              niveau de la fonction se viole en changeant la méthode ou le chemin, et son impact
+              est noté sévère. La page avertit de ne pas juger un point d'entrée sur son chemin.
+
+              Trois : l'entrée 3 réunit les deux sens d'une même négligence, trop de champs rendus
+              et trop de champs acceptés. Le remède est le même dans les deux sens : nommer les
+              propriétés au lieu de laisser un convertisseur générique décider.
+
+              Quatre : une limite de débit se vérifie en mesurant, parce qu'une limite qui compte
+              les requêtes ne voit pas cent opérations rangées dans une seule. Les services tiers
+              facturés à l'appel transforment l'absence de limite en facture, et la page
+              recommande des plafonds de dépense chez chaque fournisseur.
+
+              Cinq : tout cela se range dans une matrice rôle par point d'entrée, remplie de codes
+              de réponse attendus. Un test d'autorisation demande deux comptes et deux réponses
+              différentes, et il se dérive du cahier de la partie III, jamais du code.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question des deux comptes. Devant n'importe quel point d'entrée, posez une seule
+              question : que répond-il à quelqu'un d'autre ? Si vous ne savez pas, le test est à
+              écrire. Cette question couvre à elle seule les entrées 1, 3 et 5 de la liste.
+
+              Objet, fonction, propriété. Trois mots, trois questions. Cet objet est-il le vôtre ?
+              Cette fonction est-elle pour vous ? Cette propriété vous regarde-t-elle ? Les trois
+              se posent sur la même requête et donnent trois tests différents.
+
+              La règle de ce qui est compté. Devant une limite de débit, ne demandez pas si elle
+              existe, demandez ce qu'elle compte. Des requêtes, des opérations, des envois, des
+              dépenses ? La réponse dit d'avance par où elle se contourne.
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures, sur l'application de laboratoire et sur elle seule.
+          Première, quarante minutes : écrivez la matrice. Trois rôles au moins, huit points
+          d'entrée au moins, et un code de réponse attendu dans chaque case. Marquez d'une croix
+          les cases où vous avez hésité : ce sont des règles métier manquantes, et vous les
+          écrirez avant de tester.
+
+          Deuxième, quarante minutes : jouez la matrice à la main, avec deux comptes réels et le
+          cas anonyme. Notez les écarts entre attendu et obtenu, sans encore corriger. Un écart
+          dont vous ne comprenez pas la cause se note aussi : c'est souvent le plus intéressant.
+
+          Troisième, cinquante minutes : transformez les écarts en tests automatisés, dans la
+          suite de la partie VI. La contrainte est stricte : chaque test se dérive de la matrice
+          et du cahier, et vous n'ouvrez pas le code de l'application pendant que vous les
+          écrivez. Vérifiez qu'ils échouent avant la correction, et seulement ensuite corrigez.
+
+          Quatrième, trente minutes : prenez le point d'entrée qui déclenche un envoi, un message
+          ou un courriel, et mesurez combien d'envois vous obtenez en une minute. Comparez au
+          nombre que vous croyiez avoir autorisé. Si l'interface accepte des lots, essayez le
+          deuxième scénario de l'entrée 4 : la même opération répétée dans une seule requête.
+        mise_en_situation: >-
+          La gérante de la coopérative vous écrit un dimanche soir : un producteur a reçu un
+          virement de trente-huit mille francs qu'il n'attendait pas, et un autre dit n'avoir rien
+          reçu. Elle veut savoir si quelqu'un est entré dans l'application.
+
+          La mauvaise réponse est de lancer un balayage et d'attendre. Le balayage de la séance 01
+          ne voit pas les droits, c'est acquis, et il ne dira rien ce soir.
+
+          Ce qui se fait en une heure : prenez le compte du producteur qui a reçu le virement,
+          donnez-vous son jeton sur une copie de la base, et jouez la matrice avec lui. Quatre
+          cases suffisent : sa propre livraison, celle d'un autre, la validation d'un paiement, et
+          la liste des producteurs. Si l'une des trois dernières rend 200, vous avez la réponse,
+          et vous l'avez obtenue avec une ligne de commande.
+
+          Le piège de cette situation n'est pas le diagnostic : c'est la tentation de corriger
+          avant d'avoir écrit le test. Le test écrit d'abord est la seule chose qui empêchera la
+          même faille de revenir au prochain lot, et c'est aussi ce que vous montrerez à la
+          gérante pour dire que c'est réglé.
+        livrable: >-
+          Un dossier `api/` contenant trois fichiers. `matrice.md` : la matrice complète, trois
+          rôles au moins et huit points d'entrée au moins, chaque case portant un code de réponse
+          attendu et la règle du cahier qui le justifie. `ecarts.md` : les écarts relevés en
+          jouant la matrice à la main, avec la requête exacte et la réponse obtenue.
+          `tests/` : les tests automatisés qui couvrent les quatre familles de la séance,
+          authentification, autorisation d'objet, autorisation de fonction, propriétés.
+
+          Un quatrième fichier, `debit.md`, porte la mesure : le nombre d'envois obtenus en une
+          minute, le nombre autorisé en théorie, et la façon dont la limite se contourne si elle
+          se contourne.
+
+          Est irrecevable : une matrice dont une case dit « ça dépend » sans règle écrite en face ;
+          un test d'autorisation joué avec un seul compte ; un test écrit après lecture du code de
+          l'application plutôt qu'à partir du cahier ; une limite de débit déclarée vérifiée sans
+          un nombre mesuré.
+        quiz:
+          - question: "Pourquoi l'OWASP maintient-il une liste d'API distincte de son Top 10 applicatif ?"
+            options:
+              - "Parce que les interfaces de programmation sont plus récentes que les sites web"
+              - "Parce qu'une interface expose des objets nommés par des identifiants à des clients qui ne sont pas des navigateurs, et que ses défauts les plus fréquents ne sont pas ceux d'une page"
+              - "Parce que le Top 10 applicatif ne traite pas les injections"
+              - "Parce que les deux listes sont rédigées par des équipes concurrentes"
+            bonnes: [2]
+            explication: >-
+              La répartition de la liste le montre : cinq entrées sur dix portent sur
+              l'autorisation ou l'authentification, ce qui n'est pas le profil du Top 10
+              applicatif. L'édition courante est celle de 2023.
+          - question: "Comment l'OWASP définit-il la violation d'autorisation au niveau de l'objet ?"
+            options:
+              - "Elle se produit en devinant un mot de passe faible"
+              - "Elle se produit au niveau de l'objet, en manipulant l'identifiant"
+              - "Elle se produit en envoyant une requête mal formée"
+              - "Elle se produit quand le serveur rend trop de champs"
+            bonnes: [2]
+            explication: >-
+              Le compte est authentifié, le point d'entrée est le bon, la requête est bien formée.
+              Seul l'identifiant demandé n'appartient pas à la personne connectée, et c'est la
+              seule chose que le code ne vérifie pas.
+          - question: "Une limite de trois connexions par minute est posée, et un attaquant brutalise quand même un mot de passe. Comment ?"
+            options:
+              - "Il attend la nuit, quand la limite est levée"
+              - "Il change d'adresse à chaque essai"
+              - "Il range un grand nombre de tentatives dans une seule requête, par un lot"
+              - "Il utilise une clé d'API au lieu d'un mot de passe"
+            bonnes: [3]
+            explication: >-
+              C'est le deuxième scénario de l'entrée 4 de la liste. Une limite qui compte les
+              requêtes ne voit pas cent opérations rangées dans une seule. La leçon : demandez
+              toujours ce qu'une limite compte.
+          - question: "Pourquoi un test d'autorisation ne doit-il pas être dérivé du code de l'application ?"
+            options:
+              - "Parce qu'il serait trop long à écrire"
+              - "Parce que le code change plus souvent que le cahier"
+              - "Parce qu'un test dérivé du code entérine l'autorisation manquante au lieu de la détecter"
+              - "Parce que les outils d'analyse statique le font déjà"
+            bonnes: [3]
+            explication: >-
+              Lire le code apprend ce que l'application fait, jamais ce qu'elle doit faire. Un
+              test écrit ainsi passe toujours. Ces tests se dérivent du cahier de la partie III,
+              et l'agent reçoit le cahier, pas le code.
+          - question: "Que réunit l'entrée 3 de l'édition 2023, et quel geste corrige les deux défauts ?"
+            options:
+              - "L'exposition excessive de données et l'affectation de masse ; nommer les propriétés rendues et acceptées"
+              - "L'authentification et l'autorisation ; exiger un second facteur"
+              - "La configuration et l'inventaire ; tenir à jour la liste des versions"
+              - "Les injections et la falsification de requête ; filtrer les entrées"
+            bonnes: [1]
+            explication: >-
+              Ce sont les deux sens d'une même négligence : trop de champs rendus en sortie, trop
+              de champs acceptés en entrée. La page conseille d'éviter les convertisseurs
+              génériques et de choisir les propriétés, dans les deux sens.
+      - num: "03"
+        title: "Qualifier une alerte : sévérité, exploitabilité, exposition, impact métier"
+        contenu: >-
+          Les deux premières séances ont produit des rapports. Celle-ci apprend à les trier, et
+          elle commence par la confusion qui coûte le plus cher : une sévérité n'est pas une
+          priorité, et le barème le dit lui-même. On lit la version courante de ce barème, ses
+          quatre groupes de métriques et ses tranches, puis on ajoute les trois questions qu'il ne
+          pose pas : quelqu'un sait-il s'en servir, ce chemin est-il atteignable chez nous, et que
+          perd l'entreprise si cela arrive. On sort de la séance avec une fiche de tri par alerte,
+          et une décision qui porte un nom et une date.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : lire une note de sévérité pour ce qu'elle est, en nommant le
+              groupe de métriques dont elle vient et ce qu'elle ne contient pas. Deux : poser les
+              quatre questions du tri dans l'ordre, et savoir laquelle des quatre vous est donnée
+              par un outil, laquelle par une source publique, et lesquelles par personne. Trois :
+              rendre une décision en un mot qui engage une échéance, et écrire la ligne qui la
+              rouvrirait.
+
+              Ce que cette séance ne fera pas : vous donner un seuil. Aucun chiffre ne dit « au
+              dessus de sept, on corrige », et toute personne qui vous donne ce seuil n'a pas lu
+              la documentation du barème qu'elle cite. Vous repartez avec une fiche et quatre
+              questions, pas avec une règle de calcul.
+            figures:
+              - nom: vcu-quatre-questions-du-tri.svg
+                legende: "Quatre questions, dans cet ordre : la première est donnée, les trois autres sont à chercher"
+          - titre: "Le problème d'abord : onze critiques et une demi-journée"
+            texte: >-
+              Reprenons le rapport du prestataire de la séance 01 : quatre-vingts alertes, onze
+              marquées critiques. La gérante de la coopérative a une demi-journée de budget. Il
+              faut donc choisir onze fois, et ce choix se défendra devant elle.
+
+              Voici ce que donne un tri honnête, mené sur un vrai rapport de ce genre. Sur les
+              onze critiques, sept concernent des paquets installés seulement pour jouer les
+              tests, qui ne tournent jamais sur le serveur. Deux concernent une fonction de
+              traitement d'images que l'application n'appelle pas. Une concerne une bibliothèque
+              bien appelée, mais par un chemin qui demande un compte de gérante, c'est-à-dire
+              trois personnes de confiance. Et une, la dernière, est une bibliothèque de
+              chiffrement appelée à chaque signature de reçu, dont la faille est au catalogue des
+              vulnérabilités exploitées.
+
+              Onze critiques, une urgence. Cette dernière passe devant tout, y compris devant
+              trois alertes notées moyennes que le tri a fait remonter. Le travail de la séance est
+              exactement celui-là, et il explique pourquoi la première colonne d'un rapport
+              d'outil ne peut pas être la colonne de décision.
+          - titre: "Le barème : sa version courante, et ce qu'il calcule"
+            texte: >-
+              Le barème dont les outils tirent leurs notes s'appelle CVSS, pour common
+              vulnerability scoring system. Sa version courante est la 4.0 : sa première
+              publication date du 1er novembre 2023, et le document de spécification que l'on
+              trouve aujourd'hui porte la version 1.2, datée du 18 juin 2024. La page d'accueil du
+              barème indique qu'il en est à la version 4.0, sans successeur annoncé. Citez la
+              version, parce que les groupes de métriques ont changé entre la 3.1 et la 4.0 et
+              qu'une note de 2021 ne se compare pas directement à une note de 2026.
+
+              Quatre groupes de métriques, et c'est leur partage qui compte. Le groupe Base décrit
+              la faille en elle-même, indépendamment de chez qui elle se trouve. Le groupe Threat
+              porte ce que l'on sait de son exploitation réelle. Le groupe Environmental porte
+              votre installation et vos enjeux. Le groupe Supplemental donne des indications qui
+              n'entrent pas dans le calcul. La nomenclature du barème nomme les combinaisons :
+              CVSS-B pour la base seule, CVSS-BT avec la menace, CVSS-BE avec l'environnement,
+              CVSS-BTE avec les deux.
+
+              Le détail qui change tout : la note que vous lisez dans un avis est presque toujours
+              une CVSS-B, la base seule. C'est la seule que l'auteur de l'avis peut remplir, parce
+              que c'est la seule qui ne dépend pas de vous. Les deux groupes qui la rapprocheraient
+              d'une priorité sont précisément ceux que personne ne peut remplir à votre place.
+
+              Quant au calcul, la 4.0 ne l'écrit plus comme une formule à appliquer. Les vecteurs
+              sont regroupés en MacroVecteurs, des classes d'équivalence de sévérité comparable,
+              chacune portant une note tirée d'une table ; la note d'un vecteur s'obtient ensuite
+              par interpolation, arrondie au dixième. Retenez-en une conséquence pratique : deux
+              notes séparées de deux dixièmes ne disent rien de différent, et trier des alertes
+              sur cette différence est du bruit.
+            figures:
+              - nom: vcu-bareme-cvss-4.svg
+                legende: "Les quatre groupes de métriques du barème, et les tranches qualitatives de ses notes"
+            tableaux:
+              - titre: "Les tranches qualitatives du barème, telles que sa spécification les donne"
+                entetes: ["Nom de la tranche", "Intervalle de notes", "Ce que l'intervalle permet de dire"]
+                lignes:
+                  - ["None", "0,0", "Aucune sévérité calculée pour la faille elle-même"]
+                  - ["Low", "0,1 à 3,9", "Une faille réelle, dont l'effet reste borné"]
+                  - ["Medium", "4,0 à 6,9", "La tranche la plus peuplée, et la moins informative seule"]
+                  - ["High", "7,0 à 8,9", "Une sévérité qui justifie de regarder, pas de courir"]
+                  - ["Critical", "9,0 à 10,0", "Une sévérité maximale pour la faille, chez n'importe qui"]
+          - titre: "Une sévérité n'est pas une priorité, et la source le dit"
+            texte: >-
+              C'est le cœur de la séance, et ce n'est pas une opinion de formateur. Le guide
+              d'utilisation du barème porte une section dont le titre dit la chose en toutes
+              lettres : la note de base mesure la sévérité, pas le risque. Le texte précise qu'elle
+              est conçue pour mesurer la sévérité d'une vulnérabilité et ne doit pas servir seule à
+              évaluer le risque, et qu'elle se complète par une analyse de l'environnement.
+
+              Le même guide va plus loin, et c'est la moitié utile de l'argument. Il explique que
+              les organisations qui automatisent l'emploi des groupes Threat et Environmental
+              obtiennent une mesure bien plus juste de la priorité à donner aux vulnérabilités
+              qu'elles évaluent. Il note aussi que le groupe Threat sert à faire baisser une note
+              de base, en répondant au reproche fait aux notes de base d'être trop hautes.
+
+              Traduisons pour la coopérative. La note dit « cette faille est grave, chez
+              n'importe qui ». Elle ne dit pas si le chemin fautif est atteignable chez vous, si
+              quelqu'un l'exploite en ce moment, ni ce que vous perdez si cela arrive. Ces trois
+              questions ne sont pas des raffinements : ce sont elles qui transforment une liste de
+              quatre-vingts lignes en une demi-journée de travail utile.
+            figures:
+              - nom: vcu-severite-n-est-pas-priorite.svg
+                legende: "Ce que la note de base mesure, ce qu'elle ne mesure pas, et la section du guide qui le dit"
+          - titre: "Exploitabilité : une prévision et un constat, qui ne disent pas la même chose"
+            texte: >-
+              Deux sources publiques répondent à la deuxième question, et les confondre fait
+              prendre une prévision pour un fait. La première est EPSS, un modèle d'apprentissage
+              publié par la même organisation que le barème. Il estime la probabilité qu'une faille
+              publiée soit exploitée dans la nature dans les trente jours qui viennent, et rend une
+              note entre 0 et 1, accompagnée d'un centile. C'est une prévision statistique, qui
+              porte sur l'ensemble des installations du monde et pas sur la vôtre.
+
+              La seconde est le catalogue des vulnérabilités exploitées connues, tenu par l'agence
+              américaine de cybersécurité. Sa page le présente comme la source autoritative des
+              vulnérabilités qui ont été exploitées dans la nature, et recommande de s'en servir
+              comme entrée d'un cadre de priorisation. Ce n'est pas une prévision : c'est un
+              constat. Une entrée à ce catalogue dit que quelqu'un l'a fait, quelque part, pour de
+              vrai.
+
+              La façon de s'en servir découle de cette différence. Une présence au catalogue change
+              une priorité le jour même, sans discussion : le doute sur l'existence d'un moyen
+              d'exploitation est levé. Une note EPSS haute justifie de regarder tout de suite. Une
+              note EPSS basse, en revanche, ne prouve rien sur votre cas particulier, et c'est
+              l'erreur de lecture la plus fréquente : la moyenne du monde n'est pas votre
+              situation, surtout si votre application est la seule du secteur à exposer ce chemin.
+            figures:
+              - nom: vcu-epss-et-kev.svg
+                legende: "Une probabilité à trente jours d'un côté, un constat d'exploitation de l'autre : deux usages différents"
+          - titre: "Exposition : la question que vous seul pouvez trancher"
+            texte: >-
+              La troisième question est la plus rentable, et c'est pour cela qu'elle est posée en
+              troisième : quand elle répond non, les deux premières ne servent plus. Elle se
+              décompose en trois sous-questions, qui se répondent en lisant le code et le
+              déploiement, et non le rapport.
+
+              Le code vulnérable est-il appelé ? Une bibliothèque installée dont vous n'appelez
+              aucune fonction vulnérable est une ligne à noter, pas une urgence. Tourne-t-il sur le
+              serveur ? Une dépendance de construction ou de test ne s'exécute jamais chez le
+              client, et elle représente la majorité des alertes d'un projet moyen. Qui peut
+              atteindre le chemin fautif ? Un chemin ouvert à un visiteur anonyme et un chemin qui
+              demande le compte de la gérante ne sont pas deux variantes de la même alerte.
+
+              Deux prudences, pour que cette question ne devienne pas une machine à classer sans
+              suite. La première : une dépendance de test qui traverse la chaîne d'intégration
+              tourne, elle, sur un serveur qui a accès au dépôt et à des secrets ; ce n'est pas la
+              production, ce n'est pas rien non plus. La seconde : une réponse d'exposition se
+              date et se relit, parce qu'un lot suivant peut faire passer un paquet des tests à la
+              production sans que personne ne rouvre la fiche. C'est la dernière ligne de la fiche
+              de tri, et c'est elle qui rend la décision révisable.
+          - titre: "Impact métier : la seule question dont la réponse n'est pas technique"
+            texte: >-
+              La quatrième question ne se trouve ni dans un rapport, ni dans un catalogue, ni dans
+              le code. Elle se pose à la gérante, et elle se pose en une phrase : si cette faille
+              est exploitée, qu'est-ce que la coopérative perd ?
+
+              Les réponses sont de natures très différentes, et c'est l'intérêt de la poser. Une
+              falsification de reçu signé fait perdre la preuve des paiements, donc la confiance
+              des producteurs, donc la coopérative. Une fuite de la liste des producteurs avec
+              leurs montants fait perdre une relation commerciale et peut mettre quelqu'un en
+              danger. Une indisponibilité de deux heures un jour de collecte fait perdre une
+              journée de pesée, ce qui est sérieux mais se rattrape. Trois impacts, trois
+              échéances, et aucune note technique ne les distingue.
+
+              Un conseil de méthode qui change ces conversations. Ne demandez pas « est-ce grave ? »,
+              parce que la réponse est toujours oui. Demandez « que se passe-t-il concrètement le
+              lendemain ? », et notez la réponse dans ses propres mots. C'est cette phrase, et non
+              une note, qui justifiera plus tard d'avoir passé une demi-journée sur une alerte et
+              pas sur une autre.
+          - titre: "Rendre la décision : un mot, une échéance, un nom"
+            texte: >-
+              Une fois les quatre questions posées, la décision se note en un mot. La méthode
+              publiée par l'agence américaine de cybersécurité sous le nom de SSVC en propose
+              quatre, et ils ont l'avantage de porter chacun une échéance. Cette méthode a été
+              créée en 2019 par l'institut de génie logiciel de l'université Carnegie Mellon avec
+              l'agence, et l'arbre de décision de l'agence s'appuie sur cinq points : l'état
+              d'exploitation, l'impact technique, le caractère automatisable, la prévalence pour la
+              mission, et l'impact sur le bien-être public.
+
+              Les quatre mots se lisent sans formation. « Track » : rien à faire pour l'instant, on
+              suit, et la correction viendra au rythme ordinaire des mises à jour. « Track* » : même
+              rythme, mais la vulnérabilité a des caractéristiques qui demandent de la surveiller
+              de plus près. « Attend » : l'encadrement s'en saisit, et la correction doit arriver
+              plus vite que le rythme ordinaire. « Act » : l'encadrement et la direction s'en
+              saisissent, et la correction arrive dès que possible.
+
+              L'intérêt de ces mots contre une note tient en une phrase : chacun dit qui décide et
+              à quelle échéance, alors qu'une note de 8,1 ne dit ni l'un ni l'autre. Vous n'êtes
+              pas tenu de reprendre ces quatre mots exacts, et une coopérative de trois personnes
+              n'a pas de direction au sens de l'agence. Vous êtes tenu, en revanche, de choisir un
+              vocabulaire fermé dont chaque terme porte une échéance, et de l'écrire une fois pour
+              toutes.
+            figures:
+              - nom: vcu-arbre-ssvc.svg
+                legende: "Quatre décisions, et l'échéance que chacune engage, d'après la méthode SSVC de l'agence américaine"
+          - titre: "La fiche de tri, et la ligne qu'on oublie"
+            texte: >-
+              Les quatre questions tiennent dans une fiche de sept lignes, et cette fiche est le
+              livrable de la séance. Ce que l'outil dit. Ce qu'on sait de l'exploitation. Si le
+              chemin est atteignable chez nous, avec la raison. L'impact si elle l'était, dans les
+              mots de la gérante. La décision, en un mot du vocabulaire choisi. Qui a décidé, et
+              quand. Et la septième, celle qu'on oublie : ce qui changerait l'avis.
+
+              Cette dernière ligne fait le même travail que la condition de réouverture d'une
+              exclusion de périmètre, vue en partie III. Sans elle, une fiche classée en « suivre »
+              se renégocie à chaque nouveau rapport, parce que personne ne se souvient si c'était
+              une décision ou une négligence. Avec elle, la discussion est courte : la condition
+              est-elle remplie ? Non. Alors la décision tient.
+
+              Un exemple de cette ligne, sur l'alerte de chiffrement du début de séance : « le
+              paquet passe de dépendance de test à dépendance de production ». Un autre, sur une
+              alerte écartée parce que le chemin demande un compte de gérante : « l'application
+              ouvre ce chemin aux producteurs ». Dans les deux cas, la condition est vérifiable par
+              quelqu'un d'autre, et c'est le seul critère de qualité d'une telle ligne.
+            figures:
+              - nom: vcu-fiche-d-alerte.svg
+                legende: "Une fiche de tri remplie : les trois dernières lignes ne sont dans aucun rapport d'outil"
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : se donner un seuil. « On corrige tout ce qui dépasse sept » a l'air
+              d'une politique, et c'est une façon de ne pas trier. Le guide du barème dit que la
+              note de base ne suffit pas à évaluer le risque, donc un seuil sur cette note est un
+              seuil sur une grandeur qui ne mesure pas ce qu'on croit. Ce qui tient, en revanche,
+              est un seuil sur la décision : tout ce qui est classé « agir » part dans la semaine.
+
+              Le deuxième : faire trier les alertes par l'agent. Il triera, vite, avec des
+              justifications plausibles, et il se trompera exactement là où cela coûte : sur
+              l'exposition. Il ne connaît ni votre déploiement, ni qui a le compte de gérante, ni
+              ce que la coopérative perd. Ce qui se délègue sans réserve, en revanche, est tout le
+              travail d'instruction : retrouver si la fonction vulnérable est appelée, lister les
+              chemins qui mènent au paquet, rassembler les notes EPSS, dire si la faille est au
+              catalogue. C'est beaucoup, et c'est précisément ce qu'on ne fait jamais faute de
+              temps.
+
+              Le troisième : trier une fois. Une fiche de tri a une durée de validité, et elle est
+              courte : la note EPSS bouge, le catalogue s'allonge, et votre déploiement change.
+              Relisez les fiches classées « suivre » au début de chaque lot, en ne regardant qu'une
+              chose, la septième ligne. Cela prend dix minutes et c'est la différence entre un tri
+              et un classement.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les cinq pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles sont
+              citées pour des énoncés précis : la version courante du barème, ses groupes de
+              métriques et ses tranches, la phrase qui sépare la sévérité du risque, la nature
+              exacte de deux sources d'exploitation, et le vocabulaire de décision d'une méthode
+              publiée.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["FIRST, spécification de CVSS v4.0, https://www.first.org/cvss/v4-0/specification-document", "Document version 1.2 du 18 juin 2024, première publication le 1er novembre 2023 ; quatre groupes Base, Threat, Environmental, Supplemental ; nomenclature CVSS-B, CVSS-BT, CVSS-BE, CVSS-BTE ; tranches None 0,0, Low 0,1 à 3,9, Medium 4,0 à 6,9, High 7,0 à 8,9, Critical 9,0 à 10,0 ; calcul par MacroVecteurs puis interpolation arrondie au dixième", "La section sur le barème et son tableau de tranches"]
+                  - ["FIRST, page d'accueil de CVSS, https://www.first.org/cvss/", "Le barème est en version 4.0, et aucune version postérieure n'y est annoncée", "La mention de la version courante"]
+                  - ["FIRST, guide d'utilisation de CVSS v4.0, https://www.first.org/cvss/v4-0/user-guide", "Une section intitulée « CVSS Base Score (CVSS-B) Measures Severity, not Risk » ; la note de base ne doit pas servir seule à évaluer le risque et se complète par une analyse de l'environnement ; automatiser les groupes Threat et Environmental donne une mesure bien plus juste de la priorité", "La section qui sépare la sévérité de la priorité"]
+                  - ["FIRST, EPSS, https://www.first.org/epss/", "Un modèle qui estime la probabilité qu'une faille publiée soit exploitée dans la nature dans les trente jours qui viennent ; note entre 0 et 1, accompagnée d'un centile", "La section sur l'exploitabilité"]
+                  - ["CISA, catalogue des vulnérabilités exploitées connues et méthode SSVC, https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "CISA y tient la source autoritative des vulnérabilités exploitées dans la nature et recommande de s'en servir comme entrée d'un cadre de priorisation ; la méthode SSVC, créée en 2019 avec l'institut de génie logiciel de Carnegie Mellon, porte cinq points de décision et quatre issues, Track, Track*, Attend, Act", "Les sections sur l'exploitabilité et sur la décision"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : la version courante du barème est la 4.0, et il porte quatre groupes de
+              métriques. La note que vous lisez dans un avis est presque toujours la base seule,
+              parce que c'est la seule que l'auteur de l'avis peut remplir sans vous connaître.
+
+              Deux : le guide du barème intitule une section « la note de base mesure la sévérité,
+              pas le risque », et dit qu'elle ne doit pas servir seule à évaluer le risque. Les
+              deux groupes qui la rapprocheraient d'une priorité, la menace et l'environnement,
+              sont ceux que personne ne peut remplir à votre place.
+
+              Trois : quatre questions, dans cet ordre. La sévérité est donnée par l'avis.
+              L'exploitabilité se lit dans deux sources publiques, une probabilité à trente jours
+              d'un côté, un constat d'exploitation de l'autre. L'exposition se lit dans votre code
+              et votre déploiement. L'impact métier se demande à la personne qui perdrait quelque
+              chose.
+
+              Quatre : une note EPSS basse ne prouve rien sur votre cas, parce qu'elle porte sur
+              l'ensemble des installations. Une entrée au catalogue des vulnérabilités exploitées
+              change une priorité le jour même, parce que le doute sur l'existence d'un moyen
+              d'exploitation est levé.
+
+              Cinq : la décision se note en un mot d'un vocabulaire fermé, dont chaque terme porte
+              une échéance et dit qui décide. La fiche se termine par la ligne qui changerait
+              l'avis, et c'est elle qui empêche la décision de se renégocier à chaque rapport.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question de l'exposition d'abord. Devant une alerte, résistez à l'ordre du
+              rapport et posez la troisième question avant les deux premières : ce chemin est-il
+              atteignable chez nous ? Quand la réponse est non, vous venez d'économiser le reste
+              du travail, et c'est le cas le plus fréquent.
+
+              Prévision contre constat. Deux mots pour ne plus confondre les deux sources : EPSS
+              prévoit, le catalogue constate. Une prévision basse ne vous innocente pas, un
+              constat vous oblige.
+
+              La phrase du lendemain. Pour obtenir un impact métier utilisable, ne demandez jamais
+              si c'est grave. Demandez ce qui se passe concrètement le lendemain, et recopiez la
+              réponse mot pour mot dans la fiche. C'est la seule ligne de la fiche que vous ne
+              pouvez pas écrire seul.
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures, sur les rapports produits en séance 01. Première,
+          trente minutes : prenez les dix alertes que vos outils ont notées le plus haut, et
+          classez-les sur la seule donnée dont vous disposez, la sévérité. Gardez cette liste de
+          côté, telle quelle : elle servira de point de comparaison à la fin.
+
+          Deuxième, cinquante minutes : pour chacune des dix, répondez à la question
+          d'exposition, en lisant le code et la configuration de déploiement, et non le rapport.
+          Trois réponses par alerte : la fonction vulnérable est-elle appelée, le paquet tourne-t-il
+          sur le serveur, qui peut atteindre le chemin. Notez les alertes que cette seule question
+          fait tomber.
+
+          Troisième, quarante minutes : pour les alertes qui restent, relevez ce que les deux
+          sources publiques disent de leur exploitation, et notez la date du relevé. Puis
+          choisissez votre vocabulaire de décision, quatre termes au plus, et écrivez en face de
+          chaque terme l'échéance qu'il engage.
+
+          Quatrième, quarante minutes : remplissez la fiche de tri complète pour les trois alertes
+          que vous jugez les plus urgentes, la septième ligne comprise. Terminez en comparant
+          votre ordre final à la liste de la première épreuve, et écrivez en trois lignes ce qui a
+          bougé, et pourquoi.
+        mise_en_situation: >-
+          Un courriel d'un partenaire arrive un vendredi à dix-sept heures : une faille critique
+          vient d'être publiée sur la bibliothèque de lecture de fichiers que votre application
+          utilise, et il vous conseille de livrer un correctif avant lundi. La note est de 9,8.
+
+          Deux mauvaises réponses. Livrer un correctif de dépendance vendredi soir, sans recette,
+          sur une application qui encaisse des paiements : vous avez échangé un risque hypothétique
+          contre une panne probable. Ne rien faire parce que c'est vendredi : si le chemin est
+          atteignable et la faille exploitée, vous le saurez lundi en même temps que la gérante.
+
+          La troisième réponse prend quarante minutes et elle tient dans la séance. Posez la
+          question d'exposition : cette bibliothèque est-elle appelée, par quel chemin, et qui
+          peut l'emprunter. Si elle ne sert qu'à lire des fichiers déposés par la gérante, le
+          chemin demande un compte de confiance, et la décision est « agir lundi matin, avec une
+          recette ». Si elle lit des fichiers déposés par n'importe quel producteur, regardez si
+          la faille est au catalogue des vulnérabilités exploitées, et dans ce cas fermez le dépôt
+          de fichiers ce soir, ce qui est plus rapide et plus sûr que de livrer une dépendance.
+
+          Le piège de cette situation n'est pas la note : c'est de croire qu'une faille se traite
+          en corrigeant le code. Fermer un chemin est souvent la mesure du vendredi soir, et
+          corriger le code celle du lundi.
+        livrable: >-
+          Un dossier `tri/` contenant trois fichiers. `vocabulaire.md` : les quatre termes au plus
+          de votre vocabulaire de décision, et en face de chacun l'échéance qu'il engage et qui
+          s'en saisit. `fiches/` : une fiche de sept lignes par alerte triée, dix au moins, dont
+          les trois les plus urgentes entièrement remplies. `avant-apres.md` : la liste des dix
+          alertes classées par sévérité seule, la liste finale, et trois lignes qui expliquent les
+          écarts.
+
+          Chaque fiche porte la date du relevé des sources publiques, parce qu'une note de
+          probabilité et un catalogue bougent et qu'une fiche sans date n'est plus vérifiable.
+
+          Est irrecevable : une fiche sans la ligne « ce qui changerait l'avis » ; une réponse
+          d'exposition qui ne cite ni un fichier de code ni un fichier de déploiement ; un impact
+          métier rédigé par vous plutôt que recueilli auprès de quelqu'un ; un vocabulaire de
+          décision dont un terme ne porte pas d'échéance ; un classement final identique au
+          classement par sévérité, sans une ligne expliquant pourquoi le tri n'a rien changé.
+        quiz:
+          - question: "Que dit le guide d'utilisation de CVSS 4.0 à propos de la note de base ?"
+            options:
+              - "Qu'elle mesure le risque, et qu'elle suffit donc à prioriser"
+              - "Qu'elle mesure la sévérité et ne doit pas servir seule à évaluer le risque"
+              - "Qu'elle ne doit pas être publiée par les auteurs d'avis"
+              - "Qu'elle remplace les groupes Threat et Environmental"
+            bonnes: [2]
+            explication: >-
+              Le guide intitule une section « la note de base mesure la sévérité, pas le risque »
+              et demande de la compléter par une analyse de l'environnement. Les deux groupes qui
+              la rapprocheraient d'une priorité sont ceux que personne ne peut remplir à votre
+              place.
+          - question: "Quelle est la différence entre une note EPSS et une entrée au catalogue des vulnérabilités exploitées ?"
+            options:
+              - "L'une est publique, l'autre est payante"
+              - "L'une porte sur les interfaces d'API, l'autre sur les systèmes d'exploitation"
+              - "L'une prévoit une probabilité d'exploitation à trente jours, l'autre constate une exploitation réelle"
+              - "L'une est calculée par l'éditeur du logiciel, l'autre par l'utilisateur"
+            bonnes: [3]
+            explication: >-
+              EPSS est un modèle qui estime une probabilité sur les trente jours à venir, pour
+              l'ensemble des installations. Le catalogue est un constat. Une entrée au catalogue
+              lève le doute sur l'existence d'un moyen d'exploitation.
+          - question: "Dans quel ordre les quatre questions du tri se posent-elles, et laquelle fait tomber le plus d'alertes ?"
+            options:
+              - "Sévérité, exploitabilité, exposition, impact métier ; l'exposition en fait tomber le plus"
+              - "Impact métier, sévérité, exposition, exploitabilité ; la sévérité en fait tomber le plus"
+              - "Exposition, impact métier, sévérité, exploitabilité ; l'impact métier en fait tomber le plus"
+              - "Sévérité seule suffit, les trois autres sont des raffinements"
+            bonnes: [1]
+            explication: >-
+              La sévérité est la seule donnée fournie. L'exposition est la question la plus
+              rentable, parce qu'une bibliothèque non appelée, une dépendance de test ou un chemin
+              réservé à trois personnes de confiance change tout, et que c'est le cas le plus
+              fréquent.
+          - question: "Pourquoi un seuil du type « on corrige tout ce qui dépasse sept » ne tient-il pas ?"
+            options:
+              - "Parce que les notes sont arrondies au dixième"
+              - "Parce que les outils ne donnent pas toujours de note"
+              - "Parce que c'est un seuil posé sur une grandeur qui ne mesure pas le risque, et que son propre guide le dit"
+              - "Parce que la tranche High commence à 7,0 et non à 7,1"
+            bonnes: [3]
+            explication: >-
+              Ce qui tient, en revanche, est un seuil posé sur la décision : tout ce qui est
+              classé « agir » part dans la semaine. Le seuil se place après le tri, pas à sa
+              place.
+          - question: "À quoi sert la dernière ligne d'une fiche de tri, « ce qui changerait l'avis » ?"
+            options:
+              - "À justifier la note donnée par l'outil"
+              - "À rendre la décision révisable sur un fait vérifiable par quelqu'un d'autre"
+              - "À documenter le correctif appliqué"
+              - "À noter le nom de l'outil qui a trouvé l'alerte"
+            bonnes: [2]
+            explication: >-
+              C'est le même rôle que la condition de réouverture d'une exclusion de périmètre.
+              Sans elle, une fiche classée « suivre » se renégocie à chaque rapport, parce que
+              personne ne sait plus si c'était une décision ou un oubli.
+  - title: "Bloc 2 — La chaîne de contrôles"
+    modules:
+      - num: "04"
+        title: "Pré-commit, pull request, préproduction, livraison : où placer quel contrôle"
+        contenu: >-
+          Les trois premières séances ont produit des contrôles et une méthode de tri. Celle-ci les
+          met en chaîne. Quatre portes, quatre budgets de temps, et une règle qui décide à quelle
+          porte chaque contrôle se place : la vitesse exigée et le bruit toléré. On apprend aussi
+          pourquoi un crochet local et une porte serveur ne font pas le même travail, et pourquoi
+          un contrôle devient bloquant le jour où son taux de bruit est connu, et pas avant.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : placer chacun des contrôles des séances 01 et 02 à une porte,
+              et justifier ce placement par le temps qu'il prend et le bruit qu'il fait, non par
+              l'habitude. Deux : écrire la configuration qui joue les mêmes crochets sur la
+              machine du développeur et dans la chaîne d'intégration, à partir d'un seul fichier.
+              Trois : décider, contrôle par contrôle, ce qui bloque une fusion et ce qui informe,
+              et savoir à quelle condition un contrôle informatif devient bloquant.
+
+              Ce que cette séance ne fera pas : vous donner un modèle de chaîne à recopier. La
+              forme d'une chaîne dépend de votre hébergeur et de votre langage. Le partage du
+              travail entre les quatre portes, lui, ne dépend ni de l'un ni de l'autre, et c'est
+              ce que vous emportez.
+            figures:
+              - nom: vcu-quatre-portes.svg
+                legende: "Quatre portes, le temps que chacune peut tenir, et ce qu'on y place"
+          - titre: "Le problème d'abord : le crochet que toute l'équipe a désactivé"
+            texte: >-
+              Un atelier de mécanique à Bouaké fait développer son suivi de réparations par deux
+              développeurs. Au début du projet, ils posent un crochet de pré-commit qui joue
+              l'analyse statique complète, les tests, et le balayage de dépendances. Chaque commit
+              prend deux minutes et quarante secondes.
+
+              Trois semaines plus tard, les deux ont pris la même habitude, sans se le dire : ils
+              ajoutent l'option qui saute les crochets. Au deuxième mois, l'un des deux réinstalle
+              son poste et ne remet pas les crochets du tout. Personne ne s'en aperçoit, parce
+              qu'un crochet qui ne tourne pas ne produit aucun message. Le jour où une clé d'API
+              part dans un commit, le contrôle qui l'aurait vue existe, est documenté, figure dans
+              le fichier du projet, et n'a pas tourné depuis six semaines.
+
+              Deux leçons dans cette histoire, et elles tiennent toute la séance. La première : un
+              contrôle trop lent pour sa porte sera contourné, et le contournement sera silencieux.
+              La seconde : un contrôle qui ne tourne que sur la machine des développeurs ne garantit
+              rien, parce que rien ne prouve qu'il a tourné.
+          - titre: "Quatre portes, et le budget de chacune"
+            texte: >-
+              Une chaîne de contrôles a quatre moments où l'on peut arrêter quelque chose, et
+              chacun a un budget de temps que personne ne négocie. Le pré-commit dispose de
+              quelques secondes : c'est le temps qu'un développeur accepte d'attendre vingt fois
+              par jour. La pull request dispose de quelques minutes : c'est le temps d'aller
+              chercher un café. La préproduction dispose de quelques dizaines de minutes, parce
+              qu'on y déploie et qu'on y attend déjà. La livraison dispose du temps qu'il faut,
+              parce qu'elle n'est pas dans le chemin critique de quelqu'un qui travaille.
+
+              Le budget décide du contenu, et non l'inverse. C'est la seule règle à retenir, et
+              elle se lit dans les deux sens. Un contrôle qui prend trois minutes ne va pas au
+              pré-commit, quel que soit son intérêt. Un contrôle qui demande une application en
+              marche ne peut pas aller avant la préproduction, quelle que soit son urgence.
+
+              Le guide DevSecOps de l'OWASP range d'ailleurs ses chapitres dans cet esprit, et son
+              sommaire vaut une démonstration. Son chapitre 1 s'appelle « Pre-commit » et contient
+              deux choses : la gestion des secrets, et l'analyse de style du code. Son chapitre 2
+              s'appelle « Vulnerability Scanning » et contient l'analyse statique, l'analyse
+              dynamique, l'analyse interactive, l'analyse de composition, le balayage
+              d'infrastructure et celui des conteneurs. Son chapitre 3 traite la conformité. Les
+              secrets et le style sont donc les deux seuls contrôles que ce guide place au
+              pré-commit, et ce sont exactement les deux qui sont rapides et sans débat.
+            figures:
+              - nom: vcu-ou-se-place-chaque-controle.svg
+                legende: "Où chaque contrôle se place, et la raison du placement : l'ordre suit celui du guide DevSecOps de l'OWASP"
+          - titre: "Pourquoi les secrets, et seulement eux, vont au pré-commit"
+            texte: >-
+              Trois raisons, et elles sont de nature différente, ce qui explique qu'aucun autre
+              contrôle ne les réunisse.
+
+              La première est l'irréversibilité, vue en séance 01. Une clé commise est publiée, et
+              aucune porte ultérieure ne rattrape cela : la clé est déjà dans l'historique, donc
+              dans la prochaine copie du dépôt. Pour tous les autres défauts, une porte plus tard
+              coûte du temps ; pour un secret, une porte plus tard coûte une rotation chez le
+              fournisseur et un appel désagréable.
+
+              La deuxième est la vitesse. La détection de secrets lit les fichiers mis en scène, et
+              non le dépôt entier, donc elle tient dans le budget de quelques secondes.
+
+              La troisième est l'absence de débat. Un secret trouvé n'est pas une opinion. Il n'y a
+              pas de version de l'histoire où une clé en clair dans un fichier est acceptable, et
+              c'est pour cela que ce contrôle peut bloquer dès le premier jour, sans la période
+              d'observation que les autres demandent.
+          - titre: "Un crochet local se contourne, une porte serveur ne se contourne pas"
+            texte: >-
+              C'est la distinction que l'atelier de Bouaké avait manquée, et elle n'est pas une
+              question de confiance dans l'équipe. Un crochet de pré-commit tourne sur la machine
+              du développeur. Il faut qu'une commande l'y ait installé, et rien ne garantit
+              qu'elle a été lancée sur le poste réinstallé la semaine dernière. Il existe une
+              option pour le sauter, et elle sert à de vraies choses, comme finir un commit de
+              sauvegarde avant de rentrer. Et son absence ne produit aucun message.
+
+              Une porte de pull request tourne chez l'hébergeur. Personne ne l'installe, personne
+              ne la saute, et son résultat est visible par tout le monde sur la demande de fusion.
+              C'est la seule des deux que vous pouvez citer quand on vous demande ce qui est
+              vérifié sur ce projet.
+
+              D'où la règle, qui n'est pas « l'un ou l'autre » : le crochet sert le confort, la
+              porte serveur sert la garantie. Le crochet vous évite d'attendre dix minutes pour
+              une faute de dix secondes. La porte serveur est celle qui tient la promesse. Un
+              projet qui n'a que des crochets n'a aucune garantie ; un projet qui n'a que des
+              portes serveur fait perdre dix minutes à chaque faute de frappe.
+            figures:
+              - nom: vcu-crochet-contourne.svg
+                legende: "Le même contrôle aux deux endroits : l'un sert le confort, l'autre sert la garantie"
+          - titre: "Un seul fichier, joué aux deux endroits"
+            texte: >-
+              Le gestionnaire de crochets le plus répandu s'appelle pre-commit, et sa documentation
+              le présente comme un gestionnaire de paquets multi-langage pour crochets de
+              pré-commit. Cette formulation dit l'essentiel : il installe lui-même les outils dont
+              chaque crochet a besoin, quel que soit leur langage, ce qui évite d'exiger la même
+              installation sur chaque poste.
+
+              Sa configuration tient dans un fichier versionné, `.pre-commit-config.yaml`, et
+              c'est ce fichier unique qui fait tenir la séance. La commande `pre-commit install`
+              écrit les scripts dans le dossier des crochets du dépôt, et sa sortie le dit
+              explicitement. Et la commande `pre-commit run --all-files` joue tous les crochets sur
+              tous les fichiers, ce que la documentation recommande à deux moments précis : quand
+              on ajoute un crochet, et dans une chaîne d'intégration.
+
+              Cette dernière phrase est la réponse au problème de Bouaké. La même configuration est
+              jouée à la porte serveur, sur le dépôt entier, et là personne ne la saute. Le
+              crochet local devient alors ce qu'il doit être : un gain de temps, pas une garantie.
+
+              Deux détails de la documentation servent à affiner. La clé `stages` dit à quel
+              moment un crochet se déclenche, et depuis la version 3.2.0 ses valeurs sont les noms
+              des crochets de git, dont `pre-commit`, `pre-push`, `pre-merge-commit`,
+              `commit-msg` et `prepare-commit-msg`. Et `manual` est un étage particulier qu'aucun
+              crochet de git ne déclenche : il se joue à la demande par
+              `pre-commit run --hook-stage manual`, ce qui est exactement ce qu'il faut pour un
+              contrôle trop lent pour le commit mais utile avant une livraison.
+            figures:
+              - nom: vcu-pre-commit-et-ci.svg
+                legende: "Un seul fichier de configuration, deux endroits où il se joue, et deux portées différentes"
+            code:
+              - titre: ".pre-commit-config.yaml, trois crochets rapides et un étage manuel"
+                langage: yaml
+                source: |
+                  # Les clés et les noms d'étapes sont ceux de la documentation de pre-commit,
+                  # relevés le 10 décembre 2026. La version du dépôt de crochets se fige dans
+                  # « rev » : un crochet dont la version flotte change de comportement sans commit.
+                  repos:
+                    - repo: https://github.com/gitleaks/gitleaks
+                      rev: v8.24.2
+                      hooks:
+                        - id: gitleaks
+                          # Pas de « stages » : l'étage par défaut suffit, et c'est le pré-commit.
+
+                    - repo: local
+                      hooks:
+                        - id: format
+                          name: Mise en forme du code
+                          entry: ./outils/formater.sh
+                          language: script
+                          pass_filenames: true
+
+                        - id: matrice-api
+                          name: Matrice des droits de la séance 02
+                          entry: ./outils/matrice.sh
+                          language: script
+                          pass_filenames: false
+                          # Trop lent pour un commit : on le range dans l'étage manuel, qu'aucun
+                          # crochet de git ne déclenche, et la chaîne l'appelle explicitement.
+                          stages: [manual]
+              - titre: "Les trois commandes, et ce que chacune joue"
+                langage: bash
+                source: |
+                  # Sur la machine du développeur, une fois : les scripts entrent dans le dépôt.
+                  pre-commit install
+
+                  # À la porte serveur : tous les crochets, tous les fichiers du dépôt.
+                  # La documentation recommande cette forme en intégration continue.
+                  pre-commit run --all-files
+
+                  # L'étage manuel, celui des contrôles trop lents pour un commit.
+                  pre-commit run --hook-stage manual matrice-api
+          - titre: "Bloquant ou informatif, et la règle qui départage"
+            texte: >-
+              Un contrôle bloquant empêche une fusion. Un contrôle informatif écrit un commentaire
+              et laisse passer. Le choix entre les deux n'est pas une question de sévérité du
+              défaut cherché : c'est une question de bruit connu.
+
+              La règle, en une phrase : un contrôle devient bloquant le jour où son taux de bruit
+              est connu, et pas avant. Un contrôle qui bloque sur du bruit sera désactivé, et il
+              le sera définitivement, parce que personne ne rouvre un réglage qui a fait perdre
+              trois jours à l'équipe. Mieux vaut un mois en mode informatif, avec un relevé du
+              nombre de fausses alertes, puis un passage en bloquant sur le sous-ensemble de
+              règles qui n'en produit aucune.
+
+              Appliquée aux contrôles de ce parcours, la règle donne quatre cas. La détection de
+              secrets bloque dès le premier jour, pour les trois raisons vues plus haut.
+              L'analyse statique bloque sur les règles que vous avez choisies et vérifiées, et
+              informe sur le reste du catalogue ; le reste du catalogue est précisément ce qui
+              produit les faux positifs que l'OWASP annonce. L'analyse de composition bloque sur
+              les alertes déjà triées en séance 03, et informe sur les nouvelles, qui n'ont pas
+              encore de fiche. Le balayage dynamique informe, parce qu'une partie de ses
+              avertissements dépend de la configuration de la préproduction et non du code.
+
+              Une conséquence que l'on n'aime pas entendre : un contrôle informatif dont personne
+              ne lit les commentaires ne sert à rien. Si vous choisissez l'informatif, nommez la
+              personne qui relit ces commentaires et le moment où elle le fait. Sans cela, vous
+              avez un contrôle décoratif, et le tableau de bord vert de la séance 01 en est fait.
+            figures:
+              - nom: vcu-bloquant-ou-informatif.svg
+                legende: "Quatre contrôles, et la condition à laquelle chacun passe de l'informatif au bloquant"
+          - titre: "Le coût du retard, porte par porte"
+            texte: >-
+              Pourquoi se donner la peine de placer un contrôle tôt plutôt que tard, puisque les
+              deux le trouvent ? La réponse ne tient pas au défaut, qui est le même, mais au nombre
+              de personnes qu'une correction dérange.
+
+              Au pré-commit, vous êtes seul, dix secondes, et rien n'est parti. À la pull request,
+              vous et un relecteur, un commit de correction et un nouvel essai de la chaîne. En
+              préproduction, l'équipe entière, un lot repoussé et une recette à refaire. En
+              production, les utilisateurs et la gérante, une fuite possible, et une confiance à
+              regagner qui ne se mesure pas en heures.
+
+              Ce raisonnement a été mesuré dans son domaine par le travail de Forsgren, Humble et
+              Kim sur les pratiques de livraison, déjà cité en partie III : les équipes qui livrent
+              par petits lots fréquents sont à la fois plus rapides et plus stables. La même
+              logique vaut pour les contrôles : plus la boucle est courte entre la faute et son
+              signalement, moins elle coûte, et sans qu'il faille arbitrer entre vitesse et sûreté.
+            figures:
+              - nom: vcu-cout-du-retard.svg
+                legende: "Le même défaut trouvé à quatre portes : ce n'est pas le défaut qui coûte, c'est le nombre de gens qu'il dérange"
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : tout mettre partout. Une chaîne qui joue les quatre familles de
+              contrôles aux quatre portes prend vingt minutes à chaque commit, et elle sera
+              contournée exactement comme celle de Bouaké. La question n'est pas « ce contrôle
+              est-il utile ? » mais « à quelle porte son budget de temps le place-t-il ? ».
+
+              Le deuxième : faire écrire la chaîne par l'agent sans lui donner la contrainte de
+              temps. Il produira une configuration complète, cohérente et illisible, qui joue tout
+              au pré-commit parce que c'est la position la plus défendable sur le papier. Donnez-lui
+              le budget de chaque porte comme une contrainte, et demandez-lui de placer les
+              contrôles ; puis vérifiez le temps réel de chaque porte, une fois, chronomètre en
+              main. C'est la seule mesure qui compte, et elle prend une matinée.
+
+              Le troisième : laisser un contrôle informatif sans lecteur. Un commentaire
+              automatique qui s'empile sur les pull requests devient un meuble au bout de deux
+              semaines. Chaque contrôle informatif a un nom de lecteur et un moment de lecture, ou
+              il devient bloquant, ou il est retiré. Les trois options sont honorables ; la
+              quatrième, le laisser là, est celle qui fabrique un faux sentiment de sécurité.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les trois sources ci-dessous ont été ouvertes et lues le 10 décembre 2026. Les deux
+              premières sont citées pour des énoncés vérifiables : l'ordre dans lequel un guide
+              reconnu range les contrôles, et les commandes exactes d'un gestionnaire de crochets.
+              La troisième est reprise d'une partie antérieure, pour sa conclusion et non pour ses
+              chiffres.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["OWASP DevSecOps Guideline, https://owasp.github.io/www-project-devsecops-guideline/latest/", "Son chapitre 1, « Pre-commit », ne contient que la gestion des secrets et l'analyse de style ; son chapitre 2, « Vulnerability Scanning », contient l'analyse statique, dynamique, interactive, la composition, l'infrastructure et les conteneurs ; son chapitre 3 traite la conformité", "Le placement des contrôles aux quatre portes"]
+                  - ["pre-commit, https://pre-commit.com/", "Un gestionnaire de paquets multi-langage pour crochets de pré-commit ; configuration dans `.pre-commit-config.yaml` ; `pre-commit install` écrit les scripts dans le dossier des crochets ; `pre-commit run --all-files` joue tous les crochets sur tous les fichiers, recommandé à l'ajout d'un crochet et en intégration continue ; la clé `stages` prend les noms des crochets git depuis la version 3.2.0, et `manual` se joue par `pre-commit run --hook-stage manual`", "La section sur le fichier unique, et ses deux extraits"]
+                  - ["Forsgren, Humble, Kim, « Accelerate », IT Revolution, 2018, https://itrevolution.com/product/accelerate/", "Les équipes qui livrent par petits lots fréquents sont à la fois plus rapides et plus stables : il n'y a pas d'arbitrage à faire entre vitesse et sûreté", "La section sur le coût du retard"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : quatre portes, quatre budgets de temps que personne ne négocie. Quelques
+              secondes au pré-commit, quelques minutes à la pull request, quelques dizaines de
+              minutes en préproduction, le temps qu'il faut à la livraison. Le budget décide du
+              contenu, et non l'inverse.
+
+              Deux : le guide DevSecOps de l'OWASP ne place que deux contrôles au pré-commit, la
+              gestion des secrets et l'analyse de style, et ce sont les deux seuls qui soient à la
+              fois rapides et sans débat. Les secrets y vont aussi pour une troisième raison :
+              une clé commise est publiée, et aucune porte ultérieure ne rattrape cela.
+
+              Trois : un crochet local se contourne, parce qu'il faut l'avoir installé, qu'une
+              option le saute, et que son absence ne produit aucun message. Une porte serveur ne
+              se contourne pas. Le crochet sert le confort, la porte sert la garantie, et un
+              projet sérieux a les deux.
+
+              Quatre : un seul fichier décrit les deux endroits. La commande qui joue tous les
+              crochets sur tous les fichiers est celle que la documentation recommande en
+              intégration continue, et l'étage manuel accueille les contrôles trop lents pour un
+              commit.
+
+              Cinq : un contrôle devient bloquant le jour où son taux de bruit est connu, et pas
+              avant, parce qu'un contrôle qui bloque sur du bruit sera désactivé définitivement.
+              Un contrôle informatif sans lecteur nommé est un contrôle décoratif.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question du budget. Devant un contrôle que vous voulez ajouter, ne demandez pas
+              où il devrait aller, demandez combien de secondes il prend. Le chiffre choisit la
+              porte tout seul, et il met fin à la discussion.
+
+              Confort contre garantie. Deux mots pour trancher le débat entre crochet local et
+              porte serveur : le crochet est un confort, la porte est une garantie. On ne cite pas
+              un confort quand on nous demande ce qui est vérifié.
+
+              La règle du bruit connu. Avant de rendre un contrôle bloquant, posez une question à
+              laquelle vous devez pouvoir répondre par un nombre : combien de fausses alertes a-t-il
+              produites le mois dernier ? Si vous ne savez pas, il n'est pas prêt à bloquer.
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, trente minutes : chronométrez. Lancez chacun
+          des contrôles des séances 01 et 02 sur le dépôt de laboratoire et notez le temps réel de
+          chacun, en secondes. Vous aurez des surprises dans les deux sens, et ce tableau décide
+          de tout ce qui suit.
+
+          Deuxième, cinquante minutes : écrivez le fichier de configuration unique, avec au moins
+          trois crochets au pré-commit et un dans l'étage manuel. Installez les crochets, puis
+          vérifiez le temps réel d'un commit ordinaire. S'il dépasse une dizaine de secondes,
+          déplacez un crochet et recommencez.
+
+          Troisième, quarante minutes : posez la porte serveur. La même configuration jouée sur le
+          dépôt entier, et le résultat visible sur la demande de fusion. Puis faites l'épreuve qui
+          compte : commettez une fausse clé en sautant les crochets, poussez, et vérifiez que la
+          porte serveur l'arrête.
+
+          Quatrième, quarante minutes : remplissez le tableau bloquant contre informatif pour vos
+          contrôles, avec en face de chaque ligne informative le nom d'un lecteur et un moment de
+          lecture. Pour chaque ligne bloquante, écrivez le nombre de fausses alertes du mois
+          écoulé, ou bien « inconnu », et dans ce cas repassez-la en informatif.
+        mise_en_situation: >-
+          Un développeur de l'équipe vous écrit : « le crochet de pré-commit me prend deux
+          minutes, je le saute depuis une semaine, je te le dis ». Il a raison de vous le dire, et
+          il a raison de le sauter.
+
+          Deux mauvaises réponses. Lui demander de ne plus le faire : vous venez de transformer un
+          problème visible en problème caché, et le prochain à le sauter ne vous le dira pas.
+          Retirer le crochet : vous perdez le confort, et les dix minutes d'attente à chaque faute
+          de frappe reviennent.
+
+          La troisième réponse commence par le chronomètre. Mesurez les deux minutes, crochet par
+          crochet, et vous trouverez presque toujours qu'un seul en représente l'essentiel. Celui-là
+          descend dans l'étage manuel ou monte à la porte serveur, selon qu'il doit être joué avant
+          une livraison ou à chaque fusion. Le pré-commit redescend à quelques secondes, le
+          développeur réinstalle les crochets de lui-même, et la garantie n'a pas bougé parce
+          qu'elle était à la porte serveur depuis le début.
+
+          Le piège de cette situation n'est pas le contournement : c'est de traiter un problème de
+          budget de temps comme un problème de discipline.
+        livrable: >-
+          Un dossier `chaine/` contenant quatre fichiers. `temps.md` : le temps réel mesuré de
+          chaque contrôle, en secondes, et la porte où il est placé, avec une ligne de
+          justification par placement. `.pre-commit-config.yaml` : la configuration unique, avec au
+          moins un crochet dans l'étage manuel et la version de chaque dépôt de crochets figée.
+          `porte-serveur.md` : la définition de la porte jouée chez l'hébergeur, et la capture de
+          l'épreuve de contournement, c'est-à-dire la fausse clé poussée en sautant les crochets et
+          arrêtée par le serveur. `bloquant.md` : le tableau bloquant contre informatif, avec un
+          nombre de fausses alertes par ligne bloquante et un lecteur nommé par ligne informative.
+
+          Est irrecevable : un placement justifié par l'habitude plutôt que par un temps mesuré ;
+          une configuration dont la version d'un dépôt de crochets flotte ; une porte serveur
+          déclarée sans l'épreuve de contournement ; une ligne bloquante dont le taux de fausses
+          alertes est inconnu ; une ligne informative sans lecteur nommé.
+        quiz:
+          - question: "Quels contrôles le guide DevSecOps de l'OWASP place-t-il dans son chapitre « Pre-commit » ?"
+            options:
+              - "L'analyse statique et l'analyse de composition"
+              - "La gestion des secrets et l'analyse de style du code"
+              - "Le balayage dynamique et l'audit de conformité"
+              - "Les quatre familles de la séance 01, toutes ensemble"
+            bonnes: [2]
+            explication: >-
+              Ce sont les deux seuls contrôles à la fois rapides et sans débat. L'analyse
+              statique, l'analyse dynamique et l'analyse de composition sont rangées au
+              chapitre 2, celui du balayage de vulnérabilités.
+          - question: "Pourquoi un crochet de pré-commit ne constitue-t-il pas une garantie ?"
+            options:
+              - "Parce qu'il ne sait pas lire les fichiers binaires"
+              - "Parce qu'il tourne trop vite pour être fiable"
+              - "Parce qu'il faut l'avoir installé, qu'une option le saute, et que son absence ne produit aucun message"
+              - "Parce qu'il ne fonctionne pas sous Windows"
+            bonnes: [3]
+            explication: >-
+              C'est l'histoire de l'atelier de Bouaké : le contrôle existait, était documenté, et
+              n'avait pas tourné depuis six semaines. La garantie est à la porte serveur, que
+              personne n'installe et que personne ne saute.
+          - question: "Quelle commande la documentation de pre-commit recommande-t-elle en intégration continue ?"
+            options:
+              - "`pre-commit install`"
+              - "`pre-commit run --all-files`"
+              - "`pre-commit autoupdate`"
+              - "`pre-commit run --hook-stage manual`"
+            bonnes: [2]
+            explication: >-
+              Elle joue tous les crochets sur tous les fichiers du dépôt, alors qu'un commit
+              ordinaire ne vérifie que les fichiers modifiés. La documentation la recommande
+              aussi quand on ajoute un crochet.
+          - question: "À quelle condition un contrôle doit-il passer d'informatif à bloquant ?"
+            options:
+              - "Quand l'équipe a pris l'habitude de lire ses commentaires"
+              - "Quand son taux de fausses alertes est connu et nul sur les règles retenues"
+              - "Dès qu'il est installé, pour éviter qu'on l'oublie"
+              - "Quand le défaut qu'il cherche est noté critique"
+            bonnes: [2]
+            explication: >-
+              Un contrôle qui bloque sur du bruit sera désactivé définitivement, parce que
+              personne ne rouvre un réglage qui a coûté trois jours. La sévérité du défaut
+              cherché n'entre pas dans cette décision.
+          - question: "Un contrôle prend trois minutes et trouve de vrais défauts. Où le placer ?"
+            options:
+              - "Au pré-commit, puisqu'il trouve de vrais défauts"
+              - "Nulle part, trois minutes est trop long pour une chaîne"
+              - "À la pull request ou dans l'étage manuel, parce que son temps l'exclut du pré-commit"
+              - "En production, pour qu'il voie l'application réelle"
+            bonnes: [3]
+            explication: >-
+              Le budget décide du contenu, et non l'inverse. Trois minutes vingt fois par jour
+              font une heure perdue et un contournement silencieux : c'est exactement ce qui est
+              arrivé à l'atelier de Bouaké.
+      - num: "05"
+        title: "Claude Code en CI : mode non interactif, garde-fous, et l'humain qui fusionne"
+        contenu: >-
+          La séance 04 a posé les quatre portes. Celle-ci met un agent derrière l'une d'elles, et
+          elle commence par ce qui change quand personne ne regarde l'écran : il n'y a plus
+          personne pour répondre à une demande de permission, et plus personne pour lire la
+          sortie. On relève les options documentées qui bornent un agent non interactif, les deux
+          contrôles que l'action d'intégration fait sur la personne qui déclenche, les trois
+          champs d'une sortie lisible par un script, et la seule étape de la chaîne qui ne
+          s'automatise pas : la fusion.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : lancer l'agent en mode non interactif avec les options qui le
+              bornent, et nommer ce que chacune borne. Deux : lire sa sortie avec un script, en
+              regardant d'abord le champ qui liste ce qui lui a été refusé. Trois : écrire la règle
+              de fusion de votre projet, c'est-à-dire ce qu'un humain relit avant de fusionner une
+              branche écrite par un agent, et pourquoi cette étape reste à lui.
+
+              Ce que cette séance ne fera pas : automatiser la correction des alertes. Un agent qui
+              corrige tout seul des défauts de sécurité et fusionne son travail est exactement la
+              configuration que ce parcours enseigne à ne pas construire, et la séance dira
+              pourquoi en citant la documentation.
+            figures:
+              - nom: vcu-mode-non-interactif.svg
+                legende: "Ce qui change avec le mode non interactif : trois situations, et ce qu'elles deviennent quand personne ne regarde"
+          - titre: "Le problème d'abord : la pull request verte que personne n'a lue"
+            texte: >-
+              Une école de Yamoussoukro fait maintenir son logiciel d'inscriptions par un
+              prestataire, qui a branché un agent sur la chaîne : à chaque alerte de dépendance,
+              l'agent ouvre une branche, monte la version, et ouvre une demande de fusion. La
+              chaîne est verte, la demande est fusionnée automatiquement quand elle est verte, et
+              le tableau de bord des alertes descend à zéro chaque semaine.
+
+              Trois mois plus tard, une inscription sur dix perd son justificatif de domicile. En
+              remontant, on trouve la cause : l'agent avait monté une bibliothèque de lecture de
+              fichiers, dont la nouvelle version refuse un type de document que l'ancienne
+              acceptait. La chaîne était verte parce qu'aucun test ne couvrait ce type de
+              document. Personne n'avait lu les vingt-trois fusions des trois mois précédents.
+
+              Deux choses à retenir pour cette séance. La première : un agent en chaîne est très
+              bon à produire des changements corrects et sans intérêt, et de temps en temps un
+              changement qui casse quelque chose qu'aucun test ne regardait. La seconde : la
+              fusion automatique sur chaîne verte transforme la qualité de vos tests en qualité
+              de votre produit, ce qui est un pari, et un pari qu'il faut avoir pris consciemment.
+          - titre: "Ce que le mode non interactif change vraiment"
+            texte: >-
+              Lancer l'agent sans interface se fait avec une option, `-p`, ou sa forme longue
+              `--print` : elle rend la réponse sans mode interactif. Tout le reste de la séance
+              découle de trois conséquences, et aucune n'est évidente avant de les avoir vues.
+
+              La première : il n'y a plus personne pour accorder une permission. Une session
+              interactive vous demande avant d'écrire un fichier ou de lancer une commande ; sans
+              personne, cette demande n'a pas de destinataire. La documentation traite ce cas
+              explicitement, avec l'option `--permission-prompts none` : avec elle, le travail ne
+              consulte plus de répondant et ne l'attend plus, tout ce qui aurait demandé une
+              réponse est refusé, et l'agent est informé que personne ne peut approuver la demande
+              et qu'il ne doit pas la réessayer. Sans cette option, un travail planifié peut
+              attendre une réponse qui ne viendra jamais.
+
+              La deuxième : les outils qui demandent une réponse humaine n'ont plus de sens, et la
+              documentation précise qu'avec cette option ils sont retirés, pour que l'agent ne
+              puisse pas les appeler.
+
+              La troisième : la sortie ne se lit plus à l'écran, elle se lit par un script.
+              L'option `--output-format` n'existe qu'en mode print et accepte trois valeurs :
+              `text`, qui est le défaut, `json`, qui ajoute l'identifiant de session et des
+              métadonnées, et `stream-json`, qui écrit un objet par ligne au fil de l'eau.
+
+              Un dernier point, le plus important pour une chaîne : le code de sortie. Il vaut 0
+              au succès et une valeur non nulle à l'échec, ce qui permet à une chaîne de brancher
+              dessus sans rien lire d'autre.
+          - titre: "Quatre garde-fous, et ce que chacun borne"
+            texte: >-
+              Quatre options documentées bornent un agent non interactif, et elles ne se
+              remplacent pas les unes les autres. Les relever exactement évite de croire protégé
+              ce qui ne l'est pas.
+
+              `--permission-mode dontAsk` fixe le comportement par défaut de toute la session :
+              tout appel qui aurait demandé une permission est refusé automatiquement. La
+              documentation précise ce qui tourne quand même, et c'est utile à savoir : les
+              lectures de fichiers dans les dossiers de travail, l'ensemble des commandes en
+              lecture seule, et les appels couverts par une règle d'autorisation. La documentation
+              recommande ce mode pour les chaînes verrouillées.
+
+              `--permission-prompts none` traite le cas de la séance précédente : personne n'est
+              là pour répondre. Les deux options ne font pas la même chose, et c'est la nuance la
+              plus facile à manquer. Le mode fixe une politique, l'option règle le sort de ce qui
+              échappe à cette politique.
+
+              `--allowedTools`, dont `--allowed-tools` est l'alias, liste ce qui passe sans
+              demander. La documentation montre que la liste accepte des règles fines, pas
+              seulement des noms d'outils : on peut autoriser une commande précise plutôt que
+              l'ensemble du shell. Son symétrique, `--disallowedTools`, pose des refus, et un nom
+              d'outil nu y retire l'outil du contexte de l'agent, ce qui est plus fort qu'un refus
+              à l'appel.
+
+              `--max-turns` et `--max-budget-usd` plafonnent le travail, en nombre de tours et en
+              dépense estimée, et les deux n'existent qu'en mode print. La documentation précise
+              qu'il n'y a pas de limite de tours par défaut, ce qui est la raison pratique de
+              toujours en poser une dans une chaîne.
+
+              Reste un mode dont il faut parler pour dire de ne pas s'en servir ici :
+              `bypassPermissions`, dont `--dangerously-skip-permissions` est l'équivalent. La
+              documentation écrit qu'il n'offre aucune protection contre l'injection de prompt et
+              le réserve aux environnements isolés, conteneurs ou machines virtuelles sans accès
+              à internet. Une chaîne d'intégration qui a accès au dépôt et à des secrets n'est pas
+              un environnement isolé.
+            figures:
+              - nom: vcu-trois-garde-fous.svg
+                legende: "Quatre options documentées, ce que chacune borne, et le mode qui n'est pas un garde-fou"
+            code:
+              - titre: "Un appel non interactif borné, options relevées dans la documentation le 10 décembre 2026"
+                langage: bash
+                source: |
+                  # Le diff est passé par l'entrée standard : l'agent n'a donc pas besoin
+                  # d'une permission sur git pour le lire. C'est le garde-fou le moins coûteux
+                  # de tous, et il se décide avant de choisir une option.
+                  git diff origin/main... | claude -p \
+                    --append-system-prompt "Tu relis un diff et tu signales les défauts d'autorisation." \
+                    --permission-mode dontAsk \
+                    --permission-prompts none \
+                    --allowedTools "Read" \
+                    --max-turns 8 \
+                    --output-format json > relecture.json
+
+                  # Le code de sortie d'abord : 0 au succès, non nul à l'échec.
+                  if [ $? -ne 0 ]; then
+                    echo "la relecture n'a pas abouti" >&2
+                    exit 1
+                  fi
+          - titre: "Lire la sortie, et le champ par lequel commencer"
+            texte: >-
+              Avec `--output-format json`, la réponse est un objet. Trois de ses champs servent
+              dans une chaîne, et l'ordre dans lequel on les lit n'est pas celui auquel on pense.
+
+              Le champ `result` porte le texte de la réponse, celui qu'un humain lirait. Le champ
+              `structured_output` n'apparaît que si vous avez passé un schéma avec l'option
+              `--json-schema`, et la documentation prévient qu'il peut être absent, par exemple si
+              l'agent a refusé la demande : un script doit donc vérifier sa présence avant de s'en
+              servir. Et le champ `permission_denials` liste les appels qui ont été refusés.
+
+              C'est ce dernier qu'il faut lire en premier, et la raison est la même que celle du
+              tableau de bord vert de la séance 01. Un travail qui se termine avec un code de
+              sortie 0, mais dans lequel l'agent s'est vu refuser dix appels, n'a pas fait ce que
+              vous croyez. Il a fait ce qu'il pouvait, puis il a conclu. Sans lire cette liste,
+              vous ne distinguez pas une relecture complète d'une relecture qui n'a pas pu ouvrir
+              les fichiers.
+
+              La pratique qui en découle tient en une ligne de votre script : si cette liste n'est
+              pas vide, le travail est en avertissement, même quand le code de sortie vaut 0. Vous
+              saurez alors qu'il manque une autorisation, et laquelle, au lieu de vous demander
+              six semaines plus tard pourquoi l'agent ne signale plus rien.
+            figures:
+              - nom: vcu-sortie-lisible-par-machine.svg
+                legende: "Trois champs d'une sortie en json, et celui qu'un script doit lire en premier"
+            code:
+              - titre: "Lire la sortie sans jq, qui n'est pas toujours installé"
+                langage: python
+                source: |
+                  # Un script de chaîne lit trois choses, dans cet ordre : les refus, puis le
+                  # texte. Le code de sortie a déjà été vérifié par le script appelant.
+                  import json
+                  import sys
+
+                  with open("relecture.json", encoding="utf-8") as fichier:
+                      reponse = json.load(fichier)
+
+                  refus = reponse.get("permission_denials") or []
+                  if refus:
+                      # Un travail vert dont dix appels ont été refusés n'a pas fait ce qu'on croit.
+                      print("avertissement : %d appel(s) refuse(s)" % len(refus), file=sys.stderr)
+                      for appel in refus:
+                          print("  -", appel, file=sys.stderr)
+
+                  # « structured_output » n'existe que si un schema a ete passe, et peut manquer.
+                  if "structured_output" in reponse:
+                      constats = reponse["structured_output"].get("constats", [])
+                  else:
+                      constats = []
+
+                  print(reponse.get("result", ""))
+                  sys.exit(1 if constats or refus else 0)
+          - titre: "Qui a le droit de déclencher l'agent"
+            texte: >-
+              Quand l'agent tourne dans une chaîne d'intégration, une question nouvelle se pose :
+              qui décide de ce qu'il fait ? La réponse n'est pas évidente, parce qu'un commentaire
+              de demande de fusion est un texte venu de l'extérieur, et que la partie VII a montré
+              ce qu'un texte venu de l'extérieur peut faire à un agent.
+
+              L'action d'intégration de Claude Code pour GitHub, `anthropics/claude-code-action@v1`,
+              applique deux contrôles sur la personne qui déclenche, avant que l'agent démarre, et
+              le travail échoue si l'un des deux refuse. Le premier : sur les évènements d'issue et
+              de demande de fusion, la personne doit avoir un accès en écriture au dépôt. Le
+              second : sur tous les évènements, un acteur robot est refusé, sauf s'il est nommé
+              dans l'entrée `allowed_bots`, ce qui empêche un automate d'en déclencher un autre en
+              boucle.
+
+              Ces deux contrôles sont les bons, et il vaut la peine de comprendre pourquoi. Sans
+              le premier, n'importe quel visiteur pourrait dicter le travail d'un agent qui a accès
+              en écriture au dépôt. Sans le second, deux automates se répondent jusqu'à épuisement
+              du budget, et la documentation nomme ce risque en propres termes.
+
+              L'action distingue par ailleurs deux façons de tourner. Sans entrée `prompt`, elle
+              attend une phrase de déclenchement dans un commentaire, `@claude` par défaut. Avec
+              une entrée `prompt`, elle tourne en mode automatisation sur n'importe quel évènement,
+              sans attendre de mention, et les contrôles sur la personne qui déclenche continuent
+              de s'appliquer. C'est ce second mode qu'on emploie pour une relecture systématique à
+              l'ouverture d'une demande de fusion.
+            figures:
+              - nom: vcu-qui-declenche.svg
+                legende: "Deux contrôles avant le démarrage, et la raison de chacun : ils portent sur la personne, pas sur le texte"
+          - titre: "Les secrets de la chaîne, et ce que l'hébergeur fait pour vous"
+            texte: >-
+              Quatre règles, dont une que vous n'avez pas à appliquer parce qu'elle s'applique
+              toute seule.
+
+              La première est écrite en avertissement dans la documentation : ne jamais commettre
+              une clé d'interface ou un jeton directement dans le dépôt, et toujours les ranger
+              dans les secrets du dépôt pour les citer depuis le fichier de travail. C'est
+              exactement le sujet de la séance 01, appliqué au secret de l'agent lui-même.
+
+              La deuxième est dans la même page, en une phrase : n'accorder au travail que les
+              permissions dont il a besoin. Les exemples de la documentation le font visiblement,
+              en listant une par une les permissions du bloc du travail, et en expliquant à quoi
+              sert chacune.
+
+              La troisième est la plus importante de la séance, et elle vient de la même phrase :
+              relire les changements de l'agent avant de fusionner. Elle est écrite dans la
+              documentation, et elle ferme le débat que l'école de Yamoussoukro avait tranché dans
+              l'autre sens.
+
+              La quatrième est appliquée par l'hébergeur : sur un dépôt public, GitHub retire les
+              secrets des exécutions déclenchées par une demande de fusion venue d'une
+              bifurcation. La documentation le signale pour expliquer qu'une relecture automatique
+              ne tourne alors que sur les branches du dépôt lui-même. Ce n'est pas une limite
+              gênante, c'est la protection qui empêche n'importe qui d'ouvrir une demande de fusion
+              pour faire sortir vos secrets.
+
+              Un dernier détail, qui coûte toujours une demi-journée à celui qui ne le sait pas :
+              GitHub ne déclenche pas de chaîne sur les commits faits avec le jeton par défaut. Si
+              l'agent pousse avec ce jeton, vos tests ne tourneront pas sur son travail, et la
+              demande de fusion sera verte parce que rien n'aura tourné.
+            figures:
+              - nom: vcu-secret-dans-le-journal.svg
+                legende: "Quatre règles sur les secrets d'une chaîne, dont une que l'hébergeur applique sans rien demander"
+            code:
+              - titre: "Un travail de relecture à l'ouverture d'une demande de fusion"
+                langage: yaml
+                source: |
+                  # Structure et noms d'entrées relevés dans la documentation de l'action,
+                  # le 10 décembre 2026. Les permissions sont listées une par une, et en
+                  # lecture seule : ce travail relit, il n'écrit rien.
+                  name: Relecture de securite
+                  on:
+                    pull_request:
+                      types: [opened, synchronize, reopened]
+                  jobs:
+                    relire:
+                      runs-on: ubuntu-latest
+                      permissions:
+                        contents: read
+                        pull-requests: read
+                        id-token: write
+                      steps:
+                        - uses: actions/checkout@v6
+                          with:
+                            fetch-depth: 1
+                        - uses: anthropics/claude-code-action@v1
+                          with:
+                            # La cle vient des secrets du depot, jamais du fichier.
+                            anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+                            # Une entree « prompt » fait tourner l'action en mode automatisation,
+                            # sans attendre de mention dans un commentaire.
+                            prompt: "Relis ce diff et signale les defauts d'autorisation."
+                            # Les options de la ligne de commande passent par « claude_args ».
+                            claude_args: |
+                              --max-turns 8
+                              --allowedTools "Read"
+          - titre: "L'agent propose, la chaîne vérifie, une personne fusionne"
+            texte: >-
+              Nous arrivons à la phrase qui ferme la partie. La documentation de l'action demande
+              de relire les changements de l'agent avant de fusionner, et cette séance en donne
+              deux raisons, une de principe et une pratique.
+
+              La raison de principe est celle de la partie III, déplacée d'un cran : une fusion est
+              un engagement devant quelqu'un, et un automate n'engage personne. Le jour où une
+              inscription perd son justificatif, c'est à la directrice de l'école qu'il faut
+              répondre, et « la chaîne était verte » n'est pas une réponse.
+
+              La raison pratique est celle de la séance 01, et elle est plus difficile à contester
+              encore. La chaîne ne voit pas les droits. Un changement qui retire une vérification
+              d'autorisation passe les quatre familles d'outils, parce qu'un contrôle d'accès faux
+              est du code correct qui sert la mauvaise personne. La seule chose qui l'attrape est
+              un humain qui lit le diff, ou un test de la séance 02, s'il existe.
+
+              Un mot, enfin, sur ce que le relecteur lit. Il lit le diff, pas le résumé de
+              l'agent. Un résumé dit ce que l'agent a voulu faire, et c'est presque toujours
+              exact ; le diff dit ce qu'il a fait. La partie VI a listé les signatures à chercher
+              dans un diff produit par un agent, et la liste reste valable ici, avec une entrée de
+              plus, propre à cette partie : la vérification d'autorisation qui a disparu sans
+              qu'aucun test ne s'en plaigne.
+            figures:
+              - nom: vcu-humain-qui-fusionne.svg
+                legende: "Quatre étapes, et la seule qui ne s'automatise pas : celle qui engage quelqu'un"
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : fusionner automatiquement sur chaîne verte. C'est le choix de l'école
+              de Yamoussoukro, et il n'est pas absurde en soi : il transforme la qualité de vos
+              tests en qualité de votre produit. Il devient absurde quand personne n'a pris ce
+              pari consciemment, et quand la suite de tests ne couvre pas ce que les changements
+              touchent. Si vous le prenez, écrivez-le, et écrivez ce que la suite ne couvre pas.
+
+              Le deuxième : employer le mode qui saute les permissions parce que la chaîne échoue
+              sur une demande d'autorisation. C'est la correction la plus rapide et la plus
+              coûteuse. La documentation écrit que ce mode n'offre aucune protection contre
+              l'injection de prompt, et une chaîne d'intégration a accès au dépôt et aux secrets.
+              La bonne correction est de lister l'outil manquant, nommément, dans les outils
+              autorisés.
+
+              Le troisième : ne pas lire la liste des refus. Un travail vert qui a vu dix appels
+              refusés ressemble en tout point à un travail vert qui n'a rien trouvé. Six semaines
+              plus tard, vous aurez une relecture automatique qui ne signale jamais rien, et vous
+              conclurez que le code est propre. C'est la version agentique du tableau de bord vert
+              de la séance 01, et elle se détecte en trois lignes de script.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les trois pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles sont
+              citées pour des éléments vérifiables et datés : les noms exacts des options, les
+              valeurs qu'elles acceptent, les contrôles appliqués avant le démarrage dans une
+              chaîne, et les phrases de sécurité que la documentation écrit elle-même. Les options
+              d'un outil qui évolue vite se revérifient avant usage.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Documentation Claude Code, référence de la ligne de commande, https://code.claude.com/docs/en/cli-reference", "`-p` ou `--print` rend la réponse sans mode interactif ; `--output-format` n'existe qu'en mode print et accepte `text`, `json`, `stream-json` ; `--permission-mode` accepte `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` et `manual` ; `--allowedTools` a pour alias `--allowed-tools` ; `--dangerously-skip-permissions` équivaut au mode `bypassPermissions` ; `--max-turns` et `--max-budget-usd` n'existent qu'en mode print", "Les sections sur le mode non interactif et les quatre garde-fous"]
+                  - ["Documentation Claude Code, exécution programmatique, https://code.claude.com/docs/en/headless", "Le code de sortie vaut 0 au succès et une valeur non nulle à l'échec ; `--permission-prompts none` évite d'attendre un répondant et refuse ce qui aurait demandé une réponse, en retirant les outils qui en demandent une ; la sortie json porte le texte dans `result`, `structured_output` quand un schéma est passé, et les refus dans `permission_denials`", "Les sections sur les garde-fous et sur la lecture de la sortie"]
+                  - ["Documentation Claude Code, action GitHub, https://code.claude.com/docs/en/github-actions", "L'action est `anthropics/claude-code-action@v1` ; deux contrôles sur l'auteur du déclenchement, accès en écriture et acteur humain sauf `allowed_bots` ; une entrée `prompt` fait passer en mode automatisation ; ne jamais commettre une clé, n'accorder que les permissions nécessaires, et relire les changements de l'agent avant de fusionner ; sur un dépôt public GitHub retire les secrets des exécutions venues d'une bifurcation ; un commit fait avec le jeton par défaut ne déclenche pas de chaîne", "Les sections sur le déclenchement, les secrets, et la fusion"]
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : le mode non interactif se lance avec `-p`, et il change trois choses. Personne
+              n'accorde plus de permission, les outils qui demandent une réponse humaine n'ont
+              plus de sens, et la sortie se lit par un script. Le code de sortie vaut 0 au succès
+              et une valeur non nulle à l'échec.
+
+              Deux : quatre options bornent l'agent, et elles ne se remplacent pas. Le mode
+              `dontAsk` refuse tout appel qui aurait demandé une permission. L'option
+              `--permission-prompts none` évite d'attendre un répondant qui n'existe pas. La liste
+              des outils autorisés dit ce qui passe sans demander. Et les plafonds de tours et de
+              dépense bornent le travail, sachant qu'il n'y a pas de limite de tours par défaut.
+
+              Trois : le mode qui saute les permissions n'est pas un garde-fou desserré, c'est
+              leur absence. La documentation écrit qu'il n'offre aucune protection contre
+              l'injection de prompt et le réserve aux environnements isolés, ce qu'une chaîne
+              d'intégration n'est pas.
+
+              Quatre : la sortie en json porte le texte dans `result`, la sortie structurée dans
+              `structured_output` quand un schéma a été passé, et les appels refusés dans
+              `permission_denials`. Ce dernier se lit en premier, parce qu'un travail vert dont
+              dix appels ont été refusés n'a pas fait ce qu'on croit.
+
+              Cinq : l'action d'intégration applique deux contrôles sur la personne qui déclenche,
+              un accès en écriture et le refus d'un acteur robot, et sa documentation demande de
+              relire les changements de l'agent avant de fusionner. La chaîne ne voit pas les
+              droits ; la fusion reste à une personne, qui lit le diff et non le résumé.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question du répondant. Avant de lancer un agent dans une chaîne, posez une seule
+              question : qui répond si une permission est demandée ? Si la réponse est personne,
+              deux options sont à écrire, le mode et le sort des demandes restantes, et elles ne
+              font pas le même travail.
+
+              Les refus d'abord. Prenez l'habitude de lire la liste des appels refusés avant le
+              texte de la réponse. C'est la seule façon de distinguer une relecture qui n'a rien
+              trouvé d'une relecture qui n'a rien pu ouvrir.
+
+              Le diff, pas le résumé. Devant le travail d'un agent, rappelez-vous qu'un résumé dit
+              ce qu'il a voulu faire, et un diff ce qu'il a fait. Les deux sont presque toujours
+              d'accord, et c'est la fois où ils diffèrent qui coûte une journée de production.
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures, sur le dépôt de laboratoire. Première, quarante minutes :
+          lancez l'agent en mode non interactif sur un diff passé par l'entrée standard, d'abord
+          sans aucune option, puis avec les quatre garde-fous de la séance. Relevez à chaque fois
+          le code de sortie et le contenu du champ des refus, et notez la différence entre les
+          deux appels.
+
+          Deuxième, trente minutes : provoquez volontairement un refus. Demandez à l'agent une
+          tâche qui a besoin d'un outil absent de votre liste d'outils autorisés, et vérifiez que
+          le travail se termine, que son code de sortie reste 0, et que la liste des refus n'est
+          pas vide. C'est l'épreuve qui justifie tout le reste de la séance.
+
+          Troisième, cinquante minutes : écrivez le script qui lit la sortie et décide. Trois
+          règles : code de sortie non nul, échec ; liste de refus non vide, avertissement avec le
+          détail ; constats présents, échec avec la liste. Vérifiez les trois chemins en forçant
+          chacun.
+
+          Quatrième, quarante minutes : posez le travail de relecture à l'ouverture d'une demande
+          de fusion, avec des permissions en lecture seule listées une par une. Puis ouvrez une
+          demande de fusion qui retire une vérification d'autorisation de la matrice de la
+          séance 02, et regardez ce qui l'attrape : l'agent, un test, les deux, ou personne.
+        mise_en_situation: >-
+          Le prestataire de l'école vous propose un gain de temps : brancher l'agent sur les
+          alertes de dépendances, qu'il corrige et fusionne tout seul quand la chaîne est verte.
+          Il a un argument solide, et c'est ce qui rend la situation difficile : les vingt-trois
+          fusions des trois derniers mois étaient toutes correctes.
+
+          Deux mauvaises réponses. Refuser par principe : vous perdez un vrai gain, et l'argument
+          des vingt-trois fusions correctes vous sera resservi à chaque réunion. Accepter : vous
+          venez de parier que votre suite de tests couvre tout ce que les montées de version
+          touchent, et personne n'a vérifié ce pari.
+
+          La troisième réponse transforme la question. Demandez ce que la suite de tests ne couvre
+          pas, et faites la liste : les types de documents acceptés à l'inscription, par exemple.
+          Puis proposez le découpage qui tient : l'agent ouvre les demandes de fusion, la chaîne
+          les vérifie, et la fusion reste à une personne, qui lit le diff. Pour les montées de
+          version d'un ensemble de paquets dont la suite couvre réellement l'usage, nommez-les et
+          acceptez la fusion automatique sur ceux-là, par écrit.
+
+          Le piège de cette situation n'est pas l'automatisation : c'est de prendre un pari sur la
+          couverture des tests sans l'avoir écrit, et donc sans que personne puisse le relire dans
+          six mois.
+        livrable: >-
+          Un dossier `agent-en-chaine/` contenant quatre pièces. `appels.md` : les deux appels non
+          interactifs, sans options puis avec les quatre garde-fous, avec pour chacun le code de
+          sortie et le contenu du champ des refus. `lecture.py` : le script qui lit la sortie et
+          décide, avec les trois chemins vérifiés. Le fichier de travail de la relecture
+          automatique, avec ses permissions listées une par une en lecture seule.
+          `regle-de-fusion.md` : la règle de fusion de votre projet.
+
+          Cette dernière pièce est la plus notée, et elle tient en cinq lignes : ce qu'un relecteur
+          lit avant de fusionner une branche écrite par un agent, ce qui est fusionné
+          automatiquement s'il y a quelque chose, ce que la suite de tests ne couvre pas, qui
+          relit, et sous quelle échéance.
+
+          Est irrecevable : un appel non interactif sans aucun plafond de tours ; l'emploi du mode
+          qui saute les permissions ; un script qui ne lit pas la liste des refus ; un fichier de
+          travail dont les permissions sont accordées en bloc ; une règle de fusion qui ne nomme
+          personne ; une règle de fusion automatique sans la liste de ce que la suite de tests ne
+          couvre pas.
+        quiz:
+          - question: "Que change l'option `--permission-prompts none` dans un travail planifié ?"
+            options:
+              - "Elle accorde toutes les permissions automatiquement"
+              - "Elle évite d'attendre un répondant, refuse ce qui aurait demandé une réponse, et retire les outils qui en demandent une"
+              - "Elle désactive les règles de refus du projet"
+              - "Elle remplace le mode de permission de la session"
+            bonnes: [2]
+            explication: >-
+              Sans elle, un travail où personne ne peut répondre peut attendre une réponse qui ne
+              viendra jamais. Elle ne remplace pas le mode de permission : le mode fixe une
+              politique, l'option règle le sort de ce qui lui échappe.
+          - question: "Quel champ d'une sortie en json faut-il lire en premier dans une chaîne, et pourquoi ?"
+            options:
+              - "`result`, parce qu'il porte la réponse"
+              - "`structured_output`, parce qu'il est validé par un schéma"
+              - "`permission_denials`, parce qu'un travail vert dont des appels ont été refusés n'a pas fait ce qu'on croit"
+              - "L'identifiant de session, pour pouvoir reprendre la conversation"
+            bonnes: [3]
+            explication: >-
+              C'est la version agentique du tableau de bord vert de la séance 01. Une relecture
+              qui n'a rien pu ouvrir ressemble en tout point à une relecture qui n'a rien trouvé,
+              et trois lignes de script suffisent à les distinguer.
+          - question: "Quels deux contrôles l'action d'intégration applique-t-elle avant que l'agent démarre ?"
+            options:
+              - "La signature du commit et la présence d'un fichier d'instructions"
+              - "Un accès en écriture au dépôt pour l'auteur du déclenchement, et le refus d'un acteur robot sauf s'il est listé"
+              - "La couverture des tests et le résultat de l'analyse statique"
+              - "La présence d'une clé valide et l'absence de conflit de fusion"
+            bonnes: [2]
+            explication: >-
+              Sans le premier, n'importe quel visiteur dicterait le travail d'un agent qui a accès
+              en écriture au dépôt. Sans le second, deux automates se répondraient jusqu'à
+              épuisement du budget.
+          - question: "Pourquoi ne pas employer le mode qui saute les permissions dans une chaîne d'intégration ?"
+            options:
+              - "Parce qu'il est plus lent que les autres modes"
+              - "Parce que la documentation écrit qu'il n'offre aucune protection contre l'injection de prompt, et le réserve aux environnements isolés"
+              - "Parce qu'il n'est pas disponible en mode non interactif"
+              - "Parce qu'il empêche de lire la liste des refus"
+            bonnes: [2]
+            explication: >-
+              Une chaîne d'intégration a accès au dépôt et à des secrets : ce n'est pas un
+              environnement isolé. La bonne correction, quand la chaîne échoue sur une demande
+              d'autorisation, est de nommer l'outil manquant dans les outils autorisés.
+          - question: "Pourquoi la fusion reste-t-elle à une personne, même quand la chaîne est verte ?"
+            options:
+              - "Parce que l'hébergeur interdit la fusion automatique"
+              - "Parce que la chaîne ne voit pas les droits, et parce qu'une fusion engage quelqu'un"
+              - "Parce que les agents ne savent pas résoudre les conflits"
+              - "Parce que le code de sortie n'est pas fiable"
+            bonnes: [2]
+            explication: >-
+              Un changement qui retire une vérification d'autorisation passe les quatre familles
+              d'outils, puisqu'il laisse du code correct qui sert la mauvaise personne. Et « la
+              chaîne était verte » n'est pas une réponse à faire à la directrice de l'école.
+
+capstone:
+  titre: "Jalon VIII : la chaîne de contrôles qui tourne, et le tri d'alertes qui se défend"
+  duree_h: 3
+  niveau: semi-guide
+  contexte: >-
+    La partie VII a modélisé les menaces et relu le code à la main. Cette partie a mis des outils
+    derrière cette relecture, et elle a surtout appris ce que ces outils ne savent pas faire.
+
+    Cinq séances ont produit cinq pièces : quatre familles de contrôles lancées et leurs angles
+    morts écrits, une matrice de droits transformée en tests, une méthode de tri avec son
+    vocabulaire de décision, une chaîne à quatre portes avec un fichier de crochets unique, et un
+    agent borné en mode non interactif. Ce jalon les assemble en une chaîne qui tourne vraiment, et
+    en un dossier de tri qu'une personne du métier peut lire.
+
+    Deux choses distinguent ce jalon des précédents. La première : ce qui est demandé ici doit
+    tourner, et la preuve est une exécution, pas une configuration. La seconde : le dossier de tri
+    se défend devant quelqu'un, et le barème le sanctionne. Une chaîne verte dont personne ne sait
+    dire ce qu'elle ne regarde pas vaut moins qu'une chaîne partielle dont les limites sont écrites.
+  objectifs:
+    - "Faire tourner les quatre familles de contrôles dans une chaîne, chacune à la porte que son temps mesuré lui assigne"
+    - "Prouver qu'une porte serveur ne se contourne pas, en essayant de la contourner devant témoin"
+    - "Trier dix alertes réelles par les quatre questions, et rendre une décision qui porte un nom, une date et une condition de révision"
+    - "Borner un agent en chaîne par des options documentées, et lire sa sortie par un script qui regarde d'abord les refus"
+    - "Écrire la règle de fusion du projet, et nommer la personne qui relit"
+  fonctionnalites:
+    - "Une chaîne de contrôles versionnée dans le dépôt du projet fil rouge, avec un fichier de crochets unique joué aux deux endroits"
+    - "Les tests de droits de la séance 02, dérivés de la matrice et joués à chaque demande de fusion"
+    - "Un dossier de tri de dix alertes au moins, une fiche de sept lignes par alerte"
+    - "Une relecture automatique bornée, dont la sortie est lue par un script qui décide"
+    - "Une page de limites : ce que cette chaîne ne regarde pas, et comment ces défauts seront trouvés autrement"
+  stack:
+    - "Le dépôt du projet fil rouge, avec la suite de tests de la partie VI et le cahier de la partie III"
+    - "Les quatre familles d'outils de la séance 01, dans les versions que vous avez figées"
+    - "Un gestionnaire de crochets, et la chaîne d'intégration de votre hébergeur"
+    - "Claude Code en mode non interactif, avec les options relevées en séance 05"
+    - "Aucun service payant supplémentaire, et aucun système tiers dans le périmètre de test"
+  criteres_acceptation:
+    - "Les quatre familles de contrôles tournent dans la chaîne, et le dossier porte le temps mesuré de chacune en secondes, pas une estimation"
+    - "Chaque placement de contrôle est justifié par son temps mesuré et par son taux de fausses alertes du mois, ou bien porte la mention « inconnu » et reste informatif"
+    - "L'épreuve de contournement est faite et consignée : une fausse clé commise en sautant les crochets, poussée, et arrêtée par la porte serveur"
+    - "Les tests de droits couvrent les quatre familles de la séance 02 et se dérivent du cahier ; un test d'autorisation joué avec un seul compte ne compte pas"
+    - "Chaque fiche de tri porte ses sept lignes, dont l'exposition appuyée sur un fichier de code ou de déploiement nommé, et la condition qui changerait l'avis"
+    - "L'agent en chaîne tourne avec un plafond de tours, une liste d'outils autorisés, et un script qui lit la liste des refus avant le texte"
+  exigences_specifiques:
+    - "Barème : la chaîne qui tourne et ses temps mesurés 25, les tests de droits 20, le dossier de tri 25, l'agent borné et la lecture de sa sortie 15, la page de limites et la règle de fusion 15"
+    - "Cinq choses retirent la recevabilité : un temps de contrôle estimé au lieu d'être mesuré ; l'absence d'épreuve de contournement ; une fiche de tri sans sa condition de révision ; l'emploi du mode qui saute les permissions ; une règle de fusion qui ne nomme personne"
+    - "Une chaîne sans page de limites est refusée : elle affirme alors une sécurité que ses contrôles ne couvrent pas, et c'est le défaut que toute la partie combat"
+    - "Un impact métier rédigé par vous ne compte pas : il se recueille auprès d'une personne, et se recopie dans ses mots"
+    - "Aucun contrôle ne porte sur un système que vous n'avez pas le droit de tester ; le périmètre écrit en partie II s'applique, et il ne s'étend pas parce qu'un test serait intéressant"
+    - "Aucune pièce ne doit avoir été écrite pour le jalon : elles viennent des cinq séances, et le travail est de les faire tenir ensemble et tourner"
+  livrables:
+    - "La chaîne de contrôles versionnée, et le journal d'une exécution complète qui montre les quatre familles"
+    - "Le fichier de crochets unique, le tableau des temps mesurés, et le tableau bloquant contre informatif"
+    - "La consignation de l'épreuve de contournement, avant et après"
+    - "Le dossier de tri : dix fiches au moins, et la comparaison entre le classement par sévérité seule et le classement final"
+    - "Le script de lecture de la sortie de l'agent, et les trois chemins de décision vérifiés"
+    - "Une page de limites d'une page, et la règle de fusion du projet en cinq lignes"
+  cours:
+    - titre: "Ce que chacune des cinq pièces prouve"
+      texte: >-
+        Les quatre contrôles lancés prouvent que vous savez faire tourner un outil et lire son code
+        de sortie. Leurs angles morts écrits prouvent quelque chose de plus rare : que vous savez ce
+        que leur résultat vert signifie, et donc ce qu'il ne signifie pas.
+
+        Les tests de droits prouvent que vous avez rempli la rangée que les quatre familles laissent
+        vide. Le dossier de tri prouve que vous savez défendre un ordre de travail devant quelqu'un
+        qui paie. La chaîne à quatre portes prouve que vous avez placé chaque contrôle sur une mesure
+        et non sur une habitude.
+
+        L'agent borné prouve la dernière chose, et c'est celle que les équipes découvrent le plus
+        tard : qu'un automate utile est un automate dont on connaît les limites, et dont on lit ce
+        qui lui a été refusé.
+    - titre: "Une chaîne se juge sur une exécution, pas sur une configuration"
+      texte: >-
+        Un fichier de chaîne se relit en deux minutes et il ne prouve rien. Trois gestes prouvent
+        quelque chose, et aucun ne demande d'outil supplémentaire.
+
+        Le premier : commettre une fausse clé, en sautant les crochets locaux, et pousser. Si la
+        porte serveur ne l'arrête pas, votre garantie était un confort. Le deuxième : retirer une
+        vérification d'autorisation de la matrice de la séance 02, ouvrir une demande de fusion, et
+        regarder ce qui l'attrape. Si rien ne l'attrape, vous venez de mesurer la rangée vide de la
+        séance 01 sur votre propre projet. Le troisième : chronométrer un commit ordinaire. S'il
+        dépasse une dizaine de secondes, votre pré-commit sera contourné, et vous le saurez avant
+        que l'équipe ne vous le dise.
+
+        Ces trois gestes prennent un quart d'heure et ils sont les seuls qui prouvent quelque chose.
+        Une relecture de la configuration ne montre pas une porte qui tient : elle montre une
+        intention de porte.
+    - titre: "Trier, et défendre le tri devant quelqu'un"
+      texte: >-
+        Le dossier de tri attendu ici ne se classe pas par note. Il se classe par les quatre
+        questions de la séance 03, et sa qualité se mesure à une seule chose : la comparaison entre
+        le classement par sévérité seule et le classement final.
+
+        Si les deux listes sont identiques, deux explications sont possibles, et il faut dire
+        laquelle. Soit votre application est telle que toutes les alertes graves sont aussi
+        exposées, ce qui arrive et se démontre. Soit vous n'avez pas trié, et vous avez recopié la
+        colonne de l'outil en changeant de titre. Le barème sanctionne la seconde, et accepte la
+        première dès qu'une ligne l'explique.
+
+        La ligne la plus difficile de chaque fiche est l'impact métier, parce qu'elle ne s'écrit pas
+        seul. Posez la question dans la forme de la séance : que se passe-t-il concrètement le
+        lendemain ? Recopiez la réponse dans les mots de la personne. Une fiche dont l'impact métier
+        est rédigé dans votre vocabulaire technique n'a pas eu lieu.
+    - titre: "La page de limites, et pourquoi elle termine le dossier"
+      texte: >-
+        Toute cette partie est partie d'un tableau de bord vert qui ne prouvait rien. Il serait
+        étrange de la finir en en produisant un autre.
+
+        La page de limites tient en une page et porte trois choses. La liste des défauts qu'aucun de
+        vos contrôles ne cherche, familles d'outils comprises et agent compris. La façon dont vous
+        comptez les trouver autrement, en nommant la revue, le test ou la personne. Et ce que vous
+        avez choisi de ne pas couvrir pour l'instant, avec la raison, exactement comme une exclusion
+        de périmètre en partie III.
+
+        Deux rangées y figurent presque toujours, et vous les avez rencontrées. Les droits, parce
+        qu'un contrôle d'accès faux est du code correct qui sert la mauvaise personne. Et les
+        questions de conception, parce qu'aucun outil ne vous dira qu'il manque un journal, qu'une
+        sauvegarde part en clair, ou que la clé de l'application tourne sous le compte du fondateur.
+    - titre: "La règle de fusion, et la personne qu'elle nomme"
+      texte: >-
+        La dernière pièce est la plus courte et la plus engageante. Cinq lignes : ce qu'un relecteur
+        lit avant de fusionner une branche écrite par un agent, ce qui est fusionné automatiquement
+        s'il y a quelque chose, ce que la suite de tests ne couvre pas, qui relit, et sous quelle
+        échéance.
+
+        La troisième ligne est celle que l'on saute, et c'est la seule qui rend la deuxième
+        défendable. Autoriser une fusion automatique est un pari sur la couverture des tests ; un
+        pari écrit se relit dans six mois, un pari implicite se découvre le jour où une inscription
+        perd son justificatif.
+
+        La quatrième ligne demande un nom de personne, pas un rôle. Un rôle ne relit rien. Et la
+        documentation de l'action que vous avez branchée le demande en propres termes : relire les
+        changements de l'agent avant de fusionner. Vous n'avez donc pas à défendre cette exigence
+        devant votre client : elle se cite telle quelle, et vous dites qui s'en charge chez vous.

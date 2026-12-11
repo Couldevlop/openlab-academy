@@ -267,11 +267,11 @@ class TestChargementDossier(unittest.TestCase):
         lot = charger_dossier(PARCOURS_DIR)
         self.assertTrue(lot)
         complets = [p for p in lot if isinstance(p, Parcours)]
-        # neuf parcours entiers, plus les quatre parties du parcours Agents IA. Le parcours
-        # d'un bloc dont ces quatre parties sont tirées n'est plus là : il vit dans `sources/`,
-        # que ce `glob` ne descend pas, pour que le catalogue ne porte pas deux fois la même
-        # matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
-        self.assertEqual(len(complets), 14)
+        # neuf parcours entiers, les quatre parties du parcours Agents IA et les dix parties du
+        # parcours Vibecoding. Le parcours d'un bloc dont les parties Agents IA sont tirées n'est
+        # plus là : il vit dans `sources/`, que ce `glob` ne descend pas, pour que le catalogue ne
+        # porte pas deux fois la même matière. Voir `data/parcours/sources/LISEZ-MOI.md`.
+        self.assertEqual(len(complets), 22)
         for p in complets:
             # Un parcours complet porte dix projets ; le parcours de lancement et le parcours
             # quotidien n'en portent aucun ; un sous-parcours en porte un nombre réduit,
@@ -292,14 +292,6 @@ class TestChargementDossier(unittest.TestCase):
             "Rust pour l'infrastructure de l'IA",
             "Supervision, observabilité et DevSecOps",
             "Terraform et infrastructure as code",
-            "Vibecoding III : de l'idée au MVP, cadrage produit et interface",
-            "Vibecoding IV : construire l'application, du formulaire à la base",
-            "Vibecoding IX : déploiement, exploitation et observabilité",
-            "Vibecoding V : industrialiser l'agent, skills, subagents, hooks et plugins",
-            "Vibecoding VI : architecture, qualité et tests qui prouvent quelque chose",
-            "Vibecoding VII : sécurité du code, des données et de la chaîne agentique",
-            "Vibecoding VIII : audits en fonctionnement, API et chaîne de contrôles",
-            "Vibecoding X : finalisation, preuves et soutenance",
         ])
         # Le plan annoncé est facultatif, mais quand il existe il doit être entier : une fiche qui
         # montre trois blocs sur cinq laisse croire à un parcours trois fois plus court qu'il n'est,
