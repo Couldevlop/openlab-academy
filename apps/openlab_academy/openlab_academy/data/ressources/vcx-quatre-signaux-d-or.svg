@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Quatre signaux, et ce que chacun répond">
+<title>Quatre signaux, et ce que chacun répond</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Quatre signaux, et ce que chacun répond</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">« Site Reliability Engineering », chapitre 6, écrit par Rob Ewaschuk</text>
+<rect x="30" y="78" width="200" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="130" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Latence</text>
+<text x="130" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre)">Le temps de service</text>
+<text x="130" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">d&#x27;une requête,</text>
+<text x="130" y="171" text-anchor="middle" font-size="11" fill="var(--encre2)">réussie ou non,</text>
+<text x="130" y="186" text-anchor="middle" font-size="11" fill="var(--encre2)">et pas la moyenne</text>
+<rect x="245" y="78" width="200" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="345" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Trafic</text>
+<text x="345" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre)">La demande posée</text>
+<text x="345" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">mesurée dans une</text>
+<text x="345" y="171" text-anchor="middle" font-size="11" fill="var(--encre2)">unité propre au</text>
+<text x="345" y="186" text-anchor="middle" font-size="11" fill="var(--encre2)">service</text>
+<rect x="460" y="78" width="200" height="150" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="560" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Erreurs</text>
+<text x="560" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre)">Le taux d&#x27;échec</text>
+<text x="560" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">explicite, implicite,</text>
+<text x="560" y="171" text-anchor="middle" font-size="11" fill="var(--encre2)">ou contraire à une</text>
+<text x="560" y="186" text-anchor="middle" font-size="11" fill="var(--encre2)">règle annoncée</text>
+<rect x="675" y="78" width="200" height="150" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="775" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Saturation</text>
+<text x="775" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre)">Le remplissage</text>
+<text x="775" y="156" text-anchor="middle" font-size="11" fill="var(--encre2)">la ressource la plus</text>
+<text x="775" y="171" text-anchor="middle" font-size="11" fill="var(--encre2)">contrainte, celle qui</text>
+<text x="775" y="186" text-anchor="middle" font-size="11" fill="var(--encre2)">cède la première</text>
+<rect x="30" y="240" width="840" height="72" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que le chapitre dit de la saturation, et le seuil qu&#x27;il ne donne pas</text>
+<text x="450" y="288" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Beaucoup de systèmes se dégradent avant cent pour cent d&#x27;utilisation : il faut donc une cible.</text>
+<text x="450" y="303" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le texte n&#x27;en chiffre aucune, et cette figure n&#x27;en invente pas.</text>
+<rect x="30" y="324" width="840" height="68" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="350" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Quatre mesures suffisent pour une première mise en service</text>
+<text x="450" y="372" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elles tiennent sur un écran, se relèvent sans outil payant, et disent déjà si le service sert.</text>
+<text x="450" y="387" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Trente tableaux de bord disent moins, parce que personne ne les regarde.</text>
+</svg>

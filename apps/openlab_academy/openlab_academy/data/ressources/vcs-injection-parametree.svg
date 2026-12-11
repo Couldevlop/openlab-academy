@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 284" width="900" height="284" role="img" aria-label="La valeur en paramètre, le nom de colonne dans une liste fermée">
+<title>La valeur en paramètre, le nom de colonne dans une liste fermée</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="284" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">La valeur en paramètre, le nom de colonne dans une liste fermée</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Une donnée collée dans un texte relu par la base devient une instruction.</text>
+<rect x="30" y="76" width="405" height="174" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="232" y="102" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Ce que l&#x27;agent écrit encore</text>
+<text x="232" y="128" text-anchor="middle" font-size="12" fill="var(--encre2)">Requête construite par collage</text>
+<text x="232" y="154" text-anchor="middle" font-size="12" fill="var(--encre2)">Le tri par colonne choisie</text>
+<text x="232" y="180" text-anchor="middle" font-size="12" fill="var(--encre2)">La requête que l&#x27;outil ne sait pas dire</text>
+<text x="232" y="206" text-anchor="middle" font-size="12" fill="var(--encre2)">La donnée devient instruction</text>
+<rect x="465" y="76" width="405" height="174" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="667" y="102" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Ce qui ferme la porte</text>
+<text x="667" y="128" text-anchor="middle" font-size="12" fill="var(--encre2)">Les valeurs passent en paramètres</text>
+<text x="667" y="154" text-anchor="middle" font-size="12" fill="var(--encre2)">Le nom de colonne : liste fermée</text>
+<text x="667" y="180" text-anchor="middle" font-size="12" fill="var(--encre2)">Hors liste : valeur par défaut</text>
+<text x="667" y="206" text-anchor="middle" font-size="12" fill="var(--encre2)">Et la tentative est journalisée</text>
+<text x="450" y="276" text-anchor="middle" font-size="12" fill="var(--encre2)">Échapper un nom de colonne est une acrobatie ; choisir dans quatre noms est une ligne.</text>
+</svg>

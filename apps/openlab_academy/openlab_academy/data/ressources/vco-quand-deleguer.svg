@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-label="Déléguer, ou garder dans la conversation">
+<title>Déléguer, ou garder dans la conversation</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="370" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Déléguer, ou garder dans la conversation</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un seul critère tranche : le détail du travail vous sert-il, ou vous encombre-t-il ?</text>
+<rect x="30" y="78" width="400" height="190" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="230" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">On délègue</text>
+<text x="230" y="134" text-anchor="middle" font-size="11" fill="var(--encre2)">une sortie longue dont le résumé suffit</text>
+<text x="230" y="149" text-anchor="middle" font-size="11" fill="var(--encre2)">une revue qui doit ignorer vos intentions</text>
+<text x="230" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">un travail clos qui rend une conclusion</text>
+<text x="230" y="179" text-anchor="middle" font-size="11" fill="var(--encre2)">une restriction d&#x27;outils à faire tenir</text>
+<rect x="470" y="78" width="400" height="190" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="670" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">On garde</text>
+<text x="670" y="134" text-anchor="middle" font-size="11" fill="var(--encre2)">ce qui a besoin de l&#x27;historique</text>
+<text x="670" y="149" text-anchor="middle" font-size="11" fill="var(--encre2)">une suite d&#x27;étapes dans le même contexte</text>
+<text x="670" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">une question sur ce qui vient d&#x27;être dit</text>
+<text x="670" y="179" text-anchor="middle" font-size="11" fill="var(--encre2)">tout ce que vous devrez arbitrer vous-même</text>
+<text x="450" y="356" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un sous-agent qui n&#x27;est pas une bifurcation part à vide : il lui faut du temps pour rassembler ce que vous aviez déjà.</text>
+</svg>

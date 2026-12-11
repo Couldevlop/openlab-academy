@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 542" width="900" height="542" role="img" aria-label="Un trait d&#x27;union d&#x27;écart, et les trois contrôles d&#x27;une minute">
+<title>Un trait d&#x27;union d&#x27;écart, et les trois contrôles d&#x27;une minute</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="542" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Un trait d&#x27;union d&#x27;écart, et les trois contrôles d&#x27;une minute</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">npm, « crossenv malware on the npm registry », 2 août 2017 : environ quarante paquets retirés.</text>
+<rect x="30" y="76" width="190" height="58" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="125" y="109" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le vrai nom</text>
+<rect x="232" y="76" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="109" text-anchor="middle" font-size="12" fill="var(--encre)">cross-env, très installé</text>
+<rect x="494" y="76" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="109" text-anchor="middle" font-size="12" fill="var(--encre2)">Celui que vous vouliez taper</text>
+<rect x="30" y="146" width="190" height="58" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="125" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le nom voisin</text>
+<rect x="232" y="146" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="179" text-anchor="middle" font-size="12" fill="var(--encre)">crossenv, un trait d&#x27;union de moins</text>
+<rect x="494" y="146" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="179" text-anchor="middle" font-size="12" fill="var(--encre2)">« a name very similar to cross-env »</text>
+<rect x="30" y="216" width="190" height="58" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="125" y="249" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce qu&#x27;il faisait</text>
+<rect x="232" y="216" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="249" text-anchor="middle" font-size="12" fill="var(--encre)">Variables d&#x27;environnement envoyées</text>
+<rect x="494" y="216" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="249" text-anchor="middle" font-size="12" fill="var(--encre2)">Depuis le contexte d&#x27;installation</text>
+<rect x="30" y="286" width="190" height="58" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="125" y="319" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Contrôle 1</text>
+<rect x="232" y="286" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="319" text-anchor="middle" font-size="12" fill="var(--encre)">Nombre de téléchargements</text>
+<rect x="494" y="286" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="319" text-anchor="middle" font-size="12" fill="var(--encre2)">Un paquet neuf et peu pris : on s&#x27;arrête</text>
+<rect x="30" y="356" width="190" height="58" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="125" y="389" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Contrôle 2</text>
+<rect x="232" y="356" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="389" text-anchor="middle" font-size="12" fill="var(--encre)">Date de la dernière publication</text>
+<rect x="494" y="356" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="389" text-anchor="middle" font-size="12" fill="var(--encre2)">Abandonné depuis trois ans : on s&#x27;arrête</text>
+<rect x="30" y="426" width="190" height="58" rx="6" class="b-s3" fill="var(--surface)"/>
+<text x="125" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Contrôle 3</text>
+<rect x="232" y="426" width="250" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="459" text-anchor="middle" font-size="12" fill="var(--encre)">Le dépôt déclaré, ouvert</text>
+<rect x="494" y="426" width="376" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="682" y="459" text-anchor="middle" font-size="12" fill="var(--encre2)">Inexistant ou sans rapport : on s&#x27;arrête</text>
+<text x="450" y="512" text-anchor="middle" font-size="12" fill="var(--encre2)">Une installation transformée en canal de sortie : le troisième côté de la séance 05.</text>
+</svg>

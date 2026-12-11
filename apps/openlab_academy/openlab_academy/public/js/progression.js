@@ -433,6 +433,7 @@
   // L'état vient du serveur, jamais de la page : le navigateur ne connaît ni l'ordre des chapitres,
   // ni le score exigé par le quiz.
   var ETAT = '/api/method/openlab_academy.entrypoints.avis.etat_de_la_seance'
+  var ACHEVER = '/api/method/openlab_academy.entrypoints.lms.mark_lesson_progress'
   var ADRESSE = /^\/lms\/courses\/([^/]+)\/learn\/(\d+)-(\d+)\/?$/
   // Les codes sont ceux du domaine, pas des synonymes : un libellé qui ne correspond à rien
   // laisserait l'apprenant devant le code brut, au moment où il cherche ce qui lui manque.
@@ -476,10 +477,43 @@
       : manque_dit(etat.manques)
     bouton.addEventListener('click', function () {
       if (bouton.disabled) return
-      w.location.href = '/lms/courses/' + ou.cours + '/learn/' + etat.suivante
+      bouton.disabled = true
+      // Valider avant de naviguer. Sans cela la séance ne passait jamais « achevée » : le LMS
+      // n'offre aucun contrôle pour la terminer, et cette barre est la seule affordance de fin
+      // de leçon. L'avis de la séance n'étant réclamé qu'à l'ouverture de la suivante, et
+      // seulement si celle-ci est achevée, l'apprenant restait coincé entre deux portes dont la
+      // première ne s'était jamais refermée.
+      //
+      // L'appel passe par `origine`, le fetch d'avant notre enveloppe : ce n'est pas ici qu'on
+      // veut ouvrir le popup, mais à l'ouverture de la séance suivante, où le serveur nommera
+      // l'avis manquant.
+      //
+      // Une erreur ne retient personne : le serveur reste juge de ce qui s'ouvre, et il refusera
+      // la suivante s'il le faut. Immobiliser quelqu'un dont le travail est fait parce que le
+      // réseau a hoqueté serait le punir d'une panne.
+      achever(ou).then(function () {
+        w.location.href = '/lms/courses/' + ou.cours + '/learn/' + etat.suivante
+      })
     })
     barre.appendChild(bouton)
     ;(d.body || d.documentElement).appendChild(barre)
+  }
+
+  /** Marque la séance affichée comme achevée. Ne lève jamais : voir le clic du bouton. */
+  function achever(ou) {
+    var entetes = { 'Content-Type': 'application/json', Accept: 'application/json' }
+    if (w.csrf_token) entetes['X-Frappe-CSRF-Token'] = w.csrf_token
+    return origine
+      .call(w, ACHEVER, {
+        method: 'POST',
+        headers: entetes,
+        credentials: 'same-origin',
+        body: JSON.stringify({ course: ou.cours, chapter_number: ou.chapitre, lesson_number: ou.numero }),
+      })
+      .then(
+        function () {},
+        function () {},
+      )
   }
 
   function interroger(ou) {

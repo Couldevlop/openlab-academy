@@ -19,6 +19,14 @@ from figures_linux import FIGURES_LINUX  # noqa: E402
 from figures_python import FIGURES_PYTHON  # noqa: E402
 from figures_vibecoding import FIGURES_VIBECODING  # noqa: E402
 from figures_vibecoding_produit import FIGURES_VIBECODING_PRODUIT  # noqa: E402
+from figures_vibecoding_ecrans import FIGURES_VIBECODING_ECRANS  # noqa: E402
+from figures_vibecoding_app import FIGURES_VIBECODING_APP  # noqa: E402
+from figures_vibecoding_outils import FIGURES_VIBECODING_OUTILS  # noqa: E402
+from figures_vibecoding_qualite import FIGURES_VIBECODING_QUALITE  # noqa: E402
+from figures_vibecoding_secu import FIGURES_VIBECODING_SECU  # noqa: E402
+from figures_vibecoding_audits import FIGURES_VIBECODING_AUDITS  # noqa: E402
+from figures_vibecoding_expl import FIGURES_VIBECODING_EXPL  # noqa: E402
+from figures_vibecoding_soutenance import FIGURES_VIBECODING_SOUTENANCE  # noqa: E402
 
 DESTINATION = (pathlib.Path(__file__).resolve().parents[2]
                / "apps" / "openlab_academy" / "openlab_academy" / "data" / "ressources")
@@ -26,7 +34,15 @@ DESTINATION = (pathlib.Path(__file__).resolve().parents[2]
 
 def construire() -> dict[str, str]:
     toutes = {**FIGURES, **FIGURES_PYTHON, **FIGURES_DEVOPS, **FIGURES_LINUX, **FIGURES_VIBECODING,
-               **FIGURES_VIBECODING_PRODUIT}
+               **FIGURES_VIBECODING_PRODUIT,
+            **FIGURES_VIBECODING_ECRANS,
+            **FIGURES_VIBECODING_APP,
+            **FIGURES_VIBECODING_OUTILS,
+            **FIGURES_VIBECODING_QUALITE,
+            **FIGURES_VIBECODING_SECU,
+            **FIGURES_VIBECODING_AUDITS,
+            **FIGURES_VIBECODING_EXPL,
+            **FIGURES_VIBECODING_SOUTENANCE}
     return {nom: fabrique().rendre() for nom, fabrique in sorted(toutes.items())}
 
 

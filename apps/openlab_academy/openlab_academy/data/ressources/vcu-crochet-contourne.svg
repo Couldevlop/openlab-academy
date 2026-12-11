@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="Un crochet local se contourne, une porte serveur ne se contourne pas">
+<title>Un crochet local se contourne, une porte serveur ne se contourne pas</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="340" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Un crochet local se contourne, une porte serveur ne se contourne pas</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">C&#x27;est la raison pour laquelle les deux existent, et non l&#x27;une ou l&#x27;autre.</text>
+<rect x="30" y="86" width="400" height="130" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="230" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Le crochet de pré-commit</text>
+<text x="230" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">il tourne sur votre machine</text>
+<text x="230" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">il s&#x27;installe par une commande</text>
+<text x="230" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">qui peut ne pas avoir été lancée</text>
+<text x="230" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">et une option le saute</text>
+<rect x="470" y="86" width="400" height="130" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="670" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La porte de la pull request</text>
+<text x="670" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">elle tourne chez le serveur</text>
+<text x="670" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">personne ne l&#x27;installe</text>
+<text x="670" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">et personne ne la saute</text>
+<text x="670" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">sans que cela se voie</text>
+<rect x="30" y="234" width="840" height="90" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="260" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Le crochet sert le confort, la porte serveur sert la garantie</text>
+<text x="450" y="288" text-anchor="middle" font-size="11" fill="var(--encre2)">Le crochet vous évite une attente de dix minutes pour une faute de dix secondes.</text>
+<text x="450" y="303" text-anchor="middle" font-size="11" fill="var(--encre2)">La porte serveur est celle que vous citez quand on vous demande ce qui est vérifié.</text>
+</svg>

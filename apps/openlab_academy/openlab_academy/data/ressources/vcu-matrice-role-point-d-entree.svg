@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Le plan de test tient dans une matrice rôle par point d&#x27;entrée">
+<title>Le plan de test tient dans une matrice rôle par point d&#x27;entrée</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="350" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le plan de test tient dans une matrice rôle par point d&#x27;entrée</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Chaque case est un test : la réponse attendue, et le code qui l&#x27;accompagne.</text>
+<rect x="30" y="80" width="282" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="171" y="107" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Point d&#x27;entrée</text>
+<rect x="324" y="80" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="412" y="107" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Anonyme</text>
+<rect x="512" y="80" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="107" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Producteur</text>
+<rect x="700" y="80" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="788" y="107" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Gérante</text>
+<rect x="30" y="132" width="282" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="171" y="159" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">GET /livraisons/{sien}</text>
+<rect x="324" y="132" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="412" y="159" text-anchor="middle" font-size="11.5" fill="var(--encre2)">401</text>
+<rect x="512" y="132" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="159" text-anchor="middle" font-size="11.5" fill="var(--encre2)">200</text>
+<rect x="700" y="132" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="788" y="159" text-anchor="middle" font-size="11.5" fill="var(--encre2)">200</text>
+<rect x="30" y="184" width="282" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="171" y="211" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">GET /livraisons/{autre}</text>
+<rect x="324" y="184" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="412" y="211" text-anchor="middle" font-size="11.5" fill="var(--encre2)">401</text>
+<rect x="512" y="184" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="211" text-anchor="middle" font-size="11.5" fill="var(--encre2)">403 ou 404</text>
+<rect x="700" y="184" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="788" y="211" text-anchor="middle" font-size="11.5" fill="var(--encre2)">200</text>
+<rect x="30" y="236" width="282" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="171" y="263" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">POST /paiements</text>
+<rect x="324" y="236" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="412" y="263" text-anchor="middle" font-size="11.5" fill="var(--encre2)">401</text>
+<rect x="512" y="236" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="263" text-anchor="middle" font-size="11.5" fill="var(--encre2)">403</text>
+<rect x="700" y="236" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="788" y="263" text-anchor="middle" font-size="11.5" fill="var(--encre2)">200</text>
+<rect x="30" y="288" width="282" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="171" y="315" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">GET /admin/producteurs</text>
+<rect x="324" y="288" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="412" y="315" text-anchor="middle" font-size="11.5" fill="var(--encre2)">401</text>
+<rect x="512" y="288" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="600" y="315" text-anchor="middle" font-size="11.5" fill="var(--encre2)">403</text>
+<rect x="700" y="288" width="176" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="788" y="315" text-anchor="middle" font-size="11.5" fill="var(--encre2)">200</text>
+<text x="450" y="338" text-anchor="middle" font-size="11" fill="var(--encre2)">Un 200 là où la matrice attend un 403 est une faille, et le test la nomme sans discussion.</text>
+</svg>

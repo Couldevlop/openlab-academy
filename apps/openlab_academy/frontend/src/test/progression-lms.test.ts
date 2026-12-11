@@ -12,6 +12,7 @@ const OUVERTURE = '/api/method/lms.lms.utils.get_lesson'
 const NOTER = '/api/method/openlab_academy.entrypoints.avis.noter_lecon'
 const PRECEDENTE = 'lecon-01-01'
 const ETAT_SEANCE = '/api/method/openlab_academy.entrypoints.avis.etat_de_la_seance'
+const ACHEVER = '/api/method/openlab_academy.entrypoints.lms.mark_lesson_progress'
 
 /** L'état que le serveur rendra pour la séance affichée. Les tests du bouton le fixent ; partout
     ailleurs il ne propose aucune suite, pour qu'aucun bouton ne vienne encombrer la page. */
@@ -77,6 +78,7 @@ function fenetre(...reponses: Response[]): Fenetre {
     // Le script demande aussi l'état de la séance au chargement, pour dessiner le bouton. Cet
     // appel répond à part : sans cela il consommerait la file et décalerait tous les autres.
     if (String(url).indexOf(ETAT_SEANCE) !== -1) return etatParDefaut()
+    if (String(url).indexOf(ACHEVER) !== -1) return json({ message: null }, 200)
     return file.length > 1 ? (file.shift() as Response) : (file[0] as Response)
   })
   return {
@@ -357,6 +359,51 @@ describe('le bouton vers la séance suivante', () => {
     await souffler()
     expect(bouton()?.disabled).toBe(false)
     bouton()?.click()
+    // La navigation attend la validation de la séance en cours : elle n'est plus synchrone.
+    await souffler()
+    expect(w.location.href).toContain('/learn/1-3')
+  })
+
+  it('valide la séance en cours avant d’ouvrir la suivante', async () => {
+    // Sans cet appel, rien dans la page ne marque la séance achevée : le LMS n'offre aucun
+    // contrôle pour cela, et notre barre est la seule affordance de fin de leçon. L'apprenant
+    // restait alors coincé entre deux portes — la séance ne se refermait jamais, donc la
+    // suivante ne demandait jamais l'avis, donc le popup ne s'ouvrait pas. Relevé le
+    // 9 décembre 2026 sur Agents IA I, séance 02, quiz réussi à 100 %.
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '03 · Le prompting' }
+    const w = fenetre(json(REFUS))
+    charger(w)
+    await souffler()
+    await souffler()
+    bouton()?.click()
+    await souffler()
+    const appel = w.espion.mock.calls.find((a) => String(a[0]).indexOf(ACHEVER) !== -1)
+    expect(appel, 'le clic doit valider la séance en cours').toBeDefined()
+    const envoye = JSON.parse((appel?.[1] as { body: string }).body) as Record<string, unknown>
+    expect(envoye.chapter_number).toBe('1')
+    expect(envoye.lesson_number).toBe('2')
+    expect(w.location.href).toContain('/learn/1-3')
+  })
+
+  it('ouvre la suivante même si la validation échoue, plutôt que de retenir l’apprenant', async () => {
+    // Le serveur reste juge : il refusera l'ouverture s'il le faut, et c'est ce refus là qui
+    // ouvre le popup. Une erreur de réseau ici ne doit pas immobiliser quelqu'un dont le
+    // travail est fait.
+    etatRendu = { travail_acheve: true, manques: [], suivante: '1-3', titre_suivante: '' }
+    const w = fenetre(json(REFUS))
+    const casse = vi.fn(async (url: string) => {
+      if (String(url).indexOf(ACHEVER) !== -1) throw new Error('réseau coupé')
+      if (String(url).indexOf(ETAT_SEANCE) !== -1) return etatParDefaut()
+      return json(REFUS)
+    })
+    w.fetch = casse
+    w.espion = casse
+    charger(w)
+    await souffler()
+    await souffler()
+    bouton()?.click()
+    await souffler()
+    await souffler()
     expect(w.location.href).toContain('/learn/1-3')
   })
 

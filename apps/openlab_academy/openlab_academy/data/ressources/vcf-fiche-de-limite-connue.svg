@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" aria-label="Ce que porte une limite ecrite">
+<title>Ce que porte une limite ecrite</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="860" height="430" fill="var(--surface)"/>
+<text x="430" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Une limite connue, telle qu&#x27;elle s&#x27;ecrit</text>
+<rect x="60" y="64" width="740" height="300" rx="12" class="b-s2" fill="var(--surface)"/>
+<text x="84" y="100" text-anchor="start" font-size="12" font-weight="600" fill="var(--s2)">Ce qui ne marche pas</text>
+<text x="84" y="119" text-anchor="start" font-size="11" fill="var(--encre2)">L&#x27;export d&#x27;un mois entier echoue au dela de 4 000 lignes.</text>
+<text x="84" y="154" text-anchor="start" font-size="12" font-weight="600" fill="var(--s2)">Qui le rencontre</text>
+<text x="84" y="173" text-anchor="start" font-size="11" fill="var(--encre2)">La gerante, une fois par mois, a la cloture.</text>
+<text x="84" y="208" text-anchor="start" font-size="12" font-weight="600" fill="var(--s2)">Ce que ca lui coute</text>
+<text x="84" y="227" text-anchor="start" font-size="11" fill="var(--encre2)">Elle exporte semaine par semaine : quatre fois la manipulation.</text>
+<text x="84" y="262" text-anchor="start" font-size="12" font-weight="600" fill="var(--s2)">Pourquoi ce n&#x27;est pas corrige</text>
+<text x="84" y="281" text-anchor="start" font-size="11" fill="var(--encre2)">La cause est une requete a reecrire, et le lot est ferme.</text>
+<text x="84" y="316" text-anchor="start" font-size="12" font-weight="600" fill="var(--s2)">Ce qui serait fait ensuite</text>
+<text x="84" y="335" text-anchor="start" font-size="11" fill="var(--encre2)">Paginer la requete, puis remettre l&#x27;export d&#x27;un mois.</text>
+<rect x="60" y="380" width="740" height="34" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="430" y="402" text-anchor="middle" font-size="11" fill="var(--encre2)">Une limite ecrite ainsi se discute. Une limite tue se decouvre, et c&#x27;est l&#x27;utilisateur qui la trouve.</text>
+</svg>

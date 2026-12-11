@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-label="Trois sondes, trois décisions différentes">
+<title>Trois sondes, trois décisions différentes</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="490" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Trois sondes, trois décisions différentes</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation Kubernetes, page « Liveness, Readiness, and Startup Probes »</text>
+<rect x="30" y="78" width="160" height="66" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="110" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Démarrage</text>
+<rect x="204" y="78" width="300" height="66" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="354" y="109" text-anchor="middle" font-size="11.5" fill="var(--encre)">Vérifie que l&#x27;application a fini</text>
+<text x="354" y="124" text-anchor="middle" font-size="11.5" fill="var(--encre)">de démarrer</text>
+<rect x="518" y="78" width="360" height="66" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="698" y="109" text-anchor="middle" font-size="11.5" fill="var(--encre2)">tant qu&#x27;elle n&#x27;a pas réussi,</text>
+<text x="698" y="124" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les deux autres n&#x27;ont pas lieu</text>
+<rect x="30" y="156" width="160" height="66" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="110" y="194" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Vie</text>
+<rect x="204" y="156" width="300" height="66" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="354" y="187" text-anchor="middle" font-size="11.5" fill="var(--encre)">Décide quand redémarrer</text>
+<text x="354" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre)">le conteneur</text>
+<rect x="518" y="156" width="360" height="66" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="698" y="187" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec répété, le kubelet</text>
+<text x="698" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre2)">redémarre le conteneur</text>
+<rect x="30" y="234" width="160" height="66" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="110" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Disponibilité</text>
+<rect x="204" y="234" width="300" height="66" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="354" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre)">Décide quand le conteneur peut</text>
+<text x="354" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre)">recevoir du trafic</text>
+<rect x="518" y="234" width="360" height="66" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="698" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec, l&#x27;adresse du pod sort</text>
+<text x="698" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre2)">des Services ; il tourne toujours</text>
+<rect x="30" y="318" width="840" height="72" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="450" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le motif que la documentation recommande, et qui règle la confusion</text>
+<text x="450" y="366" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La sonde de vie passe quand l&#x27;application elle-même est saine. La sonde de disponibilité</text>
+<text x="450" y="381" text-anchor="middle" font-size="11.5" fill="var(--encre2)">vérifie en plus que chaque service d&#x27;arrière plan requis répond.</text>
+<rect x="30" y="402" width="840" height="68" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="428" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Quatre mécanismes, et un seul par sonde</text>
+<text x="450" y="450" text-anchor="middle" font-size="11.5" fill="var(--encre2)">`httpGet` réussit si le code est au moins 200 et inférieur à 400 ; `exec` si la commande</text>
+<text x="450" y="465" text-anchor="middle" font-size="11.5" fill="var(--encre2)">sort avec 0 ; `tcpSocket` si le port est ouvert ; `grpc` si l&#x27;état répondu est SERVING.</text>
+</svg>
