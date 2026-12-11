@@ -9,6 +9,10 @@ parties sont annoncées mais pas encore écrites : leur table de capsules sera a
 à mesure, et pas avant. Un plan de tournage écrit pour un contenu qui n'existe pas annonce des
 capsules dont personne ne sait ce qu'elles montreraient.
 
+**Mis à jour le 11 décembre 2026.** Les dix parties sont désormais écrites et publiées. Leurs
+tables de capsules restent à écrire, partie par partie ; leurs vidéos de présentation, elles, sont
+prêtes : voir la section qui suit.
+
 Les principes de tournage sont ceux de la filière IA agentique, repris tels quels :
 [plan-tournage-ia-agentique.md](plan-tournage-ia-agentique.md) les porte avec leur justification.
 Ce qui suit n'en rappelle que ce qui change ou mérite d'être relu.
@@ -48,6 +52,31 @@ leçon porter ce qui se périme.
 
 ---
 
+# Vidéos de présentation, à tourner avant les capsules
+
+Elles ne remplacent aucune capsule : elles se placent devant. Deux sortes, dans cet ordre.
+
+1. **La générale**, une seule vidéo pour la filière. Elle s'ouvre face caméra sur l'ouverture
+   `VC.I.1.1-ouverture` (son conducteur existe déjà, il n'est pas réécrit), puis passe en voix sur
+   dessins : la carte des parties, le projet commun, la façon d'avancer. Script : `VC.generale`.
+2. **Un explicatif par sous-parcours**, dix en tout, dans l'ordre de la carte de filière. Voix sur
+   dessins, moins de deux minutes, et toujours les trois mêmes questions : ce que vous allez voir,
+   ce qu'il faut retenir, ce que vous saurez faire. Chacun se pose en vidéo d'introduction de son
+   sous-parcours.
+
+Les textes vivent dans `outils/video/presentations.py`, et `python outils/video/presentations.py`
+rend pour chacun le script de montage (`.voix.docx`), le prompteur (`.prompteur.html`), plus une
+fiche de montage par filière (`vibecoding.montage.md`) qui donne l'ordre. Les nombres dits (parties,
+séances) sont comptés dans les YAML, jamais écrits à la main.
+
+Ce qui est automatisé, et ce qui ne l'est pas encore :
+
+- la voix des explicatifs et de la générale se monte par `monter_voix_off.py`, qui les connaît
+  déjà ; il refuse tant que leurs **dessins** n'existent pas (`dessins.py` ne les porte pas encore) ;
+- la prise face caméra s'habille par `habiller.py`, comme les autres ;
+- la jonction des deux rendus de la générale se fait à la main, bout à bout : aucune composition
+  ne sait encore enchaîner une prise filmée et des dessins dans le même rendu.
+
 # Partie I — La culture IA dont un développeur a besoin
 
 Cinq séances et un jalon, 18 h. **Vingt-trois capsules, 2 h 22.**
@@ -66,7 +95,7 @@ partie la plus facile à tourner de toute la filière, et c'est une raison de co
 | VC.I.1.5 | Dix phrases de bureau, classées en direct | 5 min | tableau animé, une ligne à la fois |
 
 **VC.I.1.1, intention :** c'est la première minute de toute la filière. Montrer le résultat final
-avant d'annoncer quoi que ce soit, c'est-à-dire l'application de gestion de demandes qui tourne,
+avant d'annoncer quoi que ce soit, c'est-à-dire le logiciel de caisse et de stock des pharmacies qui tourne,
 testée, déployée. Puis poser le contrat, et seulement ensuite dire qu'on commence par du
 vocabulaire — sinon l'apprenant décroche avant de comprendre pourquoi.
 
@@ -159,7 +188,7 @@ attendues écrites après la mesure, une adresse citée sans avoir été ouverte
 
 # Parties II à X
 
-Les tables de capsules seront écrites quand le contenu des parties le sera. Ce qui est déjà fixé, et
+Le contenu des parties est écrit ; leurs tables de capsules restent à écrire. Ce qui est déjà fixé, et
 qui vaut pour chacune :
 
 - **Trois capsules face caméra par partie** : ouverture, mise en garde, remise du jalon. Trente au

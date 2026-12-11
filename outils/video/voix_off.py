@@ -502,7 +502,9 @@ def _mn_s(secondes: float) -> str:
 def _entete(numero: str, titre: str, blocs) -> tuple[str, str]:
     """Les deux durées, et non la seule voix : c'est le film que « moins de deux minutes » contraint,
     et celui qui lit l'en-tête avant d'enregistrer doit voir laquelle des deux il tient."""
-    return (f"Séance {numero} · {titre}",
+    # « Séance 02 », mais « Jalon I » ou « Partie III » tels quels : ils ne sont pas des séances.
+    tete = f"Séance {numero}" if numero[:1].isdigit() else numero
+    return (f"{tete} · {titre}",
             f"Voix off sur images et dessins — {mots_dits(blocs)} mots, "
             f"environ {_mn_s(duree_dite(blocs))} dits, "
             f"{_mn_s(duree_film(blocs))} à l'écran une fois habillé")

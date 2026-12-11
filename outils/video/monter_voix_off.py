@@ -191,9 +191,15 @@ def _console_en_utf8() -> None:
             essai(encoding="utf-8", errors="replace")
 
 
+def scripts_montables() -> list:
+    """Les scripts de séance, puis les vidéos de présentation des filières : même forme, même chaîne."""
+    import presentations
+    return list(VOIX_OFF) + presentations.scripts_de_voix()
+
+
 def main(argv=None) -> int:
     parse = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parse.add_argument("cle", help="la clé du script dans voix_off.VOIX_OFF, par exemple I.2.voix")
+    parse.add_argument("cle", help="la clé du script, par exemple I.2.voix ou VC.III.explicatif")
     parse.add_argument("--audio", required=True, type=pathlib.Path)
     parse.add_argument("--vers", required=True, type=pathlib.Path)
     parse.add_argument("--transcription", required=True, type=pathlib.Path,
@@ -208,7 +214,7 @@ def main(argv=None) -> int:
     args = parse.parse_args(argv)
     _console_en_utf8()
 
-    trouve = [(c, t, b) for c, _, t, b in VOIX_OFF if c == args.cle]
+    trouve = [(c, t, b) for c, _, t, b in scripts_montables() if c == args.cle]
     if not trouve:
         print(f"script inconnu : {args.cle}", file=sys.stderr)
         return 2
