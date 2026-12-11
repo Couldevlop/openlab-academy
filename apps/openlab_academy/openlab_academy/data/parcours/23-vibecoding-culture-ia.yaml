@@ -1255,8 +1255,8 @@ blocs:
             figures:
               - nom: boucle-agent.svg
                 legende: "Penser, agir, observer, recommencer : la boucle, et les quatre endroits où elle s'arrête"
-              - nom: source-boucle-react.png
-                legende: "La forme canonique de la boucle. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0, https://arxiv.org/abs/2210.03629"
+              - nom: trace-react.svg
+                legende: "La même boucle, déroulée sur un cas réel : trois lignes par tour, et rien d'autre"
           - titre: "L'outil est d'abord une surface d'attaque"
             texte: >-
               Un outil donné à un agent est une fonction que du texte peut déclencher. Cette phrase
