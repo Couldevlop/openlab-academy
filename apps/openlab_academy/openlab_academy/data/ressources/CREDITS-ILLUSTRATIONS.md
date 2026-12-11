@@ -189,5 +189,11 @@ en SVG. Le crédit est repris à la fin de la légende, là où l'apprenant le l
 | `source-schema-entites.png` | Entity-Relationship Model (diagram) | Wooptoo | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:Entity-Relationship_Model_(diagram).png |
 | `source-pyramide-des-tests.png` | The test automation pyramid | Croncal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:The_test_automation_pyramid.png |
 | `source-perception-dette.png` | 2023 DSS code quality technical debt perception | CMyrick-WMF et HGhani-WMF | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:2023_DSS_code_quality_technical_debt_perception.png |
+| `source-cheval-de-troie.png` | La Procession du cheval de Troie dans Troie | Giovanni Domenico Tiepolo | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing) | https://commons.wikimedia.org/wiki/File:The_Procession_of_the_Trojan_Horse_in_Troy_by_Giovanni_Domenico_Tiepolo.jpg |
+| `source-triangle-du-feu.png` | Triangle du feu | Gustavb, adaptation française Vandal Nain | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Triangle_du_feu.svg |
+| `source-modele-emmental.png` | Swiss cheese model of accident causation | Davidmack | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Swiss_cheese_model_of_accident_causation.png |
+| `source-port-conteneurs.png` | Port of Durban containers | Christophe Badoux | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Port_of_Durban_containers.jpg |
+| `source-salle-de-supervision.png` | Technician monitoring room at NERSC data center | Derrick Coetzee | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Technician_monitoring_room_at_NERSC_data_center.jpg |
+| `source-caisse-a-outils.png` | Toolbox vintage werkzeugkiste alt | Ctsu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Toolbox-vintage-werkzeugkiste-alt-01.jpg |
 
 <!-- illustrations-sourcees:fin -->

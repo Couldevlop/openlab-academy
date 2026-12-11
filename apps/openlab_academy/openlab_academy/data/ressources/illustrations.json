@@ -672,6 +672,82 @@
       "credit": "2023 DSS code quality technical debt perception, CMyrick-WMF et HGhani-WMF, CC BY-SA 4.0",
       "sujet": "La dette technique telle que la percoivent les repondants d'une enquete interne de 2023",
       "empreinte": "e3ac452ed4a05bdd12a618ca868c5e0af1f6f0aa00c89d79bea6c46b4a072b36"
+    },
+    {
+      "nom": "source-cheval-de-troie.png",
+      "origine": "commons",
+      "ref": "File:The Procession of the Trojan Horse in Troy by Giovanni Domenico Tiepolo.jpg",
+      "adresse": "https://commons.wikimedia.org/wiki/File:The_Procession_of_the_Trojan_Horse_in_Troy_by_Giovanni_Domenico_Tiepolo.jpg",
+      "auteur": "Giovanni Domenico Tiepolo",
+      "oeuvre": "La Procession du cheval de Troie dans Troie",
+      "licence": "Public domain",
+      "sujet": "Le cheval de Troie : ce qu'on fait entrer soi-même porte l'attaque",
+      "empreinte": "7dc19d63a6cbaa1ffc3648135b91e36acb6e43ca930af74f4235699e720be03f",
+      "credit": "La Procession du cheval de Troie dans Troie, Giovanni Domenico Tiepolo, Public domain",
+      "largeur": 960
+    },
+    {
+      "nom": "source-triangle-du-feu.png",
+      "origine": "commons",
+      "ref": "File:Triangle du feu.svg",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Triangle_du_feu.svg",
+      "auteur": "Gustavb, adaptation française Vandal Nain",
+      "oeuvre": "Triangle du feu",
+      "licence": "CC BY-SA 3.0",
+      "sujet": "Trois conditions réunies, et l'on en retire une pour éteindre",
+      "empreinte": "fe52099ec757adfedd29d94c17a27e0e94c6f3f7a611b50d65ccc5ab5cf0247a",
+      "credit": "Triangle du feu, Gustavb, adaptation française Vandal Nain, CC BY-SA 3.0"
+    },
+    {
+      "nom": "source-modele-emmental.png",
+      "origine": "commons",
+      "ref": "File:Swiss cheese model of accident causation.png",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Swiss_cheese_model_of_accident_causation.png",
+      "auteur": "Davidmack",
+      "oeuvre": "Swiss cheese model of accident causation",
+      "licence": "CC BY-SA 3.0",
+      "sujet": "Des couches de contrôle trouées : l'incident passe quand les trous s'alignent",
+      "empreinte": "baa002aa913ee2b59fc7860a7a21353807f8375e93261489fb33018028ddbd71",
+      "credit": "Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0"
+    },
+    {
+      "nom": "source-port-conteneurs.png",
+      "origine": "commons",
+      "ref": "File:Port of Durban containers.jpg",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Port_of_Durban_containers.jpg",
+      "auteur": "Christophe Badoux",
+      "oeuvre": "Port of Durban containers",
+      "licence": "CC BY-SA 3.0",
+      "sujet": "Le conteneur normalisé, que toute grue sait manipuler",
+      "empreinte": "16b425dccd104c3e453e83b83ed4ff678b6dbe266ed7452a085f6f0d4c27b8bd",
+      "credit": "Port of Durban containers, Christophe Badoux, CC BY-SA 3.0",
+      "largeur": 960
+    },
+    {
+      "nom": "source-salle-de-supervision.png",
+      "origine": "commons",
+      "ref": "File:Technician monitoring room at NERSC data center.jpg",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Technician_monitoring_room_at_NERSC_data_center.jpg",
+      "auteur": "Derrick Coetzee",
+      "oeuvre": "Technician monitoring room at NERSC data center",
+      "licence": "CC0",
+      "sujet": "Une salle de supervision : savoir où en est le service",
+      "empreinte": "2d9c12515ed0a87b0ebf7c144aa735469fff6b26506c3857fa0961104803176c",
+      "credit": "Technician monitoring room at NERSC data center, Derrick Coetzee, CC0",
+      "largeur": 960
+    },
+    {
+      "nom": "source-caisse-a-outils.png",
+      "origine": "commons",
+      "ref": "File:Toolbox-vintage-werkzeugkiste-alt-01.jpg",
+      "adresse": "https://commons.wikimedia.org/wiki/File:Toolbox-vintage-werkzeugkiste-alt-01.jpg",
+      "auteur": "Ctsu",
+      "oeuvre": "Toolbox vintage werkzeugkiste alt",
+      "licence": "CC BY-SA 4.0",
+      "sujet": "Une caisse d'outils commune, transmise telle quelle",
+      "empreinte": "febd7487c8932c2928582e42288c3541a5f19772c857ac1567bdaaa36cb45f22",
+      "credit": "Toolbox vintage werkzeugkiste alt, Ctsu, CC BY-SA 4.0",
+      "largeur": 960
     }
   ]
 }
