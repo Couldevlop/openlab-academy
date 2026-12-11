@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Cinq codes de refus, et ce que la norme leur fait dire">
+<title>Cinq codes de refus, et ce que la norme leur fait dire</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="450" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Cinq codes de refus, et ce que la norme leur fait dire</text>
+<text x="450" y="52" text-anchor="middle" font-size="11" fill="var(--encre2)">RFC 9110, section 15.5 : les définitions sont courtes et elles départagent.</text>
+<rect x="30" y="80" width="110" height="58" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="85" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="var(--encre)">400</text>
+<rect x="154" y="80" width="260" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="284" y="115" text-anchor="middle" font-size="12" fill="var(--encre)">Requête mal formée</text>
+<rect x="428" y="80" width="442" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="649" y="115" text-anchor="middle" font-size="12" fill="var(--encre2)">une faute perçue du côté de l&#x27;appelant</text>
+<rect x="30" y="150" width="110" height="58" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="85" y="186" text-anchor="middle" font-size="18" font-weight="600" fill="var(--encre)">403</text>
+<rect x="154" y="150" width="260" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="284" y="185" text-anchor="middle" font-size="12" fill="var(--encre)">Compris, mais refusé</text>
+<rect x="428" y="150" width="442" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="649" y="185" text-anchor="middle" font-size="12" fill="var(--encre2)">le serveur a compris et ne le fera pas</text>
+<rect x="30" y="220" width="110" height="58" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="85" y="256" text-anchor="middle" font-size="18" font-weight="600" fill="var(--encre)">404</text>
+<rect x="154" y="220" width="260" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="284" y="255" text-anchor="middle" font-size="12" fill="var(--encre)">Rien à cette adresse</text>
+<rect x="428" y="220" width="442" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="649" y="255" text-anchor="middle" font-size="12" fill="var(--encre2)">ou rien qu&#x27;il accepte de reconnaître</text>
+<rect x="30" y="290" width="110" height="58" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="85" y="326" text-anchor="middle" font-size="18" font-weight="600" fill="var(--encre)">409</text>
+<rect x="154" y="290" width="260" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="284" y="325" text-anchor="middle" font-size="12" fill="var(--encre)">Conflit avec l&#x27;état</text>
+<rect x="428" y="290" width="442" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="649" y="325" text-anchor="middle" font-size="12" fill="var(--encre2)">et le corps doit dire d&#x27;où vient le conflit</text>
+<rect x="30" y="360" width="110" height="58" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="85" y="396" text-anchor="middle" font-size="18" font-weight="600" fill="var(--encre)">422</text>
+<rect x="154" y="360" width="260" height="58" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="284" y="395" text-anchor="middle" font-size="12" fill="var(--encre)">Syntaxe bonne, sens faux</text>
+<rect x="428" y="360" width="442" height="58" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="649" y="395" text-anchor="middle" font-size="12" fill="var(--encre2)">il comprend le format, pas la demande</text>
+<text x="450" y="440" text-anchor="middle" font-size="12" fill="var(--encre2)">Un serveur qui veut cacher l&#x27;existence d&#x27;une ressource interdite peut répondre 404.</text>
+</svg>

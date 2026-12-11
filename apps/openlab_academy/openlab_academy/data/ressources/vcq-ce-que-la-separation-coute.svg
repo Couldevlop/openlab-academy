@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Ce que la séparation coûte, et ce qu&#x27;elle rend">
+<title>Ce que la séparation coûte, et ce qu&#x27;elle rend</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="420" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Ce que la séparation coûte, et ce qu&#x27;elle rend</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Elle n&#x27;est pas gratuite. Elle se décide, elle ne se subit pas.</text>
+<rect x="30" y="80" width="410" height="180" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="235" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce qu&#x27;elle coûte, tout de suite</text>
+<text x="235" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">trois fichiers au lieu d&#x27;un</text>
+<text x="235" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">une interface à écrire et à tenir</text>
+<text x="235" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">un détour pour lire le code d&#x27;un bout à l&#x27;autre</text>
+<text x="235" y="183" text-anchor="middle" font-size="11" fill="var(--encre2)">un agent qui propose le raccourci à chaque fois</text>
+<rect x="460" y="80" width="410" height="180" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="665" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce qu&#x27;elle rend, plus tard</text>
+<text x="665" y="138" text-anchor="middle" font-size="11" fill="var(--encre2)">la règle se teste sans démarrer la base</text>
+<text x="665" y="153" text-anchor="middle" font-size="11" fill="var(--encre2)">changer de base ne touche pas la règle</text>
+<text x="665" y="168" text-anchor="middle" font-size="11" fill="var(--encre2)">la règle se lit en un endroit, pas en six</text>
+<text x="665" y="183" text-anchor="middle" font-size="11" fill="var(--encre2)">un diff d&#x27;agent reste cantonné à sa couche</text>
+<rect x="30" y="278" width="840" height="60" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="302" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Elle paie quand la règle change plus souvent que la technique</text>
+<text x="450" y="324" text-anchor="middle" font-size="12" fill="var(--encre2)">Un écran de consultation sans aucune règle n&#x27;a rien à séparer.</text>
+<rect x="30" y="354" width="840" height="56" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="378" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le vrai coût n&#x27;est pas la séparation : c&#x27;est la séparation à moitié faite</text>
+<text x="450" y="400" text-anchor="middle" font-size="12" fill="var(--encre2)">Deux endroits où vit la même règle, et personne ne sait lequel décide.</text>
+</svg>

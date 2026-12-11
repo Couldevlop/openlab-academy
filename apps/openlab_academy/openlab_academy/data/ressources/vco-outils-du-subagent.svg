@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-label="Le champ tools d&#x27;un sous-agent, et ses deux surprises">
+<title>Le champ tools d&#x27;un sous-agent, et ses deux surprises</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="390" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le champ tools d&#x27;un sous-agent, et ses deux surprises</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un relecteur qui peut écrire n&#x27;est pas un relecteur : le champ est la seule barrière.</text>
+<rect x="30" y="78" width="170" height="54" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="115" y="109" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">tools absent</text>
+<rect x="212" y="78" width="290" height="54" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="109" text-anchor="middle" font-size="11.5" fill="var(--encre)">Il hérite de tous les outils disponibles</text>
+<rect x="514" y="78" width="356" height="54" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="692" y="109" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un relecteur par omission peut donc écrire</text>
+<rect x="30" y="142" width="170" height="54" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="115" y="173" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">tools listé</text>
+<rect x="212" y="142" width="290" height="54" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="173" text-anchor="middle" font-size="11.5" fill="var(--encre)">Read, Grep, Glob et rien de plus</text>
+<rect x="514" y="142" width="356" height="54" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="692" y="173" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une liste dont rien ne résout fait échouer le départ</text>
+<rect x="30" y="206" width="170" height="54" rx="6" class="b-attention" fill="var(--surface)"/>
+<text x="115" y="237" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">disallowedTools</text>
+<rect x="212" y="206" width="290" height="54" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="237" text-anchor="middle" font-size="11.5" fill="var(--encre)">Bash(git push *) retire Bash en entier</text>
+<rect x="514" y="206" width="356" height="54" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="692" y="237" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La précision ne découpe pas, elle supprime l&#x27;outil</text>
+<rect x="30" y="270" width="170" height="54" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="115" y="301" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Agent retiré</text>
+<rect x="212" y="270" width="290" height="54" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="357" y="301" text-anchor="middle" font-size="11.5" fill="var(--encre)">Il ne peut plus déléguer à son tour</text>
+<rect x="514" y="270" width="356" height="54" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="692" y="301" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Sinon trois étages sous la conversation principale</text>
+<text x="450" y="376" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le seul champ obligatoire avec name est description : tout le reste se décide, y compris par oubli.</text>
+</svg>

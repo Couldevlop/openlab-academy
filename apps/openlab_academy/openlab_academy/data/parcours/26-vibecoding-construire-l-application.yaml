@@ -2,7 +2,7 @@
 # Il reprend la journée 4 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
 # Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
-statut: a_venir
+statut: complet
 domaine: ia
 title: "Vibecoding IV : construire l'application, du formulaire à la base"
 short_introduction: >-
@@ -28,3 +28,2309 @@ programme:
       - "04 · API, validation côté serveur, erreurs et contrats"
       - "05 · Interface, formulaires, navigation et états"
       - "06 · Serveurs MCP utiles au développement, et la règle qui les borne"
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+blocs:
+  - title: "Bloc 1 — Le squelette"
+    modules:
+      - num: "01"
+        title: "Initialiser le dépôt, les scripts et la configuration"
+        contenu: >-
+          La partie III a produit un dossier de produit : brief, périmètre, récits, carte des écrans,
+          système de design. Le dépôt cadré à la partie II, lui, est toujours vide de code. Cette
+          séance pose ce qui ne se repose jamais : l'arborescence de départ, les trois commandes du
+          projet, la configuration sortie du code, et les dépendances déclarées. Elle se termine en
+          faisant installer le projet par quelqu'un d'autre, sur un poste neuf, sans votre aide.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : initialiser un dépôt d'application dont l'arborescence vient de
+              votre dossier de produit, et non de l'habitude de l'agent. Deux : écrire les trois
+              commandes du projet, installer, lancer, tester, et les déclarer là où l'agent les lit.
+              Trois : sortir du code toute valeur qui change d'un poste à l'autre, et faire refuser
+              le démarrage quand l'une manque.
+
+              Ce que cette séance ne fera pas : choisir votre pile technique. Elle est fixée avant la
+              session, et le choix se justifie ailleurs. Vous repartez avec un dépôt qui s'installe en
+              une commande sur un poste que vous n'avez jamais vu.
+            figures:
+              - nom: vca-premiere-heure-du-depot.svg
+                legende: "Une heure posée au départ, ou des semaines passées à défaire ensuite"
+          - titre: "Le problème d'abord : le squelette que personne n'a choisi"
+            texte: >-
+              Demandez à un agent de démarrer le projet et il produira une arborescence en quinze
+              secondes. Elle sera correcte. Elle portera des dossiers nommés d'après la technologie,
+              un fichier de configuration avec des valeurs écrites en dur, et une commande de
+              lancement qui marche sur votre poste.
+
+              Le problème n'est pas que ce squelette soit mauvais. Le problème est qu'il devient la
+              norme. Le deuxième fichier se range comme le premier, le dixième comme le deuxième, et
+              au bout de deux semaines l'arborescence n'est plus une décision : c'est un fait. La
+              défaire coûte alors une journée de déplacements, de chemins d'import cassés et de tests
+              à réparer.
+
+              La conséquence concrète, mesurable chez vous dès la deuxième séance : si le dossier de
+              produit parle de ventes, de clôture et de comptes, et que le dépôt parle d'écrans,
+              d'interface de programmation et de base, personne ne pourra dire où vit une règle. Ni
+              vous, ni l'agent, ni la personne qui reprendra le projet.
+          - titre: "L'arborescence vient du dossier de produit"
+            texte: >-
+              Le périmètre de la partie III nomme trois tranches verticales : saisir et totaliser une
+              vente, clôturer la journée, servir un export mensuel. Ce sont trois noms de domaine, et
+              ce sont les trois dossiers de premier niveau du dépôt.
+
+              Chaque dossier porte tout ce qui concerne sa tranche : la règle, l'accès aux données,
+              la route, l'écran. On lit un dossier et on sait ce que la tranche fait. On supprime un
+              dossier et on supprime une fonctionnalité entière, sans laisser trois moitiés ailleurs.
+
+              La séance 02 reviendra sur le pourquoi, chiffres et sources à l'appui. Ici, la décision
+              se prend et s'écrit, parce qu'elle doit être prise avant le premier fichier de code. Une
+              arborescence écrite dans le fichier d'instructions du projet est une arborescence que
+              l'agent respecte ; une arborescence implicite est une arborescence qu'il réinvente à
+              chaque session.
+            code:
+              - titre: "L'arborescence du fil rouge, posée avant tout code"
+                langage: text
+                source: |
+                  caisse/
+                    ventes/        saisir et totaliser une vente
+                    cloture/       arrêter la journée et constater l'écart
+                    exports/       le fichier mensuel du comptable
+                    socle/         ce que les trois partagent, et rien d'autre
+                    scripts/       installer, lancer, tester
+                  tests/
+                  pyproject.toml
+                  .env.exemple
+                  CLAUDE.md
+          - titre: "Trois commandes, et aucune quatrième"
+            texte: >-
+              Un projet a trois gestes, et ils se nomment une fois pour toutes. Installer : depuis un
+              poste neuf, une seule commande rend le projet exécutable. Lancer : l'application démarre
+              ou dit en une phrase pourquoi elle ne démarre pas. Tester : la suite tourne et rend un
+              code de sortie, parce que c'est ce code qu'une chaîne d'intégration lit.
+
+              L'intérêt n'est pas l'élégance. Il est que l'agent arrête de deviner. Sans ces trois
+              commandes écrites, il essaie une invocation, puis une autre, puis finit par en fabriquer
+              une qui passe sur votre poste et nulle part ailleurs. Vous retrouverez cette invocation
+              inventée dans un commentaire, six jours plus tard, quand un collègue s'en servira.
+
+              Les trois commandes se déclarent à deux endroits, et les deux comptent : dans le dépôt,
+              sous forme de scripts qu'un humain peut lire, et dans le fichier d'instructions du
+              projet, sous forme de lignes que l'agent lit à chaque session. Le second sans le premier
+              donne une promesse ; le premier sans le second donne un script que personne n'appelle.
+            figures:
+              - nom: vca-trois-scripts.svg
+                legende: "Installer, lancer, tester : trois commandes écrites une fois, lues à chaque session"
+            code:
+              - titre: "Les trois scripts du fil rouge, dans leur forme la plus simple"
+                langage: bash
+                source: |
+                  # scripts/installer.sh
+                  set -euo pipefail
+                  python -m venv .venv
+                  .venv/bin/pip install -e .
+                  cp -n .env.exemple .env
+                  echo "Installé. Renseignez .env, puis scripts/lancer.sh"
+                  # sous Windows, les exécutables de l'environnement sont dans .venv/Scripts
+
+                  # scripts/lancer.sh
+                  set -euo pipefail
+                  # la configuration vient de .env, chargée ici et nulle part ailleurs
+                  set -a
+                  . ./.env
+                  set +a
+                  .venv/bin/python -m caisse
+
+                  # scripts/tester.sh
+                  set -euo pipefail
+                  .venv/bin/python -m pytest tests/
+          - titre: "La configuration sort du code, et le dépôt doit pouvoir devenir public"
+            texte: >-
+              Le recueil des douze facteurs, qui sert de référence commune depuis des années, écrit la
+              règle en une ligne : une application de ce type range sa configuration dans les variables
+              d'environnement. Ce cours en tire un partage, et ce partage lui appartient : ce qui change
+              d'un poste à l'autre sort du dépôt, ce qui est constant pour le métier y reste. L'adresse
+              de la base, les identifiants, l'adresse du service de paiement et le niveau de
+              journalisation sortent ; le taux d'une remise reste dans le code, avec sa règle.
+
+              La même page donne le test qui tranche, et c'est le seul dont vous avez besoin : le
+              dépôt pourrait-il devenir public à l'instant, sans livrer un seul identifiant ? Si la
+              réponse est non, la configuration n'est pas sortie du code. Ce test se pose en dix
+              secondes et il n'admet pas de réponse intermédiaire.
+
+              Elle note aussi pourquoi les fichiers de configuration ne suffisent pas : il reste facile
+              d'en verser un au dépôt par erreur. D'où la paire que ce cours impose. Un fichier
+              `.env` ignoré par le gestionnaire de version, qui porte les vraies valeurs. Un fichier
+              `.env.exemple` versionné, qui porte les noms des variables et aucune valeur. Le second
+              est la documentation de la configuration, et il est toujours à jour parce qu'il est lu
+              par celui qui installe.
+            figures:
+              - nom: vca-config-par-environnement.svg
+                legende: "Ce qui change d'un poste à l'autre sort du dépôt ; le test proposé par la source tranche seul"
+              - nom: python-secrets-hors-du-code.svg
+                legende: "Un secret écrit dans le code part avec le code, et reste dans l'historique après son retrait"
+          - titre: "Refuser de démarrer plutôt que démarrer à moitié"
+            texte: >-
+              Une variable manquante doit arrêter l'application au démarrage, avec le nom de la
+              variable dans le message. C'est une ligne de code, et elle économise des heures.
+
+              L'alternative est celle que l'agent écrit spontanément : une valeur de repli, pour que
+              la commande marche tout de suite. Vous obtenez une application qui démarre, qui se
+              connecte à une base vide, et qui ne dira rien avant la troisième heure de mise au point.
+              La valeur de repli est le défaut le plus coûteux de cette séance parce qu'il déplace la
+              panne loin de sa cause.
+
+              Le même raisonnement vaut pour les secrets. Une clé écrite dans le code part avec le
+              code, et elle reste dans l'historique du dépôt après qu'on l'a retirée du fichier. La
+              seule réponse valable, une fois la clé publiée, est de la révoquer. La retirer du
+              fichier ne la retire pas de l'historique.
+            code:
+              - titre: "La lecture de configuration qui refuse de deviner"
+                langage: python
+                source: |
+                  import os
+
+
+                  def requis(nom: str) -> str:
+                      """La valeur, ou un arrêt qui nomme la variable manquante.
+
+                      Aucune valeur de repli : une application à moitié configurée est
+                      une panne déplacée loin de sa cause.
+                      """
+                      valeur = os.environ.get(nom)
+                      if not valeur:
+                          raise SystemExit(
+                              f"Variable {nom} absente. Renseignez-la dans .env "
+                              f"(la liste complète est dans .env.exemple)."
+                          )
+                      return valeur
+
+
+                  ADRESSE_BASE = requis("CAISSE_BASE_URL")
+                  CLE_PAIEMENT = requis("CAISSE_CLE_PAIEMENT")
+          - titre: "Les dépendances se déclarent, ou elles se découvrent en production"
+            texte: >-
+              Le facteur consacré aux dépendances est net : une application de ce type ne compte jamais
+              sur la présence implicite d'un paquet installé sur la machine. Elle déclare tout, elle
+              isole l'exécution, et le bénéfice qu'il met en avant est exactement celui qui nous
+              intéresse ici : l'installation d'un nouvel arrivant devient courte.
+
+              En Python, la déclaration tient dans un seul fichier, `pyproject.toml`, qui porte quatre
+              tables : `[build-system]` pour l'outil de construction, `[project]` pour les
+              métadonnées et les dépendances, `[dependency-groups]` pour celles du développement,
+              `[tool]` pour la configuration des outils tiers. Ranger la configuration d'un outil sous
+              `[tool]` évite un fichier de plus à la racine, et un fichier de plus est un fichier que
+              l'agent oubliera de mettre à jour.
+
+              Le piège que l'agent fait vraiment : il importe une bibliothèque sans l'ajouter nulle
+              part, parce qu'elle est déjà installée sur votre poste. Le code marche chez vous. Il
+              tombe sur un import introuvable au premier poste neuf, et la chaîne d'intégration le
+              découvre avant votre collègue, ou après, selon votre chance.
+            figures:
+              - nom: vca-dependances-declarees.svg
+                legende: "Déclarer, isoler, figer : les trois gestes, et le fichier qui les porte en Python"
+          - titre: "Ce que le fichier d'instructions doit porter dès maintenant"
+            texte: >-
+              La partie II a appris à écrire ce fichier. Il change ici de contenu, parce que le dépôt
+              cesse d'être vide. Quatre choses y entrent, et elles sont toutes vérifiables par un
+              tiers.
+
+              L'arborescence, en quatre lignes, avec ce que chaque dossier contient. Les trois
+              commandes, écrites telles qu'on les tape. La règle de configuration, c'est-à-dire que
+              toute valeur variable passe par l'environnement et qu'aucune valeur de repli n'est
+              écrite. Et l'interdit qui compte le plus ici : ne pas créer de dossier de premier niveau
+              sans demander.
+
+              Ce quatrième point mérite son explication. Un agent qui ne trouve pas où ranger un
+              fichier en crée l'endroit. C'est raisonnable de sa part et c'est exactement ainsi qu'une
+              arborescence décidée le lundi porte sept dossiers le vendredi. L'interdit ne l'empêche
+              pas d'avoir raison : il l'oblige à le dire.
+            figures:
+              - nom: vc-ecrire-ses-instructions.svg
+                legende: "Ce qui mérite d'être dans un fichier d'instructions, et ce qui n'a rien à y faire"
+            tableaux:
+              - titre: "Les quatre lignes qui entrent dans le fichier d'instructions à cette séance"
+                entetes: ["Ce qu'on écrit", "Pourquoi maintenant", "Comment un tiers le vérifie"]
+                lignes:
+                  - ["L'arborescence et le rôle de chaque dossier", "Le premier fichier rangé fixe la norme des suivants", "Il compare l'arbre du dépôt aux quatre lignes"]
+                  - ["Les trois commandes, telles qu'on les tape", "Sinon l'agent en invente une qui ne marche que chez vous", "Il les tape sur un poste neuf"]
+                  - ["Toute valeur variable passe par l'environnement", "Une valeur de repli déplace la panne loin de sa cause", "Il cherche une adresse ou une clé dans le code"]
+                  - ["Aucun dossier de premier niveau sans demande", "Un agent qui ne sait pas où ranger crée l'endroit", "Il compte les dossiers de premier niveau"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : croire qu'un dépôt qui s'installe chez vous s'installe partout. Votre poste
+              porte dix ans d'outils, de variables et de chemins. La seule épreuve qui prouve quelque
+              chose est l'installation faite par quelqu'un d'autre, sur sa machine, sans que vous
+              répondiez à ses questions. Notez ce qu'il demande : chaque question est une ligne qui
+              manque.
+
+              Le deuxième : laisser le fichier d'exemple de configuration prendre du retard. Une
+              variable ajoutée au code et absente de `.env.exemple` est une panne garantie au prochain
+              poste neuf, et elle ne se voit dans aucun test. Le geste qui tient : chaque fois qu'une
+              variable entre dans le code, elle entre dans l'exemple dans le même lot.
+
+              Le troisième : commencer par ajouter des outils. Un formateur, un analyseur, un contrôle
+              de types, une chaîne d'intégration, avant même qu'une ligne de métier existe. Ces outils
+              sont utiles et ils viendront, mais une heure passée à les régler sur un dépôt vide est
+              une heure prise à la décision qui compte ici, qui est l'arborescence.
+            figures:
+              - nom: python-modules-arborescence.svg
+                legende: "Le sens unique des imports : l'habillage dépend du cœur, jamais l'inverse"
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : la première heure d'un dépôt décide de toutes les suivantes, parce que le premier
+              squelette devient la norme des fichiers suivants. L'arborescence se décide avant le
+              premier fichier de code, et elle vient du dossier de produit, pas de l'habitude de
+              l'agent.
+
+              Deux : un projet a trois commandes, installer, lancer, tester. Elles s'écrivent dans le
+              dépôt sous forme de scripts et dans le fichier d'instructions sous forme de lignes. Sans
+              elles, l'agent en invente une qui ne marche que sur votre poste.
+
+              Trois : la configuration est ce qui change d'un déploiement à l'autre, et elle vit dans
+              l'environnement. Le test qui tranche : le dépôt pourrait-il devenir public à l'instant
+              sans livrer un identifiant ? Une variable manquante arrête l'application en nommant la
+              variable, et aucune valeur de repli n'est écrite.
+
+              Quatre : les dépendances se déclarent complètement et s'isolent, parce qu'une
+              bibliothèque présente sur votre poste n'est pas une bibliothèque déclarée. Le dépôt se
+              juge à son installation par un tiers, sur un poste neuf, sans votre aide.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Le test de la publication. Devant n'importe quel fichier versionné, posez-vous une seule
+              question : si ce dépôt devenait public maintenant, qu'est-ce qui fuirait ? Cette question
+              remplace à elle seule toutes les listes de contrôle de secrets.
+
+              La règle du poste neuf. Toute instruction d'installation se juge sur une machine qui
+              n'est pas la vôtre. Si vous devez répondre à une question pendant l'installation, la
+              réponse manquait au dépôt, et elle y entre avant la fin de la séance.
+
+              La question du rangement. Avant d'accepter un fichier produit par l'agent, demandez-vous
+              dans quel dossier de domaine il vit, et pourquoi. Si la réponse est « dans un dossier
+              technique », le fichier est au mauvais endroit, et c'est le moment le moins cher pour le
+              déplacer.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les trois pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. Elles ne sont pas
+              citées pour l'autorité mais pour les phrases précises que cette séance reprend : la
+              définition de la configuration, le test de publication, et la liste des tables d'un
+              fichier de projet Python.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["The Twelve-Factor App, facteur III, 12factor.net/config", "Une application de ce type range sa configuration dans les variables d'environnement. Le test proposé : le dépôt pourrait-il devenir public à l'instant sans compromettre un identifiant ? Un fichier de configuration reste facile à verser au dépôt par erreur. Le partage entre configuration et constantes du métier est une lecture de ce cours", "Les sections sur la sortie de la configuration et sur le refus de démarrer"]
+                  - ["The Twelve-Factor App, facteur II, 12factor.net/dependencies", "Une application de ce type ne compte jamais sur la présence implicite d'un paquet installé sur la machine. Elle déclare tout, isole l'exécution, et l'installation d'un nouvel arrivant en devient courte", "La section sur les dépendances, et l'épreuve d'installation sur poste neuf"]
+                  - ["Python Packaging User Guide, « Writing your pyproject.toml », packaging.python.org/en/latest/guides/writing-pyproject-toml", "Le fichier pyproject.toml porte les tables build-system, project, dependency-groups et tool ; la dernière accueille la configuration des outils tiers", "La section sur les dépendances déclarées"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : reprenez le périmètre de la
+          partie III et écrivez l'arborescence de votre dépôt en quatre à six lignes, un dossier par
+          tranche verticale, avec en face ce que chaque dossier contiendra. Écrivez-la dans le fichier
+          d'instructions du projet avant de créer le moindre dossier.
+
+          Deuxième, quarante minutes : écrivez les trois scripts, installer, lancer, tester. Chacun
+          s'arrête à la première erreur et dit laquelle. Puis effacez votre environnement virtuel et
+          relancez l'installation depuis zéro, en chronométrant. Au delà de cinq minutes, une étape
+          manque dans le script et se fait de tête.
+
+          Troisième, quarante minutes : sortez du code toute valeur qui change d'un poste à l'autre.
+          Créez la paire `.env` et `.env.exemple`, et écrivez la lecture qui refuse de démarrer en
+          nommant la variable absente. Vérifiez en retirant une variable du fichier : le message doit
+          dire laquelle.
+
+          Quatrième, quarante minutes : donnez votre dépôt à un camarade et regardez-le l'installer
+          sans dire un mot. Notez chacune de ses questions et chacun de ses blocages. Chaque question
+          devient une ligne du dépôt avant la fin de la séance. Si vous êtes seul, faites l'épreuve
+          dans un conteneur neuf, ou sur un compte utilisateur créé pour l'occasion.
+        mise_en_situation: >-
+          Vous reprenez un dépôt commencé deux semaines plus tôt par quelqu'un qui a travaillé vite
+          avec un agent. Il y a douze dossiers de premier niveau, une adresse de base de données
+          écrite dans trois fichiers, et un fichier de notes qui donne quatre commandes de lancement,
+          dont deux ne marchent plus.
+
+          La tentation est de tout réorganiser le premier jour. Elle coûte deux jours et elle casse
+          le travail en cours de l'autre personne, qui n'a rien demandé.
+
+          Ce qui se fait au contraire en une demi-journée, et qui change tout : écrire les trois
+          commandes réelles, celles qui marchent aujourd'hui, et les poser dans le fichier
+          d'instructions. Sortir l'adresse de base de données des trois fichiers vers une seule
+          variable. Écrire l'arborescence cible à côté de l'arborescence actuelle, sans rien déplacer
+          encore. Ensuite seulement, déplacer un dossier par lot, avec les tests qui passent entre
+          chaque. Le piège de cette situation n'est pas le désordre : c'est de vouloir le corriger
+          d'un seul coup.
+        livrable: >-
+          Un dépôt initialisé, et quatre choses dedans. L'arborescence décidée, avec un fichier
+          `LISEZ-MOI.md` qui dit en quatre lignes ce que chaque dossier de premier niveau contient.
+          Les trois scripts, exécutables, chacun s'arrêtant à la première erreur. La paire `.env`
+          et `.env.exemple`, le premier ignoré par le gestionnaire de version et le second versionné,
+          avec la lecture qui refuse de démarrer sur variable absente. Un fichier
+          `installation.md` : le compte rendu de l'épreuve du poste neuf, avec les questions posées
+          par la personne qui a installé et la ligne ajoutée au dépôt pour chacune.
+
+          Est irrecevable : un dépôt dont l'arborescence de premier niveau ne correspond à aucune
+          ligne du périmètre de la partie III ; une adresse, une clé ou un identifiant trouvable dans
+          un fichier versionné ; un fichier `.env.exemple` qui ne liste pas toutes les variables lues
+          par le code ; un compte rendu d'installation sans aucune question notée.
+        quiz:
+          - question: "Selon le facteur consacré à la configuration, quel test dit si la configuration est bien sortie du code ?"
+            options:
+              - "Le projet démarre-t-il sans fichier de configuration ?"
+              - "Le dépôt pourrait-il devenir public à l'instant sans compromettre un seul identifiant ?"
+              - "Les variables sont-elles toutes écrites en majuscules ?"
+              - "La configuration tient-elle dans moins de vingt lignes ?"
+            bonnes: [2]
+            explication: >-
+              C'est le test proposé par la page, et il se pose en dix secondes. Il n'admet pas de
+              réponse intermédiaire : ou rien ne fuit, ou la configuration est encore dans le code.
+          - question: "Une variable d'environnement attendue est absente au démarrage. Que doit faire l'application ?"
+            options:
+              - "Prendre une valeur de repli écrite dans le code, pour que la commande marche"
+              - "Démarrer et journaliser un avertissement"
+              - "S'arrêter, en nommant la variable absente dans le message"
+              - "Demander la valeur sur l'entrée standard"
+            bonnes: [3]
+            explication: >-
+              La valeur de repli est le défaut le plus coûteux de la séance : elle déplace la panne
+              loin de sa cause, et la mise au point commence trois heures plus tard. L'arrêt nommé
+              coûte une ligne.
+          - question: "Pourquoi l'arborescence se décide-t-elle avant le premier fichier de code ?"
+            options:
+              - "Parce que les outils de construction l'exigent"
+              - "Parce qu'elle ne peut plus être modifiée ensuite"
+              - "Parce que le premier squelette devient la norme de tous les fichiers suivants"
+              - "Parce qu'un agent refuse de travailler dans un dépôt vide"
+            bonnes: [3]
+            explication: >-
+              Le deuxième fichier se range comme le premier, et le dixième comme le deuxième. Elle
+              reste modifiable, mais chaque jour de plus ajoute des imports, des tests et des chemins
+              à réparer.
+          - question: "Que dit le facteur consacré aux dépendances au sujet des paquets du système ?"
+            options:
+              - "Une application de ce type ne compte jamais sur la présence implicite d'un paquet installé sur la machine"
+              - "Les paquets du système sont préférables, parce qu'ils sont mis à jour par l'administrateur"
+              - "Seules les dépendances de production doivent être déclarées"
+              - "Les dépendances se déclarent après la première livraison"
+            bonnes: [1]
+            explication: >-
+              Déclaration et isolation vont ensemble. Le bénéfice mis en avant par la page est celui
+              qui compte ici : l'installation d'un nouvel arrivant devient courte, et elle devient
+              surtout reproductible.
+          - question: "Quelle épreuve prouve réellement qu'un dépôt s'installe ?"
+            options:
+              - "Relire le script d'installation ligne par ligne"
+              - "Faire relire le script par l'agent, qui signalera les étapes manquantes"
+              - "Réinstaller sur votre poste après avoir effacé l'environnement virtuel"
+              - "Faire installer par quelqu'un d'autre, sur sa machine, sans répondre à ses questions"
+            bonnes: [4]
+            explication: >-
+              Votre poste porte des années d'outils et de variables, et la réinstallation chez vous
+              ne les retire pas. Chaque question posée par l'autre personne est une ligne qui manque
+              au dépôt.
+      - num: "02"
+        title: "Une architecture proportionnée : organiser par domaine, séparer les responsabilités"
+        contenu: >-
+          Un agent à qui l'on demande une architecture en propose toujours une, et elle est toujours
+          plus grande que le projet. Cette séance apprend à proportionner : ranger par domaine plutôt
+          que par couche, tenir le sens des dépendances, et savoir quand une frontière de plus paie
+          son coût et quand elle le fait perdre. Elle produit une règle d'architecture courte, écrite
+          dans le dépôt, et un contrôle qui se fait en trente secondes sans aucun outil.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : ranger une application par domaine, et expliquer en une phrase
+              pourquoi le rangement par couche cesse de tenir au delà d'une certaine taille. Deux :
+              tenir le sens des dépendances, et le vérifier par une recherche de texte dans le dépôt.
+              Trois : décider, pour une frontière donnée, si elle paie son coût, et refuser celles qui
+              ne le paient pas.
+
+              Ce que cette séance ne fera pas : vous enseigner les microservices. Un premier lot se
+              tient dans un seul programme, et la séance explique pourquoi avec une source datée. Vous
+              repartez avec une règle d'architecture de six lignes et un contrôle qui tient en trente
+              secondes.
+            figures:
+              - nom: vca-par-domaine-ou-par-couche.svg
+                legende: "La même application rangée par couche, puis par domaine, et ce que chacun fait à la lecture"
+          - titre: "Le problème d'abord : l'architecture que vous n'avez pas demandée"
+            texte: >-
+              Posez la question à un agent : « quelle architecture pour cette application de caisse ? »
+              La réponse arrivera structurée, argumentée, et elle parlera de services séparés, de file
+              de messages et de passerelle d'interface. Rien n'y sera faux. Tout y sera hors de
+              proportion.
+
+              La raison est mécanique, et il faut la nommer : un agent répond avec ce qu'il a le plus
+              vu, et ce qu'il a le plus vu vient d'articles écrits par des équipes de cinquante
+              personnes sur des systèmes qui ont dix ans. Votre application a trois tranches
+              verticales et un utilisateur nommé. Ce ne sont pas deux échelles du même objet.
+
+              La conséquence concrète, et elle se mesure dès la semaine suivante : chaque frontière
+              coûte un fichier, un appel, une conversion et une relecture de plus. Dix frontières
+              inutiles, c'est une semaine de travail payée pour un besoin qui n'existe pas, et c'est
+              surtout dix endroits de plus où une règle peut se dédoubler.
+            figures:
+              - nom: vca-monolithe-modulaire.svg
+                legende: "Un seul programme aux modules nets, et ce que coûte le découpage en services décidé trop tôt"
+          - titre: "Par couche ou par domaine : la question est l'échelle"
+            texte: >-
+              Le découpage présentation, domaine, données est utile et il est ancien. La page de
+              référence qui le décrit en donne d'ailleurs l'avantage principal en une phrase : il
+              permet de réduire la portée de son attention, en pensant à une couche à la fois. Elle
+              ajoute que la séparation ouvre des coutures qui facilitent les tests.
+
+              Mais la même page pose une limite que l'on oublie toujours de citer : ce découpage ne
+              doit s'appliquer qu'à une granularité relativement petite. Quand une couche devient trop
+              grosse, la recommandation est explicite, il faut découper le premier niveau en modules
+              orientés domaine, chacun étant à l'intérieur organisé en couches.
+
+              C'est exactement la situation de votre application. Trois tranches verticales, chacune
+              avec son écran, sa route, sa règle et sa table. Au premier niveau, trois dossiers de
+              domaine : ventes, clôture, exports. À l'intérieur de chacun, les couches, si elles
+              servent. Le rangement par couche n'est donc pas une faute : c'est une échelle, et elle
+              n'est pas la vôtre au premier niveau.
+          - titre: "Le sens des dépendances, et le contrôle de trente secondes"
+            texte: >-
+              Une règle tient toute l'architecture de ce cours : les bords dépendent du centre, et le
+              centre ne connaît aucun bord. L'écran connaît la règle ; la règle ne connaît pas
+              l'écran. L'accès aux données connaît la règle ; la règle ne connaît pas la base.
+
+              Le patron qui porte cette idée est ancien et son intention est écrite noir sur blanc par
+              son auteur : permettre qu'une application soit menée indifféremment par des humains, par
+              des programmes, par des tests automatisés ou par des scripts, et qu'elle soit développée
+              et testée à l'écart des périphériques et des bases de données qu'elle utilisera
+              finalement. Le même texte définit un port en cinq mots : un port identifie une
+              conversation intentionnelle.
+
+              Le contrôle qui en découle ne demande aucun outil et tient en trente secondes. Cherchez
+              le nom de votre moteur de base de données dans le dossier du domaine. Cherchez le nom de
+              votre cadre web. S'ils y sont, la règle est rompue, et elle est rompue à un endroit
+              précis que la recherche vous a donné.
+            figures:
+              - nom: vca-sens-des-dependances.svg
+                legende: "Les bords dépendent du centre, et la recherche de texte qui le vérifie sans outil"
+              - nom: port-et-adaptateurs.svg
+                legende: "Un port, plusieurs systèmes derrière, et un domaine qui n'en connaît aucun"
+            code:
+              - titre: "Le contrôle du sens des dépendances, tel qu'on le tape"
+                langage: bash
+                source: |
+                  # aucun nom de technologie ne doit apparaître dans le domaine.
+                  # grep sort 0 quand il TROUVE : c'est la trouvaille qui doit faire échouer.
+                  if grep -rn "psycopg\|sqlalchemy\|fastapi\|flask\|django" caisse/*/domaine.py
+                  then
+                      echo "Dépendance interdite dans le domaine, aux lignes ci-dessus." >&2
+                      exit 1
+                  fi
+                  echo "Sens des dependances : tenu." 
+          - titre: "Quand une frontière paie son coût"
+            texte: >-
+              Une frontière de plus coûte quelque chose à chaque lecture, et il faut l'admettre avant
+              d'en poser une. Trois situations la rendent rentable, et une la rend coûteuse.
+
+              Elle paie quand la même règle est appelée par deux portes différentes : un écran et un
+              import de fichier, par exemple. Sans frontière, la règle se recopie, puis les deux
+              copies divergent, et personne ne sait laquelle fait foi. Elle paie quand le métier doit
+              se tester sans base ni réseau, parce qu'un test qui demande une base est un test qu'on
+              finit par ne plus lancer. Elle paie quand on sait déjà que la pièce extérieure changera :
+              un service de paiement, un format d'export imposé par un tiers.
+
+              Elle coûte, en revanche, quand il n'y a qu'une porte, un seul usage et aucun test en
+              attente. La couche ajoutée « au cas où » est une dette payée d'avance pour un besoin
+              incertain, et c'est précisément la forme que prend l'excès de zèle d'un agent.
+            figures:
+              - nom: vca-separation-qui-paie.svg
+                legende: "Trois cas où une frontière paie son coût, et le cas où elle le fait perdre"
+              - nom: python-coeur-partage.svg
+                legende: "Une règle, trois portes d'entrée : la frontière paie quand la règle est appelée deux fois"
+          - titre: "Pourquoi un seul programme, et ce que disent les sources"
+            texte: >-
+              Le découpage en services séparés demande une chose que personne n'a au début : de bonnes
+              frontières, et stables. L'article de référence sur le sujet le dit sans détour, les
+              services ne fonctionnent bien que si l'on arrive à des frontières bonnes et stables entre
+              eux, et il ajoute que même des architectes expérimentés, dans des domaines qu'ils
+              connaissent, ont la plus grande difficulté à les placer correctement au début.
+
+              La conséquence pratique est le cœur de cette séance. Dans un seul programme, une
+              frontière mal placée se corrige en déplaçant des fichiers, ce qui prend une matinée.
+              Entre deux services, la même correction traverse deux déploiements, deux bases et un
+              contrat réseau, ce qui prend une semaine et se repousse.
+
+              Le choix de ce cours est donc un seul programme, une seule base, des modules aux bords
+              écrits. Ce n'est pas un choix par défaut ni une concession pédagogique : c'est le choix
+              qui garde la possibilité de se tromper sans payer cher.
+          - titre: "Ce que cela donne sur le fil rouge"
+            texte: >-
+              Appliquée à la caisse de la pharmacie, la règle donne le tableau ci-dessous. Lisez-le
+              par la dernière colonne : elle dit ce qui arrive quand la frontière n'est pas posée, et
+              c'est elle qui justifie le coût.
+
+              Notez la ligne du calcul d'écart. C'est la seule règle du projet qui soit appelée par
+              deux portes, l'écran de clôture et l'export mensuel. C'est aussi la seule qui mérite
+              d'être isolée dès le premier lot. Les autres frontières attendront qu'un besoin les
+              demande.
+            tableaux:
+              - titre: "Trois frontières possibles, et le sort de chacune au premier lot"
+                entetes: ["Frontière envisagée", "Sort au premier lot", "Ce qui arrive si on ne la pose pas"]
+                lignes:
+                  - ["Calcul de l'écart de caisse isolé du stockage", "Posée", "La règle se recopie dans l'export, et les deux chiffres divergent"]
+                  - ["Accès aux données derrière un port nommé", "Posée", "Le domaine devient intestable sans base, donc les tests cessent de tourner"]
+                  - ["Service de paiement derrière un port", "Posée", "Un changement de prestataire touche l'écran, la règle et l'export"]
+                  - ["Chaque domaine exposé par son propre service", "Refusée", "Trois déploiements pour trois tranches, et des frontières figées trop tôt"]
+                  - ["Couche de présentation séparée du domaine", "Refusée au premier niveau", "Rien : à cette taille, elle ajoute des fichiers sans rien protéger"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : confondre « séparer » et « nommer ». Créer un dossier `services/` et y
+              poser des fonctions qui importent directement la base ne sépare rien. La frontière n'est
+              pas le dossier, c'est l'absence de dépendance. Le contrôle de trente secondes attrape ce
+              piège en une commande.
+
+              Le deuxième : demander à l'agent de proposer l'architecture. Il proposera, et bien.
+              Vous obtiendrez une architecture argumentée que personne n'assume, et vous découvrirez
+              au premier conflit que vous ne pouvez défendre aucune de ses frontières. La demande utile
+              est l'inverse : « quelles dépendances de mon domaine vers une technologie vois-tu dans ce
+              dossier ? » C'est une objection, elle se vérifie.
+
+              Le troisième : poser la règle et ne jamais la contrôler. Une règle d'architecture non
+              vérifiée tient trois semaines. La commande de recherche de cette séance entre dans le
+              script de test, où elle devient une ligne qui échoue au lieu d'une intention qui se
+              perd. C'est la partie VI qui en fera un vrai test ; ici, une ligne de script suffit à
+              prouver que la règle est tenable.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : un agent propose toujours une architecture plus grande que le projet, parce qu'il
+              répond avec ce qu'il a le plus vu, et ce qu'il a le plus vu vient de systèmes à dix ans
+              et cinquante personnes.
+
+              Deux : le découpage par couche est utile à petite granularité. La source qui le décrit
+              pose elle-même la limite : au delà, le premier niveau se découpe en modules orientés
+              domaine, chacun organisé en couches à l'intérieur.
+
+              Trois : les bords dépendent du centre, et le centre ne connaît aucun bord. L'intention
+              écrite du patron des ports est de mener la même application par un humain, un programme,
+              un test ou un script, et de la développer à l'écart de ses bases. Le contrôle tient en
+              une recherche de texte dans le dossier du domaine.
+
+              Quatre : une frontière paie quand la règle a deux portes, quand le métier doit se tester
+              sans base, ou quand la pièce extérieure changera. Sinon elle coûte. Et le premier lot
+              tient dans un seul programme, parce que personne ne place bien les frontières au début,
+              et qu'une frontière mal placée se corrige en une matinée dans un programme contre une
+              semaine entre deux services.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La recherche de trente secondes. Devant n'importe quel dépôt, cherchez le nom du moteur
+              de base de données dans le dossier du métier. Ce que la commande renvoie vous dit l'état
+              réel de l'architecture, et aucun schéma ne le dira mieux.
+
+              La question des deux portes. Avant de poser une frontière, demandez-vous qui appelle la
+              règle. Une porte : pas de frontière. Deux portes : frontière. Cette question remplace
+              toutes les discussions sur le bon niveau d'abstraction.
+
+              Le test du dossier supprimé. Prenez un dossier de domaine et demandez-vous ce qu'il
+              faudrait effacer ailleurs pour supprimer la fonctionnalité. Si la réponse tient dans ce
+              dossier, le rangement est bon. Si elle traverse quatre dossiers techniques, le rangement
+              est par couche, quoi qu'en disent les noms.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les deux pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. La première est
+              citée pour la limite qu'elle pose elle-même à sa propre recommandation, la seconde pour
+              un constat sur les frontières qui vaut d'être retenu tel quel.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Martin Fowler, « PresentationDomainDataLayering », martinfowler.com/bliki/PresentationDomainDataLayering.html", "Le découpage en trois couches réduit la portée de l'attention et ouvre des coutures utiles aux tests, mais ne vaut qu'à une granularité relativement petite ; au delà, le premier niveau se découpe en modules orientés domaine, organisés en couches à l'intérieur", "La section « par couche ou par domaine »"]
+                  - ["Alistair Cockburn, « Hexagonal Architecture », alistair.cockburn.us/hexagonal-architecture", "Intention du patron : mener la même application par des humains, des programmes, des tests automatisés ou des scripts, et la développer et la tester à l'écart de ses périphériques et de ses bases. Un port identifie une conversation intentionnelle", "La section sur le sens des dépendances"]
+                  - ["Martin Fowler, « MonolithFirst », martinfowler.com/bliki/MonolithFirst.html", "Les services séparés ne fonctionnent bien qu'avec de bonnes frontières stables, et même des architectes expérimentés en domaine connu ont la plus grande difficulté à les placer correctement au début", "La section « pourquoi un seul programme »"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, trente minutes : demandez à l'agent une architecture
+          pour votre application, sans rien préciser. Lisez sa réponse et comptez les frontières
+          proposées. Pour chacune, écrivez en une ligne qui appelle quoi, et barrez celles qui n'ont
+          qu'une porte. Gardez la liste barrée dans votre rendu : elle montre à quoi ressemble un excès
+          de zèle plausible.
+
+          Deuxième, cinquante minutes : rangez votre dépôt par domaine. Un dossier par tranche
+          verticale, et dedans ce qui concerne cette tranche. Déplacez les fichiers par lots, en
+          lançant les tests entre chaque lot. Notez combien de fichiers ont résisté au déplacement, et
+          pourquoi : ce sont vos vraies dépendances croisées.
+
+          Troisième, quarante minutes : isolez la seule règle du projet appelée par deux portes.
+          Écrivez-la dans le dossier de son domaine, sans aucun import de technologie, et faites-la
+          appeler par les deux portes. Lancez la recherche de trente secondes et corrigez jusqu'à ce
+          qu'elle ne renvoie rien.
+
+          Quatrième, trente minutes : écrivez la règle d'architecture du projet en six lignes au plus,
+          dans le fichier d'instructions. Puis ajoutez la commande de recherche au script de test, et
+          vérifiez qu'elle fait échouer le script quand vous introduisez volontairement un import
+          interdit dans le domaine.
+        mise_en_situation: >-
+          Le lot de la semaine est prêt. L'agent a produit une interface de programmation propre,
+          quatre routes, et il a glissé dans le dossier du domaine une fonction qui ouvre elle-même une
+          connexion à la base pour vérifier qu'un article existe. Tout marche. Les tests passent, parce
+          qu'ils tournent contre une vraie base.
+
+          Deux mauvaises réponses. Accepter, parce que c'est une seule ligne : la règle est rompue, et
+          la prochaine ligne arrivera avec le même argument. Refuser en invoquant l'architecture
+          hexagonale : vous avez raison et personne ne comprend ce que vous demandez.
+
+          La troisième réponse tient dans le contrôle de trente secondes. Lancez la recherche devant la
+          personne, montrez la ligne qui ressort, et posez la question concrète : « peux-tu lancer ce
+          test sans base de données ? » La réponse est non, et elle se vérifie en coupant la base.
+          L'argument qui tient n'est pas le nom du patron, c'est le test qui ne tourne plus.
+        livrable: >-
+          Un dépôt rangé par domaine, et trois fichiers. `architecture.md` : la règle du projet en six
+          lignes au plus, avec le sens des dépendances et la liste des frontières posées. `arbitrages.md` :
+          la liste des frontières proposées par l'agent, avec pour chacune le nombre de portes qui
+          appellent la règle, et la raison de la garder ou de la barrer. Le script de test complété par
+          la commande de contrôle du sens des dépendances.
+
+          Est irrecevable : un dossier de premier niveau dont le nom est une technologie ou une couche ;
+          une règle d'architecture qui ne nomme pas le sens des dépendances ; un contrôle de sens des
+          dépendances absent du script de test ; une frontière posée sans qu'on puisse nommer deux
+          appelants, une difficulté de test ou une pièce extérieure amenée à changer.
+        quiz:
+          - question: "Que dit la source citée au sujet du découpage présentation, domaine, données ?"
+            options:
+              - "Il doit toujours constituer le premier niveau d'un projet"
+              - "Il ne vaut qu'à une granularité relativement petite ; au delà, le premier niveau se découpe par domaine"
+              - "Il est dépassé et doit être remplacé par des services séparés"
+              - "Il ne s'applique qu'aux applications sans interface graphique"
+            bonnes: [2]
+            explication: >-
+              La page recommande le découpage en couches et pose elle-même sa limite : quand une couche
+              devient trop grosse, le premier niveau se découpe en modules orientés domaine, chacun
+              organisé en couches à l'intérieur.
+          - question: "Quelle est l'intention déclarée du patron des ports et adaptateurs ?"
+            options:
+              - "Réduire le nombre de fichiers d'un projet"
+              - "Permettre de remplacer la base de données sans migration"
+              - "Mener la même application par un humain, un programme, un test ou un script, et la tester à l'écart de ses bases"
+              - "Rendre le code compatible avec plusieurs langages"
+            bonnes: [3]
+            explication: >-
+              C'est l'intention écrite par son auteur, et elle explique le sens des dépendances : si le
+              domaine connaissait la base, aucun test ne pourrait le mener sans elle.
+          - question: "Quand une frontière supplémentaire paie-t-elle son coût ?"
+            options:
+              - "Quand la règle est appelée par deux portes différentes"
+              - "Quand le projet dépasse mille lignes"
+              - "Quand l'agent la propose avec une justification"
+              - "Toujours : une frontière de plus est toujours un gain de lisibilité"
+            bonnes: [1]
+            explication: >-
+              Deux portes, et la règle se recopierait sinon, puis les copies divergeraient. Les deux
+              autres cas qui paient sont le besoin de tester sans base, et la pièce extérieure dont on
+              sait déjà qu'elle changera.
+          - question: "Pourquoi ce cours construit-il un seul programme plutôt que des services séparés ?"
+            options:
+              - "Parce que les services séparés coûtent plus cher en hébergement"
+              - "Parce que les frontières sont mal placées au début, et qu'une correction coûte une matinée dans un programme contre une semaine entre deux services"
+              - "Parce que les services séparés ne se testent pas"
+              - "Parce qu'un agent ne sait pas écrire plusieurs programmes"
+            bonnes: [2]
+            explication: >-
+              La source citée le dit : même des architectes expérimentés en domaine connu placent mal
+              les frontières au début. Le seul programme garde la possibilité de se tromper sans payer
+              cher.
+          - question: "Comment vérifier en trente secondes que le sens des dépendances tient ?"
+            options:
+              - "Relire le schéma d'architecture du projet"
+              - "Compter les fichiers de chaque dossier"
+              - "Demander à l'agent s'il a respecté l'architecture"
+              - "Chercher le nom du moteur de base de données et du cadre web dans le dossier du domaine"
+            bonnes: [4]
+            explication: >-
+              Ce que la recherche renvoie dit l'état réel de l'architecture, et à un endroit précis. Un
+              schéma dit l'intention ; la recherche dit ce qui est écrit.
+      - num: "03"
+        title: "Modèle de données, contraintes et migrations"
+        contenu: >-
+          Une règle écrite dans le code se contourne par un import, un script d'administration ou une
+          console ouverte un dimanche. Une règle écrite dans la base ne se contourne pas. Cette séance
+          traduit les règles métier de la partie III en contraintes de schéma, choisit les types qui
+          ne mentent pas sur les montants, et apprend à faire évoluer un schéma qui porte déjà des
+          données. Elle nomme aussi les deux silences que l'agent laisse passer sans un mot.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : traduire une règle métier en contrainte de schéma, et reconnaître
+              celles qui ne peuvent pas l'être. Deux : choisir les types d'un montant, d'une date et
+              d'un identifiant sans laisser l'agent choisir à votre place. Trois : écrire une
+              migration qui s'applique sur une base qui contient déjà des lignes, et savoir ce qu'elle
+              bloque pendant qu'elle tourne.
+
+              Ce que cette séance ne fera pas : vous apprendre l'optimisation des requêtes. Les index
+              de performance viendront quand une lenteur sera mesurée, et pas avant. Vous repartez avec
+              un schéma contraint, une migration rejouable, et deux pièges silencieux désamorcés.
+            figures:
+              - nom: vca-quatre-contraintes.svg
+                legende: "Quatre contraintes, leur énoncé, et ce qu'elles empêchent sur le fil rouge"
+          - titre: "Le problème d'abord : la règle qui vit à deux endroits"
+            texte: >-
+              Le dossier de produit de la partie III porte six règles numérotées, et la première dit :
+              un article sans prix bloque la clôture, et le message nomme l'article. L'agent écrit cette
+              règle dans la fonction qui clôture la journée. C'est juste, et c'est insuffisant.
+
+              Trois chemins contournent cette fonction, et les trois existent dans un vrai projet.
+              L'import du catalogue, écrit trois semaines plus tard par quelqu'un d'autre. Le script
+              de reprise de données, lancé une fois à la mise en service. La console ouverte un
+              dimanche pour corriger une ligne. Aucun des trois ne passe par votre fonction, et les
+              trois peuvent écrire une ligne fautive.
+
+              La conséquence concrète est celle que la gérante constatera : une vente dont le total ne
+              correspond à rien, découverte au cahier de clôture, trois semaines après son
+              enregistrement. La donnée fausse survit au code qui l'a produite, et c'est ce qui
+              distingue une erreur de base de données d'une erreur d'application.
+          - titre: "Une contrainte dit ce qu'un type ne peut pas dire"
+            texte: >-
+              Le manuel de PostgreSQL ouvre son chapitre sur les contraintes par la raison même de
+              leur existence : les types limitent le genre de données stockées, mais pour beaucoup
+              d'applications la limite qu'ils apportent est trop grossière. L'exemple qu'il donne est
+              celui d'un prix, dont aucun type standard ne dit qu'il doit être positif.
+
+              Quatre contraintes suffisent à couvrir presque tout ce dont un premier lot a besoin.
+              `NOT NULL` : la valeur est obligatoire. `UNIQUE` : elle ne se répète pas. `CHECK` : une
+              condition doit tenir, et elle peut porter sur plusieurs colonnes de la même ligne.
+              `REFERENCES` : la ligne visée existe, ce que le manuel appelle maintenir l'intégrité
+              référentielle entre deux tables.
+
+              Un détail de ce manuel mérite d'être su avant d'en avoir besoin : par défaut, deux
+              valeurs nulles ne sont pas considérées comme égales dans la comparaison d'une contrainte
+              d'unicité. Une colonne unique qui accepte le nul laisse donc entrer plusieurs lignes
+              nulles. La clause `NULLS NOT DISTINCT` change ce comportement, et elle s'écrit au moment
+              de la déclaration.
+            code:
+              - titre: "Les règles de la partie III, écrites dans le schéma du fil rouge"
+                langage: sql
+                source: |
+                  CREATE TABLE article (
+                      code         text    PRIMARY KEY,
+                      libelle      text    NOT NULL,
+                      prix_fcfa    numeric NOT NULL CHECK (prix_fcfa > 0)
+                  );
+
+                  CREATE TABLE vente (
+                      id           bigserial PRIMARY KEY,
+                      ouverte_le   timestamptz NOT NULL,
+                      close_le     timestamptz,
+                      CHECK (close_le IS NULL OR close_le >= ouverte_le)
+                  );
+
+                  CREATE TABLE ligne_vente (
+                      vente_id     bigint  NOT NULL REFERENCES vente ON DELETE CASCADE,
+                      article_code text    NOT NULL REFERENCES article ON DELETE RESTRICT,
+                      quantite     integer NOT NULL CHECK (quantite > 0),
+                      prix_unitaire numeric NOT NULL CHECK (prix_unitaire > 0),
+                      PRIMARY KEY (vente_id, article_code)
+                  );
+            figures:
+              - nom: source-schema-entites.png
+                legende: "Un schéma entité-association réel : les tables, leurs clés primaires, les clés étrangères et les cardinalités. C'est sous cette forme qu'un modèle se discute, avant de devenir les contraintes de cette section. Entity-Relationship Model (diagram), Wooptoo, Public domain, https://commons.wikimedia.org/wiki/File:Entity-Relationship_Model_(diagram).png"
+          - titre: "Un montant ne se range pas dans un flottant"
+            texte: >-
+              Le manuel est net sur ce point, et il vaut d'être cité parce que la phrase est courte :
+              le type exact est spécialement recommandé pour stocker des montants monétaires et
+              d'autres quantités où l'exactitude est requise. Il décrit à l'inverse les types à
+              virgule flottante comme inexacts, à précision variable, et il précise que certaines
+              valeurs ne peuvent pas être converties exactement et sont donc stockées approchées.
+
+              La même page ajoute une phrase que l'on retrouve au moment du débogage : comparer deux
+              valeurs flottantes pour l'égalité peut ne pas fonctionner comme attendu. C'est exactement
+              ce qui se passe à la clôture, quand le total calculé ne vaut pas le total attendu à un
+              franc près, et qu'aucun test ne le reproduit. La règle R2 du dossier de produit demande
+              que le total de clôture soit la somme des lignes saisies, sans arrondi : elle n'est
+              tenable que si les lignes sont stockées dans un type exact.
+
+              Le piège que l'agent fait vraiment : il choisit un flottant pour un prix, parce que
+              c'est le type que le langage propose en premier et parce que la plupart des exemples
+              qu'il a vus font ainsi. Le défaut ne se voit pas sur trois articles. Il se voit sur
+              trente clôtures, dans le cahier de la pharmacie, avec un écart d'un franc que personne
+              n'explique.
+            figures:
+              - nom: vca-montant-exact.svg
+                legende: "Deux types pour un montant, et la phrase du manuel qui tranche entre les deux"
+          - titre: "Le silence de SQLite sur les clés étrangères"
+            texte: >-
+              Voici le fait le plus coûteux de cette séance, et il est écrit dans le manuel de SQLite :
+              les contraintes de clé étrangère sont désactivées par défaut, pour compatibilité
+              ascendante, et doivent donc être activées séparément pour chaque connexion à la base.
+
+              Lisez la conséquence lentement. Vous écrivez `REFERENCES` dans votre table. La base
+              accepte la déclaration, qui est valide. Et elle ne vérifie rien. Une ligne de vente
+              pointant un article qui n'existe pas entre sans erreur, et vous la découvrirez à
+              l'affichage, quand un libellé manquera.
+
+              L'activation se fait par une seule instruction, `PRAGMA foreign_keys = ON`, et le
+              manuel insiste sur le point qui coûte : elle vaut par connexion. Un script
+              d'administration qui ouvre sa propre connexion écrit sans contrainte, même si
+              l'application, elle, l'a activée. Le manuel conseille d'ailleurs aux développeurs
+              prudents de ne faire aucune supposition sur l'état par défaut et d'activer ou désactiver
+              explicitement selon le besoin.
+            figures:
+              - nom: vca-cles-etrangeres-eteintes.svg
+                legende: "Déclarée, acceptée, et pourtant pas vérifiée : le silence de SQLite et la ligne qui le lève"
+            code:
+              - titre: "L'activation, posée une fois pour toutes à l'ouverture d'une connexion"
+                langage: python
+                source: |
+                  import sqlite3
+
+
+                  def connexion(chemin: str) -> sqlite3.Connection:
+                      """Une connexion qui vérifie ses clés étrangères.
+
+                      Le réglage vaut par connexion : toute ouverture de base passe
+                      par cette fonction, y compris les scripts d'administration.
+                      """
+                      cnx = sqlite3.connect(chemin)
+                      cnx.execute("PRAGMA foreign_keys = ON")
+                      return cnx
+
+
+                  # le contrôle qui prouve que le réglage a pris, et qui tient en une ligne
+                  assert connexion(":memory:").execute("PRAGMA foreign_keys").fetchone()[0] == 1
+          - titre: "Une migration est un journal, pas un script jetable"
+            texte: >-
+              La documentation de Django donne la formule la plus utile sur le sujet, et elle vaut
+              quel que soit votre outil : il faut penser les migrations comme un système de gestion de
+              versions pour le schéma de la base. Les fichiers produits vivent dans le dépôt et sont
+              conçus pour y être versionnés et distribués avec le code.
+
+              Quatre gestes suffisent, et ils ont des noms dans tous les outils du domaine. Produire
+              une migration à partir d'un changement de modèle. L'appliquer et la retirer. Afficher le
+              SQL qu'elle exécutera, ce qui est le geste de relecture le plus rentable de cette séance.
+              Lister les migrations et leur état, pour savoir où en est une base donnée.
+
+              Afficher le SQL avant d'appliquer n'est pas une précaution de principe. C'est le seul
+              moment où vous verrez qu'un renommage de champ a été compris comme une suppression suivie
+              d'une création, ce qui efface une colonne de données sans rien signaler.
+            figures:
+              - nom: python-migrations.svg
+                legende: "Le modèle change, la migration est générée, relue et versionnée, puis les bases suivent"
+          - titre: "Ajouter une colonne obligatoire sur une table qui a des lignes"
+            texte: >-
+              C'est le cas qui demande une manœuvre, et il arrive dès la deuxième semaine. Le manuel
+              donne les deux faits qui l'expliquent. Quand aucune contrainte n'est précisée à l'ajout
+              d'une colonne, la valeur par défaut est le nul : les lignes déjà présentes reçoivent donc
+              un nul. Et la pose d'une obligation sur une colonne existante ne peut s'appliquer que si
+              aucune ligne de la table ne porte un nul dans cette colonne. Les deux ensemble disent
+              pourquoi l'obligation ne peut pas être posée au même moment que la colonne.
+
+              La manœuvre en trois temps règle le cas sans surprise. Un : ajouter la colonne sans
+              contrainte, en acceptant le nul. Deux : remplir les lignes anciennes, pendant que le
+              code écrit déjà la valeur pour les nouvelles. Trois : poser la contrainte d'obligation.
+              Le manuel de PostgreSQL précise ce que coûte ce troisième temps : ajouter une contrainte
+              de vérification ou d'obligation demande de parcourir la table pour s'assurer que les
+              lignes existantes la respectent, mais n'exige pas de réécrire la table.
+
+              Le même manuel donne la raison de surveiller la durée : une modification de table prend
+              par défaut un verrou exclusif. Pendant qu'elle tourne, personne d'autre ne touche la
+              table. Il ajoute une distinction utile : ajouter une colonne avec une valeur par défaut
+              constante ne réécrit pas la table, alors qu'une valeur par défaut qui change à chaque
+              appel la réécrit entièrement, index compris.
+            figures:
+              - nom: vca-migration-en-trois-temps.svg
+                legende: "Trois temps pour une colonne obligatoire, et ce que chacun coûte en blocage"
+            code:
+              - titre: "La manœuvre en trois temps, écrite telle qu'elle se joue"
+                langage: sql
+                source: |
+                  -- Temps 1 : la colonne entre, nullable. Rien n'est bloqué longtemps.
+                  ALTER TABLE vente ADD COLUMN caissier text;
+
+                  -- Temps 2 : les lignes anciennes sont remplies, par paquets si la table est grosse.
+                  UPDATE vente SET caissier = 'inconnu' WHERE caissier IS NULL;
+
+                  -- Temps 3 : la contrainte est posée. La table est parcourue, pas réécrite.
+                  ALTER TABLE vente ALTER COLUMN caissier SET NOT NULL;
+          - titre: "Ce qu'une contrainte ne peut pas dire"
+            texte: >-
+              Toutes les règles du dossier de produit ne se traduisent pas en contraintes, et vouloir
+              les y forcer produit du schéma illisible. La frontière est nette, et elle se dit en une
+              phrase : une contrainte parle d'une ligne, ou de la relation entre deux tables. Elle ne
+              parle pas du temps, ni de qui agit, ni d'un calcul sur un ensemble de lignes.
+
+              « Le prix est positif » se met en contrainte. « La date de clôture ne précède pas
+              l'ouverture » se met en contrainte, parce que les deux colonnes sont sur la même ligne.
+              « Une clôture est définitive » ne s'y met pas : c'est une question d'opération autorisée,
+              et elle appartient à la séance 04. « Deux clôtures ne peuvent pas exister le même jour »
+              s'y met, par une contrainte d'unicité sur la date.
+
+              Ce qui ne se met pas en contrainte ne disparaît pas : cela devient une règle du domaine,
+              au sens de la séance 02. La partie III a annoncé que cette partie écrirait le test des
+              règles qui ne doivent jamais être violées, et c'est à cette séance et à la suivante qu'il
+              s'écrit, une règle à la fois. La discipline de test complète, elle, est le sujet de la
+              partie VI. Le tableau ci-dessous fait le tri pour le fil rouge.
+            tableaux:
+              - titre: "Les règles du dossier de produit, et où chacune vit"
+                entetes: ["Règle écrite en partie III", "Où elle vit", "Pourquoi là"]
+                lignes:
+                  - ["Un article du catalogue porte un prix positif", "Contrainte NOT NULL et CHECK", "Elle porte sur une seule ligne, et aucun chemin ne doit la contourner"]
+                  - ["R1. Un article sans prix bloque la clôture, et le message le nomme", "Règle de domaine, plus la contrainte ci-dessus", "Une contrainte ne sait pas rédiger un message ni bloquer une opération"]
+                  - ["Une ligne de vente pointe un article existant", "Contrainte REFERENCES", "C'est l'intégrité référentielle entre deux tables"]
+                  - ["Une seule clôture par journée", "Contrainte UNIQUE sur la date", "Une seule colonne suffit à l'exprimer"]
+                  - ["Une quantité vendue est strictement positive", "Contrainte CHECK", "Une condition sur une colonne de la ligne"]
+                  - ["R3. Une clôture est définitive, on saisit une correction", "Règle de domaine", "Une contrainte ne sait pas qui agit ni dans quel ordre"]
+                  - ["R2. Le total de clôture est la somme des lignes, sans arrondi", "Règle de domaine", "Un calcul sur un ensemble de lignes, pas sur une ligne"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : relire la migration et non le SQL qu'elle produira. Le fichier de migration
+              est lisible et rassurant. Le SQL, lui, dit ce qui sera réellement exécuté, et c'est le
+              seul endroit où l'on voit si une colonne est supprimée puis recréée là où l'on croyait la
+              renommer. La différence tient en une colonne de données perdue, et la vérification coûte
+              une commande.
+
+              Le deuxième : modifier la base à la main pour débloquer une situation. La migration
+              suivante partira alors d'un état qu'aucun fichier ne décrit, et elle échouera chez vous
+              ou, pire, chez quelqu'un d'autre. Si une correction manuelle est inévitable, elle devient
+              une migration dans le même lot.
+
+              Le troisième : croire qu'un test vert prouve que la contrainte est active. Sur SQLite
+              elle peut être déclarée et éteinte, et le test qui insère une ligne fautive passera sans
+              rien dire. Le contrôle qui prouve quelque chose est l'inverse : insérer volontairement
+              une ligne qui viole la contrainte, et exiger l'erreur. Une contrainte qu'on n'a jamais
+              vue refuser une ligne n'est pas une contrainte vérifiée.
+            figures:
+              - nom: python-rouge-puis-vert.svg
+                legende: "Un contrôle qui n'a jamais échoué ne prouve rien : faites refuser la ligne fautive une fois"
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : une règle écrite seulement dans le code se contourne par un import, un script de
+              reprise ou une console. La donnée fausse survit au code qui l'a produite, et c'est ce qui
+              distingue une erreur de base d'une erreur d'application.
+
+              Deux : les types limitent le genre de données, mais la limite qu'ils donnent est trop
+              grossière, et c'est la raison d'être des contraintes. Quatre suffisent au premier lot :
+              obligation, unicité, vérification, référence. Et une colonne unique qui accepte le nul
+              laisse entrer plusieurs lignes nulles, sauf mention explicite.
+
+              Trois : un montant se range dans un type exact, spécialement recommandé pour les
+              montants monétaires, et jamais dans un flottant, qui est inexact par construction et dont
+              l'égalité peut ne pas tenir. Sur SQLite, les clés étrangères sont désactivées par défaut
+              et s'activent par connexion.
+
+              Quatre : une migration est un journal versionné du schéma, relu avant d'être appliqué, et
+              le geste de relecture qui compte est l'affichage du SQL. Une colonne obligatoire s'ajoute
+              en trois temps sur une table qui porte déjà des lignes, et toute modification de table
+              prend par défaut un verrou exclusif.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question des trois chemins. Devant une règle que l'agent vient d'écrire dans une
+              fonction, demandez-vous par où d'autre une ligne pourrait entrer. Import, script de
+              reprise, console. Si l'un des trois passe à côté de la règle, la règle appartient aussi
+              au schéma.
+
+              Le test du refus. Une contrainte ne compte que si vous l'avez vue refuser une ligne. Une
+              fois, à la main, en insérant volontairement la ligne fautive. Trente secondes, et vous
+              savez si elle est active.
+
+              La règle du nombre qui se verse. Tout nombre qui finit par être versé, payé ou facturé se
+              range dans un type exact. Si vous hésitez, posez-vous la question : ce nombre
+              apparaîtra-t-il un jour sur un reçu ? Alors il ne vit pas dans un flottant.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les quatre pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. Les trois
+              premières sont des manuels de référence, consultés pour des phrases précises et non pour
+              leur autorité ; la quatrième pour une formule qui vaut quel que soit l'outil employé.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["PostgreSQL, « Constraints », postgresql.org/docs/current/ddl-constraints.html", "Les types limitent le genre de données, mais cette limite est trop grossière pour beaucoup d'applications. Par défaut, deux valeurs nulles ne sont pas comparées égales dans une contrainte d'unicité. Une clé étrangère maintient l'intégrité référentielle entre deux tables", "Les sections sur les quatre contraintes et sur ce qu'une contrainte ne peut pas dire"]
+                  - ["PostgreSQL, « Numeric Types », postgresql.org/docs/current/datatype-numeric.html", "Le type exact est spécialement recommandé pour les montants monétaires et les quantités où l'exactitude est requise ; les types à virgule flottante sont inexacts, à précision variable, et comparer deux de leurs valeurs pour l'égalité peut ne pas fonctionner comme attendu", "La section sur le type d'un montant"]
+                  - ["SQLite, « SQLite Foreign Key Support », sqlite.org/foreignkeys.html", "Les contraintes de clé étrangère sont désactivées par défaut, pour compatibilité ascendante, et doivent être activées séparément pour chaque connexion, par PRAGMA foreign_keys", "La section sur le silence de SQLite"]
+                  - ["PostgreSQL, « ALTER TABLE », postgresql.org/docs/current/sql-altertable.html", "Un verrou exclusif est pris sauf mention contraire. Sans contrainte précisée, la valeur par défaut d'une colonne ajoutée est le nul. La pose d'une obligation sur une colonne existante n'est possible que si aucune ligne n'y porte un nul. Ajouter une contrainte de vérification ou d'obligation parcourt la table sans la réécrire ; une valeur par défaut volatile, elle, la réécrit avec ses index", "La section sur la colonne obligatoire en trois temps"]
+                  - ["Django, « Migrations », docs.djangoproject.com/en/stable/topics/migrations", "Les migrations sont à penser comme un système de gestion de versions pour le schéma de la base ; leurs fichiers sont conçus pour être versionnés et distribués avec le code", "La section sur la migration comme journal"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : reprenez les règles métier écrites
+          en partie III et classez-les en deux colonnes, celles qui deviennent des contraintes et celles
+          qui restent des règles de domaine. Pour chacune de la première colonne, écrivez la contrainte.
+          Pour chacune de la seconde, écrivez en une ligne pourquoi une contrainte ne saurait l'exprimer.
+
+          Deuxième, quarante minutes : écrivez le schéma de vos trois ou quatre tables, avec les types
+          et les contraintes. Puis, pour chaque contrainte, insérez à la main une ligne qui la viole et
+          exigez l'erreur. Notez celles qui n'ont pas refusé : vous venez de trouver vos vrais défauts.
+
+          Troisième, quarante minutes : ajoutez une colonne obligatoire à une table qui contient déjà
+          une vingtaine de lignes, en trois temps. Avant d'appliquer, affichez le SQL de chaque
+          migration et lisez-le. Notez tout écart entre ce que vous attendiez et ce que le SQL dit.
+
+          Quatrième, trente minutes : demandez à l'agent de renommer une colonne du schéma, puis
+          affichez le SQL produit avant d'appliquer. Lisez-le en cherchant une suppression suivie d'une
+          création là où vous attendiez un renommage, et notez ce que vous trouvez. Puis écrivez le
+          test de la règle R1 du dossier de produit, celui que la partie III a annoncé pour cette
+          partie : la clôture est refusée quand un article n'a pas de prix, et le message nomme
+          l'article.
+        mise_en_situation: >-
+          La mise en service approche. Le caissier vous appelle : deux ventes du mois dernier affichent
+          un article vide, et le total ne correspond à rien. Vous regardez la base : les lignes
+          existent, elles pointent un code article qui n'est dans aucune table.
+
+          Votre première réaction sera de chercher le bug dans le code de saisie. Vous ne le trouverez
+          pas, parce qu'il n'y est pas : la saisie refuse bien les articles inconnus. Les deux lignes
+          viennent de l'import du catalogue de la semaine précédente, qui ouvre sa propre connexion.
+
+          Ce qui se fait, dans l'ordre. D'abord constater, en une instruction, si la contrainte est
+          active sur la connexion de l'import. Ensuite corriger les deux lignes, par une migration et
+          non à la main. Enfin, déplacer l'ouverture de connexion dans la fonction unique de la séance,
+          pour qu'aucun chemin ne puisse plus ouvrir une base sans ses contraintes. Le piège de cette
+          situation n'est pas la donnée fausse : c'est de la corriger sans fermer le chemin qui l'a
+          produite.
+        livrable: >-
+          Un schéma versionné, et trois fichiers. `schema.sql` ou les modèles équivalents : les tables
+          du premier lot, avec leurs types et leurs contraintes. `regles-et-contraintes.md` : les
+          règles de la partie III en deux colonnes, celles devenues des contraintes et celles restées
+          règles de domaine, avec la raison pour chacune. `epreuves.md` : pour chaque contrainte, la
+          ligne fautive insérée à la main et le message d'erreur obtenu, recopié tel quel. Les fichiers
+          de migration, versionnés, dont une migration en trois temps pour une colonne obligatoire.
+
+          Est irrecevable : un montant rangé dans un type à virgule flottante ; une contrainte dont
+          aucune épreuve ne montre le refus ; une base SQLite sans activation explicite des clés
+          étrangères à l'ouverture ; une correction de données faite à la main et non par une migration.
+        quiz:
+          - question: "Pourquoi écrire une règle métier dans le schéma, alors qu'elle est déjà dans le code ?"
+            options:
+              - "Parce que la base est plus rapide que le code"
+              - "Parce que l'import, le script de reprise et la console ne passent pas par votre fonction"
+              - "Parce que les contraintes dispensent d'écrire des tests"
+              - "Parce que le code change plus souvent que le schéma"
+            bonnes: [2]
+            explication: >-
+              Trois chemins contournent la fonction de saisie dans un vrai projet, et les trois peuvent
+              écrire une ligne fautive. La donnée fausse survit ensuite au code qui l'a produite.
+          - question: "Que dit le manuel de SQLite au sujet des clés étrangères ?"
+            options:
+              - "Elles sont actives dès que la table est déclarée avec REFERENCES"
+              - "Elles ne sont pas prises en charge par ce moteur"
+              - "Elles sont désactivées par défaut et s'activent séparément pour chaque connexion"
+              - "Elles s'activent une fois pour toutes dans le fichier de base"
+            bonnes: [3]
+            explication: >-
+              La déclaration est acceptée et rien n'est vérifié. L'activation passe par une instruction
+              à l'ouverture, et elle vaut par connexion : un script d'administration qui ouvre la sienne
+              écrit sans contrainte.
+          - question: "Dans quel type range-t-on le prix d'un article ?"
+            options:
+              - "Un type à virgule flottante en double précision, pour la précision"
+              - "Un type texte, pour garder le format d'affichage"
+              - "Un type exact, celui que le manuel recommande pour les montants monétaires"
+              - "Un type à virgule flottante en simple précision, pour économiser de la place"
+            bonnes: [3]
+            explication: >-
+              Le manuel décrit les flottants comme inexacts, à précision variable, et prévient que leur
+              égalité peut ne pas tenir. Il recommande explicitement le type exact pour les montants.
+          - question: "Comment ajoute-t-on une colonne obligatoire à une table qui contient déjà des lignes ?"
+            options:
+              - "D'un seul coup, en acceptant que les lignes anciennes soient supprimées"
+              - "En trois temps : colonne nullable, remplissage des lignes anciennes, puis contrainte d'obligation"
+              - "En recréant la table et en recopiant les données"
+              - "En désactivant les contraintes pendant la migration"
+            bonnes: [2]
+            explication: >-
+              D'un seul coup, la migration demande une valeur pour des lignes qui n'en ont pas et
+              s'arrête. Le troisième temps parcourt la table pour vérifier les lignes existantes, sans
+              la réécrire.
+          - question: "Quel geste permet de voir ce qu'une migration va réellement exécuter ?"
+            options:
+              - "Relire le fichier de migration produit"
+              - "Afficher le SQL que la migration exécutera, avant de l'appliquer"
+              - "Lancer la suite de tests après la migration"
+              - "Comparer le nombre de lignes avant et après"
+            bonnes: [2]
+            explication: >-
+              Le fichier de migration est lisible et rassurant ; le SQL dit ce qui sera exécuté. C'est
+              le seul endroit où l'on voit si une colonne est supprimée puis recréée là où l'on croyait
+              la renommer, et cela coûte une commande.
+  - title: "Bloc 2 — La tranche verticale"
+    modules:
+      - num: "04"
+        title: "API, validation côté serveur, erreurs et contrats"
+        contenu: >-
+          Le navigateur conseille, le serveur décide : c'est toute la séance, et c'est la ligne que
+          l'agent franchit le plus souvent. On y valide à la frontière une seule fois, on y vérifie le
+          droit à chaque requête, on y choisit un code de refus que la norme définit, et on y donne aux
+          erreurs une forme publiée plutôt qu'une forme maison. Le contrat de l'interface s'écrit avant
+          le code, et il sert ensuite à la partie VI pour éprouver ce qui a été livré.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : valider une entrée à la frontière, une seule fois, et faire entrer
+              dans le domaine des données dont il n'a plus à douter. Deux : choisir un code de refus
+              qui dit la vérité, en s'appuyant sur les définitions de la norme et non sur l'habitude.
+              Trois : donner à toutes vos erreurs une seule forme, celle d'une norme publiée, pour que
+              l'écran les traite d'une seule façon.
+
+              Ce que cette séance ne fera pas : installer une discipline de test. La pyramide, les
+              doublures et le piège des tests affaiblis appartiennent à la partie VI. La partie III a
+              toutefois annoncé que les règles qui ne doivent jamais être violées recevraient leur test
+              ici : chaque règle critique en reçoit donc un, écrit à la main, et rien de plus.
+            figures:
+              - nom: vca-codes-qui-tranchent.svg
+                legende: "Cinq codes de refus, et la définition que la norme donne à chacun"
+          - titre: "Le problème d'abord : la validation qui n'a jamais eu lieu"
+            texte: >-
+              L'écran demande une quantité et refuse les lettres. Le champ est bien fait, le message
+              est clair, et la démonstration est convaincante. Puis quelqu'un envoie la même requête
+              sans passer par la page, avec un outil en ligne de commande, et la quantité vaut moins
+              trois.
+
+              Ce n'est pas un scénario d'attaque sophistiqué. Le recueil de bonnes pratiques de l'OWASP
+              le pose en une phrase : la validation côté client est contournable, et elle sert au
+              confort de saisie. La validation qui engage se fait sur le serveur, même quand le
+              navigateur vérifie déjà les mêmes champs.
+
+              La conséquence concrète pour la pharmacie : une ligne de vente à quantité négative, un
+              total faux, et un écart de caisse que personne ne saura expliquer. Le défaut n'est pas
+              dans le calcul, il est à l'endroit où personne n'a regardé.
+            figures:
+              - nom: python-double-validation.svg
+                legende: "Le navigateur conseille, le serveur décide : la seule validation qui engage est la seconde"
+          - titre: "Valider à la frontière, une fois, et nulle part ailleurs"
+            texte: >-
+              La règle tient en une phrase : tout ce qui vient de l'extérieur passe par un modèle
+              d'entrée, à la porte, et au delà de cette porte plus personne ne vérifie. Les types sont
+              contrôlés une fois, les bornes une fois, les formats une fois.
+
+              L'intérêt n'est pas l'économie de lignes. Il est que la vérification cesse de diverger.
+              Valider dans chaque fonction coûte cher, et surtout finit par produire deux règles
+              légèrement différentes, dont personne ne sait laquelle fait foi. Un seul endroit, un seul
+              énoncé, une seule chose à corriger quand la règle change.
+
+              Le choix de ce que l'on accepte compte autant que le lieu. Le même recueil de l'OWASP est
+              explicite : il faut définir ce que l'application accepte et rejeter ce qui sort de ces
+              règles, plutôt que de tenter de reconnaître toute chaîne malveillante. Il donne même
+              l'exemple qui ferme la discussion : interdire l'apostrophe rejette des noms légitimes sans
+              rendre une requête sûre pour autant.
+            figures:
+              - nom: python-frontiere-validation.svg
+                legende: "Un modèle d'entrée à la porte, et aucun contrôle au delà : le cœur ne reçoit que des données saines"
+            code:
+              - titre: "La porte d'entrée d'une ligne de vente, sur le fil rouge"
+                langage: python
+                source: |
+                  from dataclasses import dataclass
+                  from decimal import Decimal, InvalidOperation
+
+
+                  class EntreeInvalide(Exception):
+                      """Refus de la frontière : le champ fautif est nommé."""
+
+                      def __init__(self, champ: str, raison: str) -> None:
+                          super().__init__(raison)
+                          self.champ = champ
+                          self.raison = raison
+
+
+                  @dataclass(frozen=True)
+                  class LigneVenteEntrante:
+                      article_code: str
+                      quantite: int
+                      prix_unitaire: Decimal
+
+                      @classmethod
+                      def depuis(cls, brut: dict) -> "LigneVenteEntrante":
+                          code = str(brut.get("article_code") or "").strip()
+                          if not code:
+                              raise EntreeInvalide("article_code", "Code article absent.")
+
+                          # un entier, et rien qui s'y convertisse de loin : 3.9 et True sont refusés
+                          quantite = brut.get("quantite")
+                          if not isinstance(quantite, int) or isinstance(quantite, bool):
+                              raise EntreeInvalide("quantite", "Quantité attendue en nombre entier.")
+                          if quantite <= 0:
+                              raise EntreeInvalide("quantite", "La quantité vendue est au moins 1.")
+
+                          # Decimal accepte « Infinity » et « NaN » : les deux doivent être refusés ici
+                          try:
+                              prix = Decimal(str(brut["prix_unitaire"]))
+                          except (KeyError, InvalidOperation):
+                              raise EntreeInvalide("prix_unitaire", "Prix attendu en nombre.")
+                          if not prix.is_finite() or prix <= 0:
+                              raise EntreeInvalide("prix_unitaire", "Le prix unitaire est un nombre positif.")
+                          return cls(code, quantite, prix)
+          - titre: "Le droit se vérifie à chaque requête, et sur l'objet demandé"
+            texte: >-
+              Le recueil de l'OWASP consacré à l'autorisation pose deux phrases qui méritent d'être
+              retenues telles quelles. La permission doit être validée correctement à chaque requête. Et,
+              pour éviter toute interprétation large : valider correctement les permissions sur la
+              simple majorité des requêtes ne suffit pas.
+
+              Deux autres règles du même texte tiennent ce chapitre. L'application est configurée pour
+              refuser l'accès par défaut, ce qui veut dire qu'une route nouvelle est fermée tant que
+              personne ne l'ouvre. Et les développeurs ne doivent jamais s'appuyer sur des contrôles
+              d'accès faits du côté client : un bouton caché, une adresse non publiée ou un identifiant
+              difficile à deviner ne protègent rien.
+
+              Le piège que l'agent fait vraiment, et il le fait presque toujours : il filtre
+              correctement la liste par compte, puis sert la fiche de détail sans refaire le contrôle.
+              Le texte de l'OWASP nomme la famille, ce sont les références directes d'objet non
+              sécurisées, et il donne la parade en une ligne : effectuer le contrôle d'accès à chaque
+              requête, pour l'objet précis auquel on accède.
+
+              L'épreuve qui tranche tient en deux minutes et ne demande aucun outil : changez le numéro
+              dans l'adresse pour celui d'un autre compte, et regardez la réponse.
+            figures:
+              - nom: vca-droit-a-chaque-requete.svg
+                legende: "Ce qui ne protège rien, ce qui protège, et l'épreuve de deux minutes qui tranche"
+              - nom: python-roles-permissions.svg
+                legende: "Le droit se vérifie là où la donnée est servie, pas à l'endroit où elle est affichée"
+          - titre: "Choisir un code de refus que la norme définit"
+            texte: >-
+              La norme HTTP donne à chaque code une définition d'une ligne, et ces définitions
+              départagent mieux que n'importe quelle convention d'équipe. Quatre-cents : le serveur ne
+              peut pas ou ne veut pas traiter la requête, à cause de quelque chose qui est perçu comme
+              une faute du client. Quatre-cent-trois : le serveur a compris la requête et refuse de la
+              satisfaire. Quatre-cent-quatre : le serveur n'a pas trouvé de représentation courante, ou
+              bien n'est pas disposé à en révéler l'existence.
+
+              Quatre-cent-neuf désigne un conflit avec l'état courant de la ressource visée, et la norme
+              y ajoute une obligation souvent oubliée : le serveur devrait produire un contenu portant
+              assez d'information pour qu'un utilisateur reconnaisse la source du conflit. Un conflit
+              annoncé sans sa cause n'aide personne.
+
+              Quatre-cent-vingt-deux est le plus utile et le moins connu. La norme le définit ainsi : le
+              serveur comprend le type de contenu de la requête, la syntaxe de ce contenu est correcte,
+              mais il n'a pas pu traiter les instructions qu'il contenait. C'est exactement le cas d'une
+              quantité négative : le format est bon, le sens ne l'est pas.
+
+              Un dernier point, qui relève autant de la sécurité que du choix de code : la norme prévoit
+              qu'un serveur voulant cacher l'existence d'une ressource interdite puisse répondre
+              quatre-cent-quatre à la place de quatre-cent-trois. C'est une décision de produit, elle se
+              prend une fois, et elle s'écrit.
+          - titre: "Une erreur est un contrat, et il existe déjà"
+            texte: >-
+              Chaque équipe réinvente son format d'erreur, et chaque écran apprend à lire un format de
+              plus. Une norme publiée règle la question depuis des années : la RFC 9457, intitulée
+              « Problem Details for HTTP APIs », parue en juillet 2023 et remplaçant la RFC 7807. Son
+              objectif déclaré est d'éviter d'avoir à définir de nouveaux formats de réponse d'erreur
+              pour chaque interface.
+
+              Cinq membres composent un détail de problème. `type` : une adresse qui identifie le type
+              de problème. `status` : le code HTTP produit par le serveur pour cette occurrence.
+              `title` : un résumé court et lisible du type de problème. `detail` : une explication
+              lisible, propre à cette occurrence. `instance` : une adresse qui identifie cette
+              occurrence précise.
+
+              La norme prévoit elle-même l'extension : une définition de type de problème peut ajouter
+              des membres qui lui sont propres, et un client doit ignorer les extensions qu'il ne
+              reconnaît pas. Vous pouvez donc nommer le champ fautif dans la réponse sans rien casser.
+
+              Ce que cela change pour l'écran de la séance 05 est net : un seul code de lecture pour
+              toutes les erreurs, quel que soit le refus qui les a produites.
+            figures:
+              - nom: vca-erreur-en-contrat.svg
+                legende: "Les cinq membres d'un détail de problème, tels que la norme les définit"
+              - nom: python-erreur-metier.svg
+                legende: "La frontière traduit la panne technique en message utile ; le cœur ne voit que des données saines"
+            code:
+              - titre: "Le refus en forme maison : chaque écran apprend à la lire, et elle change de route en route"
+                langage: json
+                source: |
+                  {"ok": false, "msg": "quantite invalide"}
+              - titre: "Le même refus en forme normalisée, avec un membre d'extension qui nomme le champ"
+                langage: json
+                source: |
+                  {
+                    "type": "https://caisse.exemple/problemes/quantite-invalide",
+                    "title": "Quantité de vente invalide",
+                    "status": 422,
+                    "detail": "La quantité vendue est au moins 1. Reçu : -3.",
+                    "instance": "/ventes/1842/lignes",
+                    "champ": "quantite"
+                  }
+          - titre: "Le contrat de l'interface s'écrit avant le code"
+            texte: >-
+              Le contrat liste les chemins, les méthodes, la forme de chaque entrée, la forme de chaque
+              réponse et les codes de refus possibles. La spécification OpenAPI, dans sa version 3.2.1
+              publiée le 10 septembre 2026, revendique exactement cet usage : décrire une interface HTTP
+              de façon indépendante du langage, de sorte qu'un consommateur puisse comprendre le service
+              sans accéder au code source, sans documentation et sans écouter le trafic réseau.
+
+              L'ordre compte plus que l'outil. Un contrat écrit après coup ne dément plus rien : il
+              recopie ce que le code fait, défauts compris, et il donne l'illusion d'une relecture.
+              Écrit avant, il devient la demande que l'on donne à l'agent, et l'écart entre le contrat
+              et le code produit devient visible.
+
+              Ce que le contrat ne porte pas mérite d'être dit, parce que c'est là que l'agent comble
+              les silences : les règles métier derrière un appel, qui a le droit d'appeler quoi, ce qui
+              se passe en cas de panne, et la durée réelle d'une réponse. Ces quatre points s'écrivent à
+              côté, en toutes lettres, exactement comme la partie III le demandait pour les maquettes.
+            figures:
+              - nom: vca-contrat-openapi.svg
+                legende: "Ce que le contrat porte, ce qu'il ne porte pas, et ce que la spécification revendique"
+          - titre: "Les quatre refus du fil rouge, décidés une fois"
+            texte: >-
+              Le tableau ci-dessous fige les décisions de l'interface de la caisse. Il tient sur une
+              page et il se relit à chaque nouvelle route. Lisez-le par la dernière colonne : c'est la
+              raison tirée de la norme, et c'est elle qui empêche la discussion de recommencer au
+              prochain lot.
+
+              Notez la dernière ligne. Servir une vente qui appartient à une autre pharmacie n'est pas
+              un refus de droit affiché comme tel : c'est une ressource dont on ne reconnaît pas
+              l'existence. La norme l'autorise explicitement, et c'est une décision de produit, prise ici
+              et écrite.
+            tableaux:
+              - titre: "Les refus de l'interface de caisse, et la raison de chaque code"
+                entetes: ["Situation", "Code", "Raison tirée de la norme"]
+                lignes:
+                  - ["Le corps de la requête n'est pas du JSON valide", "400", "Une faute perçue du côté de l'appelant, de syntaxe"]
+                  - ["La quantité vaut moins trois", "422", "Le type est compris, la syntaxe est correcte, l'instruction ne peut pas être traitée"]
+                  - ["On tente de rouvrir une clôture, que la règle R3 déclare définitive", "403", "Le serveur a compris la requête et refuse de la satisfaire"]
+                  - ["Une clôture existe déjà pour cette journée", "409", "Conflit avec l'état courant de la ressource, et le corps dit d'où vient le conflit"]
+                  - ["Une vente demandée appartient à une autre officine", "404", "Le serveur n'est pas disposé à révéler l'existence de la ressource"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : renvoyer un code de réussite après avoir étouffé une erreur. C'est le défaut
+              le plus difficile à trouver, parce que rien ne le signale : l'appelant croit avoir réussi,
+              la donnée n'est pas écrite, et la panne se manifeste trois écrans plus loin. Un bloc qui
+              rattrape toutes les exceptions et renvoie une réponse vide produit exactement cela.
+
+              Le deuxième : valider deux fois le même champ, à deux endroits, avec deux règles
+              légèrement différentes. La séance pose un seul lieu de validation précisément pour éviter
+              cela, et c'est pourtant ce que l'agent ajoute spontanément quand on lui demande de
+              « sécuriser » une fonction : un contrôle de plus, au milieu du domaine.
+
+              Le troisième : laisser le message d'erreur en dire trop. Un refus qui précise « ce compte
+              existe mais le mot de passe est faux » renseigne qui demande. La norme vous laisse le
+              choix, et le choix s'écrit : le même message pour les deux cas, et le détail dans le
+              journal du serveur, jamais dans la réponse.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : la validation du navigateur est contournable, et elle sert au confort de saisie. La
+              validation qui engage se fait sur le serveur, à la frontière, une seule fois, et le domaine
+              ne revérifie rien. Ce qui est accepté se définit par une liste de ce qui passe, jamais par
+              une liste de ce qui est interdit.
+
+              Deux : la permission se valide à chaque requête, et sur l'objet précis demandé. La valider
+              sur la majorité des requêtes ne suffit pas, l'accès est refusé par défaut, et aucun
+              contrôle du côté client ne compte. Le piège réel est la liste bien filtrée suivie d'une
+              fiche servie sans contrôle.
+
+              Trois : la norme HTTP définit chaque code en une ligne, et ces définitions départagent.
+              Quatre-cent-vingt-deux dit « syntaxe correcte, instruction intraitable », quatre-cent-neuf
+              exige que le corps dise d'où vient le conflit, et un serveur peut répondre
+              quatre-cent-quatre pour ne pas révéler l'existence d'une ressource interdite.
+
+              Quatre : une erreur a déjà sa forme publiée, celle de la RFC 9457, avec ses cinq membres.
+              Et le contrat de l'interface s'écrit avant le code, parce qu'écrit après il recopie les
+              défauts du code au lieu de les démentir.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              L'épreuve du numéro changé. Devant n'importe quelle route qui sert une fiche, changez
+              l'identifiant dans l'adresse pour celui d'un autre compte. Deux minutes, aucun outil, et
+              vous savez si le contrôle d'accès existe à l'endroit qui sert la donnée.
+
+              La question de la syntaxe. Devant un refus, demandez-vous si la requête était mal écrite
+              ou bien écrite. Mal écrite : quatre-cents. Bien écrite mais insensée : quatre-cent-vingt-deux.
+              Cette seule question range presque tous les cas.
+
+              La règle du lieu unique. Avant d'accepter un contrôle ajouté par l'agent, demandez-vous
+              où le même champ est déjà validé. S'il l'est à la frontière, le nouveau contrôle est une
+              seconde règle qui divergera, et il se retire.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les cinq pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. Deux sont des
+              normes, deux des recueils de pratiques de sécurité, et la dernière une spécification
+              d'interface. Toutes sont citées pour des phrases précises que cette séance reprend.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["RFC 9110, « HTTP Semantics », section 15.5, rfc-editor.org/rfc/rfc9110.html", "400 : une faute perçue du côté du client. 403 : le serveur a compris et refuse. 404 : rien trouvé, ou rien qu'il accepte de révéler. 409 : conflit avec l'état courant, et le corps doit dire d'où il vient. 422 : type compris, syntaxe correcte, instruction intraitable", "La section sur le choix d'un code de refus, et le tableau du fil rouge"]
+                  - ["RFC 9457, « Problem Details for HTTP APIs », juillet 2023, rfc-editor.org/rfc/rfc9457.html", "Un format publié pour les erreurs d'interface HTTP, qui remplace la RFC 7807 et évite d'en définir un nouveau par projet. Cinq membres : type, status, title, detail, instance", "La section sur l'erreur comme contrat"]
+                  - ["OWASP, Authorization Cheat Sheet, cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", "La permission se valide correctement à chaque requête ; la valider sur la majorité des requêtes ne suffit pas ; l'accès est refusé par défaut ; les contrôles du côté client ne sont jamais décisifs ; le contrôle porte sur l'objet précis accédé", "La section sur le droit à chaque requête"]
+                  - ["OWASP, Input Validation Cheat Sheet, cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html", "La validation côté client est contournable et sert au retour immédiat ; on valide sur le serveur même quand le navigateur vérifie les mêmes champs ; on définit ce que l'application accepte plutôt que de reconnaître toute chaîne malveillante", "Les sections sur le problème d'abord et sur la validation à la frontière"]
+                  - ["OpenAPI Specification 3.2.1, publiée le 10 septembre 2026, spec.openapis.org/oas/latest.html", "Une interface HTTP décrite de façon indépendante du langage, comprise sans accès au code source, sans documentation et sans écoute du trafic réseau", "La section sur le contrat écrit avant le code"]
+                  - ["RFC 9457, section 3.2, « Extension Members »", "Une définition de type de problème peut étendre l'objet avec des membres qui lui sont propres, et un client doit ignorer les extensions qu'il ne reconnaît pas", "La section sur l'erreur comme contrat, pour le champ qui nomme le champ fautif"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, quarante minutes : écrivez le contrat de deux routes
+          de votre application avant d'écrire la moindre ligne de code. Chemins, méthodes, forme de
+          l'entrée, forme de la réponse, et la liste des codes de refus avec la situation qui les
+          déclenche. Donnez ce contrat à l'agent comme demande, et comparez ensuite ce qu'il a produit
+          avec ce que vous aviez écrit.
+
+          Deuxième, cinquante minutes : posez une frontière de validation unique pour l'une de vos
+          routes, avec un modèle d'entrée qui nomme le champ fautif. Puis envoyez quatre requêtes
+          malformées depuis la ligne de commande, sans passer par l'écran, et vérifiez que chacune reçoit
+          le code que votre tableau prévoit.
+
+          Troisième, trente minutes : faites l'épreuve du numéro changé sur toutes vos routes qui servent
+          une fiche. Notez celles qui répondent, et corrigez-les avant la fin de la séance. Gardez la
+          trace des réponses obtenues avant et après correction.
+
+          Quatrième, trente minutes : convertissez toutes vos erreurs à la forme de la RFC 9457, avec un
+          membre d'extension qui nomme le champ fautif. Puis écrivez le test des règles R2 et R3 du
+          dossier de produit, celles qui ne doivent jamais être violées : le total de clôture vaut la
+          somme des lignes, et une clôture ne se rouvre pas. Deux tests, pas davantage.
+        mise_en_situation: >-
+          La recette approche. Vous montrez l'application à la gérante, et elle demande à voir ce qui se
+          passe en cas d'erreur. Vous saisissez une quantité négative : l'écran refuse proprement.
+          Satisfaite, elle passe à autre chose.
+
+          Le lendemain, le caissier appelle. Une vente du matin porte une ligne à moins deux, et le total
+          de la journée est faux. Personne n'a tapé moins deux dans l'écran.
+
+          Ce qui se fait, et dans cet ordre. D'abord reproduire sans l'écran, en envoyant la requête
+          directement : la réponse dira si le serveur valide ou non. Ensuite regarder d'où vient la
+          requête réelle, et vous trouverez une tablette dont le champ numérique accepte le signe moins
+          sur son clavier. Enfin poser la validation à la frontière du serveur, et seulement après
+          corriger l'écran. Le piège de cette situation n'est pas la tablette : c'est d'avoir cru
+          qu'une démonstration à l'écran prouvait quelque chose sur le serveur.
+        livrable: >-
+          Une interface qui sert deux routes au moins, et quatre fichiers. `contrat.yaml` ou son
+          équivalent : les chemins, les entrées, les réponses et les codes de refus, écrit avant le code
+          et daté. `refus.md` : le tableau des situations de refus de votre application, avec le code
+          retenu et la raison tirée de la norme pour chacun. `erreurs.md` : la forme normalisée de vos
+          erreurs, avec un exemple complet par code. `droits.md` : le résultat de l'épreuve du numéro
+          changé sur chaque route, avant et après correction.
+
+          Est irrecevable : une validation faite uniquement dans l'écran ; une route qui sert une fiche
+          sans contrôle du droit sur l'objet demandé ; un format d'erreur maison inventé pour le projet ;
+          un contrat écrit après le code et daté du même jour que lui ; une réponse de réussite renvoyée
+          après une exception rattrapée.
+        quiz:
+          - question: "Pourquoi valider sur le serveur alors que le navigateur vérifie déjà le champ ?"
+            options:
+              - "Parce que le navigateur est plus lent"
+              - "Parce que la validation côté client est contournable : une requête peut arriver sans passer par votre page"
+              - "Parce que le navigateur ne connaît pas les types"
+              - "Parce que la norme HTTP l'exige"
+            bonnes: [2]
+            explication: >-
+              Le recueil de l'OWASP le dit en une phrase : la validation du client est contournable et
+              sert au retour immédiat. Un outil en ligne de commande suffit à envoyer la requête
+              directement.
+          - question: "Une requête bien formée demande une quantité de vente négative. Quel code renvoyer ?"
+            options:
+              - "400, parce que la requête est fautive"
+              - "409, parce qu'il y a conflit"
+              - "422, parce que la syntaxe est correcte mais l'instruction ne peut pas être traitée"
+              - "500, parce que le serveur ne peut pas continuer"
+            bonnes: [3]
+            explication: >-
+              C'est la définition même que la norme donne au 422 : le type de contenu est compris, la
+              syntaxe du contenu est correcte, et le serveur n'a pas pu traiter les instructions
+              contenues.
+          - question: "Que dit le recueil de l'OWASP sur la fréquence de vérification des permissions ?"
+            options:
+              - "Une vérification à la connexion suffit si la session est signée"
+              - "Valider correctement les permissions sur la majorité des requêtes ne suffit pas"
+              - "La vérification se fait au chargement de la page"
+              - "Elle peut être déléguée au client si celui-ci est une application interne"
+            bonnes: [2]
+            explication: >-
+              La formule est volontairement sans échappatoire. Elle vise le défaut réel : la liste bien
+              filtrée par compte, suivie d'une fiche de détail servie sans refaire le contrôle sur
+              l'objet demandé.
+          - question: "Quels sont les membres d'un détail de problème, selon la RFC 9457 ?"
+            options:
+              - "code, message, stack, timestamp"
+              - "error, reason, hint, retry"
+              - "type, status, title, detail, instance"
+              - "ok, msg, field, level"
+            bonnes: [3]
+            explication: >-
+              Cinq membres, définis par une norme publiée en juillet 2023 qui remplace la RFC 7807. Un
+              champ propre à votre domaine, comme le nom du champ fautif, s'ajoute sans casser la lecture.
+          - question: "Pourquoi écrire le contrat de l'interface avant le code ?"
+            options:
+              - "Parce que les outils de génération l'exigent"
+              - "Parce qu'il remplace la documentation technique"
+              - "Parce qu'écrit après, il recopie ce que le code fait, défauts compris, et ne dément plus rien"
+              - "Parce qu'il permet de se passer de tests"
+            bonnes: [3]
+            explication: >-
+              Écrit avant, il devient la demande donnée à l'agent, et l'écart entre contrat et code
+              produit devient visible. Écrit après, il donne l'illusion d'une relecture.
+      - num: "05"
+        title: "Interface, formulaires, navigation et états"
+        contenu: >-
+          La carte des écrans et le système de design de la partie III deviennent ici des écrans qui
+          fonctionnent. Cette séance branche le formulaire sur le domaine, rend les cinq états que
+          l'agent oublie, et traite le refus comme un cas normal plutôt que comme un accident. Elle
+          s'appuie sur trois critères de la norme d'accessibilité qui portent précisément sur la
+          saisie, et elle mesure au lieu d'affirmer.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : brancher un formulaire sur le domaine sans y recopier une seule
+              règle, et faire remonter un refus du serveur jusqu'au champ qui l'a causé. Deux : rendre
+              les cinq états d'un écran, et prouver trois d'entre eux sans écrire de code. Trois :
+              tenir trois critères nommés de la norme d'accessibilité sur vos formulaires, et vérifier
+              chacun sans outil.
+
+              Ce que cette séance ne fera pas : refaire le travail d'interface de la partie III. La
+              carte des écrans, les états et le système de design existent déjà. Ici, ils passent
+              l'épreuve du code produit, et c'est là qu'on découvre ce qui n'avait pas été décidé.
+            figures:
+              - nom: vce-cinq-etats-d-un-ecran.svg
+                legende: "Les cinq états d'un écran, et celui que l'agent dessine quand on ne lui demande rien"
+          - titre: "Le problème d'abord : le formulaire qui repart vide"
+            texte: >-
+              Le caissier saisit six articles. Il se trompe sur la quantité du quatrième. Le serveur
+              refuse, et la page revient : le message est en haut, les six lignes ont disparu, et le
+              client attend devant le comptoir.
+
+              Ce n'est pas une sévérité, c'est un défaut. L'information était arrivée au serveur, elle
+              était dans la requête, et la renvoyer à l'écran ne coûtait rien. Ce qui a coûté, c'est de
+              ne pas l'avoir demandé.
+
+              La conséquence est mesurable au chronomètre, et c'est ainsi qu'on la défend : comptez les
+              champs à retaper après un refus. Au dessus de zéro, le lot n'est pas fini. Cette mesure
+              vaut mieux que toute discussion sur l'ergonomie, parce qu'elle ne se discute pas.
+            figures:
+              - nom: vca-saisie-conservee.svg
+                legende: "Ce que produit un agent pressé, ce qu'on demande par écrit, et la mesure qui tranche"
+          - titre: "L'écran recueille, le domaine décide"
+            texte: >-
+              La règle de la séance 02 se vérifie ici en pratique. L'écran rassemble ce que la personne
+              a saisi, l'envoie, et affiche ce qui revient. Il ne calcule pas le total, il ne décide pas
+              si une quantité est acceptable, il ne connaît pas le seuil qui bloque une clôture.
+
+              La tentation est forte de recopier une règle dans l'écran « pour aller plus vite », et
+              l'agent la recopie volontiers quand on lui demande d'améliorer le retour utilisateur. Le
+              résultat est toujours le même : deux règles, l'une dans l'écran, l'autre dans le domaine,
+              qui divergent au premier changement. L'écran affiche alors un total que le serveur
+              refuse, et personne ne comprend pourquoi.
+
+              Ce que l'écran a le droit de faire, et qui n'est pas une règle métier : vérifier qu'un
+              champ obligatoire est rempli, qu'un nombre est un nombre, qu'une date est une date. C'est
+              du confort de saisie, cela évite un aller-retour, et cela n'engage rien. La frontière est
+              nette : tout ce qui demande de connaître le métier vit dans le domaine.
+            figures:
+              - nom: python-formulaire-vers-coeur.svg
+                legende: "Le formulaire recueille, le cœur décide, et le refus revient désigner le champ fautif"
+          - titre: "Trois critères de la norme, et ils portent sur la saisie"
+            texte: >-
+              La norme d'accessibilité WCAG 2.2 porte trois critères qui concernent directement un
+              formulaire, et deux sont de niveau A, c'est-à-dire le socle.
+
+              Le critère 3.3.2, Labels or Instructions, niveau A, tient en une phrase : des libellés ou
+              des instructions sont fournis quand le contenu demande une saisie. La page qui l'explique
+              ajoute que ces libellés doivent rester disponibles de façon persistante, ce qui exclut
+              l'étiquette qui disparaît dès qu'on tape dans le champ.
+
+              Le critère 3.3.1, Error Identification, niveau A : si une erreur de saisie est détectée
+              automatiquement, l'élément en erreur est identifié, et l'erreur est décrite à
+              l'utilisateur sous forme de texte. Deux obligations, donc, et la seconde est celle qu'on
+              oublie : décrite en texte, pas signalée par une bordure rouge.
+
+              Le critère 3.3.3, Error Suggestion, niveau AA : si une erreur de saisie est détectée
+              automatiquement et que des suggestions de correction sont connues, elles sont fournies,
+              sauf si cela compromettrait la sécurité ou l'objet du contenu. « Le code article n'existe
+              pas » devient « Le code PARA-12 n'existe pas. Vouliez-vous dire PARA-120 ? » quand le
+              domaine sait le dire, et la réserve de la norme explique pourquoi un refus de connexion,
+              lui, ne suggère rien.
+            figures:
+              - nom: vca-formulaire-qui-dit-l-erreur.svg
+                legende: "Trois critères de la norme qui portent sur la saisie, leur énoncé et leur niveau"
+          - titre: "Ce qui change sans que rien ne bouge"
+            texte: >-
+              Un quatrième critère mérite une section à lui, parce qu'il vise un défaut que personne ne
+              voit en regardant l'écran. Le critère 4.1.3, Status Messages, de niveau AA, demande que
+              les messages d'état soient déterminables par programme, par un rôle ou une propriété, de
+              façon à pouvoir être présentés par une aide technique sans recevoir le focus.
+
+              L'intention en est claire : rendre les personnes attentives aux changements importants du
+              contenu qui ne reçoivent pas le focus. « Trois articles ajoutés », « Enregistré », « Deux
+              erreurs à corriger » sont des messages d'état. Ils apparaissent, et rien ne bouge
+              autrement.
+
+              La conséquence concrète est qu'un texte qui apparaît sans être annoncé n'existe que pour
+              qui regarde l'écran. Sur une caisse de pharmacie, cela touche aussi le caissier qui
+              regarde le client en tapant : il entend, ou il ne sait pas. Et l'agent ne pose jamais ces
+              annonces de lui-même, parce qu'elles ne se voient pas sur une capture d'écran.
+            figures:
+              - nom: vca-message-d-etat.svg
+                legende: "Trois messages d'état du fil rouge, et ce que la norme demande pour qu'ils atteignent tout le monde"
+          - titre: "La navigation suit la carte, et les retours se décident"
+            texte: >-
+              La carte des écrans de la partie III porte des flèches, et chaque flèche pose une question
+              que personne n'a encore tranchée. Où revient-on après avoir enregistré ? Que voit-on quand
+              on arrive sans être connecté ? Où va-t-on après une clôture ?
+
+              Ces questions se tranchent ici, parce que le code les tranche de toute façon. Un agent qui
+              ne sait pas où renvoyer après un enregistrement renvoie sur la même page, parce que c'est
+              le moindre effort. Le caissier se retrouve alors devant un formulaire vide, sans savoir si
+              sa vente est passée.
+
+              Un parcours mérite une mention à part, celui de la page protégée. Une personne qui demande
+              un écran sans être connectée est envoyée vers la connexion, puis ramenée à l'écran qu'elle
+              demandait. Le détour tient dans un paramètre, et il est invisible pour elle. Sans ce
+              paramètre, elle atterrit sur un écran d'accueil et recommence sa navigation, ce qui n'est
+              pas une sévérité non plus : c'est un retour qui n'a pas été décidé.
+            figures:
+              - nom: vce-carte-des-ecrans.svg
+                legende: "Chaque flèche de la carte porte une question que l'agent tranchera sinon tout seul"
+              - nom: python-parcours-connexion.svg
+                legende: "Le détour par la connexion, et le paramètre qui ramène au point de départ"
+          - titre: "Le bouton d'envoi a quatre états"
+            texte: >-
+              Un bouton d'envoi n'est pas un bouton, c'est quatre. Prêt, quand la saisie est complète.
+              En cours, quand la demande est partie. Réussi, quand le serveur a répondu. Refusé, quand
+              il a refusé.
+
+              L'état en cours est celui qui manque toujours, et son absence crée un défaut précis : un
+              double clic envoie deux fois la même requête, et deux ventes identiques entrent dans la
+              base. Personne ne le voit pendant la démonstration, et tout le monde le voit à la
+              clôture.
+
+              Les seuils qui décident de ce qu'il faut afficher sont mesurés depuis des décennies et
+              tiennent en trois nombres : un dixième de seconde, limite à laquelle le système paraît
+              réagir instantanément ; une seconde, limite à laquelle le fil de la pensée reste
+              ininterrompu ; dix secondes, limite de l'attention portée au dialogue. Au delà, il faut
+              montrer où en est le traitement, sans quoi la personne part faire autre chose.
+
+              Pour une caisse, la conséquence est directe. Un enregistrement de vente doit rester sous
+              la seconde, sinon le caissier reclique. Un export mensuel peut prendre dix secondes, à
+              condition que l'écran dise qu'il travaille.
+            figures:
+              - nom: vca-bouton-envoyer.svg
+                legende: "Quatre états du bouton d'envoi, et le double clic qu'empêche le second"
+          - titre: "Les trois états qui se prouvent sans écrire de code"
+            texte: >-
+              La partie III a demandé cinq états par écran. Trois d'entre eux se vérifient en trois
+              minutes, sans outil et sans relecture de code, et c'est ce qui les rend opposables.
+
+              L'état vide : videz la table et regardez l'écran. Nomme-t-il la situation et propose-t-il
+              l'action suivante, ou affiche-t-il un tableau sans lignes ? L'état d'erreur : coupez le
+              serveur et regardez. Dit-il ce qui s'est passé et comment reprendre, ou affiche-t-il une
+              roue qui tourne indéfiniment ? L'état de droits manquants : ouvrez l'adresse avec un
+              compte sans droits. Le refus se dit-il, ou se déguise-t-il en page introuvable sans que
+              personne ne l'ait décidé ?
+
+              Une relecture de code ne montre aucun de ces trois états : elle montre le code qui devrait
+              les produire. La différence n'est pas théorique, et vous la constaterez sur au moins l'un
+              des trois dès la première épreuve.
+            tableaux:
+              - titre: "Les cinq états de l'écran de saisie de vente, et comment chacun se vérifie"
+                entetes: ["État", "Ce que l'écran doit faire", "Comment on le vérifie"]
+                lignes:
+                  - ["Chargement", "Dire qu'il travaille, sans page blanche", "Ralentir la réponse du serveur à la main"]
+                  - ["Vide", "Nommer la situation et proposer l'action suivante", "Vider la table des ventes du jour"]
+                  - ["Erreur", "Dire ce qui s'est passé et comment reprendre", "Couper le serveur pendant la saisie"]
+                  - ["Succès", "Confirmer, annoncer le message d'état, dire où l'on va", "C'est le seul que l'agent produit sans qu'on demande"]
+                  - ["Droits manquants", "Dire le refus, sans le déguiser en absence", "Ouvrir l'adresse avec un compte sans droits"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : accepter une capture d'écran comme preuve. Une capture montre l'état de
+              succès, et c'est précisément celui dont on n'a jamais douté. Les trois états qui comptent
+              se prouvent devant témoin, en trois gestes, et le compte rendu dit qui regardait.
+
+              Le deuxième : croire que l'agent a vérifié l'accessibilité parce qu'il affirme l'avoir
+              fait. Il vérifie ce qu'il sait regarder dans le code qu'il a sous les yeux, et il conclut
+              volontiers à la conformité. Les contrôles qui tranchent restent manuels : le parcours
+              entier à la tabulation, la mesure du contraste, et le comportement de la mise en page à
+              deux cents pour cent.
+
+              Le troisième : traiter le refus comme un accident. Un refus est un cas normal, et il a sa
+              place dans le dossier au même titre que le succès. Si votre carte des écrans ne dit pas ce
+              que devient la saisie après un refus, l'agent décidera, et il décidera de l'effacer.
+            figures:
+              - nom: vce-design-system-minimal.svg
+                legende: "Les six décisions de style posées en partie III, qui évitent que chaque écran soit le premier"
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : l'écran recueille, le domaine décide. L'écran a le droit de vérifier qu'un champ est
+              rempli ou qu'un nombre est un nombre ; tout ce qui demande de connaître le métier vit dans
+              le domaine, sous peine de deux règles qui divergent.
+
+              Deux : trois critères de la norme portent sur la saisie. Des libellés ou des instructions
+              accompagnent tout champ à remplir, et ils restent affichés. L'élément fautif est identifié
+              et l'erreur est décrite en texte. Et quand une correction est connue, elle est proposée.
+
+              Trois : un message d'état doit pouvoir être annoncé sans recevoir le focus, sans quoi il
+              n'existe que pour qui regarde l'écran. Le bouton d'envoi a quatre états, et l'absence de
+              l'état en cours fabrique des ventes en double.
+
+              Quatre : trois des cinq états se prouvent en trois minutes, sans outil, en vidant la
+              table, en coupant le serveur et en ouvrant l'adresse sans droits. Une relecture de code ne
+              montre aucun des trois, et faire resaisir un champ après un refus reste un défaut, jamais
+              une sévérité.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Le compte des champs retapés. Après chaque refus, comptez combien de champs il faut
+              ressaisir. Zéro, ou le lot n'est pas fini. Cette mesure remplace toutes les discussions
+              d'ergonomie parce qu'elle ne se discute pas.
+
+              Les trois gestes de trois minutes. Vider la table, couper le serveur, ouvrir sans droits.
+              Faites-les à chaque lot d'interface, dans cet ordre, et notez ce que l'écran a dit. Ce
+              sont les seules preuves que vous aurez.
+
+              La question du double clic. Devant tout bouton qui envoie quelque chose, cliquez deux fois
+              rapidement et regardez la base. Si deux lignes sont entrées, l'état en cours manque, et il
+              manquera partout ailleurs pour la même raison.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les cinq pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. Les quatre
+              premières donnent l'énoncé exact de critères que cette séance applique à des formulaires ;
+              la dernière donne trois seuils mesurés, repris ici pour décider ce qu'un écran doit
+              afficher pendant une attente.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["WCAG 2.2, critère 3.3.2 Labels or Instructions, niveau A, w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html", "Des libellés ou des instructions sont fournis quand le contenu demande une saisie, et ils restent disponibles de façon persistante", "La section sur les trois critères de saisie"]
+                  - ["WCAG 2.2, critère 3.3.1 Error Identification, niveau A, w3.org/WAI/WCAG22/Understanding/error-identification.html", "Si une erreur de saisie est détectée automatiquement, l'élément en erreur est identifié et l'erreur est décrite à l'utilisateur sous forme de texte", "La section sur les trois critères, et le piège du refus traité en accident"]
+                  - ["WCAG 2.2, critère 3.3.3 Error Suggestion, niveau AA, w3.org/WAI/WCAG22/Understanding/error-suggestion.html", "Si une erreur de saisie est détectée automatiquement et que des suggestions de correction sont connues, ces suggestions sont fournies à l'utilisateur, sauf si cela compromettrait la sécurité ou l'objet du contenu", "La section sur les trois critères de saisie"]
+                  - ["WCAG 2.2, critère 4.1.3 Status Messages, niveau AA, w3.org/WAI/WCAG22/Understanding/status-messages.html", "Les messages d'état sont déterminables par programme, par un rôle ou une propriété, afin d'être présentés par une aide technique sans recevoir le focus", "La section sur ce qui change sans que rien ne bouge"]
+                  - ["Nielsen Norman Group, « Response Times: The 3 Important Limits », nngroup.com/articles/response-times-3-important-limits", "Un dixième de seconde : la réaction paraît instantanée. Une seconde : le fil de la pensée reste ininterrompu. Dix secondes : limite de l'attention portée au dialogue, au delà de laquelle un retour visible est nécessaire", "La section sur les quatre états du bouton d'envoi"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, cinquante minutes : construisez l'écran de saisie
+          d'une vente, branché sur la route de la séance 04. Aucune règle métier dans l'écran. Faites
+          refuser le serveur et vérifiez que le message revient contre le champ fautif, que la saisie
+          est conservée, et que le focus va au premier champ en erreur.
+
+          Deuxième, quarante minutes : rendez les cinq états de cet écran. Puis faites les trois gestes
+          de trois minutes devant un camarade, dans l'ordre : vider la table, couper le serveur, ouvrir
+          avec un compte sans droits. Notez ce que l'écran a dit à chaque fois, mot pour mot.
+
+          Troisième, trente minutes : passez les trois critères de saisie de la norme sur votre
+          formulaire, puis vérifiez les retours de navigation de votre carte d'écrans, un par un. Pour chacun, écrivez ce que vous avez regardé et ce que vous avez trouvé. Un
+          critère marqué conforme sans phrase d'observation ne compte pas.
+
+          Quatrième, trente minutes : cliquez deux fois rapidement sur le bouton d'envoi et regardez la
+          base. Puis ajoutez l'état en cours et refaites l'épreuve. Mesurez au passage la durée réelle
+          d'un enregistrement de vente, et comparez-la à la seconde.
+        mise_en_situation: >-
+          La pharmacie vous rappelle une semaine après la mise en service. Le caissier dit que
+          l'application « est lente le soir ». Vous mesurez : l'enregistrement d'une vente prend neuf
+          dixièmes de seconde, le soir comme le matin.
+
+          Deux mauvaises réponses. Lui dire que c'est sous la seconde et que c'est donc bon : vous avez
+          raison sur le chiffre et vous perdez la personne. Optimiser la requête sans comprendre : vous
+          passez deux jours sur un problème qui n'existe pas.
+
+          La troisième réponse commence par une question : « montrez-moi. » Vous le regarderez cliquer
+          deux fois sur le bouton, parce que rien ne lui dit que le premier clic est parti. Neuf
+          dixièmes de seconde sans retour visible se vivent comme une panne. L'état en cours, qui coûte
+          trois lignes, règle le problème que deux jours d'optimisation n'auraient pas touché. Le piège
+          de cette situation n'est pas la lenteur : c'est le silence.
+        livrable: >-
+          Deux écrans fonctionnels, et trois fichiers. `etats.md` : pour chacun des deux écrans, les
+          cinq états, et pour les trois qui se prouvent, le compte rendu du geste, ce que l'écran a dit
+          et qui regardait. `saisie.md` : le compte des champs à retaper après un refus, avant et après
+          correction, et la liste des messages d'erreur avec le champ qu'ils désignent.
+          `accessibilite.md` : les trois critères de saisie et le critère des messages d'état, chacun
+          avec la phrase de ce que vous avez observé.
+
+          Est irrecevable : un écran qui porte une règle métier déjà présente dans le domaine ; un refus
+          après lequel un champ doit être ressaisi ; un état prouvé par une capture d'écran seule ; un
+          critère d'accessibilité marqué conforme sans phrase d'observation ; un bouton d'envoi sans
+          état en cours.
+        quiz:
+          - question: "Que demande le critère 3.3.1 de la norme d'accessibilité, de niveau A ?"
+            options:
+              - "Que le champ fautif soit entouré d'une bordure de couleur distincte"
+              - "Que l'élément en erreur soit identifié et que l'erreur soit décrite à l'utilisateur sous forme de texte"
+              - "Que l'erreur soit annoncée avant la soumission du formulaire"
+              - "Que le formulaire refuse la soumission tant qu'une erreur subsiste"
+            bonnes: [2]
+            explication: >-
+              Deux obligations, et la seconde est celle qu'on oublie : décrite en texte. Une bordure
+              rouge identifie peut-être, mais elle ne décrit rien et elle n'atteint pas tout le monde.
+          - question: "Pourquoi l'état « en cours » du bouton d'envoi compte-t-il autant ?"
+            options:
+              - "Parce qu'il accélère la réponse du serveur"
+              - "Parce que la norme d'accessibilité l'exige au niveau A"
+              - "Parce que sans lui, un double clic envoie deux fois la requête et crée deux ventes"
+              - "Parce qu'il permet d'annuler la requête en cours"
+            bonnes: [3]
+            explication: >-
+              Le défaut ne se voit pas en démonstration et se voit à la clôture. Une attente sans retour
+              visible se vit comme une panne, et la personne reclique.
+          - question: "Quels trois états d'un écran se prouvent en trois minutes, sans outil ?"
+            options:
+              - "Chargement, succès et erreur"
+              - "Vide, erreur et droits manquants"
+              - "Succès, vide et chargement"
+              - "Erreur, succès et droits manquants"
+            bonnes: [2]
+            explication: >-
+              Vider la table, couper le serveur, ouvrir avec un compte sans droits. Une relecture de
+              code ne montre aucun des trois : elle montre le code qui devrait les produire.
+          - question: "Que demande le critère 4.1.3, Status Messages ?"
+            options:
+              - "Que tout message d'état soit affiché en haut de la page"
+              - "Que les messages d'état disparaissent après cinq secondes"
+              - "Que les messages d'état soient déterminables par programme et puissent être présentés sans recevoir le focus"
+              - "Que chaque message d'état soit accompagné d'une icône"
+            bonnes: [3]
+            explication: >-
+              Un texte qui apparaît sans être annoncé n'existe que pour qui regarde l'écran. L'agent ne
+              pose jamais ces annonces de lui-même, parce qu'elles ne se voient pas sur une capture.
+          - question: "Quelle règle l'écran n'a-t-il pas le droit de porter ?"
+            options:
+              - "Vérifier qu'un champ obligatoire est rempli"
+              - "Vérifier qu'un nombre saisi est bien un nombre"
+              - "Vérifier qu'une date est une date"
+              - "Décider si une quantité est acceptable au regard du métier"
+            bonnes: [4]
+            explication: >-
+              Tout ce qui demande de connaître le métier vit dans le domaine. Recopiée dans l'écran, la
+              règle diverge au premier changement, et l'écran affiche alors un total que le serveur
+              refuse.
+      - num: "06"
+        title: "Serveurs MCP utiles au développement, et la règle qui les borne"
+        contenu: >-
+          Un protocole ouvert permet de donner à l'agent des outils que vous n'avez pas écrits. C'est
+          utile, et c'est la séance où l'on installe le moins possible. On y voit ce que le protocole
+          normalise, ce qu'il ne garantit pas, les trois portées de configuration et celle qui engage
+          toute l'équipe, puis la règle en une phrase qui décide si un serveur entre dans le projet.
+          La partie V reprendra l'outillage de l'agent en entier ; ici, on s'arrête au strict
+          nécessaire pour construire.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : dire ce que le protocole normalise et ce qu'il laisse entièrement
+              à votre charge, sans confondre les deux. Deux : choisir une portée de configuration en
+              connaissance de cause, et savoir laquelle entre dans le dépôt et engage l'équipe.
+              Trois : appliquer une règle d'admission en quatre questions, et refuser un serveur sans
+              argumenter longuement.
+
+              Ce que cette séance ne fera pas : écrire un serveur. Construire, outiller et distribuer
+              le travail de l'agent sont les sujets de la partie V. Vous repartez avec au plus deux
+              serveurs installés, une portée choisie, et une règle écrite dans le dépôt.
+            figures:
+              - nom: vca-mcp-revision-et-transports.svg
+                legende: "Les deux transports normalisés par la révision 2026-07-28, et ce qu'ils changent en pratique"
+          - titre: "Le problème d'abord : vingt outils et aucun geste de plus"
+            texte: >-
+              La tentation est connue et elle se reconnaît à un signe : une session qui commence par
+              une liste de serveurs plus longue que la liste des tâches. Chaque serveur a été installé
+              pour une bonne raison, un jour, et aucun n'a jamais été retiré.
+
+              Le coût n'est pas celui qu'on croit. Ce n'est pas la mémoire de votre poste. C'est que
+              chaque serveur branché est un programme qui tourne avec vos droits, dont la spécification
+              dit elle-même que les outils représentent une exécution de code arbitraire. Et c'est que
+              les descriptions de ces outils, qu'elle demande de tenir pour non fiables, changent à
+              chaque montée de version sans vous prévenir.
+
+              La conséquence concrète est donc une charge de relecture, et elle croît avec le nombre de
+              serveurs. Vingt serveurs branchés, ce sont vingt jeux de descriptions à relire à chaque
+              version. Personne ne relit vingt jeux de descriptions, et en pratique on n'en relit
+              aucun.
+            figures:
+              - nom: vca-ce-qu-un-serveur-ajoute.svg
+                legende: "Ce qu'un serveur d'outils apporte, ce qu'il coûte, et la règle qui le borne"
+          - titre: "Ce que le protocole normalise"
+            texte: >-
+              Le Model Context Protocol est un protocole ouvert qui standardise la façon de brancher
+              des sources de données et des outils sur une application de modèle de langage. Il emploie
+              des messages JSON-RPC 2.0, encodés en UTF-8, entre trois rôles qu'il nomme : des hôtes,
+              qui sont les applications qui ouvrent les connexions ; des clients, qui sont les
+              connecteurs à l'intérieur de l'hôte ; des serveurs, qui fournissent le contexte et les
+              capacités.
+
+              Côté serveur, trois familles de capacités. Les ressources, c'est-à-dire du contexte et
+              des données pour la personne ou pour le modèle. Les invites, qui sont des messages et des
+              enchaînements préparés pour les personnes. Les outils, qui sont des fonctions que le
+              modèle exécute.
+
+              La révision en vigueur au 9 décembre 2026 porte la date 2026-07-28 et définit deux
+              transports. Le premier, stdio, fait passer des messages séparés par des retours à la
+              ligne sur les flux standards d'un sous-processus que le client lance lui-même. Le second,
+              Streamable HTTP, envoie chaque message en POST vers une adresse unique, la réponse
+              arrivant en objet JSON ou en flux attaché à la requête. La spécification est explicite
+              sur un point qui évite bien des confusions : la sémantique du protocole est identique sur
+              tous les transports, et un transport dit comment les messages voyagent, jamais ce qu'ils
+              veulent dire.
+            figures:
+              - nom: chaine-mcp.svg
+                legende: "De l'agent au système réel : où vit le contrat d'outil, et où passe la frontière de confiance"
+          - titre: "Ce que le protocole ne garantit pas"
+            texte: >-
+              C'est la partie de la spécification que l'on cite le moins et qui compte le plus. Elle
+              s'ouvre sur un constat : le protocole ouvre des chemins d'accès arbitraire aux données et
+              d'exécution de code, et cette puissance appelle des considérations de sécurité que les
+              implémenteurs doivent traiter.
+
+              Trois principes y sont posés. Le consentement et le contrôle de la personne : elle doit
+              consentir explicitement à tout accès aux données et à toute opération, et garder la main
+              sur ce qui est partagé. La confidentialité : l'hôte doit obtenir un consentement explicite
+              avant d'exposer les données à un serveur. Et la sûreté des outils, dont la phrase mérite
+              d'être retenue par cœur : les outils représentent une exécution de code arbitraire et
+              doivent être traités avec prudence, et en particulier les descriptions de comportement
+              d'un outil, annotations comprises, doivent être considérées comme non fiables, sauf si
+              elles viennent d'un serveur de confiance.
+
+              La spécification conclut elle-même sur sa limite : le protocole ne peut pas faire
+              respecter ces principes au niveau du protocole. Autrement dit, la frontière entre la
+              consigne et la donnée reste entièrement à votre charge, et c'est la même frontière que la
+              partie II a posée.
+            figures:
+              - nom: frontiere-donnee-consigne.svg
+                legende: "Tout ce qui vient de l'extérieur est une donnée, même écrit à l'impératif"
+              - nom: description-outil.svg
+                legende: "Le modèle ne lit pas votre code, il lit la description de l'outil : c'est elle qui décide de l'appel"
+          - titre: "Trois portées, et celle qui engage toute l'équipe"
+            texte: >-
+              Côté Claude Code, un serveur s'ajoute par une commande qui prend un nom, un transport et
+              une cible. Trois portées existent, et la documentation en donne pour chacune le fichier et
+              le partage.
+
+              La portée `local` est le défaut : le serveur ne vaut que pour le projet courant, il n'est
+              partagé avec personne, et sa configuration est rangée dans le fichier de réglages de votre
+              compte. C'est la bonne portée pour essayer.
+
+              La portée `project` écrit dans un fichier `.mcp.json` à la racine du dépôt, versionné, et
+              elle est donc partagée avec toute l'équipe par le contrôle de version. C'est la seule qui
+              engage quelqu'un d'autre que vous, et c'est pour cela qu'elle se relit comme une
+              dépendance. La documentation précise que Claude Code demande une approbation avant
+              d'utiliser les serveurs ainsi définis, en session interactive.
+
+              La portée `user` vaut pour tous vos projets et n'est partagée avec personne. Elle est
+              pratique, et c'est son défaut : elle est invisible depuis le dépôt. Un collègue qui lit le
+              fichier versionné ne voit pas tous les serveurs que votre session charge.
+
+              Un point de vocabulaire daté : le transport `sse` est donné pour déprécié dans cette
+              documentation, qui recommande d'utiliser des serveurs HTTP quand ils existent.
+            figures:
+              - nom: vca-trois-portees-mcp.svg
+                legende: "Trois portées, leur fichier, et celle qui entre dans le dépôt avec le code"
+            code:
+              - titre: "Ajouter, inspecter et retirer un serveur, telles que la documentation les donne"
+                langage: bash
+                source: |
+                  # un serveur distant, en portée projet : la ligne entre dans le dépôt
+                  claude mcp add --transport http --scope project docs https://exemple/mcp
+
+                  # un serveur local, lancé comme sous-processus ; ce qui suit -- est sa commande
+                  claude mcp add --transport stdio mon-outil -- npx -y un-paquet-mcp
+
+                  # voir ce qui est branché, et avec quelle configuration
+                  claude mcp list
+                  claude mcp get docs
+
+                  # retirer ce qui ne sert plus : c'est le geste le plus rare, et le plus utile
+                  claude mcp remove docs
+          - titre: "La règle qui borne, en une phrase et quatre questions"
+            texte: >-
+              La règle tient en une phrase, et elle s'écrit dans le fichier d'instructions du projet :
+              un serveur entre quand il fait ce qu'une commande du dépôt ne sait pas faire. Pas quand
+              il le fait mieux, pas quand il le fait plus joliment. Quand il le fait et que rien
+              d'autre ne le fait.
+
+              Quatre questions s'ensuivent, et aucune ne se délègue à l'agent. Qui le publie :
+              un nom, un dépôt, un historique lisible. Ce qu'il touche : lit-il seulement, ou
+              écrit-il sur vos fichiers ? Ce qu'il lit dehors : tout contenu rapporté du monde
+              extérieur entre dans le contexte comme une donnée, jamais comme une consigne, et la
+              documentation de Claude Code prévient en toutes lettres qu'un serveur qui récupère du
+              contenu externe expose à un risque d'injection de consigne. Ce qu'il remplace : si une
+              commande du dépôt suffit, le serveur ne se justifie pas.
+
+              Un point que la documentation écrit et qu'il faut lire deux fois : les connecteurs d'un
+              annuaire sont revus au regard de critères de référencement, mais ils ne font l'objet ni
+              d'un audit de sécurité ni d'une gestion par l'éditeur. La relecture reste à vous, à
+              l'installation et à chaque montée de version, parce qu'une mise à jour change les
+              descriptions sans vous le dire.
+            figures:
+              - nom: vca-avant-d-installer-un-serveur.svg
+                legende: "Quatre questions avant d'installer, et ce qu'un annuaire ne garantit pas"
+          - titre: "Ce qu'on installe pour ce projet, et pourquoi si peu"
+            texte: >-
+              Le tableau ci-dessous applique la règle à la situation du fil rouge. Lisez-le par la
+              dernière colonne : c'est la commande du dépôt qui fait déjà le travail, et c'est elle qui
+              décide.
+
+              Deux lignes passent, et il faut regarder pourquoi. La documentation d'une bibliothèque
+              que vous employez n'est pas dans le dépôt, et aucune commande locale ne la lit. Une base
+              de données de développement interrogée en lecture seule donne à l'agent la forme réelle
+              des données, que ni le schéma ni les tests ne montrent complètement.
+
+              Toutes les autres lignes tombent, et elles tombent sur la même raison : trois scripts
+              posés à la séance 01 font déjà le travail, et ils le font dans le dépôt, versionnés,
+              relisibles, sans surface d'attaque supplémentaire.
+            tableaux:
+              - titre: "Quatre candidats, et le sort de chacun au regard de la règle"
+                entetes: ["Ce qu'on voudrait", "Sort", "Ce qui décide"]
+                lignes:
+                  - ["Lire la documentation d'une bibliothèque employée", "Admis, en lecture", "Elle n'est pas dans le dépôt, aucune commande locale ne la lit"]
+                  - ["Interroger la base de développement en lecture seule", "Admis, en lecture", "La forme réelle des données n'est visible ni dans le schéma ni dans les tests"]
+                  - ["Lancer les tests du projet", "Refusé", "Le script de la séance 01 le fait, versionné et relisible"]
+                  - ["Lire et écrire les fichiers du projet", "Refusé", "L'agent le fait déjà, et un serveur ajoute une surface sans ajouter un geste"]
+                  - ["Chercher sur le web pendant une session de code", "Refusé pour ce lot", "Il rapporte du contenu extérieur dans le contexte, et le lot n'en a pas besoin"]
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : installer en portée projet pour essayer. La ligne entre dans le dépôt, elle
+              arrive chez tout le monde au prochain tirage, et personne n'a demandé ce serveur. L'essai
+              se fait en portée locale, et la promotion en portée projet est une décision séparée, qui
+              passe par une relecture.
+
+              Le deuxième : croire qu'un serveur en lecture seule est sans risque. Il lit, donc il peut
+              rapporter dans votre contexte du texte écrit par quelqu'un d'autre, y compris une phrase
+              rédigée à l'impératif. Le risque n'est pas qu'il écrive : c'est que l'agent obéisse à ce
+              qu'il a lu.
+
+              Le troisième : ne jamais retirer. Le geste le plus rare de cette séance est le retrait,
+              et c'est le plus utile. Un serveur qui n'a pas servi depuis un mois sort, et il se
+              réinstalle en une commande le jour où il sert à nouveau.
+            figures:
+              - nom: cycle-connexion-mcp.svg
+                legende: "Les quatre temps d'une connexion, et où regarder quand elle casse"
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un : le protocole normalise un format de messages, trois rôles, trois familles de
+              capacités et deux transports. La révision en vigueur porte la date 2026-07-28, et la
+              sémantique est identique sur les deux transports : un transport dit comment les messages
+              voyagent, jamais ce qu'ils veulent dire.
+
+              Deux : la spécification pose elle-même ses limites. Les outils représentent une exécution
+              de code arbitraire, les descriptions de comportement d'un outil doivent être considérées
+              comme non fiables sauf si elles viennent d'un serveur de confiance, et le protocole ne
+              peut pas faire respecter ces principes à son niveau.
+
+              Trois : trois portées existent. La portée locale est le défaut et sert à essayer. La
+              portée projet entre dans le dépôt et engage l'équipe, donc elle se relit comme une
+              dépendance. La portée utilisateur est invisible depuis le dépôt, ce qui veut dire que
+              lire le fichier versionné ne montre pas tous les serveurs d'une session.
+
+              Quatre : un serveur entre quand il fait ce qu'une commande du dépôt ne sait pas faire.
+              Quatre questions avant d'installer, un annuaire qui vérifie une candidature sans auditer
+              la sécurité, une relecture à chaque montée de version, et le retrait comme geste normal.
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              La question du geste déjà disponible. Avant d'installer quoi que ce soit, demandez-vous
+              quelle commande du dépôt fait déjà ce travail. Si elle existe, le serveur ne se justifie
+              pas, et vous venez d'économiser une surface d'attaque et une version à suivre.
+
+              La règle de l'essai local. Un serveur s'essaie en portée locale, toujours. La portée
+              projet est une promotion, elle se décide à part, et elle passe par la même relecture
+              qu'une dépendance ajoutée au projet.
+
+              L'inventaire mensuel. Listez les serveurs branchés une fois par mois et retirez ceux qui
+              n'ont pas servi. Un serveur non inventorié n'est jamais relu, et une mise à jour change
+              les descriptions sans vous prévenir.
+          - titre: "Sources de la séance"
+            texte: >-
+              Les trois pages ci-dessous ont été ouvertes et lues le 9 décembre 2026. Les deux
+              premières sont la spécification du protocole, citée pour la révision en vigueur, les
+              transports et le chapitre de sécurité ; la troisième est la documentation de l'outil
+              employé dans ce cours, citée pour les portées et pour un avertissement précis.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
+                lignes:
+                  - ["Model Context Protocol, spécification, révision 2026-07-28, modelcontextprotocol.io/specification/latest", "Messages JSON-RPC 2.0 entre hôtes, clients et serveurs ; ressources, invites et outils ; les outils représentent une exécution de code arbitraire, et les descriptions de comportement d'un outil doivent être considérées comme non fiables sauf si elles viennent d'un serveur de confiance ; le protocole ne peut pas faire respecter ces principes à son niveau", "Les sections sur ce que le protocole normalise et sur ce qu'il ne garantit pas"]
+                  - ["Model Context Protocol, « Transports », modelcontextprotocol.io/specification/2026-07-28/basic/transports", "Deux transports normalisés : stdio, messages séparés par des retours à la ligne sur les flux standards d'un sous-processus lancé par le client, et Streamable HTTP, un POST par message vers une adresse unique. La sémantique du protocole est identique sur chaque transport", "La section sur ce que le protocole normalise"]
+                  - ["Claude Code, « MCP », code.claude.com/docs/en/mcp, et « Security », code.claude.com/docs/en/security", "Trois portées : local par défaut, project dans un fichier .mcp.json versionné et partagé par le contrôle de version, user pour tous vos projets. Le transport sse est donné pour déprécié. Un serveur qui récupère du contenu externe expose à un risque d'injection de consigne. Les connecteurs d'un annuaire sont revus au regard de critères de référencement, sans audit de sécurité", "Les sections sur les trois portées et sur la règle qui borne"]
+        travaux_pratiques: >-
+          Quatre épreuves, trois heures. Première, trente minutes : listez les serveurs branchés sur
+          votre poste aujourd'hui, avec leur portée. Pour chacun, écrivez la date de sa dernière
+          utilisation réelle. Retirez ceux qui n'ont pas servi depuis un mois, et notez combien vous en
+          avez retirés.
+
+          Deuxième, cinquante minutes : installez au plus deux serveurs, en portée locale, chacun
+          justifié par une phrase qui nomme la commande du dépôt qui ne sait pas faire ce travail.
+          Vérifiez ce que chacun publie réellement, et lisez les descriptions des outils qu'il expose,
+          une par une.
+
+          Troisième, quarante minutes : passez les quatre questions d'admission sur l'un des deux
+          serveurs, et écrivez les quatre réponses. Si l'une des réponses est « je ne sais pas », le
+          serveur sort, et ce refus est le meilleur résultat possible de cette épreuve.
+
+          Quatrième, trente minutes : écrivez la règle d'admission du projet dans le fichier
+          d'instructions, en trois lignes au plus. Puis demandez à l'agent quelle commande du dépôt
+          répond à chacun des besoins que vous aviez envisagé de confier à un serveur, et gardez sa
+          réponse à côté de votre liste.
+        mise_en_situation: >-
+          Un collègue ajoute un serveur en portée projet, le pousse, et l'équipe le reçoit au tirage
+          suivant. Il est utile : il lit les tickets de votre outil de suivi et évite d'aller les
+          chercher à la main. Trois personnes l'approuvent sans lire, parce qu'il est utile.
+
+          Deux mauvaises réponses. Le retirer du dépôt sans discuter : vous avez raison sur la forme et
+          vous perdez un geste qui servait. Le laisser parce qu'il rend service : la prochaine ligne
+          arrivera avec le même argument, et la quatrième ne sera pas lue du tout.
+
+          La troisième réponse tient dans la relecture que la portée projet appelle. Demandez les
+          quatre réponses d'admission, comme pour une dépendance ajoutée au projet. La troisième
+          question tranchera : ce serveur rapporte dans le contexte le texte de tickets écrits par des
+          clients, donc du contenu extérieur rédigé par n'importe qui. Il peut rester, à la condition
+          écrite que ce contenu soit traité comme une donnée. Ce qui change n'est pas la décision,
+          c'est qu'elle soit prise et écrite au lieu d'être approuvée distraitement.
+        livrable: >-
+          Trois fichiers, et au plus deux serveurs branchés. `serveurs.md` : l'inventaire de ce qui est
+          branché, avec pour chacun la portée, la date de dernière utilisation réelle, et la phrase qui
+          nomme la commande du dépôt qui ne sait pas faire ce travail. `admission.md` : les quatre
+          réponses d'admission pour chaque serveur installé, dont les refus avec leur motif. La règle
+          d'admission écrite dans le fichier d'instructions du projet, en trois lignes au plus.
+
+          Est irrecevable : un serveur installé en portée projet pour essayer ; un serveur dont les
+          descriptions d'outils n'ont jamais été lues ; une admission dont une réponse est « je ne sais
+          pas » et où le serveur est pourtant resté ; un inventaire sans aucune date d'utilisation ;
+          plus de deux serveurs branchés pour ce lot.
+        quiz:
+          - question: "Quels transports la révision en vigueur du protocole normalise-t-elle ?"
+            options:
+              - "stdio et Streamable HTTP"
+              - "WebSocket et gRPC"
+              - "SSE et WebSocket uniquement"
+              - "HTTP seulement, les serveurs locaux n'étant pas prévus"
+            bonnes: [1]
+            explication: >-
+              stdio fait passer des messages séparés par des retours à la ligne sur les flux standards
+              d'un sous-processus lancé par le client ; Streamable HTTP envoie chaque message en POST
+              vers une adresse unique. La sémantique du protocole est la même sur les deux.
+          - question: "Que dit la spécification au sujet des descriptions de comportement d'un outil ?"
+            options:
+              - "Elles sont signées par le serveur et donc vérifiables"
+              - "Elles doivent être considérées comme non fiables, sauf si elles viennent d'un serveur de confiance"
+              - "Elles sont validées par le client avant d'atteindre le modèle"
+              - "Elles ne sont jamais transmises au modèle"
+            bonnes: [2]
+            explication: >-
+              Les outils représentent une exécution de code arbitraire. La spécification ajoute qu'elle
+              ne peut pas faire respecter ces principes au niveau du protocole : la frontière entre
+              consigne et donnée reste à votre charge.
+          - question: "Quelle portée de configuration engage toute l'équipe ?"
+            options:
+              - "La portée locale, qui est le défaut"
+              - "La portée utilisateur, qui vaut pour tous vos projets"
+              - "La portée projet, écrite dans un fichier versionné à la racine du dépôt"
+              - "Aucune : chaque poste configure ses serveurs indépendamment"
+            bonnes: [3]
+            explication: >-
+              Elle arrive chez tout le monde au prochain tirage, donc elle se relit comme une
+              dépendance. L'essai se fait en portée locale, et la promotion est une décision séparée.
+          - question: "Selon quelle règle un serveur entre-t-il dans le projet ?"
+            options:
+              - "Quand il fait ce qu'une commande du dépôt ne sait pas faire"
+              - "Quand il figure dans un annuaire vérifié"
+              - "Quand il est en lecture seule"
+              - "Quand l'agent le demande au cours d'une session"
+            bonnes: [1]
+            explication: >-
+              Pas quand il le fait mieux, pas quand il le fait plus joliment. Si une commande du dépôt
+              fait le travail, elle est versionnée, relisible, et elle n'ajoute aucune surface.
+          - question: "Que garantit le référencement d'un connecteur dans un annuaire ?"
+            options:
+              - "Un audit de sécurité du serveur par l'éditeur"
+              - "Une revue au regard de critères de référencement, sans audit de sécurité ni gestion du serveur"
+              - "Une mise à jour automatique en cas de vulnérabilité"
+              - "Que le serveur fonctionne en lecture seule"
+            bonnes: [2]
+            explication: >-
+              La documentation l'écrit en toutes lettres. La relecture reste à vous, à l'installation
+              puis à chaque montée de version, parce qu'une mise à jour change les descriptions sans
+              vous le dire.
+capstone:
+  titre: "Jalon IV : la tranche verticale qui réalise le backlog priorisé"
+  duree_h: 3
+  niveau: guide
+  contexte: >-
+    La partie III a livré un dossier de produit : un brief contestable, un périmètre minimal avec ses
+    exclusions écrites, un carnet de récits et de critères, une carte des écrans avec leurs cinq
+    états, et un système de design de six lignes. Ce dossier décrit une application qui n'existait
+    pas encore.
+
+    Ce jalon la fait exister. Il assemble ce que les six séances ont produit séparément : un dépôt
+    qui s'installe en une commande, une arborescence par domaine, un schéma contraint, une interface
+    qui valide et refuse proprement, des écrans qui rendent leurs cinq états, et une règle écrite qui
+    borne les outils de l'agent. L'ensemble doit réaliser les récits du premier lot du backlog, ceux
+    et pas d'autres.
+
+    Ce n'est pas une démonstration. Ce que vous livrez ici est le dépôt que la partie V outillera et
+    que la partie VI mettra à l'épreuve, récit par récit, critère par critère. L'écart entre le
+    dossier de produit et ce qui tourne est la seule chose qui sera regardée à la fin.
+  objectifs:
+    - "Faire tenir ensemble six lots écrits séparément, et faire apparaître ce qu'ils se contredisent"
+    - "Réaliser les récits du premier lot du backlog, et aucun de ceux qui en sont exclus"
+    - "Prouver par des gestes, et non par des captures, que les règles tiennent là où elles sont écrites"
+    - "Écrire ce que l'agent a supposé pendant la construction, et arbitrer chaque point au lieu de le laisser décidé"
+  fonctionnalites:
+    - "Un dépôt qui s'installe en une commande sur un poste neuf, avec ses trois scripts et sa configuration hors du code"
+    - "Une arborescence par domaine, un contrôle automatique du sens des dépendances dans le script de test"
+    - "Un schéma contraint, dont chaque contrainte a été vue refuser une ligne fautive"
+    - "Une interface qui valide à la frontière, vérifie le droit à chaque requête, et rend ses erreurs sous une forme normalisée"
+    - "Deux écrans au moins, chacun rendant ses cinq états, sans aucun champ à ressaisir après un refus"
+    - "Un inventaire des serveurs d'outils branchés, chacun justifié ou retiré"
+  stack:
+    - "Le dépôt du projet fil rouge, initialisé à la séance 01 de cette partie"
+    - "La pile technique fixée avant la partie, inchangée depuis"
+    - "Une base de données, la même en développement et en recette, avec ses migrations versionnées"
+    - "Claude Code, et le fichier d'instructions tenu à jour par les six séances"
+    - "Aucun service payant supplémentaire"
+  criteres_acceptation:
+    - "Le dépôt s'installe et démarre sur un poste neuf par les commandes écrites, sans aucune question posée à l'auteur"
+    - "Aucune adresse, clé ou identifiant n'est trouvable dans un fichier versionné, et l'application refuse de démarrer sur variable absente"
+    - "Chaque récit du premier lot du backlog est réalisé, et chacun de ses critères d'acceptation est satisfait, constaté geste par geste"
+    - "Chaque contrainte du schéma a été vue refuser une ligne fautive, et le message d'erreur obtenu est recopié tel quel"
+    - "L'épreuve du numéro changé a été faite sur chaque route qui sert une fiche, et aucune ne sert la donnée d'un autre compte"
+    - "Les deux écrans rendent les cinq états, et les trois qui se vérifient sans code le sont devant témoin : table vidée, serveur coupé, compte sans droits"
+    - "Après un refus du serveur, aucun champ n'est à ressaisir, et le message désigne le champ fautif en texte"
+  exigences_specifiques:
+    - "Barème : le dépôt installable et sa configuration 15, l'architecture et le sens des dépendances 15, le schéma contraint et ses migrations 20, l'interface, sa validation et ses droits 20, les cinq états et la saisie conservée 20, l'inventaire des outils et les suppositions arbitrées 10"
+    - "Cinq choses retirent la recevabilité : un identifiant dans un fichier versionné ; un montant rangé dans un type à virgule flottante ; une route qui sert la fiche d'un autre compte ; un écran qui ne rend que le succès ; une fonctionnalité livrée alors que le périmètre de la partie III l'excluait"
+    - "Une fonctionnalité hors du premier lot est une faute, même si elle fonctionne : le périmètre engage autant que les critères"
+    - "Les preuves sont des gestes et leurs résultats, pas des captures d'écran : qui regardait, ce qui a été fait, ce qui s'est passé"
+    - "Aucune pièce ne doit avoir été écrite pour le jalon : tout vient des six séances, et le travail est de les rendre cohérentes"
+  livrables:
+    - "Le dépôt du projet fil rouge, avec son historique de lots et ses migrations versionnées"
+    - "Le compte rendu d'installation sur poste neuf, avec les questions posées et la ligne ajoutée pour chacune"
+    - "Le relevé des épreuves : refus de chaque contrainte, numéro changé sur chaque route, trois gestes sur chaque écran"
+    - "La table des récits du premier lot, avec pour chacun le critère d'acceptation et le geste qui le constate"
+    - "L'inventaire des serveurs d'outils, chacun admis avec ses quatre réponses ou retiré avec son motif"
+    - "Un fichier de synthèse d'une page : les contradictions trouvées entre le dossier de produit et ce qui a été construit, et comment vous les avez tranchées"
+  cours:
+    - titre: "Ce que chaque séance a produit, et ce que le jalon en fait"
+      texte: >-
+        La séance 01 a produit un dépôt qui s'installe. La séance 02 une arborescence par domaine et
+        un contrôle de trente secondes. La séance 03 un schéma où les règles ne se contournent pas. La
+        séance 04 une interface qui valide une fois et refuse proprement. La séance 05 des écrans qui
+        rendent leurs cinq états. La séance 06 une règle qui borne ce que l'agent peut appeler.
+
+        Aucune de ces six pièces n'a été écrite en pensant aux cinq autres. C'est le travail de ce
+        jalon, et c'est là que les contradictions sortent. La plus fréquente, et vous la trouverez
+        probablement : une règle écrite dans le domaine en séance 02 et réécrite dans la frontière de
+        validation en séance 04, avec une borne légèrement différente.
+
+        La deuxième, presque aussi fréquente : un récit du backlog qui suppose un écran que la carte
+        de la partie III ne contient pas. Ce n'est pas une faute de la partie III. C'est le moment
+        prévu pour s'en apercevoir, et le trancher coûte une ligne ici contre une journée plus tard.
+    - titre: "Le périmètre engage autant que les critères"
+      texte: >-
+        Le premier lot du backlog dit ce qui entre. Il dit aussi, par les exclusions écrites de la
+        partie III, ce qui n'entre pas. Les deux sont des engagements, et la seconde est celle qui se
+        perd pendant la construction.
+
+        La mécanique est connue et elle est douce. L'agent, en réalisant une route, en ajoute une
+        voisine qui semble évidente. Vous ne l'avez pas demandée, elle marche, et la retirer paraît
+        mesquin. Trois lots plus tard, le périmètre a doublé, personne n'a jamais dit oui, et les
+        exclusions écrites ne décrivent plus rien.
+
+        Ce jalon refuse donc une fonctionnalité hors du premier lot, même si elle fonctionne. Non pour
+        punir, mais parce qu'une fonctionnalité non demandée porte des décisions que personne n'a
+        prises : des droits, des états, des règles. Ce sont exactement celles qu'on découvre à la
+        recette, au pire moment.
+    - titre: "Les preuves sont des gestes, pas des captures"
+      texte: >-
+        Une capture d'écran montre l'état de succès, et c'est celui dont personne n'a jamais douté.
+        Les épreuves de ce jalon sont des gestes, et chacune se fait en moins de trois minutes.
+
+        Sur le schéma : insérer une ligne qui viole la contrainte, et recopier le message d'erreur
+        obtenu. Une contrainte qu'on n'a jamais vue refuser une ligne n'est pas une contrainte
+        vérifiée, et sur certains moteurs elle peut être déclarée et éteinte.
+
+        Sur l'interface : changer le numéro dans l'adresse pour celui d'un autre compte, et regarder la
+        réponse. Sur les écrans : vider la table, couper le serveur, ouvrir avec un compte sans droits.
+        Sur le dépôt : le faire installer par quelqu'un d'autre, et noter chacune de ses questions.
+
+        Le compte rendu dit à chaque fois trois choses, et c'est ce qui le rend opposable : qui
+        regardait, ce qui a été fait, ce qui s'est passé. Une relecture de code ne montre aucun de ces
+        résultats, elle montre le code qui devrait les produire.
+    - titre: "Les suppositions, et pourquoi elles finissent le dossier"
+      texte: >-
+        Un agent ne refuse pas ce qui manque : il le comble, raisonnablement, et sans le dire. Six
+        séances de construction en produisent beaucoup plus qu'une partie de cadrage, parce que chaque
+        ligne de code tranche quelque chose.
+
+        Vous y trouverez des décisions que vous croyiez avoir prises. Ce que vaut un champ laissé vide.
+        Ce qui se passe quand deux caissiers enregistrent une vente au même instant. Ce que devient une
+        journée close qu'on rouvre. Quel fuseau horaire porte la date de clôture. Aucune n'était dans
+        votre dossier de produit, toutes sont dans le code livré, et toutes vous engagent devant la
+        gérante.
+
+        Arbitrer ne veut pas dire tout changer. Une supposition que vous validez reste une décision, à
+        condition d'être écrite. Ce qui est interdit ici est de la laisser implicite une fois qu'on
+        l'a vue, et la partie VI commencera précisément par chercher celles que vous aurez manquées.

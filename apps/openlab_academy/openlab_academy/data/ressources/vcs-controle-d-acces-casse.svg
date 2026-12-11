@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 404" width="900" height="404" role="img" aria-label="Cacher, griser, interdire">
+<title>Cacher, griser, interdire</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="404" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Cacher, griser, interdire</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">A01 est le premier du classement, et le premier de ce qu&#x27;un agent produit.</text>
+<rect x="30" y="74" width="840" height="62" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="100" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Cacher le lien dans le menu</text>
+<text x="450" y="122" text-anchor="middle" font-size="12" fill="var(--encre2)">Ne protège rien : la route répond à qui l&#x27;appelle directement</text>
+<rect x="30" y="146" width="840" height="62" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="172" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Griser le bouton du gabarit</text>
+<text x="450" y="194" text-anchor="middle" font-size="12" fill="var(--encre2)">Ne protège rien : l&#x27;action s&#x27;exécute si on la demande</text>
+<rect x="30" y="218" width="840" height="62" rx="8" class="b-serieux" fill="var(--surface)"/>
+<text x="450" y="244" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Changer le chiffre de l&#x27;adresse</text>
+<text x="450" y="266" text-anchor="middle" font-size="12" fill="var(--encre2)">L&#x27;enregistrement du voisin s&#x27;affiche : l&#x27;essai de dix secondes</text>
+<rect x="30" y="290" width="840" height="62" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="450" y="316" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Vérifier le droit dans la route</text>
+<text x="450" y="338" text-anchor="middle" font-size="12" fill="var(--encre2)">Avant toute lecture, et sur CET enregistrement, pas sur le rôle</text>
+<text x="450" y="378" text-anchor="middle" font-size="12" fill="var(--encre2)">La question est « a-t-elle droit à cette clôture », pas « est-elle gérante ».</text>
+</svg>

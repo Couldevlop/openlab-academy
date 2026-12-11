@@ -2,7 +2,7 @@
 # Il reprend la journée 10 du programme de référence, développée en séances de trois heures.
 # Son rang est porté par la carte de filière, et par elle seule.
 # Les intitulés de séances engagent sur les sujets traités ; ils ne tiennent lieu d'aucun cours.
-statut: a_venir
+statut: complet
 domaine: ia
 title: "Vibecoding X : finalisation, preuves et soutenance"
 short_introduction: >-
@@ -17,6 +17,13 @@ description: >-
 couverture: couverture-vibecoding-soutenance.svg
 tags: [Vibecoding, Soutenance, Preuves, Revue de dépôt, Retour d'expérience]
 card_gradient: Purple
+parametres:
+  projets_par_portfolio: 0
+  heures_par_module: 3
+  questions_par_quiz: 5
+  score_min: 80
+  tentatives_max: 3
+
 programme:
   - titre: "Bloc 1 — Finir et prouver"
     seances:
@@ -26,3 +33,1220 @@ programme:
   - titre: "Bloc 2 — Défendre"
     seances:
       - "04 · Projet final : démonstration, architecture, outillage de l'agent, preuves de sécurité"
+
+blocs:
+  - title: "Bloc 1 — Finir et prouver"
+    modules:
+      - num: "01"
+        title: "Revue du dépôt et des changements produits par l'agent"
+        contenu: >-
+          Neuf parties ont produit un dépôt. Personne ne l'a encore relu d'un bout à l'autre, et
+          c'est exactement ce qu'un examinateur fera avant de vous écouter. Cette séance vous fait
+          passer de l'autre côté : vous ouvrez votre propre dépôt comme quelqu'un qui ne l'a jamais
+          vu, et vous notez ce qu'il raconte sans vous.
+
+          Vous y relirez aussi les changements que l'agent a produits, dans un ordre précis. Pas
+          dans l'ordre des fichiers : dans l'ordre de ce qui coûte le plus cher à rater.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : ouvrir votre dépôt comme un inconnu, et lister ce que ses quatre
+              endroits bavards disent de votre travail. Deux : relire un diff d'agent dans l'ordre
+              qui fait gagner du temps, et savoir ce qu'on cherche à chaque étape. Trois : réduire
+              l'écart entre ce que votre dépôt montre et ce que vous direz à la soutenance.
+
+              Ce que cette séance ne fera pas : vous apprendre à écrire du beau code. Il est écrit,
+              le lot est fermé. Ce qui se joue ici est la lisibilité de ce qui existe, et votre
+              capacité à en répondre.
+            figures:
+              - nom: vcf-ce-que-le-depot-raconte.svg
+                legende: "Les quatre endroits du dépôt qu'un examinateur ouvre avant de vous écouter, et ce qu'il y lit"
+          - titre: "Le problème d'abord : le dépôt que son auteur ne reconnaît pas"
+            texte: >-
+              Une apprenante soutient son projet, une application de suivi de stock pour une
+              pharmacie de quartier. La démonstration se passe bien. L'examinateur ouvre alors
+              l'historique du dépôt et lit à voix haute les cinq derniers sujets de commit :
+              « correctifs », « maj », « ça marche », « fix », « suite ».
+
+              Il demande ce que contenait « suite ». Elle ne sait pas. Elle ouvre le commit : dix
+              fichiers, quatre cents lignes, et au milieu une règle de calcul de péremption qui a
+              changé. Elle ne l'avait pas vue passer.
+
+              Rien dans ce code n'est faux. Le problème est ailleurs : pendant trois minutes, la
+              personne qui soutient le projet ne sait pas ce qu'elle a livré. Et la question
+              suivante, inévitable, est celle qui fait mal : qu'est-ce qui est entré de cette
+              façon-là, et que vous n'avez pas vu non plus ?
+          - titre: "Quatre endroits qui parlent de vous sans vous"
+            texte: >-
+              L'historique d'abord. Un sujet de commit qui dit le pourquoi vaut dix lignes de
+              présentation. « Le calcul de péremption comptait le jour d'ouverture en trop » se
+              comprend deux mois après ; « fix » ne se comprend jamais, pas même par celui qui l'a
+              écrit.
+
+              Le fichier d'instructions ensuite. Vous l'avez posé à la partie II, enrichi aux
+              parties IV et V. Relisez-le aujourd'hui en vous demandant une seule chose : est-ce
+              qu'une personne qui arrive demain comprend le projet en le lisant ? Si la réponse est
+              non, ce n'est pas l'agent qu'il faut plaindre, c'est la personne.
+
+              La configuration des permissions, troisième. Chaque autorisation accordée est une
+              décision. En soutenance, on ne vous demandera pas si vous avez restreint, on vous
+              demandera pourquoi celle-là. Une permission large sans motif écrit est une question
+              certaine.
+
+              La chaîne de contrôles enfin. Elle tourne, ou elle ne tourne pas. Elle est verte, ou
+              elle ne l'est pas. Et un contrôle désactivé se voit : la ligne commentée reste dans
+              le fichier, et sa date aussi.
+            figures:
+              - nom: vcf-trois-questions-de-la-soutenance.svg
+                legende: "Les trois questions d'une soutenance, et le travail des neuf parties qui y répond"
+          - titre: "Relire un diff d'agent : l'ordre compte"
+            texte: >-
+              Un diff se lit dans l'ordre des fichiers quand on a le temps. Vous ne l'avez pas, et
+              surtout cet ordre met en dernier ce qui coûte le plus cher à rater.
+
+              Commencez par les fichiers de test. C'est la leçon de la partie VI, et elle vaut ici
+              une seconde fois : un test modifié à la place du code produit un diff propre et une
+              suite verte. Si un fichier de test a changé dans un commit dont le sujet parle de
+              corriger un calcul, ouvrez-le avant tout le reste.
+
+              Les dépendances ensuite. Un nom ajouté au fichier de verrouillage mérite trois
+              questions : ce paquet existe-t-il vraiment, qui le publie, et depuis quand. La partie
+              VII a montré pourquoi : un nom inventé par un modèle et déposé par quelqu'un d'autre
+              est une porte ouverte.
+
+              Les frontières, troisième. Une règle métier écrite dans un écran, ou une requête
+              partie de la mauvaise couche, ne casse rien aujourd'hui. Elle casse le jour où deux
+              endroits calculent la même chose différemment.
+
+              Les droits, quatrième. Un accès élargi, un contrôle retiré, un secret devenu valeur
+              par défaut : ces trois gestes passent inaperçus dans un diff de deux cents lignes, et
+              ce sont les seuls qu'un attaquant cherche.
+
+              Le reste en dernier. La logique, le nommage, la forme. C'est là que la relecture est
+              la plus facile, et c'est précisément pour cela qu'elle ne doit pas occuper votre
+              première heure.
+            figures:
+              - nom: vcf-relire-un-diff-d-agent.svg
+                legende: "L'ordre de lecture d'un diff d'agent, de ce qui coûte le plus cher à rater vers ce qui se rattrape"
+          - titre: "Les commandes qui montrent ce que vous cherchez"
+            texte: >-
+              Trois commandes suffisent pour la revue d'aujourd'hui, et aucune n'est propre à un
+              outil particulier.
+
+              La première donne la forme de l'historique : combien de commits, quelle taille, et
+              quels sujets. Si un commit pèse plus de quelques centaines de lignes, il mérite d'être
+              ouvert avant les autres, parce que c'est dans les gros commits que les choses entrent
+              sans être vues.
+
+              La deuxième isole les fichiers de test modifiés. C'est votre premier filtre.
+
+              La troisième cherche ce qui n'aurait jamais dû entrer : un fichier d'environnement, une
+              clé, un dossier de dépendances, un fichier d'incident. Vous en trouverez, et c'est
+              normal : ce qui compte est de le trouver avant la soutenance.
+            code:
+              - titre: "La forme de l'historique, puis les deux filtres"
+                langage: bash
+                source: |
+                  # Les vingt derniers commits, avec le nombre de lignes touchees
+                  git log --oneline --shortstat -20
+
+                  # Les commits qui ont touche un fichier de test : a ouvrir en premier
+                  git log --oneline -- '*test*' '*spec*'
+
+                  # Ce qui n'aurait jamais du entrer dans le depot
+                  git ls-files | grep -E '\.env|\.pem$|credentials|node_modules/|\.stackdump$'
+          - titre: "Ce qu'on corrige, et ce qu'on écrit"
+            texte: >-
+              Tout ce que vous trouvez aujourd'hui ne se corrige pas. Le lot est fermé, et rouvrir
+              le code trois jours avant la soutenance crée plus de risque qu'il n'en retire.
+
+              La règle de partage est simple. Ce qui est dangereux se corrige maintenant : un secret
+              versionné, un droit trop large, un contrôle désactivé. Ce qui est laid s'écrit dans la
+              fiche des limites, et attend. Ce qui est faux se corrige si le test existe pour le
+              prouver, et s'écrit sinon.
+
+              Un exemple vécu. Une apprenante découvre la veille que son export ne gère pas les mois
+              de plus de quatre mille lignes. Elle a eu raison de ne pas le corriger : elle l'a
+              écrit, chiffré, et proposé une suite. Elle a soutenu avec cette limite au tableau, et
+              personne ne la lui a reprochée. Ce qu'on reproche, c'est de ne pas savoir.
+            figures:
+              - nom: vcf-assumee-ou-cachee.svg
+                legende: "La même dette, selon qu'elle est écrite ou tue : ce qui change est qui la découvre, et quand"
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : relire son propre dépôt avec les yeux de celui qui l'a écrit. Vous savez
+              ce que « suite » voulait dire, donc vous le lisez comme si c'était écrit. Ça ne l'est
+              pas. Le remède est mécanique : lisez à voix haute, et arrêtez-vous à chaque fois que
+              vous devez compléter mentalement.
+
+              Le deuxième : réécrire l'historique pour le rendre présentable. C'est une mauvaise
+              idée à trois jours d'une soutenance, et c'est aussi inutile : un historique honnête
+              avec quelques sujets faibles vaut mieux qu'un historique refait la veille, qui se
+              reconnaît à ce que tous les commits datent du même jour.
+
+              Le troisième : confondre revue et refonte. Vous relisez pour savoir, pas pour
+              améliorer. La seule question est : puis-je répondre de cette ligne ? Si la réponse est
+              non, deux issues, la corriger ou l'écrire. Jamais la troisième, qui est de détourner
+              le regard.
+            figures:
+              - nom: vcf-rejouer-sans-rien-croire.svg
+                legende: "Les trois phrases qui ne prouvent rien, et ce qui les remplace"
+          - titre: "Travaux pratiques de la séance"
+            texte: >-
+              Vous relisez votre dépôt du projet fil rouge, dans l'ordre donné plus haut, et vous
+              produisez deux fichiers. Le premier liste ce que vous avez trouvé, en quatre colonnes :
+              où, quoi, dangereux ou non, et ce que vous en faites. Le second est la première version
+              de votre fiche de limites connues, que la séance 03 complétera.
+
+              Le compte attendu est un signal, pas une note : une revue de trois heures sur un dépôt
+              de neuf parties qui ne trouve rien n'a pas eu lieu.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Votre dépôt parle de vous avant vous, par quatre endroits : l'historique, le fichier
+              d'instructions, la configuration des droits, la chaîne de contrôles.
+
+              Un diff d'agent se relit dans un ordre qui n'est pas celui des fichiers : les tests,
+              les dépendances, les frontières, les droits, puis le reste.
+
+              Ce que vous trouvez se corrige s'il est dangereux, s'écrit sinon. Ce qui ne se fait
+              jamais, c'est de le laisser sans le savoir.
+            figures:
+              - nom: vcf-quatre-familles-de-preuves.svg
+                legende: "Les quatre familles de preuves que la séance 02 ira rejouer, et la question à laquelle chacune répond"
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour l'ordre de relecture, une phrase : tests, paquets, frontières, droits, reste. Les
+              deux premiers mots sont ceux que l'on saute, et ce sont les deux qui comptent.
+
+              Pour la revue du dépôt, une question unique à poser devant chaque fichier ouvert :
+              est-ce que je peux répondre de cette ligne ? Elle remplace toutes les listes de
+              contrôle.
+
+              Pour la fiche de limites, une habitude : écrivez-la au fur et à mesure de la revue, pas
+              après. Ce qu'on note plus tard, on ne le note pas.
+          - titre: "Sources de la séance"
+            texte: >-
+              Cette séance n'avance aucun fait extérieur : elle applique au dépôt du projet fil rouge
+              ce que les parties précédentes ont établi, et dont les sources sont citées là-bas.
+
+              Les cinq signatures d'un test désarmé viennent de la séance 05 de la partie VI, avec
+              le travail de recherche qu'elle cite. La question des noms de paquets inventés vient de
+              la séance 03 de la partie VII. L'ordre d'évaluation des règles de permission vient de
+              la séance 04 de la partie V.
+            tableaux:
+              - titre: "Ce que chaque partie précédente apporte à cette revue"
+                entetes: ["D'où cela vient", "Ce qui est réutilisé ici"]
+                lignes:
+                  - ["Partie VI, séance 05", "Les signatures d'un test désarmé : premier filtre de la relecture de diff"]
+                  - ["Partie VII, séance 03", "Les noms de paquets hallucinés, et les trois questions sur une dépendance ajoutée"]
+                  - ["Partie V, séance 04", "L'ordre d'évaluation des règles de permission, et ce qu'un crochet peut bloquer"]
+                  - ["Partie II", "Le fichier d'instructions et sa relecture par une personne du métier"]
+            figures:
+              - nom: vcf-justifier-un-droit-accorde.svg
+                legende: "Chaque droit accordé à l'agent, et la phrase qui le justifie : ce que la séance 04 vous demandera de défendre"
+        travaux_pratiques: >-
+          Relisez le dépôt du projet fil rouge de bout en bout, dans l'ordre donné en cours. Produisez
+          un relevé en quatre colonnes (où, quoi, dangereux ou non, ce que vous en faites) et la
+          première version de votre fiche de limites connues. Corrigez immédiatement tout ce qui est
+          dangereux, et seulement cela.
+        mise_en_situation: >-
+          La gérante de la pharmacie vous demande, avant la mise en service : « si vous partez demain,
+          qui peut reprendre ? » Répondez avec votre dépôt ouvert, en lui montrant les quatre endroits
+          qui permettent à quelqu'un d'autre de reprendre, et en nommant ceux qui ne le permettent pas
+          encore.
+        livrable: >-
+          Le relevé de revue en quatre colonnes, la première version de la fiche de limites connues, et
+          les commits de correction de tout ce qui a été jugé dangereux, chacun avec un sujet qui dit
+          le pourquoi.
+        quiz:
+          - question: "Dans quel ordre relire un diff produit par un agent ?"
+            options:
+              - "Dans l'ordre des fichiers, pour n'en oublier aucun"
+              - "Les fichiers de test, les dépendances, les frontières, les droits, puis le reste"
+              - "Les fichiers les plus courts d'abord, pour avancer vite"
+              - "Uniquement les fichiers que l'agent signale lui-même comme modifiés"
+            bonnes: [2]
+            explication: >-
+              Cet ordre va de ce qui coûte le plus cher à rater vers ce qui se rattrape. L'ordre des
+              fichiers met en dernier les tests et les dépendances, qui sont justement les deux
+              endroits où une erreur passe inaperçue et coûte le plus.
+          - question: "Vous trouvez, trois jours avant la soutenance, un export qui échoue au delà de quatre mille lignes. Que faites-vous ?"
+            options:
+              - "Vous le corrigez tout de suite, parce qu'une anomalie connue ne se livre pas"
+              - "Vous ne dites rien : la démonstration n'ira pas jusque là"
+              - "Vous l'écrivez dans la fiche des limites, avec son coût et la suite proposée"
+              - "Vous demandez à l'agent de le corriger pendant que vous préparez la présentation"
+            bonnes: [3]
+            explication: >-
+              Le lot est fermé, et rouvrir le code à trois jours crée plus de risque qu'il n'en
+              retire. Ce qui est dangereux se corrige, ce qui est gênant s'écrit. Une limite écrite,
+              chiffrée et assortie d'une suite ne se reproche pas ; une limite tue se découvre chez
+              l'utilisateur.
+          - question: "Pourquoi un commit de quatre cents lignes mérite-t-il d'être ouvert en priorité ?"
+            options:
+              - "Parce qu'il a pris plus de temps à écrire"
+              - "Parce que les outils de relecture le signalent automatiquement"
+              - "Parce que c'est dans les gros commits que des changements entrent sans être vus"
+              - "Parce qu'un commit long contient forcément une erreur"
+            bonnes: [3]
+            explication: >-
+              La taille n'est pas une faute en soi. Elle est un signal : la relecture d'un diff long
+              s'épuise avant la fin, et c'est au milieu, là où l'attention baisse, qu'une règle
+              métier change sans que personne le remarque.
+          - question: "Que faut-il penser d'un historique de commits refait la veille de la soutenance ?"
+            options:
+              - "C'est la bonne pratique : un historique propre se lit mieux"
+              - "C'est inutile et repérable, car tous les commits datent alors du même jour"
+              - "C'est obligatoire si certains sujets de commit sont faibles"
+              - "C'est sans effet, l'historique n'étant pas regardé en soutenance"
+            bonnes: [2]
+            explication: >-
+              Un historique honnête avec quelques sujets faibles vaut mieux qu'un historique refait :
+              la réécriture se voit, elle fait perdre la trace réelle du travail, et elle introduit
+              un risque technique à trois jours d'une échéance.
+          - question: "Un diff dont le sujet annonce une correction de calcul modifie aussi un fichier de test. Quelle est la première chose à faire ?"
+            options:
+              - "Vérifier que la suite de tests est verte, ce qui suffit"
+              - "Ouvrir le fichier de test avant tout le reste, et regarder ce que l'assertion vérifie encore"
+              - "Faire confiance au message de commit, qui annonce la correction"
+              - "Relancer l'agent pour qu'il explique son changement"
+            bonnes: [2]
+            explication: >-
+              C'est la signature que la partie VI a nommée. Une suite verte ne prouve rien si
+              l'assertion a été diluée dans le même diff : il faut lire ce que le test vérifie encore,
+              et non constater qu'il passe.
+      - num: "02"
+        title: "Rejouer tests, scans et construction : connaître ses résultats"
+        contenu: >-
+          « La suite passait. » Cette phrase, à une soutenance, ne vaut rien. Elle ne dit ni quand,
+          ni sur quelle version, ni ce qui passait exactement. Cette séance la remplace par quelque
+          chose qui tient : des résultats obtenus aujourd'hui, sur le code que vous livrez, et que
+          vous savez lire.
+
+          Connaître ses résultats ne veut pas dire les avoir vus. Cela veut dire savoir ce que
+          chaque famille de contrôles prouve, et surtout ce qu'elle ne prouve pas. Un examinateur
+          vous le demandera dans ces termes.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : rejouer les quatre familles de contrôles sur la version livrée,
+              et conserver leurs sorties datées. Deux : dire, pour chaque famille, ce qu'elle prouve
+              et ce qu'elle laisse ouvert. Trois : repérer dans vos propres résultats les trois
+              façons dont un chiffre vert ment.
+
+              Ce que cette séance ne fera pas : améliorer vos chiffres. Si votre couverture est de
+              soixante pour cent, elle le restera. Ce qui change est que vous saurez quelles règles
+              sont dans les soixante, et lesquelles sont dans les quarante.
+            figures:
+              - nom: vcf-quatre-familles-de-preuves.svg
+                legende: "Les quatre familles de preuves, et la question à laquelle chacune répond"
+          - titre: "Le problème d'abord : le vert qui datait de trois semaines"
+            texte: >-
+              Un apprenant présente son application de gestion d'inscriptions pour une école. On lui
+              demande l'état de sa suite de tests. Il montre une capture d'écran : tout est vert,
+              deux cent quatorze tests.
+
+              L'examinateur demande de quand date la capture. Il regarde : trois semaines. Depuis,
+              onze commits sont entrés, dont celui qui a changé le calcul des places disponibles. On
+              relance la suite devant tout le monde. Deux tests tombent.
+
+              Ce n'est pas la gravité du défaut qui compte dans cette histoire : deux tests rouges se
+              réparent. C'est que pendant trois semaines, il a travaillé en croyant une chose fausse,
+              et qu'il allait livrer sur cette croyance. La capture d'écran l'avait rassuré au lieu
+              de l'informer.
+            figures:
+              - nom: vcf-rejouer-sans-rien-croire.svg
+                legende: "Les trois phrases qui rassurent sans rien prouver, et ce qui les remplace"
+              - nom: vcq-preuve-plutot-que-parole.svg
+                legende: "Trois phrases d'agent, et la preuve à réclamer en face de chacune : la commande et sa sortie, collées telles quelles"
+          - titre: "Rejouer veut dire aujourd'hui, et devant"
+            texte: >-
+              La règle tient en une phrase : un résultat compte s'il a été obtenu sur la version que
+              vous livrez, aujourd'hui, par une commande que quelqu'un d'autre peut taper.
+
+              Les trois conditions comptent. Sur la version livrée, parce qu'un résultat obtenu sur
+              une autre branche ne dit rien de celle-ci. Aujourd'hui, parce qu'onze commits suffisent
+              à tout changer. Par une commande reproductible, parce qu'un résultat que vous seul
+              pouvez obtenir n'est pas une preuve, c'est un témoignage.
+
+              Conservez les sorties. Pas des captures d'écran : les sorties, en texte, dans un
+              dossier du dépôt, avec la date et l'empreinte du commit dans le nom. Un examinateur qui
+              peut rejouer et retrouver la même sortie n'a plus de question à poser.
+            code:
+              - titre: "Les quatre passages, et ce qu'on en garde"
+                langage: bash
+                source: |
+                  # L'empreinte de ce qu'on livre : elle nomme tous les fichiers de resultats
+                  REF=$(git rev-parse --short HEAD)
+                  JOUR=$(date +%Y-%m-%d)
+                  mkdir -p preuves
+
+                  # 1. La construction : elle doit partir d'un arbre propre
+                  git status --porcelain | tee "preuves/$JOUR-$REF-arbre.txt"
+
+                  # 2. Les tests, sortie complete gardee
+                  ./scripts/test.sh 2>&1 | tee "preuves/$JOUR-$REF-tests.txt"
+
+                  # 3. Les scans, chacun dans son fichier
+                  ./scripts/scan.sh 2>&1 | tee "preuves/$JOUR-$REF-scans.txt"
+
+                  # 4. Le demarrage, et la premiere reponse du service
+                  ./scripts/demarrer.sh & sleep 5
+                  curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8000/sante \
+                    | tee "preuves/$JOUR-$REF-sante.txt"
+          - titre: "Ce que chaque famille prouve, et ce qu'elle tait"
+            texte: >-
+              Les tests prouvent qu'une règle tient, et seulement celles qui sont testées. Un test
+              vert sur le calcul des places ne dit rien de l'export. C'est une évidence, et c'est la
+              phrase qu'on oublie de dire en soutenance, celle qui fait toute la différence entre
+              « ma suite est verte » et « voici ce que ma suite couvre ».
+
+              Les scans signalent, ils ne qualifient pas. La partie VIII l'a établi : une alerte
+              n'est pas une vulnérabilité, elle est le début d'un travail de qualification. Arriver
+              en soutenance avec quarante alertes non triées est pire qu'arriver avec quarante
+              alertes dont trente-cinq sont écartées, motif à l'appui.
+
+              La construction prouve la reproductibilité, pas la justesse. Une image qui se
+              construit à l'identique deux fois de suite peut contenir un calcul faux : la
+              construction ne regarde pas le sens.
+
+              La démonstration prouve qu'un chemin est utilisable, et ce chemin seul. C'est la plus
+              convaincante des quatre, et la plus étroite.
+            tableaux:
+              - titre: "Les quatre familles, ce qu'elles prouvent, et la question qu'elles laissent"
+                entetes: ["Famille", "Ce qu'elle prouve", "Ce qu'elle laisse ouvert"]
+                lignes:
+                  - ["Tests", "Les règles testées tiennent sur cette version", "Tout ce qui n'est pas testé, et la justesse du test lui-même"]
+                  - ["Scans", "Des motifs connus apparaissent dans le code ou les dépendances", "Si ces motifs sont atteignables chez vous, et ce qu'ils coûteraient"]
+                  - ["Construction", "Le même code donne le même artefact", "Si cet artefact fait la bonne chose"]
+                  - ["Démonstration", "Un parcours réel fonctionne de bout en bout", "Tous les autres parcours, et tous les états autres que le succès"]
+          - titre: "Les trois façons dont un vert ment"
+            texte: >-
+              La première : le vert qui ne couvre rien. Une suite de deux cents tests dont aucun ne
+              touche la règle métier centrale est verte, et ne prouve rien de ce qui compte. Le
+              remède n'est pas un chiffre de couverture : c'est de lister vos cinq règles les plus
+              importantes et de retrouver, pour chacune, le test qui la garde.
+
+              La deuxième : le vert obtenu sur autre chose. Une suite lancée sur la branche de
+              travail, pendant qu'on livre la branche principale. Le remède est l'empreinte du
+              commit dans le nom du fichier de sortie.
+
+              La troisième : le vert d'un contrôle qui ne tourne plus. Un scan commenté dans la
+              chaîne, un test marqué comme à sauter il y a deux mois. Tout est vert parce que rien
+              ne s'exécute. Le remède est de compter : combien de tests ont été exécutés, et
+              combien sautés. Ce second chiffre est celui qu'on ne regarde jamais, et c'est celui
+              qui dit la vérité.
+            figures:
+              - nom: vcf-entonnoir-d-une-anomalie.svg
+                legende: "Ce qu'une alerte doit traverser avant de devenir une décision : la séance 03 reprend cet ordre"
+              - nom: vcq-cinq-signatures-dans-un-diff.svg
+                legende: "Les cinq signatures d'un test désarmé : trois d'entre elles produisent une suite verte sans rien exécuter"
+          - titre: "Le chiffre de couverture, dit honnêtement"
+            texte: >-
+              La couverture mesure les lignes exécutées pendant la suite. Elle ne mesure ni la
+              qualité des assertions, ni la pertinence de ce qui est vérifié. Une ligne peut être
+              exécutée par un test qui n'affirme rien sur elle.
+
+              Dire « j'ai quatre-vingts pour cent de couverture » est donc une phrase faible. Dire
+              « les cinq règles métier de mon domaine sont chacune gardées par au moins un test
+              nommé, et voici lequel » est une phrase forte, et elle ne nécessite aucun outil.
+
+              Si vous donnez un chiffre, donnez aussi sa portée : sur quel dossier, et obtenu
+              comment. Un pourcentage sans portée se retourne contre celui qui l'annonce, parce que
+              la question suivante est toujours la même : sur quoi ?
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : rejouer la veille au soir et ne plus rien toucher. L'intention est bonne,
+              l'effet est mauvais, parce qu'un dernier commit entre presque toujours. Rejouez le
+              matin même, après le dernier commit, et gardez la sortie.
+
+              Le deuxième : présenter les scans sans les avoir triés. Quarante alertes brutes
+              donnent l'impression que vous ne les avez pas lues, ce qui est souvent exact. La
+              séance 03 traite ce tri, et elle n'est pas optionnelle.
+
+              Le troisième : demander à l'agent de résumer les résultats. Il le fera bien, et vous
+              répéterez un résumé que vous n'avez pas lu. La première question de détail vous
+              arrêtera. Lisez les sorties vous-même : c'est long une fois, et cela ne se rattrape
+              pas autrement.
+          - titre: "Travaux pratiques de la séance"
+            texte: >-
+              Rejouez les quatre familles sur la version que vous livrez, et conservez les sorties
+              datées et nommées par l'empreinte du commit. Puis écrivez une page, une seule, qui dit
+              pour chaque famille : la commande tapée, la date, le résultat en une ligne, et la
+              phrase de ce que cette famille ne prouve pas.
+
+              Ajoutez enfin la liste de vos cinq règles métier les plus importantes, et en face de
+              chacune le nom du test qui la garde. Si une case reste vide, ne la remplissez pas :
+              écrivez-la dans la fiche des limites.
+          - titre: "Mise en situation"
+            texte: >-
+              Un examinateur vous dit : « votre suite est verte, mais votre couverture est de
+              cinquante-huit pour cent. Qu'est-ce qui n'est pas couvert ? »
+
+              La mauvaise réponse commence par « c'est surtout du code d'infrastructure ». La bonne
+              réponse nomme deux ou trois choses précises, dit si elles sont risquées, et dit ce qui
+              serait testé en premier si le lot rouvrait. Préparez cette réponse aujourd'hui : elle
+              demande de regarder, pas d'improviser.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Un résultat compte s'il est obtenu sur la version livrée, aujourd'hui, par une commande
+              reproductible. Les sorties se conservent en texte, nommées par la date et l'empreinte.
+
+              Chaque famille de preuves répond à une question et laisse les autres ouvertes : les
+              tests ne disent rien du non testé, les scans signalent sans qualifier, la construction
+              ignore le sens, la démonstration ne montre qu'un chemin.
+
+              Un vert ment de trois façons : il ne couvre rien, il porte sur autre chose, ou il
+              vient d'un contrôle qui ne tourne plus. Le nombre de tests sautés est le chiffre qui
+              le révèle.
+            figures:
+              - nom: vcf-ce-qui-se-note.svg
+                legende: "Ce qui se note, et ce qui ne se note pas : les résultats rejoués y figurent, la capture d'écran non"
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour la règle des trois conditions, une phrase : cette version, ce jour, cette
+              commande. Si l'une manque, ce n'est pas une preuve.
+
+              Pour les quatre familles, une question chacune : la règle tient-elle, le code
+              expose-t-il, est-ce reproductible, est-ce utilisable. Quatre questions, quatre
+              familles, et aucune ne répond à la place d'une autre.
+
+              Pour la couverture, remplacez le pourcentage par une liste : cinq règles, cinq tests
+              nommés. C'est plus court à dire et impossible à contester.
+          - titre: "Sources de la séance"
+            texte: >-
+              Cette séance n'introduit aucun fait extérieur nouveau : elle met en pratique ce que les
+              parties VI et VIII ont établi, avec les sources qui y sont citées.
+
+              La limite de la couverture comme mesure de qualité vient de la séance 04 de la partie
+              VI. La distinction entre signaler et qualifier vient de la séance 03 de la partie VIII.
+              La reproductibilité de la construction vient de la séance 01 de la partie IX.
+            tableaux:
+              - titre: "D'où vient ce qui est réemployé ici"
+                entetes: ["D'où cela vient", "Ce qui est réutilisé"]
+                lignes:
+                  - ["Partie VI, séance 04", "Ce que la couverture mesure, et ce qu'elle ne mesure pas"]
+                  - ["Partie VI, séance 05", "Le test sauté, et le chiffre des tests non exécutés"]
+                  - ["Partie VIII, séance 03", "Une alerte n'est pas une vulnérabilité : elle se qualifie"]
+                  - ["Partie IX, séance 01", "Une construction reproductible, et ce qu'elle prouve"]
+        travaux_pratiques: >-
+          Rejouez les quatre familles de contrôles sur la version livrée, conservez les sorties en
+          texte nommées par la date et l'empreinte du commit, et écrivez la page qui dit pour chaque
+          famille la commande, la date, le résultat et ce qu'elle ne prouve pas. Ajoutez la liste de
+          vos cinq règles métier et du test qui garde chacune.
+        mise_en_situation: >-
+          L'école qui va utiliser votre application vous demande une garantie écrite avant la
+          rentrée. Rédigez-lui, en une page et sans jargon, ce qui a été vérifié, quand, et ce qui
+          ne l'a pas été. Le but n'est pas de rassurer : c'est qu'elle sache ce qu'elle installe.
+        livrable: >-
+          Le dossier des sorties datées, la page de synthèse des quatre familles, et la table des
+          cinq règles métier avec le test qui garde chacune, les cases vides reportées dans la fiche
+          des limites.
+        quiz:
+          - question: "Qu'est-ce qui rend un résultat de test recevable en soutenance ?"
+            options:
+              - "Qu'il soit vert"
+              - "Qu'il ait été obtenu sur la version livrée, aujourd'hui, par une commande reproductible"
+              - "Qu'il porte sur plus de deux cents tests"
+              - "Qu'il soit accompagné d'une capture d'écran de l'outil"
+            bonnes: [2]
+            explication: >-
+              Les trois conditions comptent ensemble. Un vert obtenu sur une autre branche ne dit
+              rien de celle-ci, un vert d'il y a trois semaines ne dit rien d'aujourd'hui, et un
+              résultat que vous seul pouvez obtenir est un témoignage, pas une preuve.
+          - question: "Une suite de deux cents tests est verte. Que prouve-t-elle ?"
+            options:
+              - "Que l'application fonctionne"
+              - "Que le code ne contient pas de vulnérabilité"
+              - "Que les règles effectivement testées tiennent sur cette version"
+              - "Que la couverture est suffisante"
+            bonnes: [3]
+            explication: >-
+              Elle ne dit rien de ce qui n'est pas testé, ni de la justesse des assertions
+              elles-mêmes. C'est pourquoi la phrase forte n'est pas « ma suite est verte » mais
+              « voici les cinq règles qui comptent, et le test qui garde chacune »."
+          - question: "Quel chiffre révèle le plus souvent un vert obtenu par un contrôle qui ne tourne plus ?"
+            options:
+              - "Le pourcentage de couverture"
+              - "Le nombre de tests sautés"
+              - "La durée totale de la suite"
+              - "Le nombre de fichiers modifiés depuis le dernier passage"
+            bonnes: [2]
+            explication: >-
+              Un test marqué comme à sauter il y a deux mois ne fait pas rougir la suite : elle
+              reste verte parce qu'il ne s'exécute pas. Le nombre de tests non exécutés est le
+              chiffre qu'on ne regarde jamais, et celui qui dit la vérité.
+          - question: "Que prouve une construction reproductible ?"
+            options:
+              - "Que le code produit le bon résultat"
+              - "Que le même code donne le même artefact, sans rien dire de sa justesse"
+              - "Que les dépendances sont sûres"
+              - "Que l'application démarrera en production"
+            bonnes: [2]
+            explication: >-
+              La construction ne regarde pas le sens. Une image qui se construit à l'identique deux
+              fois de suite peut contenir un calcul faux : c'est le rôle des tests, pas le sien.
+          - question: "Comment présenter quarante alertes issues des scans ?"
+            options:
+              - "Telles quelles, pour montrer la transparence de la démarche"
+              - "En n'en montrant aucune, puisque aucune n'est confirmée"
+              - "Triées : celles qui sont écartées avec leur motif, celles qui restent avec leur impact"
+              - "En demandant à l'agent de produire un résumé des quarante"
+            bonnes: [3]
+            explication: >-
+              Un scan signale, il ne qualifie pas. Quarante alertes brutes donnent l'impression que
+              personne ne les a lues. Trente-cinq écartées avec leur motif et cinq qualifiées
+              montrent exactement l'inverse, et c'est ce travail qui se note.
+      - num: "03"
+        title: "Qualifier les anomalies restantes et écrire les limites connues"
+        contenu: >-
+          Il reste des choses. Il en reste toujours. Des alertes de scan non traitées, un défaut
+          connu qu'on n'a pas eu le temps de corriger, un cas limite qui fait tomber l'export.
+          Cette séance ne vous demande pas de les faire disparaître : elle vous apprend à les
+          qualifier, puis à les écrire de telle sorte qu'elles deviennent du travail identifié
+          plutôt qu'un incident à venir.
+
+          C'est la séance qui fait la différence entre un projet livré et un projet abandonné en
+          état de marche.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : faire passer chaque alerte restante par quatre filtres, dans
+              l'ordre, et conclure par une décision écrite. Deux : rédiger une fiche de limite
+              connue qui tienne debout devant l'utilisateur comme devant un examinateur. Trois :
+              distinguer ce qui se corrige maintenant de ce qui s'écrit, sans que cette distinction
+              dépende de votre fatigue du moment.
+
+              Ce que cette séance ne fera pas : vider votre liste. Une liste vide à ce stade ne
+              signale pas un travail propre, elle signale une relecture qui n'a pas eu lieu.
+            figures:
+              - nom: vcf-entonnoir-d-une-anomalie.svg
+                legende: "Les quatre filtres, dans l'ordre : la sévérité entre en premier, et ne décide jamais seule"
+          - titre: "Le problème d'abord : les trente-sept alertes en rouge"
+            texte: >-
+              Un apprenant arrive en soutenance avec la sortie de son scan de sécurité : trente-sept
+              alertes, dont neuf marquées critiques. Il explique qu'il n'a pas eu le temps, et passe
+              à la suite.
+
+              L'examinateur en prend une au hasard, la plus rouge. C'est une dépendance de
+              développement, utilisée seulement par un outil de mise en forme, qui n'est jamais
+              embarquée dans l'application livrée. Elle ne peut rien atteindre.
+
+              Il en prend une deuxième, marquée moyenne. Celle-là est dans le chemin d'envoi d'un
+              formulaire ouvert sans authentification. Elle, elle compte.
+
+              Le problème n'est pas qu'il reste trente-sept alertes. Le problème est que le
+              classement affiché avait l'ordre exactement inverse de l'ordre réel, et que personne
+              ne s'en était aperçu, parce que personne n'avait ouvert la liste.
+          - titre: "Une sévérité n'est pas une priorité"
+            texte: >-
+              Un barème de sévérité note une faiblesse hors de tout contexte : il décrit ce qu'elle
+              permettrait, dans des conditions données, pour qui l'atteindrait. Il ne sait pas si
+              elle est atteignable chez vous, ni ce que son exploitation coûterait à votre
+              utilisateur.
+
+              C'est écrit noir sur blanc dans le guide d'utilisation du barème le plus répandu : le
+              score de base ne tient pas compte des mesures d'atténuation en place, ni de
+              l'environnement dans lequel le système tourne. Autrement dit, le chiffre affiché est
+              un point de départ, jamais une conclusion.
+
+              La conséquence pratique est celle de l'histoire ci-dessus. Trier par le chiffre
+              affiché, c'est trier par ce qu'un outil sait de vous, c'est-à-dire rien.
+          - titre: "Les quatre filtres, dans l'ordre"
+            texte: >-
+              La sévérité d'abord, mais seulement comme point d'entrée : elle vous dit ce que la
+              faiblesse permettrait dans l'absolu.
+
+              L'exploitabilité ensuite. Que faut-il pour en profiter ? Un accès déjà authentifié, un
+              droit d'administration, une condition rare, une manipulation physique ? Chaque
+              condition nécessaire éloigne la menace, et doit être écrite.
+
+              L'exposition, troisième. Le chemin concerné est-il joignable depuis l'extérieur, depuis
+              un réseau interne, ou seulement depuis la machine de développement ? C'est le filtre
+              qui a renversé le classement de l'apprenant : sa dépendance critique n'était tout
+              pas livrée du tout.
+
+              L'impact métier enfin, et c'est le seul qui parle à votre utilisateur. Qui perd quoi,
+              et pendant combien de temps ? Une fuite de la liste des prix n'a pas le même poids
+              qu'une fuite du fichier des patients, et aucun outil ne connaît cette différence.
+            tableaux:
+              - titre: "La même alerte, lue par les quatre filtres"
+                entetes: ["Filtre", "Dépendance de mise en forme", "Chemin du formulaire public"]
+                lignes:
+                  - ["Sévérité annoncée", "Critique", "Moyenne"]
+                  - ["Exploitabilité", "Exécution locale requise pendant la construction", "Aucune condition : le formulaire est ouvert"]
+                  - ["Exposition", "Jamais embarquée dans l'application livrée", "Accessible depuis Internet"]
+                  - ["Impact métier", "Aucun pour l'utilisateur", "Les coordonnées des familles inscrites"]
+                  - ["Décision", "Écartée, motif écrit", "Corrigée avant la livraison"]
+          - titre: "Écrire une limite pour qu'elle serve"
+            texte: >-
+              Une limite utile tient en cinq lignes, et chacune a une fonction. Ce qui ne marche
+              pas, dit concrètement. Qui le rencontre, et à quelle occasion. Ce que cela lui coûte.
+              Pourquoi ce n'est pas corrigé. Ce qui serait fait ensuite.
+
+              La quatrième ligne est celle qu'on saute, et c'est la plus importante. « Pas corrigé
+              faute de temps » est une réponse ; « la cause est une requête à réécrire, et le lot
+              est fermé » en est une autre, qui montre que vous connaissez la cause. La différence
+              entre les deux est tout ce qui se note.
+
+              La cinquième protège l'utilisateur. Une limite sans suite proposée devient un
+              renoncement ; une limite avec une suite devient une ligne de travail, que quelqu'un
+              prendra.
+            figures:
+              - nom: vcq-dette-deliberee-ou-subie.svg
+                legende: "Une dette décidée et écrite n'est pas une dette subie : c'est la même ligne de code, et deux situations différentes"
+              - nom: vcf-fiche-de-limite-connue.svg
+                legende: "Les cinq lignes d'une limite écrite, et l'exemple complet d'un export qui échoue au delà d'un seuil"
+          - titre: "Ce qui se corrige maintenant, et ce qui s'écrit"
+            texte: >-
+              La règle ne doit pas dépendre de votre état du moment. Elle tient en trois cas.
+
+              Ce qui est dangereux se corrige, quel que soit le calendrier : un secret versionné, un
+              droit trop large, un chemin accessible qui ne devrait pas l'être, une donnée
+              personnelle exposée. Ces quatre-là ne s'écrivent pas dans une fiche, ils se traitent.
+
+              Ce qui est faux se corrige si un test peut le prouver, et s'écrit sinon. La condition
+              n'est pas arbitraire : corriger sans test, c'est déplacer le défaut.
+
+              Ce qui est gênant s'écrit. L'export lent, l'écran qui tient mal sur un petit
+              téléphone, le message d'erreur peu clair. Ils ne mettent personne en danger, et le
+              temps que vous passeriez dessus coûterait plus cher que la gêne.
+            figures:
+              - nom: vcf-assumee-ou-cachee.svg
+                legende: "Ce qui change selon qu'une dette est écrite ou tue : ce n'est pas la dette, c'est qui la découvre"
+          - titre: "Ce qu'on ne fait pas dire à une limite"
+            texte: >-
+              Une limite n'est pas une excuse préventive. Écrire « l'application peut être lente »
+              pour couvrir un défaut que vous n'avez pas cherché à comprendre ne protège personne,
+              et un examinateur le repère à ce qu'il n'y a ni cause ni suite.
+
+              Une limite n'est pas non plus un aveu d'incompétence. La formulation compte : « la
+              requête n'est pas paginée, ce qui plafonne l'export à quatre mille lignes » dit un
+              fait technique. « Je n'ai pas réussi à faire marcher l'export » dit autre chose, et
+              dit moins.
+
+              Enfin, une limite ne se négocie pas à la baisse le jour de la soutenance. Si vous
+              l'avez écrite, assumez-la telle quelle. Chercher à la minimiser devant la question
+              donne exactement l'impression inverse de celle que la fiche cherchait à produire.
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : trier par la couleur. L'outil affiche du rouge, et le rouge attire. Les
+              quatre filtres existent précisément pour que la couleur n'ait pas le dernier mot.
+
+              Le deuxième : écarter sans écrire le motif. Une alerte écartée sans motif est
+              indistinguable d'une alerte non lue, et c'est ainsi qu'elle sera comptée.
+
+              Le troisième : confier le tri à l'agent. Il produira une qualification plausible pour
+              chacune des trente-sept, et vous ne saurez pas laquelle est juste. Le tri porte sur
+              votre contexte, celui que l'agent ne connaît pas : l'exposition et l'impact métier
+              sont les deux filtres qu'il ne peut pas remplir à votre place.
+          - titre: "Travaux pratiques de la séance"
+            texte: >-
+              Prenez toutes les alertes restantes de vos scans, sans exception, et faites-les passer
+              par les quatre filtres. Produisez une table : l'alerte, les quatre colonnes, la
+              décision, et le motif en une phrase. Les décisions possibles sont trois : corrigée,
+              écartée, ou reportée en limite connue.
+
+              Complétez ensuite votre fiche de limites, commencée à la séance 01, avec tout ce qui
+              a été reporté. Chaque limite porte ses cinq lignes, sans exception.
+
+              Corrigez enfin, aujourd'hui, tout ce qui est tombé dans la catégorie dangereuse.
+          - titre: "Mise en situation"
+            texte: >-
+              La pharmacie va installer votre application lundi. La gérante vous demande, dans ses
+              mots : « qu'est-ce qui peut mal se passer ? »
+
+              Répondez-lui avec votre fiche de limites, et seulement avec elle. Si une phrase de
+              votre réponse n'y figure pas, c'est que la fiche est incomplète. Si une limite de la
+              fiche ne se dit pas en langage courant, c'est qu'elle est mal écrite : réécrivez-la
+              devant elle.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Une sévérité est un point de départ : elle ignore votre contexte, et le barème le dit
+              lui-même. Les quatre filtres, dans l'ordre, sont la sévérité, l'exploitabilité,
+              l'exposition et l'impact métier.
+
+              Une limite s'écrit en cinq lignes : ce qui ne marche pas, qui le rencontre, ce que
+              cela coûte, pourquoi ce n'est pas corrigé, ce qui serait fait ensuite.
+
+              Le dangereux se corrige, le faux se corrige s'il est testable, le gênant s'écrit. Et
+              une liste de limites vide n'est pas un bon signe.
+            figures:
+              - nom: vcf-ce-qui-se-note.svg
+                legende: "Ce qui se note à la soutenance : une liste de limites vide figure du mauvais côté"
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour l'ordre des filtres, quatre mots : sévérité, exploitabilité, exposition, impact.
+              Les deux derniers sont ceux qu'un outil ne connaît pas, et ce sont eux qui tranchent.
+
+              Pour la fiche, une question par ligne : quoi, qui, combien, pourquoi pas, et après.
+              Cinq questions, cinq lignes.
+
+              Pour la décision, une phrase : le dangereux se traite, le reste s'écrit. Si vous
+              hésitez à classer quelque chose comme dangereux, c'est qu'il l'est.
+          - titre: "Sources de la séance"
+            texte: >-
+              Le fait sur lequel repose la séance est celui-ci : le score de base d'un barème de
+              sévérité ne tient pas compte des mesures d'atténuation ni de l'environnement. Il est
+              énoncé par le guide d'utilisation du barème lui-même, consulté le 9 décembre 2026 à
+              l'adresse https://www.first.org/cvss/v4.0/user-guide.
+
+              Le reste vient des parties précédentes, avec leurs sources : l'ordre des filtres de la
+              séance 03 de la partie VIII, la distinction entre dette délibérée et dette subie de la
+              séance 03 de la partie VI.
+            tableaux:
+              - titre: "Ce que chaque source apporte à cette séance"
+                entetes: ["Source", "Ce qu'elle établit", "Ce qu'on en tire ici"]
+                lignes:
+                  - ["Guide d'utilisation du barème CVSS 4.0, first.org, relevé le 9 décembre 2026", "Le score de base ignore les atténuations et l'environnement", "Une sévérité ne peut pas servir de priorité telle quelle"]
+                  - ["Partie VIII, séance 03", "L'ordre sévérité, exploitabilité, exposition, impact métier", "Les quatre filtres de cette séance"]
+                  - ["Partie VI, séance 03", "Une dette délibérée et écrite n'est pas une dette subie", "La forme de la fiche de limite connue"]
+            figures:
+              - nom: vcf-trois-questions-de-la-soutenance.svg
+                legende: "La troisième question de la soutenance, « qu'est-ce qui reste », se répond avec la fiche produite ici"
+        travaux_pratiques: >-
+          Faites passer toutes les alertes restantes par les quatre filtres et produisez la table des
+          décisions, chacune motivée en une phrase. Complétez la fiche de limites connues, chaque
+          limite portant ses cinq lignes. Corrigez aujourd'hui tout ce qui relève du dangereux.
+        mise_en_situation: >-
+          La gérante de la pharmacie vous demande avant l'installation : « qu'est-ce qui peut mal se
+          passer ? » Répondez avec la seule fiche de limites, en langage courant. Toute phrase de
+          votre réponse qui n'y figure pas révèle une fiche incomplète.
+        livrable: >-
+          La table de qualification des alertes avec ses quatre colonnes et sa décision motivée, la
+          fiche de limites connues complète, et les commits de correction de tout ce qui a été jugé
+          dangereux.
+        quiz:
+          - question: "Pourquoi une sévérité annoncée ne peut-elle pas servir de priorité telle quelle ?"
+            options:
+              - "Parce que les barèmes sont souvent mal calculés"
+              - "Parce que le score de base ignore les atténuations en place et l'environnement réel"
+              - "Parce qu'une sévérité ne concerne que les dépendances"
+              - "Parce qu'elle change à chaque nouvelle version de l'outil"
+            bonnes: [2]
+            explication: >-
+              Le guide d'utilisation du barème le dit lui-même : le score de base décrit ce qu'une
+              faiblesse permettrait dans l'absolu, sans savoir si elle est atteignable chez vous ni
+              ce que son exploitation coûterait. C'est un point de départ, pas une conclusion.
+          - question: "Dans quel ordre s'appliquent les quatre filtres ?"
+            options:
+              - "Impact métier, exposition, exploitabilité, sévérité"
+              - "Sévérité, exploitabilité, exposition, impact métier"
+              - "Exposition, sévérité, impact métier, exploitabilité"
+              - "L'ordre est indifférent, seule la conclusion compte"
+            bonnes: [2]
+            explication: >-
+              On part de ce que l'outil annonce, puis on resserre avec ce que l'outil ignore. Les
+              deux derniers filtres, l'exposition et l'impact métier, sont ceux qui renversent le
+              plus souvent le classement affiché.
+          - question: "Quelle ligne d'une fiche de limite est le plus souvent omise, et pourquoi compte-t-elle ?"
+            options:
+              - "Ce qui ne marche pas, parce qu'elle est évidente"
+              - "Qui le rencontre, parce qu'elle est difficile à estimer"
+              - "Pourquoi ce n'est pas corrigé, parce qu'elle montre si la cause est connue"
+              - "Ce que cela coûte, parce qu'elle demande un chiffre"
+            bonnes: [3]
+            explication: >-
+              « Faute de temps » et « la cause est une requête à réécrire, et le lot est fermé » ne
+              disent pas la même chose. La seconde montre que vous connaissez la cause, et c'est
+              exactement ce qui se note.
+          - question: "Un défaut est faux mais aucun test ne peut le prouver. Que faire ?"
+            options:
+              - "Le corriger immédiatement, un défaut connu ne se livre pas"
+              - "L'écrire dans les limites, car corriger sans test déplace le défaut"
+              - "Demander à l'agent de le corriger et de rédiger le test"
+              - "L'ignorer, puisque rien ne le détecte"
+            bonnes: [2]
+            explication: >-
+              La condition n'est pas arbitraire : sans test, rien ne dit que la correction corrige,
+              ni qu'elle ne casse pas autre chose. À lot fermé, écrire la limite est le choix qui
+              protège l'utilisateur.
+          - question: "Pourquoi ne pas confier le tri des alertes à l'agent ?"
+            options:
+              - "Parce qu'il est plus lent qu'un tri manuel"
+              - "Parce qu'il ne connaît pas votre exposition réelle ni votre impact métier"
+              - "Parce qu'il refuse de qualifier les alertes de sécurité"
+              - "Parce que son résultat n'est pas reproductible"
+            bonnes: [2]
+            explication: >-
+              Il produira trente-sept qualifications plausibles, et vous ne saurez pas lesquelles
+              sont justes. Les deux filtres qui tranchent portent sur votre contexte : ce qui est
+              joignable chez vous, et ce que la perte coûterait à votre utilisateur.
+  - title: "Bloc 2 — Défendre"
+    modules:
+      - num: "04"
+        title: "Projet final : démonstration, architecture, outillage de l'agent, preuves de sécurité"
+        contenu: >-
+          La dernière séance avant le jalon. Vous avez un dépôt relu, des résultats rejoués, des
+          limites écrites. Il reste à construire ce qui les relie : une démonstration qui tient
+          debout, et quatre réponses que vous pourrez donner sans chercher.
+
+          Cette séance ne vous apprend pas à présenter. Elle vous apprend à répondre, ce qui est
+          autre chose, et ce qui se prépare avec le dépôt ouvert plutôt qu'avec un logiciel de
+          diapositives.
+        cours:
+          - titre: "Ce que vous saurez faire à la fin de cette séance"
+            texte: >-
+              Trois objectifs. Un : construire une démonstration dans un ordre qui résiste aux
+              imprévus, et lui préparer son repli. Deux : expliquer une partie du code que vous
+              livrez, au lieu de la réciter. Trois : justifier chaque droit accordé à l'agent par une
+              phrase qui tient.
+
+              Ce que cette séance ne fera pas : vous fournir un modèle de présentation. Le format
+              compte peu, et ce qui est noté n'est pas la diapositive.
+            figures:
+              - nom: vcf-plan-de-demonstration.svg
+                legende: "L'ordre d'une démonstration qui ne tombe pas, et le repli préparé avant"
+          - titre: "Le problème d'abord : la démonstration qui commence par l'administration"
+            texte: >-
+              Un apprenant présente son application de gestion d'une coopérative agricole. Il ouvre
+              sur l'écran d'administration, montre les tables, explique le modèle de données, montre
+              la configuration. Huit minutes passent.
+
+              À la neuvième, on lui demande de montrer ce qu'une productrice fait avec. Il cherche,
+              ouvre deux écrans, se trompe de compte, et finit par dire que cette partie n'est pas
+              encore très aboutie.
+
+              L'application fonctionnait. Le problème est qu'il a montré ce qu'il avait construit au
+              lieu de montrer ce que cela servait, et que l'ordre d'une démonstration raconte à lui
+              seul ce que son auteur croit important.
+          - titre: "Quatre temps, et pas un de plus"
+            texte: >-
+              Le problème d'abord, en trente secondes. Qui, et quoi. « La gérante recompte son stock
+              à la main chaque soir, et se trompe une fois par semaine » suffit, et vaut mieux que
+              trois minutes de contexte.
+
+              Le chemin réel ensuite. Un parcours entier, du début à la fin, sans raccourci et sans
+              données préparées à mi-chemin. C'est le cœur de la démonstration, et c'est le seul
+              moment où votre application parle pour elle-même.
+
+              Un état qui n'est pas le succès, troisième. C'est la partie III qui l'a établi, et
+              c'est ce qui convainc : montrez l'erreur, ou le vide. Un produit qui gère bien son
+              échec est un produit fini ; un produit qui ne montre que son succès est une maquette.
+
+              La preuve enfin. Rejouez la suite devant, ou ouvrez la sortie datée de la séance 02.
+              Trente secondes, et la question des tests ne se posera plus.
+            figures:
+              - nom: vcf-quatre-familles-de-preuves.svg
+                legende: "Les quatre familles de preuves : la démonstration est la plus convaincante, et la plus étroite"
+          - titre: "Le repli se prépare avant, pas pendant"
+            texte: >-
+              Tout tombe, un jour. Le réseau, le service, le jeu de données, le vidéoprojecteur.
+              Trois préparations suffisent, et elles prennent vingt minutes la veille.
+
+              Un jeu de données posé à l'avance, et vérifié le matin même. Pas la veille au soir : le
+              matin, parce qu'une base qui se vide pendant la nuit est un classique.
+
+              Une capture de chaque écran que vous comptez montrer. Elle ne remplace pas la
+              démonstration, elle la sauve : elle permet de continuer à parler d'autre chose que de
+              votre écran noir.
+
+              Une phrase prête, enfin, pour le moment où quelque chose casse. Dire ce qui casse et
+              pourquoi vaut infiniment mieux que de cliquer plus vite. Ce moment-là, s'il arrive, est
+              même une occasion : c'est exactement ce qu'on attend d'une personne qui connaît son
+              système.
+          - titre: "Expliquer, ce n'est pas réciter"
+            texte: >-
+              « Cette fonction calcule le total de la vente » est le nom de la fonction, relu à voix
+              haute. La question suivante tombe, et il n'y a plus rien à dire.
+
+              Une explication tient en trois éléments : où la chose se décide, pourquoi là et pas
+              ailleurs, et ce qui a failli être fait autrement. Le troisième est celui qui montre que
+              vous avez décidé plutôt que subi.
+
+              Ce qui donne : « le total se calcule ici, et nulle part ailleurs, pour que l'écran et
+              l'export ne puissent pas diverger. Le cas de la remise à zéro est le seul que l'agent
+              avait traité autrement, et j'ai gardé ma version parce qu'elle garde la trace. »
+
+              Préparez cette explication pour trois endroits de votre code, pas pour tout. Trois
+              suffisent : on vous en demandera un ou deux, et le fait d'en avoir trois prêts se voit.
+            figures:
+              - nom: vcf-expliquer-le-code-qu-on-livre.svg
+                legende: "Réciter le nom d'une fonction, ou dire où la décision se prend et pourquoi là : la différence tient en un mot"
+          - titre: "Justifier les droits accordés à l'agent"
+            texte: >-
+              La question ne sera pas « avez-vous restreint les droits de l'agent ». Elle sera
+              « pourquoi celui-là ».
+
+              Chaque autorisation se défend par une phrase de deux parties : ce qu'elle permet, et
+              ce qui la borne. « Lire les fichiers du projet, sans quoi il ne peut rien relire ;
+              portée limitée à ce dépôt. » « Lancer la suite de tests, par cette commande nommée,
+              qui ne touche pas au réseau. »
+
+              Les refus se défendent aussi, et plus facilement. « Pousser sur la branche principale
+              est refusé, et un crochet le refuse également, pour que l'oubli ne suffise pas. » Cette
+              phrase dit deux choses : vous avez décidé, et vous ne comptez pas sur votre mémoire.
+
+              Un droit large sans motif écrit est une question certaine. Si vous en avez un, écrivez
+              son motif aujourd'hui, ou retirez-le.
+            figures:
+              - nom: vcf-justifier-un-droit-accorde.svg
+                legende: "Quatre droits, et la phrase qui défend chacun : ce qu'il permet, et ce qui le borne"
+          - titre: "Les preuves de sécurité, dites en une minute"
+            texte: >-
+              La partie VII a modélisé les menaces, la VIII a mis les contrôles en chaîne, la séance
+              03 d'ici a qualifié ce qui restait. Il faut maintenant tenir tout cela en une minute.
+
+              Trois phrases y suffisent. Ce qui a été cherché : la modélisation nomme les actifs et
+              les surfaces, et les scans couvrent le code, les dépendances et les secrets. Ce qui a
+              été trouvé et traité : tant d'alertes qualifiées, tant corrigées, tant écartées avec
+              leur motif. Ce qui reste : les limites de la fiche, et leur impact métier.
+
+              Ce qui ne se dit pas en soutenance : « l'application est sécurisée ». Personne ne peut
+              le prouver, et la phrase révèle surtout qu'on n'a pas compris la question.
+          - titre: "Trois pièges de cette séance"
+            texte: >-
+              Le premier : répéter la démonstration jusqu'à la connaître par cœur, puis la jouer sans
+              regarder l'écran. Au premier écart, vous continuez le texte pendant que l'écran montre
+              autre chose, et toute la salle le voit avant vous.
+
+              Le deuxième : préparer des réponses à des questions que personne ne pose. Les questions
+              réelles portent sur trois choses, toujours les mêmes : ce que ça fait, pourquoi ce
+              choix, et ce qui reste. Préparez ces trois-là.
+
+              Le troisième : masquer une faiblesse. Elle sera trouvée, et elle coûtera alors deux
+              fois : une fois pour elle-même, une fois pour l'avoir cachée. Une faiblesse annoncée
+              avant la question ne coûte presque rien.
+            figures:
+              - nom: vcf-trois-questions-de-la-soutenance.svg
+                legende: "Les trois questions réellement posées, et ce qui y répond"
+          - titre: "Travaux pratiques de la séance"
+            texte: >-
+              Construisez votre démonstration selon les quatre temps, et jouez-la une fois en entier,
+              chronométrée, devant quelqu'un qui ne connaît pas le projet. Notez chaque endroit où
+              cette personne a décroché : ce sont vos quatre temps mal réglés.
+
+              Préparez ensuite les trois explications de code, et la justification de chaque droit
+              accordé à l'agent. Écrivez-les : ce qu'on n'écrit pas, on ne le retrouve pas sous
+              pression.
+
+              Préparez enfin votre repli : jeu de données, captures, et la phrase pour le moment où
+              quelque chose casse.
+          - titre: "Mise en situation"
+            texte: >-
+              La gérante de la pharmacie assiste à votre soutenance. À la fin, elle pose la seule
+              question qui l'intéresse : « et si je veux changer quelque chose dans six mois, qui
+              peut le faire ? »
+
+              C'est la question qui résume les dix parties. Votre réponse tient dans le dépôt : un
+              historique lisible, un fichier d'instructions à jour, des tests qui disent ce que le
+              système promet, des droits d'agent justifiés, et une fiche de limites qui dit où
+              commencer. Vérifiez aujourd'hui que cette réponse est vraie.
+          - titre: "Résumé de la séance"
+            texte: >-
+              Une démonstration tient en quatre temps : le problème, le chemin réel, un état qui
+              n'est pas le succès, la preuve. Son repli se prépare la veille, et son jeu de données
+              se vérifie le matin.
+
+              Expliquer, c'est dire où la décision se prend, pourquoi là, et ce qui a failli être
+              fait autrement. Trois explications préparées suffisent.
+
+              Chaque droit accordé à l'agent se défend par ce qu'il permet et ce qui le borne. Les
+              refus se défendent aussi, et plus facilement.
+            figures:
+              - nom: vcf-ce-qui-se-note.svg
+                legende: "Ce qui se note, et ce qui ne se note pas : le soin de la présentation figure du mauvais côté"
+          - titre: "Astuces pour retenir cette séance"
+            texte: >-
+              Pour les quatre temps, une phrase : problème, chemin, échec, preuve. Le troisième est
+              celui qu'on supprime quand le temps manque, et c'est celui qui convainc.
+
+              Pour les explications, une question : où cela se décide-t-il, et pourquoi là ? Si vous
+              répondez par le nom de la fonction, vous récitez.
+
+              Pour les droits, deux parties par phrase : ce qu'il permet, ce qui le borne. Si la
+              seconde manque, le droit est trop large ou son motif n'est pas écrit.
+          - titre: "Sources de la séance"
+            texte: >-
+              Cette séance n'avance aucun fait extérieur : elle assemble ce que les parties
+              précédentes ont établi, avec leurs sources.
+
+              Les cinq états d'un écran, et l'idée qu'un produit se juge sur ce qu'il fait de son
+              échec, viennent de la séance 04 de la partie III. La justification des droits accordés
+              vient des séances 04 et 05 de la partie V. La qualification des alertes vient de la
+              séance 03 de la partie VIII et de la séance 03 d'ici.
+            tableaux:
+              - titre: "Ce que chaque partie apporte à la soutenance"
+                entetes: ["D'où cela vient", "Ce qui est réutilisé ici"]
+                lignes:
+                  - ["Partie III, séance 04", "Les cinq états d'un écran : le troisième temps de la démonstration"]
+                  - ["Partie V, séances 04 et 05", "Les droits accordés à l'agent, et les verrous qui ne comptent pas sur la mémoire"]
+                  - ["Partie VII", "La modélisation des menaces : la première des trois phrases de sécurité"]
+                  - ["Partie VIII, séance 03", "La qualification des alertes : la deuxième et la troisième"]
+            figures:
+              - nom: vcf-ce-que-le-depot-raconte.svg
+                legende: "Les quatre endroits du dépôt qui répondent à la question de la gérante : qui pourra reprendre dans six mois"
+        travaux_pratiques: >-
+          Construisez la démonstration selon les quatre temps et jouez-la en entier, chronométrée,
+          devant quelqu'un qui ne connaît pas le projet. Écrivez les trois explications de code et la
+          justification de chaque droit accordé à l'agent. Préparez le repli : jeu de données vérifié,
+          captures de chaque écran, et la phrase pour le moment où quelque chose casse.
+        mise_en_situation: >-
+          La gérante de la pharmacie vous demande à la fin de la soutenance : « et si je veux changer
+          quelque chose dans six mois, qui peut le faire ? » Répondez avec le dépôt, et vérifiez
+          aujourd'hui que votre réponse est vraie.
+        livrable: >-
+          Le plan de démonstration en quatre temps avec son repli, les trois explications de code
+          écrites, et la table des droits accordés à l'agent avec la justification de chacun.
+        quiz:
+          - question: "Par quoi commence une démonstration qui tient ?"
+            options:
+              - "Par l'architecture, pour que l'auditoire comprenne le système"
+              - "Par le problème, en trente secondes : qui, et quoi"
+              - "Par l'écran d'administration, qui montre le plus de fonctions"
+              - "Par les résultats des tests, qui établissent la crédibilité"
+            bonnes: [2]
+            explication: >-
+              L'ordre d'une démonstration raconte à lui seul ce que son auteur croit important.
+              Commencer par ce qu'on a construit plutôt que par ce que cela sert est la faute la plus
+              fréquente, et elle se voit immédiatement.
+          - question: "Quel temps de la démonstration est supprimé en premier quand le temps manque, et pourquoi est-ce une erreur ?"
+            options:
+              - "Le problème, parce qu'il est le plus court"
+              - "La preuve, parce qu'elle est disponible par écrit"
+              - "L'état qui n'est pas le succès, alors que c'est lui qui convainc"
+              - "Le chemin réel, parce qu'il est le plus long"
+            bonnes: [3]
+            explication: >-
+              Un produit qui gère bien son échec est un produit fini ; un produit qui ne montre que
+              son succès est une maquette. Montrer l'erreur ou le vide est ce qui distingue les deux,
+              et c'est précisément ce qu'on coupe quand on est pressé.
+          - question: "Qu'est-ce qui distingue une explication d'une récitation ?"
+            options:
+              - "La longueur de la réponse"
+              - "L'emploi du vocabulaire technique exact"
+              - "Le fait de dire où la décision se prend, pourquoi là, et ce qui a failli être fait autrement"
+              - "Le fait de montrer le code à l'écran pendant qu'on parle"
+            bonnes: [3]
+            explication: >-
+              « Cette fonction calcule le total » est le nom de la fonction relu à voix haute. Le
+              troisième élément, ce qui a failli être fait autrement, est celui qui montre que vous
+              avez décidé plutôt que subi.
+          - question: "Comment se défend un droit accordé à l'agent ?"
+            options:
+              - "En montrant qu'il est le plus restreint possible"
+              - "Par une phrase en deux parties : ce qu'il permet, et ce qui le borne"
+              - "En rappelant que l'agent est supervisé en permanence"
+              - "En citant la documentation de l'outil qui le définit"
+            bonnes: [2]
+            explication: >-
+              La question n'est pas « avez-vous restreint » mais « pourquoi celui-là ». Un droit large
+              dont le motif est écrit se défend ; un droit étroit sans motif ne se défend pas mieux.
+          - question: "Quelle phrase ne doit pas être prononcée à propos de la sécurité du projet ?"
+            options:
+              - "« Voici ce qui a été cherché, et par quels contrôles »"
+              - "« Voici ce qui a été trouvé, et ce que j'en ai fait »"
+              - "« L'application est sécurisée »"
+              - "« Voici ce qui reste, et son impact métier »"
+            bonnes: [3]
+            explication: >-
+              Personne ne peut le prouver. La phrase révèle surtout qu'on n'a pas compris la
+              question, alors que les trois autres se vérifient pièce en main.
+
+capstone:
+  titre: "Jalon X : la soutenance du projet fil rouge, et le dossier qui la soutient"
+  duree_h: 3
+  niveau: autonome
+  contexte: >-
+    C'est le dernier jalon du parcours, et il ne produit aucun code. Neuf parties ont construit une
+    application, l'ont outillée, testée, auditée et mise en service. Celle-ci la défend.
+
+    Défendre n'est pas présenter. Une présentation se prépare avec un logiciel de diapositives ; une
+    défense se prépare avec le dépôt ouvert. Les trois questions qui tombent toujours sont celles de
+    la séance 01 : qu'est-ce que ça fait, pourquoi ce choix, et qu'est-ce qui reste. Elles ne se
+    devinent pas, elles s'anticipent, et chacune a sa pièce dans le dépôt.
+
+    Le niveau est autonome, et il l'est doublement. Personne ne vous dira quoi montrer ni dans quel
+    ordre. Et surtout, ce jalon relit tous les autres : le dossier de produit du jalon III dit ce que
+    vous aviez promis, le dossier d'exploitation du jalon IX dit ce que vous avez mis en service, et
+    l'écart entre les deux est un sujet de la soutenance, pas une faute à cacher.
+
+    Un avertissement, enfin. Ce jalon se juge sur ce que vous avez fait, pas sur ce que l'agent a
+    produit. Une partie de votre code a été écrite par un agent, et c'est le sujet même du parcours ;
+    mais vous devez pouvoir dire de chaque morceau pourquoi il est là, et ce que vous avez refusé.
+  objectifs:
+    - "Construire une démonstration en quatre temps qui tienne malgré un imprévu, et lui préparer son repli"
+    - "Expliquer trois endroits du code livré : où la décision se prend, pourquoi là, et ce qui a failli être fait autrement"
+    - "Justifier chaque droit accordé à l'agent par une phrase en deux parties, et chaque refus de même"
+    - "Dire la sécurité du projet en une minute et trois phrases, sans jamais prononcer « l'application est sécurisée »"
+    - "Assumer l'écart entre le produit promis au jalon III et le produit mis en service au jalon IX"
+  fonctionnalites:
+    - "Une démonstration de douze minutes en quatre temps : le problème, le chemin réel, un état qui n'est pas le succès, la preuve"
+    - "Un repli préparé : jeu de données vérifié le matin même, capture de chaque écran montré, et une phrase prête pour la panne"
+    - "Trois explications de code écrites, chacune en trois éléments, portant sur trois endroits différents du projet"
+    - "Une table des droits accordés à l'agent, chaque ligne portant ce que le droit permet et ce qui le borne"
+    - "Une fiche des limites connues, reprise de la séance 03, avec l'impact métier de chacune"
+  stack:
+    - "Le dépôt du projet fil rouge dans l'état où le jalon IX l'a laissé, en service et versionné"
+    - "Le dossier de produit du jalon III et le dossier d'exploitation du jalon IX, tous deux relus avant"
+    - "L'application en service à son adresse publique, et le jeu de données de démonstration"
+    - "Aucun logiciel de présentation n'est exigé : le dépôt et l'application suffisent, et une feuille de notes est autorisée"
+  criteres_acceptation:
+    - "La démonstration suit les quatre temps dans l'ordre, et le troisième, l'état qui n'est pas le succès, est effectivement montré"
+    - "Le chemin réel est parcouru en entier, sans raccourci et sans données préparées à mi-chemin : une interruption pour « gagner du temps » retire ce point"
+    - "Les trois explications de code portent chacune les trois éléments, et le troisième, ce qui a failli être fait autrement, n'est pas vide"
+    - "Chaque droit accordé à l'agent porte sa phrase en deux parties, et chaque refus porte la sienne ; un droit sans motif écrit retire ce point"
+    - "La sécurité est dite en trois phrases : ce qui a été cherché, ce qui a été trouvé et traité, ce qui reste avec son impact"
+    - "L'écart entre le jalon III et le jalon IX est énoncé par le candidat avant qu'on le lui demande, avec son motif"
+  exigences_specifiques:
+    - "Barème : la démonstration en quatre temps 25, les trois explications de code 20, les droits de l'agent justifiés 20, les trois phrases de sécurité 15, la fiche des limites 10, l'écart jalon III contre jalon IX assumé 10"
+    - "Quatre choses retirent la recevabilité : la phrase « l'application est sécurisée » ; une démonstration qui ne montre aucun état d'échec ; une explication de code qui n'est que le nom de la fonction relu ; une limite connue découverte par le jury et non annoncée"
+    - "Une faiblesse annoncée avant la question ne coûte presque rien ; la même faiblesse trouvée par le jury coûte deux fois, une fois pour elle-même et une fois pour l'avoir cachée"
+    - "Une panne pendant la démonstration n'est pas une faute : ce qui est jugé est ce que vous en dites et ce que vous faites. Cliquer plus vite retire des points, nommer ce qui casse n'en retire aucun"
+    - "Aucune pièce ne doit avoir été écrite pour ce jalon : la démonstration, les explications et la table des droits s'appuient sur l'existant des neuf parties précédentes"
+    - "Le soin de la présentation n'est pas noté, et aucun point n'est attribué à un support visuel : relisez la figure du barème de la séance 04"
+  livrables:
+    - "Le plan de démonstration en quatre temps, minuté, avec son repli écrit"
+    - "Les trois explications de code, rédigées, chacune en trois éléments"
+    - "La table des droits accordés à l'agent, avec la justification de chaque ligne et de chaque refus"
+    - "La fiche des limites connues, avec pour chacune son impact métier et ce qu'il faudrait pour la lever"
+    - "Une note d'une page sur l'écart entre le produit promis au jalon III et le produit mis en service au jalon IX"
+  cours:
+    - titre: "Ce que ce jalon relit, et pourquoi il relit tout"
+      texte: >-
+        Les neuf jalons précédents ont chacun jugé une pièce. Celui-ci juge leur assemblage, et c'est
+        une épreuve différente : une pièce peut être bonne et l'ensemble incohérent.
+
+        L'incohérence la plus fréquente est celle que le jalon III et le jalon IX révèlent ensemble.
+        Le dossier de produit promettait trois fonctions ; la mise en service en sert deux. Ce n'est
+        pas une faute, et c'est même le cas normal. La faute serait de présenter le produit en
+        service comme s'il était celui qui avait été promis, ou de ne pas savoir dire pourquoi la
+        troisième a été écartée.
+
+        Préparez donc cette phrase avant tout le reste : ce que j'avais promis, ce que j'ai livré, et
+        pourquoi la différence.
+      figures:
+        - nom: vcf-ce-que-le-depot-raconte.svg
+          legende: "Les quatre endroits du dépôt qui répondent sans vous : l'historique, les instructions, les tests, les limites"
+    - titre: "Les quatre temps, et le temps qu'ils prennent"
+      texte: >-
+        Douze minutes, et un découpage qui tient : une minute pour le problème, six pour le chemin
+        réel, deux pour l'état qui n'est pas le succès, une pour la preuve. Il reste deux minutes,
+        et elles servent toujours.
+
+        Le premier temps dit qui et quoi. « La gérante recompte son stock à la main chaque soir, et
+        se trompe une fois par semaine » suffit, et vaut mieux que trois minutes de contexte.
+
+        Le deuxième est le cœur, et c'est le seul moment où votre application parle pour elle-même.
+        Un parcours entier, du début à la fin. Le troisième montre l'erreur ou le vide, et c'est lui
+        qui convainc. Le quatrième rejoue la suite de tests devant, ou ouvre la sortie datée.
+      figures:
+        - nom: vcf-plan-de-demonstration.svg
+          legende: "Les quatre temps, leur durée, et le repli préparé pour chacun"
+    - titre: "Trois pièges, et ce qu'ils coûtent"
+      texte: >-
+        Le premier est de réciter. Une démonstration apprise par cœur se joue sans regarder l'écran,
+        et au premier écart vous continuez le texte pendant que l'écran montre autre chose. Toute la
+        salle le voit avant vous.
+
+        Le deuxième est de masquer. Une limite connue et tue sera trouvée, et elle coûtera alors deux
+        fois. La fiche de la séance 03 existe pour cela : elle transforme un reproche en preuve de
+        lucidité.
+
+        Le troisième est de soigner le support. Le barème n'attribue aucun point à une diapositive,
+        et le temps passé là est du temps retiré aux trois explications de code, qui en valent vingt.
+      figures:
+        - nom: vcf-assumee-ou-cachee.svg
+          legende: "La même limite, annoncée ou découverte : la différence de coût n'est pas marginale"
+        - nom: vcf-ce-qui-se-note.svg
+          legende: "Le barème, lu dans l'ordre : le soin de la présentation ne figure nulle part"

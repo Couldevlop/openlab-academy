@@ -53,6 +53,8 @@ import io
 import json
 import pathlib
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -84,10 +86,33 @@ LICENCES_ADMISES = _DONNEES["licences_admises"]
 SOURCEES = tuple(_DONNEES["figures"])
 
 
+# Le catalogue est rapporte en entier a chaque execution, et une rafale de quarante requetes
+# vaut un 429 de Commons. Une pause entre les appels evite la rafale ; la reprise a delai
+# croissant traite le refus quand il arrive quand meme, au lieu de faire echouer tout le lot.
+PAUSE_ENTRE_APPELS_S = 1.5
+REPRISES = 4
+_dernier_appel = 0.0
+
+
 def _lire(url: str, timeout: int = 90) -> bytes:
+    global _dernier_appel
     requete = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(requete, timeout=timeout) as reponse:
-        return reponse.read()
+    for essai in range(REPRISES):
+        attente = PAUSE_ENTRE_APPELS_S - (time.monotonic() - _dernier_appel)
+        if attente > 0:
+            time.sleep(attente)
+        _dernier_appel = time.monotonic()
+        try:
+            with urllib.request.urlopen(requete, timeout=timeout) as reponse:
+                return reponse.read()
+        except urllib.error.HTTPError as refus:
+            if refus.code not in (429, 503) or essai == REPRISES - 1:
+                raise
+            repos = refus.headers.get("Retry-After")
+            delai = int(repos) if (repos or "").isdigit() else 15 * (2 ** essai)
+            print(f"  {refus.code} sur {url[:70]} : reprise dans {delai} s", flush=True)
+            time.sleep(delai)
+    raise RuntimeError("inatteignable")
 
 
 # Où va chercher le PDF, selon l'origine déclarée. L'ACL Anthology est là parce que certains

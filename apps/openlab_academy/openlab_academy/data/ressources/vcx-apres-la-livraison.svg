@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="La demi-heure qui suit la livraison, et ce qu&#x27;on y regarde">
+<title>La demi-heure qui suit la livraison, et ce qu&#x27;on y regarde</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="460" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">La demi-heure qui suit la livraison, et ce qu&#x27;on y regarde</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le moment où un retour arrière coûte le moins cher est aussi le plus court</text>
+<rect x="30" y="78" width="150" height="50" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="105" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Minute 0</text>
+<rect x="194" y="78" width="676" height="50" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="532" y="109" text-anchor="middle" font-size="12.5" fill="var(--encre)">Le test de fumée, et la version annoncée</text>
+<rect x="30" y="138" width="150" height="50" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="105" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Minute 5</text>
+<rect x="194" y="138" width="676" height="50" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="532" y="169" text-anchor="middle" font-size="12.5" fill="var(--encre)">Le taux d&#x27;erreurs, comparé à l&#x27;heure d&#x27;avant</text>
+<rect x="30" y="198" width="150" height="50" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="105" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Minute 15</text>
+<rect x="194" y="198" width="676" height="50" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="532" y="229" text-anchor="middle" font-size="12.5" fill="var(--encre)">La latence des requêtes réussies et échouées</text>
+<rect x="30" y="258" width="150" height="50" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="105" y="290" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Minute 30</text>
+<rect x="194" y="258" width="676" height="50" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="532" y="289" text-anchor="middle" font-size="12.5" fill="var(--encre)">Un appel à la personne qui se sert de l&#x27;outil</text>
+<rect x="30" y="322" width="840" height="72" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="348" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le critère de retour arrière se fixe avant, en nombres</text>
+<text x="450" y="370" text-anchor="middle" font-size="11.5" fill="var(--encre2)">« Plus de deux pour cent d&#x27;erreurs pendant cinq minutes, ou une vente qui ne s&#x27;enregistre</text>
+<text x="450" y="385" text-anchor="middle" font-size="11.5" fill="var(--encre2)">pas » se décide. « Ça n&#x27;a pas l&#x27;air normal » ne se décide pas, il se discute.</text>
+<rect x="30" y="406" width="840" height="42" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="432" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le dernier point n&#x27;est pas de la politesse</text>
+<text x="450" y="454" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La personne au comptoir voit en trente secondes ce qu&#x27;aucun tableau de bord ne montre.</text>
+</svg>

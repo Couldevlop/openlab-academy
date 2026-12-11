@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-label="Ce qui change à l&#x27;écran sans que rien ne bouge">
+<title>Ce qui change à l&#x27;écran sans que rien ne bouge</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="390" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Ce qui change à l&#x27;écran sans que rien ne bouge</text>
+<text x="450" y="52" text-anchor="middle" font-size="11" fill="var(--encre2)">WCAG 2.2, critère 4.1.3 Status Messages, niveau AA</text>
+<rect x="30" y="82" width="840" height="72" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que le critère demande, mot pour mot</text>
+<text x="450" y="130" text-anchor="middle" font-size="11" fill="var(--encre2)">Un message d&#x27;état est déterminable par programme, par un rôle ou une propriété,</text>
+<text x="450" y="145" text-anchor="middle" font-size="11" fill="var(--encre2)">pour être présenté par une aide technique sans recevoir le focus.</text>
+<rect x="30" y="170" width="300" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="180" y="202" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">« 3 articles ajoutés »</text>
+<rect x="344" y="170" width="526" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="607" y="202" text-anchor="middle" font-size="12" fill="var(--encre)">une liste s&#x27;est allongée</text>
+<rect x="30" y="234" width="300" height="52" rx="6" class="b-bon" fill="var(--surface)"/>
+<text x="180" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">« Enregistré »</text>
+<rect x="344" y="234" width="526" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="607" y="266" text-anchor="middle" font-size="12" fill="var(--encre)">l&#x27;action a réussi, sans page neuve</text>
+<rect x="30" y="298" width="300" height="52" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="180" y="330" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">« 2 erreurs à corriger »</text>
+<rect x="344" y="298" width="526" height="52" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="607" y="330" text-anchor="middle" font-size="12" fill="var(--encre)">le compte des refus a changé</text>
+<rect x="30" y="356" width="840" height="30" rx="6" class="b-s2" fill="var(--surface)"/>
+<text x="450" y="376" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Un texte qui apparaît sans être annoncé n&#x27;existe que pour qui regarde l&#x27;écran.</text>
+</svg>

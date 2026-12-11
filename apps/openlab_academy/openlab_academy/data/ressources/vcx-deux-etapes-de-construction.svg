@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Deux étapes de construction, un seul outillage livré">
+<title>Deux étapes de construction, un seul outillage livré</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="420" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Deux étapes de construction, un seul outillage livré</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation Docker : aucun des outils de compilation ne reste dans l&#x27;image finale</text>
+<rect x="30" y="80" width="380" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="220" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Étape de construction</text>
+<text x="220" y="134" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le compilateur, les en-têtes,</text>
+<text x="220" y="149" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les paquets de développement,</text>
+<text x="220" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les outils de test et leurs caches</text>
+<text x="220" y="204" text-anchor="middle" font-size="11" fill="var(--encre)">FROM node:22 AS construction</text>
+<rect x="490" y="80" width="380" height="150" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="680" y="106" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Étape d&#x27;exécution</text>
+<text x="680" y="134" text-anchor="middle" font-size="11.5" fill="var(--encre2)">l&#x27;exécutable, ou le code et ses</text>
+<text x="680" y="149" text-anchor="middle" font-size="11.5" fill="var(--encre2)">dépendances d&#x27;exécution,</text>
+<text x="680" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et rien d&#x27;autre</text>
+<text x="680" y="204" text-anchor="middle" font-size="11" fill="var(--encre)">COPY --from=construction /app/dist ./dist</text>
+<path d="M 410 155 L 490 155" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<rect x="30" y="246" width="840" height="72" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le gain n&#x27;est pas d&#x27;abord la taille, c&#x27;est la surface</text>
+<text x="450" y="294" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un compilateur présent dans l&#x27;image de production est un outil de plus à la disposition</text>
+<text x="450" y="309" text-anchor="middle" font-size="11.5" fill="var(--encre2)">de qui entre dans le conteneur. La documentation ne chiffre aucun gain de taille.</text>
+<rect x="30" y="330" width="840" height="68" rx="8" class="b-critique" fill="var(--surface)"/>
+<text x="450" y="356" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que l&#x27;agent produit sans qu&#x27;on le demande</text>
+<text x="450" y="378" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une seule étape, l&#x27;image de développement complète, et la remarque « ça marche ».</text>
+<text x="450" y="393" text-anchor="middle" font-size="11.5" fill="var(--encre2)">C&#x27;est vrai, et cela livre le compilateur à la pharmacie.</text>
+</svg>

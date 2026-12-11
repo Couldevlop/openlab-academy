@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="L&#x27;agent propose, la chaîne vérifie, une personne fusionne">
+<title>L&#x27;agent propose, la chaîne vérifie, une personne fusionne</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="340" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">L&#x27;agent propose, la chaîne vérifie, une personne fusionne</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La documentation demande de relire les changements de l&#x27;agent avant de fusionner.</text>
+<rect x="30" y="90" width="190" height="100" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="125" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">L&#x27;agent</text>
+<text x="125" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">écrit, pousse</text>
+<text x="125" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">une branche</text>
+<path d="M 222 140 L 236 140" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="242" y="90" width="190" height="100" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="337" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">La chaîne</text>
+<text x="337" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">rejoue les quatre</text>
+<text x="337" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">contrôles</text>
+<path d="M 434 140 L 448 140" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="454" y="90" width="190" height="100" rx="8" class="b-s3" fill="var(--surface)"/>
+<text x="549" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Un relecteur</text>
+<text x="549" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">lit le diff,</text>
+<text x="549" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">pas le résumé</text>
+<path d="M 646 140 L 660 140" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="666" y="90" width="190" height="100" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="761" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Une personne</text>
+<text x="761" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">fusionne, et en</text>
+<text x="761" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">répond</text>
+<rect x="30" y="214" width="840" height="110" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">La seule étape qui ne s&#x27;automatise pas est la dernière</text>
+<text x="450" y="268" text-anchor="middle" font-size="11" fill="var(--encre2)">Une fusion est un engagement devant quelqu&#x27;un, et un automate n&#x27;engage personne.</text>
+<text x="450" y="283" text-anchor="middle" font-size="11" fill="var(--encre2)">C&#x27;est aussi la raison pratique : la chaîne ne voit pas les droits, et la séance 01 a dit pourquoi.</text>
+<text x="450" y="298" text-anchor="middle" font-size="11" fill="var(--encre2)">Le relecteur lit le diff, parce qu&#x27;un résumé d&#x27;agent dit ce qu&#x27;il a voulu faire.</text>
+</svg>

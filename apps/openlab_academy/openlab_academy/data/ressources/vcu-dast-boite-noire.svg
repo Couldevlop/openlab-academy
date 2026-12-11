@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Le test dynamique interroge l&#x27;application, il ne la lit pas">
+<title>Le test dynamique interroge l&#x27;application, il ne la lit pas</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="350" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le test dynamique interroge l&#x27;application, il ne la lit pas</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">OWASP : un scanner balaie l&#x27;application « normalement depuis l&#x27;extérieur ».</text>
+<rect x="30" y="90" width="230" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
+<text x="145" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">L&#x27;outil</text>
+<text x="145" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">il envoie des requêtes</text>
+<text x="145" y="161" text-anchor="middle" font-size="11" fill="var(--encre2)">il lit les réponses</text>
+<text x="145" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">il ne voit aucune ligne</text>
+<text x="145" y="191" text-anchor="middle" font-size="11" fill="var(--encre2)">de votre code</text>
+<path d="M 266 140 L 356 140" fill="none" stroke="var(--s2)" stroke-width="2" marker-end="url(#pointe-s2)"/>
+<path d="M 356 190 L 266 190" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="362" y="90" width="230" height="150" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="477" y="118" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">L&#x27;application qui tourne</text>
+<text x="477" y="146" text-anchor="middle" font-size="11" fill="var(--encre2)">pages, formulaires,</text>
+<text x="477" y="161" text-anchor="middle" font-size="11" fill="var(--encre2)">points d&#x27;entrée d&#x27;API,</text>
+<text x="477" y="176" text-anchor="middle" font-size="11" fill="var(--encre2)">en-têtes, redirections</text>
+<rect x="604" y="90" width="266" height="150" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="737" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce qu&#x27;il ne voit pas</text>
+<text x="737" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">une règle de calcul fausse</text>
+<text x="737" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">un droit mal attribué</text>
+<text x="737" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">ce qui n&#x27;est atteignable</text>
+<text x="737" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">qu&#x27;une fois connecté</text>
+<rect x="30" y="258" width="840" height="72" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Le balayage de base de ZAP explore une minute, attend l&#x27;analyse passive, et n&#x27;attaque pas</text>
+<text x="450" y="308" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Codes de sortie : 0 succès, 1 au moins un FAIL, 2 un WARN sans FAIL, 3 autre échec.</text>
+</svg>

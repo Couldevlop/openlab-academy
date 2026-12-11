@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Les crochets s&#x27;exécutent hors du bac à sable, avec votre accès">
+<title>Les crochets s&#x27;exécutent hors du bac à sable, avec votre accès</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Les crochets s&#x27;exécutent hors du bac à sable, avec votre accès</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le bac à sable enveloppe les commandes de l&#x27;agent. Un crochet n&#x27;en est pas une.</text>
+<rect x="30" y="78" width="400" height="190" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="230" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Dans le bac à sable</text>
+<text x="230" y="134" text-anchor="middle" font-size="11" fill="var(--encre2)">les commandes de terminal de l&#x27;agent</text>
+<text x="230" y="149" text-anchor="middle" font-size="11" fill="var(--encre2)">et les processus qu&#x27;elles démarrent</text>
+<text x="230" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">écritures limitées, réseau filtré</text>
+<text x="230" y="179" text-anchor="middle" font-size="11" fill="var(--encre2)">désactivé par défaut, à activer soi-même</text>
+<rect x="470" y="78" width="400" height="190" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="670" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Dehors, avec votre accès complet</text>
+<text x="670" y="134" text-anchor="middle" font-size="11" fill="var(--encre2)">les crochets de commande</text>
+<text x="670" y="149" text-anchor="middle" font-size="11" fill="var(--encre2)">les serveurs MCP locaux et de langage</text>
+<text x="670" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">les moniteurs d&#x27;un plugin</text>
+<text x="670" y="179" text-anchor="middle" font-size="11" fill="var(--encre2)">la ligne d&#x27;état et apiKeyHelper</text>
+<rect x="30" y="290" width="840" height="86" rx="8" class="b-attention" fill="var(--surface)"/>
+<text x="450" y="314" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">L&#x27;avertissement de la documentation, mot pour mot</text>
+<text x="450" y="340" text-anchor="middle" font-size="11" fill="var(--encre2)">Un crochet de commande tourne avec toutes vos permissions d&#x27;utilisateur.</text>
+<text x="450" y="355" text-anchor="middle" font-size="11" fill="var(--encre2)">Il peut modifier, supprimer ou lire tout ce que votre compte peut atteindre.</text>
+</svg>
