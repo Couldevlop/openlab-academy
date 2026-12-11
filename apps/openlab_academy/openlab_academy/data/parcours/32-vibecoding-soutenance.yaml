@@ -43,15 +43,15 @@ blocs:
           Neuf parties ont produit un dépôt. Personne ne l'a encore relu d'un bout à l'autre, et
           c'est exactement ce qu'un examinateur fera avant de vous écouter. Cette séance vous fait
           passer de l'autre côté : vous ouvrez votre propre dépôt comme quelqu'un qui ne l'a jamais
-          vu, et vous notez ce qu'il raconte sans vous.
+          vu, et vous notez ce qu'il dit de vous quand vous n'êtes pas là pour l'expliquer.
 
           Vous y relirez aussi les changements que l'agent a produits, dans un ordre précis. Pas
           dans l'ordre des fichiers : dans l'ordre de ce qui coûte le plus cher à rater.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
-              Trois objectifs. Un : ouvrir votre dépôt comme un inconnu, et lister ce que ses quatre
-              endroits bavards disent de votre travail. Deux : relire un diff d'agent dans l'ordre
+              Trois objectifs. Un : ouvrir votre dépôt comme un inconnu, et lister ce que quatre de
+              ses endroits disent de votre travail. Deux : relire un diff d'agent dans l'ordre
               qui fait gagner du temps, et savoir ce qu'on cherche à chaque étape. Trois : réduire
               l'écart entre ce que votre dépôt montre et ce que vous direz à la soutenance.
 
@@ -86,7 +86,7 @@ blocs:
               Le fichier d'instructions ensuite. Vous l'avez posé à la partie II, enrichi aux
               parties IV et V. Relisez-le aujourd'hui en vous demandant une seule chose : est-ce
               qu'une personne qui arrive demain comprend le projet en le lisant ? Si la réponse est
-              non, ce n'est pas l'agent qu'il faut plaindre, c'est la personne.
+              non, le fichier sert mal l'agent, et encore plus mal le prochain humain qui le lira.
 
               La configuration des permissions, troisième. Chaque autorisation accordée est une
               décision. En soutenance, on ne vous demandera pas si vous avez restreint, on vous
@@ -111,12 +111,16 @@ blocs:
 
               Les dépendances ensuite. Un nom ajouté au fichier de verrouillage mérite trois
               questions : ce paquet existe-t-il vraiment, qui le publie, et depuis quand. La partie
-              VII a montré pourquoi : un nom inventé par un modèle et déposé par quelqu'un d'autre
-              est une porte ouverte.
+              VII a montré pourquoi : un nom inventé par un modèle peut avoir été déposé entre-temps
+              par quelqu'un d'autre, avec du code malveillant dedans.
 
-              Les frontières, troisième. Une règle métier écrite dans un écran, ou une requête
-              partie de la mauvaise couche, ne casse rien aujourd'hui. Elle casse le jour où deux
-              endroits calculent la même chose différemment.
+              Les frontières, troisième, c'est-à-dire les limites entre les couches du code :
+              écrans, règles métier, accès aux données. Une règle métier écrite dans un écran, ou une
+              requête partie de la mauvaise couche, ne casse rien aujourd'hui. Elle casse le jour où
+              deux endroits calculent la même chose différemment. Par exemple, la règle de péremption
+              est écrite une fois dans l'écran de stock et une fois dans le service qui prévient la
+              gérante. Le jour où la règle change, un seul des deux est corrigé, et l'écran affiche
+              un produit valable que l'alerte déclare périmé.
 
               Les droits, quatrième. Un accès élargi, un contrôle retiré, un secret devenu valeur
               par défaut : ces trois gestes passent inaperçus dans un diff de deux cents lignes, et
@@ -165,13 +169,15 @@ blocs:
               fiche des limites, et attend. Ce qui est faux se corrige si le test existe pour le
               prouver, et s'écrit sinon.
 
-              Un exemple vécu. Une apprenante découvre la veille que son export ne gère pas les mois
-              de plus de quatre mille lignes. Elle a eu raison de ne pas le corriger : elle l'a
-              écrit, chiffré, et proposé une suite. Elle a soutenu avec cette limite au tableau, et
+              Un exemple. Une apprenante découvre la veille que son export ne gère pas les mois de
+              plus de quatre mille lignes. Elle a eu raison de ne pas le corriger : elle a écrit la
+              limite, mesuré son effet, et proposé une suite. Elle a soutenu avec cette limite au tableau, et
               personne ne la lui a reprochée. Ce qu'on reproche, c'est de ne pas savoir.
             figures:
               - nom: vcf-assumee-ou-cachee.svg
-                legende: "La même dette, selon qu'elle est écrite ou tue : ce qui change est qui la découvre, et quand"
+                legende: "La même dette, selon qu'elle est écrite ou cachée : ce qui change est qui la découvre, et quand"
+              - nom: source-modele-emmental.png
+                legende: "Le modèle de l'emmental : chaque contrôle est une tranche trouée, et l'incident passe quand les trous s'alignent. Hazards : les dangers ; Losses : les dégâts. Aucune tranche n'est parfaite, d'où la fiche des limites connues. Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Swiss_cheese_model_of_accident_causation.png"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : relire son propre dépôt avec les yeux de celui qui l'a écrit. Vous savez
@@ -193,16 +199,14 @@ blocs:
                 legende: "Les trois phrases qui ne prouvent rien, et ce qui les remplace"
           - titre: "Travaux pratiques de la séance"
             texte: >-
-              Vous relisez votre dépôt du projet fil rouge, dans l'ordre donné plus haut, et vous
-              produisez deux fichiers. Le premier liste ce que vous avez trouvé, en quatre colonnes :
-              où, quoi, dangereux ou non, et ce que vous en faites. Le second est la première version
-              de votre fiche de limites connues, que la séance 03 complétera.
+              La consigne complète figure dans les travaux pratiques de la séance. Retenez que la
+              fiche de limites connues produite ici sera complétée à la séance 03.
 
               Le compte attendu est un signal, pas une note : une revue de trois heures sur un dépôt
               de neuf parties qui ne trouve rien n'a pas eu lieu.
           - titre: "Résumé de la séance"
             texte: >-
-              Votre dépôt parle de vous avant vous, par quatre endroits : l'historique, le fichier
+              Votre dépôt parle de vous avant que vous ne preniez la parole, par quatre endroits : l'historique, le fichier
               d'instructions, la configuration des droits, la chaîne de contrôles.
 
               Un diff d'agent se relit dans un ordre qui n'est pas celui des fichiers : les tests,
@@ -280,8 +284,8 @@ blocs:
             explication: >-
               Le lot est fermé, et rouvrir le code à trois jours crée plus de risque qu'il n'en
               retire. Ce qui est dangereux se corrige, ce qui est gênant s'écrit. Une limite écrite,
-              chiffrée et assortie d'une suite ne se reproche pas ; une limite tue se découvre chez
-              l'utilisateur.
+              chiffrée et assortie d'une suite ne se reproche pas ; une limite cachée se découvre
+              chez l'utilisateur.
           - question: "Pourquoi un commit de quatre cents lignes mérite-t-il d'être ouvert en priorité ?"
             options:
               - "Parce qu'il a pris plus de temps à écrire"
@@ -401,8 +405,9 @@ blocs:
               phrase qu'on oublie de dire en soutenance, celle qui fait toute la différence entre
               « ma suite est verte » et « voici ce que ma suite couvre ».
 
-              Les scans signalent, ils ne qualifient pas. La partie VIII l'a établi : une alerte
-              n'est pas une vulnérabilité, elle est le début d'un travail de qualification. Arriver
+              Les scans signalent, ils ne qualifient pas. Qualifier une alerte, c'est décider si
+              elle est réelle chez vous, et grave ou non. La partie VIII l'a établi : une alerte
+              n'est pas une vulnérabilité, elle est le début de ce travail. Arriver
               en soutenance avec quarante alertes non triées est pire qu'arriver avec quarante
               alertes dont trente-cinq sont écartées, motif à l'appui.
 
@@ -470,14 +475,9 @@ blocs:
               pas autrement.
           - titre: "Travaux pratiques de la séance"
             texte: >-
-              Rejouez les quatre familles sur la version que vous livrez, et conservez les sorties
-              datées et nommées par l'empreinte du commit. Puis écrivez une page, une seule, qui dit
-              pour chaque famille : la commande tapée, la date, le résultat en une ligne, et la
-              phrase de ce que cette famille ne prouve pas.
-
-              Ajoutez enfin la liste de vos cinq règles métier les plus importantes, et en face de
-              chacune le nom du test qui la garde. Si une case reste vide, ne la remplissez pas :
-              écrivez-la dans la fiche des limites.
+              La consigne complète figure dans les travaux pratiques de la séance. Un point à ne pas
+              manquer : dans la liste des cinq règles métier, si aucun test ne garde une règle, ne
+              remplissez pas la case. Écrivez ce manque dans la fiche des limites.
           - titre: "Mise en situation"
             texte: >-
               Un examinateur vous dit : « votre suite est verte, mais votre couverture est de
@@ -508,7 +508,7 @@ blocs:
               commande. Si l'une manque, ce n'est pas une preuve.
 
               Pour les quatre familles, une question chacune : la règle tient-elle, le code
-              expose-t-il, est-ce reproductible, est-ce utilisable. Quatre questions, quatre
+              contient-il un motif dangereux connu, est-ce reproductible, est-ce utilisable. Quatre questions, quatre
               familles, et aucune ne répond à la place d'une autre.
 
               Pour la couverture, remplacez le pourcentage par une liste : cinq règles, cinq tests
@@ -564,7 +564,7 @@ blocs:
             explication: >-
               Elle ne dit rien de ce qui n'est pas testé, ni de la justesse des assertions
               elles-mêmes. C'est pourquoi la phrase forte n'est pas « ma suite est verte » mais
-              « voici les cinq règles qui comptent, et le test qui garde chacune »."
+              « voici les cinq règles qui comptent, et le test qui garde chacune ».
           - question: "Quel chiffre révèle le plus souvent un vert obtenu par un contrôle qui ne tourne plus ?"
             options:
               - "Le pourcentage de couverture"
@@ -606,8 +606,8 @@ blocs:
           qualifier, puis à les écrire de telle sorte qu'elles deviennent du travail identifié
           plutôt qu'un incident à venir.
 
-          C'est la séance qui fait la différence entre un projet livré et un projet abandonné en
-          état de marche.
+          C'est la séance qui fait la différence entre un projet livré et un projet simplement
+          laissé en état de marche, sans que personne sache ce qui peut casser.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
@@ -663,8 +663,8 @@ blocs:
 
               L'exposition, troisième. Le chemin concerné est-il joignable depuis l'extérieur, depuis
               un réseau interne, ou seulement depuis la machine de développement ? C'est le filtre
-              qui a renversé le classement de l'apprenant : sa dépendance critique n'était tout
-              pas livrée du tout.
+              qui a renversé le classement de l'apprenant : sa dépendance critique n'était pas
+              livrée du tout.
 
               L'impact métier enfin, et c'est le seul qui parle à votre utilisateur. Qui perd quoi,
               et pendant combien de temps ? Une fuite de la liste des prix n'a pas le même poids
@@ -706,14 +706,17 @@ blocs:
               personnelle exposée. Ces quatre-là ne s'écrivent pas dans une fiche, ils se traitent.
 
               Ce qui est faux se corrige si un test peut le prouver, et s'écrit sinon. La condition
-              n'est pas arbitraire : corriger sans test, c'est déplacer le défaut.
+              n'est pas arbitraire : corriger sans test, c'est déplacer le défaut. Par exemple, le
+              calcul de péremption compte un jour de trop. Vous écrivez d'abord un test qui échoue
+              sur une date précise, puis vous corrigez, et le test passe. Sans ce test, rien ne
+              prouve que la correction n'a pas cassé un autre cas.
 
               Ce qui est gênant s'écrit. L'export lent, l'écran qui tient mal sur un petit
               téléphone, le message d'erreur peu clair. Ils ne mettent personne en danger, et le
               temps que vous passeriez dessus coûterait plus cher que la gêne.
             figures:
               - nom: vcf-assumee-ou-cachee.svg
-                legende: "Ce qui change selon qu'une dette est écrite ou tue : ce n'est pas la dette, c'est qui la découvre"
+                legende: "Ce qui change selon qu'une dette est écrite ou cachée : ce n'est pas la dette, c'est qui la découvre"
           - titre: "Ce qu'on ne fait pas dire à une limite"
             texte: >-
               Une limite n'est pas une excuse préventive. Écrire « l'application peut être lente »
@@ -742,24 +745,16 @@ blocs:
               sont les deux filtres qu'il ne peut pas remplir à votre place.
           - titre: "Travaux pratiques de la séance"
             texte: >-
-              Prenez toutes les alertes restantes de vos scans, sans exception, et faites-les passer
-              par les quatre filtres. Produisez une table : l'alerte, les quatre colonnes, la
-              décision, et le motif en une phrase. Les décisions possibles sont trois : corrigée,
-              écartée, ou reportée en limite connue.
-
-              Complétez ensuite votre fiche de limites, commencée à la séance 01, avec tout ce qui
-              a été reporté. Chaque limite porte ses cinq lignes, sans exception.
-
-              Corrigez enfin, aujourd'hui, tout ce qui est tombé dans la catégorie dangereuse.
+              La consigne complète figure dans les travaux pratiques de la séance. Une précision :
+              chaque alerte reçoit l'une de trois décisions seulement, corrigée, écartée, ou
+              reportée en limite connue. La fiche de limites complétée ici est celle commencée à la
+              séance 01.
           - titre: "Mise en situation"
             texte: >-
-              La pharmacie va installer votre application lundi. La gérante vous demande, dans ses
-              mots : « qu'est-ce qui peut mal se passer ? »
-
-              Répondez-lui avec votre fiche de limites, et seulement avec elle. Si une phrase de
-              votre réponse n'y figure pas, c'est que la fiche est incomplète. Si une limite de la
-              fiche ne se dit pas en langage courant, c'est qu'elle est mal écrite : réécrivez-la
-              devant elle.
+              La situation est décrite dans la mise en situation de la séance : la gérante demande
+              « qu'est-ce qui peut mal se passer ? ». Ajoutez une épreuve : si une limite de la
+              fiche ne se dit pas en langage courant, elle est mal écrite. Réécrivez-la devant la
+              gérante.
           - titre: "Résumé de la séance"
             texte: >-
               Une sévérité est un point de départ : elle ignore votre contexte, et le barème le dit
@@ -907,9 +902,9 @@ blocs:
               ouvre deux écrans, se trompe de compte, et finit par dire que cette partie n'est pas
               encore très aboutie.
 
-              L'application fonctionnait. Le problème est qu'il a montré ce qu'il avait construit au
-              lieu de montrer ce que cela servait, et que l'ordre d'une démonstration raconte à lui
-              seul ce que son auteur croit important.
+              L'application fonctionnait. Le problème est qu'il a montré ce qu'il avait construit,
+              au lieu de montrer à quoi cela servait. Or l'ordre d'une démonstration dit à lui seul
+              ce que son auteur croit important.
           - titre: "Quatre temps, et pas un de plus"
             texte: >-
               Le problème d'abord, en trente secondes. Qui, et quoi. « La gérante recompte son stock
@@ -987,10 +982,16 @@ blocs:
               La partie VII a modélisé les menaces, la VIII a mis les contrôles en chaîne, la séance
               03 d'ici a qualifié ce qui restait. Il faut maintenant tenir tout cela en une minute.
 
-              Trois phrases y suffisent. Ce qui a été cherché : la modélisation nomme les actifs et
-              les surfaces, et les scans couvrent le code, les dépendances et les secrets. Ce qui a
-              été trouvé et traité : tant d'alertes qualifiées, tant corrigées, tant écartées avec
-              leur motif. Ce qui reste : les limites de la fiche, et leur impact métier.
+              Trois phrases y suffisent. Ce qui a été cherché : la modélisation nomme les actifs,
+              c'est-à-dire ce qui a de la valeur, et les surfaces, c'est-à-dire les points par où
+              une attaque peut entrer ; les scans couvrent le code, les dépendances et les secrets.
+              Ce qui a été trouvé et traité : tant d'alertes qualifiées, tant corrigées, tant
+              écartées avec leur motif. Ce qui reste : les limites de la fiche, et leur impact
+              métier.
+
+              Un exemple de deuxième phrase : « les scans ont rendu quarante alertes ; trente-cinq
+              sont écartées avec leur motif, cinq sont corrigées ». Elle se dit en dix secondes, et
+              chaque nombre renvoie à une ligne de votre table de qualification.
 
               Ce qui ne se dit pas en soutenance : « l'application est sécurisée ». Personne ne peut
               le prouver, et la phrase révèle surtout qu'on n'a pas compris la question.
@@ -1012,16 +1013,10 @@ blocs:
                 legende: "Les trois questions réellement posées, et ce qui y répond"
           - titre: "Travaux pratiques de la séance"
             texte: >-
-              Construisez votre démonstration selon les quatre temps, et jouez-la une fois en entier,
-              chronométrée, devant quelqu'un qui ne connaît pas le projet. Notez chaque endroit où
-              cette personne a décroché : ce sont vos quatre temps mal réglés.
-
-              Préparez ensuite les trois explications de code, et la justification de chaque droit
-              accordé à l'agent. Écrivez-les : ce qu'on n'écrit pas, on ne le retrouve pas sous
-              pression.
-
-              Préparez enfin votre repli : jeu de données, captures, et la phrase pour le moment où
-              quelque chose casse.
+              La consigne complète figure dans les travaux pratiques de la séance. Deux conseils
+              pour la réussir. Pendant la répétition, notez chaque endroit où la personne qui vous
+              écoute décroche : ce sont vos temps mal réglés. Et écrivez vos explications et vos
+              justifications : ce qu'on n'a pas écrit, on ne le retrouve pas sous pression.
           - titre: "Mise en situation"
             texte: >-
               La gérante de la pharmacie assiste à votre soutenance. À la fin, elle pose la seule
@@ -1224,8 +1219,8 @@ capstone:
         réel, deux pour l'état qui n'est pas le succès, une pour la preuve. Il reste deux minutes,
         et elles servent toujours.
 
-        Le premier temps dit qui et quoi. « La gérante recompte son stock à la main chaque soir, et
-        se trompe une fois par semaine » suffit, et vaut mieux que trois minutes de contexte.
+        Le premier temps dit qui et quoi, en une phrase, comme l'exemple de la gérante à la séance
+        04.
 
         Le deuxième est le cœur, et c'est le seul moment où votre application parle pour elle-même.
         Un parcours entier, du début à la fin. Le troisième montre l'erreur ou le vide, et c'est lui
@@ -1235,12 +1230,11 @@ capstone:
           legende: "Les quatre temps, leur durée, et le repli préparé pour chacun"
     - titre: "Trois pièges, et ce qu'ils coûtent"
       texte: >-
-        Le premier est de réciter. Une démonstration apprise par cœur se joue sans regarder l'écran,
-        et au premier écart vous continuez le texte pendant que l'écran montre autre chose. Toute la
-        salle le voit avant vous.
+        Le premier est de réciter, le piège déjà décrit à la séance 04 : une démonstration apprise
+        par cœur ne résiste pas au premier écart.
 
-        Le deuxième est de masquer. Une limite connue et tue sera trouvée, et elle coûtera alors deux
-        fois. La fiche de la séance 03 existe pour cela : elle transforme un reproche en preuve de
+        Le deuxième est de masquer. Une limite connue et cachée sera trouvée, et elle coûtera alors
+        deux fois. La fiche de la séance 03 existe pour cela : elle transforme un reproche en preuve de
         lucidité.
 
         Le troisième est de soigner le support. Le barème n'attribue aucun point à une diapositive,

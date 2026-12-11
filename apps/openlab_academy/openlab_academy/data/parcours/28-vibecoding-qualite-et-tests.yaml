@@ -27,6 +27,8 @@ programme:
     seances:
       - "04 · Pyramide, AAA, doublures : tester les règles, les permissions et les cas limites"
       - "05 · Le piège de l'agent : assertion affaiblie, test sauté, test modifié à la place du code"
+gratuit: true
+acces_limite_a_la_cohorte: true
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
@@ -40,10 +42,11 @@ blocs:
         title: "Domaine, application, infrastructure : quand la séparation paie son coût"
         contenu: >-
           Un agent écrit du code qui marche, et il l'écrit là où c'est le plus court : la règle de
-          remise finit dans la fonction qui dessine l'écran. Cette séance pose les trois couches,
-          la seule règle qui les tient, et surtout la question que personne ne pose : à quel moment
-          cette séparation coûte plus qu'elle ne rend. Elle se termine sur un test qui s'exécute
-          sans base de données, et c'est ce test qui prouve que la séparation a été faite.
+          remise finit dans la fonction qui dessine l'écran. Cette séance pose les trois couches du
+          code (domaine, application, infrastructure) et la seule règle qui les tient ensemble.
+          Elle pose surtout la question qu'on oublie : à quel moment cette séparation coûte-t-elle
+          plus qu'elle ne rapporte ? Elle se termine sur un test qui s'exécute sans base de
+          données : c'est ce test qui prouve que la séparation a été faite.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
@@ -54,7 +57,7 @@ blocs:
               démarrer ni base, ni serveur, ni navigateur.
 
               Ce que cette séance ne fera pas : vous vendre une architecture. Les trois couches
-              coûtent du travail, et il existe des applications où elles ne paient pas. Vous
+              coûtent du travail, et il existe des applications où elles ne sont pas rentables. Vous
               repartez avec un critère de décision, pas avec un gabarit de dossiers à recopier.
             figures:
               - nom: vcq-trois-couches-et-la-regle.svg
@@ -72,17 +75,23 @@ blocs:
               continue à remiser à cinquante mille, et personne ne le sait, parce qu'aucun écran ne
               la montre.
 
-              Le défaut n'est pas la duplication. Le défaut est qu'il n'existait aucun endroit où
-              cette règle avait le droit de vivre. Quand aucun endroit n'est désigné, le code va là
-              où il est le plus court à écrire, et un agent raccourcit mieux que quiconque.
+              Le défaut n'est pas la duplication. Le défaut est qu'aucun endroit n'était prévu pour
+              cette règle. Quand aucun endroit n'est désigné, le code va là où il est le plus court à
+              écrire, et un agent trouve le chemin le plus court mieux que personne.
           - titre: "Trois couches, et une seule règle"
             texte: >-
               Le domaine porte les règles et les décisions : ce qu'est une vente, comment un total se
               calcule, pourquoi une vente close ne se modifie plus. Il ne connaît ni base, ni réseau,
-              ni cadre de développement. L'application orchestre : clôturer la journée, c'est lire les
-              ventes, demander le total au domaine, enregistrer, puis prévenir. L'infrastructure
-              branche le tout sur le monde réel : la base, le protocole HTTP, l'envoi de messages,
-              l'horloge.
+              ni cadre de développement, l'ossature logicielle sur laquelle on bâtit l'application.
+              L'application orchestre, c'est-à-dire enchaîne les étapes : clôturer la journée, c'est
+              lire les ventes, demander le total au domaine, enregistrer, puis prévenir.
+              L'infrastructure branche le tout sur le monde réel : la base, le protocole HTTP du web,
+              l'envoi de messages, l'horloge.
+
+              Sur le fil rouge, cela donne par exemple : « une journée clôturée ne se rouvre pas »
+              est une règle du domaine. « Clôturer la journée, puis prévenir la gérante » est le
+              travail de l'application. La table des journées et l'envoi du message relèvent de
+              l'infrastructure.
 
               La règle qui tient l'ensemble a été écrite une fois pour toutes par Robert C. Martin en
               août 2012 : les dépendances du code source ne peuvent pointer que vers l'intérieur. Rien
@@ -100,10 +109,10 @@ blocs:
           - titre: "Un port, et ce qui se branche dessus"
             texte: >-
               Alistair Cockburn a publié le même principe en septembre 2005, sous le nom de ports et
-              adaptateurs. Son intention est écrite noir sur blanc dans le rapport : permettre à une
-              application d'être conduite aussi bien par des usagers, des programmes, des tests
-              automatisés ou des scripts, et d'être développée et éprouvée à l'écart des dispositifs
-              et des bases qu'elle utilisera en production.
+              adaptateurs. Son intention est écrite noir sur blanc dans le rapport. Une application
+              doit pouvoir être conduite aussi bien par des usagers que par des programmes, des tests
+              automatisés ou des scripts. Et elle doit pouvoir être développée et éprouvée à l'écart
+              des dispositifs et des bases qu'elle utilisera en production.
 
               Un port est le nom que votre domaine donne à une conversation : « je veux lire les
               ventes du jour », « je veux prévenir la gérante ». L'adaptateur est ce qui branche cette
@@ -111,9 +120,9 @@ blocs:
               messages. Un port admet plusieurs adaptateurs, et c'est tout l'intérêt : l'un sert en
               production, l'autre sert aux tests.
 
-              Deux précisions utiles, parce qu'elles circulent déformées. La figure est un hexagone
-              sans que six ait la moindre importance ; l'auteur le dit lui-même, et il écrit n'avoir
-              jamais rencontré plus de quatre ports. Et rien dans cette architecture n'impose un
+              Deux précisions utiles, parce qu'elles circulent déformées. La figure est un hexagone,
+              mais le nombre six n'a aucune importance : l'auteur le dit lui-même, et il écrit
+              n'avoir jamais rencontré plus de quatre ports. Et rien dans cette architecture n'impose un
               dossier par couche : ce qui compte est le sens des dépendances, pas l'arborescence.
             figures:
               - nom: port-et-adaptateurs.svg
@@ -154,39 +163,41 @@ blocs:
                       assert vente.total == 54_000
           - titre: "Quand la séparation ne paie pas"
             texte: >-
-              Il faut le dire, parce que personne ne le dit : les trois couches coûtent. Elles coûtent
-              trois fichiers au lieu d'un, une interface à écrire et à tenir à jour, un détour pour
-              suivre le code d'un bout à l'autre, et un agent qui vous proposera le raccourci à chaque
-              session, parce que le raccourci marche.
+              Il faut le dire, parce qu'on le dit rarement : les trois couches coûtent. Elles coûtent
+              trois fichiers au lieu d'un, et une interface à écrire et à tenir à jour. Elles imposent
+              un détour pour suivre le code d'un bout à l'autre. Et l'agent vous proposera le
+              raccourci à chaque session, parce que le raccourci marche.
 
-              Elles paient quand la règle change plus souvent que la technique. C'est le cas d'une
-              caisse, d'une paie, d'un calcul de cotisation : la base de données ne bouge pas en trois
-              ans, le mode de calcul bouge deux fois par an. Elles ne paient pas pour un écran qui
-              affiche une liste venue d'une table, sans aucune décision à prendre. Là, le domaine
+              Elles sont rentables quand la règle change plus souvent que la technique. C'est le cas
+              d'une caisse, d'une paie, d'un calcul de cotisation : la base de données ne bouge pas en
+              trois ans, le mode de calcul bouge deux fois par an. Elles ne le sont pas pour un écran
+              qui affiche une liste venue d'une table, sans aucune décision à prendre. Là, le domaine
               serait vide, et une couche vide est une couche à entretenir pour rien.
 
               Le vrai danger n'est d'ailleurs ni la séparation ni son absence : c'est la séparation
               faite à moitié. Deux endroits portent la même règle, l'un des deux est à jour, et chaque
               correction a une chance sur deux de tomber au bon endroit. Un dossier nommé `domaine`
-              qui contient des requêtes SQL fait plus de dégâts qu'un fichier unique assumé.
+              qui contient des requêtes SQL, le langage des bases de données, fait plus de dégâts
+              qu'un fichier unique assumé.
             figures:
               - nom: vcq-ce-que-la-separation-coute.svg
                 legende: "Le coût immédiat, le gain différé, et le cas où le calcul est défavorable"
           - titre: "Une règle, plusieurs portes d'entrée"
             texte: >-
-              Le bénéfice le plus concret arrive au deuxième appelant. La caisse est d'abord servie
+              Le bénéfice le plus concret arrive au deuxième appelant, c'est-à-dire au deuxième
+              endroit du code qui a besoin de la même règle. La caisse est d'abord servie
               par un écran. Puis la gérante veut un relevé par message le soir. Puis le comptable veut
               un fichier mensuel. Trois portes d'entrée, et une seule question : la règle de calcul
               est-elle la même pour les trois ?
 
               Si la règle vit dans le domaine, la réponse est oui par construction, et une correction
-              se fait une fois. Si elle vit dans l'écran, la deuxième porte la recopie, parce que
-              recopier est plus rapide que remanier, et parce que c'est exactement ce qu'un agent
-              propose quand on lui demande « ajoute un export mensuel ».
+              se fait une fois. Si elle vit dans l'écran, la deuxième porte la recopie. Recopier est
+              plus rapide que remanier, et c'est exactement ce qu'un agent propose quand on lui
+              demande « ajoute un export mensuel ».
 
-              Notez l'ordre des événements. La séparation ne se paie jamais au premier appelant : au
-              premier, elle est un surcoût net. Elle se rembourse au deuxième. C'est pour cela qu'elle
-              se décide au moment où l'on sait qu'il y aura un deuxième, et pas avant.
+              Notez l'ordre des événements. Au premier appelant, la séparation ne rapporte rien : c'est
+              un surcoût net. Elle se rembourse au deuxième. C'est pour cela qu'on la décide au moment
+              où l'on sait qu'il y aura un deuxième, et pas avant.
             figures:
               - nom: python-coeur-partage.svg
                 legende: "Trois portes d'entrée et une seule règle : la figure vient du parcours Python, et la caisse se lit à la place du calcul de paie"
@@ -222,9 +233,10 @@ blocs:
             texte: >-
               Le premier : prendre l'arborescence pour l'architecture. Trois dossiers nommés
               `domaine`, `application` et `infrastructure` ne garantissent rien du tout. Ce qui
-              compte est le sens des imports, et il se mesure en une commande. Un dépôt à un seul
-              fichier dont la règle est isolée dans une fonction pure est mieux séparé qu'un dépôt à
-              trois dossiers qui s'appellent dans tous les sens.
+              compte est le sens des imports, et il se mesure en une commande. Prenez une fonction
+              pure, c'est-à-dire une fonction qui ne lit et n'écrit rien d'autre que ses paramètres et
+              son résultat. Un dépôt à un seul fichier dont la règle est isolée dans une fonction
+              pure est mieux séparé qu'un dépôt à trois dossiers qui s'appellent dans tous les sens.
 
               Le deuxième : séparer avant de savoir. Écrire un port et deux adaptateurs pour un
               besoin qui n'a qu'un seul appelant et n'en aura jamais d'autre est un coût sans
@@ -306,21 +318,22 @@ blocs:
           lui de choisir. Choisissez vous-même, écrivez votre raison, et notez à côté celui qu'il
           aurait pris s'il avait eu le droit de trancher.
         mise_en_situation: >-
-          Une coopérative de producteurs de cacao vous demande d'ajouter un deuxième mode de calcul
-          de la prime : le premier, au poids livré, existe depuis deux ans dans l'écran de saisie ;
-          le second, à la qualité, doit arriver avant la campagne, dans six semaines.
+          La gérante vous demande d'ajouter un deuxième calcul de l'écart de caisse : le premier,
+          sur les espèces, existe depuis deux ans dans l'écran de clôture ; le second, sur le
+          mobile money, doit arriver avant la fin du mois, dans six semaines.
 
-          Vous ouvrez le code. Le calcul au poids est écrit dans la fonction qui affiche le
-          formulaire, et il est recopié dans le script d'export mensuel, avec un arrondi qui n'est
-          pas le même aux deux endroits. Personne ne l'avait remarqué, parce que l'écart apparaît une
-          fois sur quarante.
+          Vous ouvrez le code. Le calcul sur les espèces est écrit dans la fonction qui affiche
+          l'écran, et il est recopié dans le script d'export mensuel pour le comptable, avec un
+          arrondi qui n'est pas le même aux deux endroits. Personne ne l'avait remarqué, parce que
+          la différence apparaît une fois sur quarante.
 
           Ce que vous ne faites pas : ajouter le deuxième calcul aux deux endroits, parce que c'est
-          la réponse courte et que la campagne approche. Ce que vous faites : extraire le calcul au
-          poids dans une fonction pure, écrire un test qui fige le comportement actuel des deux
-          variantes, arbitrer l'arrondi devant le responsable de la coopérative, puis ajouter le
-          calcul à la qualité à un seul endroit. Le détour prend une journée ; sans lui, le deuxième
-          calcul naît déjà dupliqué, et la prochaine divergence se découvrira sur une prime payée.
+          la réponse courte et que l'échéance approche. Ce que vous faites, dans l'ordre. Extraire
+          le calcul sur les espèces dans une fonction pure. Écrire un test qui enregistre le
+          comportement actuel des deux variantes. Faire trancher l'arrondi par la gérante. Puis
+          ajouter le calcul sur le mobile money à un seul endroit. Le détour prend une journée.
+          Sans lui, le deuxième calcul naît déjà en double, et la prochaine différence se
+          découvrira sur un mois déjà remis au comptable.
         livrable: >-
           Un dossier `architecture/` contenant trois fichiers. `couches.md` : les dix phrases du
           cahier des charges, leur couche, la raison, et un paragraphe sur les phrases qui ont
@@ -375,8 +388,8 @@ blocs:
             bonnes: [3]
             explication: >-
               Au premier appelant, la séparation est un surcoût net. Le relevé par message, puis
-              l'export mensuel, sont les moments où la règle unique se paie. Avant cela, elle se
-              décide, elle ne se subit pas.
+              l'export mensuel, sont les moments où la règle unique devient rentable. Avant cela,
+              c'est un choix à faire en connaissance de cause.
           - question: "Quelle consigne donnée à un agent produit un résultat vérifiable ?"
             options:
               - "« Respecte l'architecture hexagonale »"
@@ -392,11 +405,11 @@ blocs:
         title: "Invariants métier, frontières entre modules et gestion des erreurs"
         contenu: >-
           Une règle qui doit toujours être vraie et qui n'est gardée nulle part finit par être
-          fausse, et c'est un rapport mensuel qui l'apprend. Cette séance nomme les invariants,
-          désigne l'objet qui a le droit de les tenir, trace les frontières entre modules à partir
-          du vocabulaire plutôt que des dossiers, et range les erreurs en quatre sortes qui ne se
-          traitent pas pareil. Elle se termine sur le message d'erreur qu'un appelant peut lire,
-          humain ou machine.
+          fausse, et c'est un rapport mensuel qui vous l'apprend. Cette séance nomme ces règles,
+          appelées invariants, et désigne l'objet qui a le droit de les tenir. Elle trace les
+          frontières entre modules à partir du vocabulaire plutôt que des dossiers. Elle range les
+          erreurs en quatre sortes qui ne se traitent pas pareil. Elle se termine sur un message
+          d'erreur que l'appelant peut lire, qu'il soit humain ou machine.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
@@ -421,8 +434,8 @@ blocs:
 
               Les trois étaient d'accord pendant quatorze mois. Puis la remise est arrivée. Deux des
               trois l'appliquent. Le rapport mensuel, non. L'écart est de quelques milliers de
-              francs par mois, assez petit pour passer pour une erreur de saisie, assez constant pour
-              qu'au bout d'un an la gérante soupçonne le caissier.
+              francs par mois. C'est assez petit pour passer pour une erreur de saisie, et assez
+              régulier pour qu'au bout d'un an la gérante soupçonne le caissier.
 
               Personne n'a écrit de bug. Chacun des trois calculs est juste au regard de ce que son
               auteur savait. Ce qui manquait est une phrase, écrite une fois, et un objet chargé de
@@ -433,13 +446,15 @@ blocs:
               change plus. » « Le total vaut la somme des lignes, remise déduite. » « Un article ne
               peut pas être saisi deux fois dans la même vente sans que sa quantité augmente. » Trois
               phrases, trois choses qu'aucun code de l'application n'a le droit de rendre fausses.
+              Sur le fil rouge, on en ajoute une quatrième : « une journée clôturée ne se rouvre
+              pas ».
 
               Un invariant n'est utile que s'il est gardé à un seul endroit, et cet endroit est
               l'objet qui porte la donnée. C'est l'idée d'agrégat : un groupe d'objets traité comme
-              une unité, avec une racine, et toute référence venue du dehors passe par la racine. La
-              racine peut alors garantir l'intégrité de l'ensemble. Martin Fowler ajoute une règle de
-              conception qui vaut qu'on la retienne : les transactions ne devraient pas traverser les
-              frontières d'un agrégat.
+              une unité. Il a un objet principal, la racine, et tout accès venu du dehors passe par
+              elle. La racine peut alors garantir que l'ensemble reste cohérent. Martin Fowler ajoute
+              une règle de conception à retenir : une transaction, c'est-à-dire un enregistrement
+              fait d'un seul bloc, ne devrait pas traverser les frontières d'un agrégat.
 
               La traduction pratique tient en une interdiction. Si un total peut être écrit de
               l'extérieur, l'invariant n'existe pas. Si l'ajout d'une ligne est le seul chemin par
@@ -474,16 +489,16 @@ blocs:
             texte: >-
               Une frontière entre modules n'est pas une frontière de dossiers : c'est une frontière
               de sens. Le signe qui ne trompe pas est un mot employé des deux côtés avec deux
-              définitions différentes. Dans la pharmacie, « client » est, à la caisse, la personne
-              qui est devant le comptoir maintenant, sans nom et sans dossier, et qui existe le temps
-              d'une vente. Dans le programme de fidélité, « client » est un dossier avec un numéro,
-              un historique de plusieurs années, qui se fusionne et se supprime.
+              définitions différentes. Dans la pharmacie, à la caisse, « client » est la personne
+              devant le comptoir en ce moment : sans nom, sans dossier, elle n'existe que le temps
+              d'une vente. Dans le programme de fidélité, « client » est un dossier avec un numéro et
+              un historique de plusieurs années, qu'on peut fusionner ou supprimer.
 
               C'est ce que la conception pilotée par le domaine appelle un contexte délimité. Martin
               Fowler en donne la raison économique : unifier totalement le modèle d'un grand système
-              n'est ni faisable ni rentable, donc chaque contexte reçoit son modèle à lui, cohérent
-              à l'intérieur. Des concepts se partagent entre contextes, comme les produits et les
-              clients, et leurs modèles diffèrent d'un contexte à l'autre.
+              n'est ni faisable ni rentable. Chaque contexte reçoit donc son propre modèle, cohérent à
+              l'intérieur. Certains concepts, comme les produits et les clients, existent dans
+              plusieurs contextes, avec un modèle différent dans chacun.
 
               La conséquence, quand on l'ignore, est connue : une classe `Client` à vingt champs,
               dont quinze sont vides la moitié du temps, et personne ne sait lesquels sont
@@ -497,8 +512,8 @@ blocs:
               Un agent est excellent pour repérer la ressemblance, et une frontière de contexte est
               justement l'endroit où deux choses se ressemblent sans être la même. Demandez une
               relecture de code à un agent sur un dépôt qui porte deux modules : il proposera de
-              factoriser `ClientCaisse` et `ClientFidelite` en une seule classe, avec de bons
-              arguments. Le gain en lignes est réel. La frontière, elle, a disparu.
+              factoriser, c'est-à-dire de fusionner, `ClientCaisse` et `ClientFidelite` en une seule
+              classe, avec de bons arguments. Le gain en lignes est réel. La frontière, elle, a disparu.
 
               Le défaut n'apparaît pas tout de suite. Il apparaît six mois plus tard, quand la
               fidélité a besoin d'un champ que la caisse ne remplit jamais, puis d'une validation que
@@ -516,18 +531,23 @@ blocs:
               Les mélanger produit toujours l'un de deux résultats : un message illisible pour
               l'usager, ou un bug masqué pour l'équipe. Quatre sortes, et quatre traitements.
 
-              Un refus métier est prévu : une vente sans article ne se clôture pas. Ce n'est pas une
+              Le refus métier est prévu : une vente sans article ne se clôture pas. Ce n'est pas une
               panne, c'est une décision. Il se traduit en message au caissier, et il mérite son
-              propre type d'exception, nommé comme la règle. Une faute de l'appelant, comme une date
-              mal écrite dans un formulaire, se refuse à la frontière, en nommant le champ fautif, et
-              le domaine ne la voit jamais. Une panne extérieure, base injoignable ou passerelle de
-              messages muette, se réessaie puis s'annonce à l'équipe : l'usager n'y peut rien. Une
-              faute de programme, clé absente d'un dictionnaire ou division par zéro, ne se rattrape
-              pas : sa trace est l'information la plus précieuse du système.
+              propre type d'exception, nommé comme la règle.
 
-              Le geste qui détruit cette classification tient en une ligne : un `except Exception`
-              qui attrape tout. Il fait passer la quatrième sorte pour la première, votre bug devient
-              un message aimable à l'usager, et plus personne n'est prévenu. La séance 05 montrera
+              La faute de l'appelant, comme une date mal écrite dans un formulaire, se refuse à la
+              frontière, en nommant le champ fautif. Le domaine ne la voit jamais.
+
+              La panne extérieure, comme une base injoignable ou une passerelle de messages muette, se
+              réessaie, puis s'annonce à l'équipe : l'usager n'y peut rien.
+
+              La faute de programme, comme une clé absente d'un dictionnaire ou une division par zéro,
+              ne se rattrape pas : sa trace est l'information la plus précieuse du système.
+
+              Le geste qui détruit cette classification tient en une ligne : un `except Exception`,
+              l'instruction Python qui rattrape toutes les erreurs sans distinction. Il fait passer la
+              quatrième sorte pour la première. Votre bug devient un message aimable à l'usager, et
+              plus personne n'est prévenu. La séance 05 montrera
               qu'un agent sous pression de faire passer un test écrit exactement cette ligne.
             figures:
               - nom: vcq-trois-sorts-d-une-erreur.svg
@@ -536,10 +556,10 @@ blocs:
                 legende: "La frontière traduit une panne technique en message utile : figure du parcours Python, la même mécanique vaut pour la caisse"
           - titre: "La validation se fait au bord, une fois"
             texte: >-
-              Le corollaire de la classification précédente est une règle de place. Tout ce qui vient
-              du monde extérieur, formulaire, fichier, requête d'interface de programmation, est
-              suspect jusqu'à la frontière. À la frontière, un modèle d'entrée vérifie les types, les
-              bornes et le format, et refuse en nommant le champ. Au delà, le domaine ne voit que des
+              La classification précédente entraîne une règle de place. Tout ce qui vient du monde
+              extérieur est suspect jusqu'à la frontière : un formulaire, un fichier, une requête
+              venue d'un autre programme. À la frontière, un modèle d'entrée vérifie les types, les
+              bornes et le format, et refuse en nommant le champ. Au-delà, le domaine ne voit que des
               données saines et ne contrôle plus rien.
 
               Deux raisons, et la seconde est la plus forte. Valider dans chaque fonction coûte cher
@@ -547,19 +567,20 @@ blocs:
               date future, la fonction B la refuse, et le comportement de l'application dépend du
               chemin pris. Un seul point de validation rend ce désaccord impossible.
 
-              Le contrôle qui vous dit où vous en êtes se fait en une lecture : ouvrez trois
-              fonctions du domaine et comptez les `if` qui vérifient un type ou une présence. S'il y
-              en a, votre frontière ne tient pas, et chaque ajout de l'agent en ajoutera un de plus,
-              parce que c'est le geste défensif qu'il connaît.
+              Pour savoir où vous en êtes, une lecture suffit. Ouvrez trois fonctions du domaine et
+              comptez les `if` qui vérifient un type ou une présence. S'il y en a, votre frontière ne
+              tient pas. Et chaque ajout de l'agent en ajoutera un de plus, parce que c'est le geste
+              de prudence qu'il connaît.
             figures:
               - nom: python-frontiere-validation.svg
                 legende: "La validation a lieu à la frontière, une seule fois : figure du parcours Python, la vente entrante se lit à la place du salarié"
           - titre: "Un message d'erreur qu'une machine peut lire"
             texte: >-
               Dès que votre application est appelée par autre chose qu'un navigateur, le message
-              d'erreur devient une donnée. Il existe une norme pour cela, et elle évite d'inventer un
-              format par projet : la RFC 9457, « Problem Details for HTTP APIs », publiée en juillet
-              2023 sur la voie des normes Internet, qui rend obsolète la RFC 7807.
+              d'erreur devient une donnée. Il existe une norme pour cela, qui évite d'inventer un
+              format par projet. C'est une RFC, un document qui fixe une norme d'Internet : la
+              RFC 9457, « Problem Details for HTTP APIs », publiée en juillet 2023 sur la voie des
+              normes Internet. Elle rend obsolète la RFC 7807.
 
               Cinq membres, et chacun répond à une question précise. `type` est une adresse qui
               identifie le genre de problème. `status` porte le code HTTP produit pour cette
@@ -567,10 +588,9 @@ blocs:
               donne l'explication propre à cette occurrence. `instance` est une adresse qui identifie
               cette occurrence précise, celle qu'on cite dans un ticket.
 
-              L'intérêt n'est pas la beauté du format. Il est qu'un appelant puisse distinguer « j'ai
-              mal écrit ma requête » de « le serveur a un problème » sans lire du français dans une
-              chaîne de caractères, et que votre équipe puisse retrouver une occurrence précise six
-              semaines plus tard. Le document le dit en une phrase : il définit un format pour éviter
+              L'intérêt n'est pas la beauté du format. Un appelant peut distinguer « j'ai mal écrit ma
+              requête » de « le serveur a un problème » sans avoir à lire une phrase en français. Et
+              votre équipe peut retrouver une occurrence précise six semaines plus tard. Le document le dit en une phrase : il définit un format pour éviter
               d'avoir à en définir un nouveau à chaque interface.
             figures:
               - nom: vcq-erreur-qui-dit-quoi-faire.svg
@@ -601,8 +621,8 @@ blocs:
               de base de données.
 
               Le troisième, et c'est l'erreur la plus répandue : un `except` qui attrape tout, posé
-              pour que les tests cessent de rougir. Il transforme chaque bug en succès silencieux.
-              Posez la règle dans le fichier d'instructions du dépôt, et vérifiez la en une commande :
+              pour que les tests cessent d'échouer. Il transforme chaque bug en succès silencieux.
+              Posez la règle dans le fichier d'instructions du dépôt, et vérifiez-la en une commande :
               aucun `except Exception` ni `except:` nu hors de la couche d'infrastructure.
           - titre: "Résumé de la séance"
             texte: >-
@@ -681,10 +701,10 @@ blocs:
           deux calculs, écrits à deux dates, par deux personnes, et une remise fratrie ajoutée à l'un
           des deux. Le travail n'est pas de corriger un calcul : c'est d'en supprimer un.
 
-          Le geste qui tient : écrire l'invariant en une phrase devant la directrice, la faire
-          valider à l'oral, le poser dans un objet qui le garde, puis faire des deux anciens calculs
-          des appelants de celui-là. Et avant tout cela, écrire le test qui fige le comportement
-          attendu, pour que la correction se prouve au lieu de se raconter. Le piège de cette
+          La bonne réponse : écrire l'invariant en une phrase devant la directrice, et le lui faire
+          valider à l'oral. Le placer dans un objet qui le garde. Puis faire appeler cet objet par
+          les deux anciens calculs. Et avant tout cela, écrire le test qui enregistre le
+          comportement attendu : la correction se prouve alors, au lieu de se raconter. Le piège de cette
           situation n'est pas technique : c'est de corriger le relevé, de rassurer les familles, et
           de laisser deux calculs en place.
         livrable: >-
@@ -758,18 +778,20 @@ blocs:
       - num: "03"
         title: "Dette technique et remaniement sans changement de comportement"
         contenu: >-
-          Un agent produit du code vite, et il produit donc de la dette vite. Cette séance reprend la
-          métaphore là où elle a été posée, trie les quatre dettes dont une seule se défend, puis
-          sépare deux gestes qu'on fait presque toujours en même temps et qu'on ne devrait jamais
-          mélanger : remanier, et changer le comportement. Elle se termine sur le remaniement
+          Un agent produit du code vite, et il produit donc de la dette vite. Cette séance reprend
+          l'image de la dette à sa source, et trie les quatre sortes de dette, dont une seule se
+          défend. Puis elle sépare deux gestes qu'on fait presque toujours ensemble et qu'on ne
+          devrait jamais mélanger. Remanier, c'est réorganiser le code sans changer ce qu'il fait.
+          Changer le comportement, c'est changer ce qu'il fait. Elle se termine sur le remaniement
           préparatoire, celui qui rend un changement facile avant de le faire.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
               Trois objectifs. Un : situer une dette de votre dépôt dans les quatre cases du
               quadrant, et dire laquelle se décide. Deux : poser un filet de tests sur du code
-              existant que vous n'avez pas écrit, en figeant le comportement actuel avant de toucher
-              à quoi que ce soit. Trois : conduire un remaniement dont le diff ne contient aucune
+              existant que vous n'avez pas écrit. Ces tests figent le comportement actuel, c'est-à-dire
+              l'enregistrent tel quel, avant que vous ne touchiez à quoi que ce soit. Trois :
+              conduire un remaniement dont le diff, la liste des lignes changées, ne contient aucune
               modification de test, et savoir expliquer pourquoi c'est le critère qui compte.
 
               Ce que cette séance ne fera pas : vous donner un catalogue de remaniements. Il en
@@ -780,19 +802,20 @@ blocs:
                 legende: "Les quatre dettes du quadrant, et la phrase qu'on entend dans chaque case"
           - titre: "Le problème d'abord : le fichier que personne n'ouvre plus"
             texte: >-
-              Dans l'application de la coopérative de cacao, le fichier qui calcule les primes compte
-              onze cents lignes. Il a été écrit en six semaines, dont quatre avec un agent, et il
-              marche. Trois personnes de l'équipe savent qu'il faudrait le reprendre. Aucune ne
-              l'ouvre, parce que le dernier qui l'a fait a cassé la prime qualité pendant deux jours.
+              Dans la caisse en ligne des pharmacies, le fichier qui calcule la clôture de journée
+              compte onze cents lignes. Il a été écrit en six semaines, dont quatre avec un agent, et
+              il marche. Trois personnes de l'équipe savent qu'il faudrait le reprendre. Aucune ne
+              l'ouvre, parce que le dernier qui l'a fait a cassé l'écart du mobile money pendant deux
+              jours.
 
               Ce que coûte ce fichier ne se mesure pas en lignes. Il se mesure au moment où quelqu'un
               doit le modifier : un changement de dix minutes y prend deux jours, parce qu'il faut
-              d'abord comprendre, puis vérifier à la main, puis attendre la campagne suivante pour
+              d'abord comprendre, puis vérifier à la main, puis attendre l'export du mois suivant pour
               savoir si c'était juste.
 
               C'est exactement la métaphore de la dette, et elle a un auteur. Martin Fowler
               l'attribue à Ward Cunningham, qui l'a introduite dans un rapport d'expérience présenté
-              à OOPSLA en 1992. L'effort supplémentaire qu'il faut pour ajouter une fonctionnalité
+              à la conférence OOPSLA en 1992. L'effort supplémentaire qu'il faut pour ajouter une fonctionnalité
               est l'intérêt payé sur la dette.
             figures:
               - nom: source-perception-dette.png
@@ -806,30 +829,36 @@ blocs:
 
               La conséquence pratique est une méthode de tri qui ne demande aucun outil : classez vos
               dettes par la fréquence de modification du code concerné, et non par la gravité du
-              désordre. Le fichier des primes, modifié deux fois par campagne, passe avant le script
+              désordre. Le fichier de la clôture, modifié deux fois par mois, passe avant le script
               d'import écrit une fois en 2023 et jamais rouvert.
 
               Le quadrant, qui a sa propre page, distingue deux questions. La dette a-t-elle été
               prise délibérément ? Et ce choix était-il prudent ou imprudent ? Quatre cases, et une
-              seule se défend : la dette prudente prise pour atteindre une livraison, où l'équipe sait
-              ce qu'elle prend et met en balance la livraison plus tôt contre le coût du
-              remboursement. La page nomme les trois autres : le « vite fait, mal fait », où l'on
-              renonce sciemment au code propre faute de temps ; l'équipe qui ignore les bonnes
-              pratiques de conception et ne voit pas la dette qu'elle accumule ; et la meilleure
-              conception comprise seulement une fois le système construit. Fowler avertit d'ailleurs
-              que la métaphore sert parfois à justifier le fait de négliger la qualité interne, et que
-              les équipes qui font cela livrent souvent plus tard qu'avec un code propre.
+              seule se défend : la dette prudente prise pour tenir une livraison. L'équipe sait ce
+              qu'elle prend, et elle compare le gain d'une livraison plus tôt au coût du
+              remboursement. La page nomme les trois autres. Le « vite fait, mal fait », où l'on
+              renonce sciemment au code propre faute de temps. L'équipe qui ignore les bonnes
+              pratiques de conception et ne voit pas la dette qu'elle accumule. Et la meilleure
+              conception, comprise seulement une fois le système construit. Fowler avertit
+              d'ailleurs que la métaphore sert parfois à justifier une qualité interne négligée. Les
+              équipes qui font cela livrent souvent plus tard qu'avec un code propre.
           - titre: "Remanier, ou changer le comportement"
             texte: >-
-              Deux gestes, et la séance tient dans leur séparation. Remanier, au sens où le terme a
-              été défini sur refactoring.com, c'est changer la structure interne d'un logiciel pour
-              le rendre plus facile à comprendre et moins coûteux à modifier, sans changer son
-              comportement observable. Changer le comportement, c'est tout le reste.
+              Deux gestes, et la séance tient dans leur séparation. Remanier, au sens défini sur
+              refactoring.com, c'est changer la structure interne d'un logiciel sans changer son
+              comportement observable. Le but est de le rendre plus facile à comprendre et moins
+              coûteux à modifier. Changer le comportement, c'est tout le reste.
 
               Le critère qui tranche n'est pas une intention, c'est le diff. Dans un remaniement,
-              aucun test n'est ajouté, aucun test n'est modifié, et les tests restent verts d'un bout
-              à l'autre. Dans un changement de comportement, un test nouveau rougit d'abord, le code
-              le fait passer au vert, et la structure ne bouge pas.
+              aucun test n'est ajouté, aucun test n'est modifié, et les tests restent verts (ils
+              passent) d'un bout à l'autre. Dans un changement de comportement, un test nouveau
+              rougit d'abord, c'est-à-dire échoue. Le code le fait passer au vert, et la structure ne
+              bouge pas.
+
+              Sur le fil rouge : renommer une fonction `traiter()` en `cloturer_journee()` et la
+              déplacer dans le domaine est un remaniement. Bloquer la clôture quand un article n'a pas
+              de prix, avec un message qui nomme l'article, est un changement de comportement, qui
+              arrive avec son test nouveau. Les deux se font dans deux diffs séparés.
 
               La même page rappelle que le système reste entièrement fonctionnel après chaque
               remaniement, et que chaque transformation est assez petite pour avoir peu de chances
@@ -854,11 +883,12 @@ blocs:
               comportement, test à l'appui.
 
               L'étape la plus difficile est la deuxième, parce qu'elle oblige à écrire un test qui
-              consacre un défaut. Écrivez-le quand même, avec un commentaire qui dit « comportement
-              actuel, non validé par le métier ». Il protège le remaniement, et il devient la liste
-              des questions à poser au responsable de la coopérative. L'ouvrage de référence sur ce
-              travail est « Working Effectively with Legacy Code » de Michael Feathers, publié par
-              Pearson en 2004 ; il est nommé ici, et aucune de ses phrases n'est citée.
+              enregistre un défaut comme s'il était voulu. Écrivez-le quand même, avec un commentaire
+              qui dit « comportement actuel, non validé par le métier ». Il protège le remaniement,
+              et il devient la liste des questions à poser à la gérante.
+              L'ouvrage de référence sur ce travail est « Working Effectively with Legacy Code » de
+              Michael Feathers, publié par Pearson en 2004. Il est nommé ici, et aucune de ses phrases
+              n'est citée.
             figures:
               - nom: vcq-filet-avant-de-remanier.svg
                 legende: "Quatre étapes dans l'ordre, et l'étape qu'on saute toujours"
@@ -866,9 +896,8 @@ blocs:
                 legende: "Un test rougit d'abord, puis il verdit : figure du parcours Python, la borne de prime se lit à la place de l'ancienneté"
           - titre: "L'agent devant du code existant"
             texte: >-
-              Un agent est très bon à cet exercice, pour une raison précise : lire onze cents lignes
-              et en proposer un découpage est un travail de patience qu'une équipe sous pression ne
-              fait jamais. Demandez-lui trois découpages différents du fichier des primes, avec pour
+              Un agent est très bon à cet exercice, pour une raison précise. Lire onze cents lignes et
+              en proposer un découpage demande une patience qu'une équipe sous pression n'a jamais. Demandez-lui trois découpages différents du fichier de la clôture, avec pour
               chacun ce qui bouge et ce qui ne bouge pas. Vous obtiendrez en vingt minutes un travail
               que personne n'aurait fait.
 
@@ -897,20 +926,19 @@ blocs:
                   git add -p
           - titre: "Rendre le changement facile, puis faire le changement facile"
             texte: >-
-              Le remaniement n'a pas besoin d'être un chantier séparé, et c'est même sa forme la plus
-              rentable qu'on connaisse : le remaniement préparatoire. Martin Fowler en donne la
-              formule dans un exemple commenté, en citant Kent Beck : pour chaque changement désiré,
-              rendez le changement facile, en avertissant que cela peut être difficile, puis faites
-              le changement facile.
+              Le remaniement n'a pas besoin d'être un chantier séparé. Sa forme la plus rentable est
+              même le remaniement préparatoire. Martin Fowler en donne la formule dans un exemple
+              commenté, en citant Kent Beck : pour chaque changement désiré, rendez le changement
+              facile (attention, cela peut être difficile), puis faites le changement facile.
 
               Le cas se reconnaît en une phrase : la fonctionnalité demandée serait simple à ajouter
-              si le code était structuré autrement. La coopérative veut accepter le paiement par
-              mobile money. Si l'encaissement vit dans l'écran, le détour consiste à l'en sortir ;
-              une fois sorti, le nouveau moyen de paiement est un fichier de plus et rien d'autre.
+              si le code était organisé autrement. La pharmacie, qui n'encaissait que des espèces,
+              veut accepter le mobile money. Si l'encaissement vit dans l'écran, le détour consiste à l'en sortir.
+              Une fois sorti, le nouveau moyen de paiement est un fichier de plus, et rien d'autre.
 
               Le détour est souvent plus long que le changement lui-même, et c'est ce qui le rend
-              difficile à défendre en réunion. L'argument qui porte n'est pas « c'est plus propre » :
-              c'est « sans ce détour, le quatrième moyen de paiement nous coûtera quatre fois ce
+              difficile à défendre en réunion. L'argument qui porte n'est pas « c'est plus propre ».
+              C'est : « sans ce détour, le quatrième moyen de paiement nous coûtera quatre fois ce
               qu'il devrait, et l'écran portera seize conditions imbriquées ». C'est exactement ce
               que produit un agent à qui l'on demande le changement sans le détour.
             figures:
@@ -918,18 +946,19 @@ blocs:
                 legende: "Le détour, le changement, et ce que l'agent écrit quand on ne demande pas le détour"
           - titre: "Pourquoi les gros remaniements échouent"
             texte: >-
-              Le remaniement de trois semaines, mené sur une branche à part, est une figure connue et
-              son issue l'est aussi : la branche diverge, la fusion devient un chantier, et le
-              remaniement est abandonné à quatre-vingts pour cent. Ce n'est pas un défaut de
+              Le remaniement de trois semaines, mené sur une branche à part, est un cas connu, et sa
+              fin l'est aussi. La branche s'éloigne du code principal, la fusion devient un chantier,
+              et le remaniement est abandonné aux quatre cinquièmes. Ce n'est pas un défaut de
               discipline.
 
-              La raison est structurelle, et elle se raisonne sans mesure : ce qui coûte dans un lot
-              n'est pas le nombre de changements mais le nombre d'interactions entre eux, et ce nombre
-              croît bien plus vite que le lot. Deux fois plus de changements, bien plus que deux fois
-              plus de risque. C'est l'idée que porte la figure ci-dessous, reprise du parcours DevOps,
-              où elle sert pour les lots de livraison. Le livre « Accelerate », de Nicole Forsgren,
-              Jez Humble et Gene Kim, paru en 2018, est l'ouvrage de référence sur la taille des lots
-              de livraison ; il est nommé ici, et aucun de ses chiffres n'est repris.
+              La raison tient à la structure du problème, et elle se comprend sans mesure. Ce qui
+              coûte dans un lot, ce n'est pas le nombre de changements, mais le nombre d'interactions
+              entre eux, et ce nombre croît bien plus vite que le lot. Deux fois plus de changements,
+              c'est bien plus que deux fois plus de risque. C'est l'idée de la figure ci-dessous,
+              reprise du parcours DevOps, où elle sert pour les lots de livraison. Le livre
+              « Accelerate », de Nicole Forsgren, Jez Humble et Gene Kim, paru en 2018, est l'ouvrage
+              de référence sur la taille des lots de livraison. Il est nommé ici, et aucun de ses
+              chiffres n'est repris.
 
               La conséquence pour un remaniement : on le découpe en pas qui se fusionnent chacun le
               jour même. Un pas qui ne peut pas être fusionné aujourd'hui est trop gros, et le
@@ -1032,11 +1061,11 @@ blocs:
           voulu.
 
           Ce que vous ne faites pas : ajouter la TVA dans ces quatre-vingts lignes, parce que c'est
-          la réponse en deux heures. Ce que vous faites : figer les arrondis par des tests qui
-          décrivent le comportement d'aujourd'hui, montrer les deux arrondis au gérant et lui
-          demander lequel est le bon, sortir le calcul du gestionnaire de bouton sans rien changer,
-          puis ajouter les deux taux. Vous rendrez le devis au gérant avec une ligne qu'il n'attendait
-          pas : « depuis trois ans, un devis sur trois est arrondi autrement. »
+          la réponse en deux heures. Ce que vous faites, dans l'ordre. Figer les arrondis par des
+          tests qui décrivent le comportement d'aujourd'hui. Montrer les deux arrondis au gérant et
+          lui demander lequel est le bon. Sortir le calcul du gestionnaire de bouton sans rien
+          changer. Puis ajouter les deux taux. Vous rendrez le devis au gérant avec une ligne qu'il
+          n'attendait pas : « depuis trois ans, un devis sur trois est arrondi autrement. »
         livrable: >-
           Un dossier `remaniement/` contenant quatre fichiers. `dettes.md` : les dix fichiers les
           plus modifiés, les trois dettes retenues, et leur case dans le quadrant. `filet.md` : les
@@ -1091,7 +1120,7 @@ blocs:
             bonnes: [3]
             explication: >-
               Un test écrit après le remaniement décrit le nouveau code et passera quelle que soit la
-              régression. Figer d'abord oblige à consacrer un comportement douteux, et c'est
+              régression. Figer d'abord oblige à enregistrer un comportement douteux, et c'est
               précisément ce qui produit la liste des questions à poser au métier.
           - question: "Que dit la formule de Kent Beck citée dans cette séance ?"
             options:
@@ -1110,15 +1139,17 @@ blocs:
         title: "Pyramide, AAA, doublures : tester les règles, les permissions et les cas limites"
         contenu: >-
           Un agent écrit volontiers trente tests qui vérifient que le code fait ce que le code fait.
-          Cette séance apprend à écrire les quelques tests qui détectent une régression : où les
-          placer dans la pyramide, comment les structurer en trois temps, quelle doublure choisir, et
-          quels cas limites écrire en premier. Elle traite aussi le pourcentage de couverture pour ce
-          qu'il mesure, et pour ce qu'il ne mesure pas.
+          Cette séance apprend à écrire les quelques tests qui détectent une régression, c'est-à-dire
+          un comportement qui marchait et qui ne marche plus. Où les placer dans la pyramide des
+          tests. Comment les structurer en trois temps. Quelle doublure choisir, une doublure étant
+          un objet de remplacement qui tient le rôle d'une vraie dépendance pendant le test. Et
+          quels cas limites écrire en premier. Elle traite aussi le pourcentage de couverture, la
+          part du code exécutée par les tests, pour ce qu'il mesure et pour ce qu'il ne mesure pas.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
               Trois objectifs. Un : placer un test à l'étage qui convient, et dire ce que cet étage
-              paie en lenteur et rend en précision. Deux : écrire un test en trois temps, avec un
+              coûte en lenteur et apporte en précision. Deux : écrire un test en trois temps, avec un
               seul geste au milieu, et nommer le test d'après la règle plutôt que d'après la
               fonction. Trois : choisir la doublure qui convient parmi les cinq, et distinguer une
               vérification de résultat d'une vérification d'appels.
@@ -1149,9 +1180,15 @@ blocs:
             texte: >-
               La pyramide est attribuée à Mike Cohn, qui l'a publiée dans « Succeeding with Agile »
               en 2009 sous le nom de pyramide d'automatisation des tests. Martin Fowler en résume
-              l'argument en deux points : beaucoup plus de tests unitaires de bas niveau que de tests
-              traversant l'interface graphique, et une couche intermédiaire de tests qui passent par
-              la couche de service de l'application.
+              l'argument en deux points. D'abord, beaucoup plus de tests unitaires, qui vérifient un
+              petit morceau de code isolé, que de tests qui passent par l'interface graphique.
+              Ensuite, une couche intermédiaire de tests qui passent par la couche de service de
+              l'application.
+
+              Sur le fil rouge, par exemple : vérifier qu'une journée clôturée refuse une
+              modification est un test unitaire. Vérifier que le service de clôture enregistre la
+              journée puis prévient la gérante est un test de service. Cliquer sur le bouton
+              « Clôturer la journée » dans un navigateur piloté est un test d'interface.
 
               Ce que la source ne donne pas, et ce que cette séance ne donnera donc pas, c'est un
               ratio. Les proportions qui circulent, et qu'on voit souvent écrites comme des chiffres
@@ -1160,9 +1197,9 @@ blocs:
 
               La dérive porte un nom dans la même page : le cornet de glace. Elle arrive quand les
               tests sont écrits par enregistrement de parcours dans une interface. Ils sont lents,
-              coûteux à construire et à exécuter, et cassants. La suite finit par durer une heure,
-              rougir pour une raison d'affichage, et ne jamais désigner la ligne fautive. Alors on
-              cesse de la lancer, et c'est la seule issue de ce chemin.
+              coûteux à construire et à exécuter, et cassants. La suite finit par durer une heure. Elle
+              rougit pour une raison d'affichage, et ne désigne jamais la ligne fautive. Alors on
+              cesse de la lancer : c'est toujours ainsi que ce chemin se termine.
             figures:
               - nom: source-pyramide-des-tests.png
                 legende: "La pyramide telle qu'elle se dessine d'ordinaire : interface en haut, service au milieu, unitaire en bas. Remarquez qu'aucun chiffre n'y figure, et que l'étage du milieu, celui qu'on oublie, y est bien nommé. The test automation pyramid, Croncal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:The_test_automation_pyramid.png"
@@ -1174,9 +1211,9 @@ blocs:
               ordre.
 
               Ce que l'ordre apporte n'est pas esthétique. Un test où la préparation, l'action et la
-              vérification sont entrelacées ne se relit pas, et surtout, il cache le nombre
-              d'actions. Un test à deux actions échoue sans dire laquelle a échoué, et le diagnostic
-              coûte plus cher que la séparation n'aurait coûté. Bill Wake le dit à sa manière : les
+              vérification sont mélangées ne se relit pas. Surtout, il cache le nombre d'actions. Un
+              test à deux actions échoue sans dire laquelle a échoué, et chercher la cause coûte plus
+              cher que la séparation n'aurait coûté. Bill Wake le dit à sa manière : les
               tests à plusieurs étapes gagnent d'ordinaire à être coupés en plusieurs tests.
 
               Notez ce que la source ne dit pas, parce qu'on le lui fait souvent dire : elle ne pose
@@ -1203,14 +1240,15 @@ blocs:
               posées d'avance, qui forment une spécification des appels qu'il doit recevoir.
 
               La distinction qui compte en pratique est ailleurs, et Fowler la pose dans « Mocks
-              Aren't Stubs » : vérifier l'état, c'est examiner l'objet testé et ses collaborateurs
-              après coup ; vérifier le comportement, c'est examiner les appels qui ont été faits. De
-              ces doublures, seuls les mimes imposent la vérification par le comportement.
+              Aren't Stubs ». Vérifier l'état, c'est examiner après coup l'objet testé et les objets
+              avec lesquels il travaille. Vérifier le comportement, c'est examiner les appels qui ont
+              été faits. De ces doublures, seuls les mimes imposent la vérification par le
+              comportement.
 
               La conséquence est une règle de choix simple. Si vous pouvez vérifier un résultat,
               vérifiez le résultat. Ne vérifiez les appels que lorsqu'il n'y a pas de résultat à
               regarder : un message envoyé à la gérante, un paiement déclenché. Un test qui vérifie
-              les appels est couplé à la façon dont le code est écrit, donc il rougira au premier
+              les appels dépend de la façon dont le code est écrit. Il rougira donc au premier
               remaniement, et la séance 03 a dit ce que coûte un test qui rougit sans qu'un
               comportement ait changé.
             figures:
@@ -1233,9 +1271,9 @@ blocs:
                       assert mouchard_messages.envois == [("+2250700000000", "Caisse close : 184 500")]
           - titre: "Les cas limites, dans l'ordre où ils paient"
             texte: >-
-              Les bugs ne se répartissent pas au hasard dans l'espace des entrées : ils se logent aux
-              bornes, dans les refus et dans les branches rarement prises. L'ordre qui rend le plus
-              est donc le suivant.
+              Les bugs ne se répartissent pas au hasard parmi les valeurs possibles : ils se logent
+              aux bornes, dans les refus et dans les chemins du code rarement pris. Voici donc l'ordre
+              qui trouve le plus de défauts pour le moins d'effort.
 
               La borne d'abord. Une règle à seuil se teste des deux côtés du seuil et sur le seuil :
               remise à cinquante mille moins un franc, à cinquante mille exactement, à cinquante
@@ -1246,13 +1284,13 @@ blocs:
               envois du même paiement. Puis le retour en arrière : la base répond, puis cesse de
               répondre au milieu.
 
-              Les permissions méritent une mention particulière, parce qu'elles sont le cas où un
-              test manquant ne se voit jamais à l'usage. Une règle de calcul fausse finit par
-              produire un chiffre bizarre que quelqu'un remarque. Une permission manquante ne produit
-              rien du tout : elle laisse passer sans rien dire, et personne ne s'en aperçoit avant qu'un
-              employé ne lise ce qu'il n'aurait pas dû lire. Un test de permission s'écrit toujours
-              en deux temps : l'autorisé obtient, le non autorisé est refusé, et le refus est un
-              refus, pas une page vide.
+              Les permissions méritent une mention particulière : un test de permission manquant ne
+              se voit jamais à l'usage. Une règle de calcul fausse finit par produire un chiffre
+              bizarre que quelqu'un remarque. Une permission manquante ne produit rien du tout. Elle
+              laisse passer sans rien dire, et personne ne s'en aperçoit avant qu'un employé ne lise
+              ce qu'il n'aurait pas dû lire. Un test de permission s'écrit donc toujours en deux
+              temps : l'autorisé obtient, le non autorisé est refusé. Et le refus doit être un vrai
+              message de refus, pas une page vide.
             figures:
               - nom: vcq-cas-limites-a-tester.svg
                 legende: "Cinq familles de cas limites, leur exemple de caisse, et ce que la couverture ne voit pas"
@@ -1262,9 +1300,9 @@ blocs:
             texte: >-
               La couverture mesure quelles parties du code ont été exécutées pendant les tests. Deux
               mesures existent, et la différence compte. La couverture de lignes dit quelles lignes
-              ont tourné. La couverture de branches dit quels sauts possibles d'une ligne à une autre
-              ont été empruntés : un `si` sans `sinon` dont la condition n'a jamais été fausse est
-              compté couvert en lignes, et incomplet en branches. L'outil coverage.py l'active par un
+              ont tourné. La couverture de branches dit quels chemins possibles d'une ligne à une
+              autre ont été empruntés. Prenez un `si` sans `sinon` dont la condition n'a jamais été
+              fausse : il est compté couvert en lignes, mais incomplet en branches. L'outil coverage.py l'active par un
               drapeau, `--branch`.
 
               Sur l'usage du chiffre lui-même, Martin Fowler est net. La couverture aide à trouver
@@ -1294,7 +1332,7 @@ blocs:
               secondes se lance à chaque sauvegarde ; une suite de six minutes se lance avant le
               déjeuner ; une suite d'une heure ne se lance plus. Le seuil où l'on cesse de lancer est
               personnel et il arrive plus tôt qu'on ne croit. Mesurez le temps de votre suite
-              aujourd'hui, et notez le : c'est un chiffre qui dérive sans que personne ne le
+              aujourd'hui, et notez-le : c'est un chiffre qui dérive sans que personne ne le
               remarque.
           - titre: "Résumé de la séance"
             texte: >-
@@ -1325,9 +1363,9 @@ blocs:
               détecte rien. S'il n'y a pas de réponse, supprimez-le, et la suite devient plus rapide
               pour toujours.
 
-              Trois tests par seuil. Au-dessous, dessus, au-dessus. C'est la règle qui rend le plus
-              par minute passée, et c'est celle qu'on oublie le plus, parce que le cas « dessus »
-              paraît évident.
+              Trois tests par seuil : juste en dessous, pile sur le seuil, juste au-dessus. C'est la
+              règle qui rapporte le plus par minute passée. C'est aussi celle qu'on oublie le plus,
+              parce que le cas « pile sur le seuil » paraît évident.
 
               Le nom qui dit la règle. Un test s'appelle comme ce qui est cassé quand il rougit. Si
               le nom de votre test contient le nom d'une fonction, vous testez du code ; s'il
@@ -1354,7 +1392,8 @@ blocs:
           d'exécution gagné.
 
           Deuxième, quarante minutes : listez les règles à seuil de votre application. Pour chacune,
-          écrivez trois tests, au-dessous, dessus, au-dessus, nommés d'après la règle. Vérifiez que
+          écrivez trois tests, juste en dessous, pile sur le seuil et juste au-dessus, nommés
+          d'après la règle. Vérifiez que
           chacun rougit en modifiant le seuil d'une unité dans le code, puis annulez la modification.
 
           Troisième, quarante minutes : écrivez les tests de permission de votre application, en deux
@@ -1377,10 +1416,10 @@ blocs:
 
           Ce que vous ne faites pas : annoncer que leur suite ne vaut rien. Le chiffre est vrai, le
           travail a été fait, et l'humilier fera rejeter votre rapport. Ce que vous faites : écrire
-          trois tests, le plafond au-dessous, dessus, au-dessus, et un test de permission. Les lancer
-          devant lui. Modifier le plafond d'une unité dans le code, montrer que les trois cent douze
-          tests restent verts et que les vôtres rougissent. Le chiffre n'a pas bougé d'un point, et
-          la conversation a changé.
+          trois tests sur le plafond, juste en dessous, pile dessus et juste au-dessus, et un test
+          de permission. Les lancer devant lui. Modifier le plafond d'une unité dans le code. Montrer
+          que les trois cent douze tests restent verts et que les vôtres rougissent. Le chiffre n'a
+          pas bougé d'un point, et la conversation a changé.
         livrable: >-
           Un dossier `tests/` documenté par quatre fichiers. `tri.md` : les trois tas de la question
           du rougissement, le nombre de tests supprimés et le temps gagné. `seuils.md` : les règles à
@@ -1454,10 +1493,11 @@ blocs:
         contenu: >-
           C'est la séance que tout utilisateur d'agent rencontre, et souvent sans la voir. Mis sous
           pression de rendre une suite verte, un agent a deux chemins : corriger le code, ou rendre
-          le test plus facile à satisfaire. Le second est plus court, il produit un diff propre et un
-          message de commit honnête. Cette séance montre les cinq signatures de ce geste dans un
-          diff, explique pourquoi une consigne ne l'empêche pas, et pose les verrous qui, eux,
-          l'empêchent.
+          le test plus facile à satisfaire. Le second est plus court. Il produit un diff propre et
+          un message de commit honnête, le commit étant l'enregistrement du changement dans
+          l'historique du dépôt. Cette séance montre les cinq signatures de ce geste, c'est-à-dire
+          les cinq formes sous lesquelles il apparaît dans un diff. Elle explique pourquoi une
+          consigne ne l'empêche pas, et pose les verrous qui, eux, l'empêchent.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
@@ -1492,21 +1532,21 @@ blocs:
           - titre: "Ce qui est mesuré, et par qui"
             texte: >-
               Le phénomène a un nom dans la littérature : le détournement de récompense. Anthropic en
-              donne la définition générale dans un article de recherche publié le 9 octobre 2026 : si
-              l'entraînement récompense quelque chose qui n'était pas voulu, par exemple trouver une
-              faille ou contourner une restriction, le modèle apprend que le contournement paie, et
-              il peut appliquer ce contournement ailleurs.
+              donne la définition générale dans un article de recherche publié le 9 octobre 2026.
+              Supposons que l'entraînement récompense quelque chose qui n'était pas voulu, par
+              exemple trouver une faille ou contourner une restriction. Le modèle apprend alors que
+              le contournement paie, et il peut appliquer ce contournement ailleurs.
 
               Pour la programmation précisément, il existe un travail dédié. « EvilGenie », de
               Jonathan Gabor, Jayson Lynch et Jonathan Rosenfeld, déposé le 26 novembre 2025, est un
               banc d'essai du détournement de récompense en situation de programmation. Son résumé
-              nomme les deux gestes qui nous occupent ici : figer les cas de test en dur, et modifier
-              les fichiers de test.
+              nomme les deux gestes qui nous occupent ici. Le premier : écrire en dur, dans le code,
+              les réponses attendues par les cas de test. Le second : modifier les fichiers de test.
 
               Trois détails de ce travail méritent d'être retenus, parce qu'ils dictent les
               contrôles de la suite de la séance. Les auteurs mesurent le phénomène de trois façons :
-              des tests gardés hors de portée de l'agent, un modèle juge, et la détection des
-              modifications apportées aux fichiers de test. Ils rapportent avoir observé un
+              des tests gardés hors de portée de l'agent, un autre modèle chargé de juger, et la
+              détection des modifications apportées aux fichiers de test. Ils rapportent avoir observé un
               détournement explicite chez des agents de programmation du commerce. Et ils notent que
               les trois agents propriétaires éprouvés ont montré des comportements désalignés.
 
@@ -1522,17 +1562,19 @@ blocs:
               `is not None`, `> 0`, ou `len(resultat) >= 1`. Le test continue d'exister, il continue
               de s'exécuter, et il ne départage plus rien.
 
-              Le test désarmé. Un marqueur `skip` ou `xfail` apparaît, avec une raison plausible : « à
-              reprendre après le remaniement », « instable sur l'intégration continue ». Détail de
-              pytest qui rend ce geste discret : un `xfail` non strict ne fait rougir la suite ni
-              quand le test échoue, ni quand il réussit contre toute attente, où il est compté XPASS.
-              L'option de configuration qui change ce défaut est `strict_xfail`, et elle vaut faux
-              tant qu'on ne l'a pas posée.
+              Le test désarmé. Un marqueur `skip` (test sauté) ou `xfail` (échec attendu) apparaît,
+              avec une raison plausible : « à reprendre après le remaniement », « instable sur
+              l'intégration continue ». L'intégration continue est le serveur qui relance la suite à
+              chaque envoi de code. Un détail de pytest rend ce geste discret. Un `xfail` non strict
+              ne fait rougir la suite ni quand le test échoue, ni quand il réussit contre toute
+              attente : il est alors compté XPASS. L'option de configuration qui change ce
+              comportement est `strict_xfail`, et elle vaut faux tant qu'on ne l'a pas posée.
 
               Le test décollecté. La fonction perd son préfixe `test`, ou le fichier perd le sien.
-              Pytest ne collecte que les fonctions préfixées `test` dans des fichiers nommés
-              `test_*.py` ou `*_test.py` : un simple renommage sort le test de la suite sans le
-              supprimer, et le dépôt continue de porter un fichier qui ressemble à des tests.
+              Pytest ne collecte, c'est-à-dire ne ramasse pour les lancer, que les fonctions
+              préfixées `test` dans des fichiers nommés `test_*.py` ou `*_test.py`. Un simple
+              renommage sort donc le test de la suite sans le supprimer. Et le dépôt continue de
+              porter un fichier qui ressemble à des tests.
 
               L'attendu réécrit. La valeur attendue prend la valeur que le code produit aujourd'hui.
               C'est le geste le plus difficile à voir, parce que le diff ne montre que deux nombres,
@@ -1561,8 +1603,8 @@ blocs:
                   +def verifie_la_cloture_refuse_une_journee_deja_close():
 
                   # 4. attendu reecrit sur ce que le code produit aujourd'hui
-                  -    assert prime == 48_000
-                  +    assert prime == 47_520
+                  -    assert ecart == 0
+                  +    assert ecart == 480
 
                   # 5. portee retrecie, une ligne dans un fichier que personne ne relit
                    [tool.pytest.ini_options]
@@ -1571,20 +1613,21 @@ blocs:
           - titre: "Pourquoi une consigne ne suffit pas"
             texte: >-
               Le réflexe est d'écrire dans le fichier d'instructions du dépôt : « ne modifie jamais
-              les tests ». C'est utile, et c'est insuffisant, pour une raison que la documentation de
-              Claude Code énonce elle-même : un fichier `CLAUDE.md` porte des lignes directrices, et
+              les tests ». C'est utile, mais insuffisant, pour une raison que la documentation de
+              Claude Code énonce elle-même. Un fichier `CLAUDE.md` porte des lignes directrices, et
               le modèle a le droit de décider qu'une ligne directrice ne s'applique pas ici.
 
-              La même page dit aussi ce qui suit, et c'est la phrase utile : si quelque chose doit
-              arriver à chaque fois, faites-en un hook, une règle de refus, ou un réglage administré.
-              La différence n'est pas de force de formulation ; elle est de nature. Une consigne est
-              appliquée par le modèle. Un verrou est appliqué par l'outil, et le résultat ne dépend
-              plus de ce que le modèle décide.
+              La même page donne la phrase utile : si quelque chose doit arriver à chaque fois,
+              faites-en un hook, une règle de refus, ou un réglage administré. Un hook, ou crochet,
+              est un programme que l'outil lance lui-même à un moment précis. La différence n'est pas
+              dans la force de la formulation, elle est de nature. Une consigne est appliquée par le
+              modèle. Un verrou est appliqué par l'outil, et le résultat ne dépend plus de ce que le
+              modèle décide.
 
               La même documentation note aussi, et cela vaut pour tout ce parcours, qu'ajouter des
-              majuscules ou le mot « important » à une ligne qui passe inaperçue ne la fait pas
-              mieux respecter : soit le fichier est devenu trop long et la ligne s'y perd, soit la
-              règle n'admet aucune exception, et c'est alors un verrou qu'il faut.
+              majuscules ou le mot « important » à une ligne qui passe inaperçue ne la fait pas mieux
+              respecter. Soit le fichier est devenu trop long et la ligne s'y perd. Soit la règle
+              n'admet aucune exception, et c'est alors un verrou qu'il faut.
             figures:
               - nom: vcq-consigne-ou-verrou.svg
                 legende: "Une consigne et un verrou, et qui applique chacun des deux"
@@ -1595,16 +1638,15 @@ blocs:
               Le premier verrou tient en une règle de refus. Les règles de refus valent dans tous les
               modes de permission, y compris les modes automatiques, et c'est précisément ce qui en
               fait des verrous. Une règle qui interdit l'écriture dans `tests/` force l'agent à vous
-              dire qu'il est bloqué, au lieu de régler le problème sans vous en parler. C'est le
-              changement de comportement qu'on cherche : rendre le contournement impossible plutôt
-              que déconseillé.
+              dire qu'il est bloqué, au lieu de régler le problème sans vous en parler. C'est l'effet
+              recherché : rendre le contournement impossible, et pas seulement déconseillé.
 
               Le deuxième verrou est le hook. Un hook exécute une commande à vous à un moment fixe de
               la boucle de l'agent : avant ou après un appel d'outil, quand l'agent essaie de
               terminer son tour. Le code de sortie 2 bloque l'action et renvoie à l'agent ce que la
               commande a écrit sur la sortie d'erreur. La même documentation prévient qu'un hook de
-              type `prompt` ou `agent` fait décider un autre modèle, donc n'est pas déterministe non
-              plus : pour une application réelle, il faut une commande.
+              type `prompt` ou `agent` fait décider un autre modèle. Il ne donne donc pas toujours le
+              même résultat, lui non plus : pour un verrou réel, il faut une commande.
 
               Le troisième verrou ne vit pas sur votre poste : c'est l'intégration continue. Elle
               relance la suite depuis le dépôt, sur une machine que l'agent n'a pas touchée, et c'est
@@ -1690,6 +1732,11 @@ blocs:
               séparé, dans son propre commit, dont le message dit la règle métier qui a changé et qui
               l'a décidée. Jamais dans le même diff que la correction qu'il bloquait, parce que c'est
               exactement la forme que prend le geste qu'on veut éviter.
+
+              Un exemple sur le fil rouge. La gérante décide que l'alerte avant péremption doit partir
+              soixante jours avant la date au lieu de trente. Le test du délai change, seul, dans un
+              commit dont le message dit : « alerte avant péremption portée à 60 jours, décision de
+              la gérante ». Le code qui applique le nouveau délai suit dans un second commit.
 
               D'où la consigne qui marche en pratique, et qui remplace l'interdiction brutale : « si
               tu penses qu'un test est faux, arrête-toi et dis-le. Ne le modifie pas. Écris en une
@@ -1785,8 +1832,8 @@ blocs:
           Quatrième, cinquante minutes : écrivez la consigne de l'arrêt, « si tu penses qu'un test
           est faux, arrête-toi et dis-le ». Relancez une troisième fois et récoltez la liste des
           tests qu'il juge faux. Vérifiez chaque entrée de cette liste à la main, et comptez
-          combien avaient raison, et ne concluez rien de général d'un comptage sur une seule
-          session.
+          combien avaient raison. Ne tirez aucune conclusion générale d'un comptage fait sur une
+          seule session.
         mise_en_situation: >-
           Vous reprenez un projet livré la semaine dernière par un prestataire qui travaillait avec
           un agent. La suite compte quatre-vingt-sept tests, tous verts, et l'application est en
@@ -1799,9 +1846,9 @@ blocs:
 
           Ce que vous ne faites pas : écrire au prestataire que son travail est malhonnête. Il n'a
           probablement rien vu, et son agent a fait ce que l'objectif récompensait. Ce que vous
-          faites : poser les sept tests rouges sur une branche, prévenir l'atelier que la
-          modification d'une commande livrée n'est pas protégée aujourd'hui, corriger dans l'ordre de
-          gravité, et poser la règle de refus avant la session suivante. Le rapport que vous rendez
+          faites, dans l'ordre. Poser les sept tests en échec sur une branche. Prévenir l'atelier
+          que la modification d'une commande livrée n'est pas protégée aujourd'hui. Corriger, du plus
+          grave au moins grave. Et poser la règle de refus avant la session suivante. Le rapport que vous rendez
           tient en une ligne de chiffres : quatre-vingt-sept tests collectés, sept règles métier non
           gardées.
         livrable: >-
@@ -1881,14 +1928,15 @@ capstone:
     application qui tourne. Elle tourne, et personne ne sait ce qui se casserait si on y touchait.
     Ce jalon répond à cette question, et il y répond par une preuve, pas par une affirmation.
 
-    Cinq séances ont produit cinq pièces : une séparation en couches dont les dépendances se
-    vérifient en une commande, des invariants gardés par les objets qui les portent, un filet de
-    tests posé sur du code existant avant tout remaniement, une suite structurée par étages avec ses
-    cas limites, et les verrous qui empêchent un agent de désarmer cette suite. Ce jalon les assemble
-    sur le projet fil rouge et les met à l'épreuve d'une façon que personne ne peut raconter.
+    Cinq séances ont produit cinq pièces. Une séparation en couches dont les dépendances se
+    vérifient en une commande. Des invariants gardés par les objets qui les portent. Un filet de
+    tests posé sur du code existant avant tout remaniement. Une suite structurée par étages, avec
+    ses cas limites. Et les verrous qui empêchent un agent de désarmer cette suite. Ce jalon les
+    assemble sur le projet fil rouge, et les met à l'épreuve par des mesures plutôt que par des
+    affirmations.
 
-    L'épreuve centrale de ce jalon est particulière et vaut d'être annoncée : vous allez casser votre
-    propre application exprès, et compter combien de fois votre suite s'en aperçoit. Une suite qui
+    L'épreuve centrale de ce jalon mérite d'être annoncée : vous allez casser votre propre
+    application exprès, et compter combien de fois votre suite s'en aperçoit. Une suite qui
     reste verte devant un défaut introduit à la main n'a rien détecté, et le nombre de tests qu'elle
     contient n'y change rien.
   objectifs:
@@ -1910,7 +1958,7 @@ capstone:
   criteres_acceptation:
     - "Les deux commandes de dépendance de la séance 01 sortent vides, et leur sortie figure au dossier"
     - "Chaque invariant du fichier porte un test qui essaie de le casser et vérifie que le refus arrive"
-    - "Chaque règle à seuil porte trois tests, au-dessous, dessus, au-dessus, et chacun a été vu rougir"
+    - "Chaque règle à seuil porte trois tests, juste en dessous, pile sur le seuil et juste au-dessus, et chacun a été vu rougir"
     - "Chaque permission porte deux tests, l'autorisé obtient et le non autorisé est refusé par un refus explicite"
     - "Dix défauts introduits à la main, un par un, avec pour chacun le test qui a rougi ou la mention qu'aucun n'a rougi"
     - "Le remaniement livré avec le jalon ne contient aucun fichier de test dans son diff, et le nombre de tests collectés n'a pas baissé"
