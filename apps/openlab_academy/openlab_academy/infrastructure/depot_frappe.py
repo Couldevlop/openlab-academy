@@ -14,8 +14,9 @@ from openlab_academy.domain.reglages import Reglages, ReglagesExercices
 from openlab_academy.domain.reglages_evaluation import Chaine, ReglagesEvaluation, TypeExercice
 from openlab_academy.infrastructure import domaines_frappe
 from openlab_academy.infrastructure import gratuite_administree_frappe
-from openlab_academy.infrastructure import (depot_copies_frappe, editorjs, parties_frappe, ressources_frappe,
-                                            retouches_frappe, videos_frappe)
+from openlab_academy.infrastructure import (depot_copies_frappe, editorjs, parties_frappe, reprise_frappe,
+                                            ressources_frappe, retouches_frappe, videos_frappe)
+from openlab_academy.infrastructure.reprise_frappe import CAS, LIVRABLE, PROJET, Reprise
 from openlab_academy.infrastructure.depot_dossiers_frappe import CHAMP_GRATUIT
 from openlab_academy.infrastructure.depot_ouvertures_frappe import CHAMP_DELAI
 from openlab_academy.infrastructure.visibilite_frappe import CHAMP_LIMITE, CHAMP_VIDEO
@@ -28,8 +29,9 @@ CHAMP_SEQUENTIEL = "enforce_lesson_completion"
 
 class DepotFrappe:
     def __init__(self, commit: bool = True, reglages: Reglages | None = None,
-                 evaluation: ReglagesEvaluation | None = None):
+                 evaluation: ReglagesEvaluation | None = None, journal=print):
         self._commit = commit
+        self._journal = journal
         self._reglages = reglages or Reglages()
         self._evaluation = evaluation or ReglagesEvaluation()
 
@@ -96,6 +98,25 @@ class DepotFrappe:
             # Pas de reconduction des retouches : il n'y a rien a retoucher sur un plan annonce, et
             # le fichier en est la seule source. La purge a deja vide les chapitres.
             self._ecrire_programme_annonce(cours_id, parcours)
+
+    def mettre_a_jour(self, cours_id: str, parcours: Parcours) -> None:
+        """Parcours à inscrits : chaque pièce est réécrite sans changer d'identifiant (voir `reprise_frappe`).
+
+        La progression, les réponses de quiz et les copies restent attachées à ce qu'elles citent. Ce qui a
+        été retouché dans l'application est laissé tel quel, pièce par pièce."""
+        with retouches_frappe.publication():
+            self._refuser_videos_absentes(parcours)
+            reprise = Reprise(cours_id)
+            cours = frappe.get_doc("LMS Course", cours_id, for_update=True)
+            cours.update(retouches_frappe.champs_du_parcours(cours_id, self._champs(parcours, cours_id)))
+            cours.save(ignore_permissions=True)
+            self._couverture(cours_id, parcours)
+            publies = [self._chapitre(cours_id, c, parcours, {}, reprise) for c in parcours.chapitres()]
+            ordre = reprise.ranger_le_reste(publies, self._journal)
+            cours = frappe.get_doc("LMS Course", cours_id)
+            cours.set("chapters", [{"chapter": n} for n in ordre])
+            cours.save(ignore_permissions=True)
+            reprise_frappe.recalculer_progressions(cours_id)
 
     @staticmethod
     def _couverture(cours_id: str, parcours: Parcours | Annonce) -> None:
@@ -243,25 +264,43 @@ class DepotFrappe:
         cours.set("chapters", [{"chapter": n} for n in noms])
         cours.save(ignore_permissions=True)
 
-    def _chapitre(self, cours_id: str, chapitre: Chapitre, parcours: Parcours, videos: dict[str, str]) -> str:
-        doc = frappe.get_doc({"doctype": "Course Chapter", "course": cours_id, "title": chapitre.titre}).insert(
-            ignore_permissions=True)
-        if chapitre.projet is None:
-            noms = [self._lecon_module(cours_id, doc.name, m, parcours, videos) for m in chapitre.modules]
+    def _chapitre(self, cours_id: str, chapitre: Chapitre, parcours: Parcours, videos: dict[str, str],
+                  reprise: Reprise | None = None) -> str:
+        existant = reprise.chapitre(chapitre.titre) if reprise else None
+        if existant:
+            doc = frappe.get_doc("Course Chapter", existant)
+            doc.title = chapitre.titre
+            doc.save(ignore_permissions=True)
         else:
-            noms = [self._lecon_projet(cours_id, doc.name, chapitre, videos)]
+            doc = frappe.get_doc({"doctype": "Course Chapter", "course": cours_id, "title": chapitre.titre}).insert(
+                ignore_permissions=True)
+        if chapitre.projet is None:
+            noms = [self._lecon_module(cours_id, doc.name, m, parcours, videos,
+                                       reprise.lecon_module(m.num) if reprise else None, reprise)
+                    for m in chapitre.modules]
+        else:
+            noms = [self._lecon_projet(cours_id, doc.name, chapitre, videos,
+                                       reprise.lecon_projet(existant) if reprise else None, reprise)]
         doc.reload()
         doc.set("lessons", [{"lesson": n} for n in noms])
         doc.save(ignore_permissions=True)
         return doc.name
 
     def _devoir(self, cours_id: str, titre: str, consigne: str, type_exercice: TypeExercice, projet=None,
-                grille: Grille | None = None, chaine: Chaine | None = None, type_: str = "URL") -> str:
-        """Crée le devoir LMS et fige sa grille (celle du YAML, sinon dérivée des réglages) et sa chaîne éventuelle."""
-        nom = frappe.get_doc({
-            "doctype": "LMS Assignment", "title": titre, "question": consigne,
-            "type": type_, "course": cours_id, "grade_assignment": 1,
-        }).insert(ignore_permissions=True).name
+                grille: Grille | None = None, chaine: Chaine | None = None, type_: str = "URL",
+                existant: str | None = None) -> str:
+        """Crée le devoir LMS, ou réécrit celui qui existe, et fige sa grille (celle du YAML, sinon dérivée des
+        réglages) et sa chaîne éventuelle. Une consigne retouchée dans l'application n'est pas réécrite."""
+        champs = {"title": titre, "question": consigne, "type": type_, "course": cours_id, "grade_assignment": 1}
+        if existant:
+            doc = frappe.get_doc("LMS Assignment", existant)
+            if doc.get(retouches_frappe.CHAMP):
+                suivis = retouches_frappe.SUIVIS[retouches_frappe.DEVOIR]
+                champs = {k: v for k, v in champs.items() if k not in suivis}
+            doc.update(champs)
+            nom = doc.save(ignore_permissions=True).name
+        else:
+            nom = frappe.get_doc({"doctype": "LMS Assignment", **champs}).insert(ignore_permissions=True).name
         self._figer(nom, type_exercice, projet, grille, chaine)
         return nom
 
@@ -319,7 +358,15 @@ class DepotFrappe:
 
     @staticmethod
     def _nouvelle_lecon(cours_id: str, chapitre: str, titre: str, contenu: str, evaluations: list[dict],
-                        video: str = ""):
+                        video: str = "", existante: str | None = None):
+        if existante:
+            doc = frappe.get_doc("Course Lesson", existante)
+            if doc.chapter != chapitre:
+                reprise_frappe.rattacher_progression(existante, chapitre)
+            doc.update({"chapter": chapitre, "title": titre, CHAMP_VIDEO: video, "assessments": evaluations})
+            if not doc.get(retouches_frappe.CHAMP):  # une leçon retouchée en ligne garde son contenu
+                doc.content = contenu
+            return doc.save(ignore_permissions=True)
         return frappe.get_doc({
             "doctype": "Course Lesson", "course": cours_id, "chapter": chapitre,
             "title": titre, "content": contenu, "assessments": evaluations, CHAMP_VIDEO: video,
@@ -334,10 +381,12 @@ class DepotFrappe:
         l'une des deux leçons ne doit pas obéir à une règle différente de l'autre."""
         return videos_frappe.adresse(m.video) if m.video else retenue
 
-    def _lecon_projet(self, cours_id: str, chapitre: str, ch: Chapitre, videos: dict[str, str]) -> str:
+    def _lecon_projet(self, cours_id: str, chapitre: str, ch: Chapitre, videos: dict[str, str],
+                      existante: str | None = None, reprise: Reprise | None = None) -> str:
         type_exercice = self._type_projet(ch.projet)
         devoir = self._devoir(cours_id, ch.titre, editorjs.consigne_projet(ch.projet), type_exercice, ch.projet,
-                              ch.projet.grille, ch.projet.correction)
+                              ch.projet.grille, ch.projet.correction,
+                              existant=reprise.devoir(existante, PROJET) if reprise else None)
         titre = f"Énoncé — {ch.projet.titre}"
         # mêmes deux passes que pour une séance : un média ne se joint qu'à une leçon déjà créée
         sans_media = dataclasses.replace(
@@ -345,18 +394,20 @@ class DepotFrappe:
         lecon = self._nouvelle_lecon(cours_id, chapitre, titre,
                                      editorjs.lecon_projet(sans_media, devoir, self._reglages),
                                      [{"assessment_type": "LMS Assignment", "assessment_name": devoir}],
-                                     self._video_de(ch.projet, videos.get(titre, "")))
+                                     self._video_de(ch.projet, self._video_retenue(existante, videos, titre)),
+                                     existante)
         figures = {f.nom: ressources_frappe.joindre(lecon.name, f.nom) for f in ch.projet.toutes_les_figures}
         rubriques = editorjs.rubriques_projet(ch.projet, devoir, self._reglages, figures)
         self._poser_parties(lecon, rubriques)
         return lecon.name
 
     def _lecon_module(self, cours_id: str, chapitre: str, m: Module, parcours: Parcours,
-                      videos: dict[str, str]) -> str:
+                      videos: dict[str, str], existante: str | None = None, reprise: Reprise | None = None) -> str:
         heures = parcours.heures_par_module
         # une séance de quiz seul (rappel) ne crée pas de devoir : le LMS attendrait un rendu qui n'existe pas
         devoir = (self._devoir(cours_id, f"Livrable {m.num} — {m.title}", editorjs.consigne_module(m),
-                               TypeExercice.LIVRABLE, grille=m.grille_livrable, chaine=m.correction_livrable)
+                               TypeExercice.LIVRABLE, grille=m.grille_livrable, chaine=m.correction_livrable,
+                               existant=reprise.devoir(existante, LIVRABLE) if reprise else None)
                   if m.veut_livrable else None)
         evaluations = ([{"assessment_type": "LMS Assignment", "assessment_name": devoir}] if devoir else [])
         titre = f"{m.num} · {m.title}"
@@ -366,14 +417,16 @@ class DepotFrappe:
             m, figures=(), cours=tuple(dataclasses.replace(s, figures=()) for s in m.cours))
         lecon = self._nouvelle_lecon(cours_id, chapitre, titre,
                                      editorjs.lecon_module(sans_media, devoir, heures),
-                                     evaluations, self._video_de(m, videos.get(titre, "")))
+                                     evaluations, self._video_de(m, self._video_retenue(existante, videos, titre)),
+                                     existante)
         url = ressources_frappe.joindre(lecon.name, m.archive) if m.archive else None
         figures = {f.nom: ressources_frappe.joindre(lecon.name, f.nom) for f in m.toutes_les_figures}
-        quiz = self._quiz(cours_id, lecon.name, m, parcours.exercices) if m.veut_quiz and m.quiz else None
+        quiz = (self._quiz(cours_id, lecon.name, m, parcours.exercices, reprise.quiz(existante) if reprise else None)
+                if m.veut_quiz and m.quiz else None)
         # la mise en situation accompagne le quiz d'une séance complète ; seule, personne ne la corrigerait
         cas = (self._devoir(cours_id, f"Mise en situation {m.num} — {m.title}", editorjs.consigne_cas(m),
                             TypeExercice.MISE_EN_SITUATION, grille=m.grille_cas, chaine=m.correction_cas,
-                            type_="Text")
+                            type_="Text", existant=reprise.devoir(existante, CAS) if reprise else None)
                if quiz and m.mise_en_situation.strip() else None)
         # l'atelier ouvre le dépôt du jour dans le navigateur : il n'existe que pour les séances qui le déclarent
         atelier = f"/atelier?lecon={quote(lecon.name, safe='')}" if m.atelier else None
@@ -388,24 +441,48 @@ class DepotFrappe:
         return lecon.name
 
     @staticmethod
-    def _poser_parties(lecon, rubriques) -> None:
-        """Dépose les parties de la leçon, puis écrit son contenu assemblé depuis elles : la leçon que lit
-        l'apprenant et les parties qu'édite l'administrateur ne peuvent pas diverger."""
-        lecon.content = editorjs.assembler(rubriques)
-        lecon.save(ignore_permissions=True)
-        parties_frappe.ecrire(lecon.name, rubriques)
-
-    def _quiz(self, cours_id: str, lecon: str, m: Module, exercices: ReglagesExercices) -> str:
-        questions = [self._question(q) for q in m.quiz]
-        return frappe.get_doc({
-            "doctype": "LMS Quiz", "title": f"Quiz {m.num} — {m.title}", "course": cours_id, "lesson": lecon,
-            "max_attempts": exercices.tentatives_max, "passing_percentage": exercices.score_min,
-            "show_answers": 1, "show_submission_history": 1,
-            "questions": [{"question": q, "marks": 1} for q in questions],
-        }).insert(ignore_permissions=True).name
+    def _video_retenue(existante: str | None, videos: dict[str, str], titre: str) -> str:
+        if existante:
+            return frappe.db.get_value("Course Lesson", existante, CHAMP_VIDEO) or ""
+        return videos.get(titre, "")
 
     @staticmethod
-    def _question(q: Question) -> str:
+    def _poser_parties(lecon, rubriques) -> None:
+        """Dépose les parties de la leçon, puis écrit son contenu assemblé depuis elles : la leçon que lit
+        l'apprenant et les parties qu'édite l'administrateur ne peuvent pas diverger.
+
+        Une leçon mise à jour en place garde ce qu'on y a retouché : son contenu entier si la leçon porte la
+        case, sinon chaque partie retouchée, reposée sur sa rubrique."""
+        retouchees = parties_frappe.retouchees(lecon.name)
+        if not lecon.get(retouches_frappe.CHAMP):
+            lecon.content = editorjs.assembler(rubriques)
+        lecon.save(ignore_permissions=True)
+        parties_frappe.ecrire(lecon.name, rubriques)
+        if retouchees:
+            parties_frappe.reposer(lecon.name, retouchees)
+
+    def _quiz(self, cours_id: str, lecon: str, m: Module, exercices: ReglagesExercices,
+              existant: str | None = None) -> str:
+        """Crée le quiz, ou réécrit celui qui existe question par question, dans l'ordre : une question
+        répondue garde son identifiant, et le résultat de l'apprenant continue de la citer."""
+        anciennes = (frappe.get_all("LMS Quiz Question", {"parent": existant}, pluck="question", order_by="idx")
+                     if existant else [])
+        questions = [self._question(q, anciennes[i] if i < len(anciennes) else None) for i, q in enumerate(m.quiz)]
+        champs = {"title": f"Quiz {m.num} — {m.title}", "course": cours_id, "lesson": lecon,
+                  "max_attempts": exercices.tentatives_max, "passing_percentage": exercices.score_min,
+                  "show_answers": 1, "show_submission_history": 1,
+                  "questions": [{"question": q, "marks": 1} for q in questions]}
+        if not existant:
+            return frappe.get_doc({"doctype": "LMS Quiz", **champs}).insert(ignore_permissions=True).name
+        doc = frappe.get_doc("LMS Quiz", existant)
+        doc.update(champs)
+        doc.save(ignore_permissions=True)
+        for surplus in anciennes[len(questions):]:
+            reprise_frappe.supprimer_question(surplus)
+        return doc.name
+
+    @staticmethod
+    def _question(q: Question, existante: str | None = None) -> str:
         """L'énoncé et les options sont échappés, l'explication ne l'est pas, et c'est voulu.
 
         Le LMS ne rend pas les trois de la même façon : `Quiz.vue` passe l'énoncé et les options
@@ -422,4 +499,13 @@ class DepotFrappe:
             bonne = i in q.bonnes
             champs.update({f"option_{i}": html.escape(option), f"is_correct_{i}": int(bonne),
                            f"explanation_{i}": q.explication if bonne else ""})
-        return frappe.get_doc(champs).insert(ignore_permissions=True).name
+        if not existante:
+            return frappe.get_doc(champs).insert(ignore_permissions=True).name
+        doc = frappe.get_doc("LMS Question", existante)
+        if doc.get(retouches_frappe.CHAMP):  # retouchée dans l'application : elle reste telle quelle
+            return existante
+        for i in range(len(q.options) + 1, 11):  # une question raccourcie ne garde pas ses anciennes options
+            champs.update({f"option_{i}": "", f"is_correct_{i}": 0, f"explanation_{i}": ""})
+        champs.pop("doctype")
+        doc.update(champs)
+        return doc.save(ignore_permissions=True).name
