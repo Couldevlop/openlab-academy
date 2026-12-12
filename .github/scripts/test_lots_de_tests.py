@@ -23,6 +23,11 @@ TESTS = pathlib.Path(__file__).resolve().parents[2] / "apps" / "openlab_academy"
 CI = pathlib.Path(__file__).resolve().parents[1] / "workflows" / "ci.yml"
 
 
+def lots_declares() -> int:
+    """Le nombre de lots que ci.yml annonce : les mesures reelles portent sur ce decoupage-la."""
+    return int(re.search(r'^  LOTS: "(\d+)"', CI.read_text(encoding="utf-8"), re.M).group(1))
+
+
 def _dossier(modules: dict[str, int]) -> pathlib.Path:
     """Un dossier de tests pour l'occasion : {nom du module: nombre de methodes de test}."""
     dossier = pathlib.Path(tempfile.mkdtemp())
@@ -190,7 +195,7 @@ class TestLotsReels(unittest.TestCase):
 
     def test_les_lots_tiennent_dans_le_delai_avec_de_la_marge(self):
         trouves = L.modules(TESTS)
-        charges = [sum(trouves[m][1] for m in lot) for lot in L.repartir(trouves, 3)]
+        charges = [sum(trouves[m][1] for m in lot) for lot in L.repartir(trouves, lots_declares())]
         for i, charge in enumerate(charges, 1):
             with self.subTest(lot=i):
                 self.assertLess(charge / 60, 35, f"lot {i} : {charge / 60:.1f} min pour un delai de 50")
@@ -200,7 +205,7 @@ class TestLotsReels(unittest.TestCase):
         coureur reste de l'ordre de dix minutes et aucun decoupage ne le supprimera. Ce qu'il
         garantit, c'est qu'aucun lot ne part avec une charge prevue tres superieure a l'autre."""
         trouves = L.modules(TESTS)
-        charges = [sum(trouves[m][1] for m in lot) for lot in L.repartir(trouves, 3)]
+        charges = [sum(trouves[m][1] for m in lot) for lot in L.repartir(trouves, lots_declares())]
         ecart = (max(charges) - min(charges)) / max(charges)
         self.assertLess(ecart, 0.15, f"ecart de {ecart:.0%} entre les lots")
 

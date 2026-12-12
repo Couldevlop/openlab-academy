@@ -9,7 +9,8 @@
       "46332983006",
       "local-2026-12-04-poste",
       "local-2026-12-05-poste",
-      "local-2026-12-08-poste"
+      "local-2026-12-08-poste",
+      "local-2026-12-12-poste"
     ],
     "amorcage_par_module_s": 6.0
   },
@@ -88,6 +89,7 @@
     "test_langue_frappe": 2.5,
     "test_langues": 0.0,
     "test_menage_frappe": 10.4,
+    "test_mise_a_jour_en_place": 179.3,
     "test_ouverture_reglee_frappe": 18.9,
     "test_paiement_api_frappe": 93.4,
     "test_paiement_cinetpay_frappe": 35.0,
