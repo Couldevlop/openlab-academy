@@ -56,6 +56,31 @@ parcours où l'on regarde plus qu'on ne pratique n'enseigne pas la construction 
 
 ---
 
+# Vidéos de présentation, à tourner avant les capsules
+
+Elles ne remplacent aucune capsule : elles se placent devant. Deux sortes, dans cet ordre.
+
+1. **La générale**, une seule vidéo pour la filière. Elle s'ouvre face caméra sur l'ouverture
+   `I.1.1-ouverture` (son conducteur existe déjà, il n'est pas réécrit), puis passe en voix sur
+   dessins : la carte des parties, le projet commun, la façon d'avancer. Script : `IA.generale`.
+2. **Un explicatif par sous-parcours**, quatre en tout, dans l'ordre de la carte de filière. Voix sur
+   dessins, moins de deux minutes, et toujours les trois mêmes questions : ce que vous allez voir,
+   ce qu'il faut retenir, ce que vous saurez faire. Chacun se pose en vidéo d'introduction de son
+   sous-parcours.
+
+Les textes vivent dans `outils/video/presentations.py`, et `python outils/video/presentations.py`
+rend pour chacun le script de montage (`.voix.docx`), le prompteur (`.prompteur.html`), plus une
+fiche de montage par filière (`agents-ia.montage.md`) qui donne l'ordre. Les nombres dits (parties,
+séances) sont comptés dans les YAML, jamais écrits à la main.
+
+Ce qui est automatisé, et ce qui ne l'est pas encore :
+
+- la voix des explicatifs et de la générale se monte par `monter_voix_off.py`, qui les connaît
+  déjà ; il refuse tant que leurs **dessins** n'existent pas (`dessins.py` ne les porte pas encore) ;
+- la prise face caméra s'habille par `habiller.py`, comme les autres ;
+- la jonction des deux rendus de la générale se fait à la main, bout à bout : aucune composition
+  ne sait encore enchaîner une prise filmée et des dessins dans le même rendu.
+
 # Partie I — Comprendre et piloter un modèle de langage
 
 Trois séances et un jalon, 12 h. **Vingt capsules, 2 h 00.**

@@ -301,19 +301,23 @@ class TestRendu(Base):
 
 
 class TestCoursConserve(Base):
-    def test_cours_avec_inscrit_republie_recoit_ses_grilles_manquantes(self):
+    def test_cours_avec_inscrit_republie_en_place_recoit_ses_grilles_manquantes(self):
+        """Republie en place (plus « ignore ») : les grilles manquantes reviennent, une grille qui a des copies
+        reste celle sur laquelle ces copies ont ete corrigees."""
         frappe.get_doc({"doctype": "LMS Enrollment", "course": self.cours, "member": A,
                         "member_type": "Student"}).insert(ignore_permissions=True)
+        self.soumettre(self.capstone)
         frappe.db.delete("Grille Exercice OpenLab", {"exercice": ["in", [self.cas, self.livrable, self.projet]]})
         avant = frappe.get_doc("Grille Exercice OpenLab", {"exercice": self.capstone}).modified
         depot = DepotFrappe(commit=False, reglages=Reglages())
         statuts = PublierParcours(depot, lambda message: None).executer([self.p])
-        self.assertEqual(statuts, {self.p.title: StatutPublication.IGNORE})
+        self.assertEqual(statuts, {self.p.title: StatutPublication.MAJ})
         for devoir, type_ in ((self.cas, "mise_en_situation"), (self.livrable, "livrable"), (self.projet, "projet")):
             self.assertEqual(frappe.db.get_value("Grille Exercice OpenLab", {"exercice": devoir}, "type_exercice"), type_)
         self.assertEqual(frappe.get_doc("Grille Exercice OpenLab", {"exercice": self.capstone}).modified, avant)
+        self.assertEqual(len(self.copies(exercice=self.capstone)), 1)
         self.soumettre(self.livrable)
-        self.assertEqual(len(self.copies()), 1)
+        self.assertEqual(len(self.copies(exercice=self.livrable)), 1)
 
     def test_completer_ignore_une_annonce_et_les_devoirs_inconnus(self):
         depot = DepotFrappe(commit=False)

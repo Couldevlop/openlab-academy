@@ -8,8 +8,9 @@ introduction: >-
   Dix sous-parcours autonomes, de ce qu'un modèle de langage sait faire jusqu'à l'application déployée et
   défendue. Chacun se suit seul et se certifie seul ; pris dans l'ordre, ils mènent de la première
   instruction donnée à un agent au logiciel dont on sait prouver la qualité et la sécurité. Un projet fil
-  rouge commun les traverse : une application de gestion de demandes, cadrée, construite, testée, auditée,
-  déployée, puis soutenue.
+  rouge commun les traverse : un logiciel en ligne par abonnement (SaaS) de caisse et de stock pour les
+  pharmacies de quartier, qui fait voir l'écart de caisse le soir même et les produits périmés avant la vente.
+  Il est cadré, construit, testé, audité, déployé, puis soutenu.
 couverture: couverture-filiere-vibecoding.svg
 domaine: ia
 teinte: Green

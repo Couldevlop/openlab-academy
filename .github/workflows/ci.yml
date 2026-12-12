@@ -24,7 +24,7 @@ env:
   # un workflow ne peut pas construire sa matrice depuis env, et le job de couverture, qui tourne
   # ailleurs, n'a pas acces a « strategy.job-total ». L'accord des trois est verifie par
   # test_lots_de_tests.py, pour qu'un ecart ne puisse pas laisser un lot entier hors de la mesure.
-  LOTS: "3"
+  LOTS: "4"
   # versions épinglées, identiques à docker/Dockerfile
   FRAPPE_REF: v15.123.1
   PAYMENTS_REF: 9885a6e500104f1f160add47d55b370773e67a81
@@ -88,7 +88,7 @@ jobs:
       # un lot rouge ne doit pas annuler l'autre : on veut les deux verdicts du meme coup
       fail-fast: false
       matrix:
-        lot: [1, 2, 3]
+        lot: [1, 2, 3, 4]
 
     services:
       mariadb:

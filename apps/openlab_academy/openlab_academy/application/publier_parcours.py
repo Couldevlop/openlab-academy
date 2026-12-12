@@ -28,6 +28,7 @@ class DepotCatalogue(Protocol):
     def creer(self, parcours: Element) -> str: ...
     def remplacer(self, cours_id: str, parcours: Element) -> None: ...
     def completer(self, cours_id: str, parcours: Element) -> None: ...
+    def mettre_a_jour(self, cours_id: str, parcours: Parcours) -> None: ...
     def unite_de_travail(self) -> AbstractContextManager: ...
 
 
@@ -39,9 +40,10 @@ class PublierParcours:
     def executer(self, lot: Iterable[Element], forcer: Container[str] = ()) -> dict[str, Statut]:
         """Publie le lot. `forcer` nomme les parcours à réécrire même s'ils ont des inscrits.
 
-        Le semis automatique ne force jamais : il tourne sans personne devant la console, et un
-        parcours ouvert y est protégé. Forcer est une décision prise titre par titre, par quelqu'un
-        qui sait qu'une refonte de contenu doit atteindre une cohorte déjà ouverte.
+        Un parcours à inscrits n'est jamais réécrit sans qu'on le demande : il est mis à jour en
+        place, et une correction atteint ainsi la cohorte ouverte sans effacer sa progression.
+        Forcer, décidé titre par titre, réécrit tout, et n'est accepté que tant qu'aucun apprenant
+        n'a rien produit.
         """
         return {p.title: self._publier(p, forcer) for p in lot}
 
@@ -53,8 +55,13 @@ class PublierParcours:
                     self._depot.creer(parcours)
                     return Statut.CREE
                 if self._depot.a_des_inscrits(cours_id) and not self._peut_forcer(parcours, forcer):
-                    self._depot.completer(cours_id, parcours)  # contenu intact, grilles manquantes seulement
-                    return Statut.IGNORE
+                    if isinstance(parcours, Annonce):
+                        self._depot.completer(cours_id, parcours)  # un plan annoncé n'a que sa vitrine
+                        return Statut.IGNORE
+                    # séances, quiz et devoirs gardent leurs identifiants : progression et copies suivent
+                    self._depot.mettre_a_jour(cours_id, parcours)
+                    self._journal(f"« {parcours.title} » a des inscrits : mis à jour en place")
+                    return Statut.MAJ
                 self._depot.remplacer(cours_id, parcours)
                 return Statut.MAJ
         except Exception as e:  # un parcours en échec ne bloque pas les suivants
@@ -70,11 +77,10 @@ class PublierParcours:
         """
         cours_id = self._depot.trouver(parcours.title)
         if parcours.title not in forcer:
-            self._journal(f"Publication ignorée : « {parcours.title} » a des inscrits")
             return False
         if self._depot.a_des_travaux(cours_id):
             self._journal(f"Republication forcée refusée : « {parcours.title} » porte "
-                          f"des travaux d'apprenants")
+                          f"des travaux d'apprenants ; mise à jour en place à la place")
             return False
         self._journal(f"Republication forcée : « {parcours.title} » a des inscrits, "
                       f"mais aucun travail rendu")

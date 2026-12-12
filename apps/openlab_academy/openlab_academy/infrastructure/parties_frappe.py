@@ -39,6 +39,21 @@ def ecrire(lecon: str, rubriques) -> None:
         }).insert(ignore_permissions=True)
 
 
+def retouchees(lecon: str) -> dict[str, str]:
+    """{clé de rubrique: contenu} des parties de cette leçon retouchées dans l'application."""
+    return {p.cle: p.contenu for p in frappe.get_all(DOCTYPE, {"lecon": lecon, CHAMP: 1}, ["cle", "contenu"])
+            if p.contenu}
+
+
+def reposer(lecon: str, retouchees_: dict[str, str]) -> None:
+    """Repose des parties retouchées sur les rubriques fraîchement écrites, puis réassemble la leçon."""
+    for cle, contenu in retouchees_.items():
+        nom = frappe.db.get_value(DOCTYPE, {"lecon": lecon, "cle": cle})
+        if nom:  # la rubrique a disparu de la séance
+            frappe.db.set_value(DOCTYPE, nom, {"contenu": contenu, CHAMP: 1})
+    appliquer(lecon)
+
+
 def supprimer(lecon: str) -> None:
     for nom in frappe.get_all(DOCTYPE, {"lecon": lecon}, pluck="name"):
         frappe.delete_doc(DOCTYPE, nom, force=True, ignore_permissions=True, delete_permanently=True)
