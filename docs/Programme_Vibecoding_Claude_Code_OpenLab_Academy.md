@@ -469,16 +469,18 @@ Un skill ou un plugin tiers est à la fois **du texte qui oriente l'agent** et *
 
 ## 6. Le projet fil rouge
 
-### Sujet recommandé : application de gestion de demandes et de suivi
+### Sujet retenu : un SaaS de caisse et de stock pour les pharmacies de quartier
 
-Concret, il traverse toutes les étapes sans devenir trop volumineux. Adaptable à un domaine métier (support, réservation, suivi de dossiers, demandes internes ; en track entreprise, domaine du client).
+Un logiciel en ligne, vendu par abonnement, que plusieurs pharmacies de quartier utilisent ; chacune ne voit que ses propres données. Il répond à deux problèmes réels : l'écart de caisse découvert le lendemain, client parti, et les produits périmés repérés trop tard. Les encaissements se font en espèces et en mobile money. Trois utilisateurs : le caissier au comptoir, la gérante qui suit les écarts le soir, le comptable qui reçoit un fichier par mois.
+
+Concret, il traverse toutes les étapes sans devenir trop volumineux, et il porte les risques propres à un SaaS : l'isolement des données entre clients, les droits par rôle, les paiements.
 
 **Fonctionnalités minimales :**
-- Gestion de comptes ou simulation de rôles.
-- Création et consultation de demandes.
-- Modification et suivi du statut.
-- Liste, recherche, filtres.
-- Détail et historique d'une demande.
+- Comptes, rôles (caissier, gérante, comptable) et pharmacies clientes séparées.
+- Enregistrement des ventes, en espèces et en mobile money.
+- Clôture de journée et calcul de l'écart de caisse ; une journée clôturée ne se rouvre pas.
+- Stock, dates de péremption et alertes avant péremption.
+- Liste, recherche, filtres ; export mensuel pour le comptable.
 - Règles métier et validation côté serveur.
 - Gestion des erreurs et états d'interface.
 - Tests des règles et parcours critiques.
@@ -652,7 +654,7 @@ Le premier exercice du Jour 5 consiste à **auditer ce plugin avant de l'install
 ### 15.1 `CLAUDE.md` de projet
 
 ```markdown
-# Projet : gestion de demandes (fil rouge)
+# Projet : SaaS de caisse et de stock pour pharmacies (fil rouge)
 
 ## Commandes
 - Installer : `npm ci`

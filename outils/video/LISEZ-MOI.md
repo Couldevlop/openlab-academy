@@ -90,6 +90,18 @@ Le `.srt` voisin est pris automatiquement s'il existe. `--sans-rendu` montre les
 Déposez le fichier sous `sites/<site>/public/files/videos/` **avant** de republier : une vidéo référencée
 mais absente fait échouer la publication de ce parcours, exprès.
 
+## Les vidéos de présentation
+
+```
+python outils/video/presentations.py [dossier]
+```
+
+Une générale par filière (le visage d'ouverture, puis la carte des parties en voix sur dessins),
+puis un explicatif par sous-parcours : ce que vous allez voir, ce qu'il faut retenir, ce que vous
+saurez faire. Rend les scripts, les prompteurs et une fiche de montage par filière ; les explicatifs
+se montent ensuite par `monter_voix_off.py`, dès que leurs dessins existent. Détail et ordre dans
+les deux plans de tournage, section « Vidéos de présentation ».
+
 ## Les partis pris
 
 **Python lit, Remotion dessine.** La composition tourne dans un navigateur sans accès au disque. Elle ne

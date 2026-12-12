@@ -76,9 +76,10 @@ gh run view <id> --log | python .github/scripts/lots_de_tests.py apps/openlab_ac
 ## Conventions
 
 - **Tests d'abord.** La chaîne refuse en dessous de 99 % de couverture sur le backend.
-  En CI, la suite tourne en **trois lots parallèles** (`.github/scripts/lots_de_tests.py` ;
-  le nombre de lots est tenu par `LOTS` dans `ci.yml`, et la répartition est lue sur le
-  disque, donc un module ajouté entre dans un lot tout seul) ; la barrière de couverture
+  En CI, la suite tourne en **quatre lots parallèles** (`.github/scripts/lots_de_tests.py` ;
+  le nombre de lots est tenu par `LOTS` dans `ci.yml`). Un module de test ajouté doit avoir
+  son temps mesuré dans `couts_de_tests.json` (`--mesurer`, voir plus haut), sinon la chaîne
+  le refuse ; si le lot le plus lourd approche alors du délai du job, on ajoute un lot. La barrière de couverture
   s'applique sur leur cumul, dans un job dédié. En local, `dev-test.sh` lance tout d'un
   coup, sans découpage.
 - **Sécurité et architecture au premier plan** : OWASP et architecture hexagonale sont

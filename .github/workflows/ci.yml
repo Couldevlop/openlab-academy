@@ -24,7 +24,7 @@ env:
   # un workflow ne peut pas construire sa matrice depuis env, et le job de couverture, qui tourne
   # ailleurs, n'a pas acces a « strategy.job-total ». L'accord des trois est verifie par
   # test_lots_de_tests.py, pour qu'un ecart ne puisse pas laisser un lot entier hors de la mesure.
-  LOTS: "3"
+  LOTS: "4"
   # versions épinglées, identiques à docker/Dockerfile
   FRAPPE_REF: v15.123.1
   PAYMENTS_REF: 9885a6e500104f1f160add47d55b370773e67a81
@@ -43,10 +43,10 @@ jobs:
         working-directory: apps/openlab_academy/frontend
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
@@ -69,7 +69,7 @@ jobs:
         run: npm run build
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: espace
           path: apps/openlab_academy/openlab_academy/public/espace
@@ -88,7 +88,7 @@ jobs:
       # un lot rouge ne doit pas annuler l'autre : on veut les deux verdicts du meme coup
       fail-fast: false
       matrix:
-        lot: [1, 2, 3]
+        lot: [1, 2, 3, 4]
 
     services:
       mariadb:
@@ -107,10 +107,10 @@ jobs:
         ports: ["11000:6379"]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.11"
 
@@ -168,7 +168,7 @@ jobs:
         run: python -m unittest discover -s outils/video/tests -p "test_*.py"
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: ${{ env.NODE_VERSION }} # LMS exige Node >= 22
 
@@ -276,7 +276,7 @@ jobs:
       # GitHub saute cette etape des qu'un test echoue, et le job de couverture ne recoit qu'une mesure.
       - name: Garder la couverture du lot
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: couverture-lot-${{ matrix.lot }}
           path: /home/runner/frappe-bench/sites/.coverage
@@ -296,14 +296,14 @@ jobs:
     if: ${{ !cancelled() }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.11"
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: couverture-lot-*
           path: /tmp/couverture
@@ -341,12 +341,12 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0 # gitleaks a besoin de l'historique
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
 

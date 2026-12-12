@@ -201,11 +201,15 @@ def _recadrer(octets: bytes, cadre: list) -> bytes:
     return sortie.getvalue()
 
 
-def _reduire(octets: bytes) -> bytes:
+def _reduire(octets: bytes, largeur: int = LARGEUR_MAX) -> bytes:
     """Ramène la largeur sous la limite et aplatit la transparence sur blanc.
 
     Une figure transparente devient illisible sur le fond sombre du LMS : le fond est posé ici,
     une fois, plutôt que laissé au thème.
+
+    Une photographie se ramène plus bas, par la clé `largeur` de son entrée : en PNG, une photo
+    de 1600 pixels pèse trois à quatre mégaoctets, ce qu'un apprenant sur données mobiles paie
+    à chaque ouverture de la leçon, pour un détail que l'écran n'affiche pas.
     """
     from PIL import Image
 
@@ -216,9 +220,9 @@ def _reduire(octets: bytes) -> bytes:
         image = Image.alpha_composite(fond, image).convert("RGB")
     else:
         image = image.convert("RGB")
-    if image.width > LARGEUR_MAX:
-        hauteur = round(image.height * LARGEUR_MAX / image.width)
-        image = image.resize((LARGEUR_MAX, hauteur), Image.LANCZOS)
+    if image.width > largeur:
+        hauteur = round(image.height * largeur / image.width)
+        image = image.resize((largeur, hauteur), Image.LANCZOS)
     sortie = io.BytesIO()
     image.save(sortie, format="PNG", optimize=True)
     return sortie.getvalue()
@@ -305,7 +309,7 @@ def telecharger() -> int:
         if entree["licence"] not in LICENCES_ADMISES:
             raise SystemExit(f"{entree['nom']} : licence « {entree['licence']} » hors liste admise")
         brut = _rendre_pdf(entree) if entree["origine"] in PDF else _rendre_commons(entree)
-        image = _reduire(brut)
+        image = _reduire(brut, entree.get("largeur", LARGEUR_MAX))
         (RESSOURCES / entree["nom"]).write_bytes(image)
         entree["empreinte"] = hashlib.sha256(image).hexdigest()
         entree["credit"] = credit(entree)

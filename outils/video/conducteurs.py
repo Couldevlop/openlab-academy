@@ -474,7 +474,7 @@ CONDUCTEURS = [
              "Il va de l'idée jusqu'à l'application testée, sécurisée et déployée.",
              "Écrite avec un agent, pas à sa place.",
              "Ce que vous venez de voir tourner, c'est ce que vous aurez à la fin.",
-             "Une application de gestion de demandes, avec ses tests et ses preuves.",
+             "Un logiciel en ligne de caisse et de stock pour les pharmacies de quartier, avec ses tests et ses preuves.",
          ]),
          ("0:30 – 0:52   Comment il est fait", [
              "Dix parties, cinquante-trois séances de trois heures.",
