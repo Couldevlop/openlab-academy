@@ -10,8 +10,8 @@ import json
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from openlab_academy.domain.parcours import Bloc, Module
-from openlab_academy.infrastructure import retouches_frappe
+from openlab_academy.domain.parcours import Bloc, Evaluations, Module
+from openlab_academy.infrastructure import parties_frappe, retouches_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.fabriques import parcours, question
 
@@ -26,6 +26,28 @@ def seance(num="01", titre="Séance", contenu="c", n_questions=3, **autres):
 
 def version(*modules, **autres):
     return parcours(title=TITRE, blocs=(Bloc("B1", modules or (seance(),)),), **autres)
+
+
+def en_blocs(*blocs):
+    """Un parcours en plusieurs blocs : (titre, séances), dans l'ordre."""
+    return parcours(title=TITRE, blocs=tuple(Bloc(titre, modules) for titre, modules in blocs))
+
+
+def livrable_seul(num="01"):
+    return Module(num, "Séance", "c", "l", evaluations=Evaluations.LIVRABLE)
+
+
+def quiz_seul(num="01"):
+    return Module(num, "Séance", "c", "", quiz=tuple(question(enonce=f"Q{i} ?") for i in range(3)),
+                  evaluations=Evaluations.QUIZ)
+
+
+def chapitre_de(lecon):
+    return frappe.db.get_value("Course Lesson", lecon, "chapter")
+
+
+def livrable_de(cours, num="01"):
+    return frappe.db.get_value("LMS Assignment", {"course": cours, "title": ["like", f"Livrable {num} —%"]})
 
 
 def lecon_de(cours, num):
@@ -197,3 +219,99 @@ class TestMiseAJourEnPlace(FrappeTestCase):
         attendu = round(100 / (total + 1), 1)
         progression = frappe.db.get_value("LMS Enrollment", {"course": cours, "member": APPRENANT}, "progress")
         self.assertAlmostEqual(float(progression), attendu, places=0)
+
+    # --- une séance gardée perd ou gagne une pièce ------------------------------------------------
+    def test_un_quiz_retire_sans_reponse_disparait(self):
+        cours = self.depot.creer(version(seance()))
+        quiz = frappe.db.get_value("LMS Quiz", {"lesson": lecon_de(cours, "01")})
+        self.depot.mettre_a_jour(cours, version(livrable_seul()))
+        self.assertFalse(frappe.db.exists("LMS Quiz", quiz))
+
+    def test_un_quiz_retire_deja_rendu_reste(self):
+        cours = self.depot.creer(version(seance()))
+        self._inscrire(cours)
+        soumission = self._repondre_au_quiz(cours, lecon_de(cours, "01"))
+        self.depot.mettre_a_jour(cours, version(livrable_seul()))
+        self.assertTrue(frappe.db.exists("LMS Quiz", soumission.quiz))
+
+    def test_un_livrable_retire_sans_copie_disparait(self):
+        cours = self.depot.creer(version(seance()))
+        devoir = livrable_de(cours)
+        self.depot.mettre_a_jour(cours, version(quiz_seul()))
+        self.assertFalse(frappe.db.exists("LMS Assignment", devoir))
+
+    def test_un_livrable_retire_deja_rendu_reste(self):
+        cours = self.depot.creer(version(seance()))
+        self._inscrire(cours)
+        copie = self._rendre_le_devoir(cours, "01")
+        self.depot.mettre_a_jour(cours, version(quiz_seul()))
+        self.assertTrue(frappe.db.exists("LMS Assignment", copie.assignment))
+
+    def test_un_livrable_et_un_quiz_ajoutes_sont_crees(self):
+        cours = self.depot.creer(version(quiz_seul("01"), livrable_seul("02")))
+        self.depot.mettre_a_jour(cours, version(seance("01"), seance("02")))
+        for num in ("01", "02"):
+            with self.subTest(seance=num):
+                lecon = frappe.get_doc("Course Lesson", lecon_de(cours, num))
+                self.assertEqual({a.assessment_type for a in lecon.assessments}, {"LMS Quiz", "LMS Assignment"})
+
+    # --- une séance change de bloc, un bloc disparaît ---------------------------------------------
+    def test_une_seance_deplacee_emmene_sa_progression(self):
+        cours = self.depot.creer(en_blocs(("B1", (seance("01"), seance("02")))))
+        self._inscrire(cours)
+        lecon = lecon_de(cours, "02")
+        progression = self._terminer(cours, lecon)
+        self.depot.mettre_a_jour(cours, en_blocs(("B1", (seance("01"),)), ("B2", (seance("02"),))))
+        self.assertEqual(lecon_de(cours, "02"), lecon)
+        self.assertNotEqual(chapitre_de(lecon), chapitre_de(lecon_de(cours, "01")))
+        self.assertEqual(frappe.db.get_value("LMS Course Progress", progression.name, "chapter"), chapitre_de(lecon))
+
+    def test_un_bloc_retire_sans_travail_disparait(self):
+        cours = self.depot.creer(en_blocs(("B1", (seance("01"),)), ("B2", (seance("02"),))))
+        chapitre = chapitre_de(lecon_de(cours, "02"))
+        self.depot.mettre_a_jour(cours, en_blocs(("B1", (seance("01"),))))
+        self.assertFalse(frappe.db.exists("Course Chapter", chapitre))
+
+    def test_un_bloc_retire_dont_une_seance_porte_du_travail_reste(self):
+        cours = self.depot.creer(en_blocs(("B1", (seance("01"),)), ("B2", (seance("02"),))))
+        self._inscrire(cours)
+        lecon = lecon_de(cours, "02")
+        chapitre = chapitre_de(lecon)
+        self._terminer(cours, lecon)
+        self.depot.mettre_a_jour(cours, en_blocs(("B1", (seance("01"),))))
+        self.assertEqual(frappe.get_all("Lesson Reference", {"parent": chapitre}, pluck="lesson"), [lecon])
+        self.assertIn(chapitre, frappe.get_all("Chapter Reference", {"parent": cours}, pluck="chapter"))
+
+    def test_une_seance_retiree_dont_seul_le_quiz_est_rendu_reste(self):
+        cours = self.depot.creer(version(seance("01"), seance("02")))
+        self._inscrire(cours)
+        retiree = lecon_de(cours, "02")
+        self._repondre_au_quiz(cours, retiree)
+        self.depot.mettre_a_jour(cours, version(seance("01")))
+        self.assertTrue(frappe.db.exists("Course Lesson", retiree))
+
+    # --- d'autres retouches faites dans l'application ---------------------------------------------
+    def test_une_consigne_retouchee_n_est_pas_reecrite(self):
+        cours = self.depot.creer(version(seance()))
+        devoir = livrable_de(cours)
+        frappe.db.set_value("LMS Assignment", devoir, {"question": "Consigne relue", retouches_frappe.CHAMP: 1})
+        self.depot.mettre_a_jour(cours, version(seance(contenu="autre")))
+        self.assertEqual(frappe.db.get_value("LMS Assignment", devoir, "question"), "Consigne relue")
+
+    def test_une_question_retouchee_n_est_pas_reecrite(self):
+        cours = self.depot.creer(version(seance()))
+        quiz = frappe.db.get_value("LMS Quiz", {"lesson": lecon_de(cours, "01")})
+        q = frappe.get_all("LMS Quiz Question", {"parent": quiz}, pluck="question", order_by="idx")[0]
+        frappe.db.set_value("LMS Question", q, {"question": "Énoncé relu", retouches_frappe.CHAMP: 1})
+        self.depot.mettre_a_jour(cours, version(seance(contenu="autre")))
+        self.assertEqual(frappe.db.get_value("LMS Question", q, "question"), "Énoncé relu")
+
+    def test_une_partie_retouchee_est_reposee(self):
+        cours = self.depot.creer(version(seance()))
+        lecon = lecon_de(cours, "01")
+        partie = frappe.get_all(parties_frappe.DOCTYPE, {"lecon": lecon}, ["name", "cle"], order_by="rang")[0]
+        frappe.db.set_value(parties_frappe.DOCTYPE, partie.name,
+                            {"contenu": "<p>Partie relue</p>", parties_frappe.CHAMP: 1})
+        self.depot.mettre_a_jour(cours, version(seance(contenu="autre")))
+        self.assertEqual(frappe.db.get_value(parties_frappe.DOCTYPE, {"lecon": lecon, "cle": partie.cle}, "contenu"),
+                         "<p>Partie relue</p>")
