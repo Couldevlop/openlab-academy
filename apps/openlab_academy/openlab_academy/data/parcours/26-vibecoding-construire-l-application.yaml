@@ -95,6 +95,9 @@ blocs:
               décision et on l'écrit, parce qu'elle doit être prise avant le premier fichier de code.
               Si l'arborescence est écrite dans le fichier d'instructions du projet, l'agent la
               respecte. Si elle n'est écrite nulle part, il la réinvente à chaque session.
+            figures:
+              - nom: source-arborescence-par-convention.png
+                legende: "L'arborescence d'un projet Maven : le code dans src/main, les tests dans src/test, le résultat dans target. Une convention écrite une fois dispense de la redécider à chaque dossier, et l'agent la suit si elle est nommée. Maven CoC, 用心阁, CC BY-SA 3.0"
             code:
               - titre: "L'arborescence du fil rouge, posée avant tout code"
                 langage: text
@@ -178,6 +181,8 @@ blocs:
                 legende: "Ce qui change d'un poste à l'autre sort du dépôt ; le test proposé par la source tranche seul"
               - nom: python-secrets-hors-du-code.svg
                 legende: "Un secret écrit dans le code part avec le code, et reste dans l'historique après son retrait"
+              - nom: source-secrets-dans-un-ticket.png
+                legende: "Des jetons collés dans un ticket public, repérés pendant la frappe. Un secret qui sort du code finit toujours quelque part : dans un ticket, un journal, un historique Git. La configuration hors du code évite qu'il y entre. IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports, figure 2, Rahman et al., CC BY 4.0"
           - titre: "Refuser de démarrer plutôt que démarrer à moitié"
             texte: >-
               Une variable manquante doit arrêter l'application au démarrage, avec le nom de la
@@ -238,6 +243,8 @@ blocs:
             figures:
               - nom: vca-dependances-declarees.svg
                 legende: "Déclarer, isoler, figer : les trois gestes, et le fichier qui les porte en Python"
+              - nom: source-paquets-hallucines.png
+                legende: "La part de paquets inventés par des modèles de code, mesurée sur trois langages : entre 15 et 25 % des noms proposés n'existent pas. Une dépendance se déclare et se vérifie, sinon quelqu'un peut publier le nom à votre place. Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities, figure 1, Krishna et al., CC BY 4.0"
           - titre: "Ce que le fichier d'instructions doit porter dès maintenant"
             texte: >-
               La partie II a appris à écrire ce fichier. Il change ici de contenu, parce que le dépôt
@@ -498,6 +505,9 @@ blocs:
               domaine : ventes, clôture, exports. À l'intérieur de chacun, les couches, si elles
               servent. Le rangement par couche n'est donc pas une faute. Il convient aux petits
               ensembles, pas au premier niveau de votre dépôt.
+            figures:
+              - nom: source-modele-vue-controleur.png
+                legende: "Le découpage par couches dans sa forme la plus ancienne : le modèle, la vue, le contrôleur. Utile, mais il dit où ranger le code selon sa technique, pas selon le métier qu'il sert. MVC-Process, RegisFrey, Public domain"
           - titre: "Le sens des dépendances, et le contrôle de trente secondes"
             texte: >-
               Une règle tient toute l'architecture de ce cours : les bords dépendent du centre, et le
@@ -527,6 +537,8 @@ blocs:
                 legende: "Les bords dépendent du centre, et la recherche de texte qui le vérifie sans outil"
               - nom: port-et-adaptateurs.svg
                 legende: "Un port, plusieurs systèmes derrière, et un domaine qui n'en connaît aucun"
+              - nom: source-architecture-hexagonale.png
+                legende: "Le cœur au centre, les adaptateurs autour : interface, base, courriel, script de test. Les flèches de dépendance vont toujours du bord vers le centre, jamais l'inverse. Hexagonal Architecture, Cth027, CC BY-SA 4.0"
             code:
               - titre: "Le contrôle du sens des dépendances, tel qu'on le tape"
                 langage: bash
@@ -576,6 +588,9 @@ blocs:
               Le choix de ce cours est donc un seul programme, une seule base, des modules aux bords
               écrits. Ce n'est pas un choix par défaut ni une concession pédagogique : c'est le choix
               qui garde la possibilité de se tromper sans payer cher.
+            figures:
+              - nom: source-modules-erp.png
+                legende: "Un progiciel de gestion : un seul programme, et des modules métier qui se parlent par des frontières nommées. C'est la forme que la séance recommande au début, bien avant des services séparés. ERP Modules, Shing Hin Yeung, CC BY-SA 3.0"
           - titre: "Ce que cela donne sur le fil rouge"
             texte: >-
               Appliquée à la caisse de la pharmacie, la règle donne le tableau ci-dessous. Lisez-le
@@ -868,6 +883,8 @@ blocs:
             figures:
               - nom: vca-montant-exact.svg
                 legende: "Deux types pour un montant, et la phrase du manuel qui tranche entre les deux"
+              - nom: source-flottant-binaire.png
+                legende: "Un nombre flottant en mémoire : un signe, un exposant, une fraction en base deux. 0,15625 s'y écrit exactement ; 0,10 ne s'y écrit jamais, et c'est pourquoi un montant va dans un type décimal. Float example, Stannered, CC BY-SA 3.0"
           - titre: "Le silence de SQLite sur les clés étrangères"
             texte: >-
               Voici le fait le plus coûteux de cette séance, et il est écrit dans le manuel de SQLite :
@@ -890,6 +907,8 @@ blocs:
             figures:
               - nom: vca-cles-etrangeres-eteintes.svg
                 legende: "Déclarée, acceptée, et pourtant pas vérifiée : le silence de SQLite et la ligne qui le lève"
+              - nom: source-table-de-liaison.png
+                legende: "Deux tables et la table qui les relie : chaque colonne de liaison pointe vers une clé. La contrainte de clé étrangère est ce qui empêche une ligne de pointer vers rien, à condition que la base l'applique. Mapping table concept, G0100101, CC0"
             code:
               - titre: "L'activation, posée une fois pour toutes à l'ouverture d'une connexion"
                 langage: python
@@ -1297,6 +1316,10 @@ blocs:
                 legende: "Ce qui ne protège rien, ce qui protège, et l'épreuve de deux minutes qui tranche"
               - nom: python-roles-permissions.svg
                 legende: "Le droit se vérifie là où la donnée est servie, pas à l'endroit où elle est affichée"
+              - nom: source-autorisation-horizontale.png
+                legende: "84 failles d'autorisation réelles, déclarées dans des programmes de prime aux bogues : dans 86 % des cas, un utilisateur ordinaire atteint l'objet d'un autre utilisateur ordinaire. C'est le contrôle « sur l'objet demandé » qui manquait. Broken Object Level Authorization in the Wild, figure 5, Bandana Kaur, CC BY 4.0"
+              - nom: source-identifiants-sequentiels.png
+                legende: "Le format des identifiants dans les mêmes failles : l'entier séquentiel arrive en tête. Un identifiant qu'on devine invite à essayer celui d'à côté ; seul le contrôle du droit, à chaque requête, ferme la porte. Broken Object Level Authorization in the Wild, figure 8, Bandana Kaur, CC BY 4.0"
           - titre: "Choisir un code de refus que la norme définit"
             texte: >-
               La norme HTTP donne à chaque code une définition d'une ligne, et ces définitions
@@ -1382,6 +1405,8 @@ blocs:
             figures:
               - nom: vca-contrat-openapi.svg
                 legende: "Ce que le contrat porte, ce qu'il ne porte pas, et ce que la spécification revendique"
+              - nom: source-requete-reponse-api.png
+                legende: "Une interface de programmation réduite à l'essentiel : une requête avec un chemin et une méthode, une réponse dont la forme est fixée d'avance. Le contrat écrit cette forme avant le code. Web API diagram, I.hate.spam.mail.here, CC0"
           - titre: "Les quatre refus du fil rouge, décidés une fois"
             texte: >-
               Le tableau ci-dessous fige les décisions de l'interface de la caisse. Il tient sur une
@@ -1648,6 +1673,10 @@ blocs:
             figures:
               - nom: vca-formulaire-qui-dit-l-erreur.svg
                 legende: "Trois critères de la norme qui portent sur la saisie, leur énoncé et leur niveau"
+              - nom: source-formulaire-en-erreur.png
+                legende: "Une erreur de saisie bien signalée : le champ fautif est désigné, le message est écrit en toutes lettres à côté de lui, et la couleur n'est pas le seul indice. Form-errori, Inseritore, CC BY-SA 4.0"
+              - nom: source-assistant-accessible.png
+                legende: "Un assistant de code qui rappelle les critères d'accessibilité pendant qu'il écrit : libellé, contraste, texte à remplacer. Dans l'étude, l'assistant ordinaire ne les appliquait que si le développeur les demandait. CodeA11y: Making AI Coding Assistants Useful for Accessible Web Development, figure 1, Mowar et al., CC BY 4.0"
           - titre: "Ce qui change sans que rien ne bouge"
             texte: >-
               Un quatrième critère mérite une section à lui, parce qu'il vise un défaut que personne ne
@@ -1713,6 +1742,8 @@ blocs:
             figures:
               - nom: vca-bouton-envoyer.svg
                 legende: "Quatre états du bouton d'envoi, et le double clic qu'empêche le second"
+              - nom: source-bouton-au-survol.png
+                legende: "Le même bouton demandé à deux assistants, au repos puis au survol : chez le premier, le survol fait perdre le contraste ; chez le second, l'état de focus est écrit. Un état oublié se voit au rendu, pas dans le code. CodeA11y: Making AI Coding Assistants Useful for Accessible Web Development, figure 5, Mowar et al., CC BY 4.0"
           - titre: "Les trois états qui se prouvent sans écrire de code"
             texte: >-
               La partie III a demandé cinq états par écran. Trois d'entre eux se vérifient en trois
@@ -1969,6 +2000,8 @@ blocs:
             figures:
               - nom: chaine-mcp.svg
                 legende: "De l'agent au système réel : où vit le contrat d'outil, et où passe la frontière de confiance"
+              - nom: source-n-fois-m-mcp.png
+                legende: "Trois hôtes et trois outils : neuf branchements sur mesure sans protocole commun, six connexions standard avec lui. C'est ce que le protocole normalise, et rien de plus. The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol, figure 3, Schlapbach, CC BY-SA 4.0"
           - titre: "Ce que le protocole ne garantit pas"
             texte: >-
               C'est la partie de la spécification que l'on cite le moins et qui compte le plus. Elle
@@ -1994,6 +2027,8 @@ blocs:
                 legende: "Tout ce qui vient de l'extérieur est une donnée, même écrit à l'impératif"
               - nom: description-outil.svg
                 legende: "Le modèle ne lit pas votre code, il lit la description de l'outil : c'est elle qui décide de l'appel"
+              - nom: source-fichier-piege-mcp.png
+                legende: "Une attaque mesurée sur des serveurs MCP réels : un fichier public piégé, récupéré par un outil de recherche, et ses commandes exécutées comme si l'utilisateur les avait données. Le protocole transporte, il ne trie pas. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits, figure 3, Radosevich et Halloran, CC BY 4.0"
           - titre: "Trois portées, et celle qui engage toute l'équipe"
             texte: >-
               Côté Claude Code, un serveur s'ajoute par une commande qui prend un nom, un transport et
@@ -2059,6 +2094,8 @@ blocs:
             figures:
               - nom: vca-avant-d-installer-un-serveur.svg
                 legende: "Quatre questions avant d'installer, et ce qu'un annuaire ne garantit pas"
+              - nom: source-defense-en-profondeur-mcp.png
+                legende: "Les contrôles qu'une entreprise place autour d'un serveur MCP, côté client, serveur et services externes. La règle de la séance en retient l'essentiel pour un petit projet : un serveur ne s'installe que s'il sert un geste nommé. Enterprise-Grade Security for the Model Context Protocol (MCP), figure 2, Narajala et Habler, CC BY 4.0"
           - titre: "Ce qu'on installe pour ce projet, et pourquoi si peu"
             texte: >-
               Le tableau ci-dessous applique la règle à la situation du fil rouge. Lisez-le par la

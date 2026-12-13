@@ -150,6 +150,36 @@ class TestIllustrationsSourcees(unittest.TestCase):
                 yield figure.nom, figure.legende
 
 
+SOURCEES_PAR_SEANCE_VIBECODING = 3
+
+
+class TestPlancherSourceesVibecoding(unittest.TestCase):
+    """Chaque séance du parcours Vibecoding montre au moins trois figures publiées, pas redessinées.
+
+    Demande de l'utilisateur, le 13 décembre 2026 : au moins trois images trouvées sur le web par
+    séance. Le relevé de ce jour en comptait 26 pour 53 séances, et 30 séances n'en avaient aucune.
+    Seules comptent les figures du catalogue (`source-*`), donc sous licence vérifiée et créditées,
+    et une même figure ne compte qu'une fois dans une séance.
+    """
+
+    @staticmethod
+    def _seances():
+        for parcours in charger_dossier(PARCOURS_DIR):
+            if not parcours.title.startswith("Vibecoding ") or not getattr(parcours, "blocs", None):
+                continue
+            for bloc in parcours.blocs:
+                for module in bloc.modules:
+                    noms = [f.nom for s in module.cours for f in s.figures if f.nom.startswith("source-")]
+                    yield f"{parcours.title.split(' :')[0]} · {module.title[:50]}", noms
+
+    def test_trois_figures_sourcees_distinctes_par_seance(self):
+        seances = list(self._seances())
+        self.assertGreaterEqual(len(seances), 50, "le parcours Vibecoding n'a pas été trouvé en entier")
+        for seance, noms in seances:
+            with self.subTest(seance=seance):
+                self.assertGreaterEqual(len(set(noms)), SOURCEES_PAR_SEANCE_VIBECODING, noms)
+
+
 if __name__ == "__main__":
     unittest.main()
 
