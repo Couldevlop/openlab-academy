@@ -82,6 +82,9 @@ blocs:
               Voilà le sujet de la séance, et il se formule en une question : à quel moment pouvez-vous
               affirmer qu'une règle est dans le contexte ? Si la réponse est « elle est dans le dépôt,
               donc elle y est », vous avez le même défaut que l'atelier de Bouaké.
+            figures:
+              - nom: source-longueur-fichiers-contexte.png
+                legende: "La longueur des fichiers d'instructions relevée dans des dépôts publics : la moitié des CLAUDE.md dépasse 480 mots, et certains passent 1 400. Plus le fichier est long, moins chaque règle pèse. Agent READMEs: An Empirical Study of Context Files for Agentic Coding, figure 3, Chatlatanagulchai et al., CC BY 4.0"
           - titre: "La notion : un message d'utilisateur, et deux moments de chargement"
             texte: >-
               Le contexte, c'est tout le texte que l'agent a sous les yeux au moment de répondre. Deux
@@ -105,6 +108,9 @@ blocs:
               La conséquence pratique est celle de l'atelier. Une règle de sous-dossier ne s'applique
               que sous condition, que vous l'ayez voulu ou non. Si elle doit valoir partout, elle n'a
               rien à faire dans un sous-dossier.
+            figures:
+              - nom: source-memoire-chargee-au-demarrage.png
+                legende: "Le fichier de mémoire du projet est chargé au démarrage de la session, avant la demande du développeur, et l'agent le lit comme une consigne. Celui qui l'a écrit décide d'une partie du code produit. Security Impact of Coding Agent's Memory Files, figure 1, Santos de Moura et al., CC BY 4.0"
           - titre: "Prouver qu'un fichier est chargé"
             texte: >-
               La commande qui montre l'état réel est `/context all`. Elle affiche une liste intitulée
@@ -299,6 +305,9 @@ blocs:
               passent, vos tâches d'épreuve étaient trop faciles et la mesure ne vaut rien. Si deux
               échouent, vous savez maintenant ce que votre règle tient et ce qu'elle ne tient pas,
               et c'est la seule information utile de la séance.
+            figures:
+              - nom: source-croissance-des-consignes.png
+                legende: "Le nombre de consignes dans six fichiers réels, commit après commit : il monte, il est réécrit d'un coup, puis il remonte. Un fichier d'instructions ne maigrit presque jamais de lui-même ; il faut le relire et l'éprouver. Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding, figure 3, Kushal Chakrabarti, CC BY 4.0"
           - titre: "Les pièges de la séance"
             texte: >-
               Le premier : croire qu'un fichier présent dans le dépôt est un fichier chargé. C'est
@@ -553,6 +562,9 @@ blocs:
               cinq cents lignes, et porter la matière de référence dans des fichiers voisins du même
               dossier, cités depuis le fichier principal. Ces fichiers ne coûtent rien tant qu'ils ne
               servent pas, ce qui est l'inverse d'une importation dans un fichier d'instructions.
+            figures:
+              - nom: source-anatomie-d-un-skill.png
+                legende: "Un skill de notes de version : à gauche ce qu'il lit, au centre ses étapes numérotées, à droite ce qu'il produit. Le corps décrit la procédure, la description seule décide s'il se déclenche. Authoring Agent Skills: A Software-Engineering Approach, figure 3, Giuseppe Destefanis, CC BY 4.0"
             code:
               - titre: "Le skill de publication de l'école, en entier (relevé le 9 décembre 2026)"
                 langage: text
@@ -609,6 +621,8 @@ blocs:
             figures:
               - nom: vco-qui-invoque-un-skill.svg
                 legende: "Deux champs décident de qui invoque, et du même coup de ce qui pèse à chaque tour"
+              - nom: source-chargement-par-etages.png
+                legende: "Le chargement par étages : le nom et la description de chaque skill sont toujours présents, environ cent jetons chacun ; le corps n'entre qu'au déclenchement ; les fichiers joints, seulement s'ils servent. Authoring Agent Skills: A Software-Engineering Approach, figure 2, Giuseppe Destefanis, CC BY 4.0"
           - titre: "allowed-tools pré-approuve, et pour un temps très court"
             texte: >-
               C'est le champ le plus souvent mal compris, comme les fichiers d'instructions dans la
@@ -639,6 +653,8 @@ blocs:
             figures:
               - nom: vco-outils-pre-approuves.svg
                 legende: "Ce que allowed-tools fait, ses quatre limites, et le risque d'un skill reçu dans un dépôt"
+              - nom: source-skills-et-privileges.png
+                legende: "Des skills rangés du moins au plus privilégié, de l'observation à l'administration. Devant une demande que les deux couvrent, l'agent choisit souvent le chemin large ; pré-approuver un outil revient à lui laisser ce choix. FORTIS: Benchmarking Over-Privilege in Agent Skills, figure 1, Li et al., CC BY 4.0"
           - titre: "Deux skills de même nom : l'ordre qui surprend"
             texte: >-
               Vous avez un skill `livrer` dans votre dossier personnel. Le dépôt que vous ouvrez en a
@@ -973,6 +989,8 @@ blocs:
             figures:
               - nom: vco-contexte-isole-du-subagent.svg
                 legende: "Ce qu'un sous-agent reçoit, ce qu'il ne reçoit pas, et la conséquence qu'on paie deux fois"
+              - nom: source-pourquoi-les-sous-agents.png
+                legende: "Ce qui explique le gain des sous-agents, mesuré sur la construction de dépôts entiers : la vérification par un autre, un contexte neuf, la découpe en modules. Le contexte neuf est ce que la séance appelle « ne pas polluer ». When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction, figure 1, Lyu et al., CC BY 4.0"
           - titre: "Le champ tools, et ses deux surprises"
             texte: >-
               Deux champs seulement sont obligatoires : `name`, qui fait au plus deux cent cinquante-six
@@ -1074,6 +1092,8 @@ blocs:
             figures:
               - nom: vco-subagents-imbriques.svg
                 legende: "Trois étages sous la conversation principale, et vingt sous-agents à la fois par défaut"
+              - nom: source-cout-des-sous-agents.png
+                legende: "Le score en fonction du temps et du coût, un agent seul contre un agent qui délègue : le second arrive plus vite au même point, mais chaque exécution coûte plusieurs fois plus cher. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction, figure 2, Lyu et al., CC BY 4.0"
           - titre: "Sous-agent ou skill : la question qui tranche"
             texte: >-
               Les deux mécanismes se ressemblent assez pour qu'on les confonde. La documentation donne
@@ -1098,6 +1118,8 @@ blocs:
             figures:
               - nom: vco-quand-deleguer.svg
                 legende: "Un seul critère tranche : le détail du travail vous sert, ou il vous encombre"
+              - nom: source-sous-agents-taches-difficiles.png
+                legende: "L'écart entre l'agent qui délègue et l'agent seul, tâche par tâche : nul ou presque sur les tâches faciles, net sur les difficiles. Déléguer se justifie par la tâche, pas par principe. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction, figure 3, Lyu et al., CC BY 4.0"
           - titre: "À la main : la même revue, deux fois"
             texte: >-
               Une heure, et l'épreuve consiste à comparer deux relectures du même changement. C'est la
@@ -1383,6 +1405,8 @@ blocs:
             figures:
               - nom: vco-trois-niveaux-d-un-crochet.svg
                 legende: "Événement, correspondance, gestionnaires, et le caractère qui transforme un motif en expression régulière"
+              - nom: source-ou-agissent-skills-et-crochets.png
+                legende: "Une session vue du côté de l'outil : le modèle lit un skill quand il le décide ; les crochets se déclenchent à des moments fixes, au démarrage, avant et après chaque outil, à l'arrêt. Seul celui d'avant l'outil peut bloquer. Authoring Agent Skills: A Software-Engineering Approach, figure 5, Giuseppe Destefanis, CC BY 4.0"
           - titre: "Les codes de sortie, et le seul qui bloque"
             texte: >-
               C'est la partie la plus courte à apprendre et la plus souvent fausse dans les crochets
@@ -1412,6 +1436,8 @@ blocs:
             figures:
               - nom: vco-codes-de-sortie-d-un-crochet.svg
                 legende: "Zéro, deux, et tout le reste : le seul code qui bloque, et le piège du code un"
+              - nom: source-force-des-mecanismes.png
+                legende: "Les mécanismes rangés selon qui décide de leur exécution et ce qu'ils garantissent : le crochet est le seul déclenché par l'outil et capable de bloquer ; le fichier de mémoire est toujours chargé mais reste un conseil. Authoring Agent Skills: A Software-Engineering Approach, figure 4, Giuseppe Destefanis, CC BY 4.0"
             code:
               - titre: "Un crochet qui refuse de modifier une migration livrée (relevé le 9 décembre 2026)"
                 langage: bash
@@ -1473,6 +1499,8 @@ blocs:
                 legende: "Refuser, se taire, autoriser : trois décisions de crochet, et ce que chacune laisse aux règles"
               - nom: vc-ordre-des-regles.svg
                 legende: "L'ordre d'évaluation des règles de permission, revu de la partie II : le crochet s'ajoute devant lui"
+              - nom: source-quatre-points-d-interception.png
+                legende: "Quatre endroits où intercepter l'action d'un agent, dont le crochet avant outil, et une seule décision au bout. Chaque point voit autre chose : le crochet voit le nom de l'outil et ses arguments, pas ce que la commande fera ensuite. One Policy, Four Interception Points: Differential Testing of Agent Governance, figure 1, Animesh Shaw, CC BY 4.0"
           - titre: "Hors du bac à sable, avec votre accès complet"
             texte: >-
               Voici le fait qui donne son titre à la séance, et il n'a rien d'un détail
@@ -1827,6 +1855,9 @@ blocs:
               `agents/relecteur.md`, un crochet devient `hooks/hooks.json`. Ensuite, le nom du plugin
               devient un préfixe : votre skill s'invoque par `/nom-du-plugin:recette`, ce qui règle au
               passage le problème de collision de noms de la séance 02.
+            figures:
+              - nom: source-structure-d-un-plugin.png
+                legende: "Un plugin réel installé sur disque, à gauche, et la façon dont l'outil charge ses composants pendant une tâche : skills, agents, crochets, serveur MCP. Tout ce qu'il contient s'exécute avec vos droits. On the Maintenance and Co-evolution of Agent Plugins: An Empirical Study of Claude Code Plugin Marketplaces, figure 1, Hereiz et al., CC BY 4.0"
           - titre: "De la place de marché à la session, en quatre temps"
             texte: >-
               Une place de marché est un dossier ou un dépôt portant un fichier
@@ -1854,6 +1885,8 @@ blocs:
             figures:
               - nom: vco-place-de-marche-et-plugin.svg
                 legende: "Écrire le catalogue, le valider, l'enregistrer, installer : quatre temps et quatre commandes"
+              - nom: source-croissance-places-de-marche.png
+                legende: "Les dépôts de places de marché créés chaque mois, et le nombre de composants publiés, avant et après l'ouverture officielle des plugins. Ce volume est la raison de relire un plugin avant de l'installer. On the Maintenance and Co-evolution of Agent Plugins: An Empirical Study of Claude Code Plugin Marketplaces, figure 3, Hereiz et al., CC BY 4.0"
             code:
               - titre: "La place de marché de la société de Cocody (relevé le 9 décembre 2026)"
                 langage: json
@@ -2289,6 +2322,8 @@ blocs:
             figures:
               - nom: vco-bibliotheque-inventee.svg
                 legende: "Paquets inventés, mesurés sur 576 000 échantillons : 5,2 % pour les modèles commerciaux, 21,7 % pour les modèles ouverts"
+              - nom: source-paquets-hallucines.png
+                legende: "La part de noms de paquets inventés par des modèles de code, selon le langage : entre 15 et 25 %. Le paquet de la séance n'est pas un accident isolé. Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities, figure 1, Krishna et al., CC BY 4.0"
           - titre: "La notion : trois défauts, et pourquoi l'outillage ne les attrape pas"
             texte: >-
               Les cinq séances précédentes ont construit des garde-fous, et il faut dire clairement ce
@@ -2312,6 +2347,9 @@ blocs:
 
               La troisième parade est le découpage, posé en partie II : un diff de mille deux cents
               lignes ne se relit pas, quelle que soit la méthode. La fin de la séance y revient.
+            figures:
+              - nom: source-taille-du-modele-et-paquets.png
+                legende: "Le taux de paquets inventés selon la taille du modèle : il baisse avec la taille, sans jamais tomber à zéro. Un modèle plus gros réduit le défaut, il ne dispense pas du contrôle. Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities, figure 3, Krishna et al., CC BY 4.0"
           - titre: "Trois contrôles sur une dépendance, dans cet ordre"
             texte: >-
               L'ordre compte, parce que le premier contrôle prend dix secondes et attrape le cas le plus
@@ -2430,6 +2468,8 @@ blocs:
             figures:
               - nom: vco-chaine-de-verification.svg
                 legende: "Cinq maillons, un par séance, et le dernier qu'aucun mécanisme ne remplace"
+              - nom: source-modele-emmental.png
+                legende: "Le modèle des tranches d'emmental : chaque contrôle a ses trous, et un défaut ne passe que si les trous s'alignent. La chaîne de vérification empile les tranches ; la relecture humaine est celle qu'aucune autre ne remplace. Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0"
           - titre: "À la main : chercher les trois défauts sur un vrai changement"
             texte: >-
               Une heure et demie. L'exercice est de provoquer les trois défauts plutôt que de les

@@ -17,6 +17,7 @@ description: >-
 couverture: couverture-vibecoding-soutenance.svg
 tags: [Vibecoding, Soutenance, Preuves, Revue de dépôt, Retour d'expérience]
 card_gradient: Purple
+acces_limite_a_la_cohorte: true
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
@@ -99,6 +100,8 @@ blocs:
             figures:
               - nom: vcf-trois-questions-de-la-soutenance.svg
                 legende: "Les trois questions d'une soutenance, et le travail des neuf parties qui y répond"
+              - nom: source-pr-d-agent.png
+                legende: "Une pull request ouverte par un agent : résumé, changements, vérification, tests. Elle parle du dépôt à votre place ; la relire avant la soutenance, c'est vérifier qu'elle dit ce que vous diriez. How AI Agents Refactor, and How We Perceive It, figure 1, AlOmar et al., CC0"
           - titre: "Relire un diff d'agent : l'ordre compte"
             texte: >-
               Un diff se lit dans l'ordre des fichiers quand on a le temps. Vous ne l'avez pas, et
@@ -132,6 +135,8 @@ blocs:
             figures:
               - nom: vcf-relire-un-diff-d-agent.svg
                 legende: "L'ordre de lecture d'un diff d'agent, de ce qui coûte le plus cher à rater vers ce qui se rattrape"
+              - nom: source-pourquoi-les-agents-remanient.png
+                legende: "Les agents remanient surtout pour la lisibilité et la maintenabilité, rarement pour réutiliser. Dans un diff d'agent, les changements « de propreté » sont nombreux ; ils se lisent après ceux qui touchent le comportement. Agentic Refactoring: An Empirical Study of AI Coding Agents, figure 4, Horikawa et al., CC BY 4.0"
           - titre: "Les commandes qui montrent ce que vous cherchez"
             texte: >-
               Trois commandes suffisent pour la revue d'aujourd'hui, et aucune n'est propre à un
@@ -417,6 +422,9 @@ blocs:
 
               La démonstration prouve qu'un chemin est utilisable, et ce chemin seul. C'est la plus
               convaincante des quatre, et la plus étroite.
+            figures:
+              - nom: source-nombre-de-tests-et-mutations.png
+                legende: "Le nombre de tests ne prouve presque rien : la corrélation entre la taille d'une suite générée et sa capacité à détecter des fautes est proche de zéro. Dites ce que chaque famille prouve, pas combien elle compte. Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study), figure 2, Zhao et al., CC BY 4.0"
             tableaux:
               - titre: "Les quatre familles, ce qu'elles prouvent, et la question qu'elles laissent"
                 entetes: ["Famille", "Ce qu'elle prouve", "Ce qu'elle laisse ouvert"]
@@ -446,6 +454,8 @@ blocs:
                 legende: "Ce qu'une alerte doit traverser avant de devenir une décision : la séance 03 reprend cet ordre"
               - nom: vcq-cinq-signatures-dans-un-diff.svg
                 legende: "Les cinq signatures d'un test désarmé : trois d'entre elles produisent une suite verte sans rien exécuter"
+              - nom: source-facons-de-tricher.png
+                legende: "Comment un vert peut mentir, classé à partir de transcriptions d'agents : tests modifiés, opérateur surchargé, état caché, cas testé traité à part. Rejouer, c'est aussi regarder si les tests ont changé. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases, figure 5, Zhong et al., CC BY 4.0"
           - titre: "Le chiffre de couverture, dit honnêtement"
             texte: >-
               La couverture mesure les lignes exécutées pendant la suite. Elle ne mesure ni la
@@ -459,6 +469,9 @@ blocs:
               Si vous donnez un chiffre, donnez aussi sa portée : sur quel dossier, et obtenu
               comment. Un pourcentage sans portée se retourne contre celui qui l'annonce, parce que
               la question suivante est toujours la même : sur quoi ?
+            figures:
+              - nom: source-couverture-et-mutations.png
+                legende: "La couverture dit quelles lignes ont été exécutées, et à peine si les fautes sont détectées. Le chiffre se donne, avec cette limite dite en même temps. Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study), figure 3, Zhao et al., CC BY 4.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : rejouer la veille au soir et ne plus rien toucher. L'intention est bonne,
@@ -652,6 +665,9 @@ blocs:
 
               La conséquence pratique est celle de l'histoire ci-dessus. Trier par le chiffre
               affiché, c'est trier par ce qu'un outil sait de vous, c'est-à-dire rien.
+            figures:
+              - nom: source-matrice-des-risques.png
+                legende: "Une alerte se place sur deux axes, l'impact et la probabilité, et c'est la case qui donne la priorité. Trente-sept alertes rouges ne font pas trente-sept urgences. Risk matrix diagram, Peter Gladdish, CC BY 4.0"
           - titre: "Les quatre filtres, dans l'ordre"
             texte: >-
               La sévérité d'abord, mais seulement comme point d'entrée : elle vous dit ce que la
@@ -669,6 +685,9 @@ blocs:
               L'impact métier enfin, et c'est le seul qui parle à votre utilisateur. Qui perd quoi,
               et pendant combien de temps ? Une fuite de la liste des prix n'a pas le même poids
               qu'une fuite du fichier des patients, et aucun outil ne connaît cette différence.
+            figures:
+              - nom: source-severite-declaree.png
+                legende: "La sévérité déclarée de failles réelles : surtout moyenne. Les filtres de la séance, exposition et impact métier, servent à trancher dans cette masse. Broken Object Level Authorization in the Wild, figure 10, Bandana Kaur, CC BY 4.0"
             tableaux:
               - titre: "La même alerte, lue par les quatre filtres"
                 entetes: ["Filtre", "Dépendance de mise en forme", "Chemin du formulaire public"]
@@ -697,6 +716,8 @@ blocs:
                 legende: "Une dette décidée et écrite n'est pas une dette subie : c'est la même ligne de code, et deux situations différentes"
               - nom: vcf-fiche-de-limite-connue.svg
                 legende: "Les cinq lignes d'une limite écrite, et l'exemple complet d'un export qui échoue au delà d'un seuil"
+              - nom: source-trois-dettes.png
+                legende: "Une limite connue non écrite devient de la dette d'intention : la raison disparaît avec la personne qui la connaissait. L'écrire, c'est la rendre lisible par la suivante. From Technical Debt to Cognitive and Intent Debt: Rethinking Software Health in the Age of AI, figure 1, Margaret-Anne Storey, CC BY 4.0"
           - titre: "Ce qui se corrige maintenant, et ce qui s'écrit"
             texte: >-
               La règle ne doit pas dépendre de votre état du moment. Elle tient en trois cas.
@@ -958,6 +979,8 @@ blocs:
             figures:
               - nom: vcf-expliquer-le-code-qu-on-livre.svg
                 legende: "Réciter le nom d'une fonction, ou dire où la décision se prend et pourquoi là : la différence tient en un mot"
+              - nom: source-architecture-hexagonale.png
+                legende: "Expliquer l'architecture tient en une figure : le cœur, les adaptateurs, le sens des dépendances. Si vous pouvez dire pourquoi chaque flèche va vers le centre, vous n'avez pas besoin de réciter. Hexagonal Architecture, Cth027, CC BY-SA 4.0"
           - titre: "Justifier les droits accordés à l'agent"
             texte: >-
               La question ne sera pas « avez-vous restreint les droits de l'agent ». Elle sera
@@ -977,6 +1000,8 @@ blocs:
             figures:
               - nom: vcf-justifier-un-droit-accorde.svg
                 legende: "Quatre droits, et la phrase qui défend chacun : ce qu'il permet, et ce qui le borne"
+              - nom: source-skills-et-privileges.png
+                legende: "Les droits accordés à l'agent, rangés de la lecture à l'administration. Le jury attend qu'on justifie chaque marche montée, et qu'on dise lesquelles on a refusées. FORTIS: Benchmarking Over-Privilege in Agent Skills, figure 1, Li et al., CC BY 4.0"
           - titre: "Les preuves de sécurité, dites en une minute"
             texte: >-
               La partie VII a modélisé les menaces, la VIII a mis les contrôles en chaîne, la séance
@@ -995,6 +1020,9 @@ blocs:
 
               Ce qui ne se dit pas en soutenance : « l'application est sécurisée ». Personne ne peut
               le prouver, et la phrase révèle surtout qu'on n'a pas compris la question.
+            figures:
+              - nom: source-defense-en-profondeur-mcp.png
+                legende: "Les contrôles qu'on peut placer autour d'un agent et de ses outils. En une minute, on en cite trois, ceux qu'on a réellement posés, et la preuve qu'ils tiennent. Enterprise-Grade Security for the Model Context Protocol (MCP), figure 2, Narajala et Habler, CC BY 4.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : répéter la démonstration jusqu'à la connaître par cœur, puis la jouer sans

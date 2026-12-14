@@ -17,6 +17,7 @@ description: >-
 couverture: couverture-vibecoding-securite-en-fonctionnement.svg
 tags: [Vibecoding, DAST, API, CI/CD, Remédiation]
 card_gradient: Orange
+acces_limite_a_la_cohorte: true
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
@@ -144,6 +145,8 @@ blocs:
             figures:
               - nom: vcu-ce-que-sast-manque.svg
                 legende: "Les forces et les faiblesses de l'analyse statique, telles que la page de l'OWASP les énumère"
+              - nom: source-sortie-d-analyse-statique.png
+                legende: "Ce que rend une analyse statique : une règle, un message, un fichier et une ligne. Elle a lu le code sans l'exécuter ; elle dit où une donnée non fiable arrive, pas si quelqu'un peut l'y amener en production. Assessing the Security of GitHub Copilot Generated Code, figure 1, Majdinasab et al., CC BY 4.0"
           - titre: "Les secrets : le fichier se corrige, l'historique ne s'oublie pas"
             texte: >-
               Une clé d'envoi de SMS entre dans un commit un mardi de mars. En juin, quelqu'un la
@@ -169,6 +172,8 @@ blocs:
             figures:
               - nom: vcu-secret-dans-l-historique.svg
                 legende: "Quatre dates : la clé entre, la ligne disparaît, l'historique la garde, la rotation ferme la fuite"
+              - nom: source-secrets-dans-un-ticket.png
+                legende: "Des jetons collés dans un ticket public. Le détecteur de secrets les repère dans le texte ; il ne peut rien pour ceux déjà publiés, qui se révoquent avant de s'effacer. IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports, figure 2, Rahman et al., CC BY 4.0"
             code:
               - titre: "Les deux modes de gitleaks, relevés dans sa documentation le 10 décembre 2026"
                 langage: bash
@@ -288,6 +293,8 @@ blocs:
             figures:
               - nom: vcu-angle-mort-croise.svg
                 legende: "Quatre familles en colonnes, quatre défauts en rangées : la dernière rangée n'a personne"
+              - nom: source-modele-emmental.png
+                legende: "Quatre familles d'outils, quatre tranches : chacune a ses trous. L'angle mort qu'elles partagent, la règle métier mal écrite, passe à travers toutes, et seule une personne qui connaît le métier le voit. Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : prendre le nombre d'alertes pour une mesure de la sécurité. Un outil
@@ -547,6 +554,9 @@ blocs:
               citez une entrée : les numéros ont bougé entre les deux, et l'exposition excessive
               de données, qui avait son propre rang en 2019, est aujourd'hui fondue dans
               l'entrée 3 avec l'affectation de masse.
+            figures:
+              - nom: source-requete-reponse-api.png
+                legende: "Une interface de programmation n'a pas d'écran pour cacher un bouton : chaque requête arrive nue, avec son chemin et ses paramètres. C'est pourquoi elle a sa propre liste de défauts. Web API diagram, I.hate.spam.mail.here, CC0"
             tableaux:
               - titre: "Les dix entrées de l'édition 2023, et ce que chacune nomme"
                 entetes: ["Rang", "Intitulé d'origine", "Ce qu'elle nomme"]
@@ -615,6 +625,10 @@ blocs:
             figures:
               - nom: vcu-bola-un-identifiant.svg
                 legende: "La même requête, un chiffre changé : le serveur répond encore, parce qu'une phrase manque"
+              - nom: source-autorisation-horizontale.png
+                legende: "84 failles d'autorisation au niveau de l'objet, déclarées dans des programmes de prime aux bogues : 86 % sont horizontales, un utilisateur atteint l'objet d'un autre utilisateur du même rang. Broken Object Level Authorization in the Wild, figure 5, Bandana Kaur, CC BY 4.0"
+              - nom: source-identifiants-sequentiels.png
+                legende: "Les identifiants exploités dans ces failles : l'entier séquentiel en tête. Le test de la séance consiste exactement à changer ce chiffre et à regarder ce que le serveur répond. Broken Object Level Authorization in the Wild, figure 8, Bandana Kaur, CC BY 4.0"
           - titre: "Autorisation au niveau de la fonction : on change de verbe, pas d'identifiant"
             texte: >-
               L'entrée 5 est la jumelle de la première, et on les confond souvent. La première
@@ -1013,6 +1027,8 @@ blocs:
             figures:
               - nom: vcu-bareme-cvss-4.svg
                 legende: "Les quatre groupes de métriques du barème, et les tranches qualitatives de ses notes"
+              - nom: source-severite-declaree.png
+                legende: "La sévérité attribuée aux mêmes failles par les programmes qui les ont reçues : surtout moyenne, un tiers seulement élevée ou critique. Une note de sévérité décrit la faille ; elle ne dit pas encore quoi faire en premier. Broken Object Level Authorization in the Wild, figure 10, Bandana Kaur, CC BY 4.0"
             tableaux:
               - titre: "Les tranches qualitatives du barème, telles que sa spécification les donne"
                 entetes: ["Nom de la tranche", "Intervalle de notes", "Ce que l'intervalle permet de dire"]
@@ -1044,6 +1060,8 @@ blocs:
             figures:
               - nom: vcu-severite-n-est-pas-priorite.svg
                 legende: "Ce que la note de base mesure, ce qu'elle ne mesure pas, et la section du guide qui le dit"
+              - nom: source-matrice-des-risques.png
+                legende: "Une priorité croise au moins deux axes, et la sévérité n'en est qu'un. Ce que vous ferez d'une alerte dépend de la case, pas seulement de sa hauteur. Risk matrix diagram, Peter Gladdish, CC BY 4.0"
           - titre: "Exploitabilité : une prévision et un constat, qui ne disent pas la même chose"
             texte: >-
               Deux sources publiques répondent à la deuxième question, et les confondre fait
@@ -1111,6 +1129,9 @@ blocs:
               lendemain ? », et notez la réponse dans ses propres mots. C'est cette phrase, et non
               une note, qui justifiera plus tard d'avoir passé une demi-journée sur une alerte et
               pas sur une autre.
+            figures:
+              - nom: source-exfiltration-par-message.png
+                legende: "L'impact métier, concrètement : des clés d'accès parties sur une messagerie. La note technique est la même que l'alerte voisine ; ce qui change, c'est ce que l'entreprise perd si elle se réalise. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits, figure 4, Radosevich et Halloran, CC BY 4.0"
           - titre: "Rendre la décision : un mot, une échéance, un nom"
             texte: >-
               Une fois les quatre questions posées, la décision se note en un mot. La méthode
@@ -1446,6 +1467,9 @@ blocs:
               pas de version de l'histoire où une clé en clair dans un fichier est acceptable, et
               c'est pour cela que ce contrôle peut bloquer dès le premier jour, sans la période
               d'observation que les autres demandent.
+            figures:
+              - nom: source-secrets-dans-un-ticket.png
+                legende: "Un secret repéré pendant la frappe, avant d'être envoyé : c'est le seul défaut qu'il faut arrêter avant même le commit, parce qu'une fois poussé il est déjà copié ailleurs. IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports, figure 2, Rahman et al., CC BY 4.0"
           - titre: "Un crochet local se contourne, une porte serveur ne se contourne pas"
             texte: >-
               C'est la distinction que l'atelier de Bouaké avait manquée, et elle n'est pas une
@@ -1468,6 +1492,8 @@ blocs:
             figures:
               - nom: vcu-crochet-contourne.svg
                 legende: "Le même contrôle aux deux endroits : l'un sert le confort, l'autre sert la garantie"
+              - nom: source-flux-git.png
+                legende: "Le dépôt local et le dépôt distant : tout ce qui se passe à gauche est entre les mains du développeur, crochets compris. Une porte qui ne se contourne pas se pose à droite, sur le serveur. Git data flow, Lbhtw, CC BY-SA 3.0"
           - titre: "Un seul fichier, joué aux deux endroits"
             texte: >-
               Le gestionnaire de crochets le plus répandu s'appelle pre-commit, et sa documentation
@@ -1814,6 +1840,9 @@ blocs:
               produit un qui casse quelque chose qu'aucun test ne regardait. La seconde : avec la
               fusion automatique sur chaîne verte, votre produit ne vaut plus que ce que valent vos
               tests. C'est un pari, et il faut le prendre en connaissance de cause.
+            figures:
+              - nom: source-pr-d-agent.png
+                legende: "Une pull request de remaniement ouverte par un agent : résumé, liste de changements, vérification, tests, deux relecteurs. Tout y est bien rangé, ce qui ne dit pas que quelqu'un l'a lue. How AI Agents Refactor, and How We Perceive It, figure 1, AlOmar et al., CC0"
           - titre: "Ce que le mode non interactif change vraiment"
             texte: >-
               Lancer l'agent sans interface se fait avec une option, `-p`, ou sa forme longue
@@ -1880,6 +1909,8 @@ blocs:
             figures:
               - nom: vcu-trois-garde-fous.svg
                 legende: "Quatre options documentées, ce que chacune borne, et le mode qui n'est pas un garde-fou"
+              - nom: source-quatre-points-d-interception.png
+                legende: "Les garde-fous d'un agent dans une chaîne s'appliquent à des endroits différents : autour de l'outil, à la passerelle, sur le réseau, au crochet. Chacun borne ce qu'il voit, et rien de plus. One Policy, Four Interception Points: Differential Testing of Agent Governance, figure 1, Animesh Shaw, CC BY 4.0"
             code:
               - titre: "Un appel non interactif borné, options relevées dans la documentation le 10 décembre 2026"
                 langage: bash
@@ -2080,6 +2111,8 @@ blocs:
             figures:
               - nom: vcu-humain-qui-fusionne.svg
                 legende: "Quatre étapes, et la seule qui ne s'automatise pas : celle qui engage quelqu'un"
+              - nom: source-pause-validation-humaine.png
+                legende: "Un flux d'agent qui s'arrête sur le cas à risque et attend une personne avant de reprendre. Dans la chaîne de la séance, ce point d'arrêt est la fusion : l'agent propose, la chaîne vérifie, une personne décide. Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2, Pearson et al., CC BY 4.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : fusionner automatiquement sur chaîne verte. C'est le choix de l'école

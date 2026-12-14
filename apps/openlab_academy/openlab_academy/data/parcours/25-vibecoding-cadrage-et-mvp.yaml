@@ -125,6 +125,8 @@ blocs:
             figures:
               - nom: vcp-utilisateur-nomme.svg
                 legende: "Trois personnes au même écran : ni le même geste, ni la même urgence"
+              - nom: source-persona-femi.png
+                legende: "Un utilisateur nommé, pas « l'utilisateur » : âge, métier, ville, appareils, forfait, et ce qu'il fait de ses journées. C'est le niveau de précision qui permet de contester un brief. New Readers User persona, Femi, Nigeria, Reboot et la Wikimedia Foundation, CC BY-SA 3.0"
           - titre: "La valeur n'est pas la fonctionnalité"
             texte: >-
               Trois maillons, et un seul se mesure. Ce qu'on construit : un écran de saisie qui
@@ -199,6 +201,9 @@ blocs:
               03 des récits et des règles, la séance 04 des écrans et leurs états, la séance 05 un
               contrat visuel. Rien de ce qui suit n'est inventé en cours de route, et c'est l'intérêt
               d'avoir écrit la première page avant de toucher au reste.
+            figures:
+              - nom: source-lean-canvas.png
+                legende: "Un brief d'une page sous une autre forme : le problème et les clients d'abord, la proposition de valeur au centre, la solution et les mesures ensuite. Chaque case appelle une phrase qu'un fait peut démentir. Lean Canvas, Ash Maurya, CC BY-SA 3.0"
             tableaux:
               - titre: "Le brief, et le fait qui contredirait chaque ligne"
                 entetes: ["Ligne du brief", "Ce qu'elle dit", "Le fait qui la rendrait fausse"]
@@ -418,6 +423,9 @@ blocs:
               deux à l'intérieur du lot, parce qu'il dit où couper. « Saisir un prix » ne vous apprend
               rien sur l'écart de caisse. « Saisir, totaliser, clôturer » vous apprend si l'écart venait
               bien de la recopie des prix, et c'était toute l'hypothèse du brief.
+            figures:
+              - nom: source-cycle-lean-startup.png
+                legende: "Le cycle d'où vient le mot MVP : une hypothèse, un prototype qui la met à l'épreuve, une mesure, puis la décision de garder ou de jeter l'idée. Minimal veut dire le plus petit lot qui permet d'apprendre. Lean-StartUp-Cycle, Antonsk, CC BY-SA 4.0"
           - titre: "Quatre sorts, et un seul qui engage"
             texte: >-
               Indispensable : sans lui, le résultat attendu du brief ne se produit pas. Utile : le lot
@@ -438,6 +446,8 @@ blocs:
             figures:
               - nom: vcp-quatre-sorts-du-backlog.svg
                 legende: "Quatre sorts, la part tenable du premier, et le sens dans lequel ils se négocient"
+              - nom: source-modele-de-kano.png
+                legende: "Le modèle de Kano : un besoin de base ne fait plaisir à personne quand il est là, mais son absence mécontente tout le monde ; c'est lui qu'on ne retire jamais d'un lot. Kano Model, Craigwbrown, CC BY-SA 3.0"
           - titre: "Découper en tranches, non en couches"
             texte: >-
               La découpe par couches est la plus naturelle et la pire : tous les écrans, puis toute
@@ -776,6 +786,8 @@ blocs:
             figures:
               - nom: vcp-critere-executable.svg
                 legende: "Les trois mots-clés d'un critère, et l'exemple du fil rouge dans cette forme"
+              - nom: source-scenario-gherkin.png
+                legende: "Un ticket réel, puis le scénario qu'on en tire : étant donné un état, quand un seul geste, alors un résultat qu'on observe. Le critère peut échouer, c'est ce qui en fait un critère. From Bugs to Benefits: Improving User Stories by Leveraging Crowd Knowledge with CrUISE-AC, figure 3, Schwedt et Ströder, CC BY 4.0"
           - titre: "Critère ou préférence : le test est la contradiction"
             texte: >-
               Un critère peut échouer. Une préférence ne peut que déplaire. Toute la différence est là.
@@ -813,6 +825,8 @@ blocs:
             figures:
               - nom: vcp-recit-trop-gros.svg
                 legende: "Un récit de deux semaines coupé en trois morceaux, chacun servant une personne nommée"
+              - nom: source-carte-des-recits.png
+                legende: "La carte des récits utilisateur : les activités métier en haut, le parcours de l'utilisateur au milieu, les détails dessous, rangés par itération. Le MVP est une ligne horizontale, pas une colonne. Cartographie de récits utilisateur, Cth027, CC BY-SA 4.0"
           - titre: "Les règles métier se dessinent avant de s'écrire"
             texte: >-
               Les bogues se cachent dans les règles à seuils, et surtout aux bornes, c'est-à-dire à la
@@ -927,6 +941,9 @@ blocs:
               `CLAUDE.md` sera respectée. C'est du contexte, et le contexte s'oublie, se contredit, se
               tronque. Une règle qui ne doit jamais être violée a besoin d'un test, et la partie IV
               l'écrira. Ici, on écrit la règle pour que le test ait quelque chose à vérifier.
+            figures:
+              - nom: source-critere-rejete.png
+                legende: "Un critère d'acceptation écrit par un modèle, bien formé et plausible, et rejeté par tous les experts qui l'ont relu : il fixe un taux et un montant exacts que le récit ne demandait pas. From Bugs to Benefits: Improving User Stories by Leveraging Crowd Knowledge with CrUISE-AC, figure 7, Schwedt et Ströder, CC BY 4.0"
           - titre: "Résumé de la séance"
             texte: >-
               Respecter la forme classique d'un récit ne suffit pas. Un rôle qui ne désigne personne,
@@ -1108,6 +1125,9 @@ blocs:
               La différence se joue en une phrase et un bouton. « Vous n'avez encore aucune
               facture » dit la situation. « Importer un fichier » dit la suite. Sans eux, la même
               page oblige l'utilisateur à deviner, et la moitié des gens devinent mal.
+            figures:
+              - nom: source-maquette-liste-vide.png
+                legende: "Ce que donne une liste quand rien n'a été prévu pour le vide : un tableau sans ligne, sans phrase, sans bouton. L'utilisateur ne sait pas si c'est une panne ou s'il n'y a rien. Wireframe Example, BadSprad, CC BY-SA 4.0"
           - titre: "L'erreur dit ce qui s'est passé, et comment reprendre"
             texte: |
               Un message d'erreur utile nomme ce qui a échoué et ce que l'utilisateur peut faire.
@@ -1120,6 +1140,9 @@ blocs:
               l'utilisateur peut corriger, comme un champ mal rempli, de ce qu'il ne peut pas
               corriger, comme un service indisponible. Les deux ne demandent pas la même phrase, et
               surtout pas le même bouton.
+            figures:
+              - nom: source-erreur-generique.png
+                legende: "Le message d'erreur que cette section refuse, tel qu'on le rencontre encore : « An error occurred. », ni ce qui a échoué, ni ce qu'on peut faire, et deux boutons qui ne disent pas ce qu'ils font. Generic error message, Andreia Gaita et OmegaFallon, Public domain"
             tableaux:
               - titre: "Ce que chaque état doit porter"
                 entetes: ["État", "Ce qu'on affiche", "Ce qu'on n'affiche jamais"]
@@ -1405,6 +1428,9 @@ blocs:
               bordure rouge : la couleur seule ne porte jamais une information. Quant aux images,
               celles qui décorent prennent un texte alternatif vide, et celles qui informent
               portent ce qu'elles disent, pas leur nom de fichier.
+            figures:
+              - nom: source-plage-braille.png
+                legende: "Une plage braille de quarante cellules : ce que l'écran affiche y arrive en relief, à condition que la page dise ce qu'elle contient. Un champ sans libellé ne s'y lit pas. Plage braille, Sebastien.delorme, CC BY-SA 3.0"
             tableaux:
               - titre: "Cinq omissions que l'agent fait par défaut"
                 entetes: ["Ce qu'il écrit", "Ce qui manque", "Ce qu'on demande à la place"]
@@ -1460,6 +1486,8 @@ blocs:
             figures:
               - nom: frontiere-donnee-consigne.svg
                 legende: "La frontière posée en partie II, et qui vaut aussi pour une maquette : elle entre comme donnée"
+              - nom: source-maquettes-fidelite.png
+                legende: "Deux maquettes du même écran de connexion, de la plus sommaire à la plus fidèle : à donner à l'agent comme référence de disposition et d'états, pas comme une liste d'ordres. Wireframe mockup prototype, Alexandruionascu, CC BY-SA 4.0"
           - titre: "Ce que l'agent comble sans le dire"
             texte: |
               Le danger n'est pas que l'agent refuse de traiter ce qui manque. C'est qu'il le
