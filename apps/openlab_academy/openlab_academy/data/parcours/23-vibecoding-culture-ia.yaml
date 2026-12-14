@@ -128,6 +128,8 @@ blocs:
             figures:
               - nom: anatomie-llm.svg
                 legende: "Du texte au morceau de texte suivant : le seul calcul que fait un modèle de langage"
+              - nom: source-ia-ensembles-emboites.png
+                legende: "Les quatre mots en cercles emboîtés, de l'intelligence artificielle entière à l'IA générative, chacun avec sa définition en une phrase : le même ordre que cette section, du plus large au plus étroit. Unraveling AI Complexity, Lily Popova Zhuhadar, CC BY-SA 4.0"
             tableaux:
               - titre: "Les quatre mots, du plus large au plus étroit"
                 entetes: ["Le mot", "Ce qu'il désigne", "Un exemple qui n'est pas dans le cercle suivant"]
@@ -170,6 +172,10 @@ blocs:
                 legende: "Agir, recevoir un score, recommencer : la boucle qui maximise la mesure et non l'intention"
               - nom: trois-temps-entrainement.svg
                 legende: "Les trois temps qui séparent un modèle de base d'un assistant qui suit des instructions"
+              - nom: source-types-apprentissage.png
+                legende: "Les mêmes ensembles, vus par une revue médicale : sous l'apprentissage automatique, les familles d'apprentissage, supervisé, non supervisé et par renforcement, plus le semi-supervisé que cette séance laisse de côté. The relationship and main types of artificial intelligence, machine learning and deep learning, Wang et al., CC BY 4.0"
+              - nom: source-apprentissage-supervise.png
+                legende: "L'apprentissage supervisé en quatre temps : des observations étiquetées, partagées entre un lot d'entraînement et un lot de test, un modèle ajusté sur le premier puis mesuré sur le second. Supervised machine learning in a nutshell, EpochFail, CC BY-SA 4.0"
           - titre: "À la main : classer dix phrases du quotidien"
             texte: >-
               Prenez une feuille, deux colonnes. Dans la première, recopiez les dix affirmations
@@ -421,6 +427,8 @@ blocs:
             figures:
               - nom: cinq-phrases-jeton-suivant.svg
                 legende: "Le modèle ne produit qu'une chose : le jeton suivant, puis recommence avec sa propre sortie"
+              - nom: source-jetons-deux-encodeurs.png
+                legende: "Le même nombre à quatre chiffres, découpé autrement selon l'encodeur : le compte de jetons dépend de l'outil qui découpe, pas seulement du texte. Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs, figure 3, Singh et Strouse, CC BY 4.0"
             tableaux:
               - titre: "Ce qui coûte cher en jetons, et pourquoi"
                 entetes: ["Ce que vous envoyez", "Le coût relatif", "La raison"]
@@ -479,6 +487,8 @@ blocs:
             figures:
               - nom: tarif-entree-sortie.svg
                 legende: "Entrée et sortie ne se facturent pas au même prix, et l'écart décide de l'architecture"
+              - nom: source-consommation-requetes-ia.png
+                legende: "Le contexte se paie aussi en énergie : une requête ordinaire estimée à 0,3 Wh, une entrée de 7 500 mots à 2,5 Wh, une entrée de 75 000 mots à 40 Wh. C'est la longueur de l'entrée, pas la question, qui fait monter la note. Electricity consumption of individual AI queries, Hannah Ritchie, CC BY 4.0"
             tableaux:
               - titre: "Les trois chiffres d'un chiffrage, et où les trouver"
                 entetes: ["Le chiffre", "Comment l'obtenir", "L'erreur courante"]
@@ -966,6 +976,9 @@ blocs:
               Il a produit la suite la plus vraisemblable, et une signature de fonction plausible
               ressemble beaucoup à une signature de fonction réelle. Rien dans son calcul ne distingue
               les deux.
+            figures:
+              - nom: source-reference-inexistante.png
+                legende: "Une adresse d'article donnée à résumer, et un résumé assuré en retour : le modèle n'a pas lu de page, il a déduit un contenu plausible des mots de l'adresse. ChatGPT hallucination, Yilku1, Public domain"
           - titre: "La notion : pourquoi l'invention a le même visage que le savoir"
             texte: >-
               Un modèle de langage produit, à chaque pas, une distribution de probabilités sur le jeton
@@ -990,6 +1003,8 @@ blocs:
                 legende: "La température ne corrige rien : elle resserre ou étale le tirage du jeton suivant"
               - nom: source-echantillonnage-mesure.png
                 legende: "Le tirage du jeton suivant, et ce que les réglages y changent. Top token probabilities, chain of thought response only, for GPT-OSS (20b), Hjhornbeck, CC BY-SA 4.0"
+              - nom: source-hallucination-gpt-fr.png
+                legende: "Une question sans réponse vraie, et un récit complet en retour, avec un personnage nommé : rien dans le ton ni dans la forme ne signale que tout est inventé. Hallucination GPT, Lobepaq, CC BY-SA 4.0"
           - titre: "Trois défauts qu'on confond, et trois corrections différentes"
             texte: >-
               Le mot « hallucination » recouvre trois choses distinctes, et les confondre conduit à
@@ -1275,6 +1290,10 @@ blocs:
                 legende: "Penser, agir, observer, recommencer : la boucle, et les quatre endroits où elle s'arrête"
               - nom: trace-react.svg
                 legende: "La même boucle, déroulée sur un cas réel : trois lignes par tour, et rien d'autre"
+              - nom: source-architecture-agent.png
+                legende: "Le découpage d'un panorama publié en 2023 : profil, mémoire, planification, action. Il nomme autrement les pièces de cette section, et range les outils sous l'action. A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
+              - nom: source-taxonomie-outils.png
+                legende: "Intégrer l'outil, le choisir, l'utiliser : les trois questions que pose l'outillage d'un agent, entre les méthodes à agent seul et les méthodes à plusieurs agents. LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios, figure 2, Zhao et al., CC BY 4.0"
           - titre: "L'outil est d'abord une surface d'attaque"
             texte: >-
               Un outil donné à un agent est une fonction que du texte peut déclencher. Cette phrase
@@ -1325,6 +1344,8 @@ blocs:
             figures:
               - nom: cinq-niveaux-autonomie.svg
                 legende: "De la suggestion à l'action autonome : cinq niveaux, et ce que chacun exige"
+              - nom: source-boucle-react.png
+                legende: "La boucle déroulée par ceux qui l'ont nommée : la même question traitée sans raisonnement, avec raisonnement seul, avec action seule, puis avec les deux entrelacés, et la seule colonne qui aboutit. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0"
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.

@@ -141,6 +141,8 @@ blocs:
             figures:
               - nom: contrat-tache-rapport.svg
                 legende: "Une tâche confiée, un rapport attendu : ce que le contrat fixe des deux côtés"
+              - nom: source-cycle-ingenierie-prompt.png
+                legende: "Le cycle que décrit le plus large panorama publié sur le prompting : un gabarit, le modèle, l'extraction de la réponse, puis une fonction d'utilité qui juge, et l'on retouche le gabarit tant que les attendus ne sont pas atteints. Sans critère, cette dernière case reste vide. The Prompt Report, figure 1.4, Schulhoff et al., CC BY 4.0"
           - titre: "Montrer plutôt que décrire : exemples et contre-exemples"
             texte: >-
               Un exemple vaut trois paragraphes de description, et un contre-exemple vaut un exemple.
@@ -161,6 +163,8 @@ blocs:
             figures:
               - nom: techniques-prompting.svg
                 legende: "Les techniques qui tiennent à la mesure, et le gain qu'on peut en attendre"
+              - nom: source-six-decisions-exemples.png
+                legende: "Six décisions pour choisir ses exemples, chacune avec un bon cas en vert et un mauvais en rouge : nombre, ordre, équilibre des étiquettes, justesse des étiquettes, format commun, proximité avec le cas traité. Les auteurs préviennent que ces recommandations ne valent pas pour toutes les tâches. The Prompt Report, figure 2.3, Schulhoff et al., CC BY 4.0"
           - titre: "Demander les hypothèses, et le plan avant le code"
             texte: >-
               Deux consignes changent plus de choses que tout le reste, et chacune tient en une
@@ -407,6 +411,8 @@ blocs:
             figures:
               - nom: vc-cinq-phases.svg
                 legende: "Les cinq phases, et le critère de sortie qui autorise à passer à la suivante"
+              - nom: source-cycle-conception.png
+                legende: "Le même découpage hors du logiciel : définir le problème, chercher, planifier, prototyper, tester, puis présenter. Chaque étape a sa sortie avant la suivante, comme les cinq phases de cette séance. Engineering design process, Bennett Brown, CC BY 4.0"
             tableaux:
               - titre: "Les cinq phases, et ce qui doit être vrai pour passer à la suivante"
                 entetes: ["Phase", "Ce qu'on demande", "Le critère de sortie"]
@@ -696,6 +702,9 @@ blocs:
               mobile money » est une règle durable. « La vente numéro 42 ne s'affiche pas dans la
               liste » est du contexte de tâche. La spécification complète des écrans est un
               document de référence.
+            figures:
+              - nom: source-hierarchie-memoire.png
+                legende: "La hiérarchie de la mémoire d'un ordinateur : en haut, peu de place, très rapide et très cher ; en bas, beaucoup de place, lent et bon marché. La fenêtre de contexte est le haut de la pyramide, et ce qui y entre doit le mériter. Computer Memory Hierarchy, Dan Lash, Public domain"
             tableaux:
               - titre: "Trois natures, trois endroits, trois durées de vie"
                 entetes: ["Nature", "Où elle se range", "Combien de temps elle vit"]
@@ -755,6 +764,8 @@ blocs:
             figures:
               - nom: decoupage-documents.svg
                 legende: "Découper sans perdre le sens : ce qu'un extrait doit emporter avec lui"
+              - nom: source-schema-rag.png
+                legende: "Le même geste, automatisé : on découpe les documents, on cherche les passages utiles, et seul l'extrait retrouvé part vers le modèle, jamais le fichier entier. RAG schema, Gknor, CC BY-SA 4.0"
           - titre: "À la main : ouvrir la fenêtre et compter"
             texte: >-
               Cette mesure change la façon de travailler, et elle prend vingt minutes.
@@ -1104,6 +1115,8 @@ blocs:
             figures:
               - nom: vc-orienter-interdire-garantir.svg
                 legende: "Orienter, interdire, garantir : trois niveaux qu'on confond, et ce que chacun tient"
+              - nom: source-regles-sans-controle.png
+                legende: "Une étude de 870 consignes de sécurité écrites dans des fichiers CLAUDE.md : quel que soit le premier mot, toujours, jamais, ne pas, doit, seules 7 à 25 % d'entre elles sont appuyées par un contrôle intégré. La formulation ne dit pas si quelque chose bloque vraiment. When \"Do Not\" Is Not Deny: Security Rules in CLAUDE.md vs Built-In Controls, figure 3, Ting Yan, CC BY 4.0"
           - titre: "Ce qu'on écrit, et ce qui n'a rien à faire là"
             texte: >-
               Une instruction utile est concrète et vérifiable. « Écris du code propre » ne change
@@ -1131,6 +1144,8 @@ blocs:
             figures:
               - nom: cout-du-contexte.svg
                 legende: "Ce que coûte un fichier d'instructions, renvoyé à chaque session"
+              - nom: source-fichier-de-contexte.png
+                legende: "Un vrai fichier de contexte, relevé dans une étude de ces fichiers : une phrase sur le projet, la carte des dossiers, puis les deux commandes à respecter, formater et lancer les tests. Des commandes et des conventions, rien de vague. Agent READMEs: An Empirical Study of Context Files for Agentic Coding, figure 1, Chatlatanagulchai et al., CC BY 4.0"
           - titre: "À la main : écrire, puis mesurer l'écart"
             texte: >-
               La séance tient dans cette mesure, et elle demande une heure.
@@ -1373,6 +1388,8 @@ blocs:
             figures:
               - nom: vc-ordre-des-regles.svg
                 legende: "Refus, puis demande, puis autorisation : la première règle qui correspond décide"
+              - nom: source-controles-cites.png
+                legende: "Quand une consigne de CLAUDE.md est bien appuyée par un contrôle, c'est presque toujours une permission : un refus dans 69 % des cas, une demande dans 23 %, le bac à sable rarement. L'auteur précise que ces rapprochements n'ont pas été vérifiés à la main. When \"Do Not\" Is Not Deny: Security Rules in CLAUDE.md vs Built-In Controls, figure 4, Ting Yan, CC BY 4.0"
             tableaux:
               - titre: "Les trois décisions, et ce qu'elles coûtent"
                 entetes: ["Décision", "Ce qui se passe", "Ce qu'elle coûte"]
@@ -1554,6 +1571,9 @@ blocs:
               constatez que rien n'est écrit tant que vous n'avez pas approuvé le plan. Puis relisez le
               plan pour de vrai : on l'a vu en séance 02, un plan approuvé sans être lu ne protège de
               rien.
+            figures:
+              - nom: source-modele-emmental.png
+                legende: "Des couches de défense trouées, et l'incident qui passe quand les trous s'alignent : l'épreuve de cette section cherche le trou de chaque couche avant qu'un incident le trouve. Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0"
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -1767,6 +1787,8 @@ blocs:
             figures:
               - nom: vc-limites-des-quatre-filets.svg
                 legende: "Quatre filets, et ce que chacun laisse passer"
+              - nom: source-flux-git.png
+                legende: "Où vit chaque version : le répertoire de travail, l'index, le dépôt local, le dépôt distant, et les commandes qui font passer de l'un à l'autre. Tant qu'un état a été validé quelque part, il se retrouve. Git data flow, Lbhtw, CC BY-SA 3.0"
           - titre: "Les trois habitudes, et pourquoi la troisième est la plus dure"
             texte: >-
               Une branche par tâche, ouverte par `git switch -c` avant la première demande. Pas par
@@ -1819,6 +1841,8 @@ blocs:
             figures:
               - nom: python-rouge-puis-vert.svg
                 legende: "Rouge puis vert : le pas vérifiable qui mérite un point de validation"
+              - nom: source-branche-par-tache.png
+                legende: "Une branche coupée de la branche principale, le travail et ses reprises dessus, puis la fusion, et la branche supprimée pour que la tâche suivante reparte d'un état propre. Basic git branching workflow (GitLab), TheresNoTime, CC BY-SA 4.0"
           - titre: "Le diff qu'on ne relit pas : la vraie mesure"
             texte: >-
               Tout le monde dit relire les diffs. Voici comment savoir si c'est vrai chez vous.

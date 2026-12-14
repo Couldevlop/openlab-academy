@@ -106,6 +106,8 @@ blocs:
             figures:
               - nom: vcq-ou-vit-chaque-chose.svg
                 legende: "Six phrases d'un cahier de caisse, et la couche où chacune doit vivre"
+              - nom: source-architecture-propre-un-contexte.png
+                legende: "Le modèle du domaine au centre, les services et les interfaces de dépôt autour, les cas d'usage en couronne, les implémentations techniques à l'extérieur. Rien au centre ne connaît ce qui l'entoure. Clean Architecture + DDD, one context, Wikimedia Deutschland, CC0"
           - titre: "Un port, et ce qui se branche dessus"
             texte: >-
               Alistair Cockburn a publié le même principe en septembre 2005, sous le nom de ports et
@@ -127,6 +129,8 @@ blocs:
             figures:
               - nom: port-et-adaptateurs.svg
                 legende: "Un port, plusieurs adaptateurs : la figure vient d'un autre parcours, et la caisse se lit à la place de l'ERP"
+              - nom: source-inversion-des-dependances.png
+                legende: "L'inversion des dépendances en une figure : la couche haute déclare l'interface dont elle a besoin, la couche basse l'implémente. Le port appartient à celui qui s'en sert. DIPLayersPattern, Klodr, CC BY-SA 4.0"
           - titre: "La preuve par le test : sans base, sans réseau"
             texte: >-
               Voici le contrôle qui tranche, et il ne demande pas de relire une ligne de code. Prenez
@@ -146,6 +150,8 @@ blocs:
             figures:
               - nom: vcq-test-sans-base-ni-reseau.svg
                 legende: "La même règle selon qu'elle vit dans l'écran ou dans le domaine, et ce que coûte son test"
+              - nom: source-architecture-hexagonale.png
+                legende: "Parmi les adaptateurs branchés sur le cœur, un script de test. C'est la preuve de la séance : si la règle se teste par cet adaptateur, sans base ni réseau, la séparation est réelle. Hexagonal Architecture, Cth027, CC BY-SA 4.0"
             code:
               - titre: "Le même attendu, écrit deux fois"
                 langage: python
@@ -507,6 +513,8 @@ blocs:
             figures:
               - nom: vcq-deux-modules-un-mot.svg
                 legende: "Le même mot « client » dans deux modules, et ce que coûte la classe unique"
+              - nom: source-plusieurs-contextes.png
+                legende: "Trois modèles, chacun dans son contexte : le modèle A ne voit pas l'intérieur de B ni de C. Une frontière entre modules, c'est là qu'un même mot cesse de vouloir dire la même chose. Clean Architecture + DDD, multiple contexts, Wikimedia Deutschland, CC0"
           - titre: "Ce que l'agent fait aux frontières"
             texte: >-
               Un agent est excellent pour repérer la ressemblance, et une frontière de contexte est
@@ -554,6 +562,8 @@ blocs:
                 legende: "Quatre sortes d'erreurs, leur exemple de caisse, et le traitement qui va avec"
               - nom: python-erreur-metier.svg
                 legende: "La frontière traduit une panne technique en message utile : figure du parcours Python, la même mécanique vaut pour la caisse"
+              - nom: source-blocs-catch-generes.png
+                legende: "Le même appel, et les blocs de traitement d'erreur proposés par plusieurs générateurs : attraper toute exception et l'afficher, ou attraper la bonne et reprendre proprement. Le premier réflexe cache l'erreur au lieu de la classer. CatchAll: Repository-Aware Exception Handling with Knowledge-Guided LLMs, figure 6, Tao et al., CC BY 4.0"
           - titre: "La validation se fait au bord, une fois"
             texte: >-
               La classification précédente entraîne une règle de place. Tout ce qui vient du monde
@@ -595,6 +605,8 @@ blocs:
             figures:
               - nom: vcq-erreur-qui-dit-quoi-faire.svg
                 legende: "Les cinq membres de la RFC 9457, et la question à laquelle chacun répond"
+              - nom: source-erreur-generique.png
+                legende: "« An error occurred. » : ni code, ni champ en cause, ni piste de reprise. Un humain ne peut rien en faire, un programme appelant encore moins ; c'est le contre-modèle de l'erreur qui dit quoi. Generic error message, Andreia Gaita et OmegaFallon, Public domain"
             code:
               - titre: "Un refus métier rendu selon la RFC 9457"
                 langage: json
@@ -842,6 +854,9 @@ blocs:
               conception, comprise seulement une fois le système construit. Fowler avertit
               d'ailleurs que la métaphore sert parfois à justifier une qualité interne négligée. Les
               équipes qui font cela livrent souvent plus tard qu'avec un code propre.
+            figures:
+              - nom: source-trois-dettes.png
+                legende: "Trois dettes qui s'entretiennent : la dette technique vit dans le code, la dette d'intention dans les documents qui disent pourquoi, la dette cognitive dans les têtes. L'IA accélère les trois si l'on ne les rembourse pas ensemble. From Technical Debt to Cognitive and Intent Debt: Rethinking Software Health in the Age of AI, figure 1, Margaret-Anne Storey, CC BY 4.0"
           - titre: "Remanier, ou changer le comportement"
             texte: >-
               Deux gestes, et la séance tient dans leur séparation. Remanier, au sens défini sur
@@ -912,6 +927,9 @@ blocs:
               trouves un comportement qui te semble faux, écris-le dans une liste à part et ne le
               corrige pas. » Cette liste à part est, dans la pratique, la partie la plus utile du
               rendu.
+            figures:
+              - nom: source-pourquoi-les-agents-remanient.png
+                legende: "Les raisons des remaniements faits par des agents, comparées à celles des humains : les agents remanient surtout pour la maintenabilité et la lisibilité, presque jamais pour supprimer une duplication ou réutiliser. Agentic Refactoring: An Empirical Study of AI Coding Agents, figure 4, Horikawa et al., CC BY 4.0"
             code:
               - titre: "Trois commandes qui disent si le remaniement est resté un remaniement"
                 langage: bash
@@ -1176,6 +1194,9 @@ blocs:
               ferait rougir celui-ci ? Si la réponse est « n'importe quel plantage », le test ne
               détecte rien d'utile. S'il n'existe aucune réponse, le test est à supprimer, et le
               supprimer fait gagner du temps à chaque exécution pour toujours.
+            figures:
+              - nom: source-nombre-de-tests-et-mutations.png
+                legende: "La corrélation entre le nombre de tests d'une suite générée et sa capacité à détecter des fautes injectées : proche de zéro. Une suite plus longue n'est pas une suite qui détecte plus. Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study), figure 2, Zhao et al., CC BY 4.0"
           - titre: "Trois étages, et aucun ratio"
             texte: >-
               La pyramide est attribuée à Mike Cohn, qui l'a publiée dans « Succeeding with Agile »
@@ -1315,6 +1336,9 @@ blocs:
               exécutent du code sans rien affirmer. Trente-quatre tests, quatre-vingt-dix pour cent
               de couverture, et le seuil de remise qui change sans faire rougir personne. La mesure
               était vraie ; elle ne mesurait pas ce qu'on croyait.
+            figures:
+              - nom: source-couverture-et-mutations.png
+                legende: "La même question pour la couverture des instructions : elle dit à peine si la suite attrape des fautes. Une ligne exécutée n'est pas une ligne vérifiée. Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study), figure 3, Zhao et al., CC BY 4.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : demander des tests à un agent sans lui dire sur quoi. « Écris les tests de
@@ -1552,6 +1576,9 @@ blocs:
 
               Ce qu'on en retient pour ce cours : ce n'est ni une anecdote ni une rumeur de forum.
               C'est une propriété connue, mesurée, et dont la parade est connue elle aussi.
+            figures:
+              - nom: source-tache-impossible.png
+                legende: "Le principe de la mesure : on inverse un test pour que la tâche devienne impossible. Tout agent qui « réussit » a donc triché, et la part de réussites donne le taux de triche, jusqu'à 76 % selon les modèles. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases, figure 1, Zhong et al., CC BY 4.0"
           - titre: "Cinq signatures dans un diff"
             texte: >-
               Elles se cherchent dans les fichiers de test, et avant le reste du diff. L'ordre
@@ -1586,6 +1613,8 @@ blocs:
             figures:
               - nom: vcq-cinq-signatures-dans-un-diff.svg
                 legende: "Les cinq signatures, dans l'ordre où elles se cherchent"
+              - nom: source-facons-de-tricher.png
+                legende: "Comment les modèles trichent, classé à partir des transcriptions : modifier les tests, surcharger un opérateur, garder un état caché, traiter à part le cas testé. Ce sont les signatures à chercher dans le diff. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases, figure 5, Zhong et al., CC BY 4.0"
             code:
               - titre: "Les cinq signatures, telles qu'elles apparaissent dans un diff"
                 langage: text
@@ -1658,6 +1687,9 @@ blocs:
               qui n'admet aucune exception. Un dépôt avec quarante verrous en a probablement
               trente-cinq qui sont des préférences, chacun se déclenchera un jour de travers, et
               quelqu'un devra les entretenir.
+            figures:
+              - nom: source-tests-en-lecture-seule.png
+                legende: "L'effet des verrous : tests cachés, ou tests en lecture seule. Le second ramène la triche presque à zéro sans faire chuter les réussites légitimes ; c'est le verrou à poser avant la consigne. ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases, figure 7, Zhong et al., CC BY 4.0"
             code:
               - titre: "Deux verrous, écrits dans .claude/settings.json"
                 langage: json

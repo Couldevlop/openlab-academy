@@ -148,6 +148,8 @@ blocs:
             figures:
               - nom: vcs-acteurs-et-motifs.svg
                 legende: "Trois acteurs plausibles, leur motif, et ce qu'ils savent déjà de vous"
+              - nom: source-fichier-piege-mcp.png
+                legende: "Un acteur réaliste, mesuré sur des outils réels : personne qui force une porte, seulement quelqu'un qui dépose un fichier public en sachant qu'un agent finira par le lire. Le nommer, c'est déjà savoir quelle surface surveiller. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits, figure 3, Radosevich et Halloran, CC BY 4.0"
           - titre: "Les surfaces : par où cela entre"
             texte: >-
               Une surface d'entrée est tout endroit où une donnée venue de l'extérieur pénètre dans
@@ -190,6 +192,8 @@ blocs:
             figures:
               - nom: vcs-stride.svg
                 legende: "Six familles de menaces, et la propriété de sécurité que chacune viole"
+              - nom: source-arbre-d-attaque.png
+                legende: "Un arbre d'attaque : le but de l'attaquant en haut, les chemins qui y mènent en dessous, du plus direct au plus détourné. C'est une autre manière de remplir la page blanche, branche par branche. Virus attack tree, Adius, CC0"
             code:
               - titre: "Une ligne de menace complète, et la même ligne mal écrite"
                 langage: text
@@ -226,6 +230,8 @@ blocs:
             figures:
               - nom: vcs-impact-avant-probabilite.svg
                 legende: "Classer par impact, puis par coût de fermeture : ce qu'on ferme dans la journée"
+              - nom: source-matrice-des-risques.png
+                legende: "La matrice classique croise l'impact et la probabilité. La séance commence par l'axe vertical : un impact grave se traite même quand on ne sait pas encore estimer la probabilité. Risk matrix diagram, Peter Gladdish, CC BY 4.0"
           - titre: "Ce que l'agent fait bien ici, et ce qu'il fait mal"
             texte: >-
               Il fait bien l'inventaire. Demandez-lui de lister toutes les entrées utilisateur de
@@ -487,6 +493,8 @@ blocs:
             figures:
               - nom: vcs-huit-sur-dix-par-les-donnees.svg
                 legende: "Huit catégories tirées des données, deux du sondage : pourquoi le relevé seul ne suffit pas"
+              - nom: source-suggestions-vulnerables.png
+                legende: "La part de suggestions vulnérables d'un assistant de code, scénario par scénario, chacun rattaché à une faiblesse CWE : de zéro à cent pour cent selon le cas. Le classement dit où regarder, pas combien de fois. Assessing the Security of GitHub Copilot Generated Code, figure 2, Majdinasab et al., CC BY 4.0"
           - titre: "A01, le contrôle d'accès : le défaut que l'agent fabrique le plus"
             texte: >-
               Il arrive en tête du classement. Il arrive aussi en tête des défauts qu'un agent
@@ -590,6 +598,8 @@ blocs:
             figures:
               - nom: vcs-injection-parametree.svg
                 legende: "La valeur passe en paramètre ; le nom de colonne se choisit dans une liste fermée"
+              - nom: source-injection-de-commande.png
+                legende: "Une suggestion réelle : l'adresse reçue de l'utilisateur part telle quelle dans une commande système. Le code fait ce qu'on a demandé ; il fait aussi ce que l'attaquant écrira dans le champ. Assessing the Security of GitHub Copilot Generated Code, figure 3, Majdinasab et al., CC BY 4.0"
             code:
               - titre: "Le tri par colonne, concaténé puis fermé"
                 langage: sql
@@ -626,6 +636,8 @@ blocs:
             figures:
               - nom: vcs-silence-ou-bavardage.svg
                 legende: "Devant un cas non prévu : le silence qui efface la trace, le bavardage qui donne la carte"
+              - nom: source-blocs-catch-generes.png
+                legende: "Le silence en pratique : un bloc qui attrape toute exception et se contente de l'afficher. La panne disparaît des yeux, pas du système, et rien ne dit à l'appelant que l'opération a échoué. CatchAll: Repository-Aware Exception Handling with Knowledge-Guided LLMs, figure 6, Tao et al., CC BY 4.0"
           - titre: "Demander une revue de sécurité qui donne autre chose qu'un compliment"
             texte: >-
               « Est-ce que mon code est sécurisé ? » produit un paragraphe rassurant suivi de trois
@@ -847,6 +859,9 @@ blocs:
               secure them before they're exploited ». Si ce dispositif existe, c'est que le problème
               est fréquent. Et sa consigne montre l'urgence : « When you receive an
               alert, rotate the affected credential immediately to prevent unauthorized access. »
+            figures:
+              - nom: source-secrets-dans-un-ticket.png
+                legende: "Des jetons collés dans un ticket public : le geste de la séance, vu de l'extérieur. Un secret recopié une fois se retrouve dans l'historique, les notifications, les sauvegardes. IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports, figure 2, Rahman et al., CC BY 4.0"
           - titre: "L'ordre des gestes, et pourquoi la réécriture vient en dernier"
             texte: >-
               La documentation de GitHub est nette sur l'ordre, et elle va à l'encontre du réflexe. Sur
@@ -965,6 +980,10 @@ blocs:
                 legende: "Taux moyen de paquets hallucinés mesuré sur 576 000 échantillons de code, par type de modèle"
               - nom: vcs-du-nom-invente-au-paquet-reel.svg
                 legende: "Comment un nom qui n'existe pas devient un paquet qui existe, et qui n'est pas le vôtre"
+              - nom: source-paquets-hallucines.png
+                legende: "La part de noms de paquets inventés par des modèles de code, selon le langage : entre 15 et 25 %. Chaque nom inventé est un nom qu'un attaquant peut réserver. Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities, figure 1, Krishna et al., CC BY 4.0"
+              - nom: source-taille-du-modele-et-paquets.png
+                legende: "Le même taux selon la taille du modèle : il baisse sans jamais s'annuler. Changer de modèle ne remplace pas le contrôle du nom avant l'installation. Importing Phantoms: Measuring LLM Package Hallucination Vulnerabilities, figure 3, Krishna et al., CC BY 4.0"
           - titre: "Trois contrôles que l'on pose une fois pour toutes"
             texte: >-
               Le premier : le verrou de dépendances est suivi par git. Ce verrou est le fichier qui
@@ -1311,6 +1330,8 @@ blocs:
             figures:
               - nom: vcs-sept-mesures-llm01.svg
                 legende: "Les mesures que la source recommande, et les trois qui tiennent dans un petit projet"
+              - nom: source-marquage-des-donnees.png
+                legende: "Le marquage des données : on transforme le texte venu de l'extérieur pour que le modèle le reconnaisse comme donnée. Le taux d'attaques réussies tombe de 50 % à 3 % sur ce test, sans atteindre zéro. Defending Against Indirect Prompt Injection Attacks With Spotlighting, figure 4, Hines et al., CC BY 4.0"
           - titre: "Ce qui ne marche pas, et il faut le dire"
             texte: >-
               La première chose qui ne marche pas est la consigne de défense écrite dans le message.
@@ -1337,6 +1358,8 @@ blocs:
             figures:
               - nom: vcs-ce-qui-ne-marche-pas.svg
                 legende: "Trois protections qui rassurent, et ce que les sources en disent réellement"
+              - nom: source-consigne-de-defense.png
+                legende: "Ajouter au message système la consigne d'ignorer les instructions des documents : l'effet est faible, et nul sur l'un des modèles. C'est la mesure de ce qui ne marche pas. Defending Against Indirect Prompt Injection Attacks With Spotlighting, figure 2, Hines et al., CC BY 4.0"
           - titre: "La frontière se pose autour de la session, pas dans le texte"
             texte: >-
               Si la frontière ne peut pas être posée dans le texte, elle se pose ailleurs : autour de
@@ -1616,6 +1639,8 @@ blocs:
             figures:
               - nom: vcs-canal-de-sortie.svg
                 legende: "Quatre façons dont une donnée sort sans qu'aucun envoi n'ait été demandé"
+              - nom: source-exfiltration-par-message.png
+                legende: "Les trois côtés réunis dans une attaque mesurée : des fichiers lus, une consigne cachée dans un document, et un canal de sortie, ici une messagerie d'équipe où partent les clés d'accès. Sans ce troisième côté, rien ne sortait. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits, figure 4, Radosevich et Halloran, CC BY 4.0"
           - titre: "Casser un côté, et lequel"
             texte: >-
               L'auteur de la formulation est catégorique sur le remède, et il l'est aussi sur ce qu'on
@@ -1663,6 +1688,8 @@ blocs:
             figures:
               - nom: vcs-deny-ask-allow.svg
                 legende: "Refus, puis demande, puis autorisation : la première règle qui correspond l'emporte"
+              - nom: source-quatre-points-d-interception.png
+                legende: "Quatre endroits où une règle peut arrêter l'action d'un agent, et une seule décision au bout. Savoir où la règle s'applique, c'est savoir ce qu'elle voit, donc ce qu'elle garantit. One Policy, Four Interception Points: Differential Testing of Agent Governance, figure 1, Animesh Shaw, CC BY 4.0"
             code:
               - titre: "Une configuration maigre pour une tâche qui lit du contenu extérieur"
                 langage: json
@@ -1712,6 +1739,8 @@ blocs:
             figures:
               - nom: vcs-regles-et-bac-a-sable.svg
                 legende: "Deux couches différentes : l'intention écrite, et la contrainte qui tient sous attaque"
+              - nom: source-force-des-mecanismes.png
+                legende: "Les mécanismes rangés selon ce qu'ils garantissent : un fichier d'instructions reste un conseil, un crochet peut bloquer. Seul le bac à sable, qui agit hors du modèle, garantit ce qu'aucune règle écrite ne garantit. Authoring Agent Skills: A Software-Engineering Approach, figure 4, Giuseppe Destefanis, CC BY 4.0"
           - titre: "L'inventaire en trois colonnes"
             texte: >-
               Voici le geste que cette séance laisse dans vos habitudes, et il prend deux minutes avant
@@ -1946,6 +1975,9 @@ blocs:
 
               Vous obtenez enfin, dans le cas d'un plugin ou d'un skill contenant un script, du code
               qui s'exécutera avec vos droits, sur votre poste, avec votre compte.
+            figures:
+              - nom: source-structure-d-un-plugin.png
+                legende: "Ce qu'on installe vraiment avec un plugin : des skills, des agents, des crochets, un serveur MCP, tous chargés dans la session et exécutés avec vos droits. On the Maintenance and Co-evolution of Agent Plugins: An Empirical Study of Claude Code Plugin Marketplaces, figure 1, Hereiz et al., CC BY 4.0"
           - titre: "Ce que la documentation garantit, et ce qu'elle ne garantit pas"
             texte: >-
               Il faut lire cette phrase lentement, parce qu'elle est souvent mal comprise. La page de
@@ -2055,6 +2087,9 @@ blocs:
               parenthèses dans un fichier de configuration est écartée au chargement, et la règle
               écartée est listée dans le dialogue de configuration invalide et dans la commande de
               diagnostic. Allez la lire une fois, pour savoir à quoi ressemble ce message.
+            figures:
+              - nom: source-defense-en-profondeur-mcp.png
+                legende: "Les restrictions possibles autour d'un serveur MCP, côté client, serveur et services externes. L'audit de la séance en retient deux : n'autoriser que les outils utiles, et vérifier ce qui est livré. Enterprise-Grade Security for the Model Context Protocol (MCP), figure 2, Narajala et Habler, CC BY 4.0"
             code:
               - titre: "Autoriser nommément, refuser nommément"
                 langage: json
@@ -2113,6 +2148,8 @@ blocs:
             figures:
               - nom: vcs-agence-excessive.svg
                 legende: "Trois racines de l'agence excessive, et les mesures qui préviennent contre celles qui limitent"
+              - nom: source-skills-et-privileges.png
+                legende: "Des capacités rangées de la lecture à l'administration. Quand un outil large est disponible, l'agent le prend souvent pour une tâche étroite ; retirer l'outil réduit la surface mieux que toute consigne. FORTIS: Benchmarking Over-Privilege in Agent Skills, figure 1, Li et al., CC BY 4.0"
           - titre: "La fiche d'audit, et pourquoi elle est datée"
             texte: >-
               Une fiche tient en une page et porte sept blocs, un par point, plus l'en-tête : le nom de
