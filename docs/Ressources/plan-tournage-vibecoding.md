@@ -56,13 +56,14 @@ leçon porter ce qui se périme.
 
 Elles ne remplacent aucune capsule : elles se placent devant. Deux sortes, dans cet ordre.
 
-1. **La générale**, une seule vidéo pour la filière. Elle s'ouvre face caméra sur l'ouverture
-   `VC.I.1.1-ouverture` (son conducteur existe déjà, il n'est pas réécrit), puis passe en voix sur
-   dessins : la carte des parties, le projet commun, la façon d'avancer. Script : `VC.generale`.
+1. **La générale**, une seule vidéo pour la filière, en deux temps enchaînés. D'abord le face
+   caméra `VC.I.1.1-ouverture`, **moins d'une minute et quart** ; puis, dans la même vidéo, la
+   description de la formation en voix sur dessins, **environ deux minutes** : la carte des parties,
+   le projet commun, la façon d'avancer. Script : `VC.generale`.
 2. **Un explicatif par sous-parcours**, dix en tout, dans l'ordre de la carte de filière. Voix sur
-   dessins, moins de deux minutes, et toujours les trois mêmes questions : ce que vous allez voir,
-   ce qu'il faut retenir, ce que vous saurez faire. Chacun se pose en vidéo d'introduction de son
-   sous-parcours.
+   dessins, **de deux à trois minutes**, et toujours les trois mêmes temps : les objectifs, ce
+   qu'on attend de vous, ce que vous obtiendrez à la fin. Chacun se pose en vidéo d'introduction de
+   son sous-parcours.
 
 Les textes vivent dans `outils/video/presentations.py`, et `python outils/video/presentations.py`
 rend pour chacun le script de montage (`.voix.docx`), le prompteur (`.prompteur.html`), plus une
