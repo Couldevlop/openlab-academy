@@ -462,36 +462,33 @@ CONDUCTEURS = [
     # verrait pas puisque les deux tables n'en font qu'une.
     ("VC.I.1.1-ouverture",
      "VC.I.1.1 — Ce que vous allez construire, et ce qu'on attend de vous",
-     "Ouverture de la filière Vibecoding et de la partie I, face caméra, plein cadre",
+     "Ouverture de la filière Vibecoding, face caméra, plein cadre ; moins d'une minute et quart, "
+     "puis la description de la formation en voix sur dessins, dans la même vidéo",
      [
-         ("0:00 – 0:12   Qui parle", [
+         ("0:00 – 0:11   Qui parle", [
              "Bonjour.",
              "Je suis Waopron Coulibaly, passionné d'intelligence artificielle, comme vous.",
-             "Le parcours que je m'apprête à entamer avec vous s'intitule « Vibecoding ».",
+             "Ce parcours s'appelle « Vibecoding ».",
              SILENCE,
          ]),
-         ("0:12 – 0:30   Ce que promet le parcours", [
+         ("0:11 – 0:30   Ce que promet le parcours", [
              "Il va de l'idée jusqu'à l'application testée, sécurisée et déployée.",
              "Écrite avec un agent, pas à sa place.",
-             "Ce que vous venez de voir tourner, c'est ce que vous aurez à la fin.",
-             "Un logiciel en ligne de caisse et de stock pour les pharmacies de quartier, avec ses tests et ses preuves.",
+             "À la fin, vous aurez un vrai logiciel en ligne.",
+             "Une caisse et un stock pour les pharmacies de quartier, avec ses tests et ses preuves.",
          ]),
-         ("0:30 – 0:52   Comment il est fait", [
+         ("0:30 – 0:47   Comment il est fait", [
              "Dix parties, cinquante-trois séances de trois heures.",
              "Chaque partie se suit et se certifie seule.",
-             "Prises dans l'ordre, elles forment une progression complète.",
-             "Un projet fil rouge commun les traverse :",
-             "les neuf premières parties en déposent une pièce,",
-             "la dixième la rend et la défend.",
+             "Un même projet les traverse toutes, et la dernière le défend.",
              SILENCE,
          ]),
-         ("0:52 – 1:14   Ce qu'on vous demande", [
-             "Savoir lire du code, comprendre une application web, ouvrir un terminal.",
-             "Aucun prérequis en apprentissage automatique, aucune mathématique.",
-             "Ce qu'on vous demande, c'est de tenir votre grille de vérification dès la première séance,",
-             "et de ne jamais accepter une réponse que vous n'avez pas vérifiée.",
+         ("0:47 – 1:08   Ce qu'on vous demande", [
+             "Savoir lire du code, et ouvrir un terminal.",
+             "Aucune mathématique n'est demandée.",
+             "Ce qu'on attend de vous : ne jamais accepter une réponse que vous n'avez pas vérifiée.",
              "Je serai heureux de faire ce chemin avec vous.",
-             "Alors, sans tarder, on commence par la partie I.",
+             "Voici la formation en entier.",
          ]),
          ("Puis générique", [GENERIQUE]),
      ]),
