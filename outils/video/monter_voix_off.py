@@ -41,6 +41,19 @@ RACINE_HABILLAGE = pathlib.Path(__file__).resolve().parent / "habillage"
 # film, habillage compris, et non sur la voix seule — voir `voix_off.duree_film`.
 LIMITE_FILM_S = 120.0
 
+# La vidéo qui ouvre un sous-parcours dit ses objectifs, ses attentes et son résultat : de deux à
+# trois minutes de voix, d'après `presentations.py`. La limite des séances refusait chacune.
+LIMITE_PRESENTATION_VOIX_S = 180.0
+
+
+def limite_du_film(cle: str) -> float:
+    """La durée maximale à l'écran, habillage compris, selon que le script est une séance ou une
+    vidéo de présentation."""
+    import presentations
+    if any(c == cle for c, _, _, _ in presentations.scripts_de_voix()):
+        return LIMITE_PRESENTATION_VOIX_S + habillage_s()
+    return LIMITE_FILM_S
+
 
 class MontageImpossible(RuntimeError):
     """Le film ne peut pas être monté tel que demandé."""
@@ -60,17 +73,18 @@ def _mn_s(secondes: float) -> str:
 
 def proprietes(titre: str, parcours: str, mention: str, audio: str, duree_audio: float,
                blocs, bande, dessins: dict[str, str],
-               etapes: dict[str, list[dict]] | None = None) -> dict:
+               etapes: dict[str, list[dict]] | None = None,
+               limite: float = LIMITE_FILM_S) -> dict:
     """Les propriétés que la composition `voix-off` attend, et rien de plus.
 
     Une clé en trop est ignorée par Remotion sans un mot ; une clé manquante rend du vide. Le test
     confronte donc ce dictionnaire au type TypeScript, clé par clé.
     """
     film = duree_audio + habillage_s()
-    if film > LIMITE_FILM_S:
+    if film > limite:
         raise FilmTropLong(
             f"{_mn_s(film)} à l'écran pour {_mn_s(duree_audio)} dits : au-delà des "
-            f"{_mn_s(LIMITE_FILM_S)} du catalogue. Retaillez le script avant d'enregistrer.")
+            f"{_mn_s(limite)} du catalogue. Retaillez le script avant d'enregistrer.")
 
     poses = reperes.caler(blocs, bande, duree_audio)
 
@@ -226,7 +240,8 @@ def main(argv=None) -> int:
             audio=args.audio.name, duree_audio=duree_de_la_bande(args.audio), blocs=blocs,
             bande=reperes.segments(json.loads(args.transcription.read_text(encoding="utf-8"))),
             dessins=_dessins_declares(args.cle, args.dessins),
-            etapes=_etapes_declarees(args.cle, args.dessins))
+            etapes=_etapes_declarees(args.cle, args.dessins),
+            limite=limite_du_film(args.cle))
     except (MontageImpossible, reperes.CalageImpossible) as refus:
         print(f"montage refusé : {refus}", file=sys.stderr)
         return 1
