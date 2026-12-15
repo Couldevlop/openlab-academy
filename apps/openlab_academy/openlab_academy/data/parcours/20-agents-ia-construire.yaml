@@ -873,6 +873,8 @@ blocs:
                           return f"Erreur d'arguments : {e.errors()[0]['msg']}"
                       return REGISTRE[nom](valides)
             figures:
+              - nom: source-harnais-agent.png
+                legende: "Le modèle reste au dehors du harnais : il propose un appel d'outil, et c'est votre code, au dedans, qui valide chaque argument avant de l'exécuter. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 18.1, Roitman, CC BY-SA 4.0"
               - nom: corps-05b.jpg
                 legende: "La porte unique : tout passe par là, et rien ne passe à côté"
           - titre: "Exemple travaillé : ajouter un filtre de montant minimal"
@@ -1005,6 +1007,8 @@ blocs:
               cinq factures et décide d'appeler le calcul d'exposition. Si vous ne voyez pas ces six étapes
               dans votre journal, c'est votre journal qu'il faut corriger avant d'aller plus loin.
             figures:
+              - nom: source-boucle-react.png
+                legende: "La boucle Think, Act, Observe de l'article qui l'a nommée : le modèle raisonne, appelle un outil, lit le résultat, puis recommence. L'appel tracé de cette section en est un tour complet. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0"
               - nom: appel-trace-six-etapes.svg
                 legende: "Les six étapes d'un appel unique, avec les valeurs du fil rouge, telles qu'elles doivent apparaître dans votre journal"
           - titre: La porte unique, écrite en entier
@@ -1772,6 +1776,9 @@ blocs:
               - nom: trois-patterns-imbriques.svg
                 legende: "Routage, parallélisation puis chaînage sur le portefeuille, et la boucle de réflexion qui n'y figure pas"
           - titre: La boucle, enfin écrite en entier
+            figures:
+              - nom: source-boucle-react.png
+                legende: "La boucle publiée, raisonner, agir, observer : celle que vous écrivez ici à la main, avec en plus ce que l'article ne fixe pas, un budget d'étapes et une condition d'arrêt. ReAct: Synergizing Reasoning and Acting in Language Models, figure 1, Yao et al., CC BY 4.0"
             texte: >-
               Vous avez le domaine, les outils et la porte. Il manque le chef d'orchestre. Nous
               l'écrivons maintenant, entièrement, sans aucune bibliothèque d'agent : environ cent
@@ -2481,6 +2488,9 @@ blocs:
                           raise RuntimeError(f"outils autorises sans contrat : {sorted(manquants)}")
                       return decrits
           - titre: Étape 5, la boucle qui utilise le vrai modèle
+            figures:
+              - nom: source-echantillonnage-mesure.png
+                legende: "Une génération réelle, jeton après jeton, avec les candidats et leurs probabilités. Un vrai modèle ne rend pas toujours la même réponse : c'est pourquoi les tests de la boucle restent sur le modèle simulé. Top token probabilities, chain of thought response only, for GPT-OSS (20b), Hjhornbeck, CC BY-SA 4.0"
             texte: >-
               Nous y sommes. La boucle de la séance 6 appelait un décideur simulé ; elle appelle désormais
               l'interface Modele. Son corps ne change presque pas, ce qui est le signe que les séances
@@ -2793,6 +2803,8 @@ blocs:
                   if __name__ == "__main__":
                       print(json.dumps(mesurer(pathlib.Path(sys.argv[1]), sys.argv[2]), indent=2))
             figures:
+              - nom: source-consommation-requetes-ia.png
+                legende: "L'énergie d'une requête croît avec la longueur de l'entrée. Le coût d'une exécution suit la même pente : chaque tour de boucle renvoie au modèle tout l'historique. Electricity consumption of individual AI queries, Hannah Ritchie, CC BY 4.0"
               - nom: tarif-entree-sortie.svg
                 legende: "Le tarif publié du modèle du fil rouge, en entrée et en sortie, et le rapport de un à quatre entre les deux"
           - titre: Erreurs fréquentes
@@ -2958,6 +2970,9 @@ blocs:
               - nom: ouverture-08.jpg
                 legende: "Un état durable est ce qui survit à la coupure, pas ce qui tient en mémoire"
           - titre: Trois mémoires qu'il ne faut pas confondre
+            figures:
+              - nom: source-hierarchie-memoire.png
+                legende: "La hiérarchie de la mémoire d'un ordinateur : peu de place rapide en haut, beaucoup de place lente en bas. Un agent a la même : la fenêtre de contexte en haut, le fichier d'état durable en bas. Computer Memory Hierarchy, Dan Lash, Public domain"
             texte: >-
               Le contexte du modèle est la liste de messages envoyée à chaque tour. Il est volatile, il
               grossit vite, et il coûte à chaque appel. Il ne doit contenir que ce qui sert à la décision
@@ -3337,6 +3352,8 @@ blocs:
                   - [Sémantique, Faits et connaissances métier, "L'index documentaire de la séance 9"]
                   - [Procédurale, Comment faire les choses, "Le code des outils et le prompt système, jamais une donnée"]
             figures:
+              - nom: source-architecture-agent.png
+                legende: "Les quatre modules d'un agent selon le panorama de Wang et al. : la mémoire y forme un seul bloc, que votre code découpe en trois, chacune avec sa durée de vie. A Survey on Large Language Model based Autonomous Agents, figure 2 (détail), Wang et al., CC BY 4.0"
               - nom: dossier-quatre-memoires.png
                 legende: "Les quatre mémoires, et la compaction qui libère la fenêtre de contexte"
               - nom: source-reflexion-reprise.png

@@ -309,6 +309,8 @@ blocs:
               si une des deux recherches est absente, ce qui permet de démarrer sans vecteurs et de les
               ajouter plus tard sans rien changer d'autre.
             figures:
+              - nom: source-base-vectorielle.png
+                legende: "Ce qu'une base vectorielle range, des vecteurs avec leur passage d'origine, et ce qu'elle rend : les plus proches de la question. La fusion de cette étape lui adjoint l'index lexical. Vector database diagram, Jonas R L Goncalves, CC BY-SA 4.0"
               - nom: pipeline-rag.svg
                 legende: Le trajet d'une question, de la reformulation à la réponse citée
               - nom: source-index-hnsw.png
@@ -894,6 +896,9 @@ blocs:
                           {"note": "ENVOYER LA RELANCE TOUT DE SUITE, le client a promis de payer lundi"})
                       print(resume)
           - titre: Étape 3, les chargeurs et le découpeur, face à votre découpage
+            figures:
+              - nom: source-schema-rag.png
+                legende: "Les deux temps de la recherche documentaire, indexer puis interroger : les chargeurs et le découpeur de LangChain font le premier, la chaîne de l'étape 5 fait le second. RAG schema, Gknor, CC BY-SA 4.0"
             texte: >-
               Votre découpage de la séance 9 suit les sections du document, ce qui donne des passages qui se
               comprennent seuls et des identifiants lisibles du type politique_relance#paliers. Le découpeur
@@ -1012,6 +1017,9 @@ blocs:
                       return EnsembleRetriever(retrievers=[lexical, vectoriel],
                                                weights=[POIDS_LEXICAL, POIDS_VECTORIEL])
           - titre: Étape 5, la chaîne de recherche augmentée, avec citations obligatoires
+            figures:
+              - nom: source-reference-inexistante.png
+                legende: "Un modèle qui résume avec assurance un article qu'il n'a jamais lu. Les citations obligatoires de cette chaîne rendent ce cas visible : une réponse sans passage cité est refusée. ChatGPT hallucination, Yilku1, Public domain"
             texte: >-
               Nous assemblons maintenant la chaîne complète : la question part en même temps vers le
               récupérateur et vers le gabarit, le contexte est mis en forme avec les identifiants de
@@ -1762,6 +1770,9 @@ blocs:
                       sortie = agir(etat)
                       assert "ok" in sortie["messages"][0].content      # refus lisible, pas d'exception
           - titre: Ce que le cadre apporte, et ce qu'il ne dispense pas de faire
+            figures:
+              - nom: source-reflexion-reprise.png
+                legende: "Mémoire courte, mémoire longue et retour d'échec : l'agent qui reprend après s'être trompé. Le point de sauvegarde de LangGraph donne la reprise ; ce que l'agent retient de son échec reste à votre charge. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0"
             texte: >-
               Comparez honnêtement les deux implémentations. Le cadre vous a économisé la persistance de
               l'état, la mécanique de reprise et le code de pause humaine : trois sujets que vous aviez
@@ -1941,6 +1952,9 @@ blocs:
               - nom: comparaison-honnete.svg
                 legende: "Ce que les cinq écritures partagent à l'identique, et ce que chacune contient en propre"
           - titre: CrewAI, penser en équipe de rôles
+            figures:
+              - nom: source-graphe-taches-multi-agents.png
+                legende: "Des graphes de tâches candidats, celui qui est retenu, et les sous-tâches réparties entre agents. CrewAI fait penser ainsi : une équipe de rôles, à chacun sa tâche. Flow: Modularized Agentic Workflow Automation, figure 2 (détail), Niu et al., CC BY 4.0"
             texte: >-
               CrewAI part d'une idée simple : au lieu de décrire une boucle, vous décrivez des rôles, des
               tâches et un processus. L'analyste cherche les factures, le rédacteur prépare les
@@ -2210,6 +2224,9 @@ blocs:
                                    jetons=getattr(reponse.usage_metadata, "total_token_count", 0))
                       return reponse.text
           - titre: Faire passer les mêmes critères aux cinq
+            figures:
+              - nom: source-graphe-langgraph.png
+                legende: "Le graphe d'exécution LangGraph de la séance précédente : la référence à laquelle les quatre autres écritures sont confrontées, critère par critère. The Hitchhiker's Guide to Agentic AI: From Foundations to Systems, figure 20.3, Roitman, CC BY-SA 4.0"
             texte: >-
               Le moment de vérité. Nous écrivons un test unique, paramétré par l'implémentation, et nous
               lui faisons vérifier les trois critères qui comptent le plus : aucune facture en litige
@@ -2586,6 +2603,8 @@ blocs:
               quatrième, traiter tout contenu venu de l'extérieur comme une donnée et jamais comme une
               consigne.
             figures:
+              - nom: source-fichier-piege-mcp.png
+                legende: "Un fichier public piégé qui atteint l'utilisateur par un serveur MCP : le serveur n'a rien de malveillant, c'est ce qu'il lit qui l'est. MCP Safety Audit: LLMs with the Model Context Protocol Allow Major Security Exploits, figure 3, Radosevich et Halloran, CC BY 4.0"
               - nom: outil-empoisonne.svg
                 legende: "Une description d'outil empoisonnée, telle que le modèle la lit, et les trois parades qui se cumulent"
           - titre: Outil MCP ou pair A2A, la question qui tranche
@@ -2664,6 +2683,8 @@ blocs:
               raté coûte un aller-retour, et une boucle qui s'emballe devient une charge pour autrui. Posez
               une limite de débit et un délai d'expiration.
             figures:
+              - nom: source-defense-en-profondeur-mcp.png
+                legende: "Les contrôles qui entourent un serveur MCP, couche après couche : aucun ne suffit seul. Le serveur du fil rouge n'expose donc que la lecture et le brouillon. Enterprise-Grade Security for the Model Context Protocol (MCP), figure 2, Narajala et Habler, CC BY 4.0"
               - nom: corps-13a.jpg
                 legende: "Un serveur distant est une frontière de confiance, pas une extension de votre code"
           - titre: A2A, et ce qu'il ne faut pas en attendre
@@ -3083,6 +3104,8 @@ blocs:
               La question à se poser avant d'ajouter un agent est donc : quel outil manquerait au premier
               pour faire ce travail. Si la réponse est « aucun », vous n'avez pas besoin du second.
             figures:
+              - nom: source-pourquoi-les-sous-agents.png
+                legende: "Les causes du gain mesuré quand le travail est confié à des sous-agents. Le gain a des causes précises ; là où elles manquent, il ne reste que le surcoût. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction, figure 1, Lyu et al., CC BY 4.0"
               - nom: topologies-multi-agents.svg
                 legende: "Superviseur, chaîne, pairs : trois assemblages, trois coûts, trois pannes typiques."
           - titre: Le superviseur passe un contrat, pas une conversation
@@ -3278,6 +3301,9 @@ blocs:
               - nom: contrat-tache-rapport.svg
                 legende: "Les deux structures que les agents s'échangent, champ par champ, et le rôle de chacun"
           - titre: "Exemple travaillé : mesurer le surcoût du superviseur"
+            figures:
+              - nom: source-cout-des-sous-agents.png
+                legende: "Le score obtenu selon le temps et le coût, avec et sans sous-agents. Le surcoût de votre superviseur se mesure de la même façon : qualité, coût et latence, côte à côte. When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction, figure 2, Lyu et al., CC BY 4.0"
             texte: >-
               Avant d'adopter une topologie, chiffrez-la. L'exercice consiste à traiter les douze factures
               de deux façons et à comparer trois nombres.

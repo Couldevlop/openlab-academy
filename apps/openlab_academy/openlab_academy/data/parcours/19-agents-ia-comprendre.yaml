@@ -206,6 +206,8 @@ blocs:
               Vous retrouverez ce piège dès que vous évaluerez un agent sur une métrique unique, par
               exemple le nombre de relances produites.
             figures:
+              - nom: source-ia-ensembles-emboites.png
+                legende: "Les quatre mots que l'histoire a empilés : l'IA contient l'apprentissage automatique, qui contient l'apprentissage profond, qui porte l'IA générative. Chaque époque de cette séance a ajouté un cercle sans effacer le précédent. Unraveling AI Complexity, Lily Popova Zhuhadar, CC BY-SA 4.0"
               - nom: boucle-renforcement.svg
                 legende: "La boucle état, politique, action, récompense, et le piège qu'elle a légué"
           - titre: 2017 à 2021, le transformeur et le prompting
@@ -299,6 +301,8 @@ blocs:
                   - [Protocole A2A lancé par Google, 9 avril 2025, La délégation entre agents devient interopérable]
                   - ["A2A confié à la Linux Foundation", 23 juin 2025, La gouvernance du protocole cesse d'être celle d'un éditeur]
             figures:
+              - nom: source-horizon-metr.png
+                legende: "La durée des tâches qu'un agent réussit une fois sur deux, relevée de 2019 à 2025 : elle double à intervalle à peu près régulier. C'est ce qui ramène le mot agent sur le devant de la scène ; la séance suivante dit ce que ce chiffre mesure, et ce qu'il ne mesure pas. Measuring AI Ability to Complete Long Software Tasks, figure 1, METR, CC BY 4.0"
               - nom: jalons-agent-outille.svg
                 legende: Quatre années, du raisonnement écrit dans le prompt aux protocoles publics
           - titre: Les mots de 2026, et ce qu'ils désignent vraiment
@@ -2019,6 +2023,9 @@ blocs:
                   - [Multi-tirage, Elle révèle les zones incertaines, "Elle signale, elle ne tranche pas"]
                   - [Boucle avec outils, "Le calcul, la recherche, l'accès aux systèmes", La nécessité de borner les droits et de valider]
           - titre: Versionner, tester et faire évoluer un prompt
+            figures:
+              - nom: source-cycle-ingenierie-prompt.png
+                legende: "Le cycle d'ingénierie d'un prompt : écrire, essayer, mesurer, corriger, jusqu'à une fonction d'utilité qui juge chaque version. Votre registre de prompts met ce cycle par écrit. The Prompt Report, figure 1.4, Schulhoff et al., CC BY 4.0"
             texte: >-
               Rangez vos prompts dans des fichiers, un par rôle, avec un en-tête qui porte la version et la
               date. Importez les depuis le code plutôt que de les écrire au milieu des fonctions. Vous
