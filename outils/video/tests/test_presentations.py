@@ -31,7 +31,6 @@ except ImportError:  # pragma: no cover
     RENDU_POSSIBLE = False
 
 FILIERES = RACINE.parents[1] / "apps" / "openlab_academy" / "openlab_academy" / "data" / "filieres"
-LIMITE_FILM = 120.0  # la règle du catalogue, habillage compris
 EXPLICATIF_MIN, EXPLICATIF_MAX = 120.0, 180.0  # l'ouverture d'un sous-parcours : de deux à trois minutes
 DESCRIPTION_MIN, DESCRIPTION_MAX = 105.0, 120.0  # la description qui suit le visage : deux minutes
 VISAGE_MAX = 75.0  # l'ouverture face caméra du parcours : moins d'une minute et quart, silences compris
@@ -90,10 +89,12 @@ class TestLesTroisQuestions(unittest.TestCase):
                     self.assertEqual([titre for titre, _, _ in e.sections],
                                      list(filiere.sections))
 
-    def test_vibecoding_dit_objectifs_attentes_et_resultat(self):
+    def test_chaque_filiere_dit_objectifs_attentes_et_resultat(self):
         """Ouvrir un sous-parcours, c'est dire ce qu'il vise, ce qu'il demande et ce qu'il laisse."""
-        self.assertEqual(presentations.FILIERES["vibecoding"].sections,
-                         ("Les objectifs", "Ce qu'on attend de vous", "Ce que vous obtiendrez à la fin"))
+        for cle, filiere in presentations.FILIERES.items():
+            with self.subTest(filiere=cle):
+                self.assertEqual(filiere.sections,
+                                 ("Les objectifs", "Ce qu'on attend de vous", "Ce que vous obtiendrez à la fin"))
 
     def test_chaque_question_a_au_moins_deux_phrases_et_une_image(self):
         for filiere in presentations.FILIERES.values():
@@ -164,30 +165,26 @@ def duree_du_visage(cle: str) -> float:
 
 
 class TestLaDuree(unittest.TestCase):
-    def test_chaque_film_de_voix_tient_sous_deux_minutes(self):
-        vibecoding = {e.cle for e in presentations.FILIERES["vibecoding"].explicatifs}
-        for cle, _, _, blocs in presentations.scripts_de_voix():
-            if cle in vibecoding:
-                continue
-            with self.subTest(script=cle):
-                self.assertLessEqual(voix_off.duree_film(blocs), LIMITE_FILM)
+    def test_un_explicatif_dure_de_deux_a_trois_minutes(self):
+        for filiere in presentations.FILIERES.values():
+            for e in filiere.explicatifs:
+                with self.subTest(explicatif=e.cle):
+                    duree = voix_off.duree_film(presentations.blocs_de(e))
+                    self.assertGreaterEqual(duree, EXPLICATIF_MIN)
+                    self.assertLessEqual(duree, EXPLICATIF_MAX)
 
-    def test_un_explicatif_vibecoding_dure_de_deux_a_trois_minutes(self):
-        for e in presentations.FILIERES["vibecoding"].explicatifs:
-            with self.subTest(explicatif=e.cle):
-                duree = voix_off.duree_film(presentations.blocs_de(e))
-                self.assertGreaterEqual(duree, EXPLICATIF_MIN)
-                self.assertLessEqual(duree, EXPLICATIF_MAX)
-
-    def test_la_description_de_l_ouverture_vibecoding_dure_deux_minutes(self):
+    def test_la_description_de_l_ouverture_dure_deux_minutes(self):
         """Même vidéo que le visage, juste après lui : la formation entière, en voix sur dessins."""
-        duree = voix_off.duree_film(presentations.blocs_de_la_generale(presentations.FILIERES["vibecoding"]))
-        self.assertGreaterEqual(duree, DESCRIPTION_MIN)
-        self.assertLessEqual(duree, DESCRIPTION_MAX)
+        for cle, filiere in presentations.FILIERES.items():
+            with self.subTest(filiere=cle):
+                duree = voix_off.duree_film(presentations.blocs_de_la_generale(filiere))
+                self.assertGreaterEqual(duree, DESCRIPTION_MIN)
+                self.assertLessEqual(duree, DESCRIPTION_MAX)
 
-    def test_l_ouverture_face_camera_vibecoding_tient_sous_une_minute_et_quart(self):
-        visage = presentations.FILIERES["vibecoding"].generale.visage
-        self.assertLessEqual(duree_du_visage(visage), VISAGE_MAX)
+    def test_l_ouverture_face_camera_tient_sous_une_minute_et_quart(self):
+        for cle, filiere in presentations.FILIERES.items():
+            with self.subTest(filiere=cle):
+                self.assertLessEqual(duree_du_visage(filiere.generale.visage), VISAGE_MAX)
 
     def test_un_explicatif_n_est_pas_une_annonce_de_vingt_secondes(self):
         for cle, _, _, blocs in presentations.scripts_de_voix():

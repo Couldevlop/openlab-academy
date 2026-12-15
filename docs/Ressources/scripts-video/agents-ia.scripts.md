@@ -10,34 +10,29 @@ Rendu par `python outils/video/presentations.py` : ne pas corriger ici, corriger
 
 > Bonjour.  
 > Je suis Waopron Coulibaly, passionné d'intelligence artificielle, comme vous.  
-> Le parcours que je m'apprête à entamer avec vous s'intitule « Agent IA ».  
+> Ce parcours s'appelle « Agents IA ».  
 > «  silence, 2 secondes comptées  »  
 
-**0:11 – 0:26   Ce que promet le parcours**
+**0:11 – 0:28   Ce que promet le parcours**
 
-> Il va de ce que sait faire un modèle de langage,  
-> jusqu'à l'agent tenu en production, branché sur un vrai système d'information.  
-> Pas seulement une démonstration.  
-> Un agent qui tourne, qui se mesure, et qui se reprend quand il tombe.  
+> Il va du modèle de langage jusqu'à l'agent tenu en production.  
+> Un agent qui tourne, se mesure, et se reprend quand il tombe.  
+> À la fin, vous aurez un agent de recouvrement branché sur un vrai système d'information.  
 
-**0:26 – 0:47   Comment il est fait**
+**0:28 – 0:46   Comment il est fait**
 
-> Ce parcours est organisé en quatre parties, composées de vingt-deux séances.  
+> Quatre parties, dix-huit séances de trois heures, et un jalon au bout de chacune.  
 > Chaque partie se suit et se certifie seule.  
-> Prises dans l'ordre, elles forment une progression complète.  
-> Un projet final commun les traverse :  
-> les trois premières parties en déposent une base,  
-> la quatrième la rend et la défend.  
+> Un même projet les traverse toutes, et la dernière le défend.  
 > «  silence, 2 secondes comptées  »  
 
-**0:47 – 1:12   Ce qu'on vous demande**
+**0:46 – 1:11   Ce qu'on vous demande**
 
-> Tout le code s'écrit dans le cours, fichier après fichier, avec ses tests.  
-> Vous n'avez donc besoin d'aucun compte chez un fournisseur de modèle pour commencer.  
-> Ce qu'on vous demande, c'est de taper ce que vous voyez,  
-> et de tenir votre fichier de décisions dès la première séance.  
+> Savoir lire un programme Python simple, et ouvrir un terminal.  
+> Tout le code s'écrit dans le cours, avec ses tests.  
+> Ce qu'on attend de vous : ne jamais croire une réponse que vous n'avez pas mesurée.  
 > Je serai heureux de faire ce chemin avec vous.  
-> Alors, sans tarder, on commence par la partie I.  
+> Voici la formation en entier.  
 
 **Puis générique**
 
@@ -45,167 +40,210 @@ Rendu par `python outils/video/presentations.py` : ne pas corriger ici, corriger
 
 ### Puis la description de la formation · `IA.generale`
 
-*Présentation · IA agentique : comprendre, concevoir et maîtriser les agents IA · 1 min 20 s à l'écran*
+*Présentation · IA agentique : comprendre, concevoir et maîtriser les agents IA · 1 min 48 s à l'écran*
 
-**0:00 – 0:10 · La carte**
+**0:00 – 0:12 · La carte**
 
 *Image : Carte de la filière : les quatre parties en ligne, le projet final au bout.*
 
-> Avant d'entrer dans la partie I, voici le chemin en entier.  
-> Le parcours compte quatre parties, dix-huit séances, et un projet final.  
+> Voici le chemin en entier.  
+> Le parcours compte quatre parties et dix-huit séances de trois heures.  
+> Elles suivent un ordre simple : comprendre, construire, outiller, exploiter.  
 
-**0:10 – 0:24 · Le projet**
+**0:12 – 0:37 · Le projet**
 
 *Image : Dessin : une pile de factures triée par l'agent, puis une main qui valide.*
 
 > Le fil rouge est un agent de recouvrement.  
 > Il repère les factures impayées, écarte les litiges, et rédige des relances.  
 > Il demande toujours l'accord d'une personne avant d'agir.  
+> Une consigne malveillante est cachée dans ses données, et doit rester une donnée.  
+> Toutes ses données sont fictives, et rien n'est jamais envoyé.  
 
-**0:24 – 0:50 · Les quatre étapes**
+**0:37 – 1:17 · Les quatre étapes**
 
 *Image : Carte : les quatre parties s'allument l'une après l'autre.*
 
-> La partie I ouvre le modèle de langage, et apprend à écrire des prompts mesurés.  
-> La partie II construit l'agent à la main, sans aucun framework.  
-> La partie III lui donne une mémoire, une recherche dans les documents, et compare les frameworks.  
+> La partie I ouvre le modèle de langage, et apprend à mesurer un prompt.  
+> La partie II écrit l'agent à la main : la boucle, les outils, l'état et la reprise.  
+> La partie III lui donne une mémoire, et une recherche qui cite ses sources.  
+> Elle compare aussi les frameworks, et publie les outils en MCP.  
 > La partie IV le sécurise, le déploie, et le tient en production.  
+> Elle le branche enfin sur un vrai système d'information, en lecture seule d'abord.  
 
-**0:50 – 1:13 · Comment avancer**
+**1:17 – 1:41 · Comment avancer**
 
-*Image : La carte entière, puis le générique.*
+*Image : L'agent qui tourne à l'écran, puis la carte entière, et le générique.*
 
 > Chaque partie se suit et se certifie seule.  
-> Chaque partie dépose une pièce du projet final.  
-> Tout le code s'écrit dans le cours, avec ses tests.  
-> Au début de chaque partie, une courte vidéo dit ce que vous allez voir, retenir et savoir faire.  
+> Chaque partie se ferme sur un jalon, une pièce du projet final.  
+> Tout le code s'écrit dans le cours, fichier après fichier, avec ses tests.  
+> Au début de chaque partie, une vidéo dit ses objectifs, ses attentes et son résultat.  
 > On commence.  
 
 ## 2. Début de chaque sous-parcours
 
 ### `IA.I.explicatif`
 
-*Partie I · Agents IA I : comprendre et piloter un modèle de langage · 1 min 22 s à l'écran*
+*Partie I · Agents IA I : comprendre et piloter un modèle de langage · 2 min 30 s à l'écran*
 
-**0:00 – 0:24 · Ce que vous allez voir**
+**0:00 – 0:49 · Les objectifs**
 
-*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix.*
+*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix. Puis : la boîte du modèle qui s'ouvre, puis un prompt rangé dans un dossier versionné.*
 
 > Partie I : comprendre et piloter un modèle de langage.  
-> trois séances, avant d'écrire le moindre agent.  
-> Vous verrez l'histoire des agents, et ce que chaque époque a appris.  
-> Puis l'intérieur d'un modèle : les jetons, les plongements, l'attention.  
-> Et enfin un prompting qui se mesure, au lieu de se deviner.  
+> Avant d'écrire le moindre agent, il faut savoir ce que le modèle calcule.  
+> Premier objectif : situer les agents dans leur histoire, depuis 1966.  
+> Vous saurez dire ce qui est nouveau, et ce qui ne l'est pas.  
+> Deuxième objectif : ouvrir le modèle, ses jetons, ses plongements et son attention.  
+> Vous saurez dire ce qu'il calcule, ce qu'il ignore, et ce qu'il invente.  
+> Troisième objectif : lire une facture de jetons, et poser un plafond de dépense.  
+> Quatrième objectif : écrire un prompt qui se mesure, au lieu de se deviner.  
 
-**0:24 – 0:49 · Ce qu'il faut retenir**
+**0:49 – 1:38 · Ce qu'on attend de vous**
 
-*Image : Dessin : la boîte du modèle qui s'ouvre, puis un prompt rangé dans un dossier versionné.*
+*Image : Les prérequis cochés un à un, puis le rythme : une séance, un livrable, et le jalon au bout.*
 
-> Un modèle de langage prédit le jeton suivant. Tout le reste en découle.  
-> Ses échecs ne sont pas arbitraires : on les prévoit quand on sait ce qu'il calcule.  
-> Le prompt d'un agent n'est pas une conversation.  
-> C'est un composant : on le versionne, on le teste, on le mesure.  
+> Pour suivre cette partie, il faut savoir lire et modifier un programme Python simple.  
+> Il faut aussi être à l'aise avec un terminal, et installer des dépendances.  
+> Aucun compte chez un fournisseur de modèle n'est demandé ici.  
+> Les mesures se font sur un modèle simulé, et sur des relevés publiés.  
+> La partie compte trois séances de trois heures, puis un jalon.  
+> Chaque séance ajoute une étape au même dépôt, et se ferme sur un livrable.  
+> On vous demande surtout de tenir votre fichier de décisions dès la première séance.  
+> Chaque choix y est écrit, avec la mesure qui le justifie.  
 
-**0:49 – 1:15 · Ce que vous saurez faire**
+**1:38 – 2:23 · Ce que vous obtiendrez à la fin**
 
 *Image : Les livrables de la partie, posés l'un après l'autre, chacun coché quand la phrase le nomme.*
 
-> Vous saurez comparer deux modèles sur vingt cas, et choisir.  
-> Vous saurez écrire un prompt d'agent et la description d'un outil.  
-> Et vous saurez poser un plafond de dépense, avant d'écrire l'agent.  
-> La partie se ferme sur le registre de prompts et le plafond de coût.  
-> C'est la première pièce du projet final.  
+> À la fin, vous saurez comparer deux modèles sur vingt cas, et choisir.  
+> Vous saurez écrire le prompt d'un agent, et la description de ses outils.  
+> Vous saurez prouver qu'une version du prompt fait mieux que la précédente.  
+> Vous obtiendrez un registre de prompts versionnés, avec son jeu d'essai et ses mesures.  
+> Et une note de coût, avec un plafond par exécution et par jour.  
+> C'est la première des quatre pièces que la revue technique relira.  
+> Cette partie se certifie seule : son attestation est à vous, même si vous vous arrêtez là.  
 
 ### `IA.II.explicatif`
 
-*Partie II · Agents IA II : construire un agent sans framework · 1 min 10 s à l'écran*
+*Partie II · Agents IA II : construire un agent sans framework · 2 min 23 s à l'écran*
 
-**0:00 – 0:20 · Ce que vous allez voir**
+**0:00 – 0:46 · Les objectifs**
 
-*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix.*
+*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix. Puis : la boucle en quatre temps, avec son compteur de tours et la main qui valide.*
 
-> Partie II : construire un agent sans framework.  
-> cinq séances, avec tout le code écrit ensemble.  
-> Vous verrez l'anatomie d'un agent, l'appel d'outils, et la boucle.  
-> Puis un vrai modèle branché sur cette boucle, l'état, la mémoire et la reprise sur erreur.  
+> Partie II : construire un agent, sans aucun framework.  
+> C'est le cœur du parcours : la mécanique, avant les outils tout faits.  
+> Premier objectif : nommer les six briques d'un agent, et trouver celle qui manque.  
+> Deuxième objectif : déclarer des outils, et valider chaque argument avant de l'exécuter.  
+> Troisième objectif : écrire la boucle à la main, avec un budget d'étapes et un arrêt.  
+> Quatrième objectif : brancher un vrai modèle, distant ou local, et tenir son coût.  
+> Enfin, donner à l'agent un état durable, et une reprise qui ne crée pas de doublon.  
 
-**0:20 – 0:41 · Ce qu'il faut retenir**
+**0:46 – 1:36 · Ce qu'on attend de vous**
 
-*Image : Dessin : la boucle en quatre temps, avec son compteur de tours et la main qui valide.*
+*Image : Les prérequis cochés un à un, puis le rythme : une séance, un livrable, et le jalon au bout.*
 
-> Un agent, c'est une boucle : lire, décider, agir, observer, recommencer.  
-> Cette boucle a toujours une limite de tours et une condition d'arrêt.  
-> Les actions qui changent quelque chose attendent l'accord d'une personne.  
-> Une reprise ne refait jamais deux fois la même action.  
+> Pour suivre cette partie, il faut la partie I, ou savoir déjà ce qu'est un jeton.  
+> Il faut aussi lire du Python simple, et ouvrir un terminal.  
+> Le dépôt de départ vous est fourni à l'état où la partie I le laisse.  
+> Personne n'est bloqué par la partie précédente.  
+> Jusqu'à la séance six, la boucle est déterministe : aucun compte n'est nécessaire.  
+> À partir de la séance sept, prévoyez une clé d'API, ou un modèle local.  
+> La partie compte cinq séances de trois heures, puis un jalon.  
+> On vous demande de lancer les tests à chaque étape, et de les garder verts.  
 
-**0:41 – 1:03 · Ce que vous saurez faire**
+**1:36 – 2:16 · Ce que vous obtiendrez à la fin**
 
 *Image : Les livrables de la partie, posés l'un après l'autre, chacun coché quand la phrase le nomme.*
 
-> Vous saurez écrire une boucle d'agent en Python, sans framework.  
-> Vous saurez y brancher un vrai modèle, et mesurer ce qu'il coûte.  
-> Et vous saurez interrompre l'agent, puis le reprendre sans doublon.  
-> La partie se ferme sur l'agent complet, de la boucle jusqu'à la reprise.  
+> À la fin, vous saurez écrire une boucle d'agent en Python, et dire pourquoi elle s'arrête.  
+> Vous saurez refuser une action tant qu'une personne ne l'a pas validée.  
+> Vous saurez interrompre l'agent, puis le reprendre sans refaire deux fois la même action.  
+> Vous obtiendrez un agent complet, installable sur une machine vierge.  
+> Avec sa suite de tests, le journal d'une exécution, et son fichier d'état.  
+> C'est la deuxième pièce du projet final.  
+> Et la partie se certifie seule, comme les trois autres.  
 
 ### `IA.III.explicatif`
 
-*Partie III · Agents IA III : mémoire, documents, cadres et interopérabilité · 1 min 24 s à l'écran*
+*Partie III · Agents IA III : mémoire, documents, cadres et interopérabilité · 2 min 15 s à l'écran*
 
-**0:00 – 0:25 · Ce que vous allez voir**
+**0:00 – 0:46 · Les objectifs**
 
-*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix.*
+*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix. Puis : une réponse reliée par un fil à son document source, puis cinq écritures du même agent côte à côte.*
 
 > Partie III : la mémoire, les documents, les frameworks et l'interopérabilité.  
-> six séances.  
-> Vous verrez la mémoire longue, et une recherche dans les documents qui cite ses sources.  
-> Puis le même agent refait avec LangChain, LangGraph, CrewAI, PydanticAI et GenAI.  
-> Enfin MCP pour partager des outils, et plusieurs agents qui travaillent ensemble.  
+> Premier objectif : donner à l'agent une mémoire longue.  
+> Et une recherche dans les documents qui cite toujours ses sources.  
+> Deuxième objectif : refaire le même agent avec LangChain, puis LangGraph.  
+> Vous verrez ce que le cadre apporte, et ce qu'il cache.  
+> Troisième objectif : comparer CrewAI, PydanticAI et GenAI sur des mesures, pas sur des slogans.  
+> Quatrième objectif : publier vos outils en MCP, pour qu'un autre programme les utilise.  
+> Enfin, découper le travail entre plusieurs agents, et mesurer ce que cela coûte.  
 
-**0:25 – 0:51 · Ce qu'il faut retenir**
+**0:46 – 1:31 · Ce qu'on attend de vous**
 
-*Image : Dessin : une réponse reliée par un fil à son document source ; puis cinq écritures du même agent côte à côte.*
+*Image : Les prérequis cochés un à un, puis le rythme : une séance, un livrable, et le jalon au bout.*
 
-> La fenêtre de contexte n'est pas un disque dur : l'agent oublie tout entre deux appels.  
-> Une réponse tirée des documents doit citer le document d'où elle vient.  
-> Un framework fait une partie du travail à votre place, et cela a un coût.  
-> On le choisit sur des mesures, pas sur sa réputation.  
+> Pour suivre cette partie, il faut la partie II.  
+> Ou un agent qui a déjà sa boucle, son état et sa reprise.  
+> Le dépôt de départ vous est fourni à l'état où la partie II le laisse.  
+> Cette fois, une clé d'API ou un modèle local est nécessaire dès la première séance.  
+> Le modèle simulé reste utilisable pour tous les tests.  
+> La partie compte six séances de trois heures, puis un jalon.  
+> On vous demande de mesurer avant de choisir.  
+> Chaque framework passe les mêmes douze critères, et vous notez les résultats.  
 
-**0:51 – 1:17 · Ce que vous saurez faire**
+**1:31 – 2:08 · Ce que vous obtiendrez à la fin**
 
 *Image : Les livrables de la partie, posés l'un après l'autre, chacun coché quand la phrase le nomme.*
 
-> Vous saurez construire une recherche documentaire qui cite ses sources.  
-> Vous saurez écrire le même agent avec plusieurs frameworks, et choisir le bon.  
-> Et vous saurez publier des outils en MCP, sans exposer ceux qui écrivent.  
-> La partie se ferme sur une recherche qui cite ses sources, et le choix argumenté d'un framework.  
+> À la fin, vous saurez construire une recherche documentaire qui cite ses sources.  
+> Vous saurez écrire le même agent avec plusieurs frameworks, et défendre votre choix.  
+> Vous saurez publier des outils en MCP, sans exposer ceux qui écrivent.  
+> Vous obtiendrez la recherche citée, avec son jeu de questions et ses mesures.  
+> Et une note de deux pages qui choisit un framework, chiffres à l'appui.  
+> C'est la troisième pièce du projet final.  
+> La partie se certifie seule.  
 
 ### `IA.IV.explicatif`
 
-*Partie IV · Agents IA IV : sécuriser, déployer et exploiter un agent · 1 min 11 s à l'écran*
+*Partie IV · Agents IA IV : sécuriser, déployer et exploiter un agent · 2 min 12 s à l'écran*
 
-**0:00 – 0:17 · Ce que vous allez voir**
+**0:00 – 0:47 · Les objectifs**
 
-*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix.*
+*Image : Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix. Puis : un document qui cache une consigne, arrêté par la liste des outils permis.*
 
 > Partie IV : sécuriser, déployer et exploiter un agent.  
-> quatre séances, puis le projet final.  
-> Vous verrez l'injection de prompt, l'évaluation et les traces.  
-> Puis le conteneur, le pipeline, la production, et un vrai système d'information.  
+> C'est la dernière partie, et elle porte le projet final.  
+> Premier objectif : nommer les risques propres aux agents, et poser leurs garde-fous.  
+> Une consigne malveillante peut se cacher dans un document que l'agent lit.  
+> Deuxième objectif : évaluer l'agent en continu, et tracer chacune de ses décisions.  
+> Troisième objectif : l'empaqueter, et le déployer par un pipeline, sans geste à la main.  
+> Quatrième objectif : l'exploiter, avec ses mesures, ses alertes et son plafond de dépense.  
+> Enfin, le brancher sur Odoo, Dolibarr ou ERPNext, en lecture seule d'abord.  
 
-**0:17 – 0:41 · Ce qu'il faut retenir**
+**0:47 – 1:31 · Ce qu'on attend de vous**
 
-*Image : Dessin : un document qui cache une consigne, arrêté par la liste des outils permis.*
+*Image : Les prérequis cochés un à un, puis le rythme : une séance, un livrable, et le jalon au bout.*
 
-> Une consigne malveillante peut arriver cachée dans un document que l'agent lit.  
-> On s'en protège par le moindre privilège et la validation humaine.  
-> Un pipeline refuse de déployer quand un critère d'acceptation échoue.  
-> En production, il faut savoir ce que fait l'agent, ce qu'il coûte, et quoi faire s'il casse.  
+> Pour suivre cette partie, il faut la partie III, ou un agent avec sa mémoire et sa recherche.  
+> Il faut aussi savoir lancer une image de conteneur.  
+> Le dépôt de départ vous est fourni à l'état où la partie III le laisse.  
+> Une clé d'API ou un modèle local est nécessaire.  
+> La partie compte quatre séances de trois heures, puis le projet final.  
+> On vous demande de rendre un dépôt que quelqu'un d'autre installe en suivant une page.  
+> Et de présenter votre agent en revue technique, preuves à l'appui.  
 
-**0:41 – 1:04 · Ce que vous saurez faire**
+**1:31 – 2:05 · Ce que vous obtiendrez à la fin**
 
 *Image : Les livrables de la partie, posés l'un après l'autre, chacun coché quand la phrase le nomme.*
 
-> Vous saurez évaluer un agent, et tracer chacune de ses exécutions.  
-> Vous saurez l'empaqueter, et le déployer par un pipeline.  
-> Et vous saurez le brancher sur Odoo, Dolibarr ou ERPNext, en lecture seule d'abord.  
-> La partie se ferme sur le projet final, présenté en revue technique.
+> À la fin, vous saurez tenir un agent en production, et conduire un incident.  
+> Vous saurez expliquer une décision de l'agent un mois plus tard, grâce à ses traces.  
+> Vous obtiendrez le projet final : un dépôt exécutable et documenté.  
+> Avec ses diagrammes, ses tests, ses traces et ses mesures.  
+> La revue technique relit aussi les trois pièces des parties précédentes.  
+> Cette partie se certifie seule, et elle ferme le parcours.
