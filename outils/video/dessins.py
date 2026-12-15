@@ -824,6 +824,199 @@ _COUCHES: dict[str, tuple[str, list[Couche]]] = {
 }
 
 
+# --- Videos de presentation : l'ouverture de chaque sous-parcours d'Agents IA ----------------------
+#
+# Trois temps, toujours les memes : les objectifs, ce qu'on attend de vous, ce que vous obtiendrez.
+# Chaque ligne dite pose une ligne a l'ecran, sous une forme courte. Les amorces sont lues dans
+# `presentations.py` et non recopiees : la garde de `test_dessins.py` compare quand meme, ligne par
+# ligne, et une phrase retouchee la-bas sans l'etre ici n'a donc nulle part ou se perdre.
+
+import presentations  # noqa: E402
+
+_HAUTEURS = {"titre": 80, "groupe": 34, "point": 50, "suite": 34, "coche": 46, "note": 40,
+             "bandeau": 60}
+_MARGE = 70.0
+
+
+def _pose_rang(spec: tuple, y: float, teinte: str) -> Poser:
+    """Un rang de la liste, a sa place fixe. `groupe` ajoute l'intertitre au-dessus de lui."""
+    genre, gras_, texte_, groupe = (*spec, None)[:4]
+
+    def poser(d: Dessin) -> None:
+        h = y
+        if groupe:
+            d.texte(_MARGE, h + 22, groupe, taille=14, gras=True, ancre="start", couleur="attenue")
+            d.ajouter(f'<line x1="{_MARGE}" y1="{h + 30}" x2="{LARGEUR - _MARGE}" y2="{h + 30}"'
+                      ' stroke="var(--grille)" stroke-width="1.5"/>')
+            h += _HAUTEURS["groupe"]
+        if genre == "titre":
+            d.texte(_MARGE, h + 32, gras_, taille=32, gras=True, ancre="start", couleur=teinte)
+            d.texte(_MARGE, h + 66, texte_, taille=21, ancre="start")
+            return
+        if genre == "note":
+            d.texte(_MARGE, h + 26, texte_, taille=16, ancre="start", couleur="encre2")
+            return
+        if genre == "suite":
+            d.texte(_MARGE + 52, h + 22, texte_, taille=15, ancre="start", couleur="encre2")
+            return
+        if genre == "bandeau":
+            d.boite(_MARGE, h + 8, LARGEUR - 2 * _MARGE, 44, teinte=teinte, rayon=22)
+            d.texte(LARGEUR / 2, h + 36, texte_, taille=17, gras=True, couleur=teinte)
+            return
+        x, libelle = _MARGE + 52, gras_
+        if genre == "point":
+            d.ajouter(f'<circle cx="{_MARGE + 18}" cy="{h + 24}" r="17" fill="var(--{teinte})"/>')
+            d.texte(_MARGE + 18, h + 30, gras_[0], taille=17, gras=True, couleur="surface")
+            libelle = gras_[1]
+            taille_ = 18
+        else:  # coche
+            d.boite(_MARGE + 6, h + 12, 22, 22, teinte="bon", rayon=5)
+            d.ajouter(f'<path d="M {_MARGE + 11} {h + 23} l 5 6 l 9 -12" fill="none"'
+                      ' stroke="var(--bon)" stroke-width="2.6" stroke-linecap="round"'
+                      ' stroke-linejoin="round"/>')
+            taille_ = 17
+        d.texte(x, h + 29, libelle, taille=taille_, gras=True, ancre="start")
+        if texte_:
+            # L'estimation est prudente, faite pour refuser un debordement : la police du rendu
+            # est plus etroite d'environ un dixieme, et un ecart entier laissait un trou au film.
+            d.texte(x + largeur_estimee(libelle, taille_) * 0.92 + 12, h + 29, texte_, taille=15,
+                    ancre="start", couleur="encre2")
+
+    return poser
+
+
+def _liste(titre: str, lignes, specs: list[tuple], teinte: str) -> tuple[str, list[Couche]]:
+    """Une figure en liste, centree en hauteur : une couche par ligne du bloc."""
+    if len(specs) != len(lignes):
+        raise ValueError(f"{titre} : {len(specs)} rangs pour {len(lignes)} lignes dites")
+    hauteurs = [_HAUTEURS[s[0]] + (_HAUTEURS["groupe"] if len(s) > 3 and s[3] else 0)
+                for s in specs]
+    y = (HAUTEUR - sum(hauteurs)) / 2
+    if y < 16:
+        raise ValueError(f"{titre} : la liste depasse la hauteur du cadre")
+    couches = []
+    for ligne, spec, h in zip(lignes, specs, hauteurs):
+        couches.append((ligne, _pose_rang(spec, y, teinte)))
+        y += h
+    return titre, couches
+
+
+def _seances_dites(lignes) -> str:
+    """Le nombre de seances tel que la voix le dit, lu dans la ligne : il vient des YAML."""
+    # « La partie compte » et non le premier « compte » venu : « aucun compte n'est necessaire »
+    # le precede dans la partie II, et la figure affichait « N'est seances de trois heures ».
+    for ligne in lignes:
+        if ligne.startswith("La partie compte "):
+            mot = ligne.split()[3]
+            return mot[:1].upper() + mot[1:]
+    raise ValueError("aucune ligne ne dit le nombre de seances")
+
+
+_AVANT, _PENDANT = "AVANT DE COMMENCER", "PENDANT LA PARTIE"
+_SAUREZ, _OBTIENDREZ = "VOUS SAUREZ", "VOUS OBTIENDREZ"
+
+_RANGS_IA = {
+    "IA.II.explicatif": ("ia-ii", "s1", (
+        [("titre", "Partie II", "Construire un agent, sans aucun framework"),
+         ("note", None, "Le cœur du parcours : la mécanique, avant les outils tout faits."),
+         ("point", ("1", "Les six briques"), "les nommer, et trouver celle qui manque"),
+         ("point", ("2", "Les outils"), "déclarés, chaque argument validé avant l'exécution"),
+         ("point", ("3", "La boucle"), "écrite à la main, avec un budget d'étapes et un arrêt"),
+         ("point", ("4", "Un vrai modèle"), "distant ou local, et son coût tenu"),
+         ("point", ("+", "Un état durable"), "et une reprise qui ne crée pas de doublon")],
+        [("coche", "La partie I", "ou savoir ce qu'est un jeton", _AVANT),
+         ("coche", "Du Python simple", "le lire, et ouvrir un terminal"),
+         ("coche", "Le dépôt de départ", "fourni à l'état où la partie I le laisse"),
+         ("note", None, "Personne n'est bloqué par la partie précédente."),
+         ("coche", "Jusqu'à la séance 06", "boucle déterministe, aucun compte", _PENDANT),
+         ("coche", "Dès la séance 07", "une clé d'API, ou un modèle local"),
+         ("coche", "{seances} séances de trois heures", "puis un jalon"),
+         ("coche", "Les tests", "lancés à chaque étape, et gardés verts")],
+        [("coche", "Écrire une boucle d'agent", "en Python, et dire pourquoi elle s'arrête",
+          _SAUREZ),
+         ("coche", "Refuser une action", "tant qu'une personne ne l'a pas validée"),
+         ("coche", "Interrompre, puis reprendre", "sans refaire deux fois la même action"),
+         ("coche", "Un agent complet", "installable sur une machine vierge", _OBTIENDREZ),
+         ("coche", "Ses preuves", "les tests, le journal d'une exécution, le fichier d'état"),
+         ("note", None, "La deuxième pièce du projet final."),
+         ("bandeau", None, "La partie se certifie seule, comme les trois autres.")])),
+    "IA.III.explicatif": ("ia-iii", "s2", (
+        [("titre", "Partie III", "Mémoire, documents, frameworks, interopérabilité"),
+         ("point", ("1", "Une mémoire longue"), "pour l'agent"),
+         ("suite", None, "et une recherche dans les documents qui cite toujours ses sources"),
+         ("point", ("2", "LangChain, puis LangGraph"), "le même agent, refait"),
+         ("suite", None, "ce que le cadre apporte, et ce qu'il cache"),
+         ("point", ("3", "CrewAI, PydanticAI, GenAI"), "comparés sur des mesures"),
+         ("point", ("4", "Vos outils en MCP"), "qu'un autre programme peut utiliser"),
+         ("point", ("+", "Plusieurs agents"), "le travail découpé, et son coût mesuré")],
+        [("coche", "La partie II", "", _AVANT),
+         ("suite", None, "ou un agent qui a déjà sa boucle, son état et sa reprise"),
+         ("coche", "Le dépôt de départ", "fourni à l'état où la partie II le laisse"),
+         ("coche", "Une clé d'API, ou un modèle local", "dès la première séance", _PENDANT),
+         ("suite", None, "le modèle simulé reste utilisable pour tous les tests"),
+         ("coche", "{seances} séances de trois heures", "puis un jalon"),
+         ("coche", "Mesurer avant de choisir", ""),
+         ("suite", None, "chaque framework passe les mêmes douze critères, notés par vous")],
+        [("coche", "Une recherche documentaire", "qui cite ses sources", _SAUREZ),
+         ("coche", "Un agent, plusieurs frameworks", "et un choix que vous défendez"),
+         ("coche", "Publier des outils en MCP", "sans exposer ceux qui écrivent"),
+         ("coche", "La recherche citée", "avec son jeu de questions et ses mesures", _OBTIENDREZ),
+         ("coche", "Une note de deux pages", "qui choisit un framework, chiffres à l'appui"),
+         ("note", None, "La troisième pièce du projet final."),
+         ("bandeau", None, "La partie se certifie seule.")])),
+    "IA.IV.explicatif": ("ia-iv", "s3", (
+        [("titre", "Partie IV", "Sécuriser, déployer et exploiter un agent"),
+         ("note", None, "La dernière partie : elle porte le projet final."),
+         ("point", ("1", "Les risques propres aux agents"), "et leurs garde-fous"),
+         ("suite", None, "une consigne malveillante peut se cacher dans un document lu"),
+         ("point", ("2", "Évaluer en continu"), "et tracer chaque décision"),
+         ("point", ("3", "Empaqueter et déployer"), "par un pipeline, sans geste à la main"),
+         ("point", ("4", "Exploiter"), "mesures, alertes et plafond de dépense"),
+         ("point", ("+", "Odoo, Dolibarr ou ERPNext"), "en lecture seule d'abord")],
+        [("coche", "La partie III", "ou un agent avec sa mémoire et sa recherche", _AVANT),
+         ("coche", "Lancer une image de conteneur", ""),
+         ("coche", "Le dépôt de départ", "fourni à l'état où la partie III le laisse"),
+         ("coche", "Une clé d'API, ou un modèle local", ""),
+         ("coche", "{seances} séances de trois heures", "puis le projet final", _PENDANT),
+         ("coche", "Un dépôt installable", "par quelqu'un d'autre, en suivant une page"),
+         ("coche", "La revue technique", "votre agent présenté, preuves à l'appui")],
+        [("coche", "Tenir un agent en production", "et conduire un incident", _SAUREZ),
+         ("coche", "Expliquer une décision", "un mois plus tard, grâce à ses traces"),
+         ("coche", "Le projet final", "un dépôt exécutable et documenté", _OBTIENDREZ),
+         ("suite", None, "avec ses diagrammes, ses tests, ses traces et ses mesures"),
+         ("note", None, "La revue technique relit aussi les pièces des parties I à III."),
+         ("bandeau", None, "Cette partie se certifie seule, et elle ferme le parcours.")])),
+}
+
+_NOMS_DE_TEMPS = ("objectifs", "attentes", "resultat")
+
+
+def _scripts_ia() -> dict:
+    return {cle: blocs for cle, _n, _t, blocs in presentations.scripts_de_voix()
+            if cle in _RANGS_IA}
+
+
+def _couches_ia() -> tuple[dict, dict]:
+    """Les figures des trois explicatifs, et la table qui relie chaque note d'image a la sienne."""
+    couches, tables = {}, {}
+    for cle, blocs in _scripts_ia().items():
+        prefixe, teinte, rangs = _RANGS_IA[cle]
+        tables[cle] = {}
+        for (titre, lignes, note), temps, specs in zip(blocs, _NOMS_DE_TEMPS, rangs):
+            seances = _seances_dites(lignes) if temps == "attentes" else ""
+            specs = [tuple(s.replace("{seances}", seances) if isinstance(s, str) else s
+                           for s in spec) for spec in specs]
+            nom = f"{prefixe}-{temps}.svg"
+            couches[nom] = _liste(titre.split(" · ")[-1], lignes, specs, teinte)
+            tables[cle][note] = nom
+    return couches, tables
+
+
+_COUCHES_IA, _TABLES_IA = _couches_ia()
+
+_COUCHES.update(_COUCHES_IA)
+
+
 def _faire(nom: str) -> Callable[..., Dessin]:
     titre, couches = _COUCHES[nom]
     return lambda jusqu_a=None: _figure(titre, couches, jusqu_a)
@@ -887,6 +1080,8 @@ TABLES = {
         "validation tracée au travers.": "le-cadrage-de-votre-agent.svg",
     },
 }
+
+TABLES.update(_TABLES_IA)
 
 
 def nom_d_etape(nom: str, rang: int) -> str:

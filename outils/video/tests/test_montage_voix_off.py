@@ -85,6 +85,30 @@ class TestCeQuiEstRefuse(unittest.TestCase):
         juste = monter_voix_off.LIMITE_FILM_S - monter_voix_off.habillage_s() - 0.5
         self.assertEqual(_proprietes(duree=juste)["dureeAudio"], juste)
 
+    def test_un_explicatif_de_presentation_a_droit_a_trois_minutes_de_voix(self):
+        """La vidéo qui ouvre un sous-parcours dure de deux à trois minutes : la limite des
+        séances, deux minutes habillées, refusait toutes les prises enregistrées pour elle."""
+        limite = monter_voix_off.limite_du_film("IA.III.explicatif")
+        self.assertEqual(limite, 180.0 + monter_voix_off.habillage_s())
+        duree = 141.0  # la prise de la partie III d'Agents IA
+        props = monter_voix_off.proprietes(
+            titre="Partie III", parcours="Parcours de test", mention="Partie III",
+            audio="IA.III.explicatif.m4a", duree_audio=duree, blocs=BLOCS, bande=BANDE,
+            dessins=DESSINS, limite=limite)
+        self.assertEqual(props["dureeAudio"], duree)
+
+    def test_une_seance_garde_ses_deux_minutes(self):
+        self.assertEqual(monter_voix_off.limite_du_film("I.2.voix"), monter_voix_off.LIMITE_FILM_S)
+
+    def test_un_explicatif_au_dela_de_trois_minutes_de_voix_est_refuse(self):
+        limite = monter_voix_off.limite_du_film("IA.II.explicatif")
+        with self.assertRaises(monter_voix_off.FilmTropLong) as refus:
+            monter_voix_off.proprietes(
+                titre="Partie II", parcours="Parcours de test", mention="Partie II",
+                audio="a.m4a", duree_audio=181.0, blocs=BLOCS, bande=BANDE, dessins=DESSINS,
+                limite=limite)
+        self.assertIn("3 min", str(refus.exception))
+
     def test_un_bloc_sans_dessin_est_refuse(self):
         """Un dessin manquant rendrait un fond nu pendant vingt secondes, sans erreur."""
         with self.assertRaises(monter_voix_off.DessinManquant) as refus:

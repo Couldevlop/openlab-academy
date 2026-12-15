@@ -76,8 +76,10 @@ séances) sont comptés dans les YAML, jamais écrits à la main.
 
 Ce qui est automatisé, et ce qui ne l'est pas encore :
 
-- la voix des explicatifs et de la générale se monte par `monter_voix_off.py`, qui les connaît
-  déjà ; il refuse tant que leurs **dessins** n'existent pas (`dessins.py` ne les porte pas encore) ;
+- la voix des explicatifs et de la générale se monte par `monter_voix_off.py`, qui leur accorde
+  trois minutes de voix au lieu des deux d'une séance ; il refuse tant que leurs **dessins**
+  n'existent pas. `dessins.py` porte ceux des explicatifs des parties II, III et IV ; ceux de la
+  partie I et de la générale restent à écrire ;
 - la prise face caméra s'habille par `habiller.py`, comme les autres ;
 - la jonction des deux rendus de la générale se fait à la main, bout à bout : aucune composition
   ne sait encore enchaîner une prise filmée et des dessins dans le même rendu.
