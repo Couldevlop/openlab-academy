@@ -39,7 +39,9 @@ SORTIE = pathlib.Path(__file__).resolve().parents[2] / "docs" / "Ressources" / "
 DONNEES = (pathlib.Path(__file__).resolve().parents[2]
            / "apps" / "openlab_academy" / "openlab_academy" / "data")
 
-SECTIONS = ("Ce que vous allez voir", "Ce qu'il faut retenir", "Ce que vous saurez faire")
+# Le début d'un sous-parcours dit ce qu'il vise, ce qu'il demande, et ce qu'il laisse entre les
+# mains de l'apprenant : de deux à trois minutes, et non une annonce.
+SECTIONS = ("Les objectifs", "Ce qu'on attend de vous", "Ce que vous obtiendrez à la fin")
 
 
 @dataclass(frozen=True)
@@ -65,33 +67,23 @@ class Filiere:
     sections: tuple = SECTIONS  # les trois questions de chaque explicatif, dans l'ordre
 
 
-def _trois(voir, image_voir, retenir, image_retenir, faire, image_faire) -> tuple:
-    return ((SECTIONS[0], tuple(voir), image_voir),
-            (SECTIONS[1], tuple(retenir), image_retenir),
-            (SECTIONS[2], tuple(faire), image_faire))
-
-
 COUVERTURE = "Couverture du sous-parcours, puis ses séances qui s'inscrivent une à une, au rythme de la voix."
 LIVRABLES = "Les livrables de la partie, posés l'un après l'autre, chacun coché quand la phrase le nomme."
 
 
 # --- Vibecoding --------------------------------------------------------------------------------
 
-# Le début d'un sous-parcours Vibecoding dit ce qu'il vise, ce qu'il demande, et ce qu'il laisse entre
-# les mains de l'apprenant : de deux à trois minutes, et non une annonce.
-SECTIONS_VIBECODING = ("Les objectifs", "Ce qu'on attend de vous", "Ce que vous obtiendrez à la fin")
 ATTENTES = "Les prérequis cochés un à un, puis le rythme : une séance, un livrable, et le jalon au bout."
 
 
 def _ouverture(objectifs, dessin, attentes, resultat) -> tuple:
-    return ((SECTIONS_VIBECODING[0], tuple(objectifs), f"{COUVERTURE} Puis : {dessin}"),
-            (SECTIONS_VIBECODING[1], tuple(attentes), ATTENTES),
-            (SECTIONS_VIBECODING[2], tuple(resultat), LIVRABLES))
+    return ((SECTIONS[0], tuple(objectifs), f"{COUVERTURE} Puis : {dessin}"),
+            (SECTIONS[1], tuple(attentes), ATTENTES),
+            (SECTIONS[2], tuple(resultat), LIVRABLES))
 
 
 VIBECODING = Filiere(
     cle="vibecoding",
-    sections=SECTIONS_VIBECODING,
     generale=Generale(
         cle="VC.generale",
         visage="VC.I.1.1-ouverture",
@@ -391,99 +383,138 @@ AGENTS_IA = Filiere(
         visage="I.1.1-ouverture",
         blocs=(
             ("La carte", (
-                "Avant d'entrer dans la partie I, voici le chemin en entier.",
-                "Le parcours compte {parties} parties, {seances} séances, et un projet final.",
+                "Voici le chemin en entier.",
+                "Le parcours compte {parties} parties et {seances} séances de trois heures.",
+                "Elles suivent un ordre simple : comprendre, construire, outiller, exploiter.",
              ), "Carte de la filière : les quatre parties en ligne, le projet final au bout."),
             ("Le projet", (
                 "Le fil rouge est un agent de recouvrement.",
                 "Il repère les factures impayées, écarte les litiges, et rédige des relances.",
                 "Il demande toujours l'accord d'une personne avant d'agir.",
+                "Une consigne malveillante est cachée dans ses données, et doit rester une donnée.",
+                "Toutes ses données sont fictives, et rien n'est jamais envoyé.",
              ), "Dessin : une pile de factures triée par l'agent, puis une main qui valide."),
             ("Les quatre étapes", (
-                "La partie I ouvre le modèle de langage, et apprend à écrire des prompts mesurés.",
-                "La partie II construit l'agent à la main, sans aucun framework.",
-                "La partie III lui donne une mémoire, une recherche dans les documents, et compare les frameworks.",
+                "La partie I ouvre le modèle de langage, et apprend à mesurer un prompt.",
+                "La partie II écrit l'agent à la main : la boucle, les outils, l'état et la reprise.",
+                "La partie III lui donne une mémoire, et une recherche qui cite ses sources.",
+                "Elle compare aussi les frameworks, et publie les outils en MCP.",
                 "La partie IV le sécurise, le déploie, et le tient en production.",
+                "Elle le branche enfin sur un vrai système d'information, en lecture seule d'abord.",
              ), "Carte : les quatre parties s'allument l'une après l'autre."),
             ("Comment avancer", (
                 "Chaque partie se suit et se certifie seule.",
-                "Chaque partie dépose une pièce du projet final.",
-                "Tout le code s'écrit dans le cours, avec ses tests.",
-                "Au début de chaque partie, une courte vidéo dit ce que vous allez voir, retenir et savoir faire.",
+                "Chaque partie se ferme sur un jalon, une pièce du projet final.",
+                "Tout le code s'écrit dans le cours, fichier après fichier, avec ses tests.",
+                "Au début de chaque partie, une vidéo dit ses objectifs, ses attentes et son résultat.",
                 "On commence.",
-             ), "La carte entière, puis le générique."),
+             ), "L'agent qui tourne à l'écran, puis la carte entière, et le générique."),
         )),
     explicatifs=(
-        Explicatif("IA.I.explicatif", "19-agents-ia-comprendre", "Partie I", _trois(
+        Explicatif("IA.I.explicatif", "19-agents-ia-comprendre", "Partie I", _ouverture(
             ("Partie I : comprendre et piloter un modèle de langage.",
-             "{seances} séances, avant d'écrire le moindre agent.",
-             "Vous verrez l'histoire des agents, et ce que chaque époque a appris.",
-             "Puis l'intérieur d'un modèle : les jetons, les plongements, l'attention.",
-             "Et enfin un prompting qui se mesure, au lieu de se deviner."),
-            COUVERTURE,
-            ("Un modèle de langage prédit le jeton suivant. Tout le reste en découle.",
-             "Ses échecs ne sont pas arbitraires : on les prévoit quand on sait ce qu'il calcule.",
-             "Le prompt d'un agent n'est pas une conversation.",
-             "C'est un composant : on le versionne, on le teste, on le mesure."),
-            "Dessin : la boîte du modèle qui s'ouvre, puis un prompt rangé dans un dossier versionné.",
-            ("Vous saurez comparer deux modèles sur vingt cas, et choisir.",
-             "Vous saurez écrire un prompt d'agent et la description d'un outil.",
-             "Et vous saurez poser un plafond de dépense, avant d'écrire l'agent.",
-             "La partie se ferme sur le registre de prompts et le plafond de coût.",
-             "C'est la première pièce du projet final."),
-            LIVRABLES)),
+             "Avant d'écrire le moindre agent, il faut savoir ce que le modèle calcule.",
+             "Premier objectif : situer les agents dans leur histoire, depuis 1966.",
+             "Vous saurez dire ce qui est nouveau, et ce qui ne l'est pas.",
+             "Deuxième objectif : ouvrir le modèle, ses jetons, ses plongements et son attention.",
+             "Vous saurez dire ce qu'il calcule, ce qu'il ignore, et ce qu'il invente.",
+             "Troisième objectif : lire une facture de jetons, et poser un plafond de dépense.",
+             "Quatrième objectif : écrire un prompt qui se mesure, au lieu de se deviner."),
+            "la boîte du modèle qui s'ouvre, puis un prompt rangé dans un dossier versionné.",
+            ("Pour suivre cette partie, il faut savoir lire et modifier un programme Python simple.",
+             "Il faut aussi être à l'aise avec un terminal, et installer des dépendances.",
+             "Aucun compte chez un fournisseur de modèle n'est demandé ici.",
+             "Les mesures se font sur un modèle simulé, et sur des relevés publiés.",
+             "La partie compte {seances} séances de trois heures, puis un jalon.",
+             "Chaque séance ajoute une étape au même dépôt, et se ferme sur un livrable.",
+             "On vous demande surtout de tenir votre fichier de décisions dès la première séance.",
+             "Chaque choix y est écrit, avec la mesure qui le justifie."),
+            ("À la fin, vous saurez comparer deux modèles sur vingt cas, et choisir.",
+             "Vous saurez écrire le prompt d'un agent, et la description de ses outils.",
+             "Vous saurez prouver qu'une version du prompt fait mieux que la précédente.",
+             "Vous obtiendrez un registre de prompts versionnés, avec son jeu d'essai et ses mesures.",
+             "Et une note de coût, avec un plafond par exécution et par jour.",
+             "C'est la première des quatre pièces que la revue technique relira.",
+             "Cette partie se certifie seule : son attestation est à vous, même si vous vous arrêtez là.")),
+         ),
 
-        Explicatif("IA.II.explicatif", "20-agents-ia-construire", "Partie II", _trois(
-            ("Partie II : construire un agent sans framework.",
-             "{seances} séances, avec tout le code écrit ensemble.",
-             "Vous verrez l'anatomie d'un agent, l'appel d'outils, et la boucle.",
-             "Puis un vrai modèle branché sur cette boucle, l'état, la mémoire et la reprise sur erreur."),
-            COUVERTURE,
-            ("Un agent, c'est une boucle : lire, décider, agir, observer, recommencer.",
-             "Cette boucle a toujours une limite de tours et une condition d'arrêt.",
-             "Les actions qui changent quelque chose attendent l'accord d'une personne.",
-             "Une reprise ne refait jamais deux fois la même action."),
-            "Dessin : la boucle en quatre temps, avec son compteur de tours et la main qui valide.",
-            ("Vous saurez écrire une boucle d'agent en Python, sans framework.",
-             "Vous saurez y brancher un vrai modèle, et mesurer ce qu'il coûte.",
-             "Et vous saurez interrompre l'agent, puis le reprendre sans doublon.",
-             "La partie se ferme sur l'agent complet, de la boucle jusqu'à la reprise."),
-            LIVRABLES)),
+        Explicatif("IA.II.explicatif", "20-agents-ia-construire", "Partie II", _ouverture(
+            ("Partie II : construire un agent, sans aucun framework.",
+             "C'est le cœur du parcours : la mécanique, avant les outils tout faits.",
+             "Premier objectif : nommer les six briques d'un agent, et trouver celle qui manque.",
+             "Deuxième objectif : déclarer des outils, et valider chaque argument avant de l'exécuter.",
+             "Troisième objectif : écrire la boucle à la main, avec un budget d'étapes et un arrêt.",
+             "Quatrième objectif : brancher un vrai modèle, distant ou local, et tenir son coût.",
+             "Enfin, donner à l'agent un état durable, et une reprise qui ne crée pas de doublon."),
+            "la boucle en quatre temps, avec son compteur de tours et la main qui valide.",
+            ("Pour suivre cette partie, il faut la partie I, ou savoir déjà ce qu'est un jeton.",
+             "Il faut aussi lire du Python simple, et ouvrir un terminal.",
+             "Le dépôt de départ vous est fourni à l'état où la partie I le laisse.",
+             "Personne n'est bloqué par la partie précédente.",
+             "Jusqu'à la séance six, la boucle est déterministe : aucun compte n'est nécessaire.",
+             "À partir de la séance sept, prévoyez une clé d'API, ou un modèle local.",
+             "La partie compte {seances} séances de trois heures, puis un jalon.",
+             "On vous demande de lancer les tests à chaque étape, et de les garder verts."),
+            ("À la fin, vous saurez écrire une boucle d'agent en Python, et dire pourquoi elle s'arrête.",
+             "Vous saurez refuser une action tant qu'une personne ne l'a pas validée.",
+             "Vous saurez interrompre l'agent, puis le reprendre sans refaire deux fois la même action.",
+             "Vous obtiendrez un agent complet, installable sur une machine vierge.",
+             "Avec sa suite de tests, le journal d'une exécution, et son fichier d'état.",
+             "C'est la deuxième pièce du projet final.",
+             "Et la partie se certifie seule, comme les trois autres.")),
+         ),
 
-        Explicatif("IA.III.explicatif", "21-agents-ia-outiller", "Partie III", _trois(
+        Explicatif("IA.III.explicatif", "21-agents-ia-outiller", "Partie III", _ouverture(
             ("Partie III : la mémoire, les documents, les frameworks et l'interopérabilité.",
-             "{seances} séances.",
-             "Vous verrez la mémoire longue, et une recherche dans les documents qui cite ses sources.",
-             "Puis le même agent refait avec LangChain, LangGraph, CrewAI, PydanticAI et GenAI.",
-             "Enfin MCP pour partager des outils, et plusieurs agents qui travaillent ensemble."),
-            COUVERTURE,
-            ("La fenêtre de contexte n'est pas un disque dur : l'agent oublie tout entre deux appels.",
-             "Une réponse tirée des documents doit citer le document d'où elle vient.",
-             "Un framework fait une partie du travail à votre place, et cela a un coût.",
-             "On le choisit sur des mesures, pas sur sa réputation."),
-            "Dessin : une réponse reliée par un fil à son document source ; puis cinq écritures du même agent côte à côte.",
-            ("Vous saurez construire une recherche documentaire qui cite ses sources.",
-             "Vous saurez écrire le même agent avec plusieurs frameworks, et choisir le bon.",
-             "Et vous saurez publier des outils en MCP, sans exposer ceux qui écrivent.",
-             "La partie se ferme sur une recherche qui cite ses sources, et le choix argumenté d'un framework."),
-            LIVRABLES)),
+             "Premier objectif : donner à l'agent une mémoire longue.",
+             "Et une recherche dans les documents qui cite toujours ses sources.",
+             "Deuxième objectif : refaire le même agent avec LangChain, puis LangGraph.",
+             "Vous verrez ce que le cadre apporte, et ce qu'il cache.",
+             "Troisième objectif : comparer CrewAI, PydanticAI et GenAI sur des mesures, pas sur des slogans.",
+             "Quatrième objectif : publier vos outils en MCP, pour qu'un autre programme les utilise.",
+             "Enfin, découper le travail entre plusieurs agents, et mesurer ce que cela coûte."),
+            "une réponse reliée par un fil à son document source, puis cinq écritures du même agent côte à côte.",
+            ("Pour suivre cette partie, il faut la partie II.",
+             "Ou un agent qui a déjà sa boucle, son état et sa reprise.",
+             "Le dépôt de départ vous est fourni à l'état où la partie II le laisse.",
+             "Cette fois, une clé d'API ou un modèle local est nécessaire dès la première séance.",
+             "Le modèle simulé reste utilisable pour tous les tests.",
+             "La partie compte {seances} séances de trois heures, puis un jalon.",
+             "On vous demande de mesurer avant de choisir.",
+             "Chaque framework passe les mêmes douze critères, et vous notez les résultats."),
+            ("À la fin, vous saurez construire une recherche documentaire qui cite ses sources.",
+             "Vous saurez écrire le même agent avec plusieurs frameworks, et défendre votre choix.",
+             "Vous saurez publier des outils en MCP, sans exposer ceux qui écrivent.",
+             "Vous obtiendrez la recherche citée, avec son jeu de questions et ses mesures.",
+             "Et une note de deux pages qui choisit un framework, chiffres à l'appui.",
+             "C'est la troisième pièce du projet final.",
+             "La partie se certifie seule.")),
+         ),
 
-        Explicatif("IA.IV.explicatif", "22-agents-ia-exploiter", "Partie IV", _trois(
+        Explicatif("IA.IV.explicatif", "22-agents-ia-exploiter", "Partie IV", _ouverture(
             ("Partie IV : sécuriser, déployer et exploiter un agent.",
-             "{seances} séances, puis le projet final.",
-             "Vous verrez l'injection de prompt, l'évaluation et les traces.",
-             "Puis le conteneur, le pipeline, la production, et un vrai système d'information."),
-            COUVERTURE,
-            ("Une consigne malveillante peut arriver cachée dans un document que l'agent lit.",
-             "On s'en protège par le moindre privilège et la validation humaine.",
-             "Un pipeline refuse de déployer quand un critère d'acceptation échoue.",
-             "En production, il faut savoir ce que fait l'agent, ce qu'il coûte, et quoi faire s'il casse."),
-            "Dessin : un document qui cache une consigne, arrêté par la liste des outils permis.",
-            ("Vous saurez évaluer un agent, et tracer chacune de ses exécutions.",
-             "Vous saurez l'empaqueter, et le déployer par un pipeline.",
-             "Et vous saurez le brancher sur Odoo, Dolibarr ou ERPNext, en lecture seule d'abord.",
-             "La partie se ferme sur le projet final, présenté en revue technique."),
-            LIVRABLES)),
+             "C'est la dernière partie, et elle porte le projet final.",
+             "Premier objectif : nommer les risques propres aux agents, et poser leurs garde-fous.",
+             "Une consigne malveillante peut se cacher dans un document que l'agent lit.",
+             "Deuxième objectif : évaluer l'agent en continu, et tracer chacune de ses décisions.",
+             "Troisième objectif : l'empaqueter, et le déployer par un pipeline, sans geste à la main.",
+             "Quatrième objectif : l'exploiter, avec ses mesures, ses alertes et son plafond de dépense.",
+             "Enfin, le brancher sur Odoo, Dolibarr ou ERPNext, en lecture seule d'abord."),
+            "un document qui cache une consigne, arrêté par la liste des outils permis.",
+            ("Pour suivre cette partie, il faut la partie III, ou un agent avec sa mémoire et sa recherche.",
+             "Il faut aussi savoir lancer une image de conteneur.",
+             "Le dépôt de départ vous est fourni à l'état où la partie III le laisse.",
+             "Une clé d'API ou un modèle local est nécessaire.",
+             "La partie compte {seances} séances de trois heures, puis le projet final.",
+             "On vous demande de rendre un dépôt que quelqu'un d'autre installe en suivant une page.",
+             "Et de présenter votre agent en revue technique, preuves à l'appui."),
+            ("À la fin, vous saurez tenir un agent en production, et conduire un incident.",
+             "Vous saurez expliquer une décision de l'agent un mois plus tard, grâce à ses traces.",
+             "Vous obtiendrez le projet final : un dépôt exécutable et documenté.",
+             "Avec ses diagrammes, ses tests, ses traces et ses mesures.",
+             "La revue technique relit aussi les trois pièces des parties précédentes.",
+             "Cette partie se certifie seule, et elle ferme le parcours.")),
+         ),
     ))
 
 FILIERES = {f.cle: f for f in (VIBECODING, AGENTS_IA)}
