@@ -45,6 +45,9 @@ description: >-
 tags: [IA agentique, RAG, LangChain, LangGraph, CrewAI, PydanticAI, MCP, A2A]
 card_gradient: Violet
 couverture: couverture-agents-ia-iii.svg
+# Vidéo d'ouverture de la partie : ses objectifs, ce qu'on attend de vous, ce que vous
+# obtiendrez. Voix sur dessins, montée par outils/video/monter_voix_off.py.
+video: 21-agents-ia-outiller/intro.mp4
 gratuit: true
 acces_limite_a_la_cohorte: true
 mise_en_avant: false
