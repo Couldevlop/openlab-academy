@@ -24,7 +24,8 @@ sys.path.insert(0, str(RACINE.parents[1] / "docs" / "Ressources" / "schemas"))
 
 import dessins  # noqa: E402
 import monter_voix_off  # noqa: E402
-from voix_off import VOIX_OFF  # noqa: E402
+# Les seances et les videos de presentation : meme forme, meme chaine de montage.
+VOIX_OFF = monter_voix_off.scripts_montables()
 
 # Les mots dont l'orthographe sans accent a ete posee une fois, et refusee a la relecture. La regle
 # du depot est generale : tout le texte vu par un apprenant est en francais, accents compris. Une
@@ -270,3 +271,20 @@ class TestEcrire(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLesVideosDePresentation(unittest.TestCase):
+    def test_le_nombre_de_seances_affiche_est_celui_que_la_voix_dit(self):
+        """« aucun compte n'est nécessaire » précède « La partie compte cinq séances » : lire le
+        mot après le premier « compte » venu affichait « N'est séances de trois heures »."""
+        import presentations
+        for cle, _n, _t, blocs in presentations.scripts_de_voix():
+            if cle not in dessins._RANGS_IA:
+                continue
+            _titre, lignes, note = blocs[1]
+            dite = [l for l in lignes if l.startswith("La partie compte ")][0].split()[3]
+            with self.subTest(cle=cle):
+                self.assertIn(dite.capitalize(), mots_affiches(dessins.TABLES[cle][note]) | {
+                    m.capitalize() for m in mots_affiches(dessins.TABLES[cle][note])})
+                self.assertNotIn("n'est séances", dessins.FIGURES[dessins.TABLES[cle][note]]().rendre())
+
