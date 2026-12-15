@@ -45,6 +45,9 @@ description: >-
 tags: [IA agentique, Agents IA, Tool calling, Orchestrateur, État et reprise]
 card_gradient: Violet
 couverture: couverture-agents-ia-ii.svg
+# Vidéo d'ouverture de la partie : ses objectifs, ce qu'on attend de vous, ce que vous
+# obtiendrez. Voix sur dessins, montée par outils/video/monter_voix_off.py.
+video: 20-agents-ia-construire/intro.mp4
 gratuit: true
 acces_limite_a_la_cohorte: true
 mise_en_avant: false
