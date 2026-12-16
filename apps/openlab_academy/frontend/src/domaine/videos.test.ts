@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   TAILLE_MAX_O,
+  adresseSure,
   compter,
   filtrer,
   libelleEtat,
@@ -98,5 +99,16 @@ describe('la taille d’un film', () => {
     expect(TAILLE_MAX_O).toBe(50 * 1024 * 1024)
     expect(tropLourd(TAILLE_MAX_O)).toBe(false)
     expect(tropLourd(TAILLE_MAX_O + 1)).toBe(true)
+  })
+})
+
+describe('le lien « Voir »', () => {
+  it('ne garde qu’une vidéo du site ou une adresse https', () => {
+    expect(adresseSure('/files/videos/19-a/intro.mp4')).toBe('/files/videos/19-a/intro.mp4')
+    expect(adresseSure('https://exemple.org/v.mp4')).toBe('https://exemple.org/v.mp4')
+    expect(adresseSure('javascript:alert(1)')).toBe('')
+    expect(adresseSure('http://exemple.org/v.mp4')).toBe('')
+    expect(adresseSure('//autre.site/v.mp4')).toBe('')
+    expect(adresseSure('/files/videos/../../x')).toBe('')
   })
 })

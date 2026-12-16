@@ -14,6 +14,7 @@ import { computed, onMounted, ref } from 'vue'
 import { messageErreur } from '../../application/erreurs'
 import {
   TAILLE_MAX_O,
+  adresseSure,
   compter,
   filtrer,
   libelleEtat,
@@ -189,7 +190,14 @@ async function deposer(dossier: string, seance: string, evenement: Event) {
                 </span>
                 <span class="etat" :class="`pastille-${v.etat}`">{{ libelleEtat(v.etat) }}</span>
                 <span class="actions">
-                  <a v-if="v.adresse" class="voir" :href="v.adresse" target="_blank" rel="noopener">Voir</a>
+                  <a
+                    v-if="adresseSure(v.adresse)"
+                    class="voir"
+                    :href="adresseSure(v.adresse)"
+                    target="_blank"
+                    rel="noopener"
+                    >Voir</a
+                  >
                   <label class="depot" :class="{ inactif: occupe !== '' }">
                     <span>{{
                       occupe === cle(p.dossier, v.seance) ? 'Envoi…' : v.etat === 'manquante' ? 'Déposer' : 'Remplacer'

@@ -103,3 +103,12 @@ export const TAILLE_MAX_O = 50 * 1024 * 1024
 export function tropLourd(octets: number): boolean {
   return octets > TAILLE_MAX_O
 }
+
+/**
+ * L'adresse du lien « Voir », ou rien : une vidéo servie par le site, ou une adresse https. Le serveur
+ * ne rend que cela, mais la valeur finit dans un `href`, où `javascript:` s'exécuterait (OWASP A03).
+ */
+export function adresseSure(adresse: string): string {
+  if (/^\/files\/videos\/[A-Za-z0-9._/-]+$/.test(adresse) && !adresse.includes('..')) return adresse
+  return /^https:\/\/[^\s]+$/i.test(adresse) ? adresse : ''
+}
