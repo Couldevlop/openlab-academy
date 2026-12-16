@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw, type RouterHistory } from 'vue-router'
 import Accueil from './ecrans/Accueil.vue'
+import Administration from './ecrans/Administration.vue'
 import Correcteur from './ecrans/Correcteur.vue'
 import Finances from './ecrans/Finances.vue'
 import Intendance from './ecrans/Intendance.vue'
@@ -27,6 +28,12 @@ export const routes: RouteRecordRaw[] = [
   { path: '/finances', name: 'finances', component: Finances, meta: { titre: 'Finances' } },
   { path: '/pilotage', name: 'pilotage', component: Pilotage, meta: { titre: 'Pilotage' } },
   { path: '/videos', name: 'videos', component: Videos, meta: { titre: 'Vidéos' } },
+  {
+    path: '/administration',
+    name: 'administration',
+    component: Administration,
+    meta: { titre: 'Administration Générale' },
+  },
   { path: '/:chemin(.*)*', redirect: '/' },
 ]
 

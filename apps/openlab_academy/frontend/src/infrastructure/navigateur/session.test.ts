@@ -6,6 +6,7 @@ const COMPLET = {
   finances: true,
   pilotage: true,
   videos: true,
+  administration: true,
   paiements: [{ cours: 'C1', titre: 'Parcours' }],
 }
 
@@ -20,8 +21,21 @@ describe('les droits posés sur la page', () => {
     expect(sessionSur(() => ancienne).droits()).toEqual({ ...ancienne, videos: false })
   })
 
+  it('une page rendue avant l’administration générale garde ses autres droits', () => {
+    const { administration, ...ancienne } = COMPLET
+    expect(administration).toBe(true)
+    expect(sessionSur(() => ancienne).droits()).toEqual({ ...ancienne, administration: false })
+  })
+
   it('malformés ou absents : aucun écran d’agent', () => {
-    const aucun = { intendance: false, finances: false, pilotage: false, videos: false, paiements: [] }
+    const aucun = {
+      intendance: false,
+      finances: false,
+      pilotage: false,
+      videos: false,
+      administration: false,
+      paiements: [],
+    }
     expect(sessionSur(() => undefined).droits()).toEqual(aucun)
     expect(sessionSur(() => ({ intendance: 'oui' })).droits()).toEqual(aucun)
   })

@@ -10,7 +10,8 @@
       "local-2026-12-04-poste",
       "local-2026-12-05-poste",
       "local-2026-12-08-poste",
-      "local-2026-12-12-poste"
+      "local-2026-12-12-poste",
+      "local-2026-12-16-poste"
     ],
     "amorcage_par_module_s": 6.0
   },
@@ -56,6 +57,7 @@
     "test_editorjs": 0.0,
     "test_equipe": 0.0,
     "test_espace": 4.2,
+    "test_espace_api": 26.0,
     "test_etat_de_la_seance": 101.9,
     "test_evaluation_api": 100.8,
     "test_evaluations_module": 0.0,
@@ -129,6 +131,7 @@
     "test_soumettre_copie": 0.0,
     "test_supports": 3.5,
     "test_tableaux_paiement": 0.0,
+    "test_taches_domaine": 0.1,
     "test_tarifs_administres": 0.3,
     "test_traductions": 0.1,
     "test_typographie": 8.3,

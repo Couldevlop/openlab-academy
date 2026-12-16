@@ -11,6 +11,7 @@ import {
   DepotRelectureFrappe,
   DepotRetourFrappe,
 } from './frappe/depots'
+import { DepotEspaceFrappe, RACINE_ESPACE } from './frappe/espace'
 import { DepotVideosFrappe, RACINE_VIDEOS } from './frappe/videos'
 import { DepotBrouillonsNavigateur } from './navigateur/brouillons'
 import { horlogeSysteme } from './navigateur/horloge'
@@ -34,6 +35,7 @@ export function creerPorts(
     intendance: new DepotIntendanceFrappe(clientPaiement),
     pilotage: new DepotPilotageFrappe(client),
     videos: new DepotVideosFrappe(new ClientFrappe(requete, RACINE_VIDEOS)),
+    espace: new DepotEspaceFrappe(new ClientFrappe(requete, RACINE_ESPACE)),
     session: sessionSur(droits),
     navigateur: navigateurSur(lieu),
     brouillons: new DepotBrouillonsNavigateur(stockage),
