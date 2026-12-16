@@ -33,7 +33,7 @@ def _paiements(user: str) -> list[dict[str, str]]:
 
 def droits(user: str) -> dict:
     """Écrans des agents : Intendance (intendant, administrateur), Finances (administrateur), Pilotage
-    (administrateur, responsable pédagogique), Vidéos (administrateur) ; page de paiement de chaque
+    (administrateur, responsable pédagogique), Vidéos et Administration générale (administrateur) ; page de paiement de chaque
     parcours payant de l'apprenant.
 
     Ce que cette fonction rend décide de ce que la barre de navigation affiche, et rien d'autre :
@@ -43,7 +43,8 @@ def droits(user: str) -> dict:
     roles = set(frappe.get_roles(user))
     return {"intendance": bool(ROLES_AGENTS & roles), "finances": "System Manager" in roles,
             "pilotage": bool({"System Manager", RESPONSABLE_PEDAGOGIQUE} & roles),
-            "videos": "System Manager" in roles, "paiements": _paiements(user)}
+            "videos": "System Manager" in roles, "administration": "System Manager" in roles,
+            "paiements": _paiements(user)}
 
 
 def get_context(context) -> None:

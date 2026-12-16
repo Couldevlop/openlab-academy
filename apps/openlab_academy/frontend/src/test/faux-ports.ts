@@ -4,6 +4,7 @@ import { creerCasUsages, type Ports } from '../application/cas-usages'
 import type {
   DepotBrouillons,
   DepotCorrection,
+  DepotEspace,
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
@@ -79,6 +80,15 @@ export function fauxDepotVideos() {
   } satisfies DepotVideos
 }
 
+/** Espace : aucun parcours suivi, aucune tâche, lancement accepté. */
+export function fauxDepotEspace() {
+  return {
+    mesParcours: vi.fn<DepotEspace['mesParcours']>(async () => []),
+    taches: vi.fn<DepotEspace['taches']>(async () => ({ planificateur_actif: true, taches: [] })),
+    lancerTache: vi.fn<DepotEspace['lancerTache']>(async () => ({ en_file: true })),
+  } satisfies DepotEspace
+}
+
 /** Session sans droit d'agent, sauf mention contraire. */
 export function fausseSession() {
   return {
@@ -124,6 +134,7 @@ export function fauxPorts() {
     intendance: fauxDepotIntendance(),
     pilotage: fauxDepotPilotage(),
     videos: fauxDepotVideos(),
+    espace: fauxDepotEspace(),
     compte: fauxCompte(),
     session: fausseSession(),
     navigateur: fauxNavigateur(),
