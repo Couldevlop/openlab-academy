@@ -17,12 +17,14 @@ import {
   OuvrirFiche,
 } from './intendance'
 import { SeDeconnecter } from './compte'
+import { ConsulterChiffres, ConsulterMesParcours, ConsulterTaches, LancerTache } from './espace'
 import { ChargerDossier, ChoisirMode, Payer } from './paiement'
 import { ConsulterReglagesEffectifs, ConsulterSouffrances } from './pilotage'
 import type {
   Compte,
   DepotBrouillons,
   DepotCorrection,
+  DepotEspace,
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
@@ -46,6 +48,7 @@ export interface Ports {
   intendance: DepotIntendance
   pilotage: DepotPilotage
   videos: DepotVideos
+  espace: DepotEspace
   session: Session
   navigateur: Navigateur
   brouillons: DepotBrouillons
@@ -55,6 +58,10 @@ export interface Ports {
 export function creerCasUsages(p: Ports) {
   return {
     consulterVideos: new ConsulterVideos(p.videos),
+    consulterMesParcours: new ConsulterMesParcours(p.espace),
+    consulterChiffres: new ConsulterChiffres(p.session, p.relecture, p.correction, p.intendance, p.pilotage, p.videos),
+    consulterTaches: new ConsulterTaches(p.espace),
+    lancerTache: new LancerTache(p.espace),
     deposerVideo: new DeposerVideo(p.videos),
     consulterFile: new ConsulterFile(p.correction),
     ouvrirCopie: new OuvrirCopie(p.correction),

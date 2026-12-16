@@ -51,6 +51,7 @@ describe('adaptateurs', () => {
       finances: false,
       pilotage: false,
       videos: false,
+      administration: false,
       paiements: [],
     })
     ports.navigateur.aller('https://checkout.cinetpay.com/payment/abc')
@@ -72,6 +73,7 @@ describe('droits de la session', () => {
       finances: true,
       pilotage: true,
       videos: true,
+      administration: true,
       paiements: [{ cours: 'c', titre: 'C' }],
     }
     expect(droits(tous).session.droits()).toEqual(tous)
@@ -91,6 +93,7 @@ describe('droits de la session', () => {
         finances: false,
         pilotage: false,
         videos: false,
+        administration: false,
         paiements: [],
       })
     }

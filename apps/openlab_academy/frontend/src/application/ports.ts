@@ -6,6 +6,7 @@ import type { FicheIntendance, MoyenConstate, ResumeFinances, VueIntendance } fr
 import type { DossierPaiement, Mode, MonPaiement } from '../domaine/paiement'
 import type { CopieEnSouffrance, ReglagesEffectifs } from '../domaine/pilotage'
 import type { AccuseDepot, Retour } from '../domaine/retour'
+import type { EtatTaches, ParcoursSuivi } from '../domaine/accueil'
 import type { ParcoursVideos } from '../domaine/videos'
 
 export interface DepotCorrection {
@@ -82,6 +83,8 @@ export interface Droits {
   pilotage: boolean
   /** Écran des vidéos : administrateur. Absent d'une page rendue avant cet écran. */
   videos?: boolean
+  /** Administration générale (réglages, paramétrage, tâches planifiées) : administrateur. */
+  administration?: boolean
   paiements?: ParcoursPayant[]
 }
 
@@ -115,4 +118,12 @@ export interface Horloge {
 export interface DepotVideos {
   inventaire(): Promise<ParcoursVideos[]>
   deposer(dossier: string, seance: string, fichier: File): Promise<{ chemin: string; adresse: string }>
+}
+
+/** Accueil de l'espace et administration générale. L'apprenant est toujours la session ; le serveur
+ * ne lance qu'une tâche de son propre catalogue. */
+export interface DepotEspace {
+  mesParcours(): Promise<ParcoursSuivi[]>
+  taches(): Promise<EtatTaches>
+  lancerTache(methode: string): Promise<{ en_file: boolean }>
 }
