@@ -6,10 +6,24 @@
 // L'écran n'écrit jamais de chemin : il envoie un parcours et une séance, et le serveur en déduit
 // la destination. C'est ce qui fait que le fichier de parcours, la leçon et le disque disent la
 // même adresse, et qu'une republication ne défait pas un dépôt.
+//
+// Le catalogue compte près de deux cents vidéos attendues : une liste dépliée d'un bout à l'autre ne
+// se lisait pas. D'où le décompte en tête, la recherche, le filtre par état, et un parcours par
+// ligne repliable, avec son avancement.
 import { computed, onMounted, ref } from 'vue'
 import { messageErreur } from '../../application/erreurs'
-import { libelleEtat, manquantes, parOrdreDUrgence, type ParcoursVideos } from '../../domaine/videos'
+import {
+  TAILLE_MAX_O,
+  compter,
+  filtrer,
+  libelleEtat,
+  parOrdreDUrgence,
+  tropLourd,
+  type FiltreEtat,
+  type ParcoursVideos,
+} from '../../domaine/videos'
 import EnTete from '../composants/EnTete.vue'
+import Indicateur from '../composants/Indicateur.vue'
 import NavAgents from '../composants/NavAgents.vue'
 import { utiliserCasUsages } from '../injection'
 
@@ -20,9 +34,29 @@ const inventaire = ref<ParcoursVideos[] | null>(null)
 const erreur = ref('')
 const occupe = ref('')
 const succes = ref('')
+const recherche = ref('')
+const etat = ref<FiltreEtat>('toutes')
 
-const parcours = computed(() => (inventaire.value ? parOrdreDUrgence(inventaire.value) : []))
-const resteAFaire = computed(() => parcours.value.reduce((somme, p) => somme + manquantes(p), 0))
+const FILTRES: Array<{ valeur: FiltreEtat; libelle: string }> = [
+  { valeur: 'toutes', libelle: 'Toutes' },
+  { valeur: 'a_faire', libelle: 'À faire' },
+  { valeur: 'manquante', libelle: 'Manquantes' },
+  { valeur: 'deposee', libelle: 'Déposées, non jouées' },
+  { valeur: 'posee', libelle: 'En ligne' },
+]
+const MO = 1024 * 1024
+
+const tout = computed(() => (inventaire.value ? parOrdreDUrgence(inventaire.value) : []))
+const decompte = computed(() => compter(tout.value))
+const parcours = computed(() => filtrer(tout.value, recherche.value, etat.value))
+// Une recherche ou une liste courte se lit dépliée ; sinon chaque parcours tient sur une ligne.
+const deplies = computed(() => recherche.value.trim() !== '' || parcours.value.length <= 3)
+
+function avancement(dossier: string) {
+  const entier = tout.value.find((p) => p.dossier === dossier)
+  const c = compter(entier ? [entier] : [])
+  return { enLigne: c.enLigne, total: c.total, part: c.total ? (100 * c.enLigne) / c.total : 0 }
+}
 
 async function charger() {
   erreur.value = ''
@@ -48,6 +82,12 @@ async function deposer(dossier: string, seance: string, evenement: Event) {
   if (!fichier) return
   erreur.value = ''
   succes.value = ''
+  if (tropLourd(fichier.size)) {
+    erreur.value =
+      `Ce film pèse ${Math.ceil(fichier.size / MO)} Mo : au-delà de ${TAILLE_MAX_O / MO} Mo, ` +
+      'déposez-le par le disque du serveur.'
+    return
+  }
   occupe.value = cle(dossier, seance)
   try {
     const pose = await cas.deposerVideo.executer(dossier, seance, fichier)
@@ -75,42 +115,96 @@ async function deposer(dossier: string, seance: string, evenement: Event) {
       <p v-if="!droits.videos" class="bandeau bandeau-info reserve">Cet écran est réservé à l'administrateur.</p>
 
       <template v-else>
-        <p v-if="erreur" class="erreur" role="alert">{{ erreur }}</p>
-        <p v-if="succes" class="succes" role="status">{{ succes }}</p>
+        <p v-if="erreur" class="bandeau bandeau-erreur erreur" role="alert">{{ erreur }}</p>
+        <p v-if="succes" class="bandeau succes" role="status">{{ succes }}</p>
 
-        <p v-if="inventaire === null && !erreur" class="discret">Lecture de l'inventaire…</p>
+        <p v-if="inventaire === null && !erreur" class="discret" role="status">Lecture de l'inventaire…</p>
 
         <template v-else-if="inventaire">
-          <p class="discret intro">
-            Le nom du fichier est choisi par le serveur, d'après le parcours et la séance : déposez le film, il ira à sa
-            place et la leçon le jouera. Au-delà de 50 Mo, passez par le disque du serveur.
-            <strong v-if="resteAFaire">{{ resteAFaire }} vidéo(s) manquante(s).</strong>
-            <strong v-else>Toutes les vidéos attendues sont en ligne.</strong>
-          </p>
+          <section class="indicateurs" aria-label="Indicateurs">
+            <Indicateur
+              libelle="En ligne"
+              :valeur="`${decompte.enLigne} / ${decompte.total}`"
+              detail="Jouées par leur leçon"
+              ton="fort"
+            />
+            <Indicateur
+              libelle="À vérifier"
+              :valeur="String(decompte.aVerifier)"
+              detail="Déposées, pas encore jouées : republiez le parcours"
+              :ton="decompte.aVerifier ? 'alerte' : 'neutre'"
+            />
+            <Indicateur
+              libelle="Manquantes"
+              :valeur="String(decompte.manquantes)"
+              :detail="`Au-delà de ${TAILLE_MAX_O / MO} Mo, déposez par le disque du serveur`"
+              :ton="decompte.manquantes ? 'alerte' : 'neutre'"
+            />
+          </section>
 
-          <section v-for="p in parcours" :key="p.dossier" class="carte bloc" :aria-label="p.titre">
-            <h2>{{ p.titre }}</h2>
-            <p class="discret">
-              {{ p.dossier }}<template v-if="!p.publie"> · parcours non publié sur ce site</template>
-            </p>
+          <form class="filtres carte" role="search" @submit.prevent>
+            <div class="champ">
+              <label for="v-recherche">Rechercher un parcours ou une séance</label>
+              <input
+                id="v-recherche"
+                v-model="recherche"
+                name="recherche"
+                type="search"
+                autocomplete="off"
+                placeholder="Agents IA, 03, histoire…"
+              />
+            </div>
+            <div class="champ">
+              <label for="v-etat">État</label>
+              <select id="v-etat" v-model="etat" name="etat">
+                <option v-for="f in FILTRES" :key="f.valeur" :value="f.valeur">{{ f.libelle }}</option>
+              </select>
+            </div>
+          </form>
+
+          <p v-if="!parcours.length" class="aucun discret">Aucune vidéo ne correspond à ces critères.</p>
+
+          <details v-for="p in parcours" :key="p.dossier" class="carte parcours" :open="deplies">
+            <summary>
+              <span class="entete-parcours">
+                <span class="nom">{{ p.titre }}</span>
+                <span class="discret dossier">
+                  {{ p.dossier }}<template v-if="!p.publie"> · non publié sur ce site</template>
+                </span>
+              </span>
+              <span class="progression">
+                <span class="avancement"
+                  >{{ avancement(p.dossier).enLigne }} / {{ avancement(p.dossier).total }} en ligne</span
+                >
+                <span class="jauge" aria-hidden="true">
+                  <span :style="{ width: `${avancement(p.dossier).part}%` }" />
+                </span>
+              </span>
+            </summary>
             <ul class="videos">
               <li v-for="v in p.videos" :key="v.seance" :class="['ligne', v.etat]">
-                <span class="titre">{{ v.titre }}</span>
-                <code class="chemin">{{ v.chemin }}</code>
-                <span class="etat">{{ libelleEtat(v.etat) }}</span>
-                <label class="depot">
-                  <span>{{ v.etat === 'manquante' ? 'Déposer' : 'Remplacer' }}</span>
-                  <input
-                    type="file"
-                    accept="video/mp4"
-                    :disabled="occupe !== ''"
-                    @change="deposer(p.dossier, v.seance, $event)"
-                  />
-                </label>
-                <span v-if="occupe === cle(p.dossier, v.seance)" class="discret">envoi…</span>
+                <span class="titre">
+                  {{ v.titre }}
+                  <code class="chemin">{{ v.chemin }}</code>
+                </span>
+                <span class="etat" :class="`pastille-${v.etat}`">{{ libelleEtat(v.etat) }}</span>
+                <span class="actions">
+                  <a v-if="v.adresse" class="voir" :href="v.adresse" target="_blank" rel="noopener">Voir</a>
+                  <label class="depot" :class="{ inactif: occupe !== '' }">
+                    <span>{{
+                      occupe === cle(p.dossier, v.seance) ? 'Envoi…' : v.etat === 'manquante' ? 'Déposer' : 'Remplacer'
+                    }}</span>
+                    <input
+                      type="file"
+                      accept="video/mp4"
+                      :disabled="occupe !== ''"
+                      @change="deposer(p.dossier, v.seance, $event)"
+                    />
+                  </label>
+                </span>
               </li>
             </ul>
-          </section>
+          </details>
         </template>
       </template>
     </main>
@@ -118,43 +212,195 @@ async function deposer(dossier: string, seance: string, evenement: Event) {
 </template>
 
 <style scoped>
-.intro {
-  max-width: 70ch;
+.contenu {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-.videos {
-  list-style: none;
-  margin: 8px 0 0;
+.surtitre {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--es-gris);
+}
+h1 {
+  margin: 2px 0 0;
+}
+.indicateurs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .indicateurs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.filtres {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px;
+  margin: 0;
+}
+@media (min-width: 600px) {
+  .filtres {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.champ label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.champ input,
+.champ select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--es-bord-fort);
+  border-radius: 10px;
+  background: var(--es-surface);
+}
+.succes {
+  background: var(--es-succes-fond);
+  color: var(--es-succes);
+}
+.aucun {
+  margin: 0;
+}
+.parcours {
   padding: 0;
+  overflow: hidden;
 }
-.ligne {
+summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--es-bordure, #e5e7eb);
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: '▸';
+  color: var(--es-gris);
+  transition: transform 0.15s;
+}
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+summary:hover {
+  background: var(--es-info);
+}
+.entete-parcours {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nom {
+  font-family: var(--ol-font-display);
+  font-weight: 700;
+  color: var(--ol-navy);
+}
+.dossier {
+  font-size: 13px;
+}
+.progression {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.jauge {
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--es-bord);
+  overflow: hidden;
+}
+.jauge span {
+  display: block;
+  height: 100%;
+  background: var(--es-succes);
+}
+.videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--es-bord);
 }
 .titre {
-  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   font-weight: 600;
 }
 .chemin {
-  flex: 1 1 280px;
-  font-size: 13px;
-  color: var(--es-discret, #6b7280);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--es-gris);
+  overflow-wrap: anywhere;
 }
 .etat {
-  min-width: 150px;
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
   font-size: 13px;
-}
-.ligne.manquante .etat {
   font-weight: 600;
+  white-space: nowrap;
+}
+.pastille-posee {
+  background: var(--es-succes-fond);
+  color: var(--es-succes);
+}
+.pastille-deposee {
+  background: var(--es-alerte-fond);
+  color: var(--es-alerte-texte);
+}
+.pastille-manquante {
+  background: var(--es-info);
+  color: var(--es-gris);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 170px;
+}
+.voir {
+  font-size: 13.5px;
+}
+.depot {
+  position: relative;
 }
 .depot span {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--ol-navy, #0b2545);
   color: #fff;
@@ -162,7 +408,29 @@ async function deposer(dossier: string, seance: string, evenement: Event) {
   font-weight: 600;
   cursor: pointer;
 }
+.depot:focus-within span {
+  outline: 3px solid var(--ol-navy-soft);
+  outline-offset: 2px;
+}
+.depot.inactif span {
+  opacity: 0.55;
+  cursor: progress;
+}
+/* masqué à l'œil mais pas au clavier : l'étiquette ouvre le sélecteur, Tab l'atteint toujours */
 .depot input {
-  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .ligne {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    justify-content: flex-start;
+  }
 }
 </style>
