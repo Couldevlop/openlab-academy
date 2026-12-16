@@ -46,13 +46,13 @@ export class ConsulterChiffres {
   async executer(auFil?: (chiffre: Chiffre) => void): Promise<Chiffre[]> {
     const droits = this.session.droits()
     const demandes: Array<Promise<Chiffre>> = [
-      this.relecture.mesRelectures().then((l) => ({
+      sur(() => this.relecture.mesRelectures()).then((l) => ({
         cle: 'relectures' as const,
         valeur: l.filter((r) => aFaire(r.statut)).length,
         libelle: 'relectures à faire',
         route: 'relecture',
       })),
-      this.correction.file().then((f) => ({
+      sur(() => this.correction.file()).then((f) => ({
         cle: 'copies' as const,
         valeur: f.copies.length,
         libelle: 'copies à corriger',
@@ -61,7 +61,7 @@ export class ConsulterChiffres {
     ]
     if (droits.finances)
       demandes.push(
-        this.intendance.resume().then((r) => ({
+        sur(() => this.intendance.resume()).then((r) => ({
           cle: 'retards' as const,
           valeur: r.retards,
           libelle: 'apprenants en retard de paiement',
@@ -70,7 +70,7 @@ export class ConsulterChiffres {
       )
     if (droits.pilotage)
       demandes.push(
-        this.pilotage.souffrances().then((l) => ({
+        sur(() => this.pilotage.souffrances()).then((l) => ({
           cle: 'souffrances' as const,
           valeur: l.length,
           libelle: 'copies en souffrance',
@@ -79,7 +79,7 @@ export class ConsulterChiffres {
       )
     if (droits.videos)
       demandes.push(
-        this.videos.inventaire().then((l) => ({
+        sur(() => this.videos.inventaire()).then((l) => ({
           cle: 'videos' as const,
           valeur: compter(l).manquantes,
           libelle: 'vidéos manquantes',
@@ -89,6 +89,12 @@ export class ConsulterChiffres {
     const issues = await Promise.allSettled(demandes.map((d) => d.then((c) => (auFil?.(c), c))))
     return issues.flatMap((i) => (i.status === 'fulfilled' ? [i.value] : []))
   }
+}
+
+/** Appel de dépôt dont l'échec, même synchrone, devient une promesse rejetée : un chiffre en panne ne fait jamais
+ * tomber les autres. */
+function sur<T>(appel: () => Promise<T>): Promise<T> {
+  return Promise.resolve().then(appel)
 }
 
 export class ConsulterTaches {
