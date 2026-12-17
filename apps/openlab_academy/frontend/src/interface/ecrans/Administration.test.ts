@@ -109,4 +109,10 @@ describe('Administration Générale', () => {
     expect(liens).toContain('/app/reglages-openlab-academy')
     expect(liens).toContain('/app/scheduled-job-log')
   })
+
+  it('la FAQ de l’accueil se modifie depuis la fiche Vitrine', async () => {
+    const { w } = await monterEcran('/administration', ports())
+    const liens = w.findAll('a.entree').map((a) => a.attributes('href'))
+    expect(liens).toContain('/app/vitrine-openlab')
+  })
 })
