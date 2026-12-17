@@ -72,20 +72,42 @@ def montant_lisible(montant) -> str:
     return f"{int(montant):,}".replace(",", " ") + " F CFA"
 
 
-def chiffres(cours: list) -> dict:
+def chiffres(cours: list, cartes: list | None = None) -> dict:
     """Ce que l'accueil annonce. Compté, jamais écrit à la main : un chiffre faux sur une page d'accueil
-    se voit, et ne se rattrape pas."""
+    se voit, et ne se rattrape pas.
+
+    « formations » se compte comme les cartes l'affichent (une filière = une formation) quand on
+    les donne, pour qu'aucun bloc de la page ne contredise l'autre ; les séances, elles, se comptent
+    sur tous les parcours. La date est celle de la dernière modification du catalogue, pas celle du
+    jour : un chiffre ne se dit pas plus frais qu'il n'est."""
     noms = [c.name for c in cours]
     if not noms:
-        return {"parcours": 0, "seances": 0, "gratuits": 0}
+        return {"parcours": 0, "formations": 0, "seances": 0, "gratuits": 0, "date": None}
     chapitres = frappe.get_all("Course Chapter", {"course": ["in", noms]}, pluck="name",
                                ignore_permissions=True)
     seances = frappe.db.count("Course Lesson", {"chapter": ["in", chapitres]}) if chapitres else 0
     return {
         "parcours": len(noms),
+        "formations": len(cartes) if cartes is not None else len(noms),
         "seances": seances,
         "gratuits": sum(1 for c in cours if c.get(CHAMP_GRATUIT)),
+        "date": date_du_catalogue(noms),
     }
+
+
+def date_du_catalogue(noms: list):
+    """La dernière modification d'un parcours publié ou de l'une de ses séances, ou `None`."""
+    if not noms:
+        return None
+    dates = frappe.get_all("LMS Course", {"name": ["in", noms]}, pluck="modified",
+                           ignore_permissions=True)
+    chapitres = frappe.get_all("Course Chapter", {"course": ["in", noms]}, pluck="name",
+                               ignore_permissions=True)
+    if chapitres:
+        dates += frappe.get_all("Course Lesson", {"chapter": ["in", chapitres]}, pluck="modified",
+                                ignore_permissions=True)
+    dates = [d for d in dates if d]
+    return max(dates).date() if dates else None
 
 
 def etat_de(parcours: dict) -> str:

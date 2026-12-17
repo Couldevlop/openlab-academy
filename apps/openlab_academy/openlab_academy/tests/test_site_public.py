@@ -278,6 +278,32 @@ class TestLesPagesPubliquesSeRendent(FrappeTestCase):
         self.assertEqual(context.lien_parcours, "/parcours")
         self.assertTrue(context.metatags["description"])
 
+    def test_les_formations_se_comptent_comme_les_cartes(self):
+        """Une filière de neuf sous-parcours est une formation, comme sur sa carte."""
+        cours = catalogue_public.parcours_visibles()
+        cartes = [{"name": "filiere-x"}, {"name": self.payant}]
+        self.assertEqual(catalogue_public.chiffres(cours, cartes)["formations"], 2)
+        self.assertEqual(catalogue_public.chiffres(cours)["formations"], len(cours))
+
+    def test_la_date_des_chiffres_suit_la_derniere_modification(self):
+        """La date du catalogue, pas celle du jour : un chiffre daté d'aujourd'hui sans avoir été
+        recompté mentirait sur sa fraîcheur."""
+        frappe.set_user("Administrator")
+        chapitre = frappe.get_doc({"doctype": "Course Chapter", "title": "C",
+                                   "course": self.payant}).insert(ignore_permissions=True)
+        lecon = frappe.get_doc({"doctype": "Course Lesson", "title": "L", "chapter": chapitre.name,
+                                "course": self.payant, "content": "x"}
+                               ).insert(ignore_permissions=True)
+        frappe.db.set_value("LMS Course", self.payant, "modified", "2031-01-02 10:00:00",
+                            update_modified=False)
+        frappe.db.set_value("Course Lesson", lecon.name, "modified", "2031-03-04 09:00:00",
+                            update_modified=False)
+        frappe.set_user("Guest")
+        import datetime
+        self.assertEqual(catalogue_public.date_du_catalogue([self.payant, self.gratuit]),
+                         datetime.date(2031, 3, 4))
+        self.assertEqual(catalogue_public.date_du_catalogue([self.gratuit]) is not None, True)
+
     def test_l_accueil_met_les_parcours_ouverts_en_tete(self):
         """C'est sur eux qu'on peut agir aujourd'hui."""
         from openlab_academy.www import accueil
@@ -448,7 +474,11 @@ class TestLesPetitsOutilsDuCatalogue(FrappeTestCase):
 
     def test_un_catalogue_vide_compte_zero_plutot_que_de_casser(self):
         self.assertEqual(catalogue_public.chiffres([]),
-                         {"parcours": 0, "seances": 0, "gratuits": 0})
+                         {"parcours": 0, "formations": 0, "seances": 0, "gratuits": 0,
+                          "date": None})
+
+    def test_un_catalogue_vide_n_a_pas_de_date(self):
+        self.assertIsNone(catalogue_public.date_du_catalogue([]))
 
 
 class TestLesQuatreEtatsHonnetes(FrappeTestCase):
