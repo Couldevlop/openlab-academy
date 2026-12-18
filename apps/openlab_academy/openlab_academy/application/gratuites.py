@@ -52,6 +52,12 @@ class _Cas:
     journal: Journal
     aujourd_hui: Callable[[], date]
 
+    def _dossier(self, apprenant: str, cours: str) -> DossierEnregistre | None:
+        """Le dossier que porte ce parcours lui-même. Celui d'une offre groupée se trouve aussi par ses autres
+        parcours, mais ne s'offre que par son porteur : offrir un module ne donne pas tout le bloc."""
+        enregistre = self.dossiers.charger(apprenant, cours)
+        return enregistre if enregistre is not None and enregistre.cours == cours else None
+
     def _exiger_le_droit(self, habilite: bool) -> None:
         if not habilite:
             raise GratuiteReservee(RESERVE)
@@ -77,7 +83,7 @@ class AccorderGratuite(_Cas):
         if self.gratuites.accordee(apprenant, cours):
             return False
         self.gratuites.accorder(apprenant, cours, acteur, motif)
-        enregistre = self.dossiers.charger(apprenant, cours)
+        enregistre = self._dossier(apprenant, cours)
         if enregistre is not None and reste_du(enregistre.dossier) > 0:
             self.dossiers.dispenser(enregistre.nom)
             self._journaliser(enregistre, acteur, ACTION_OFFERT, True, motif or MOTIF_OFFERT)
@@ -93,7 +99,7 @@ class DispenserDossierOffert(_Cas):
     def executer(self, acteur: str, apprenant: str, cours: str) -> bool:
         if not self.gratuites.accordee(apprenant, cours):
             return False
-        enregistre = self.dossiers.charger(apprenant, cours)
+        enregistre = self._dossier(apprenant, cours)
         if enregistre is None or reste_du(enregistre.dossier) <= 0:
             return False
         self.dossiers.dispenser(enregistre.nom)
@@ -109,7 +115,7 @@ class RetirerGratuite(_Cas):
         if not self.gratuites.accordee(apprenant, cours):
             return False
         self.gratuites.retirer(apprenant, cours)
-        enregistre = self.dossiers.charger(apprenant, cours)
+        enregistre = self._dossier(apprenant, cours)
         if enregistre is not None and enregistre.dossier.dispense:
             self.dossiers.retablir(enregistre.nom)
             self._journaliser(enregistre, acteur, ACTION_RETRAIT, False, motif or MOTIF_OFFERT)

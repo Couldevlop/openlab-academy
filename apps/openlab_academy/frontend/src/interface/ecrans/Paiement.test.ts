@@ -35,6 +35,18 @@ describe('Mes paiements', () => {
     expect(w.find('.parcours').text()).toBe('Fondamentaux de la data science')
   })
 
+  it('offre groupée : un seul mode proposé, le paiement unique', async () => {
+    const { w } = await afficher(dossierPaiement({ offre_groupee: true, mode: 'une_fois' }))
+    expect(w.findAll('.mode')).toHaveLength(1)
+    expect(w.find('.mode-nom').text()).toBe('En une fois')
+    expect(w.find('.aide-modes').text()).toContain('un seul paiement')
+  })
+
+  it('parcours seul : les trois modes restent proposés', async () => {
+    const { w } = await afficher()
+    expect(w.findAll('.mode')).toHaveLength(3)
+  })
+
   it('bandeau d’état : statut en toutes lettres, prochain versement et part réglée', async () => {
     const { w } = await afficher()
     expect(w.find('.statut').text()).toBe('À jour')

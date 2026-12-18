@@ -57,6 +57,8 @@ export interface DossierPaiement {
   titre: string
   mode: Mode
   telephone: string
+  /** Offre groupée : un seul paiement, aucun autre mode n'est proposé (le serveur le refuserait). */
+  offre_groupee: boolean
   tarif: Tarif
   echeances: EcheancePaiement[]
   paye: number
@@ -115,6 +117,11 @@ const CALENDRIERS: Record<Mode, string> = {
   une_fois: 'Un seul versement, à la prochaine échéance du mois',
   deux_tranches: 'Deux versements, l’un au début, l’autre au milieu du parcours',
   mensuel: 'Un versement par mois jusqu’à la fin du parcours',
+}
+
+/** Les modes proposés au choix : le seul paiement unique pour une offre groupée. */
+export function modesProposes(d: DossierPaiement): readonly Mode[] {
+  return d.offre_groupee ? ['une_fois'] : MODES
 }
 
 export function libelleMode(mode: Mode): string {

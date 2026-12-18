@@ -14,6 +14,7 @@ from openlab_academy.domain.cohorte import PLACES_FENETRE
 from openlab_academy.domain.inscription_ouverte import Candidate
 from openlab_academy.infrastructure import reglages_source_frappe
 from openlab_academy.infrastructure.depot_dossiers_frappe import TarifsFrappe
+from openlab_academy.infrastructure.offres_frappe import OffresFrappe
 from openlab_academy.infrastructure.visibilite_frappe import CHAMP_LIMITE
 
 PLACES_PAR_DEFAUT = 30  # une cohorte sans `seat_count` n'est pas illimitée : elle est mal renseignée
@@ -27,7 +28,12 @@ class CohortesPubliquesFrappe:
     """
 
     def candidates(self, cours: str) -> tuple[Candidate, ...]:
+        """Pour un parcours d'offre groupée, seules les cohortes qui en portent tous les parcours : les autres, la
+        facturation les refuserait, et la fiche annoncerait une porte ouverte sur un refus."""
         lots = frappe.get_all("Batch Course", {"course": cours, "parenttype": "LMS Batch"}, pluck="parent")
+        if offre := OffresFrappe().de_parcours(cours):
+            lots = [lot for lot in lots if set(offre.parcours) <= set(frappe.get_all(
+                "Batch Course", {"parent": lot, "parenttype": "LMS Batch"}, pluck="course"))]
         if not lots:
             return ()
         cohortes = frappe.get_all(
@@ -95,6 +101,9 @@ class TarifsPublicsFrappe:
         self._tarifs = tarifs or TarifsFrappe()
 
     def montant(self, cours: str) -> int | None:
+        """Pour un parcours d'offre groupée, le prix de l'offre : c'est elle qu'on achète depuis sa fiche."""
+        if offre := OffresFrappe().de_parcours(cours):
+            return offre.prix
         tarif = self._tarifs.charger(cours)
         return int(tarif.une_fois) if tarif else None
 

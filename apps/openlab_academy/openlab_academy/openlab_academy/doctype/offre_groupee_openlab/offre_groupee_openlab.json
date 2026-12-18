@@ -1,0 +1,77 @@
+{
+ "doctype": "DocType",
+ "name": "Offre Groupee OpenLab",
+ "module": "OpenLab Academy",
+ "custom": 0,
+ "engine": "InnoDB",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-18 00:00:00",
+ "modified": "2026-12-18 00:00:00",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "issingle": 0,
+ "istable": 0,
+ "autoname": "field:titre",
+ "field_order": [
+  "titre",
+  "active",
+  "prix",
+  "parcours"
+ ],
+ "fields": [
+  {
+   "fieldname": "titre",
+   "fieldtype": "Data",
+   "label": "Titre",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Décochée, l'offre ne se vend plus ; les dossiers déjà ouverts gardent leurs parcours et leur prix."
+  },
+  {
+   "fieldname": "prix",
+   "fieldtype": "Int",
+   "label": "Prix unique (XOF)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Payé en une seule fois, multiple de 5. Un changement ne vaut que pour les nouveaux inscrits."
+  },
+  {
+   "fieldname": "parcours",
+   "fieldtype": "Table",
+   "label": "Parcours de l'offre",
+   "options": "Parcours Offre OpenLab",
+   "reqd": 1,
+   "description": "Le premier porte le dossier de paiement. Aucun ne doit être gratuit ni avoir de tarif propre ; une cohorte de l'offre les réunit tous."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Intendant OpenLab",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "track_changes": 1
+}

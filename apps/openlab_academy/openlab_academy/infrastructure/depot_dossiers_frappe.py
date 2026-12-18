@@ -22,16 +22,35 @@ def vers_dossier(echeances, paye: int, delai_jusqu_au, dispense, frais_inscripti
                    frais_inscription=frais_inscription)
 
 
+def _couverts(texte: str | None) -> tuple[str, ...]:
+    return tuple(c.strip() for c in (texte or "").splitlines() if c.strip())
+
+
 def _lignes(echeances) -> list[dict]:
     return [{"date_limite": e.date_limite, "montant": e.montant, "libelle": e.libelle} for e in echeances]
 
 
 class DepotDossiersFrappe:
     def charger(self, apprenant: str, cours: str) -> DossierEnregistre | None:
-        return self.par_nom(frappe.db.get_value(DOSSIER, {"apprenant": apprenant, "cours": cours}))
+        """Le dossier du parcours, ou celui de l'offre groupée qui le couvre : VIII se bloque avec le dossier porté
+        par VII. Les parcours couverts sont figés sur le dossier, jamais relus dans l'offre."""
+        nom = frappe.db.get_value(DOSSIER, {"apprenant": apprenant, "cours": cours})
+        if not nom:
+            nom = next((n for n, couverts in self._groupes(apprenant) if cours in couverts), None)
+        return self.par_nom(nom)
 
     def cours_de(self, apprenant: str) -> tuple[str, ...]:
-        return tuple(frappe.get_all(DOSSIER, {"apprenant": apprenant}, pluck="cours"))
+        propres = frappe.get_all(DOSSIER, {"apprenant": apprenant}, pluck="cours")
+        couverts = [c for _, cs in self._groupes(apprenant) for c in cs]
+        return tuple(dict.fromkeys([*propres, *couverts]))
+
+    @staticmethod
+    def _groupes(apprenant: str) -> list[tuple[str, tuple[str, ...]]]:
+        if not frappe.db.has_column(DOSSIER, "parcours_couverts"):  # code déployé, site pas encore migré
+            return []
+        lignes = frappe.get_all(DOSSIER, filters={"apprenant": apprenant, "parcours_couverts": ["is", "set"]},
+                                fields=["name", "parcours_couverts"], order_by="creation")
+        return [(ligne.name, _couverts(ligne.parcours_couverts)) for ligne in lignes]
 
     def par_nom(self, nom: str | None) -> DossierEnregistre | None:
         if not nom or not frappe.db.exists(DOSSIER, nom):
@@ -43,7 +62,8 @@ class DepotDossiersFrappe:
         dossier = vers_dossier(d.echeances, self.paye(nom), d.delai_jusqu_au, d.dispense, d.frais_inscription)
         return DossierEnregistre(nom, d.reference or "", d.apprenant, d.cours, Mode(d.mode or Mode.UNE_FOIS), d.telephone or "", tarif,
                                  getdate(lot.start_date) if lot else inscription,
-                                 getdate(lot.end_date) if lot else inscription, dossier, inscription)
+                                 getdate(lot.end_date) if lot else inscription, dossier, inscription,
+                                 d.get("offre_groupee") or "", _couverts(d.get("parcours_couverts")))
 
     def creer(self, d: NouveauDossier) -> str:
         return frappe.get_doc({
@@ -51,6 +71,7 @@ class DepotDossiersFrappe:
             "mode": d.mode.value, "date_inscription": d.inscription, "frais_inscription": d.tarif.frais_inscription,
             "prix_une_fois": d.tarif.une_fois, "prix_deux_tranches": d.tarif.deux_tranches,
             "prix_mensuel": d.tarif.mensuel, "echeances": _lignes(d.echeances),
+            "offre_groupee": d.offre or None, "parcours_couverts": "\n".join(d.couverts),
         }).insert(ignore_permissions=True).name
 
     def remplacer_echeances(self, nom: str, mode: Mode, echeances: tuple[Echeance, ...]) -> None:
@@ -69,7 +90,10 @@ class DepotDossiersFrappe:
         frappe.db.set_value(DOSSIER, nom, "delai_jusqu_au", d)
 
     def a_dispenser(self, cours: str) -> tuple[str, ...]:
-        return tuple(frappe.get_all(DOSSIER, {"cours": cours, "dispense": 0}, pluck="name", order_by="creation"))
+        """Dossiers à dispenser quand le parcours devient gratuit ; jamais ceux d'une offre groupée, qui vendent
+        aussi les autres parcours de l'offre."""
+        return tuple(frappe.get_all(DOSSIER, {"cours": cours, "dispense": 0, "offre_groupee": ["is", "not set"]},
+                                    pluck="name", order_by="creation"))
 
     def dispenser(self, nom: str) -> None:
         frappe.db.set_value(DOSSIER, nom, "dispense", 1)

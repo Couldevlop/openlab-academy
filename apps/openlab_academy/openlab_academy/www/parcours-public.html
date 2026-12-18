@@ -141,7 +141,11 @@
       <p class="ol-refus" data-role="refus" role="alert" hidden></p>
 
       {% if offre.ouverte and not offre.gratuit %}
+        {% if offre_groupee %}
+        <p class="ol-note">{{ _("Ce parcours se vend avec l’offre groupée « {0} » : un seul paiement, après l’inscription, ouvre tous ses parcours.").format(offre_groupee) }}</p>
+        {% else %}
         <p class="ol-note">{{ _("Le règlement se fait après l’inscription, en une fois ou en plusieurs tranches.") }}</p>
+        {% endif %}
       {% endif %}
     </aside>
 

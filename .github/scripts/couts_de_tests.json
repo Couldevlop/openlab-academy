@@ -93,6 +93,8 @@
     "test_langues": 0.0,
     "test_menage_frappe": 10.4,
     "test_mise_a_jour_en_place": 179.3,
+    "test_offre_groupee": 0.0,
+    "test_offre_groupee_frappe": 805.7,
     "test_ouverture_reglee_frappe": 18.9,
     "test_paiement_api_frappe": 93.4,
     "test_paiement_cinetpay_frappe": 35.0,
