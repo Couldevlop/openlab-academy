@@ -903,9 +903,14 @@ class TestLaPageDAccueil(FrappeTestCase):
                                           "publiee": 1})
         self.vitrine.save(ignore_permissions=True)
         frappe.set_user("Guest")
+        # Les textes cherchés sont les clés françaises : la langue d'un site neuf de la CI est
+        # l'anglais, et l'accueil y est désormais traduit.
+        self.langue = getattr(frappe.local, "lang", None)
+        frappe.local.lang = "fr"
 
     def tearDown(self):
         frappe.set_user("Administrator")
+        frappe.local.lang = self.langue
         frappe.db.rollback()
 
     def rendre(self):
