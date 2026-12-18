@@ -205,21 +205,12 @@
 <section id="parcours">
   <div class="large">
     <div class="tete-section">
-      <div><span class="pastille revele">{{ _("Par où commencer") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Trois portes, un objectif.") }}</h2></div>
+      <div><span class="pastille revele">{{ _("Par où commencer") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Les parcours") }}</h2></div>
       <p class="chapeau revele">{{ _("Choisissez ce qui vous ressemble : chaque fiche annonce son programme, son prix et sa prochaine session.") }}</p>
     </div>
-    <div class="cartes">
-      {%- for porte in portes %}
-      <article class="carte revele{% if loop.index0 %} d{{ loop.index0 }}{% endif %}">
-        <div class="couverture c{{ loop.index }}"><div>{% if porte.etat_libelle %}<span class="porte-etat">{{ porte.etat_libelle | e }}</span><br>{% endif %}{{ _(porte.titre) }}</div></div>
-        <div class="carte-corps"><p style="margin:0;color:#4a5163">{{ _(porte.detail) }}</p><div class="prix"><span></span><a href="{{ porte.lien | e }}">{{ _("Découvrir") }}</a></div></div>
-      </article>
-      {%- endfor %}
-    </div>
-
     {%- if vedette %}
     <div class="vedette">
-      <div class="vedette-tete"><h3>{{ _("Les parcours") }}</h3><a href="{{ lien_parcours }}">{{ _("Tous les parcours") }} &rarr;</a></div>
+      <div class="vedette-tete"><span></span><a href="{{ lien_parcours }}">{{ _("Tous les parcours") }} &rarr;</a></div>
       <ul class="ol-cartes">
         {% for carte in vedette %}
           {% include "templates/carte_parcours.html" %}

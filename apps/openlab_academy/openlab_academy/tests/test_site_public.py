@@ -306,25 +306,6 @@ class TestLesPagesPubliquesSeRendent(FrappeTestCase):
                          datetime.date(2031, 3, 4))
         self.assertEqual(catalogue_public.date_du_catalogue([self.gratuit]) is not None, True)
 
-    def test_l_accueil_resout_ses_portes_vers_des_cibles_existantes(self):
-        from openlab_academy.www import accueil
-        context = frappe._dict()
-        accueil.get_context(context)
-        self.assertEqual(len(context.portes), 3)
-        for porte in context.portes:
-            self.assertTrue(porte.lien == "/parcours" or porte.lien.startswith("/filiere/"),
-                            porte.lien)
-
-    def test_aucune_porte_n_annonce_un_etat_hors_des_quatre_honnetes(self):
-        from openlab_academy.www import accueil
-        context = frappe._dict()
-        accueil.get_context(context)
-        admis = {"", *(catalogue_public.libelle_etat(e) for e in (
-            catalogue_public.PREPARATION, catalogue_public.BIENTOT, catalogue_public.OUVERTE,
-            catalogue_public.LIBRE))}
-        for porte in context.portes:
-            self.assertIn(porte.etat_libelle, admis)
-
     def test_l_accueil_d_un_site_vide_se_rend(self):
         """Un site neuf, sans parcours publié, montre une page, pas une erreur."""
         from openlab_academy.www import accueil
@@ -335,7 +316,6 @@ class TestLesPagesPubliquesSeRendent(FrappeTestCase):
         accueil.get_context(context)
         self.assertEqual(context.chiffres["formations"], 0)
         self.assertIsNone(context.chiffres["date"])
-        self.assertTrue(all(p.lien == "/parcours" for p in context.portes))
         self.assertEqual(context.vedette, [])
 
     def test_sans_question_publiee_la_faq_est_vide(self):
@@ -975,10 +955,14 @@ class TestLaPageDAccueil(FrappeTestCase):
         self.assertIn('id="ol-scenario"', html)
         self.assertIn("medicament", html)
 
-    def test_les_portes_menent_a_leurs_cibles(self):
+    def test_l_accueil_n_annonce_que_des_parcours_du_catalogue(self):
+        """Pas de bloc « Vous êtes… » qui promette une formation : seules les cartes des parcours
+        publiés, comme avant la refonte."""
         context, html = self.rendre()
-        for porte in context.portes:
-            self.assertIn(f'href="{porte.lien}"', html)
+        self.assertNotIn("portes", context)
+        for absent in ("J'ai des idées, je vibecode", "Je suis dev, je veux maîtriser les agents IA",
+                       'class="cartes"', "portes, un objectif"):
+            self.assertNotIn(absent, html)
 
     def test_les_fichiers_de_l_accueil_sont_charges(self):
         _, html = self.rendre()

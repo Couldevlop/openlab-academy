@@ -10,8 +10,8 @@
 .ol-corps--accueil { background: #f6f8fc; }
 .ol-corps--accueil .ol-pied { margin-top: 0; }
 .ol-a .exemple { display: block; margin-top: .6rem; font-size: .76rem; opacity: .72; }
-.ol-a .porte-etat { display: inline-block; font: 700 .74rem var(--body); padding: .2rem .6rem; border-radius: 99px; background: rgba(255,255,255,.18); color: #fff; margin-bottom: .5rem; }
 .ol-a .vedette { margin-top: 2rem; }
+.ol-a .tete-section .pastille { display: flex; width: max-content; }
 .ol-a .vedette-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
 .ol-a .vedette-tete a { font: 700 .95rem var(--display); color: var(--royal); }
 
@@ -236,20 +236,8 @@ html{scroll-behavior:smooth}
 .ol-a .failles li.trouvee::before{background:#ff5a4e;box-shadow:0 0 10px #ff5a4e}
 .ol-a .failles li.corrigee{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.45);transform:none}
 .ol-a .failles li.corrigee::before{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
-.ol-a .cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
-.ol-a .carte{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #e2e7f0;transition:transform .4s var(--doux),box-shadow .4s;display:flex;flex-direction:column;transform-style:preserve-3d}
-.ol-a .carte:hover{box-shadow:0 30px 60px -28px rgba(0,30,72,.55)}
-.ol-a .couverture{height:120px;position:relative;display:flex;align-items:flex-end;padding:1.1rem;color:#fff;font:900 1.5rem var(--display);letter-spacing:-.02em;overflow:hidden}
-.ol-a .couverture::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;transition:transform 1.2s var(--doux)}
-.ol-a .carte:hover .couverture::after{transform:scale(1.15) rotate(3deg)}
-.ol-a .c1{background:linear-gradient(135deg,#244498,#2890c8)}
-.ol-a .c2{background:linear-gradient(135deg,#001e48,#244498)}
-.ol-a .c3{background:linear-gradient(135deg,#9f490e,#ec7623)}
-.ol-a .carte-corps{padding:1.3rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
 .ol-a .faits{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem;font-size:.86rem;color:#4a5163}
 .ol-a .faits b{display:block;color:var(--navy);font-family:var(--display);font-size:.95rem}
-.ol-a .carte .prix{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--display);color:var(--navy);padding-top:.9rem;border-top:1px solid #eceff4}
-.ol-a .carte .prix a{color:#fff;background:var(--royal);text-decoration:none;font-size:.85rem;padding:.45rem .9rem;border-radius:99px}
 .ol-a .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
 .ol-a details{border:1px solid #e2e7f0;border-radius:16px;background:#fff;margin-bottom:.45rem;transition:box-shadow .3s,border-color .3s}
 .ol-a details[open]{border-color:rgba(36,68,152,.45);box-shadow:0 18px 40px -26px rgba(36,68,152,.6)}
@@ -298,7 +286,7 @@ html{scroll-behavior:smooth}
 .ol-a .defilant{padding-top:2.1rem!important}
 @media (max-width:900px){
   .ol-a .heros .large, .ol-a .audit .large, .ol-a .faq, .ol-a .atouts-grille, .ol-a .orbite-colle{grid-template-columns:1fr}
-  .ol-a .bento, .ol-a .cartes{grid-template-columns:1fr}
+  .ol-a .bento{grid-template-columns:1fr}
   .ol-a .t-grande{grid-row:auto}
   .ol-a .boucle{grid-template-columns:1fr 1fr}
   .ol-a .boucle svg.trace{display:none}

@@ -69,7 +69,11 @@
     let actif = null;
     liens.forEach((a) => {
       const s = document.getElementById(a.hash.slice(1));
-      if (s && s.getBoundingClientRect().top < innerHeight * 0.4) actif = a;
+      if (!s) return;
+      // La section qui occupe la ligne de lecture, et elle seule : une section déjà passée ne
+      // reste pas allumée pendant qu'on lit la suivante.
+      const r = s.getBoundingClientRect();
+      if (r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.4) actif = a;
     });
     liens.forEach((a) => a.classList.toggle('ol-actif', a === actif));
     if (geant) {
@@ -258,19 +262,6 @@
   // Projets en éventail : ils s'ouvrent quand on arrive dessus.
   new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('ouvert', calme || e.isIntersecting)), { threshold: 0.45 }).observe($('#projets'));
 
-  // Cartes des portes : inclinaison légère à la souris.
-  if (!calme) {
-    $$('.cartes .carte', racine).forEach((c) => {
-      c.addEventListener('pointermove', (e) => {
-        const b = c.getBoundingClientRect();
-        const x = (e.clientX - b.left) / b.width - 0.5;
-        const y = (e.clientY - b.top) / b.height - 0.5;
-        c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
-      });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-    });
-  }
-
   // Réseau de points dans le héros, qui fuit la souris. Absent sous mouvement réduit, et en pause
   // quand le héros sort de l'écran.
   const heros = $('.heros', racine);
@@ -336,7 +327,7 @@
   }
 
   // Lueur qui suit la souris.
-  $$('.audit, .appel, .tuile, .carte, .ecran', racine).forEach((z) => {
+  $$('.audit, .appel, .tuile, .ecran', racine).forEach((z) => {
     z.classList.add('lueur');
     z.addEventListener('pointermove', (e) => {
       const b = z.getBoundingClientRect();

@@ -1,53 +1,10 @@
 """Ce que l'accueil promet au visiteur qui ne sait pas encore ce qu'il cherche.
 
-Deux décisions, prises ici sans Frappe pour être éprouvées sans site :
-
-- **Les portes** « Vous êtes… » mènent à une filière réelle quand elle est au catalogue, avec son
-  état réel ; sinon au catalogue entier. Une porte qui mène à une page absente perd le visiteur au
-  premier clic, et une porte qui annonce « ouvert » ce qui ne l'est pas le perd au second.
-- **Les questions fréquentes** sont saisies dans la console ; on n'affiche que celles qui sont
-  publiées et qui ont une réponse. Une question sans réponse sur une page d'accueil dit « nous ne
-  savons pas ».
+Les questions fréquentes, décidées ici sans Frappe pour être éprouvées sans site : saisies dans
+la console, on n'affiche que celles qui sont publiées et qui ont une réponse. Une question sans
+réponse sur une page d'accueil dit « nous ne savons pas ».
 """
 from dataclasses import dataclass
-
-CATALOGUE = "/parcours"
-
-
-@dataclass(frozen=True)
-class Porte:
-    cle: str
-    titre: str
-    detail: str
-    lien: str
-    etat_libelle: str
-
-
-# (clé, titre, détail, nom de la carte visée). La carte d'une filière s'appelle « filiere-<clé> »
-# (voir `www/regroupement.py`) ; une porte sans carte visée mène toujours au catalogue.
-PORTES: tuple[tuple[str, str, str, str], ...] = (
-    ("vibecodeur", "J'ai des idées, je vibecode",
-     "Passer d'une appli qui marche sur votre écran à une appli testée, sécurisée et déployée.",
-     "filiere-vibecoding"),
-    ("developpeur", "Je suis dev, je veux maîtriser les agents IA",
-     "Comprendre, construire, outiller et exploiter un agent, sans boîte noire.",
-     "filiere-agents-ia"),
-    ("curieux", "Je veux comprendre l'IA, la cyber, le DevOps",
-     "Des parcours pour démystifier les outils, à votre rythme.",
-     ""),
-)
-
-
-def resoudre_portes(cartes: list[dict], repli: str = CATALOGUE) -> list[Porte]:
-    """Chaque porte, avec le lien et l'état de la carte qu'elle vise, ou le catalogue à défaut."""
-    par_nom = {c.get("name"): c for c in cartes if c.get("name")}
-    portes = []
-    for cle, titre, detail, nom in PORTES:
-        carte = par_nom.get(nom) if nom else None
-        portes.append(Porte(cle=cle, titre=titre, detail=detail,
-                            lien=(carte.get("lien") or repli) if carte else repli,
-                            etat_libelle=(carte.get("etat_libelle") or "") if carte else ""))
-    return portes
 
 
 @dataclass(frozen=True)

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import frappe
 
-from openlab_academy.domain.vitrine import questions_publiees, resoudre_portes
+from openlab_academy.domain.vitrine import questions_publiees
 from openlab_academy.infrastructure import vitrine_frappe
 from openlab_academy.www import catalogue_public, regroupement
 
@@ -41,9 +41,6 @@ def get_context(context) -> None:
     context.vedette = (ouverts + fermes)[:PARCOURS_EN_VEDETTE]
     context.ouverts = len(ouverts)
     context.chiffres = catalogue_public.chiffres(cours, enrichis)
-    # Les portes se résolvent sur tout le catalogue regroupé, pas sur la vedette coupée à six :
-    # une filière hors vedette reste une cible valable.
-    context.portes = resoudre_portes(enrichis)
     context.questions = questions_publiees(vitrine_frappe.questions())
     context.avis = []  # lot 6 : les avis publiés du LMS ; rien d'inventé en attendant
     context.scenario = SCENARIO
