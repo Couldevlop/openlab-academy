@@ -93,6 +93,11 @@ export const RUBRIQUES: Rubrique[] = [
         detail: 'CinetPay, SMS et WhatsApp, échéances et rappels, mobile money, virement.',
         href: '/app/reglages-paiement-openlab',
       },
+      {
+        titre: 'Vitrine du site',
+        detail: 'Questions fréquentes de la page d’accueil : texte, ordre, publication.',
+        href: '/app/vitrine-openlab',
+      },
     ],
   },
   {

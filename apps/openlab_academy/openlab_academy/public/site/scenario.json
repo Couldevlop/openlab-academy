@@ -1,0 +1,29 @@
+{
+  "fichier": "pharmacie / recherche.py",
+  "vulnerable": [
+    "# généré en 2 minutes",
+    "def chercher(nom):",
+    "    sql = f\"SELECT * FROM medicament WHERE nom = '{nom}'\"",
+    "    return db.execute(sql)"
+  ],
+  "ligne_fautive": 2,
+  "remplacees": [
+    2,
+    3
+  ],
+  "correctif": [
+    "    return db.execute(",
+    "        \"SELECT * FROM medicament WHERE nom = ?\", (nom,))"
+  ],
+  "attaque": "' OR 1=1 --",
+  "alerte": "Faille : avec nom = \"' OR 1=1 --\", la recherche renvoie tout le stock.",
+  "tests": [
+    "def test_un_nom_connu_est_trouve():",
+    "    assert chercher('Doliprane').fetchall() == [('Doliprane',)]",
+    "def test_un_nom_inconnu_ne_renvoie_rien():",
+    "    assert chercher('Aspirine').fetchall() == []",
+    "def test_l_injection_ne_renvoie_rien():",
+    "    assert chercher(\"' OR 1=1 --\").fetchall() == []"
+  ],
+  "resultat": "Requête paramétrée. pytest : 3 tests passés."
+}

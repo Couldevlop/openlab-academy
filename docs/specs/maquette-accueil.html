@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Openlab Academy — maquette v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --orange:#ec7623;--orange-deep:#b35210;--orange-deeper:#9f490e;--orange-light:#f39a5b;
+  --navy:#001e48;--royal:#244498;--sky:#2890c8;--sun:#fcd80f;--night:#00132e;
+  --ivory:#faf8f5;--mist:#eef1f6;--graphite:#1a1d24;--slate:#6b7590;--rouge:#e5484d;--vert:#27ae60;
+  --display:"Montserrat","Segoe UI",system-ui,sans-serif;--body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;--large:76rem;
+  --filet:linear-gradient(90deg,var(--royal) 0 34%,var(--sky) 34% 50%,var(--orange) 50% 84%,var(--sun) 84%);
+  --doux:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f8fc;color:var(--graphite);font:1rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.08;letter-spacing:-.025em;margin:0}
+a{color:inherit}
+.large{max-width:var(--large);margin:0 auto;padding:0 1.5rem}
+section{padding:2.6rem 0;position:relative}
+.grand{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:800}
+.chapeau{color:var(--slate);max-width:52ch;font-size:1.08rem;margin:0}
+.tete-section{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.pastille{display:inline-flex;align-items:center;gap:.5rem;font:700 .82rem var(--body);color:var(--royal);margin-bottom:.5rem}
+.pastille::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(236,118,35,.18);animation:pouls 2s infinite}
+@keyframes pouls{50%{box-shadow:0 0 0 8px rgba(236,118,35,0)}}
+.bouton{display:inline-flex;align-items:center;gap:.6rem;background:var(--orange-deep);color:#fff;text-decoration:none;font:700 1rem var(--display);padding:1rem 1.6rem;border-radius:999px;transition:background .25s,transform .25s var(--doux),box-shadow .25s;box-shadow:0 10px 30px -10px rgba(179,82,16,.7);position:relative;overflow:hidden}
+.bouton::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.bouton:hover{background:var(--orange-deeper);transform:translateY(-3px)}
+.bouton:hover::after{transform:translateX(120%)}
+.bouton-verre{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.bouton-verre:hover{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
+.quadrillage{background-image:linear-gradient(rgba(36,68,152,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(36,68,152,.07) 1px,transparent 1px);background-size:56px 56px}
+
+/* barre flottante */
+.barre{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(72rem,calc(100% - 2rem));display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1.1rem;border-radius:999px;background:rgba(0,30,72,.55);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;transition:background .4s,box-shadow .4s,top .4s}
+.barre.defile{background:rgba(0,19,46,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px -20px rgba(0,0,0,.6)}
+.marque{display:flex;align-items:center;gap:.55rem;text-decoration:none;font:700 1.05rem var(--display)}
+.marque strong{color:var(--orange-light);font-weight:800}
+.barre nav{display:flex;gap:.2rem}
+.barre nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:.45rem .9rem;border-radius:999px;opacity:.82;transition:background .3s,opacity .3s}
+.barre nav a:hover{opacity:1}
+.barre nav a.actif{background:rgba(255,255,255,.14);opacity:1}
+.barre .action{background:#fff;color:var(--navy);text-decoration:none;font:700 .92rem var(--display);padding:.6rem 1.1rem;border-radius:999px}
+
+/* héros */
+.heros{overflow:visible;min-height:78vh;padding:6rem 0 3rem;background:radial-gradient(900px 620px at 50% 38%,#1f4fc0 0,#0b2f78 38%,var(--navy) 70%),var(--navy);color:#fff;overflow:hidden;display:flex;align-items:center}
+.heros::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.heros .large{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.heros h1{color:#fff;font-size:clamp(2.8rem,6.2vw,5.4rem);font-weight:900;letter-spacing:-.04em;line-height:.98}
+.heros h1 .mot{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);filter:blur(8px);animation:mot .9s var(--doux) forwards}
+@keyframes mot{to{opacity:1;transform:none;filter:none}}
+.heros h1 .solide{background:linear-gradient(90deg,var(--sun),var(--orange-light) 60%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:mot .9s var(--doux) forwards,reflet 6s linear 1.5s infinite}
+@keyframes reflet{to{background-position:-200% 0}}
+.heros .dit{font-size:1.22rem;opacity:0;max-width:42ch;margin:1.2rem 0 1.5rem;animation:monte .9s var(--doux) 1.1s forwards}
+.heros .actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:monte .9s var(--doux) 1.3s forwards}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:.95;transform:none}}
+.scene{position:relative;perspective:1400px;opacity:0;animation:monte 1.1s var(--doux) .6s forwards}
+.fenetre{position:relative;z-index:2;background:rgba(0,19,46,.92);border-radius:18px;box-shadow:0 40px 90px -25px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1),0 0 80px -20px rgba(40,144,200,.6);overflow:hidden;font:.9rem/1.75 var(--mono);transform-style:preserve-3d;transition:transform .2s ease-out}
+.fenetre-tete{display:flex;align-items:center;gap:.45rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);font:600 .82rem var(--body);color:#9fb1cf}
+.fenetre-tete i{width:11px;height:11px;border-radius:50%;background:#2c3e5c}
+.fenetre-tete i:nth-child(1){background:#e5484d}.fenetre-tete i:nth-child(2){background:#f5a623}.fenetre-tete i:nth-child(3){background:#27ae60}
+.fenetre-tete b{margin-left:.6rem;font-weight:600}
+.code{padding:1.1rem 1.2rem;min-height:12.5rem;color:#d6e2f5;white-space:pre;overflow:hidden}
+.ligne{display:block;border-radius:4px;transition:background .4s,opacity .4s}
+.ligne.fautive{background:rgba(229,72,77,.2);box-shadow:inset 3px 0 0 var(--rouge);animation:secoue .4s 2}
+@keyframes secoue{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ligne.correcte{background:rgba(252,216,15,.12);box-shadow:inset 3px 0 0 var(--sun)}
+.ligne.barree{text-decoration:line-through;opacity:.35}
+.c-mot{color:#7fb4ff}.c-ch{color:#f3b27a}.c-com{color:#6e83a6}
+.curseur{display:inline-block;width:.55em;height:1.1em;background:var(--orange-light);vertical-align:-2px;animation:clign 1s steps(1) infinite}
+@keyframes clign{50%{opacity:0}}
+.note{margin:0 1.2rem 1rem;padding:.65rem .9rem;border-radius:10px;font:600 .86rem/1.45 var(--body);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .4s,transform .4s var(--doux)}
+.note.visible{opacity:1;transform:none}
+.note.alerte{background:rgba(229,72,77,.14);color:#ffb3b5;border:1px solid rgba(229,72,77,.4)}
+.note.ok{background:rgba(252,216,15,.12);color:var(--sun);border:1px solid rgba(252,216,15,.35)}
+.etapes-fenetre{display:flex;border-top:1px solid rgba(255,255,255,.07);font:600 .8rem var(--body);color:#7d8fb0}
+.etapes-fenetre span{flex:1;text-align:center;padding:.7rem 0;position:relative;transition:color .3s}
+.etapes-fenetre span::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange);transition:width .6s var(--doux)}
+.etapes-fenetre span.faite{color:#fff}.etapes-fenetre span.faite::after{width:100%}
+.etapes-fenetre span.faite:last-child::after{background:var(--sun)}
+.puce{position:absolute;z-index:3;display:flex;align-items:center;gap:.5rem;background:#fff;color:var(--navy);border-radius:12px;padding:.55rem .8rem;font:700 .82rem var(--body);box-shadow:0 18px 40px -14px rgba(0,0,0,.55);animation:flotte 6s ease-in-out infinite}
+.puce small{display:block;font-weight:600;color:var(--slate);font-size:.72rem}
+.puce .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.puce.p1{top:-26px;right:-18px}.puce.p1 .ico{background:var(--vert)}
+.puce.p2{bottom:-22px;left:-30px;animation-delay:-2s}.puce.p2 .ico{background:var(--royal)}
+.puce.p3{top:42%;right:-46px;animation-delay:-4s}.puce.p3 .ico{background:var(--orange-deep)}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+.defile-bas{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.defile-bas i{width:22px;height:34px;border:2px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+.defile-bas i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:roule 1.6s infinite}
+@keyframes roule{to{transform:translateY(12px);opacity:0}}
+
+/* bandeau défilant */
+.defilant{padding:1.4rem 0;background:#fff;border-bottom:1px solid #e6eaf2;overflow:hidden}
+.defilant p{text-align:center;margin:0 0 .7rem;color:var(--slate);font-weight:700;font-size:.88rem}
+.rail{display:flex;gap:1rem;width:max-content;animation:rail 38s linear infinite}
+.defilant:hover .rail{animation-play-state:paused}
+.rail span{font:700 1.05rem var(--display);color:var(--navy);padding:.6rem 1.2rem;border-radius:999px;background:var(--mist);white-space:nowrap}
+.rail span:nth-child(3n){background:#fff1e6;color:var(--orange-deeper)}
+.rail span:nth-child(4n){background:#e7f3fa;color:#145b85}
+@keyframes rail{to{transform:translateX(-50%)}}
+.defilant .masque{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* orbite au défilement */
+.orbite-section{height:140vh;padding:0;background:#f6f8fc}
+.orbite-colle{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;max-width:var(--large);margin:0 auto;padding:0 1.5rem;gap:2rem}
+.orbite-texte .constat{transition:opacity .5s,transform .5s var(--doux);position:absolute;max-width:30rem}
+.orbite-texte{position:relative;height:19rem}
+.orbite-texte .constat{opacity:0;transform:translateY(20px)}
+.orbite-texte .constat.actif{opacity:1;transform:none}
+.constat .num{font:800 .9rem var(--display);color:var(--orange-deep)}
+.constat h2{font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:800;margin:.6rem 0 1rem}
+.constat p{color:#3a4152;font-size:1.08rem;margin:0}
+.constat .reponse{margin-top:1.2rem;font:700 1.05rem var(--display);color:var(--royal)}
+.orbite{position:relative;aspect-ratio:1;width:min(100%,560px);margin:0 auto;--p:0}
+.anneau{position:absolute;inset:calc(50% - var(--r));border-radius:50%;border:1px solid rgba(36,68,152,.18)}
+.coeur{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:32px;background:linear-gradient(145deg,#fff,#e8eef9);box-shadow:0 30px 60px -20px rgba(0,30,72,.45),inset 0 -6px 12px rgba(36,68,152,.12),0 0 0 10px rgba(40,144,200,.08),0 0 calc(60px + var(--p)*80px) rgba(40,144,200,.35);display:grid;place-items:center;transform:rotate(calc(var(--p)*25deg - 12deg));z-index:2}
+.coeur img{width:76px}
+.satellite{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3}
+.satellite .corps{position:absolute;transform:translate(-50%,-50%) translate(calc(cos(var(--a))*var(--d)),calc(sin(var(--a))*var(--d)));--d:calc(var(--p)*var(--rayon));opacity:clamp(0,calc(var(--p)*2.4 - .9),1);text-align:center;width:9rem}
+.satellite .ico{width:58px;height:58px;margin:0 auto .5rem;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:0 16px 30px -12px rgba(0,30,72,.5)}
+.satellite b{display:block;font:700 .95rem var(--display);color:var(--navy)}
+.satellite small{color:var(--slate);font-size:.8rem}
+.rayons{position:absolute;inset:0;z-index:1}
+.rayons line{stroke:rgba(36,68,152,.25);stroke-width:1.2;stroke-dasharray:4 5;animation:tirets 1.2s linear infinite}
+@keyframes tirets{to{stroke-dashoffset:-18}}
+
+/* atouts en onglets */
+.atouts-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:start}
+.onglet{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e2e7f0;border-radius:18px;padding:1rem 1.2rem;margin-bottom:.55rem;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s,transform .3s var(--doux)}
+.onglet:hover{transform:translateX(4px)}
+.onglet h3{font-size:1.08rem;display:flex;gap:.8rem;align-items:center}
+.onglet h3 .ico{width:38px;height:38px;border-radius:11px;background:var(--mist);display:grid;place-items:center;color:var(--royal);flex:none;transition:background .3s,color .3s}
+.onglet p{margin:0;max-height:0;opacity:0;overflow:hidden;color:#4a5163;transition:max-height .5s var(--doux),opacity .4s,margin .4s;padding-left:3.2rem}
+.onglet.actif{border-color:rgba(36,68,152,.5);box-shadow:0 20px 40px -22px rgba(36,68,152,.55)}
+.onglet.actif .ico{background:var(--royal);color:#fff}
+.onglet.actif p{max-height:8rem;opacity:1;margin-top:.5rem}
+.onglet .jauge{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--royal),var(--orange))}
+.onglet.actif .jauge{animation:jauge 6s linear forwards}
+@keyframes jauge{to{width:100%}}
+.ecran{position:sticky;top:5rem;background:#fff;border-radius:22px;border:1px solid #e2e7f0;box-shadow:0 30px 60px -30px rgba(0,30,72,.35);overflow:hidden;min-height:25rem}
+.ecran-tete{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;border-bottom:1px solid #eef1f6;font:700 .9rem var(--display);color:var(--navy)}
+.direct{display:inline-flex;align-items:center;gap:.4rem;font:700 .75rem var(--body);color:var(--vert)}
+.direct::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vert);animation:pouls-v 1.6s infinite}
+@keyframes pouls-v{50%{opacity:.3}}
+.vue-atout{padding:1.4rem;display:none}
+.vue-atout.actif{display:block;animation:monte .5s var(--doux)}
+.copie{font:.88rem/1.8 var(--mono);background:#f7f9fc;border-radius:12px;padding:1rem;position:relative}
+.annot{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;padding:.7rem .9rem;border-radius:12px;background:#fff7ef;border:1px solid #f6d3b4;font-size:.9rem;opacity:0;transform:translateX(16px)}
+.vue-atout.actif .annot{animation:glisse .5s var(--doux) forwards}
+.vue-atout.actif .annot:nth-of-type(2){animation-delay:.9s}.vue-atout.actif .annot:nth-of-type(3){animation-delay:1.8s}
+@keyframes glisse{to{opacity:1;transform:none}}
+.annot b{color:var(--orange-deeper)}
+.critere{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:center;margin:.6rem 0}
+.barre-n{height:8px;border-radius:99px;background:#eef1f6;overflow:hidden;grid-column:1/-1}
+.barre-n i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--royal),var(--sky))}
+.vue-atout.actif .barre-n i{animation:remplit 1.2s var(--doux) forwards}
+@keyframes remplit{to{width:var(--v)}}
+.agenda{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;text-align:center;font-size:.8rem;color:var(--slate)}
+.agenda div{background:#f7f9fc;border-radius:10px;padding:.6rem 0}
+.agenda div.seance{background:var(--royal);color:#fff;font-weight:700;transform:scale(.6);opacity:0}
+.vue-atout.actif .agenda div.seance{animation:pop .5s var(--doux) forwards}
+.vue-atout.actif .agenda div.seance:nth-child(9){animation-delay:.3s}.vue-atout.actif .agenda div.seance:nth-child(12){animation-delay:.6s}
+@keyframes pop{to{transform:none;opacity:1}}
+.certif{border:2px solid var(--sun);border-radius:16px;padding:1.4rem;text-align:center;background:linear-gradient(160deg,#fffdf0,#fff)}
+.certif .sceau{width:70px;height:70px;margin:0 auto .8rem;border-radius:50%;background:conic-gradient(var(--royal) 0 34%,var(--sky) 0 50%,var(--orange) 0 84%,var(--sun) 0);display:grid;place-items:center;animation:tourne 8s linear infinite}
+.certif .sceau span{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 .7rem var(--display);color:var(--navy);animation:tourne 8s linear infinite reverse}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:minmax(13rem,auto);gap:1.1rem}
+.tuile{background:#fff;border:1px solid #e2e7f0;border-radius:22px;padding:1.5rem;position:relative;overflow:hidden;transition:transform .35s var(--doux),box-shadow .35s}
+.tuile:hover{transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,30,72,.45)}
+.tuile h3{font-size:1.15rem;margin-bottom:.35rem}
+.tuile p{margin:0;color:#4a5163;font-size:.94rem}
+.t-grande{grid-row:span 2;display:flex;flex-direction:column}
+.t-sombre{background:linear-gradient(150deg,var(--navy),#123d8f);color:#fff;border:0}
+.t-sombre h3{color:#fff}.t-sombre p{color:#c7d3ea}
+.chaine{flex:1;display:grid;grid-template-columns:1fr auto 1.2fr;gap:1rem;align-items:center;margin:1rem 0}
+.boite{border:1px solid #e2e7f0;border-radius:12px;padding:.7rem .9rem;font:700 .88rem var(--display);color:var(--navy);background:#fff}
+.boite small{display:block;font:600 .72rem var(--body);color:var(--slate)}
+.journal{border:1px solid #e2e7f0;border-radius:14px;padding:.8rem;min-height:11rem;background:#fbfcfe}
+.journal-tete{display:flex;justify-content:space-between;font:700 .8rem var(--display);color:var(--navy);margin-bottom:.6rem}
+.entree{display:flex;justify-content:space-between;gap:.6rem;font-size:.8rem;padding:.45rem .55rem;border-left:3px solid var(--royal);background:#fff;border-radius:6px;margin-bottom:.4rem;animation:entre .5s var(--doux)}
+.entree.ok{border-color:var(--vert)}.entree.ko{border-color:var(--rouge)}
+@keyframes entre{from{opacity:0;transform:translateY(-8px)}}
+.fleche{width:56px;height:2px;background:linear-gradient(90deg,var(--royal),var(--sky));position:relative}
+.fleche::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--orange);top:-3px;animation:file 1.6s linear infinite}
+@keyframes file{from{left:0}to{left:100%}}
+.gros{font:900 3.6rem/1 var(--display);color:var(--navy);letter-spacing:-.04em}
+.gros sup{font-size:1.4rem;color:var(--orange-deep)}
+.t-sombre .gros{color:#fff}
+.alertes{display:flex;flex-direction:column;gap:.55rem;margin-top:1rem}
+.alerte{display:flex;gap:.7rem;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:.6rem .8rem;font-size:.84rem;transition:transform .6s var(--doux),opacity .6s}
+.alerte i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+.alerte b{display:block;color:#fff;font-size:.86rem}
+.alerte small{color:#9fb1cf}
+
+/* boucle */
+.boucle{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.boucle svg.trace{position:absolute;top:22px;left:0;width:100%;height:20px;overflow:visible}
+.boucle .chemin{stroke:url(#degrade);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:calc(1000 - var(--p,0)*1000)}
+.boucle .fond{stroke:#e3e7ef;stroke-width:4;fill:none}
+.pas{text-align:center;position:relative}
+.pas .rond{width:54px;height:54px;margin:0 auto .6rem;border-radius:50%;background:#fff;border:3px solid #e3e7ef;display:grid;place-items:center;font:800 1.2rem var(--display);color:var(--slate);transition:all .5s var(--doux);position:relative;z-index:1}
+.pas.allume .rond{border-color:var(--royal);color:#fff;background:var(--royal);transform:scale(1.12);box-shadow:0 0 0 8px rgba(36,68,152,.12)}
+.pas:nth-child(4).allume .rond{background:var(--orange-deep);border-color:var(--orange-deep)}
+.pas:nth-child(5).allume .rond{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.pas h3{font-size:1.1rem;margin-bottom:.4rem}
+.pas p{margin:0;color:#4a5163;font-size:.95rem}
+
+/* projets en éventail */
+.projets{position:relative;height:21rem}
+.projet{position:absolute;left:50%;top:50%;width:17rem;padding:1.3rem;border-radius:20px;background:#fff;border:1px solid #dfe5f0;box-shadow:0 26px 50px -24px rgba(0,30,72,.5);transition:transform 1.1s var(--doux);transform:translate(-50%,-50%) rotate(var(--r0))}
+.projet.sombre{background:linear-gradient(150deg,var(--navy),#1a4bb0);color:#fff;border:0}
+.projet.sombre h3{color:#fff}.projet.sombre p{color:#c7d3ea}
+.projets.ouvert .projet{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r1))}
+.projet .tag{display:inline-block;font:700 .72rem var(--body);padding:.2rem .55rem;border-radius:99px;background:#fff1e6;color:var(--orange-deeper);margin-bottom:.6rem}
+.projet.sombre .tag{background:rgba(252,216,15,.16);color:var(--sun)}
+.projet h3{font-size:1.1rem;margin-bottom:.4rem}
+.projet p{margin:0;font-size:.88rem;color:#4a5163}
+.projet .tests{margin-top:.9rem;font:700 .78rem var(--mono);color:var(--vert)}
+
+/* audit */
+.audit{background:var(--navy);color:#fff;overflow:hidden}
+.audit::before{content:"";position:absolute;width:700px;height:700px;left:-260px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(40,144,200,.3),transparent 65%)}
+.audit .large{position:relative;display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.audit h2{color:#fff}
+.radar{position:relative;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#0c3a7a 0,#06244f 70%);box-shadow:0 0 0 1px rgba(159,195,255,.25),0 0 60px rgba(40,144,200,.35);overflow:hidden}
+.anneaux{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 36px,rgba(159,195,255,.18) 37px 38px),linear-gradient(rgba(159,195,255,.15),rgba(159,195,255,.15)) center/1px 100% no-repeat,linear-gradient(90deg,rgba(159,195,255,.15),rgba(159,195,255,.15)) center/100% 1px no-repeat}
+.balai{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(40,144,200,.55),rgba(40,144,200,0) 70deg,transparent 360deg);animation:tourne 4s linear infinite}
+.blip{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#ff5a4e;transform:rotate(calc(var(--a) - 90deg)) translateX(var(--r));box-shadow:0 0 14px #ff5a4e;opacity:0;animation:bip 4s linear infinite;animation-delay:calc(var(--a) / 360deg * 4s)}
+.radar.sain .blip{background:#3ddc84;box-shadow:0 0 14px #3ddc84}
+@keyframes bip{0%{opacity:1;scale:1.6}40%{opacity:.5;scale:1}100%{opacity:0;scale:.8}}
+.score{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.score b{font:900 3.2rem/1 var(--display);color:#ff8a80;transition:color .6s}
+.radar.sain .score b{color:#3ddc84}
+.score span{font:700 .78rem var(--body);opacity:.8}
+.failles{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.failles li{position:relative;padding:.55rem .8rem .55rem 2.2rem;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.92rem;transition:background .5s,border-color .5s,transform .5s var(--doux)}
+.failles li::before{content:"";position:absolute;left:.8rem;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#5a6a88;transition:background .4s,box-shadow .4s}
+.failles li.trouvee{background:rgba(255,90,78,.12);border-color:rgba(255,90,78,.45);transform:translateX(6px)}
+.failles li.trouvee::before{background:#ff5a4e;box-shadow:0 0 10px #ff5a4e}
+.failles li.corrigee{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.45);transform:none}
+.failles li.corrigee::before{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+
+/* parcours */
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.carte{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #e2e7f0;transition:transform .4s var(--doux),box-shadow .4s;display:flex;flex-direction:column;transform-style:preserve-3d}
+.carte:hover{box-shadow:0 30px 60px -28px rgba(0,30,72,.55)}
+.couverture{height:120px;position:relative;display:flex;align-items:flex-end;padding:1.1rem;color:#fff;font:900 1.5rem var(--display);letter-spacing:-.02em;overflow:hidden}
+.couverture::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;transition:transform 1.2s var(--doux)}
+.carte:hover .couverture::after{transform:scale(1.15) rotate(3deg)}
+.c1{background:linear-gradient(135deg,#244498,#2890c8)}.c2{background:linear-gradient(135deg,#001e48,#244498)}.c3{background:linear-gradient(135deg,#9f490e,#ec7623)}
+.carte-corps{padding:1.3rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.faits{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem;font-size:.86rem;color:#4a5163}
+.faits b{display:block;color:var(--navy);font-family:var(--display);font-size:.95rem}
+.carte .prix{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--display);color:var(--navy);padding-top:.9rem;border-top:1px solid #eceff4}
+.carte .prix a{color:#fff;background:var(--royal);text-decoration:none;font-size:.85rem;padding:.45rem .9rem;border-radius:99px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
+details{border:1px solid #e2e7f0;border-radius:16px;background:#fff;margin-bottom:.45rem;transition:box-shadow .3s,border-color .3s}
+details[open]{border-color:rgba(36,68,152,.45);box-shadow:0 18px 40px -26px rgba(36,68,152,.6)}
+summary{list-style:none;cursor:pointer;padding:.9rem 3rem .9rem 1.2rem;font:700 1.03rem var(--display);color:var(--navy);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:1rem;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font:700 1.1rem var(--display);color:var(--royal);transition:transform .4s var(--doux),background .3s,color .3s}
+details[open] summary::after{transform:rotate(135deg);background:var(--royal);color:#fff}
+details .rep{color:#3a4152;padding:0 1.3rem 1.2rem;animation:monte .45s var(--doux)}
+.paiements{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.paiements span{background:var(--mist);border-radius:8px;padding:.25rem .6rem;font-size:.84rem;font-weight:700;color:var(--navy)}
+
+/* appel final */
+.appel{padding:2.6rem 0;background:radial-gradient(700px 400px at 50% 100%,#1f4fc0,transparent 70%),var(--navy);color:#fff;text-align:center;overflow:hidden}
+.appel h2{color:#fff;font-size:clamp(2.2rem,5vw,4.2rem);font-weight:900;max-width:18ch;margin:0 auto 1.3rem;letter-spacing:-.035em}
+footer{background:var(--night);color:#b9c6dc;padding:1.8rem 0;font-size:.92rem}
+footer .large{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer a{text-decoration:none;margin-right:1.2rem}
+
+/* révélations */
+.revele{opacity:0;transform:translateY(34px);transition:opacity .9s var(--doux),transform .9s var(--doux)}
+.revele.vue{opacity:1;transform:none}
+.revele.d1{transition-delay:.12s}.revele.d2{transition-delay:.24s}.revele.d3{transition-delay:.36s}
+.titre-lettres .l{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .6s,transform .6s var(--doux)}
+.titre-lettres.vue .l{opacity:1;transform:none}
+.progression{position:fixed;left:0;top:0;height:3px;z-index:60;background:var(--filet);width:calc(var(--p,0)*100%)}
+.bandeau-maquette{position:fixed;bottom:14px;right:14px;z-index:70;background:var(--sun);color:var(--navy);font:700 .78rem var(--body);padding:.4rem .75rem;border-radius:8px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+
+/* --- animations supplémentaires --- */
+#reseau{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.lueur{position:relative;overflow:hidden}
+.lueur::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(40,144,200,.22),transparent 60%);opacity:0;transition:opacity .4s}
+.lueur:hover::after{opacity:1}
+.rail.inverse{animation-direction:reverse;animation-duration:46s;margin-top:.8rem}
+.grand.trait-dessine{position:relative;display:inline-block}
+.grand.trait-dessine::after{content:"";position:absolute;left:0;bottom:-.25em;height:5px;width:100%;border-radius:4px;background:var(--filet);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--doux) .5s}
+.grand.trait-dessine.vue::after{transform:scaleX(1)}
+.tuile.bord-vivant::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--angle,0deg),transparent 0 70%,var(--orange),var(--sky),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:anneau 3s linear infinite}
+.tuile.bord-vivant:hover::before{opacity:1}
+.courbe{width:100%;height:56px;margin-top:.8rem}
+.courbe path{fill:none;stroke:var(--royal);stroke-width:3;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s var(--doux) .3s}
+.courbe .aire{fill:rgba(40,144,200,.12);stroke:none;opacity:0;transition:opacity 1s 1.6s}
+.vue .courbe path{stroke-dashoffset:0}.vue .courbe .aire{opacity:1}
+.titres span{opacity:0;transform:translateY(10px) scale(.95);transition:opacity .5s,transform .5s var(--doux)}
+.vue .titres span{opacity:1;transform:none}
+.vue .titres span:nth-child(2){transition-delay:.15s}
+.marque-geante{font:900 clamp(4rem,17vw,15rem)/.85 var(--display);letter-spacing:-.06em;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);background:linear-gradient(90deg,var(--royal),var(--sky),var(--orange),var(--sun)) no-repeat;background-size:var(--rempli,0%) 100%;-webkit-background-clip:text;background-clip:text;margin:0 0 1rem;user-select:none}
+.magnet{transition:transform .25s var(--doux)}
+.ruban{position:absolute;left:-10%;right:-10%;height:46px;background:var(--orange-deep);color:#fff;display:flex;align-items:center;transform:rotate(-2deg);bottom:-23px;z-index:5;overflow:hidden;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.ruban div{display:flex;gap:2.5rem;white-space:nowrap;font:800 1rem var(--display);animation:rail 30s linear infinite;width:max-content}
+.ruban span::after{content:"✦";margin-left:2.5rem;color:var(--sun)}
+.etoiles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:scintille 3s infinite}
+@keyframes scintille{50%{opacity:.8}}
+.onglet .ico{transition:transform .5s var(--doux)}
+.onglet.actif .ico{transform:rotate(-8deg) scale(1.08)}
+.puce .ico{animation:tourne-doux 8s ease-in-out infinite}
+@keyframes tourne-doux{50%{transform:rotate(12deg)}}
+.defilant{padding-top:2.1rem!important}
+
+@media (max-width:900px){
+  .heros .large,.audit .large,.faq,.atouts-grille,.orbite-colle{grid-template-columns:1fr}
+  .bento,.cartes{grid-template-columns:1fr}.t-grande{grid-row:auto}
+  .boucle{grid-template-columns:1fr 1fr}.boucle svg.trace{display:none}
+  .barre nav{display:none}.puce{display:none}
+  .orbite-section{height:auto}.orbite-colle{position:static;height:auto;padding:2.6rem 1.5rem}
+  .orbite-texte{height:auto}.orbite-texte .constat{position:static;opacity:1;transform:none;margin-bottom:2rem}
+  .projets{height:auto;display:grid;gap:1rem}.projet{position:static;transform:none!important;width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  .revele,.titre-lettres .l{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progression" id="progression"></div>
+<div class="bandeau-maquette">Maquette v2 · contenus et chiffres d'exemple</div>
+
+<header class="barre" id="barre">
+  <a class="marque" href="#"><img src="logo.svg" alt="" width="30" height="30">Openlab<strong>Academy</strong></a>
+  <nav aria-label="Navigation principale">
+    <a href="#vision">Vision</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a><a href="#questions">Questions</a>
+  </nav>
+  <a class="action" href="#">Se connecter</a>
+</header>
+
+<main>
+<section class="heros" id="haut">
+  <div class="large">
+    <div>
+      <h1><span class="mot" style="animation-delay:.05s">De</span> <span class="mot" style="animation-delay:.12s">l'idée</span> <span class="mot" style="animation-delay:.19s">à</span> <span class="mot" style="animation-delay:.26s">une</span> <span class="mot" style="animation-delay:.33s">appli</span> <span class="mot solide" style="animation-delay:.5s">qui&nbsp;tient.</span></h1>
+      <p class="dit">L'IA écrit vite. Ici, on apprend à construire juste : du code robuste, sécurisé et compris, et des agents IA qu'on maîtrise vraiment.</p>
+      <div class="actions">
+        <a class="bouton" href="#portes">Trouver mon parcours</a>
+        <a class="bouton bouton-verre" href="#methode">Voir comment on travaille</a>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="puce p1"><span class="ico">✓</span><span>3 tests passés<small>pytest · à l'instant</small></span></div>
+      <div class="puce p2"><span class="ico">✎</span><span>Copie corrigée<small>grille connue d'avance</small></span></div>
+      <div class="puce p3"><span class="ico">!</span><span>Faille repérée<small>revue de sécurité</small></span></div>
+      <div class="fenetre" id="fenetre" aria-label="Démonstration : une faille repérée puis corrigée">
+        <div class="fenetre-tete"><i></i><i></i><i></i><b>pharmacie / recherche.py</b></div>
+        <div class="code" id="code"></div>
+        <div class="note alerte" id="note-faille">Faille : avec <code>nom = "' OR 1=1 --"</code>, la recherche renvoie tout le stock.</div>
+        <div class="note ok" id="note-ok" hidden>Requête paramétrée. <b>pytest : 3 tests passés.</b></div>
+        <div class="etapes-fenetre"><span>Écrit</span><span>Testé</span><span>Revu</span><span>Déployé</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ruban" aria-hidden="true"><div><span>Coder juste</span><span>Tester</span><span>Sécuriser</span><span>Déployer</span><span>Comprendre l'IA</span><span>Maîtriser les agents</span><span>Coder juste</span><span>Tester</span><span>Sécuriser</span><span>Déployer</span><span>Comprendre l'IA</span><span>Maîtriser les agents</span></div></div>
+</section>
+
+<div class="defilant">
+  <p>Ce que vous saurez construire, tester et sécuriser</p>
+  <div class="masque"><div class="rail">
+    <span>Python</span><span>Agents IA</span><span>LLM &amp; RAG</span><span>OWASP Top 10</span><span>Tests automatisés</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Data science</span><span>MCP</span><span>Revue de code</span><span>Sécurité des API</span><span>Vibecoding responsable</span><span>Observabilité</span>
+    <span>Python</span><span>Agents IA</span><span>LLM &amp; RAG</span><span>OWASP Top 10</span><span>Tests automatisés</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Data science</span><span>MCP</span><span>Revue de code</span><span>Sécurité des API</span><span>Vibecoding responsable</span><span>Observabilité</span>
+  </div><div class="rail inverse"><span>Prompt engineering</span><span>Évaluation des modèles</span><span>Git</span><span>SQL</span><span>Linux</span><span>Chiffrement</span><span>Terraform</span><span>Supervision</span><span>Pandas</span><span>FastAPI</span><span>Gestion des secrets</span><span>Tests de charge</span><span>Prompt engineering</span><span>Évaluation des modèles</span><span>Git</span><span>SQL</span><span>Linux</span><span>Chiffrement</span><span>Terraform</span><span>Supervision</span><span>Pandas</span><span>FastAPI</span><span>Gestion des secrets</span><span>Tests de charge</span></div></div>
+</div>
+
+<section class="orbite-section quadrillage" id="vision">
+  <div class="orbite-colle">
+    <div class="orbite-texte" id="constats">
+      <div class="constat actif"><span class="num">01 · Le constat</span><h2>De belles idées, des applis fragiles.</h2><p>À Abidjan, beaucoup de vibecodeurs lancent des applications en quelques heures. Sans savoir coder, elles cassent au premier vrai utilisateur et laissent les données ouvertes.</p><p class="reponse">On vous apprend à rendre vos idées solides.</p></div>
+      <div class="constat"><span class="num">02 · Le bruit</span><h2>Les agents IA, sans le bruit.</h2><p>Tout le monde en parle, peu savent les construire. On transmet une pratique de l'IA appliquée à la data science, acquise au MIT Professional Education.</p><p class="reponse">On construit, on mesure, on sécurise.</p></div>
+      <div class="constat"><span class="num">03 · La promesse</span><h2>L'IA, la cyber, le DevOps, démystifiés.</h2><p>Ce sont des outils, pas de la magie. On les explique simplement et on les pratique sur des projets réels.</p><p class="reponse">Comprendre avant d'utiliser.</p></div>
+    </div>
+    <div class="orbite" id="orbite">
+      <div class="anneau" style="--r:22%"></div><div class="anneau" style="--r:36%"></div><div class="anneau" style="--r:49%"></div>
+      <svg class="rayons" viewBox="-100 -100 200 200" id="rayons"></svg>
+      <div class="coeur"><img src="logo.svg" alt="Openlab Academy"></div>
+      <div class="satellite" style="--a:-90deg;--rayon:min(36vw,215px)"><div class="corps"><div class="ico" style="background:var(--royal)">IA</div><b>IA appliquée</b><small>data science</small></div></div>
+      <div class="satellite" style="--a:-18deg;--rayon:min(36vw,215px)"><div class="corps"><div class="ico" style="background:var(--navy)">⚙</div><b>Agents IA</b><small>orchestration</small></div></div>
+      <div class="satellite" style="--a:54deg;--rayon:min(36vw,215px)"><div class="corps"><div class="ico" style="background:var(--orange-deep)">⛨</div><b>Cybersécurité</b><small>OWASP, revue</small></div></div>
+      <div class="satellite" style="--a:126deg;--rayon:min(36vw,215px)"><div class="corps"><div class="ico" style="background:var(--sky)">⇄</div><b>DevOps</b><small>CI/CD, conteneurs</small></div></div>
+      <div class="satellite" style="--a:198deg;--rayon:min(36vw,215px)"><div class="corps"><div class="ico" style="background:#5b3cc4">&lt;/&gt;</div><b>Vibecoding</b><small>de l'idée au code</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" style="background:#fff">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">Ce qui nous distingue</span><h2 class="grand titre-lettres" data-lettres>Ce que vous ne trouverez pas ailleurs.</h2></div>
+      <p class="chapeau revele">Quatre engagements, tenus pour chaque apprenant, y compris dans les parcours gratuits.</p>
+    </div>
+    <div class="atouts-grille">
+      <div id="onglets">
+        <button class="onglet actif" data-vue="0"><h3><span class="ico">✎</span>Chaque travail corrigé un par un</h3><p>Relu, annoté et noté par un humain. Vous savez exactement quoi améliorer.</p><span class="jauge"></span></button>
+        <button class="onglet" data-vue="1"><h3><span class="ico">▤</span>Une grille connue d'avance</h3><p>Les critères sont publiés avant le rendu : pas de surprise à la note.</p><span class="jauge"></span></button>
+        <button class="onglet" data-vue="2"><h3><span class="ico">◷</span>Des promotions à heure fixe</h3><p>Des séances en ligne avec un groupe, à l'heure d'Abidjan. Ou à votre rythme pour les parcours libres.</p><span class="jauge"></span></button>
+        <button class="onglet" data-vue="3"><h3><span class="ico">★</span>Un certificat qui prouve</h3><p>Pour les parcours payants : il atteste de projets réellement livrés et corrigés.</p><span class="jauge"></span></button>
+      </div>
+      <div class="ecran">
+        <div class="ecran-tete"><span id="ecran-titre">Copie de Awa · Projet pharmacie</span><span class="direct">En direct</span></div>
+        <div class="vue-atout actif">
+          <div class="copie">def connexion(email, mdp):<br>&nbsp;&nbsp;user = trouver(email)<br>&nbsp;&nbsp;return user.mdp == mdp</div>
+          <div class="annot"><span>✎</span><span><b>Ligne 3 :</b> mot de passe comparé en clair. Utilisez un hachage (bcrypt) et une comparaison à temps constant.</span></div>
+          <div class="annot"><span>✎</span><span><b>Ligne 2 :</b> que se passe-t-il si l'email n'existe pas ? Ajoutez un test.</span></div>
+          <div class="annot"><span>✓</span><span><b>Bien :</b> fonction courte et lisible. Note : 14/20, détail sur la grille.</span></div>
+        </div>
+        <div class="vue-atout">
+          <div class="critere"><span>Le code fonctionne et est testé</span><b>6 pts</b><div class="barre-n"><i style="--v:90%"></i></div></div>
+          <div class="critere"><span>Sécurité : aucune faille OWASP connue</span><b>5 pts</b><div class="barre-n"><i style="--v:70%"></i></div></div>
+          <div class="critere"><span>Lisibilité et structure</span><b>4 pts</b><div class="barre-n"><i style="--v:80%"></i></div></div>
+          <div class="critere"><span>Déploiement documenté</span><b>5 pts</b><div class="barre-n"><i style="--v:60%"></i></div></div>
+        </div>
+        <div class="vue-atout">
+          <div class="agenda"><div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>·</div><div class="seance">18 h</div><div>·</div><div class="seance">18 h</div><div>·</div><div>·</div><div class="seance">Projet</div><div>·</div><div>·</div><div>·</div></div>
+          <p style="margin:1.2rem 0 0;color:#4a5163">Heure d'Abidjan (GMT). La promotion avance ensemble ; les replays restent disponibles.</p>
+        </div>
+        <div class="vue-atout">
+          <div class="certif"><div class="sceau"><span>OPENLAB</span></div><b style="font:800 1.1rem var(--display);color:var(--navy)">Certificat de réussite</b><p style="margin:.4rem 0 0;color:#4a5163">Agents IA — partie I · 4 projets livrés et corrigés</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quadrillage">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">La plateforme</span><h2 class="grand titre-lettres" data-lettres>Une école qui travaille en direct.</h2></div>
+      <p class="chapeau revele">Ce que vous voyez dans votre espace dès la première semaine.</p>
+    </div>
+    <div class="bento">
+      <div class="tuile t-grande revele">
+        <h3>Du rendu à la note, sans attente</h3><p>Votre dépôt est testé automatiquement, puis relu par un formateur.</p>
+        <div class="chaine">
+          <div style="display:grid;gap:.8rem"><div class="boite">Votre rendu<small>dépôt Git</small></div><div class="boite">Tests auto<small>pytest, sécurité</small></div></div>
+          <div class="fleche"></div>
+          <div class="journal"><div class="journal-tete">Journal de correction <span class="direct">En direct</span></div><div id="journal"></div></div>
+        </div>
+      </div>
+      <div class="tuile revele d1"><div class="gros" data-compte="612">0</div><h3 style="margin-top:.6rem">séances publiées</h3><p>Comptées sur le catalogue, à jour du 16/12/2026.</p><svg class="courbe" viewBox="0 0 200 56" preserveAspectRatio="none"><path class="aire" d="M0 50 C30 46 45 40 70 34 S120 22 140 18 S180 8 200 4 V56 H0Z"/><path d="M0 50 C30 46 45 40 70 34 S120 22 140 18 S180 8 200 4"/></svg></div>
+      <div class="tuile t-sombre revele d2"><h3>Sécurité dès la première ligne</h3><p>Chaque projet passe une revue OWASP avant d'être noté.</p><div class="gros" style="margin-top:1rem" data-compte="10">0</div><p>catégories OWASP vérifiées</p></div>
+      <div class="tuile t-sombre revele d1" style="grid-column:span 2">
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.4rem;align-items:center">
+          <div><h3>Des alertes qui vous font avancer</h3><p>Échéances, corrections, nouvelles séances : rien ne se perd.</p></div>
+          <div class="alertes" id="alertes">
+            <div class="alerte"><i style="color:#27ae60;background:#27ae60"></i><span><b>Copie corrigée : 15/20</b><small>Projet pharmacie · à l'instant</small></span></div>
+            <div class="alerte"><i style="color:#2890c8;background:#2890c8"></i><span><b>Séance ce soir, 18 h</b><small>Agents IA · partie II</small></span></div>
+            <div class="alerte"><i style="color:#f39a5b;background:#f39a5b"></i><span><b>Rendu attendu vendredi</b><small>API sécurisée · 3 jours</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff" id="boucle-section">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">Notre méthode</span><h2 class="grand titre-lettres" data-lettres>La même boucle, chaque semaine.</h2></div>
+      <p class="chapeau revele">Du premier exercice au projet final. C'est elle qui transforme une idée en application qui tient.</p>
+    </div>
+    <div class="boucle" id="boucle">
+      <svg class="trace" preserveAspectRatio="none" viewBox="0 0 1000 20"><defs><linearGradient id="degrade"><stop offset="0" stop-color="#244498"/><stop offset=".5" stop-color="#ec7623"/><stop offset="1" stop-color="#fcd80f"/></linearGradient></defs><path class="fond" d="M125 10H875"/><path class="chemin" pathLength="1000" d="M125 10H875"/></svg>
+      <div class="pas"><div class="rond">1</div><h3>Écrire</h3><p>Avec l'IA comme assistant, jamais comme pilote : vous comprenez chaque ligne.</p></div>
+      <div class="pas"><div class="rond">2</div><h3>Tester</h3><p>Des tests automatiques prouvent que le code fait ce qu'il annonce.</p></div>
+      <div class="pas"><div class="rond">3</div><h3>Faire relire</h3><p>Une revue humaine et une revue de sécurité, sur une grille connue.</p></div>
+      <div class="pas"><div class="rond">4</div><h3>Déployer</h3><p>En ligne, surveillé, prêt pour de vrais utilisateurs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quadrillage" style="overflow:hidden">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">Ce que vous livrez</span><h2 class="grand titre-lettres" data-lettres>Des projets, pas des QCM.</h2></div>
+      <p class="chapeau revele">Exemples de projets réalisés pendant les parcours, chacun testé et relu.</p>
+    </div>
+    <div class="projets" id="projets">
+      <div class="projet" style="--r0:-8deg;--r1:-4deg;--x:-470px;--y:-90px"><span class="tag">Vibecoding</span><h3>Gestion de pharmacie</h3><p>Stock, ventes, alertes de péremption. Authentification sécurisée.</p><div class="tests">✓ 42 tests · revue OWASP</div></div>
+      <div class="projet sombre" style="--r0:5deg;--r1:3deg;--x:-160px;--y:-120px"><span class="tag">Agents IA</span><h3>Agent de support client</h3><p>RAG sur la documentation, garde-fous et évaluation mesurée.</p><div class="tests">✓ jeu d'évaluation 50 cas</div></div>
+      <div class="projet" style="--r0:-3deg;--r1:-2deg;--x:150px;--y:-80px"><span class="tag">DevOps</span><h3>Chaîne CI/CD complète</h3><p>Tests, image Docker signée, déploiement sur Kubernetes.</p><div class="tests">✓ pipeline vert</div></div>
+      <div class="projet sombre" style="--r0:9deg;--r1:4deg;--x:460px;--y:-110px"><span class="tag">Cybersécurité</span><h3>Audit d'une API</h3><p>Failles trouvées, rapport priorisé, correctifs testés.</p><div class="tests">✓ 7 failles corrigées</div></div>
+      <div class="projet" style="--r0:-12deg;--r1:-3deg;--x:-310px;--y:115px"><span class="tag">Data science</span><h3>Prévision des ventes</h3><p>Modèle évalué honnêtement, avec ses limites écrites.</p><div class="tests">✓ validation croisée</div></div>
+      <div class="projet" style="--r0:12deg;--r1:2deg;--x:300px;--y:120px"><span class="tag">Agents IA</span><h3>Orchestrateur multi-agents</h3><p>Planification, outils MCP, traçabilité de chaque décision.</p><div class="tests">✓ traces vérifiées</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="audit">
+  <div class="large">
+    <div class="radar revele" aria-hidden="true">
+      <div class="anneaux"></div><div class="balai"></div>
+      <i class="blip" style="--a:28deg;--r:114px"></i><i class="blip" style="--a:95deg;--r:72px"></i>
+      <i class="blip" style="--a:150deg;--r:126px"></i><i class="blip" style="--a:212deg;--r:90px"></i>
+      <i class="blip" style="--a:268deg;--r:132px"></i><i class="blip" style="--a:322deg;--r:60px"></i>
+      <div class="score"><b id="score">31</b><span>note sécurité</span></div>
+    </div>
+    <div class="revele d1">
+      <span class="pastille" style="color:#9fc3ff">Avant, après</span>
+      <h2 class="grand">Une appli vibecodée passe au scanner.</h2>
+      <p class="chapeau" style="color:#c9d6ec">Ce que l'on trouve presque à chaque fois, et ce que vous saurez corriger vous-même.</p>
+      <ul class="failles" id="failles">
+        <li>Clé d'API écrite dans le code</li>
+        <li>Requête SQL construite à la main</li>
+        <li>Mots de passe stockés en clair</li>
+        <li>Connexion sans limite de tentatives</li>
+        <li>Aucun test automatique</li>
+        <li>Mise en ligne faite à la main</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">Par où commencer</span><h2 class="grand titre-lettres" data-lettres>Trois portes, un objectif.</h2></div>
+      <p class="chapeau revele">Chaque carte affiche la durée, le rythme, le niveau requis et la prochaine session. Rien de caché.</p>
+    </div>
+    <div class="cartes">
+      <article class="carte revele"><div class="couverture c1">J'ai des idées,<br>je vibecode</div><div class="carte-corps"><div class="faits"><span><b>10 étapes</b>de 80 h</span><span><b>À votre rythme</b>ou en promotion</span><span><b>Prochaine session</b>12 janvier</span><span><b>Niveau</b>aucun prérequis</span></div><div class="prix">Vibecoding <a href="#">Découvrir</a></div></div></article>
+      <article class="carte revele d1"><div class="couverture c2">Je suis dev,<br>je veux les agents IA</div><div class="carte-corps"><div class="faits"><span><b>4 parties</b>65 séances chacune</span><span><b>Promotion</b>à heure fixe</span><span><b>Prochaine session</b>19 janvier</span><span><b>Niveau</b>bases en développement</span></div><div class="prix">Agents IA <a href="#">Découvrir</a></div></div></article>
+      <article class="carte revele d2"><div class="couverture c3">Je veux comprendre<br>IA, cyber, DevOps</div><div class="carte-corps"><div class="faits"><span><b>9 étapes</b>de 80 h</span><span><b>Promotion</b>à heure fixe</span><span><b>Ouverture</b>bientôt</span><span><b>Niveau</b>selon l'étape</span></div><div class="prix">Tout le catalogue <a href="#">Découvrir</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="background:#fff">
+  <div class="large faq">
+    <div><span class="pastille revele">Questions fréquentes</span><h2 class="grand titre-lettres" data-lettres>Tout savoir en deux minutes.</h2><p class="chapeau revele" style="margin-top:1rem">Une autre question ? Écrivez-nous, on répond vite.</p></div>
+    <div class="revele d1">
+      <details open><summary>Quel niveau faut-il pour commencer ?</summary><div class="rep">Cela dépend de la formation. Certaines ne demandent rien d'autre que savoir lire, utiliser un ordinateur, être curieux et motivé. D'autres demandent un minimum en développement, en mathématiques, en probabilités, en sécurité informatique ou en systèmes, sans exiger tout à la fois. Chaque fiche indique le sien.</div></details>
+      <details><summary>De quel matériel ai-je besoin ?</summary><div class="rep">Un ordinateur et une connexion internet stable. C'est tout, pour toutes les formations.</div></details>
+      <details><summary>Combien ça coûte, et comment payer ?</summary><div class="rep">Le prix de chaque parcours est affiché sur sa fiche, sans formulaire. Certains parcours sont gratuits.<div class="paiements"><span>Orange Money</span><span>MTN MoMo</span><span>Moov</span><span>Wave</span><span>Carte bancaire</span><span>Virement</span></div></div></details>
+      <details><summary>Mes travaux sont-ils vraiment corrigés ?</summary><div class="rep">Oui, un par un, par un humain, sur une grille que vous connaissez avant de rendre. Y compris dans les parcours gratuits.</div></details>
+      <details><summary>Est-ce que j'obtiens un certificat ?</summary><div class="rep">Oui pour les parcours payants : il atteste de projets livrés et corrigés. Les parcours gratuits ne donnent pas de certificat.</div></details>
+      <details><summary>L'IA ne va-t-elle pas coder à ma place ?</summary><div class="rep">Elle écrit vite, pas forcément juste. On apprend à s'en servir comme d'un assistant : comprendre ce qu'elle produit, le tester, repérer ses failles et le corriger.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="appel">
+  <div class="large">
+    <h2 class="titre-lettres" data-lettres>Votre prochaine appli mérite de tenir.</h2>
+    <a class="bouton" href="#parcours">Trouver mon parcours</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="marque-geante" id="geant" aria-hidden="true">OPENLAB</p>
+  <div class="large">
+    <div><strong style="color:#fff">Openlab Academy</strong> — division Formation d'Openlab Consulting, Abidjan.<br>De l'idée à une application qui tient en production.</div>
+    <nav aria-label="Liens de bas de page"><a href="#vision">Vision</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a><a href="#questions">Questions</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Titres lettre à lettre (mot par mot pour garder les césures).
+  $$('[data-lettres]').forEach(h => {
+    let i = 0;
+    h.innerHTML = h.textContent.split(' ').map(m => `<span style="display:inline-block;white-space:nowrap">${[...m].map(c => `<span class="l" style="transition-delay:${(i++) * 18}ms">${c}</span>`).join('')}</span>`).join(' ');
+  });
+
+  // Révélations.
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('vue'); obs.unobserve(e.target);
+    $$('[data-compte]', e.target).concat(e.target.matches('[data-compte]') ? [e.target] : []).forEach(compter);
+  }), {threshold: .18});
+  $$('.revele, [data-lettres]').forEach(el => obs.observe(el));
+  function compter(el) {
+    const fin = +el.dataset.compte; if (calme) { el.textContent = fin; return; }
+    const t0 = performance.now(); const pas = t => { const k = Math.min(1, (t - t0) / 1600); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
+  }
+
+  // Barre flottante, progression, section active.
+  const barre = $('#barre'), prog = $('#progression');
+  const liens = $$('.barre nav a');
+  function auDefilement() {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    barre.classList.toggle('defile', y > 40);
+    prog.style.setProperty('--p', h ? y / h : 0);
+    let actif = null; liens.forEach(a => { const s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * .4) actif = a; });
+    liens.forEach(a => a.classList.toggle('actif', a === actif));
+    orbite(); boucle();
+  }
+  addEventListener('scroll', auDefilement, {passive: true});
+
+  // Orbite pilotée par le défilement.
+  const sectionOrbite = $('#vision'), orb = $('#orbite'), constats = $$('#constats .constat'), rayons = $('#rayons');
+  const angles = [-90, -18, 54, 126, 198];
+  function orbite() {
+    if (innerWidth < 900) { orb.style.setProperty('--p', 1); return; }
+    const r = sectionOrbite.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const p = calme ? 1 : Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * 1.05)));
+    orb.style.setProperty('--p', p.toFixed(3));
+    const n = Math.min(2, Math.floor(k * 3));
+    constats.forEach((c, i) => c.classList.toggle('actif', i === n));
+    rayons.innerHTML = angles.map(a => { const t = a * Math.PI / 180, d = 76 * p; return `<line x1="0" y1="0" x2="${(Math.cos(t) * d).toFixed(1)}" y2="${(Math.sin(t) * d).toFixed(1)}"/>`; }).join('');
+  }
+
+  // Boucle : le trait se dessine au défilement, les étapes s'allument.
+  const bSec = $('#boucle-section'), bou = $('#boucle'), pasB = $$('#boucle .pas');
+  function boucle() {
+    const r = bSec.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (innerHeight * .9)));
+    bou.style.setProperty('--p', calme ? 1 : k.toFixed(3));
+    pasB.forEach((p, i) => p.classList.toggle('allume', k >= i / 3 - .02));
+  }
+
+  // Inclinaison de la fenêtre de code à la souris.
+  const fen = $('#fenetre'), scene = $('#scene');
+  if (!calme) scene.addEventListener('pointermove', e => { const b = scene.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; fen.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`; });
+  scene.addEventListener('pointerleave', () => fen.style.transform = '');
+
+  // Onglets qui avancent seuls.
+  const onglets = $$('#onglets .onglet'), vues = $$('.vue-atout'), titres = ['Copie de Awa · Projet pharmacie', 'Grille · API sécurisée', 'Agenda de la promotion', 'Certificat'];
+  let courant = 0, minuteur;
+  function montrer(i) {
+    courant = i;
+    onglets.forEach((o, j) => { o.classList.toggle('actif', j === i); const g = $('.jauge', o); g.style.animation = 'none'; g.offsetWidth; g.style.animation = ''; });
+    vues.forEach((v, j) => v.classList.toggle('actif', j === i));
+    $('#ecran-titre').textContent = titres[i];
+    clearTimeout(minuteur); if (!calme) minuteur = setTimeout(() => montrer((courant + 1) % onglets.length), 6000);
+  }
+  onglets.forEach((o, i) => o.addEventListener('click', () => montrer(i)));
+  montrer(0);
+
+  // Journal de correction en direct.
+  const journal = $('#journal'), evts = [['Rendu reçu · Awa', 'projet pharmacie', ''], ['Tests : 41/42', 'un test échoue', 'ko'], ['Rendu corrigé · Awa', 'nouvelle version', ''], ['Tests : 42/42', 'revue OWASP ok', 'ok'], ['Note publiée : 15/20', 'grille détaillée', 'ok']];
+  let ie = 0;
+  function evenement() { const [a, b, c] = evts[ie++ % evts.length]; const d = document.createElement('div'); d.className = 'entree ' + c; d.innerHTML = `<span><b>${a}</b></span><span style="color:#6b7590">${b}</span>`; journal.prepend(d); while (journal.children.length > 4) journal.lastChild.remove(); }
+  for (let i = 0; i < 2; i++) evenement(); if (!calme) setInterval(evenement, 2200);
+
+  // Alertes qui tournent.
+  const alertes = $('#alertes');
+  if (!calme) setInterval(() => { const a = alertes.firstElementChild; a.style.opacity = 0; a.style.transform = 'translateY(-10px)'; setTimeout(() => { a.style.opacity = ''; a.style.transform = ''; alertes.appendChild(a); }, 600); }, 3000);
+
+  // Projets en éventail : ils s'ouvrent quand on arrive dessus.
+  new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ouvert', e.isIntersecting)), {threshold: .45}).observe($('#projets'));
+
+  // Cartes : inclinaison légère à la souris.
+  if (!calme) $$('.carte').forEach(c => { c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`; }); c.addEventListener('pointerleave', () => c.style.transform = ''); });
+
+  // Scénario du héros.
+  const avant = ['<span class="c-com"># généré en 2 minutes</span>', '<span class="c-mot">def</span> chercher(nom):', '    sql = <span class="c-ch">f"SELECT * FROM medicament WHERE nom = \'{nom}\'"</span>', '    <span class="c-mot">return</span> db.execute(sql)'];
+  const correctif = ['    <span class="c-mot">return</span> db.execute(', '        <span class="c-ch">"SELECT * FROM medicament WHERE nom = ?"</span>, (nom,))'];
+  const code = $('#code'), etapes = $$('.etapes-fenetre span'), faille = $('#note-faille'), ok = $('#note-ok');
+  const attendre = ms => new Promise(r => setTimeout(r, calme ? 0 : ms));
+  const ligne = (html) => { const s = document.createElement('span'); s.className = 'ligne'; s.innerHTML = html; code.appendChild(s); return s; };
+  async function taper(html) { const s = ligne(''); const t = document.createElement('div'); t.innerHTML = html; const tx = t.textContent; if (!calme) for (let i = 1; i <= tx.length; i += 2) { s.textContent = tx.slice(0, i); s.insertAdjacentHTML('beforeend', '<span class="curseur"></span>'); await attendre(16); } s.innerHTML = html; return s; }
+  const etape = n => etapes.forEach((e, i) => e.classList.toggle('faite', i < n));
+  (async function jouer() {
+    await attendre(1200);
+    for (;;) {
+      code.innerHTML = ''; faille.classList.remove('visible'); ok.classList.remove('visible'); ok.hidden = true; faille.hidden = false; etape(0);
+      const L = []; for (const l of avant) L.push(await taper(l));
+      etape(1); await attendre(600);
+      L[2].classList.add('fautive'); faille.classList.add('visible'); etape(2);
+      await attendre(2600); L[2].classList.add('barree'); L[3].classList.add('barree'); await attendre(400);
+      faille.classList.remove('visible'); await attendre(300); faille.hidden = true;
+      for (const l of correctif) (await taper(l)).classList.add('correcte');
+      ok.hidden = false; await attendre(30); ok.classList.add('visible'); etape(4);
+      if (calme) return; await attendre(4500);
+    }
+  })();
+
+  // Réseau de points dans le héros, qui fuit la souris.
+  const heros = $('.heros'), cv = document.createElement('canvas'); cv.id = 'reseau'; heros.prepend(cv);
+  const cx = cv.getContext('2d'); let pts = [], souris = {x: -999, y: -999};
+  function taille() { cv.width = heros.clientWidth; cv.height = heros.clientHeight; pts = Array.from({length: Math.round(cv.width / 22)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35})); }
+  taille(); addEventListener('resize', taille);
+  heros.addEventListener('pointermove', e => { const b = heros.getBoundingClientRect(); souris = {x: e.clientX - b.left, y: e.clientY - b.top}; });
+  heros.addEventListener('pointerleave', () => souris = {x: -999, y: -999});
+  (function dessiner() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of pts) {
+      const dx = p.x - souris.x, dy = p.y - souris.y, d = Math.hypot(dx, dy);
+      if (d < 120 && d > 0) { p.x += dx / d * 1.6; p.y += dy / d * 1.6; }
+      if (!calme) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > cv.width) p.vx *= -1; if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+      cx.fillStyle = 'rgba(159,195,255,.8)'; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 110) { cx.strokeStyle = `rgba(120,170,255,${(1 - d / 110) * .35})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+    if (!calme) requestAnimationFrame(dessiner);
+  })();
+
+  // Lueur qui suit la souris.
+  $$('.audit, .appel, .tuile, .carte, .ecran').forEach(z => { z.classList.add('lueur'); z.addEventListener('pointermove', e => { const b = z.getBoundingClientRect(); z.style.setProperty('--mx', (e.clientX - b.left) + 'px'); z.style.setProperty('--my', (e.clientY - b.top) + 'px'); }); });
+
+  // Boutons aimantés.
+  if (!calme) $$('.bouton, .barre .action').forEach(b => { b.classList.add('magnet'); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; }); b.addEventListener('pointerleave', () => b.style.transform = ''); });
+
+  // Pastilles : texte qui se décode à l'apparition.
+  const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}#';
+  const obsP = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; obsP.unobserve(e.target); const el = e.target, fin = el.textContent; if (calme) return; let n = 0; const t = setInterval(() => { el.textContent = [...fin].map((c, i) => i < n ? c : (c === ' ' ? ' ' : signes[Math.random() * signes.length | 0])).join(''); if (++n > fin.length) { clearInterval(t); el.textContent = fin; } }, 28); }), {threshold: .6});
+  $$('.pastille').forEach(p => obsP.observe(p));
+
+  // Titres : trait qui se dessine ; tuiles : bord vivant.
+  $$('.tete-section .grand').forEach(h => h.classList.add('trait-dessine'));
+  $$('.bento .tuile').forEach(t => t.classList.add('bord-vivant'));
+
+  // Grand mot du pied de page, rempli au défilement.
+  const geant = $('#geant');
+  addEventListener('scroll', () => { const r = geant.getBoundingClientRect(); const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * .3))); geant.style.setProperty('--rempli', (k * 100).toFixed(1) + '%'); }, {passive: true});
+
+  // Étoiles dans l'appel final.
+  const appel = $('.appel'), et = document.createElement('div'); et.className = 'etoiles'; et.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 3}s`; et.appendChild(s); }
+  appel.prepend(et);
+  // Scanner : les failles s'allument, puis passent au vert une à une.
+  const radar = $('.radar'), items = $$('#failles li'), note = $('#score');
+  let enVue = false, cycleLance = false;
+  new IntersectionObserver(es => { enVue = es[0].isIntersecting; if (enVue && !cycleLance) { cycleLance = true; cycle(); } }, {threshold: .4}).observe(radar);
+  function compter(de, a, ms) { const t0 = performance.now(); (function pas(t) { const k = Math.min(1, (t - t0) / ms); note.textContent = Math.round(de + (a - de) * k); if (k < 1) requestAnimationFrame(pas); })(t0); }
+  async function cycle() {
+    while (true) {
+      radar.classList.remove('sain'); items.forEach(li => li.className = ''); note.textContent = 31;
+      for (const li of items) { await attendre(calme ? 0 : 550); li.classList.add('trouvee'); }
+      await attendre(calme ? 0 : 900);
+      compter(31, 96, items.length * 600);
+      for (const li of items) { await attendre(calme ? 0 : 600); li.classList.replace('trouvee', 'corrigee'); }
+      radar.classList.add('sain');
+      if (calme) return;
+      await attendre(4000);
+      while (!enVue) await new Promise(r => setTimeout(r, 500));
+    }
+  }
+  auDefilement();
+})();
+</script>
+</body>
+</html>
