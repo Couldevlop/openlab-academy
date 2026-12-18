@@ -3,7 +3,7 @@
  "owner": "Administrator",
  "modified_by": "Administrator",
  "creation": "2026-12-17 00:00:00",
- "modified": "2026-12-17 00:00:00",
+ "modified": "2026-12-18 00:00:00",
  "sort_field": "modified",
  "sort_order": "DESC",
  "custom": 0,
@@ -15,7 +15,8 @@
  "editable_grid": 0,
  "field_order": [
   "section_questions",
-  "questions"
+  "questions",
+  "faq_preremplie"
  ],
  "fields": [
   {
@@ -29,6 +30,15 @@
    "fieldtype": "Table",
    "label": "Questions",
    "options": "Question Frequente OpenLab"
+  },
+  {
+   "fieldname": "faq_preremplie",
+   "fieldtype": "Check",
+   "label": "FAQ initiale déjà posée",
+   "description": "Cochée à la première migration : une FAQ vidée ensuite n'est pas regarnie.",
+   "default": "0",
+   "hidden": 1,
+   "read_only": 1
   }
  ],
  "permissions": [
