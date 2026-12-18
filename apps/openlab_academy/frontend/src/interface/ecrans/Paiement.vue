@@ -365,7 +365,9 @@ watch(cours, charger)
                   <span class="mode-nom">{{ libelleMode(m) }}</span>
                   <span class="mode-prix">{{ formaterXof(dossier.tarif[m]) }}</span>
                   <span class="mode-calendrier">{{
-                    dossier.offre_groupee ? "Un seul versement, qui ouvre tous les parcours de l’offre" : calendrierMode(m)
+                    dossier.offre_groupee
+                      ? 'Un seul versement, qui ouvre tous les parcours de l’offre'
+                      : calendrierMode(m)
                   }}</span>
                   <span v-if="dossier.mode === m" class="actuel">Mode actuel</span>
                 </span>
