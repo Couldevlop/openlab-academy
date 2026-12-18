@@ -304,6 +304,57 @@ class TestLesPagesPubliquesSeRendent(FrappeTestCase):
                          datetime.date(2031, 3, 4))
         self.assertEqual(catalogue_public.date_du_catalogue([self.gratuit]) is not None, True)
 
+    def test_l_accueil_resout_ses_portes_vers_des_cibles_existantes(self):
+        from openlab_academy.www import accueil
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertEqual(len(context.portes), 3)
+        for porte in context.portes:
+            self.assertTrue(porte.lien == "/parcours" or porte.lien.startswith("/filiere/"),
+                            porte.lien)
+
+    def test_aucune_porte_n_annonce_un_etat_hors_des_quatre_honnetes(self):
+        from openlab_academy.www import accueil
+        context = frappe._dict()
+        accueil.get_context(context)
+        admis = {"", *(catalogue_public.libelle_etat(e) for e in (
+            catalogue_public.PREPARATION, catalogue_public.BIENTOT, catalogue_public.OUVERTE,
+            catalogue_public.LIBRE))}
+        for porte in context.portes:
+            self.assertIn(porte.etat_libelle, admis)
+
+    def test_l_accueil_d_un_site_vide_se_rend(self):
+        """Un site neuf, sans parcours publié, montre une page, pas une erreur."""
+        from openlab_academy.www import accueil
+        frappe.set_user("Administrator")
+        frappe.db.sql("update `tabLMS Course` set published = 0")
+        frappe.set_user("Guest")
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertEqual(context.chiffres["formations"], 0)
+        self.assertIsNone(context.chiffres["date"])
+        self.assertTrue(all(p.lien == "/parcours" for p in context.portes))
+        self.assertEqual(context.vedette, [])
+
+    def test_sans_question_publiee_la_faq_est_vide(self):
+        from openlab_academy.infrastructure import vitrine_frappe
+        from openlab_academy.www import accueil
+        frappe.set_user("Administrator")
+        doc = frappe.get_single(vitrine_frappe.DOCTYPE)
+        doc.set("questions", [])
+        doc.save(ignore_permissions=True)
+        frappe.set_user("Guest")
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertEqual(context.questions, [])
+        self.assertEqual(context.avis, [])
+
+    def test_l_accueil_porte_le_scenario_du_heros(self):
+        from openlab_academy.www import accueil
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertIn("correctif", context.scenario)
+
     def test_l_accueil_met_les_parcours_ouverts_en_tete(self):
         """C'est sur eux qu'on peut agir aujourd'hui."""
         from openlab_academy.www import accueil
