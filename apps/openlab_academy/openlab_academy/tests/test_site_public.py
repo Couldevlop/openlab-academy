@@ -11,6 +11,8 @@ La seconde : **la vitrine ne livre que ce qu'elle annonce**. Le corps des séanc
 inscrits ; `published` reste l'interrupteur qui retire une page du site ; et une fiche qui
 n'accueille personne n'affiche ni session, ni dates, ni places restantes.
 """
+from pathlib import Path
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -278,6 +280,63 @@ class TestLesPagesPubliquesSeRendent(FrappeTestCase):
         self.assertEqual(context.lien_parcours, "/parcours")
         self.assertTrue(context.metatags["description"])
 
+    def test_les_formations_se_comptent_comme_les_cartes(self):
+        """Une filière de neuf sous-parcours est une formation, comme sur sa carte."""
+        cours = catalogue_public.parcours_visibles()
+        cartes = [{"name": "filiere-x"}, {"name": self.payant}]
+        self.assertEqual(catalogue_public.chiffres(cours, cartes)["formations"], 2)
+        self.assertEqual(catalogue_public.chiffres(cours)["formations"], len(cours))
+
+    def test_la_date_des_chiffres_suit_la_derniere_modification(self):
+        """La date du catalogue, pas celle du jour : un chiffre daté d'aujourd'hui sans avoir été
+        recompté mentirait sur sa fraîcheur."""
+        frappe.set_user("Administrator")
+        chapitre = frappe.get_doc({"doctype": "Course Chapter", "title": "C",
+                                   "course": self.payant}).insert(ignore_permissions=True)
+        lecon = frappe.get_doc({"doctype": "Course Lesson", "title": "L", "chapter": chapitre.name,
+                                "course": self.payant, "content": "x"}
+                               ).insert(ignore_permissions=True)
+        frappe.db.set_value("LMS Course", self.payant, "modified", "2031-01-02 10:00:00",
+                            update_modified=False)
+        frappe.db.set_value("Course Lesson", lecon.name, "modified", "2031-03-04 09:00:00",
+                            update_modified=False)
+        frappe.set_user("Guest")
+        import datetime
+        self.assertEqual(catalogue_public.date_du_catalogue([self.payant, self.gratuit]),
+                         datetime.date(2031, 3, 4))
+        self.assertEqual(catalogue_public.date_du_catalogue([self.gratuit]) is not None, True)
+
+    def test_l_accueil_d_un_site_vide_se_rend(self):
+        """Un site neuf, sans parcours publié, montre une page, pas une erreur."""
+        from openlab_academy.www import accueil
+        frappe.set_user("Administrator")
+        frappe.db.sql("update `tabLMS Course` set published = 0")
+        frappe.set_user("Guest")
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertEqual(context.chiffres["formations"], 0)
+        self.assertIsNone(context.chiffres["date"])
+        self.assertEqual(context.vedette, [])
+
+    def test_sans_question_publiee_la_faq_est_vide(self):
+        from openlab_academy.infrastructure import vitrine_frappe
+        from openlab_academy.www import accueil
+        frappe.set_user("Administrator")
+        doc = frappe.get_single(vitrine_frappe.DOCTYPE)
+        doc.set("questions", [])
+        doc.save(ignore_permissions=True)
+        frappe.set_user("Guest")
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertEqual(context.questions, [])
+        self.assertEqual(context.avis, [])
+
+    def test_l_accueil_porte_le_scenario_du_heros(self):
+        from openlab_academy.www import accueil
+        context = frappe._dict()
+        accueil.get_context(context)
+        self.assertIn("correctif", context.scenario)
+
     def test_l_accueil_met_les_parcours_ouverts_en_tete(self):
         """C'est sur eux qu'on peut agir aujourd'hui."""
         from openlab_academy.www import accueil
@@ -448,7 +507,11 @@ class TestLesPetitsOutilsDuCatalogue(FrappeTestCase):
 
     def test_un_catalogue_vide_compte_zero_plutot_que_de_casser(self):
         self.assertEqual(catalogue_public.chiffres([]),
-                         {"parcours": 0, "seances": 0, "gratuits": 0})
+                         {"parcours": 0, "formations": 0, "seances": 0, "gratuits": 0,
+                          "date": None})
+
+    def test_un_catalogue_vide_n_a_pas_de_date(self):
+        self.assertIsNone(catalogue_public.date_du_catalogue([]))
 
 
 class TestLesQuatreEtatsHonnetes(FrappeTestCase):
@@ -797,3 +860,117 @@ def _page_servie(chemin: str, utilisateur: str = "Guest") -> str:
     reponse = Client(frappe.app.application).get(
         chemin, headers={"Host": frappe.local.site})
     return reponse.get_data(as_text=True)
+
+
+class TestLaCoquilleDuSite(FrappeTestCase):
+    """La barre et le pied, communs à toutes les pages publiques."""
+
+    def setUp(self):
+        self.html = _page_servie("/parcours")
+
+    def test_la_coquille_garde_le_jeton_csrf(self):
+        """Sans lui, toute écriture d'une personne connectée part avec un en-tête vide."""
+        self.assertIn("window.frappe = window.frappe || {}", self.html)
+        self.assertIn("frappe.csrf_token", self.html)
+
+    def test_la_coquille_mene_aux_questions(self):
+        self.assertIn('href="/accueil#questions"', self.html)
+        self.assertIn('href="/accueil#methode"', self.html)
+
+    def test_le_pied_nomme_les_moyens_de_paiement(self):
+        pied = self.html[self.html.index('<footer'):]
+        for moyen in ("Orange Money", "MTN MoMo", "Moov", "Wave", "Carte bancaire", "Virement"):
+            self.assertIn(moyen, pied)
+
+    def test_les_fichiers_de_l_accueil_ne_chargent_que_sur_l_accueil(self):
+        """`site.css` est inclus partout ; les animations de l'accueil n'ont rien à faire ailleurs."""
+        self.assertNotIn("accueil.css", self.html)
+        self.assertNotIn("accueil.js", self.html)
+
+
+class TestLaPageDAccueil(FrappeTestCase):
+    """Le gabarit de l'accueil, rendu avec son vrai contexte."""
+
+    GABARIT = Path(__file__).resolve().parents[1] / "www" / "accueil.html"
+
+    def setUp(self):
+        frappe.set_user("Administrator")
+        from openlab_academy.infrastructure import vitrine_frappe
+        self.vitrine = frappe.get_single(vitrine_frappe.DOCTYPE)
+        self.vitrine.set("questions", [])
+        self.vitrine.append("questions", {"question": "Faut-il <b>coder</b> ?",
+                                          "reponse": "Non <script>x()</script>", "ordre": 1,
+                                          "publiee": 1})
+        self.vitrine.save(ignore_permissions=True)
+        frappe.set_user("Guest")
+        # Les textes cherchés sont les clés françaises : la langue d'un site neuf de la CI est
+        # l'anglais, et l'accueil y est désormais traduit.
+        self.langue = getattr(frappe.local, "lang", None)
+        frappe.local.lang = "fr"
+
+    def tearDown(self):
+        frappe.set_user("Administrator")
+        frappe.local.lang = self.langue
+        frappe.db.rollback()
+
+    def rendre(self):
+        from openlab_academy.www import accueil
+        context = frappe._dict()
+        accueil.get_context(context)
+        return context, frappe.render_template(self.GABARIT.read_text(encoding="utf-8"), context)
+
+    def test_l_accueil_ne_contient_aucun_chiffre_de_maquette(self):
+        _, html = self.rendre()
+        for intrus in ("Maquette", "612", "Awa", "42 tests", "7 failles corrigées"):
+            self.assertNotIn(intrus, html)
+
+    def test_l_accueil_annonce_ses_seances_comptees_et_datees(self):
+        context, html = self.rendre()
+        self.assertIn(f'data-compte="{context.chiffres["seances"]}"', html)
+        if context.chiffres["date"]:
+            self.assertIn(context.chiffres["date"].strftime("%d/%m/%Y"), html)
+
+    def test_la_faq_est_rendue_echappee(self):
+        _, html = self.rendre()
+        self.assertIn("Faut-il &lt;b&gt;coder&lt;/b&gt; ?", html)
+        self.assertNotIn("<script>x()</script>", html)
+
+    def test_sans_question_l_ancre_questions_disparait(self):
+        frappe.set_user("Administrator")
+        self.vitrine.set("questions", [])
+        self.vitrine.save(ignore_permissions=True)
+        frappe.set_user("Guest")
+        _, html = self.rendre()
+        self.assertNotIn('id="questions"', html)
+
+    def test_aucun_avis_ni_formateur_n_est_rendu(self):
+        _, html = self.rendre()
+        self.assertNotIn("ol-a-avis", html)
+        self.assertNotIn("Qui vous forme", html)
+
+    def test_le_texte_se_lit_sans_script(self):
+        _, html = self.rendre()
+        for texte in ("De belles idées, des applis fragiles.", "Les agents IA, sans le bruit.",
+                      "Clé d'API écrite dans le code", "Mise en ligne faite à la main",
+                      "Requête SQL construite à la main"):
+            self.assertIn(texte, html)
+
+    def test_le_scenario_est_servi_en_donnees(self):
+        _, html = self.rendre()
+        self.assertIn('id="ol-scenario"', html)
+        self.assertIn("medicament", html)
+
+    def test_l_accueil_n_annonce_que_des_parcours_du_catalogue(self):
+        """Pas de bloc « Vous êtes… » qui promette une formation : seules les cartes des parcours
+        publiés, comme avant la refonte."""
+        context, html = self.rendre()
+        self.assertNotIn("portes", context)
+        for absent in ("J'ai des idées, je vibecode", "Je suis dev, je veux maîtriser les agents IA",
+                       'class="cartes"', "portes, un objectif"):
+            self.assertNotIn(absent, html)
+
+    def test_les_fichiers_de_l_accueil_sont_charges(self):
+        _, html = self.rendre()
+        self.assertIn("/assets/openlab_academy/css/accueil.css", html)
+        self.assertIn("/assets/openlab_academy/site/accueil.js", html)
+        self.assertIn("ol-corps--accueil", html)

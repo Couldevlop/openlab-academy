@@ -9,6 +9,7 @@ from openlab_academy.infrastructure import comptes_frappe
 from openlab_academy.infrastructure import deuxieme_facteur_frappe
 from openlab_academy.infrastructure.champs_frappe import champ_personnalise
 from openlab_academy.infrastructure import gratuite_administree_frappe
+from openlab_academy.infrastructure import vitrine_frappe
 from openlab_academy.infrastructure import (domaines_frappe, parties_frappe, reglages_evaluation_frappe,
                                             reglages_frappe, reglages_source_frappe)
 from openlab_academy.infrastructure.retouches_frappe import CHAMP as CHAMP_RETOUCHE
@@ -155,6 +156,8 @@ def after_install(commit: bool = True) -> None:
     # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
     depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
+    # la FAQ de l'accueil, préremplie une fois puis laissée à la console
+    vitrine_frappe.preparer()
     seed.run(commit=commit)
     # Le verrou de progression se pose APRES le semis : `enforce_lesson_completion` vit sur le
     # parcours, et republier un parcours le remet a zero. Pose avant, il etait efface par la
@@ -186,6 +189,8 @@ def after_migrate(commit: bool = True) -> None:
     # 500 sur /parcours, faute de colonne `ol_cle`, au lieu de se passer de filière.
     depot_filieres_frappe.preparer()
     reglages_frappe.appliquer()
+    # la FAQ de l'accueil, préremplie une fois puis laissée à la console
+    vitrine_frappe.preparer()
     seed.run(commit=commit)
     # Le verrou de progression se pose APRES le semis : `enforce_lesson_completion` vit sur le
     # parcours, et republier un parcours le remet a zero. Pose avant, il etait efface par la

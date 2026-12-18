@@ -31,27 +31,27 @@
 <link rel="stylesheet" href="/assets/openlab_academy/css/site.css">
 {% block tete %}{% endblock %}
 </head>
-<body class="ol-corps">
+<body class="ol-corps {% block corps_classe %}{% endblock %}">
 
 <a class="ol-saut" href="#contenu">{{ _("Aller au contenu") }}</a>
 
-<header class="ol-entete">
-  <div class="ol-entete-barre">
-    <a class="ol-marque" href="/accueil">
-      <img src="/assets/openlab_academy/images/logo.svg" alt="" width="34" height="34">
-      <span class="ol-marque-nom">Openlab<strong>Academy</strong></span>
-    </a>
-    <nav class="ol-nav" aria-label="{{ _('Navigation principale') }}">
-      <a href="/parcours">{{ _("Les parcours") }}</a>
-      <a href="/accueil#methode">{{ _("Notre méthode") }}</a>
-      {%- if frappe.session.user and frappe.session.user != "Guest" %}
-      <a class="ol-nav-action" href="/espace">{{ _("Mon espace") }}</a>
-      {%- else %}
-      <a class="ol-nav-action" href="/login">{{ _("Se connecter") }}</a>
-      {%- endif %}
-    </nav>
-  </div>
-  <div class="ol-entete-filet" aria-hidden="true"></div>
+{#- Une pilule en verre qui flotte au-dessus de la page. Sur l'accueil elle passe par-dessus le
+    héros (`ol-corps--accueil`) ; ailleurs elle garde sa place dans le flux et ne cache rien. -#}
+<header class="ol-entete" id="ol-entete">
+  <a class="ol-marque" href="/accueil">
+    <img src="/assets/openlab_academy/images/logo.svg" alt="" width="30" height="30">
+    <span class="ol-marque-nom">Openlab<strong>Academy</strong></span>
+  </a>
+  <nav class="ol-nav" aria-label="{{ _('Navigation principale') }}">
+    <a href="/parcours">{{ _("Parcours") }}</a>
+    <a href="/accueil#methode">{{ _("Méthode") }}</a>
+    <a href="/accueil#questions">{{ _("Questions") }}</a>
+  </nav>
+  {%- if frappe.session.user and frappe.session.user != "Guest" %}
+  <a class="ol-nav-action" href="/espace">{{ _("Mon espace") }}</a>
+  {%- else %}
+  <a class="ol-nav-action" href="/login">{{ _("Se connecter") }}</a>
+  {%- endif %}
 </header>
 
 <main id="contenu">
@@ -59,20 +59,28 @@
 </main>
 
 <footer class="ol-pied">
+  <p class="ol-pied-geant" id="ol-pied-geant" aria-hidden="true">OPENLAB</p>
   <div class="ol-pied-corps">
     <div class="ol-pied-identite">
       <img src="/assets/openlab_academy/images/logo.svg" alt="" width="30" height="30">
-      <p>{{ _("Openlab Academy — se former à l'IA et à la data, depuis Abidjan.") }}</p>
+      <p><strong>Openlab Academy</strong> — {{ _("division Formation d'Openlab Consulting, Abidjan.") }}<br>
+        {{ _("De l'idée à une application qui tient en production.") }}</p>
     </div>
     <nav class="ol-pied-liens" aria-label="{{ _('Liens de bas de page') }}">
-      <a href="/parcours">{{ _("Les parcours") }}</a>
-      <a href="/accueil#methode">{{ _("Notre méthode") }}</a>
+      <a href="/parcours">{{ _("Parcours") }}</a>
+      <a href="/accueil#methode">{{ _("Méthode") }}</a>
+      <a href="/accueil#questions">{{ _("Questions") }}</a>
       {%- if frappe.session.user and frappe.session.user != "Guest" %}
       <a href="/espace">{{ _("Mon espace") }}</a>
       {%- else %}
       <a href="/login">{{ _("Se connecter") }}</a>
       {%- endif %}
     </nav>
+    {#- Les moyens réellement acceptés par la page de paiement, et aucun autre. -#}
+    <ul class="ol-pied-paiements" aria-label="{{ _('Moyens de paiement acceptés') }}">
+      <li>Orange Money</li><li>MTN MoMo</li><li>Moov</li><li>Wave</li>
+      <li>{{ _("Carte bancaire") }}</li><li>{{ _("Virement") }}</li>
+    </ul>
   </div>
 </footer>
 

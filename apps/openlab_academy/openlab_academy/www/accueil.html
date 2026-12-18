@@ -1,62 +1,248 @@
 {% extends "templates/site_public.html" %}
 
-{% block titre %}{{ _("Openlab Academy — se former à l'IA et à la data, depuis Abidjan") }}{% endblock %}
+{% block titre %}{{ _("Openlab Academy — de l'idée à une application qui tient en production") }}{% endblock %}
+{% block corps_classe %}ol-corps--accueil{% endblock %}
+{% block tete %}<link rel="stylesheet" href="/assets/openlab_academy/css/accueil.css">{% endblock %}
 
 {% block contenu %}
+{#- Portée de la maquette validée (`docs/specs/maquette-accueil.html`). Tout le texte est servi ici :
+    le script ne fait que l'animer, et une page lue sans lui reste complète. Les chiffres viennent
+    du catalogue, la FAQ de la fiche Vitrine ; ce qui illustre sans compter est dit « exemple ». -#}
+<div class="ol-a" id="ol-a">
+<div class="progression" id="progression" aria-hidden="true"></div>
 
-{#- Le héros occupe toute la largeur et porte son propre fond : c'est la seule zone de la page qui
-    doit être vue avant d'être lue. Les chiffres s'y adossent plutôt que de flotter en dessous. -#}
-<section class="ol-heros">
-  <div class="ol-heros-corps">
-    <div class="ol-filet" aria-hidden="true"></div>
-    <h1>{{ _("Se former à l’IA et à la data, depuis Abidjan.") }}</h1>
-    <p class="ol-heros-dit">
-      {{ _("Des parcours encadrés, des projets corrigés un par un, et un certificat qui atteste de ce que vous savez faire.") }}
-    </p>
-    <p class="ol-heros-actions">
-      <a class="ol-bouton" href="{{ lien_parcours }}">{{ _("Voir les parcours") }}</a>
-      <a class="ol-lien-fort" href="#methode">{{ _("Comment cela se passe") }}</a>
-    </p>
+<section class="heros" id="haut">
+  <div class="large">
+    <div>
+      <h1><span class="mot" style="animation-delay:.05s">{{ _("De") }}</span> <span class="mot" style="animation-delay:.12s">{{ _("l'idée") }}</span> <span class="mot" style="animation-delay:.19s">{{ _("à") }}</span> <span class="mot" style="animation-delay:.26s">{{ _("une") }}</span> <span class="mot" style="animation-delay:.33s">{{ _("appli") }}</span> <span class="mot solide" style="animation-delay:.5s">{{ _("qui tient.") }}</span></h1>
+      <p class="dit">{{ _("L'IA écrit vite. Ici, on apprend à construire juste : du code robuste, sécurisé et compris, et des agents IA qu'on maîtrise vraiment.") }}</p>
+      <div class="actions">
+        <a class="bouton" href="#parcours">{{ _("Trouver mon parcours") }}</a>
+        <a class="bouton bouton-verre" href="#methode">{{ _("Voir comment on travaille") }}</a>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="puce p1" aria-hidden="true"><span class="ico">✓</span><span>{{ _("3 tests passés") }}<small>pytest</small></span></div>
+      <div class="puce p2" aria-hidden="true"><span class="ico">✎</span><span>{{ _("Copie corrigée") }}<small>{{ _("grille connue d'avance") }}</small></span></div>
+      <div class="puce p3" aria-hidden="true"><span class="ico">!</span><span>{{ _("Faille repérée") }}<small>{{ _("revue de sécurité") }}</small></span></div>
+      <div class="fenetre" id="fenetre" role="img" aria-label="{{ _('Démonstration : une faille repérée puis corrigée') }}">
+        <div class="fenetre-tete"><i></i><i></i><i></i><b>{{ scenario.fichier | e }}</b></div>
+        <div class="code" id="code">{% for ligne in scenario.vulnerable %}<span class="ligne">{{ ligne | e }}</span>{% endfor %}</div>
+        <div class="note alerte" id="note-faille">{{ scenario.alerte | e }}</div>
+        <div class="note ok" id="note-ok" hidden>{{ scenario.resultat | e }}</div>
+        <div class="etapes-fenetre"><span>{{ _("Écrit") }}</span><span>{{ _("Testé") }}</span><span>{{ _("Revu") }}</span><span>{{ _("Déployé") }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ruban" aria-hidden="true"><div>{% for _i in range(2) %}<span>{{ _("Coder juste") }}</span><span>{{ _("Tester") }}</span><span>{{ _("Sécuriser") }}</span><span>{{ _("Déployer") }}</span><span>{{ _("Comprendre l'IA") }}</span><span>{{ _("Maîtriser les agents") }}</span>{% endfor %}</div></div>
+</section>
+<script type="application/json" id="ol-scenario">{{ scenario | tojson }}</script>
 
-    {#- Comptés, jamais écrits à la main : un chiffre faux sur une page d'accueil se voit, et ne se
-        rattrape pas. -#}
-    <dl class="ol-chiffres">
-      <div><dt>{{ _("parcours") }}</dt><dd>{{ chiffres.parcours }}</dd></div>
-      <div><dt>{{ _("séances") }}</dt><dd>{{ chiffres.seances }}</dd></div>
-      <div><dt>{{ _("en accès libre") }}</dt><dd>{{ chiffres.gratuits }}</dd></div>
-    </dl>
+{%- set technos_1 = ["Python", "Agents IA", "LLM & RAG", "OWASP Top 10", _("Tests automatisés"), "Docker", "Kubernetes", "CI/CD", "Data science", "MCP", _("Revue de code"), _("Sécurité des API"), _("Vibecoding responsable"), _("Observabilité")] %}
+{%- set technos_2 = ["Prompt engineering", _("Évaluation des modèles"), "Git", "SQL", "Linux", _("Chiffrement"), "Terraform", _("Supervision"), "Pandas", "FastAPI", _("Gestion des secrets"), _("Tests de charge")] %}
+<div class="defilant">
+  <p>{{ _("Ce que vous saurez construire, tester et sécuriser") }}</p>
+  <div class="masque">
+    <div class="rail">{% for _i in range(2) %}{% for t in technos_1 %}<span>{{ t | e }}</span>{% endfor %}{% endfor %}</div>
+    <div class="rail inverse" aria-hidden="true">{% for _i in range(2) %}{% for t in technos_2 %}<span>{{ t | e }}</span>{% endfor %}{% endfor %}</div>
+  </div>
+</div>
+
+<section class="orbite-section quadrillage" id="vision">
+  <div class="orbite-colle">
+    <div class="orbite-texte" id="constats">
+      <div class="constat actif"><span class="num">01 · {{ _("Le constat") }}</span><h2>{{ _("De belles idées, des applis fragiles.") }}</h2><p>{{ _("À Abidjan, beaucoup de vibecodeurs lancent des applications en quelques heures. Sans savoir coder, elles cassent au premier vrai utilisateur et laissent les données ouvertes.") }}</p><p class="reponse">{{ _("On vous apprend à rendre vos idées solides.") }}</p></div>
+      <div class="constat"><span class="num">02 · {{ _("Le bruit") }}</span><h2>{{ _("Les agents IA, sans le bruit.") }}</h2><p>{{ _("Tout le monde en parle, peu savent les construire. On transmet une pratique de l'IA appliquée à la data science, acquise au MIT Professional Education.") }}</p><p class="reponse">{{ _("On construit, on mesure, on sécurise.") }}</p></div>
+      <div class="constat"><span class="num">03 · {{ _("La promesse") }}</span><h2>{{ _("L'IA, la cyber, le DevOps, démystifiés.") }}</h2><p>{{ _("Ce sont des outils, pas de la magie. On les explique simplement et on les pratique sur des projets réels.") }}</p><p class="reponse">{{ _("Comprendre avant d'utiliser.") }}</p></div>
+    </div>
+    <div class="orbite" id="orbite" aria-hidden="true">
+      <div class="anneau" style="--r:22%"></div><div class="anneau" style="--r:36%"></div><div class="anneau" style="--r:49%"></div>
+      <svg class="rayons" viewBox="-100 -100 200 200" id="rayons"></svg>
+      <div class="coeur"><img src="/assets/openlab_academy/images/logo.svg" alt=""></div>
+      {%- for angle, fond, icone, nom, detail in [
+          ("-90deg", "var(--royal)", "IA", _("IA appliquée"), _("data science")),
+          ("-18deg", "var(--navy)", "⚙", _("Agents IA"), _("orchestration")),
+          ("54deg", "var(--orange-deep)", "⛨", _("Cybersécurité"), _("OWASP, revue")),
+          ("126deg", "var(--sky)", "⇄", "DevOps", _("CI/CD, conteneurs")),
+          ("198deg", "#5b3cc4", "</>", "Vibecoding", _("de l'idée au code"))] %}
+      <div class="satellite" style="--a:{{ angle }};--rayon:min(30vw,215px)"><div class="corps"><div class="ico" style="background:{{ fond }}">{{ icone | e }}</div><b>{{ nom }}</b><small>{{ detail }}</small></div></div>
+      {%- endfor %}
+    </div>
   </div>
 </section>
 
-<section class="ol-site ol-methode" id="methode">
-  <h2>{{ _("Comment cela se passe") }}</h2>
-  <ol class="ol-etapes">
-    <li>
-      <h3>{{ _("Vous choisissez un parcours") }}</h3>
-      <p>{{ _("Chaque fiche annonce son programme, son prix et la prochaine session. Rien n’est caché derrière un formulaire.") }}</p>
-    </li>
-    <li>
-      <h3>{{ _("Vous rejoignez une promotion") }}</h3>
-      <p>{{ _("Les séances ont lieu à heure fixe, en ligne. Les parcours en accès libre se suivent à votre rythme.") }}</p>
-    </li>
-    <li>
-      <h3>{{ _("Vos travaux sont corrigés") }}</h3>
-      <p>{{ _("Chaque rendu est relu, annoté et noté sur une grille que vous connaissez d’avance.") }}</p>
-    </li>
-  </ol>
+<section id="methode" style="background:#fff">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">{{ _("Ce qui nous distingue") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Ce que vous ne trouverez pas ailleurs.") }}</h2></div>
+      <p class="chapeau revele">{{ _("Quatre engagements, tenus pour chaque apprenant, y compris dans les parcours gratuits.") }}</p>
+    </div>
+    <div class="atouts-grille">
+      <div id="onglets">
+        <button type="button" class="onglet actif" data-vue="0" data-titre="{{ _('Exemple de copie annotée') }}"><h3><span class="ico">✎</span>{{ _("Chaque travail corrigé un par un") }}</h3><p>{{ _("Relu, annoté et noté. Vous savez exactement quoi améliorer.") }}</p><span class="jauge"></span></button>
+        <button type="button" class="onglet" data-vue="1" data-titre="{{ _('Exemple de grille') }}"><h3><span class="ico">▤</span>{{ _("Une grille connue d'avance") }}</h3><p>{{ _("Les critères sont publiés avant le rendu : pas de surprise à la note.") }}</p><span class="jauge"></span></button>
+        <button type="button" class="onglet" data-vue="2" data-titre="{{ _('Une semaine de promotion') }}"><h3><span class="ico">◷</span>{{ _("Des promotions à heure fixe") }}</h3><p>{{ _("Des séances en ligne avec un groupe, à l'heure d'Abidjan. Ou à votre rythme pour les parcours libres.") }}</p><span class="jauge"></span></button>
+        <button type="button" class="onglet" data-vue="3" data-titre="{{ _('Certificat') }}"><h3><span class="ico">★</span>{{ _("Un certificat qui prouve") }}</h3><p>{{ _("Pour les parcours payants : il atteste de projets réellement livrés et corrigés.") }}</p><span class="jauge"></span></button>
+      </div>
+      <div class="ecran">
+        <div class="ecran-tete"><span id="ecran-titre">{{ _("Exemple de copie annotée") }}</span></div>
+        <div class="vue-atout actif">
+          <div class="copie">def connexion(email, mdp):<br>&nbsp;&nbsp;user = trouver(email)<br>&nbsp;&nbsp;return user.mdp == mdp</div>
+          <div class="annot"><span>✎</span><span><b>{{ _("Ligne 3 :") }}</b> {{ _("mot de passe comparé en clair. Utilisez un hachage (bcrypt) et une comparaison à temps constant.") }}</span></div>
+          <div class="annot"><span>✎</span><span><b>{{ _("Ligne 2 :") }}</b> {{ _("que se passe-t-il si l'email n'existe pas ? Ajoutez un test.") }}</span></div>
+          <div class="annot"><span>✓</span><span><b>{{ _("Bien :") }}</b> {{ _("fonction courte et lisible.") }}</span></div>
+        </div>
+        <div class="vue-atout">
+          {%- for critere, points, part in [(_("Le code fonctionne et est testé"), 6, "90%"), (_("Sécurité : aucune faille OWASP connue"), 5, "70%"), (_("Lisibilité et structure"), 4, "80%"), (_("Déploiement documenté"), 5, "60%")] %}
+          <div class="critere"><span>{{ critere }}</span><b>{{ points }} pts</b><div class="barre-n"><i style="--v:{{ part }}"></i></div></div>
+          {%- endfor %}
+        </div>
+        <div class="vue-atout">
+          <div class="agenda"><div>{{ _("Lun") }}</div><div>{{ _("Mar") }}</div><div>{{ _("Mer") }}</div><div>{{ _("Jeu") }}</div><div>{{ _("Ven") }}</div><div>·</div><div class="seance">18 h</div><div>·</div><div class="seance">18 h</div><div>·</div><div>·</div><div class="seance">{{ _("Projet") }}</div><div>·</div><div>·</div><div>·</div></div>
+          <p style="margin:1.2rem 0 0;color:#4a5163">{{ _("Heure d'Abidjan (GMT). La promotion avance ensemble.") }}</p>
+        </div>
+        <div class="vue-atout">
+          <div class="certif"><div class="sceau"><span>OPENLAB</span></div><b style="font:800 1.1rem var(--display);color:var(--navy)">{{ _("Certificat de réussite") }}</b><p style="margin:.4rem 0 0;color:#4a5163">{{ _("Parcours payants : projets livrés et corrigés") }}</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="ol-site ol-vedette">
-  <div class="ol-vedette-tete">
-    <h2>{{ _("Les parcours") }}</h2>
-    <a class="ol-lien-fort" href="{{ lien_parcours }}">{{ _("Tous les parcours") }} &rarr;</a>
+<section class="quadrillage">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">{{ _("La plateforme") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Une école qui travaille en direct.") }}</h2></div>
+      <p class="chapeau revele">{{ _("Ce qui se passe entre votre rendu et votre note.") }}</p>
+    </div>
+    <div class="bento">
+      <div class="tuile t-grande revele">
+        <h3>{{ _("Du rendu à la note") }}</h3><p>{{ _("Votre dépôt est testé automatiquement, puis relu.") }}</p>
+        <div class="chaine">
+          <div style="display:grid;gap:.8rem"><div class="boite">{{ _("Votre rendu") }}<small>{{ _("dépôt Git") }}</small></div><div class="boite">{{ _("Tests auto") }}<small>{{ _("pytest, sécurité") }}</small></div></div>
+          <div class="fleche"></div>
+          <div class="journal"><div class="journal-tete">{{ _("Journal de correction") }}</div><div id="journal"></div><small class="exemple">{{ _("Exemple : le projet du héros, rejoué.") }}</small></div>
+        </div>
+      </div>
+      <div class="tuile revele d1"><div class="gros" data-compte="{{ chiffres.seances }}">{{ chiffres.seances }}</div><h3 style="margin-top:.6rem">{{ _("séances publiées") }}</h3><p>{{ _("Comptées sur le catalogue") }}{% if chiffres.date %}, {{ _("à jour du") }} {{ chiffres.date.strftime("%d/%m/%Y") }}{% endif %}.</p><svg class="courbe" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="aire" d="M0 50 C30 46 45 40 70 34 S120 22 140 18 S180 8 200 4 V56 H0Z"/><path d="M0 50 C30 46 45 40 70 34 S120 22 140 18 S180 8 200 4"/></svg></div>
+      <div class="tuile t-sombre revele d2"><div class="gros" data-compte="{{ chiffres.formations }}">{{ chiffres.formations }}</div><h3 style="margin-top:.6rem">{{ _("formations au catalogue") }}</h3><p>{{ _("Une filière compte pour une formation.") }}{% if chiffres.gratuits %} {{ _("Dont {0} en accès libre.").format(chiffres.gratuits) }}{% endif %}</p></div>
+      <div class="tuile t-sombre revele d1" style="grid-column:span 2">
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.4rem;align-items:center">
+          <div><h3>{{ _("Rien ne se perd") }}</h3><p>{{ _("Corrections, séances, échéances : tout arrive dans votre espace.") }}</p><small class="exemple">{{ _("Exemples de notifications.") }}</small></div>
+          <div class="alertes" id="alertes">
+            <div class="alerte"><i style="color:#27ae60;background:#27ae60"></i><span><b>{{ _("Copie corrigée") }}</b><small>{{ _("grille détaillée") }}</small></span></div>
+            <div class="alerte"><i style="color:#2890c8;background:#2890c8"></i><span><b>{{ _("Séance ce soir, 18 h") }}</b><small>{{ _("heure d'Abidjan") }}</small></span></div>
+            <div class="alerte"><i style="color:#f39a5b;background:#f39a5b"></i><span><b>{{ _("Rendu attendu vendredi") }}</b><small>{{ _("dans 3 jours") }}</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <ul class="ol-cartes">
-    {% for carte in vedette %}
-      {% include "templates/carte_parcours.html" %}
-    {% else %}
-    <li class="ol-vide">{{ _("Le catalogue est en préparation.") }}</li>
-    {% endfor %}
-  </ul>
 </section>
+
+<section style="background:#fff" id="boucle-section">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">{{ _("Notre méthode") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("La même boucle, chaque semaine.") }}</h2></div>
+      <p class="chapeau revele">{{ _("Du premier exercice au projet final. C'est elle qui transforme une idée en application qui tient.") }}</p>
+    </div>
+    <div class="boucle" id="boucle">
+      <svg class="trace" preserveAspectRatio="none" viewBox="0 0 1000 20" aria-hidden="true"><defs><linearGradient id="degrade"><stop offset="0" stop-color="#244498"/><stop offset=".5" stop-color="#ec7623"/><stop offset="1" stop-color="#fcd80f"/></linearGradient></defs><path class="fond" d="M125 10H875"/><path class="chemin" pathLength="1000" d="M125 10H875"/></svg>
+      <div class="pas"><div class="rond">1</div><h3>{{ _("Écrire") }}</h3><p>{{ _("Avec l'IA comme assistant, jamais comme pilote : vous comprenez chaque ligne.") }}</p></div>
+      <div class="pas"><div class="rond">2</div><h3>{{ _("Tester") }}</h3><p>{{ _("Des tests automatiques prouvent que le code fait ce qu'il annonce.") }}</p></div>
+      <div class="pas"><div class="rond">3</div><h3>{{ _("Faire relire") }}</h3><p>{{ _("Une revue humaine et une revue de sécurité, sur une grille connue.") }}</p></div>
+      <div class="pas"><div class="rond">4</div><h3>{{ _("Déployer") }}</h3><p>{{ _("En ligne, surveillé, prêt pour de vrais utilisateurs.") }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quadrillage" style="overflow:hidden">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">{{ _("Ce que vous construirez") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Des projets, pas des QCM.") }}</h2></div>
+      <p class="chapeau revele">{{ _("Le genre de projets que l'on mène pendant les parcours, chacun testé et relu.") }}</p>
+    </div>
+    <div class="projets" id="projets">
+      {%- for style, sombre, tag, titre, detail, preuve in [
+          ("--r0:-8deg;--r1:-4deg;--x:-470px;--y:-90px", 0, "Vibecoding", _("Gestion de pharmacie"), _("Stock, ventes, alertes de péremption. Authentification sécurisée."), _("✓ tests · revue OWASP")),
+          ("--r0:5deg;--r1:3deg;--x:-160px;--y:-120px", 1, _("Agents IA"), _("Agent de support client"), _("RAG sur la documentation, garde-fous et évaluation mesurée."), _("✓ jeu d'évaluation")),
+          ("--r0:-3deg;--r1:-2deg;--x:150px;--y:-80px", 0, "DevOps", _("Chaîne CI/CD complète"), _("Tests, image Docker signée, déploiement sur Kubernetes."), _("✓ pipeline vert")),
+          ("--r0:9deg;--r1:4deg;--x:460px;--y:-110px", 1, _("Cybersécurité"), _("Audit d'une API"), _("Failles trouvées, rapport priorisé, correctifs testés."), _("✓ correctifs testés")),
+          ("--r0:-12deg;--r1:-3deg;--x:-310px;--y:115px", 0, "Data science", _("Prévision des ventes"), _("Modèle évalué honnêtement, avec ses limites écrites."), _("✓ validation croisée")),
+          ("--r0:12deg;--r1:2deg;--x:300px;--y:120px", 0, _("Agents IA"), _("Orchestrateur multi-agents"), _("Planification, outils MCP, traçabilité de chaque décision."), _("✓ traces vérifiées"))] %}
+      <div class="projet{% if sombre %} sombre{% endif %}" style="{{ style }}"><span class="tag">{{ tag }}</span><h3>{{ titre }}</h3><p>{{ detail }}</p><div class="tests">{{ preuve }}</div></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="audit">
+  <div class="large">
+    <div class="radar revele" aria-hidden="true">
+      <div class="anneaux"></div><div class="balai"></div>
+      <i class="blip" style="--a:28deg;--r:114px"></i><i class="blip" style="--a:95deg;--r:72px"></i>
+      <i class="blip" style="--a:150deg;--r:126px"></i><i class="blip" style="--a:212deg;--r:90px"></i>
+      <i class="blip" style="--a:268deg;--r:132px"></i><i class="blip" style="--a:322deg;--r:60px"></i>
+      <div class="score"><b id="score">96</b><span>{{ _("note sécurité") }}</span></div>
+    </div>
+    <div class="revele d1">
+      <span class="pastille" style="color:#9fc3ff">{{ _("Avant, après") }}</span>
+      <h2 class="grand">{{ _("Une appli vibecodée passe au scanner.") }}</h2>
+      <p class="chapeau" style="color:#c9d6ec">{{ _("Ce que l'on trouve presque à chaque fois, et ce que vous saurez corriger vous-même.") }}</p>
+      <ul class="failles" id="failles">
+        <li>{{ _("Clé d'API écrite dans le code") }}</li>
+        <li>{{ _("Requête SQL construite à la main") }}</li>
+        <li>{{ _("Mots de passe stockés en clair") }}</li>
+        <li>{{ _("Connexion sans limite de tentatives") }}</li>
+        <li>{{ _("Aucun test automatique") }}</li>
+        <li>{{ _("Mise en ligne faite à la main") }}</li>
+      </ul>
+      <small class="exemple" style="color:#c9d6ec">{{ _("Exemple illustratif : la note est indicative.") }}</small>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="large">
+    <div class="tete-section">
+      <div><span class="pastille revele">{{ _("Par où commencer") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Les parcours") }}</h2></div>
+      <p class="chapeau revele">{{ _("Choisissez ce qui vous ressemble : chaque fiche annonce son programme, son prix et sa prochaine session.") }}</p>
+    </div>
+    {%- if vedette %}
+    <div class="vedette">
+      <div class="vedette-tete"><span></span><a href="{{ lien_parcours }}">{{ _("Tous les parcours") }} &rarr;</a></div>
+      <ul class="ol-cartes">
+        {% for carte in vedette %}
+          {% include "templates/carte_parcours.html" %}
+        {% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if questions %}
+<section id="questions" style="background:#fff">
+  <div class="large faq">
+    <div><span class="pastille revele">{{ _("Questions fréquentes") }}</span><h2 class="grand titre-lettres" data-lettres>{{ _("Tout savoir en deux minutes.") }}</h2></div>
+    <div class="revele d1">
+      {%- for q in questions %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ q.question | e }}</summary><div class="rep">{{ q.reponse | e }}</div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="appel">
+  <div class="large">
+    <h2 class="titre-lettres" data-lettres>{{ _("Votre prochaine appli mérite de tenir.") }}</h2>
+    <a class="bouton" href="{{ lien_parcours }}">{{ _("Trouver mon parcours") }}</a>
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/openlab_academy/site/accueil.js" defer></script>
 {% endblock %}

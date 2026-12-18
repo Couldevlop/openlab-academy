@@ -1,11 +1,21 @@
 (facultatif),(optional)
+3 tests passés,3 tests passed
 Accueil,Home
 Accès libre,Open access
 Accès limité aux dates de la cohorte,Access limited to the cohort dates
 Adresse électronique,Email address
+Agent de support client,Customer support agent
+Agents IA,AI agents
 Aller au contenu,Skip to content
+Aucun test automatique,No automated tests
 Aucune session n’est ouverte en ce moment. Les prochaines arrivent.,No session is open right now. The next ones are on their way.
+Audit d'une API,API audit
+"Avant, après","Before, after"
+"Avec l'IA comme assistant, jamais comme pilote : vous comprenez chaque ligne.","With AI as an assistant, never as the pilot: you understand every line."
+Bien :,Good:
 Bientôt ouvert,Opening soon
+"CI/CD, conteneurs","CI/CD, containers"
+Carte bancaire,Bank card
 Ce compte n'existe pas.,This account does not exist.
 Ce lien de confirmation n’est plus valable. Redemandez votre inscription depuis la fiche du parcours.,This confirmation link is no longer valid. Request your registration again from the course page.
 "Ce lien est incomplet. Reprenez-le dans le courriel reçu, ou redemandez votre inscription depuis la fiche du parcours.","This link is incomplete. Use the one from the email you received, or request your registration again from the course page."
@@ -14,52 +24,114 @@ Ce parcours est fermé,This course is closed
 Ce parcours n'est pas disponible pour le moment.,This course is not available at the moment.
 Ce parcours n'est pas offert à cette personne : offrez-le d'abord.,This course has not been gifted to this person: gift it first.
 Ce parcours n'existe pas.,This course does not exist.
+"Ce que l'on trouve presque à chaque fois, et ce que vous saurez corriger vous-même.","What we find almost every time, and what you will be able to fix yourself."
+Ce que vous construirez,What you will build
+Ce que vous ne trouverez pas ailleurs.,What you won't find elsewhere.
+"Ce que vous saurez construire, tester et sécuriser","What you will be able to build, test and secure"
+Ce qui nous distingue,What sets us apart
+Ce qui se passe entre votre rendu et votre note.,What happens between your submission and your grade.
+"Ce sont des outils, pas de la magie. On les explique simplement et on les pratique sur des projets réels.","They are tools, not magic. We explain them simply and practise them on real projects."
+Certificat,Certificate
+Certificat de réussite,Certificate of completion
 Cette leçon n'a pas de dépôt du jour.,This lesson has no daily repository.
 "Chaque fiche annonce son programme, son prix et la prochaine session. Rien n’est caché derrière un formulaire.","Every course page states its syllabus, its price and the next session. Nothing is hidden behind a form."
 "Chaque rendu est relu, annoté et noté sur une grille que vous connaissez d’avance.","Every submission is reviewed, annotated and marked against a rubric you know in advance."
 "Chaque sous-parcours se suit seul et se certifie seul. Pris dans l'ordre, ils forment une progression complète.","Each sub-course can be taken and certified on its own. Taken in order, they form a complete path."
+Chaque travail corrigé un par un,Every assignment graded one by one
+Chaîne CI/CD complète,Complete CI/CD pipeline
+Chiffrement,Encryption
+"Choisissez ce qui vous ressemble : chaque fiche annonce son programme, son prix et sa prochaine session.","Choose what suits you: each page states its syllabus, its price and its next session."
+Clé d'API écrite dans le code,API key written in the code
 Cochée : seuls les parcours ci-dessous sont visibles des apprenants et des visiteurs.,Ticked: only the courses below are visible to learners and visitors.
+Coder juste,Code it right
 Comment cela se passe,How it works
+Comprendre avant d'utiliser.,Understand before using.
+Comprendre l'IA,Understand AI
 Compte créé,Account created
 Compte créé pour {0},Account created for {0}
 Compte d'essai,Test account
 Compte déjà existant,Account already exists
+Comptées sur le catalogue,Counted from the catalogue
 Confirmation en cours…,Confirming…
 Confirmer mon inscription,Confirm my registration
 Connectez-vous pour laisser un avis.,Sign in to leave a rating.
 Connectez-vous pour ouvrir l'atelier.,Log in to open the workshop.
+Connexion sans limite de tentatives,Login with no attempt limit
+Copie corrigée,Graded submission
+"Corrections, séances, échéances : tout arrive dans votre espace.","Feedback, sessions, deadlines: everything arrives in your space."
 Créer,Create
 Créer un compte apprenant,Create a learner account
+Cybersécurité,Cybersecurity
 Date d'ouverture du parcours de lancement,Launch course opening date
+De,From
+"De belles idées, des applis fragiles.","Great ideas, fragile apps."
+De l'idée à une application qui tient en production.,From idea to an application that holds up in production.
 Demander mon inscription,Request my registration
 "Des parcours encadrés, des projets corrigés un par un, et un certificat qui atteste de ce que vous savez faire.","Mentored courses, projects marked one by one, and a certificate that attests to what you can do."
+"Des projets, pas des QCM.","Projects, not multiple-choice quizzes."
+Des promotions à heure fixe,Cohorts on a fixed schedule
+"Des séances en ligne avec un groupe, à l'heure d'Abidjan. Ou à votre rythme pour les parcours libres.","Online sessions with a group, on Abidjan time. Or at your own pace for open-access courses."
+Des tests automatiques prouvent que le code fait ce qu'il annonce.,Automated tests prove the code does what it claims.
 Donnez votre avis sur la leçon précédente pour continuer.,Rate the previous lesson to continue.
+Dont {0} en accès libre.,Including {0} in open access.
 Du,From
+Du premier exercice au projet final. C'est elle qui transforme une idée en application qui tient.,From the first exercise to the final project. This is what turns an idea into an application that holds up.
+Du rendu à la note,From submission to grade
+Démonstration : une faille repérée puis corrigée,"Demonstration: a flaw spotted, then fixed"
+Déploiement documenté,Documented deployment
+Déployer,Deploy
+Déployé,Deployed
+"En ligne, surveillé, prêt pour de vrais utilisateurs.","Online, monitored, ready for real users."
 En préparation,In preparation
+"Exemple : le projet du héros, rejoué.","Example: the hero project, replayed."
+Exemple de copie annotée,Example of an annotated submission
+Exemple de grille,Example rubric
+Exemple illustratif : la note est indicative.,Illustrative example: the score is indicative.
+Exemples de notifications.,Example notifications.
+Faille repérée,Flaw spotted
+"Failles trouvées, rapport priorisé, correctifs testés.","Flaws found, prioritised report, tested fixes."
+Faire relire,Get it reviewed
 Fermé,Closed
 Fil d’Ariane,Breadcrumb
 Filtrer par famille,Filter by field
+Gestion de pharmacie,Pharmacy management
+Gestion des secrets,Secrets management
 Gratuit,Free
+Heure d'Abidjan (GMT). La promotion avance ensemble.,Abidjan time (GMT). The cohort moves forward together.
+IA appliquée,Applied AI
 Inscriptions fermées,Enrollment closed
 Inscriptions ouvertes,Enrollment open
 Inscrivez-vous au parcours pour laisser un avis.,Enrol in the course to leave a rating.
 Je confirme mon inscription,I confirm my registration
+Jeu,Thu
+Journal de correction,Grading log
+"L'IA écrit vite. Ici, on apprend à construire juste : du code robuste, sécurisé et compris, et des agents IA qu'on maîtrise vraiment.","AI writes fast. Here, you learn to build it right: robust, secure, understood code, and AI agents you truly master."
+"L'IA, la cyber, le DevOps, démystifiés.","AI, cyber, DevOps, demystified."
 "La cle doit s'ecrire sans accent ni espace : lettres, chiffres, tiret ou tiret bas.","The key must be written without accents or spaces: letters, digits, hyphen or underscore."
 La cle s'ecrit en minuscules.,The key is written in lower case.
 "La demande d’inscription a besoin de JavaScript. Activez-le, ou écrivez-nous à l’adresse du pied de page et nous vous inscrirons.","The registration form needs JavaScript. Enable it, or write to the address in the footer and we will register you."
 La durée de validité des liens de connexion n'est pas en place sur ce site : aucun lien n'est émis.,Login links have no expiry set on this site: no link is sent.
+"La même boucle, chaque semaine.","The same loop, every week."
+La plateforme,The platform
+La promesse,The promise
 Laissez vide pour qu'un mot de passe soit tiré et affiché une seule fois.,Leave empty to have a password drawn and shown once only.
 Laissez-nous ces trois informations : vous recevrez un courriel pour confirmer votre inscription.,Leave us these three details: you will receive an email to confirm your registration.
 Lancement,Launch
 Lancement initialisé,Launch initialised
 Langue non prise en charge.,Language not supported.
+Le bruit,The noise
 Le catalogue est en préparation.,The catalogue is being prepared.
+Le code fonctionne et est testé,The code works and is tested
+Le constat,The observation
 Le dépôt de cette leçon n'est pas livré avec l'application.,The repository for this lesson does not ship with the application.
+"Le genre de projets que l'on mène pendant les parcours, chacun testé et relu.","The kind of projects we carry out during the courses, each one tested and reviewed."
 Le lien du courriel n'est pas une adresse web.,The link from the email is not a web address.
 Le programme,The syllabus
 Le programme annoncé figure sur cette page.,The announced programme is on this page.
 Le programme complet figure sur cette page.,The full programme is on this page.
 "Le règlement se fait après l’inscription, en une fois ou en plusieurs tranches.","Payment is made after enrollment, in one go or in instalments."
+"Les agents IA, sans le bruit.","AI agents, without the noise."
+Les critères sont publiés avant le rendu : pas de surprise à la note.,The criteria are published before submission: no surprises in the grade.
 Les inscriptions ouvriront bientôt. Le programme de chaque parcours est consultable dès maintenant.,Enrolments will open soon. Every course programme can already be read.
 Les inscriptions à ce parcours ne sont pas ouvertes.,Registration for this course is not open.
 Les inscriptions à ce parcours sont fermées.,Enrollment for this course is closed.
@@ -70,24 +142,44 @@ Leçon inconnue.,Unknown lesson.
 Leçon introuvable,Lesson not found
 "Lien YouTube, Vimeo ou fichier vidéo ; affichée en tête de la leçon.","YouTube or Vimeo link, or video file; shown at the top of the lesson."
 Liens de bas de page,Footer links
+Ligne 2 :,Line 2:
+Ligne 3 :,Line 3:
+Lisibilité et structure,Readability and structure
+Lun,Mon
 "L’académie d’Openlab : parcours en data science, intelligence artificielle, développement et cybersécurité. Sessions encadrées, projets évalués, certificat à la clé.","The Openlab academy: courses in data science, artificial intelligence, software development and cybersecurity. Mentored sessions, marked projects, a certificate at the end."
 L’académie en chiffres,The academy in figures
+Mar,Tue
+Maîtriser les agents,Master agents
 Me connecter,Log in
 Me connecter pour m’inscrire,Log in to enroll
+Mer,Wed
+Mise en ligne faite à la main,Manual deployment
+"Modèle évalué honnêtement, avec ses limites écrites.","Model evaluated honestly, with its limits written down."
 Mon espace,My space
 Mot de passe,Password
+Mots de passe stockés en clair,Passwords stored in plain text
+Moyens de paiement acceptés,Accepted payment methods
+Méthode,Method
 M’inscrire,Enroll
 Navigation principale,Main navigation
 Nom,Last name
 Nom et prénoms,Full name
 Notez ce mot de passe maintenant : il ne sera plus affiché.,Write this password down now: it will not be shown again.
 Notre méthode,How we teach
+"OWASP, revue","OWASP, review"
+Observabilité,Observability
 Offert,Gifted
+"On construit, on mesure, on sécurise.","We build, we measure, we secure."
+On vous apprend à rendre vos idées solides.,We teach you to make your ideas solid.
 Openlab Academy,Openlab Academy
+Openlab Academy — de l'idée à une application qui tient en production,Openlab Academy — from idea to an application that holds up in production
+Openlab Academy — de l’idée à une application qui tient en production,Openlab Academy — from idea to an application that holds up in production
 "Openlab Academy — se former à l'IA et à la data, depuis Abidjan","Openlab Academy — learn AI and data, from Abidjan"
 "Openlab Academy — se former à l'IA et à la data, depuis Abidjan.","Openlab Academy — learn AI and data, from Abidjan."
 "Openlab Academy — se former à l’IA et à la data, à Abidjan","Openlab Academy — learn AI and data, in Abidjan"
+Orchestrateur multi-agents,Multi-agent orchestrator
 Paiement requis,Payment required
+Par où commencer,Where to start
 Parcours,Course
 Parcours Lancement OpenLab,OpenLab launch course
 "Parcours de l'académie Openlab : data science, intelligence artificielle, développement, cybersécurité. Formations en ligne, à Abidjan.","Courses of the Openlab academy: data science, artificial intelligence, software development, cybersecurity. Online training, from Abidjan."
@@ -95,41 +187,106 @@ Parcours de l'académie Openlab.,Courses of the Openlab academy.
 Parcours fermé,Course closed
 Parcours indisponible,Course unavailable
 Parcours ou apprenant introuvable.,Course or learner not found.
+Parcours payants : projets livrés et corrigés,Paid courses: projects delivered and graded
 Parcours visibles pendant le lancement,Courses visible during the launch
 Partie Lecon OpenLab,Lesson Part
 Phase de lancement,Launch phase
 Places restantes,Places left
+"Planification, outils MCP, traçabilité de chaque décision.","Planning, MCP tools, traceability of every decision."
+Pour les parcours payants : il atteste de projets réellement livrés et corrigés.,For paid courses: it certifies projects actually delivered and graded.
 "Pour un test utilisateur : le compte naît actif, sans courriel de bienvenue.","For user testing: the account is active right away, with no welcome email."
 Prochaine session,Next session
+Projet,Project
 Prénom,First name
+Prévision des ventes,Sales forecasting
+"Quatre engagements, tenus pour chaque apprenant, y compris dans les parcours gratuits.","Four commitments, kept for every learner, including in free courses."
+Questions,Questions
+Questions fréquentes,Frequently asked questions
+"RAG sur la documentation, garde-fous et évaluation mesurée.","RAG over the documentation, guardrails and measured evaluation."
+"Relu, annoté et noté. Vous savez exactement quoi améliorer.","Reviewed, annotated and graded. You know exactly what to improve."
+Rendu attendu vendredi,Submission due Friday
 Reprendre le parcours,Resume the course
+Requête SQL construite à la main,Hand-built SQL query
+Revu,Reviewed
+Revue de code,Code review
+Rien ne se perd,Nothing gets lost
 Réservé à l'administrateur et à l'intendant.,Restricted to the administrator and the OpenLab steward.
 Sans dossier,No payment file
 Se connecter,Log in
 "Se former à l’IA et à la data, depuis Abidjan.","Learn AI and data, from Abidjan."
+"Stock, ventes, alertes de péremption. Authentification sécurisée.","Stock, sales, expiry alerts. Secure authentication."
+Supervision,Monitoring
+"Séance ce soir, 18 h","Session tonight, 6 pm"
+Sécuriser,Secure
+Sécurité : aucune faille OWASP connue,Security: no known OWASP flaw
+Sécurité des API,API security
 Terminez d'abord cette leçon.,Complete this lesson first.
+Tester,Test
+Tests auto,Auto tests
+Tests automatisés,Automated tests
+Tests de charge,Load testing
+"Tests, image Docker signée, déploiement sur Kubernetes.","Tests, signed Docker image, deployment on Kubernetes."
+Testé,Tested
 Tous,All
 Tous les parcours,All courses
+"Tout le monde en parle, peu savent les construire. On transmet une pratique de l'IA appliquée à la data science, acquise au MIT Professional Education.","Everyone talks about them, few know how to build them. We pass on a practice of AI applied to data science, acquired at MIT Professional Education."
+Tout savoir en deux minutes.,Everything you need to know in two minutes.
+Trouver mon parcours,Find my course
 Téléphone,Phone
+Un certificat qui prouve,A certificate that proves something
 Un compte demande une adresse électronique et un nom.,An account needs an email address and a name.
 "Un dernier geste : confirmez que cette boîte est bien la vôtre, et votre accès s'ouvre.","One last step: confirm this mailbox is yours, and your access opens."
 Un mot de passe de moins de {0} caracteres est refuse.,A password shorter than {0} characters is refused.
 Un mot de passe de moins de {0} caractères est refusé.,A password shorter than {0} characters is refused.
+Une appli vibecodée passe au scanner.,A vibecoded app goes through the scanner.
+Une filière compte pour une formation.,A track counts as one programme.
+Une grille connue d'avance,A rubric known in advance
+"Une revue humaine et une revue de sécurité, sur une grille connue.","A human review and a security review, against a known rubric."
+Une semaine de promotion,A cohort week
+Une école qui travaille en direct.,A school that works live.
+Ven,Fri
+Vibecoding responsable,Responsible vibecoding
 Vidéo de la leçon,Lesson video
+Virement,Bank transfer
+Voir comment on travaille,See how we work
 Voir le catalogue,View the catalogue
 Voir les autres parcours,See the other courses
 Voir les parcours,View the courses
 Voir tous les parcours,View all courses
 Vos travaux sont corrigés,Your work is marked
+"Votre dépôt est testé automatiquement, puis relu.","Your repository is tested automatically, then reviewed."
+Votre prochaine appli mérite de tenir.,Your next app deserves to hold up.
+Votre rendu,Your submission
 Vous avez déjà un compte ?,Already have an account?
 Vous choisissez un parcours,You choose a course
 Vous rejoignez une promotion,You join a cohort
+appli,app
+dans 3 jours,in 3 days
+data science,data science
+de l'idée au code,from idea to code
+"division Formation d'Openlab Consulting, Abidjan.","the training division of Openlab Consulting, Abidjan."
+dépôt Git,Git repository
 en accès libre,open access
+fonction courte et lisible.,"short, readable function."
+formations au catalogue,programmes in the catalogue
+grille connue d'avance,rubric known in advance
+grille détaillée,detailed rubric
+heure d'Abidjan,Abidjan time
+l'idée,idea
+mot de passe comparé en clair. Utilisez un hachage (bcrypt) et une comparaison à temps constant.,password compared in plain text. Use a hash (bcrypt) and a constant-time comparison.
+note sécurité,security score
+orchestration,orchestration
 ouverts aux inscriptions,open for registration
 parcours,courses
 paye,paid
+"pytest, sécurité","pytest, security"
+que se passe-t-il si l'email n'existe pas ? Ajoutez un test.,what happens if the email doesn't exist? Add a test.
+qui tient.,that holds up.
+revue de sécurité,security review
 sous-parcours,sub-courses
 séances,sessions
+séances publiées,published sessions
+une,an
 "{0} a déjà un compte : il est repris tel quel, son mot de passe n'a pas été touché.","{0} already has an account: it is reused as is, and the password was left untouched."
 {0} blocs,{0} blocks
 {0} parcours accueillent des inscriptions en ce moment.,{0} courses are accepting enrollments right now.
@@ -137,3 +294,15 @@ séances,sessions
 {0} séances,{0} sessions
 « {0} » ouvrira le {1}.,“{0}” opens on {1}.
 « {0} » était ouvert du {1} au {2}. Votre progression et votre certificat restent dans votre profil.,“{0}” was open from {1} to {2}. Your progress and your certificate stay in your profile.
+"À Abidjan, beaucoup de vibecodeurs lancent des applications en quelques heures. Sans savoir coder, elles cassent au premier vrai utilisateur et laissent les données ouvertes.","In Abidjan, many vibecoders launch apps in a few hours. Without knowing how to code, those apps break with the first real user and leave the data exposed."
+Écrire,Write
+Écrit,Written
+Évaluation des modèles,Model evaluation
+à,to
+à jour du,as of
+✓ correctifs testés,✓ fixes tested
+✓ jeu d'évaluation,✓ evaluation set
+✓ pipeline vert,✓ green pipeline
+✓ tests · revue OWASP,✓ tests · OWASP review
+✓ traces vérifiées,✓ traces verified
+✓ validation croisée,✓ cross-validation
