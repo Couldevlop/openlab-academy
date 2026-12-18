@@ -53,78 +53,124 @@
 
 /* --- coquille ------------------------------------------------------------ */
 
+/* Pilule en verre bleu nuit. `sticky` ailleurs : elle garde sa place et ne recouvre aucun titre ;
+   `fixed` sur l'accueil seulement, où le héros sombre passe dessous. */
 .ol-entete {
   position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-}
-
-.ol-entete-barre {
-  max-width: var(--ol-largeur);
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+  top: 14px;
+  z-index: 50;
+  width: min(72rem, calc(100% - 2rem));
+  margin: 14px auto 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
+  padding: 0.55rem 0.6rem 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(0, 30, 72, 0.88);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transition: background 0.4s, box-shadow 0.4s;
 }
+.ol-corps--accueil .ol-entete {
+  position: fixed;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  background: rgba(0, 30, 72, 0.55);
+}
+.ol-corps--accueil .ol-entete.ol-defile { background: rgba(0, 19, 46, 0.9); }
 
-.ol-entete-filet { height: 3px; background: var(--ol-filet); }
-
-.ol-marque { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.ol-marque { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
 .ol-marque-nom {
   font-family: var(--ol-font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.05rem;
-  color: var(--ol-navy);
+  color: #fff;
   letter-spacing: -0.01em;
 }
-.ol-marque-nom strong { font-weight: 800; }
+.ol-marque-nom strong { font-weight: 800; color: #f39a5c; }
 
-.ol-nav { display: flex; align-items: center; gap: 1.5rem; }
+.ol-nav { display: flex; gap: 0.2rem; }
 .ol-nav a {
-  color: var(--ol-navy);
+  color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
-}
-.ol-nav a:hover { color: var(--ol-orange-dark); }
-.ol-nav-action {
-  border: 1.5px solid var(--ol-navy);
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  padding: 0.4rem 1.1rem;
+  opacity: 0.82;
+  transition: background 0.3s, opacity 0.3s;
+}
+.ol-nav a:hover,
+.ol-nav a:focus-visible,
+.ol-nav a.ol-actif { opacity: 1; background: rgba(255, 255, 255, 0.14); }
+.ol-nav-action {
+  background: #fff;
+  color: var(--ol-navy);
+  text-decoration: none;
+  font: 700 0.92rem var(--ol-font-display);
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
   white-space: nowrap;
 }
-.ol-nav-action:hover { background: var(--ol-navy); color: #fff; }
+.ol-nav-action:hover { background: var(--ol-sun); }
 
-@media (max-width: 40rem) {
-  .ol-nav a:not(.ol-nav-action) { display: none; }
+@media (max-width: 46rem) {
+  .ol-nav { display: none; }
 }
 
 .ol-pied {
-  margin-top: 5rem;
-  background: var(--ol-navy);
-  color: rgba(255, 255, 255, 0.78);
-  border-top: 3px solid transparent;
-  border-image: var(--ol-filet) 1;
+  margin-top: 3rem;
+  background: var(--ol-night, #00132e);
+  color: #b9c6dc;
+  padding: 1.8rem 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+/* Le grand mot en contour ; l'accueil le remplit au défilement (`--rempli`), ailleurs il reste
+   un simple contour. */
+.ol-pied-geant {
+  font: 900 clamp(4rem, 17vw, 15rem) / 0.85 var(--ol-font-display);
+  letter-spacing: -0.06em;
+  text-align: center;
+  margin: 0 0 1rem;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.18);
+  background: linear-gradient(90deg, var(--ol-navy-soft), var(--ol-sky), var(--ol-orange), var(--ol-sun))
+    no-repeat;
+  background-size: var(--rempli, 0%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
 }
 .ol-pied-corps {
   max-width: var(--ol-largeur);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem;
+  padding: 0 1.25rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem 3rem;
+  gap: 1rem 2.5rem;
   justify-content: space-between;
   align-items: center;
 }
 .ol-pied-identite { display: flex; align-items: center; gap: 0.75rem; max-width: 30rem; }
-.ol-pied-identite p { margin: 0; font-size: 0.95rem; }
-.ol-pied-liens { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.ol-pied-liens a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.ol-pied-identite p { margin: 0; }
+.ol-pied-identite strong { color: #fff; }
+.ol-pied-liens { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.ol-pied-liens a { color: #fff; text-decoration: none; font-weight: 600; }
 .ol-pied-liens a:hover { color: var(--ol-sun); }
+.ol-pied-paiements { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ol-pied-paiements li {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
 
 /* --- blocs communs ------------------------------------------------------- */
 
