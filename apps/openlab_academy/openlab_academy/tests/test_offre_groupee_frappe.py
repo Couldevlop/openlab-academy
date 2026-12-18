@@ -14,6 +14,7 @@ from openlab_academy.infrastructure.gratuites_frappe import GratuitesFrappe
 from openlab_academy.infrastructure.inscriptions_frappe import TarifsPublicsFrappe
 from openlab_academy.infrastructure.offres_frappe import OffresFrappe
 from openlab_academy.tests.menage import effacer_jetables
+from openlab_academy.www import parcours_public
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
 from openlab_academy.tests.test_paiement_inscription_frappe import AUJOURDHUI, cohorte, inscrire
@@ -188,6 +189,17 @@ class TestDepuisLaFiche(Base):
         self.assertEqual(frappe.get_all(DOSSIER, {"apprenant": ELEVE}, pluck="cours"), [self.c[0]])
         self.assertEqual(set(frappe.get_all("LMS Enrollment", {"member": ELEVE, "course": ["in", self.c]},
                                             pluck="course")), set(self.c))
+
+    def test_la_fiche_dit_l_offre_et_le_paiement_unique(self):
+        frappe.db.set_value("LMS Course", self.c[1], "published", 1)
+        frappe.set_user("Guest")
+        try:
+            frappe.form_dict = frappe._dict(parcours=self.c[1])
+            contexte = frappe._dict()
+            parcours_public.get_context(contexte)
+        finally:
+            frappe.set_user("Administrator")
+        self.assertEqual(contexte.offre_groupee, self.offre)
 
     def test_une_place_offerte_sur_le_porteur_ouvre_les_quatre_parcours(self):
         GratuitesFrappe().accorder(ELEVE, self.c[0], "Administrator", "sponsor")
