@@ -9,6 +9,7 @@ from openlab_academy.application.ports_paiement import (
     Reglages, Tarifs)
 from openlab_academy.domain.dossier_paiement import Dossier, en_souffrance, reste_du, statut
 from openlab_academy.domain.echeancier import Echeance, Mode, Tarif, echeancier, inscription_permise, replanifier
+from openlab_academy.domain.offre_groupee import OffreGroupee
 from openlab_academy.domain.paiement_mobile import OPERATEURS
 
 LIBELLE_FRAIS = "Frais d'inscription"
@@ -55,11 +56,14 @@ class OuvrirDossier:
         self._aujourd_hui = aujourd_hui
         self._gratuits = gratuits or _AucunGratuit()
 
-    def verifier(self, cours: str, debut: date) -> Tarif | None:
+    def verifier(self, cours: str, debut: date, offre: OffreGroupee | None = None) -> Tarif | None:
         """Refuse l'inscription tardive (MOOC compris) ou sans tarif ; renvoie le tarif (validé) du parcours, None
         pour un parcours gratuit. Un parcours payant sans tarif reste refusé : garde-fou contre l'oubli du prix."""
         if not inscription_permise(debut, self._aujourd_hui(), self._reglages.charger().inscription_tardive_mois):
             raise InscriptionTardive("Les inscriptions à cette cohorte sont closes.")
+        if offre is not None:  # le prix de l'offre, validé dans la console, remplace le tarif du parcours
+            offre.valider()
+            return offre.tarif()
         if self._gratuits.gratuit(cours):
             return None
         tarif = self._tarifs.charger(cours)
@@ -68,17 +72,22 @@ class OuvrirDossier:
         tarif.valider()
         return tarif
 
-    def executer(self, apprenant: str, cours: str, cohorte: str, debut: date, fin: date) -> str | None:
+    def executer(self, apprenant: str, cours: str, cohorte: str, debut: date, fin: date,
+                 offre: OffreGroupee | None = None) -> str | None:
         """Dossier en `une_fois` tant que l'apprenant n'a pas choisi : prix figés, échéancier complet (frais, puis le
         reste au prochain jour d'échéance), jamais les frais seuls (ils solderaient le parcours) ; renvoie son nom.
-        Parcours gratuit : aucun dossier (None)."""
+        Parcours gratuit : aucun dossier (None). Offre groupée : le prix entier dû le jour même, et les parcours
+        couverts figés sur le dossier, que la console peut ensuite changer sans délier personne."""
         existant = self._depot.charger(apprenant, cours)
         if existant:
             return existant.nom
-        tarif = self.verifier(cours, debut)
+        tarif = self.verifier(cours, debut, offre)
         if tarif is None:
             return None
         aujourd_hui = self._aujourd_hui()
+        if offre is not None:
+            return self._depot.creer(NouveauDossier(apprenant, cours, cohorte, Mode.UNE_FOIS, tarif, aujourd_hui,
+                                                    offre.echeances(aujourd_hui), offre.nom, offre.parcours))
         echeances = echeancier(Mode.UNE_FOIS, tarif, aujourd_hui, debut, fin, self._reglages.charger().jour_echeance)
         return self._depot.creer(NouveauDossier(apprenant, cours, cohorte, Mode.UNE_FOIS, tarif, aujourd_hui,
                                                 echeances))
@@ -86,6 +95,7 @@ class OuvrirDossier:
 
 DISPENSE = "Ce dossier est dispensé de paiement : aucune opération possible."
 CHANGEMENT_EN_RETARD = "Réglez d'abord l'échéance en retard, ou contactez l'intendance."
+UN_SEUL_PAIEMENT = "Cette offre groupée se règle en un seul paiement."
 
 
 class ChoisirMode:
@@ -106,6 +116,8 @@ class ChoisirMode:
             raise DossierAbsent("Aucun dossier de paiement pour ce parcours.")
         if d.dossier.dispense:  # dispensé, ou parcours devenu gratuit : plus rien à régler
             raise OperationRefusee(DISPENSE)
+        if d.offre and nouveau is not Mode.UNE_FOIS:  # le serveur tranche, pas l'écran qui cache les boutons
+            raise OperationRefusee(UN_SEUL_PAIEMENT)
         if nouveau is d.mode:  # téléphone seul : l'échéancier, et donc tout retard, reste tel quel
             self._depot.fixer_telephone(d.nom, numero)
             return d.dossier.echeances

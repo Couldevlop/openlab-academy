@@ -144,7 +144,7 @@ def vue_apprenant(d: DossierEnregistre, titre: str, aujourd_hui: date, en_ligne:
     solder son dossier d'un coup ne doit pas avoir à recalculer la somme lui-même.
     """
     return {"cours": d.cours, "titre": titre, "mode": d.mode.value, "telephone": d.telephone,
-            "tarif": _tarif(d.tarif), "echeances": _echeances(d.dossier), "paye": d.dossier.paye,
+            "offre_groupee": bool(d.offre), "tarif": _tarif(d.tarif), "echeances": _echeances(d.dossier), "paye": d.dossier.paye,
             "reste": reste_du(d.dossier), "statut": statut(d.dossier, aujourd_hui).value,
             "prochaine": _prochaine(d.dossier, aujourd_hui), "paiement_en_ligne": en_ligne,
             "bloque": bloque(d.dossier, aujourd_hui), "instructions_virement": instructions_virement or "",

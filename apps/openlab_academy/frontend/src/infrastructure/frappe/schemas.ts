@@ -159,6 +159,7 @@ export const schemaDossierPaiement: z.ZodMiniType<DossierPaiement> = z.object({
   titre: texte,
   mode: z.enum(['une_fois', 'deux_tranches', 'mensuel']),
   telephone: texte,
+  offre_groupee: z.boolean(),
   tarif: z.object({ frais_inscription: montant, une_fois: montant, deux_tranches: montant, mensuel: montant }),
   echeances: z.array(z.object({ date_limite: texte, montant, libelle: texte, couverte: z.boolean() })),
   paye: montant,

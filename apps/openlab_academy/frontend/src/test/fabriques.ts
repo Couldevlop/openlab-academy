@@ -150,6 +150,7 @@ export const dossierPaiement = (autres: Partial<DossierPaiement> = {}): DossierP
   cours: 'fondamentaux-data',
   titre: 'Fondamentaux de la data science',
   mode: 'deux_tranches',
+  offre_groupee: false,
   telephone: '+2250700000001',
   tarif: { frais_inscription: 10000, une_fois: 100000, deux_tranches: 110000, mensuel: 120000 },
   echeances: [

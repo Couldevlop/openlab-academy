@@ -9,6 +9,8 @@
   "apprenant",
   "cours",
   "cohorte",
+  "offre_groupee",
+  "parcours_couverts",
   "reference",
   "cle",
   "mode",
@@ -44,6 +46,21 @@
    "fieldtype": "Link",
    "label": "Cohorte",
    "options": "LMS Batch"
+  },
+  {
+   "fieldname": "offre_groupee",
+   "fieldtype": "Link",
+   "label": "Offre groupée",
+   "options": "Offre Groupee OpenLab",
+   "read_only": 1,
+   "description": "Vide pour un parcours vendu seul. Le dossier est porté par le premier parcours de l'offre."
+  },
+  {
+   "fieldname": "parcours_couverts",
+   "fieldtype": "Small Text",
+   "label": "Parcours couverts",
+   "read_only": 1,
+   "description": "Figés à l'ouverture du dossier : un par ligne."
   },
   {
    "description": "Recopiée par l'apprenant avec son versement. Posée une fois, elle ne change jamais.",
@@ -125,7 +142,7 @@
  ],
  "issingle": 0,
  "istable": 0,
- "modified": "2026-10-22 00:00:00",
+ "modified": "2026-12-18 00:00:00",
  "modified_by": "Administrator",
  "module": "OpenLab Academy",
  "name": "Dossier Paiement OpenLab",

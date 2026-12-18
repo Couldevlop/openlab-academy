@@ -23,6 +23,8 @@ class NouveauDossier:
     tarif: Tarif
     inscription: date
     echeances: tuple[Echeance, ...]
+    offre: str = ""  # offre groupée vendue par ce dossier ; vide pour un parcours vendu seul
+    couverts: tuple[str, ...] = ()  # parcours de l'offre, figés à l'ouverture
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,8 @@ class DossierEnregistre:
     fin: date
     dossier: Dossier
     inscription: date
+    offre: str = ""
+    couverts: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
