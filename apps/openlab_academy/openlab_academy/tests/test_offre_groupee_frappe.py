@@ -14,10 +14,11 @@ from openlab_academy.infrastructure.gratuites_frappe import GratuitesFrappe
 from openlab_academy.infrastructure.inscriptions_frappe import TarifsPublicsFrappe
 from openlab_academy.infrastructure.offres_frappe import OffresFrappe
 from openlab_academy.tests.menage import effacer_jetables
-from openlab_academy.www import parcours_public
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
 from openlab_academy.tests.test_paiement_donnees_frappe import ELEVE, cours, tarif, utilisateur
 from openlab_academy.tests.test_paiement_inscription_frappe import AUJOURDHUI, cohorte, inscrire
+from openlab_academy.tests.test_site_api_demande import DOCTYPE_REGLAGES, _inscriptions
+from openlab_academy.www import parcours_public
 
 OFFRE = "Offre Groupee OpenLab"
 DOSSIER = "Dossier Paiement OpenLab"
@@ -172,6 +173,12 @@ class TestDepuisLaFiche(Base):
 
     def setUp(self):
         super().setUp()
+        reglages = frappe.get_single(DOCTYPE_REGLAGES)
+        avant = {"inscriptions_ouvertes": reglages.inscriptions_ouvertes, "phase_lancement": reglages.phase_lancement}
+        # la création de cohorte valide la transaction : les réglages sont remis à la main
+        self.addCleanup(frappe.db.commit)  # les nettoyages passent en ordre inverse : celui-ci en dernier
+        self.addCleanup(frappe.db.set_single_value, DOCTYPE_REGLAGES, avant)
+        _inscriptions(True)  # le site de la CI laisse les inscriptions publiques suspendues
         self.seul = cohorte(self.c[1])  # la cohorte d'un module seul, que la facturation refuserait
         self.lot = cohorte_de(self.c)
 
