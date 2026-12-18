@@ -11,7 +11,8 @@
       "local-2026-12-05-poste",
       "local-2026-12-08-poste",
       "local-2026-12-12-poste",
-      "local-2026-12-16-poste"
+      "local-2026-12-16-poste",
+      "local-2026-12-18-poste"
     ],
     "amorcage_par_module_s": 6.0
   },
@@ -124,6 +125,7 @@
     "test_retouches_frappe": 83.1,
     "test_retours": 0.0,
     "test_retrait_catalogue_frappe": 39.6,
+    "test_scenario_heros": 0.0,
     "test_securite": 8.1,
     "test_semis": 7.5,
     "test_site_api_demande": 71.2,
@@ -143,6 +145,8 @@
     "test_videos_domaine": 0.1,
     "test_visibilite": 0.0,
     "test_visibilite_frappe": 141.4,
+    "test_vitrine_domaine": 0.0,
+    "test_vitrine_frappe": 1.9,
     "test_yaml_source": 3.9
   }
 }
