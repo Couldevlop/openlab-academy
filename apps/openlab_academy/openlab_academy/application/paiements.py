@@ -80,6 +80,8 @@ class OuvrirDossier:
         couverts figés sur le dossier, que la console peut ensuite changer sans délier personne."""
         existant = self._depot.charger(apprenant, cours)
         if existant:
+            if offre is not None and existant.offre != offre.nom:  # le réutiliser laisserait l'offre sans dossier
+                raise DossierHorsOffre(HORS_OFFRE)
             return existant.nom
         tarif = self.verifier(cours, debut, offre)
         if tarif is None:
@@ -96,6 +98,12 @@ class OuvrirDossier:
 DISPENSE = "Ce dossier est dispensé de paiement : aucune opération possible."
 CHANGEMENT_EN_RETARD = "Réglez d'abord l'échéance en retard, ou contactez l'intendance."
 UN_SEUL_PAIEMENT = "Cette offre groupée se règle en un seul paiement."
+HORS_OFFRE = ("Un dossier de paiement existe déjà pour ce parcours, hors de l'offre groupée : inscription "
+              "impossible, contactez l'intendance.")
+
+
+class DossierHorsOffre(ValueError):
+    """L'apprenant a déjà, sur le porteur de l'offre, un dossier qui ne la vend pas."""
 
 
 class ChoisirMode:

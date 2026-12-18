@@ -10,7 +10,7 @@ from openlab_academy.application.gratuites import AccorderGratuite
 from openlab_academy.application.inscriptions import (
     BLOC_SEULEMENT, PLUSIEURS_PAYANTS, InscriptionRefusee, facturation, parcours_facture)
 from openlab_academy.application.paiements import (
-    UN_SEUL_PAIEMENT, ChoisirMode, OperationRefusee, OuvrirDossier)
+    HORS_OFFRE, UN_SEUL_PAIEMENT, ChoisirMode, DossierHorsOffre, OperationRefusee, OuvrirDossier)
 from openlab_academy.application.ports_paiement import DossierEnregistre, ReglagesPaiement
 from openlab_academy.domain.dossier_paiement import Dossier, bloque
 from openlab_academy.domain.echeancier import Mode
@@ -147,6 +147,14 @@ class TestLeDossierDeLOffre(unittest.TestCase):
     def test_un_dossier_existant_n_est_pas_rouvert(self):
         self.assertEqual(ouvrir(self.depot).executer("a@x.ci", "vii", "lot", AUJOURDHUI, AUJOURDHUI, offre=VIBE),
                          "D1")
+
+    def test_un_dossier_anterieur_hors_offre_refuse_l_inscription(self):
+        """Le réutiliser laisserait VIII à X sans dossier, donc jamais bloqués : refusé, l'intendance tranche."""
+        depot = Depot()
+        depot.dossiers[("b@x.ci", "vii")] = replace(self.d, apprenant="b@x.ci", offre="", couverts=())
+        with self.assertRaisesRegex(DossierHorsOffre, "hors de l'offre"):
+            ouvrir(depot).executer("b@x.ci", "vii", "lot", AUJOURDHUI, AUJOURDHUI, offre=VIBE)
+        self.assertIn("intendance", HORS_OFFRE)
 
     def test_aucun_autre_mode_que_le_paiement_unique(self):
         choisir = ChoisirMode(self.depot, lambda *a: None, lambda: AUJOURDHUI)

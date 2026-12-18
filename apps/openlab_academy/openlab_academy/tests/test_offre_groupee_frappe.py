@@ -198,6 +198,13 @@ class TestDepuisLaFiche(Base):
 
 
 class TestLesCohortesRefusees(Base):
+    def test_un_dossier_anterieur_hors_offre_refuse_l_inscription(self):
+        frappe.get_doc({"doctype": DOSSIER, "apprenant": ELEVE, "cours": self.c[0], "mode": "une_fois",
+                        "frais_inscription": 5, "prix_une_fois": 10, "prix_deux_tranches": 15, "prix_mensuel": 20,
+                        "dispense": 1}).insert(ignore_permissions=True)
+        with self.assertRaisesRegex(frappe.ValidationError, "hors de l'offre"):
+            inscrire(cohorte_de(self.c), ELEVE)
+
     def test_une_cohorte_d_un_seul_module_est_refusee(self):
         with self.assertRaisesRegex(frappe.ValidationError, "offre groupée"):
             inscrire(cohorte(self.c[1]), ELEVE)

@@ -14,7 +14,8 @@ from openlab_academy.application.gratuites import DispenserDossierOffert
 from openlab_academy.application.inscriptions import (
     InscriptionDirecte, InscriptionRefusee, facturation, verifier_inscription_directe)
 from openlab_academy.application.paiements import (
-    MOYEN_VIREMENT, AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVersement,
+    MOYEN_VIREMENT, AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, DossierHorsOffre,
+    EnregistrerVersement,
     InitierPaiement, InscriptionTardive, OuvrirDossier, PaiementIndisponible, ReverifierPaiements, TarifAbsent)
 from openlab_academy.application.parcours_gratuits import (
     DispenseReservee, DispenserParcoursGratuit, autonomie_fermee, etat_gratuit)
@@ -91,7 +92,10 @@ def avant_inscription(doc, method=None) -> None:
 def apres_inscription(doc, method=None) -> None:
     lot = _cohorte(doc)
     if lot is not None:
-        _ouvrir().executer(doc.member, lot[0], doc.batch, lot[1], lot[2], offre=lot[3])
+        try:
+            _ouvrir().executer(doc.member, lot[0], doc.batch, lot[1], lot[2], offre=lot[3])
+        except DossierHorsOffre as e:  # l'inscription est annulée avec la transaction
+            frappe.throw(str(e), exc=frappe.ValidationError)
         _dispenser_si_offert(doc.member, lot[0])
 
 
