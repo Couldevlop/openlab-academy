@@ -285,7 +285,8 @@ html{scroll-behavior:smooth}
 @keyframes tourne-doux{50%{transform:rotate(12deg)}}
 .ol-a .defilant{padding-top:2.1rem!important}
 @media (max-width:900px){
-  .ol-a .heros .large, .ol-a .audit .large, .ol-a .faq, .ol-a .atouts-grille, .ol-a .orbite-colle{grid-template-columns:1fr}
+  .ol-a .heros .large, .ol-a .audit .large, .ol-a .faq, .ol-a .atouts-grille, .ol-a .orbite-colle{grid-template-columns:minmax(0,1fr)}
+  .ol-a .code{overflow-x:auto}
   .ol-a .bento{grid-template-columns:1fr}
   .ol-a .t-grande{grid-row:auto}
   .ol-a .boucle{grid-template-columns:1fr 1fr}
