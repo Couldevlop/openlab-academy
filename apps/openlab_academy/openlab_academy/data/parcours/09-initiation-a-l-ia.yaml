@@ -26,6 +26,7 @@ description: >-
 couverture: couverture-initiation-a-l-ia.svg
 tags: [Initiation, IA, Vulgarisation, Grand public, Vocabulaire, Esprit critique]
 card_gradient: Blue
+gratuit: true
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 2

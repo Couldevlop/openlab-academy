@@ -7,7 +7,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ErreurDepot, messageErreur } from '../../application/erreurs'
 import {
-  MODES,
+  modesProposes,
   TELEPHONE_INVALIDE,
   calendrierMode,
   changement,
@@ -327,7 +327,12 @@ watch(cours, charger)
           <section v-if="modifiable" class="carte modes" aria-labelledby="titre-modes">
             <h2 id="titre-modes">Mode de paiement</h2>
             <p class="discret aide-modes">
-              Choisissez comment régler le parcours. Ce que vous avez déjà versé est conservé.
+              <template v-if="dossier.offre_groupee">
+                Cette offre groupée se règle en un seul paiement, qui ouvre tous ses parcours.
+              </template>
+              <template v-else>
+                Choisissez comment régler le parcours. Ce que vous avez déjà versé est conservé.
+              </template>
             </p>
             <p v-if="modesVerrouilles" id="modes-verrou" class="verrou">
               Réglez d’abord l’échéance en retard, ou contactez l’intendance, pour changer de mode.
@@ -340,7 +345,7 @@ watch(cours, charger)
               :aria-describedby="modesVerrouilles ? 'modes-verrou' : undefined"
             >
               <label
-                v-for="m in MODES"
+                v-for="m in modesProposes(dossier)"
                 :key="m"
                 class="mode"
                 :class="{ choisi: mode === m, verrouille: modesVerrouilles }"
@@ -359,7 +364,11 @@ watch(cours, charger)
                 <span class="mode-corps">
                   <span class="mode-nom">{{ libelleMode(m) }}</span>
                   <span class="mode-prix">{{ formaterXof(dossier.tarif[m]) }}</span>
-                  <span class="mode-calendrier">{{ calendrierMode(m) }}</span>
+                  <span class="mode-calendrier">{{
+                    dossier.offre_groupee
+                      ? 'Un seul versement, qui ouvre tous les parcours de l’offre'
+                      : calendrierMode(m)
+                  }}</span>
                   <span v-if="dossier.mode === m" class="actuel">Mode actuel</span>
                 </span>
               </label>

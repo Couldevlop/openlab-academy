@@ -97,7 +97,7 @@ class TestVueApprenant(unittest.TestCase):
     def test_dossier_en_retard(self):
         v = vue_apprenant(self.enregistre(), "Titre C1", AUJOURDHUI, True)
         self.assertEqual(v, {
-            "cours": "C1", "titre": "Titre C1", "mode": "deux_tranches", "telephone": "+2250700000000",
+            "cours": "C1", "titre": "Titre C1", "mode": "deux_tranches", "telephone": "+2250700000000", "offre_groupee": False,
             "tarif": {"frais_inscription": 10000, "une_fois": 100000, "deux_tranches": 110000, "mensuel": 120000},
             "echeances": [
                 {"date_limite": "2026-10-15", "montant": 10000, "libelle": "Frais d'inscription", "couverte": False},

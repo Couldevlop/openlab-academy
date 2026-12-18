@@ -12,9 +12,10 @@ from rq.timeouts import JobTimeoutException
 
 from openlab_academy.application.gratuites import DispenserDossierOffert
 from openlab_academy.application.inscriptions import (
-    InscriptionDirecte, InscriptionRefusee, parcours_facture, verifier_inscription_directe)
+    InscriptionDirecte, InscriptionRefusee, facturation, verifier_inscription_directe)
 from openlab_academy.application.paiements import (
-    MOYEN_VIREMENT, AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, EnregistrerVersement,
+    MOYEN_VIREMENT, AccorderDelai, ChoisirMode, ConfirmerPaiement, DossierAbsent, DossierHorsOffre,
+    EnregistrerVersement,
     InitierPaiement, InscriptionTardive, OuvrirDossier, PaiementIndisponible, ReverifierPaiements, TarifAbsent)
 from openlab_academy.application.parcours_gratuits import (
     DispenseReservee, DispenserParcoursGratuit, autonomie_fermee, etat_gratuit)
@@ -34,6 +35,7 @@ from openlab_academy.infrastructure.depot_dossiers_frappe import (
     ReglagesPaiementFrappe, TarifsFrappe)
 from openlab_academy.infrastructure.gratuites_frappe import GratuitesFrappe
 from openlab_academy.infrastructure.journal_paiement_frappe import journaliser
+from openlab_academy.infrastructure.offres_frappe import OffresFrappe
 from openlab_academy.infrastructure.rappels_frappe import DepotRappelsFrappe, RegistreRappelsFrappe
 from openlab_academy.infrastructure.tableaux_paiement_frappe import TableauxPaiementFrappe
 
@@ -57,13 +59,14 @@ def _exempte(membre: str) -> bool:
 
 
 def _cohorte(doc):
-    """(parcours facturé, début, fin) de la cohorte ; None pour un rôle exempté ou une cohorte sans parcours.
-    Refuse une cohorte à plusieurs parcours payants (InscriptionRefusee)."""
+    """(parcours facturé, début, fin, offre groupée ou None) de la cohorte ; None pour un rôle exempté ou une cohorte
+    sans parcours. Refuse une cohorte à plusieurs parcours payants hors offre, ou qui vendrait une offre à moitié
+    (InscriptionRefusee)."""
     if _exempte(doc.member):
         return None
     cours, debut, fin = InscriptionsFrappe().cohorte(doc.batch)
-    facture = parcours_facture(ParcoursGratuitsFrappe(), cours)
-    return None if facture is None else (facture, debut, fin)
+    f = facturation(ParcoursGratuitsFrappe(), OffresFrappe(), cours)
+    return None if f.cours is None else (f.cours, debut, fin, f.offre)
 
 
 def _refuser_cohorte(doc) -> None:
@@ -81,7 +84,7 @@ def avant_inscription(doc, method=None) -> None:
     try:
         lot = _cohorte(doc)
         if lot is not None:
-            _ouvrir().verifier(lot[0], lot[1])
+            _ouvrir().verifier(lot[0], lot[1], lot[3])
     except (InscriptionTardive, TarifAbsent, InscriptionRefusee) as e:
         frappe.throw(str(e), exc=frappe.ValidationError)
 
@@ -89,7 +92,10 @@ def avant_inscription(doc, method=None) -> None:
 def apres_inscription(doc, method=None) -> None:
     lot = _cohorte(doc)
     if lot is not None:
-        _ouvrir().executer(doc.member, lot[0], doc.batch, lot[1], lot[2])
+        try:
+            _ouvrir().executer(doc.member, lot[0], doc.batch, lot[1], lot[2], offre=lot[3])
+        except DossierHorsOffre as e:  # l'inscription est annulée avec la transaction
+            frappe.throw(str(e), exc=frappe.ValidationError)
         _dispenser_si_offert(doc.member, lot[0])
 
 
@@ -240,7 +246,7 @@ def mon_dossier(apprenant: str, cours: str) -> dict:
     d = DepotDossiersFrappe().charger(apprenant, cours)
     if d is None:
         raise DossierAbsent("Aucun dossier de paiement pour ce parcours.")
-    titre = _titre(cours)
+    titre = d.offre or _titre(cours)  # une offre groupée se paie sous son nom, quel que soit le parcours ouvert
     reglages = frappe.get_cached_doc("Reglages Paiement OpenLab")
     mobile = PaiementMobile(numero=reglages.get("mobile_numero") or "",
                             operateurs=operateurs_mobiles(reglages.get("mobile_operateurs")),
