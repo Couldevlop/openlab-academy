@@ -72,5 +72,5 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="737" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">qu&#x27;une fois connecté</text>
 <rect x="30" y="258" width="840" height="72" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="450" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Le balayage de base de ZAP explore une minute, attend l&#x27;analyse passive, et n&#x27;attaque pas</text>
-<text x="450" y="308" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Codes de sortie : 0 succès, 1 au moins un FAIL, 2 un WARN sans FAIL, 3 autre échec.</text>
+<text x="450" y="308" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Quatre issues possibles : succès, une règle en échec, des avertissements seulement, autre problème.</text>
 </svg>

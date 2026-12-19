@@ -50,24 +50,24 @@ rect[class^='b-']{stroke-width:1.5}
 </style>
 <rect width="900" height="390" fill="var(--surface)"/>
 <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Quatre garde-fous, et ce que chacun borne</text>
-<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Aucun ne remplace les trois autres. Les valeurs sont celles de la documentation.</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Quatre réglages documentés, à exiger de l&#x27;agent en français. Aucun ne remplace les trois autres.</text>
 <rect x="30" y="78" width="300" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="180" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">--permission-mode dontAsk</text>
+<text x="180" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Refuser sans demander</text>
 <rect x="342" y="78" width="540" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="612" y="108" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Tout appel qui aurait demandé une permission est refusé</text>
+<text x="612" y="108" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Tout ce qui aurait demandé une permission est refusé</text>
 <rect x="30" y="138" width="300" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">--permission-prompts none</text>
+<text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">N&#x27;attendre personne</text>
 <rect x="342" y="138" width="540" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="612" y="168" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Rien n&#x27;attend de réponse humaine, et le travail continue</text>
 <rect x="30" y="198" width="300" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="180" y="228" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">--allowedTools</text>
+<text x="180" y="228" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Une liste d&#x27;outils permis</text>
 <rect x="342" y="198" width="540" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="612" y="228" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La liste de ce qui passe sans demander, et rien d&#x27;autre</text>
+<text x="612" y="228" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Ce qui passe sans demander, nommé un par un, et rien d&#x27;autre</text>
 <rect x="30" y="258" width="300" height="52" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="180" y="288" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">--max-turns et --max-budget-usd</text>
+<text x="180" y="288" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Deux plafonds</text>
 <rect x="342" y="258" width="540" height="52" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="612" y="288" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un plafond de tours et un plafond de dépense, en mode print</text>
+<text x="612" y="288" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un nombre de tours et une dépense maximum ; sans eux, aucune limite</text>
 <rect x="30" y="320" width="840" height="62" rx="8" class="b-critique" fill="var(--surface)"/>
-<text x="450" y="346" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Le mode bypassPermissions n&#x27;est pas un garde-fou desserré : c&#x27;est leur absence</text>
+<text x="450" y="346" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Le mode qui saute les permissions n&#x27;est pas un garde-fou desserré : c&#x27;est leur absence</text>
 <text x="450" y="370" text-anchor="middle" font-size="11" fill="var(--encre2)">La documentation écrit qu&#x27;il n&#x27;offre aucune protection contre l&#x27;injection de prompt.</text>
 </svg>

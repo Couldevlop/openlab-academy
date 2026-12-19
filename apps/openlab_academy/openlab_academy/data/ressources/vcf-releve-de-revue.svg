@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Le relevé de revue, en quatre colonnes">
+<title>Le relevé de revue, en quatre colonnes</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="380" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le relevé de revue, en quatre colonnes</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Ce que vous avez trouvé, et ce que vous en faites : rien ne reste sans décision.</text>
+<rect x="30" y="74" width="170" height="36" rx="6" class="b-attenue" fill="var(--surface)"/>
+<text x="115" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Où</text>
+<rect x="212" y="74" width="260" height="36" rx="6" class="b-attenue" fill="var(--surface)"/>
+<text x="342" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Quoi</text>
+<rect x="484" y="74" width="130" height="36" rx="6" class="b-attenue" fill="var(--surface)"/>
+<text x="549" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Dangereux ?</text>
+<rect x="626" y="74" width="244" height="36" rx="6" class="b-attenue" fill="var(--surface)"/>
+<text x="748" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Ce que vous en faites</text>
+<rect x="30" y="120" width="170" height="44" rx="6" class="b-critique" fill="var(--surface)"/>
+<text x="115" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre)">Le dépôt</text>
+<rect x="212" y="120" width="260" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="342" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un fichier de clés suivi</text>
+<rect x="484" y="120" width="130" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="549" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Oui</text>
+<rect x="626" y="120" width="244" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="748" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Corrigé aujourd&#x27;hui, par l&#x27;agent</text>
+<rect x="30" y="174" width="170" height="44" rx="6" class="b-attention" fill="var(--surface)"/>
+<text x="115" y="201" text-anchor="middle" font-size="11.5" fill="var(--encre)">Les autorisations</text>
+<rect x="212" y="174" width="260" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="342" y="201" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un droit large sans motif</text>
+<rect x="484" y="174" width="130" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="549" y="201" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Oui</text>
+<rect x="626" y="174" width="244" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="748" y="201" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Motif écrit, ou droit retiré</text>
+<rect x="30" y="228" width="170" height="44" rx="6" class="b-s1" fill="var(--surface)"/>
+<text x="115" y="255" text-anchor="middle" font-size="11.5" fill="var(--encre)">L&#x27;historique</text>
+<rect x="212" y="228" width="260" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="342" y="255" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un gros changement « suite »</text>
+<rect x="484" y="228" width="130" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="549" y="255" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Non</text>
+<rect x="626" y="228" width="244" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="748" y="255" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Contenu demandé, puis écrit</text>
+<rect x="30" y="282" width="170" height="44" rx="6" class="b-s3" fill="var(--surface)"/>
+<text x="115" y="309" text-anchor="middle" font-size="11.5" fill="var(--encre)">L&#x27;export du mois</text>
+<rect x="212" y="282" width="260" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="342" y="309" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Échoue au delà de 4 000 lignes</text>
+<rect x="484" y="282" width="130" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="549" y="309" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Non</text>
+<rect x="626" y="282" width="244" height="44" rx="6" class="b-trait" fill="var(--surface)"/>
+<text x="748" y="309" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Écrit dans la fiche des limites</text>
+<rect x="30" y="334" width="840" height="34" rx="8" class="b-bon" fill="var(--surface)" stroke-dasharray="5 4"/>
+<text x="450" y="356" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Le dangereux se corrige aujourd&#x27;hui ; le reste s&#x27;écrit. Une revue qui ne trouve rien n&#x27;a pas eu lieu.</text>
+</svg>

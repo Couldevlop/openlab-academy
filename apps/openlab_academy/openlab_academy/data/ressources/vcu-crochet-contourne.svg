@@ -54,8 +54,8 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="30" y="86" width="400" height="130" rx="8" class="b-s1" fill="var(--surface)"/>
 <text x="230" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Le crochet de pré-commit</text>
 <text x="230" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">il tourne sur votre machine</text>
-<text x="230" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">il s&#x27;installe par une commande</text>
-<text x="230" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">qui peut ne pas avoir été lancée</text>
+<text x="230" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">il faut l&#x27;avoir installé sur ce poste,</text>
+<text x="230" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">rien ne prouve qu&#x27;il l&#x27;a été,</text>
 <text x="230" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">et une option le saute</text>
 <rect x="470" y="86" width="400" height="130" rx="8" class="b-bon" fill="var(--surface)"/>
 <text x="670" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La porte de la pull request</text>

@@ -63,5 +63,5 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="667" y="154" text-anchor="middle" font-size="12" fill="var(--encre2)">Le nom de colonne : liste fermée</text>
 <text x="667" y="180" text-anchor="middle" font-size="12" fill="var(--encre2)">Hors liste : valeur par défaut</text>
 <text x="667" y="206" text-anchor="middle" font-size="12" fill="var(--encre2)">Et la tentative est journalisée</text>
-<text x="450" y="276" text-anchor="middle" font-size="12" fill="var(--encre2)">Échapper un nom de colonne est une acrobatie ; choisir dans quatre noms est une ligne.</text>
+<text x="450" y="276" text-anchor="middle" font-size="12" fill="var(--encre2)">Échapper un nom de colonne est une acrobatie ; choisir dans quatre noms ne rate jamais.</text>
 </svg>

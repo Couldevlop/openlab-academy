@@ -50,25 +50,25 @@ rect[class^='b-']{stroke-width:1.5}
 </style>
 <rect width="900" height="400" fill="var(--surface)"/>
 <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Pourquoi le conteneur ne tourne pas en administrateur</text>
-<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Bonnes pratiques Docker : « If a service can run without privileges, use USER »</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Bonnes pratiques Docker : un service qui peut tourner sans privilèges change de compte</text>
 <rect x="30" y="78" width="400" height="136" rx="8" class="b-critique" fill="var(--surface)"/>
-<text x="230" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Sans instruction USER</text>
+<text x="230" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Sans instruction d&#x27;utilisateur</text>
 <text x="230" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le processus de l&#x27;application est</text>
 <text x="230" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">administrateur dans le conteneur ;</text>
 <text x="230" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">une faille d&#x27;écriture de fichier</text>
 <text x="230" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">devient une faille sur tout l&#x27;arbre</text>
 <rect x="470" y="78" width="400" height="136" rx="8" class="b-bon" fill="var(--surface)"/>
-<text x="670" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Avec un UID explicite</text>
+<text x="670" y="104" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Avec un identifiant explicite</text>
 <text x="670" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">l&#x27;application ne peut écrire que</text>
 <text x="670" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">là où on l&#x27;y a autorisée ;</text>
-<text x="670" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les droits se lisent dans le</text>
-<text x="670" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Dockerfile, pas dans un ticket</text>
+<text x="670" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le compte se lit dans le fichier</text>
+<text x="670" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">de construction, pas dans un ticket</text>
 <rect x="30" y="230" width="840" height="72" rx="8" class="b-s1" fill="var(--surface)"/>
-<text x="450" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que l&#x27;instruction fait exactement, mot pour mot</text>
-<text x="450" y="278" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elle fixe l&#x27;utilisateur et le groupe pour la suite de l&#x27;étape courante : les `RUN`</text>
-<text x="450" y="293" text-anchor="middle" font-size="11.5" fill="var(--encre2)">qui suivent, puis `ENTRYPOINT` et `CMD` à l&#x27;exécution. Pas avant, pas ailleurs.</text>
+<text x="450" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que l&#x27;instruction fait exactement</text>
+<text x="450" y="278" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elle fixe l&#x27;utilisateur et le groupe pour la suite de l&#x27;étape en cours : les commandes</text>
+<text x="450" y="293" text-anchor="middle" font-size="11.5" fill="var(--encre2)">de construction qui suivent, puis le démarrage du conteneur. Pas avant, pas ailleurs.</text>
 <rect x="30" y="314" width="840" height="68" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="450" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le piège documenté : l&#x27;utilisateur sans groupe primaire</text>
-<text x="450" y="362" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La page avertit que, sans groupe primaire, l&#x27;image tourne avec le groupe root.</text>
-<text x="450" y="377" text-anchor="middle" font-size="11.5" fill="var(--encre2)">On crée donc le groupe et l&#x27;utilisateur, avec un UID et un GID écrits en clair.</text>
+<text x="450" y="362" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La page avertit que, sans groupe primaire, l&#x27;image tourne avec le groupe administrateur.</text>
+<text x="450" y="377" text-anchor="middle" font-size="11.5" fill="var(--encre2)">On crée donc le groupe puis l&#x27;utilisateur, avec deux identifiants numériques en clair.</text>
 </svg>

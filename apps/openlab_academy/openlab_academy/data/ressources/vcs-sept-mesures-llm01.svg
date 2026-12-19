@@ -53,7 +53,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">OWASP LLM01 en liste sept. En plein, celles qu&#x27;un petit projet applique cette semaine.</text>
 <rect x="30" y="74" width="840" height="62" rx="8" class="b-bon" fill="var(--surface)"/>
 <text x="450" y="100" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Contrôle des privilèges</text>
-<text x="450" y="122" text-anchor="middle" font-size="12" fill="var(--encre2)">Jetons propres à l&#x27;application, actions sensibles dans le code, minimum de droits</text>
+<text x="450" y="122" text-anchor="middle" font-size="12" fill="var(--encre2)">Jetons propres à l&#x27;application, actions sensibles dans l&#x27;application, minimum de droits</text>
 <rect x="30" y="146" width="840" height="62" rx="8" class="b-bon" fill="var(--surface)"/>
 <text x="450" y="172" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Approbation humaine</text>
 <text x="450" y="194" text-anchor="middle" font-size="12" fill="var(--encre2)">Pour les actions dont la conséquence ne se défait pas, et pour celles-là seulement</text>
