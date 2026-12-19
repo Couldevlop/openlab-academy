@@ -24,6 +24,21 @@ def _parcours():
     return parcours(title=TITRE, questions_par_quiz=5, blocs=(Bloc("B1", (module(),)),))
 
 
+
+def renommer_les_devoirs(cours: str) -> set[str]:
+    """Donne aux devoirs du parcours des noms à l'ancienne (`ASG-…`, comme en production avant que le LMS ne les
+    dérive du titre), réécrit leurs citations dans les leçons et leurs parties, et rend ces noms. La republication
+    recrée les devoirs sous d'autres noms : la leçon retouchée doit alors être repointée."""
+    anciens = set()
+    for rang, nom in enumerate(frappe.get_all("LMS Assignment", {"course": cours}, pluck="name")):
+        ancien = frappe.rename_doc("LMS Assignment", nom, f"ASG-9{rang:04d}", force=True)
+        for table, champ in (("Course Lesson", "content"), ("Partie Lecon OpenLab", "blocs"),
+                             ("Partie Lecon OpenLab", "contenu")):
+            frappe.db.sql(f"update `tab{table}` set `{champ}` = replace(`{champ}`, %s, %s)",
+                          (f'"{nom}"', f'"{ancien}"'))
+        anciens.add(ancien)
+    return anciens
+
 class _Socle(FrappeTestCase):
     def setUp(self):
         self.depot = DepotFrappe(commit=False)
@@ -80,8 +95,9 @@ class TestLeconsRetouchees(_Socle):
 
     def test_exercices_du_contenu_retouche_repointes(self):
         self.retoucher()
-        # les devoirs reçoivent un identifiant neuf à chaque création, le quiz garde le sien (dérivé du titre)
-        anciens = set(frappe.get_all("LMS Assignment", {"course": self.cours}, pluck="name"))
+        # le LMS dérive le nom d'un devoir de son titre : renommés ici, les devoirs que cite la leçon retouchée ne
+        # sont plus ceux que la republication recrée, et la leçon doit être repointée
+        anciens = renommer_les_devoirs(self.cours)
         self.republier()
         contenu = self.lecon().content
         for ancien in anciens:

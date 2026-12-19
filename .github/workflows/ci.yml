@@ -26,9 +26,9 @@ env:
   # test_lots_de_tests.py, pour qu'un ecart ne puisse pas laisser un lot entier hors de la mesure.
   LOTS: "4"
   # versions épinglées, identiques à docker/Dockerfile
-  FRAPPE_REF: v15.123.1
+  FRAPPE_REF: v15.131.0
   PAYMENTS_REF: 9885a6e500104f1f160add47d55b370773e67a81
-  LMS_REF: aa8b53b0a7e940871cdb006962a212daccb52a09
+  LMS_REF: 1efa6b52d96bf019dd66f611fb3937cd0b73645e
 
 jobs:
   # ==========================================================================

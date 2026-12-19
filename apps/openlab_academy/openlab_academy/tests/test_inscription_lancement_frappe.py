@@ -304,6 +304,19 @@ class TestRattachement(Base):
         self.assertEqual(self.rattachements(), 1)
         self.assertFalse(frappe.db.exists(LOT_INSCRIPTION, {"batch": pilote, "member": ELEVE}))
 
+    def test_inscription_par_l_intendant_rattache_aussi_a_la_cohorte(self):
+        """L'intendant inscrit une bourse : le rattachement qui en découle appartient à l'apprenant, et le LMS
+        n'inscrit pas un tiers à une cohorte pour qui n'en est pas formateur."""
+        frappe.set_user(agent("intendant.rattachement@example.ci", "Intendant OpenLab"))
+        try:
+            inscription = frappe.get_doc({"doctype": INSCRIPTION, "course": self.f, "member": ELEVE})
+            inscription.flags.managed_by_caller = True
+            inscription.insert(ignore_permissions=True)
+        finally:
+            frappe.set_user("Administrator")
+        self.assertEqual(self.rattachements(), 1)
+        self.assertEqual(frappe.db.get_value(LOT_INSCRIPTION, {"batch": self.lot, "member": ELEVE}, "owner"), ELEVE)
+
     def test_parcours_ordinaire_non_rattache(self):
         self.s_inscrire(self.o)
         self.assertEqual(frappe.db.count(LOT_INSCRIPTION, {"member": ELEVE}), 0)

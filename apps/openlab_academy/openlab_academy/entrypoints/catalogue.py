@@ -33,17 +33,17 @@ def _excluant(noms):
         setattr(frappe.local, CLE_EXCLUSION, precedent)
 
 
-def _exclure(filters: dict, exclus, doctype: str) -> None:
-    """Ajoute `name not in exclus` au filtre, en place. Un filtre de nom déjà posé (onglet « inscrits » ou « créés »,
-    ou nom du client) est conservé et amputé des exclus."""
+def _exclure(filters: dict, exclus) -> None:
+    """Ajoute `name not in exclus` au filtre, en place. Le filtre de nom que le LMS pose pour les onglets « inscrits »
+    et « créés » est conservé et amputé des exclus (le LMS refuse celui du client)."""
     if exclus:
-        filters["name"] = regles.filtre_de_nom(filters.get("name"), exclus, CatalogueFrappe(), doctype)
+        filters["name"] = regles.filtre_de_nom(filters.get("name"), exclus)
 
 
 def _poser_exclusion_sur_les_parcours(original):
     def update_course_filters(filters: dict) -> tuple:
         resultat = original(filters)
-        _exclure(resultat[0], getattr(frappe.local, CLE_EXCLUSION, None), COURS)
+        _exclure(resultat[0], getattr(frappe.local, CLE_EXCLUSION, None))
         return resultat
     update_course_filters.original = original
     return update_course_filters
@@ -52,7 +52,7 @@ def _poser_exclusion_sur_les_parcours(original):
 def _poser_exclusion_sur_les_cohortes(original):
     def update_batch_filters(filters: dict) -> None:
         original(filters)
-        _exclure(filters, getattr(frappe.local, CLE_EXCLUSION, None), BATCH)
+        _exclure(filters, getattr(frappe.local, CLE_EXCLUSION, None))
     update_batch_filters.original = original
     return update_batch_filters
 

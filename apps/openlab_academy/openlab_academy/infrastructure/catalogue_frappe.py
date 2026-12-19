@@ -17,9 +17,6 @@ def _hors(champ: str, exclus: Collection[str]) -> dict:
 
 
 class CatalogueFrappe:
-    def noms_correspondants(self, doctype: str, nom) -> list[str]:
-        return frappe.get_all(doctype, filters={"name": nom}, pluck="name", limit_page_length=0)
-
     def cours_par_cohorte(self, lot: str | None = None) -> dict[str, set[str]]:
         filtres = {"parenttype": BATCH, **({"parent": lot} if lot else {})}
         cours_par_lot = defaultdict(set)
