@@ -50,18 +50,18 @@ rect[class^='b-']{stroke-width:1.5}
 </style>
 <rect width="900" height="400" fill="var(--surface)"/>
 <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Restaurer à moitié est le pire des trois résultats</text>
-<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation PostgreSQL : par défaut, le client poursuit après une erreur SQL</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation PostgreSQL : par défaut, le client poursuit après une erreur</text>
 <rect x="30" y="78" width="400" height="130" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="230" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le comportement par défaut</text>
-<text x="230" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">psql &lt; copie.sql</text>
-<text x="230" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une erreur en ligne 400 n&#x27;arrête rien.</text>
+<text x="230" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La copie se recharge ligne après ligne.</text>
+<text x="230" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une erreur à la ligne 400 n&#x27;arrête rien.</text>
 <text x="230" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La base finit à moitié restaurée,</text>
-<text x="230" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et la commande rend la main sans bruit.</text>
+<text x="230" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et l&#x27;outil rend la main sans bruit.</text>
 <rect x="470" y="78" width="400" height="130" rx="8" class="b-bon" fill="var(--surface)"/>
-<text x="670" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les deux options qui changent tout</text>
-<text x="670" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">--set ON_ERROR_STOP=on</text>
-<text x="670" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">sort avec le code 3 à la première erreur</text>
-<text x="670" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">--single-transaction</text>
+<text x="670" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Les deux réglages qui changent tout</text>
+<text x="670" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">S&#x27;arrêter à la première erreur :</text>
+<text x="670" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">l&#x27;outil sort en échec, et le dit</text>
+<text x="670" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Tout restaurer en une seule fois :</text>
 <text x="670" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">entière ou nulle, jamais entre les deux</text>
 <rect x="30" y="224" width="840" height="72" rx="8" class="b-attention" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="450" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que la documentation prévient sur la seconde</text>

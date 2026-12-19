@@ -63,7 +63,7 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="467" y="86" width="184.5" height="96" rx="8" class="b-s3" fill="var(--surface)"/>
 <text x="559.25" y="116" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">3. Vérifier</text>
 <text x="559.25" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">Le fichier est hors suivi,</text>
-<text x="559.25" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">prouvé par une commande</text>
+<text x="559.25" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">vu sur la page du dépôt</text>
 <path d="M 437 134 L 463 134" fill="none" stroke="var(--s1)" stroke-width="2" marker-end="url(#pointe-s1)"/>
 <rect x="685.5" y="86" width="184.5" height="96" rx="8" class="b-bon" fill="var(--surface)"/>
 <text x="777.75" y="116" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">4. Consigner</text>

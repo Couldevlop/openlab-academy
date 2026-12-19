@@ -214,9 +214,9 @@ def vcu_secret_dans_l_historique() -> Dessin:
     d.boite(30, 206, 840, 84, teinte="attenue", rayon=8, tirets=True)
     d.texte(450, 232, "Le seul geste qui ferme la fuite est la rotation, pas la correction du fichier",
             taille=12.5, gras=True)
-    d.texte(450, 258, "gitleaks rend 0 quand il ne trouve aucune fuite, 1 quand il en trouve une ou qu'il échoue.",
+    d.texte(450, 258, "L'outil rend le même échec quand il trouve une fuite et quand il n'a pas pu tourner.",
             taille=10.5, couleur="encre2")
-    d.texte(450, 276, "Le code 1 ne dit pas lequel des deux : le journal du travail le dit.",
+    d.texte(450, 276, "Demandez à l'agent lequel des deux : le journal du travail le dit.",
             taille=10.5, couleur="encre2")
     return d
 
@@ -242,7 +242,7 @@ def vcu_dast_boite_noire() -> Dessin:
     d.boite(30, 258, 840, 72, teinte="attenue", rayon=8, tirets=True)
     d.texte(450, 284, "Le balayage de base de ZAP explore une minute, attend l'analyse passive, et n'attaque pas",
             taille=12, gras=True)
-    d.texte(450, 308, "Codes de sortie : 0 succès, 1 au moins un FAIL, 2 un WARN sans FAIL, 3 autre échec.",
+    d.texte(450, 308, "Quatre issues possibles : succès, une règle en échec, des avertissements seulement, autre problème.",
             taille=10.5, couleur="encre2")
     return d
 
@@ -285,6 +285,72 @@ def vcu_angle_mort_croise() -> Dessin:
     return d
 
 
+def _demande_et_verification(titre: str, sous_titre: str, demande: list, verification: list) -> Dessin:
+    """Deux cases côte à côte : ce qu'on demande à l'agent, ce qu'on vérifie à l'écran.
+
+    La hauteur suit la plus longue des deux listes, pour ne laisser ni débordement ni vide.
+    """
+    bas = 132 + 17 * (max(len(demande), len(verification)) - 1) + 26
+    d = _cadre(900, bas + 24, titre, sous_titre)
+    d.boite(30, 76, 400, bas - 76, teinte="s1", rayon=8)
+    d.texte(230, 102, "Ce que vous demandez à l'agent", taille=13, gras=True)
+    d.lignes_de_texte(230, 132, demande, taille=11.5, couleur="encre2", interligne=17)
+    d.fleche(434, (76 + bas) / 2, 466, (76 + bas) / 2, teinte="attenue")
+    d.boite(470, 76, 400, bas - 76, teinte="bon", rayon=8)
+    d.texte(670, 102, "Ce que vous vérifiez à l'écran", taille=13, gras=True)
+    d.lignes_de_texte(670, 132, verification, taille=11.5, couleur="encre2", interligne=17)
+    return d
+
+
+def vcu_demande_deux_modes_de_secrets() -> Dessin:
+    return _demande_et_verification(
+        "Lancer la détection de secrets dans ses deux modes, sans une commande",
+        "Un mode lit tout l'historique du dépôt, l'autre les fichiers seuls : il faut les deux rapports.",
+        ["« Lance la détection de secrets sur",
+         "le dépôt de laboratoire, deux fois :",
+         "une fois sur tout l'historique,",
+         "une fois sur les fichiers seuls.",
+         "Masque la valeur de chaque secret",
+         "dans les rapports. Pour chaque",
+         "passage, dis-moi en français s'il a",
+         "trouvé une fuite ou s'il n'a pas pu",
+         "tourner, et montre-moi le journal. »"],
+        ["1. Deux rapports, un par mode",
+         "2. Le secret ancien, retiré depuis,",
+         "n'apparaît que dans celui de l'historique",
+         "3. Aucune valeur de clé lisible",
+         "dans les rapports ni dans le journal",
+         "4. Un échec expliqué : une fuite,",
+         "ou un outil qui n'a pas démarré",
+         "",
+         "Une vraie clé trouvée : on la révoque",
+         "chez le fournisseur, avant tout le reste."])
+
+
+def vcu_demande_balayage_de_base() -> Dessin:
+    return _demande_et_verification(
+        "Lancer le balayage de base contre le laboratoire, et lui seul",
+        "Vous fixez la cible et vous lisez l'issue ; l'agent lance l'outil et vous rend le rapport.",
+        ["« Lance le balayage de base de ZAP",
+         "contre l'application de laboratoire",
+         "démarrée en local, et rien d'autre,",
+         "sans compte connecté. Écris le",
+         "rapport complet en page web. Dis-moi",
+         "en français laquelle des quatre issues",
+         "il a rendue, et donne-moi la liste",
+         "des pages qu'il a visitées. »"],
+        ["1. L'adresse visée est celle du laboratoire",
+         "2. L'issue, en clair : succès, une règle",
+         "en échec, des avertissements, ou un",
+         "autre problème comme une cible injoignable",
+         "3. Le rapport s'ouvre dans votre navigateur",
+         "4. Trois pages de l'application absentes",
+         "de sa liste : celles qui demandent un compte",
+         "",
+         "Une autre adresse que le laboratoire :",
+         "vous arrêtez tout, et vous redemandez."])
+
+
 # ---------------------------------------------------------------------------
 # Séance 02 — Tests de sécurité d'API
 # ---------------------------------------------------------------------------
@@ -324,16 +390,16 @@ def vcu_bola_un_identifiant() -> Dessin:
                "OWASP API1:2023 : exploitabilité facile, prévalence répandue, détectabilité facile.")
     d.boite(30, 86, 400, 110, teinte="bon", rayon=8)
     d.texte(230, 112, "La requête prévue", taille=13, gras=True)
-    d.lignes_de_texte(230, 140, ["GET /livraisons/4812", "Le producteur 4812 lit sa livraison.",
+    d.lignes_de_texte(230, 140, ["Le reçu de la vente 4812, de sa pharmacie.", "Le caissier de la pharmacie 12 le lit.",
                                  "Le serveur a raison de répondre."], taille=11, couleur="encre2")
     d.boite(470, 86, 400, 110, teinte="critique", rayon=8)
     d.texte(670, 112, "La même requête, un chiffre changé", taille=12.5, gras=True)
-    d.lignes_de_texte(670, 140, ["GET /livraisons/4813", "Le même compte lit la livraison d'un autre.",
+    d.lignes_de_texte(670, 140, ["Le reçu de la vente 4813, d'une autre pharmacie.", "Le même compte le lit aussi.",
                                  "Le serveur répond encore."], taille=11, couleur="encre2")
     d.fleche(434, 141, 464, 141, teinte="critique")
     _liste(d, 30, 212, 400, 126, "La phrase qui manque", [
-        "« cette livraison appartient-elle",
-        "à la personne connectée ? »",
+        "« cette vente appartient-elle à la",
+        "pharmacie de la personne connectée ? »",
         "Elle se pose dans chaque fonction qui",
         "lit un identifiant venu du client.",
     ], teinte="s1")
@@ -352,8 +418,8 @@ def vcu_bfla_une_methode() -> Dessin:
     colonnes = [(280, "trait", False, True), (260, "s1", False, False), (268, "critique", False, False)]
     _rangees(d, 82, colonnes, [
         ("Ce que fait l'attaquant", "Ce que le serveur devrait dire", "Ce qu'il dit souvent"),
-        ("GET /invitations/{code}|devient POST /invitations", "réservé aux gérants", "invitation de gérant créée"),
-        ("GET /admin/producteurs/tous|deviné, jamais publié", "réservé aux gérants", "la liste complète, en clair"),
+        ("lire une invitation|devient en créer une", "réservé aux gérants", "invitation de gérant créée"),
+        ("une adresse de gestion|devinée, jamais publiée", "réservé aux gérants", "la liste de tous les utilisateurs"),
     ], hauteur=66, pas=78)
     d.boite(30, 250, 840, 76, teinte="attenue", rayon=8, tirets=True)
     d.texte(450, 276, "Le contrôle se place dans un module d'autorisation appelé par chaque fonction",
@@ -367,16 +433,16 @@ def vcu_propriete_exposee() -> Dessin:
     d = _cadre(900, 380, "Autorisation au niveau des propriétés : deux défauts dans la même réponse",
                "OWASP API3:2023 réunit l'exposition excessive de données et l'affectation de masse.")
     _liste(d, 30, 82, 414, 150, "Trop de champs rendus", [
-        "la fiche d'un producteur rend aussi",
-        "son numéro de compte et sa position",
-        "le client n'affiche que son nom,",
+        "la fiche d'un fournisseur rend aussi",
+        "son numéro de compte bancaire",
+        "l'écran n'affiche que son nom,",
         "mais la réponse porte tout le reste",
     ], teinte="s2")
     _liste(d, 456, 82, 414, 150, "Trop de champs acceptés", [
-        "la mise à jour accepte un champ",
-        "« prix_total » envoyé par le client",
-        "ou un champ « valide » que seul",
-        "le gérant devrait pouvoir changer",
+        "la validation d'une réservation accepte",
+        "un prix total ajouté par le client,",
+        "la mise à jour d'une vidéo, un champ",
+        "qui la déclare non bloquée",
     ], teinte="critique", tirets=True)
     d.boite(30, 250, 840, 118, teinte="s3", rayon=8)
     d.texte(450, 276, "Un seul geste corrige les deux : nommer les champs, dans les deux sens",
@@ -397,7 +463,7 @@ def vcu_limitation_de_debit() -> Dessin:
         ("La limite posée", "Comment elle est contournée", "Ce qui la répare"),
         ("trois connexions|par minute", "cent essais rangés|dans une seule requête", "compter les opérations,|pas les requêtes"),
         ("un envoi de SMS|par demande d'oubli", "la demande rejouée|dix mille fois", "un plafond de dépense|chez le fournisseur"),
-        ("une page de résultats", "page_size=1000000", "un maximum imposé|côté serveur"),
+        ("une page de résultats", "un million de lignes|demandées d'un coup", "un maximum imposé|côté serveur"),
     ], hauteur=68, pas=78)
     d.texte(450, 384, "Les services tiers facturés à l'appel transforment une absence de limite en facture.",
             taille=11.5, couleur="encre2")
@@ -405,19 +471,53 @@ def vcu_limitation_de_debit() -> Dessin:
 
 
 def vcu_matrice_role_point_d_entree() -> Dessin:
-    d = _cadre(900, 350, "Le plan de test tient dans une matrice rôle par point d'entrée",
-               "Chaque case est un test : la réponse attendue, et le code qui l'accompagne.")
+    d = _cadre(900, 390, "Le plan de test tient dans une matrice rôle par point d'entrée",
+               "Chaque case est un test : la réponse attendue est écrite avant d'essayer.")
     colonnes = [(282, "trait", False, True), (176, "attenue", True, False),
                 (176, "attenue", True, False), (176, "attenue", True, False)]
     _rangees(d, 80, colonnes, [
-        ("Point d'entrée", "Anonyme", "Producteur", "Gérante"),
-        ("GET /livraisons/{sien}", "401", "200", "200"),
-        ("GET /livraisons/{autre}", "401", "403 ou 404", "200"),
-        ("POST /paiements", "401", "403", "200"),
-        ("GET /admin/producteurs", "401", "403", "200"),
+        ("Ce qu'on demande", "Anonyme", "Caissier", "Gérante"),
+        ("une vente de sa pharmacie", "401", "200", "200"),
+        ("une vente d'une autre pharmacie", "401", "403 ou 404", "403 ou 404"),
+        ("valider un paiement", "401", "403", "200"),
+        ("la liste du personnel", "401", "403", "200"),
     ], hauteur=46, pas=52)
-    d.texte(450, 338, "Un 200 là où la matrice attend un 403 est une faille, et le test la nomme sans discussion.",
+    d.texte(450, 356, "401 : « je ne sais pas qui vous êtes ». 403 : « je sais, et ce n'est pas pour vous ».",
             taille=11, couleur="encre2")
+    d.texte(450, 376, "Un 200 là où la matrice attend un 403 est une faille, et le test la nomme sans discussion.",
+            taille=11, couleur="encre2")
+    return d
+
+
+def vcu_matrice_jouee_par_l_agent() -> Dessin:
+    d = _cadre(900, 330, "Jouer la matrice sans écrire une requête",
+               "L'agent joue les cases ; vous rejouez vous-même un écart, à l'écran, avec le compte du caissier.")
+    d.boite(30, 76, 400, 230, teinte="s1", rayon=8)
+    d.texte(230, 102, "Ce que vous demandez à l'agent", taille=13, gras=True)
+    d.lignes_de_texte(230, 132, [
+        "« Voici la matrice et le cahier.",
+        "Joue chaque case sur l'application",
+        "de laboratoire, et sur elle seule,",
+        "avec trois comptes : anonyme,",
+        "caissier, gérante. Rends-moi un",
+        "tableau en français : la case, la",
+        "réponse attendue, la réponse obtenue.",
+        "Ne corrige rien. »",
+    ], taille=11.5, couleur="encre2", interligne=17)
+    d.fleche(434, 191, 466, 191, teinte="attenue")
+    d.boite(470, 76, 400, 230, teinte="bon", rayon=8)
+    d.texte(670, 102, "Ce que vous vérifiez", taille=13, gras=True)
+    d.lignes_de_texte(670, 132, [
+        "1. Chaque case a sa réponse obtenue",
+        "2. Les écarts sont marqués, un par ligne",
+        "3. Vous rejouez un écart vous-même :",
+        "connecté comme caissier, vous changez",
+        "le numéro dans l'adresse du reçu",
+        "4. Ce que montre l'écran est ce que",
+        "dit le tableau, ni plus ni moins",
+        "",
+        "Un écart que l'écran ne montre pas se note aussi.",
+    ], taille=11.5, couleur="encre2", interligne=17)
     return d
 
 
@@ -471,7 +571,7 @@ def vcu_quatre_questions_du_tri() -> Dessin:
         ("Sévérité", "Quelle gravité la|source lui donne ?", "Lue dans l'avis : c'est la seule donnée"),
         ("Exploitabilité", "Quelqu'un sait-il|s'en servir ?", "EPSS pour la probabilité, KEV pour le fait"),
         ("Exposition", "Ce chemin est-il|atteignable chez nous ?", "Le code et le déploiement répondent"),
-        ("Impact métier", "Que perd la coopérative|si cela arrive ?", "La gérante répond, pas l'outil"),
+        ("Impact métier", "Que perd la pharmacie|si cela arrive ?", "La gérante répond, pas l'outil"),
     ], hauteur=58, pas=66)
     d.boite(30, 348, 840, 42, teinte="critique", rayon=8)
     d.texte(450, 374, "Une alerte critique inatteignable passe après une alerte moyenne exposée et exploitée.",
@@ -534,6 +634,32 @@ def vcu_fiche_d_alerte() -> Dessin:
     return d
 
 
+def vcu_ce_qui_se_delegue_dans_le_tri() -> Dessin:
+    d = _cadre(900, 380, "Ce que l'agent instruit, et ce qui reste à vous",
+               "L'agent rassemble les faits vite ; il ne connaît ni votre déploiement ni ce que perd la pharmacie.")
+    _liste(d, 30, 80, 414, 170, "L'agent instruit", [
+        "si la fonction vulnérable est appelée,",
+        "et depuis quel écran ou quelle page",
+        "les chemins qui mènent au paquet",
+        "la note EPSS du jour, avec sa date",
+        "si la faille est au catalogue de la CISA",
+    ], teinte="s1")
+    _liste(d, 456, 80, 414, 170, "Vous tranchez", [
+        "qui peut atteindre ce chemin chez vous",
+        "ce que la pharmacie perd : la gérante",
+        "le dit, vous recopiez ses mots",
+        "la décision, en un mot, avec une date",
+        "la ligne qui changerait l'avis",
+    ], teinte="bon")
+    d.boite(30, 268, 840, 92, teinte="attenue", rayon=8, tirets=True)
+    d.texte(450, 294, "La demande, pour chaque alerte", taille=13, gras=True)
+    d.lignes_de_texte(450, 320, [
+        "« Montre-moi en français où cette bibliothèque est appelée, si elle tourne sur le serveur ou seulement",
+        "pour les tests, sa note EPSS du jour et sa présence au catalogue. Ne décide rien : rends-moi les faits. »",
+    ], taille=11, couleur="encre2")
+    return d
+
+
 # ---------------------------------------------------------------------------
 # Séance 04 — Où placer quel contrôle
 # ---------------------------------------------------------------------------
@@ -586,8 +712,8 @@ def vcu_crochet_contourne() -> Dessin:
     d.boite(30, 86, 400, 130, teinte="s1", rayon=8)
     d.texte(230, 112, "Le crochet de pré-commit", taille=12.5, gras=True)
     d.lignes_de_texte(230, 140, ["il tourne sur votre machine",
-                                 "il s'installe par une commande",
-                                 "qui peut ne pas avoir été lancée",
+                                 "il faut l'avoir installé sur ce poste,",
+                                 "rien ne prouve qu'il l'a été,",
                                  "et une option le saute"], taille=11, couleur="encre2")
     d.boite(470, 86, 400, 130, teinte="bon", rayon=8)
     d.texte(670, 112, "La porte de la pull request", taille=12.5, gras=True)
@@ -606,16 +732,79 @@ def vcu_crochet_contourne() -> Dessin:
 
 def vcu_pre_commit_et_ci() -> Dessin:
     d = _cadre(900, 330, "La même configuration jouée aux deux endroits",
-               "pre-commit.com : la page recommande « run --all-files » à l'ajout d'un crochet et en intégration.")
+               "Documentation de pre-commit : tous les crochets sur tous les fichiers, en intégration continue.")
     colonnes = [(410, "s1", False, True), (430, "s3", False, True)]
     _rangees(d, 82, colonnes, [
-        ("Sur la machine du développeur", "Dans la chaîne d'intégration"),
-        ("pre-commit install|les crochets entrent dans .git/hooks", "pre-commit run --all-files|tous les crochets, tous les fichiers"),
-        ("au commit : seuls les fichiers modifiés", "à la pull request : le dépôt entier"),
+        ("Sur le poste", "Dans la chaîne d'intégration"),
+        ("installés une fois sur ce poste,|ils tournent à chaque commit", "tous les crochets,|sur tous les fichiers du dépôt"),
+        ("au commit : les fichiers modifiés", "à chaque demande de fusion : le dépôt entier"),
     ], hauteur=62, pas=72)
     d.boite(30, 266, 840, 56, teinte="attenue", rayon=8, tirets=True)
-    d.texte(450, 298, "Un seul fichier décrit les deux : .pre-commit-config.yaml, versionné avec le code.",
+    d.texte(450, 298, "Un seul fichier de configuration décrit les deux, rangé dans le dépôt avec le reste du projet.",
             taille=12, gras=True)
+    return d
+
+
+def vcu_demande_de_crochets() -> Dessin:
+    d = _cadre(900, 350, "Poser les crochets et la porte serveur sans écrire une ligne",
+               "Vous donnez le budget de temps comme une contrainte ; l'agent écrit la configuration ; vous chronométrez.")
+    d.boite(30, 76, 400, 250, teinte="s1", rayon=8)
+    d.texte(230, 102, "Ce que vous demandez à l'agent", taille=13, gras=True)
+    d.lignes_de_texte(230, 132, [
+        "« Écris la configuration unique",
+        "du gestionnaire de crochets.",
+        "Au commit : la détection de secrets",
+        "et la mise en forme, rien d'autre.",
+        "La matrice des droits dans l'étage",
+        "manuel, jouée à la demande.",
+        "Fige la version de chaque outil,",
+        "et masque la valeur de tout secret.",
+        "Joue la même configuration sur tout",
+        "le dépôt à chaque demande de fusion.",
+        "Explique-moi chaque crochet en",
+        "une phrase, en français. »",
+    ], taille=11.5, couleur="encre2")
+    d.fleche(434, 201, 466, 201, teinte="attenue")
+    d.boite(470, 76, 400, 250, teinte="bon", rayon=8)
+    d.texte(670, 102, "Ce que vous vérifiez", taille=13, gras=True)
+    d.lignes_de_texte(670, 132, [
+        "1. Chaque crochet : son moment, sa version",
+        "2. Aucune version laissée flottante",
+        "3. Un commit ordinaire, chronomètre",
+        "en main : quelques secondes",
+        "4. Sur la page de la demande de fusion,",
+        "la vérification se lance sans vous",
+        "",
+        "Un crochet lent au commit :",
+        "vous demandez de le déplacer,",
+        "puis vous chronométrez à nouveau.",
+    ], taille=11.5, couleur="encre2")
+    return d
+
+
+def vcu_epreuve_de_contournement() -> Dessin:
+    d = _cadre(900, 360, "L'épreuve qui prouve la porte serveur",
+               "Une fausse clé, des crochets sautés exprès : seule la porte serveur doit l'arrêter.")
+    etapes = [
+        ("1. Vous demandez", "« Sur une branche d'essai,|enregistre une fausse clé|en sautant les crochets,|puis ouvre une demande|de fusion. »", "s1"),
+        ("2. Le poste laisse passer", "les crochets sont sautés,|aucun message ne s'affiche,|la fausse clé part", "attention"),
+        ("3. La porte serveur arrête", "la vérification passe|au rouge, et nomme le|fichier de la fausse clé,|valeur masquée", "bon"),
+    ]
+    x = 30
+    for titre, corps, teinte in etapes:
+        d.boite(x, 80, 266, 150, teinte=teinte, rayon=8)
+        d.texte(x + 133, 108, titre, taille=13, gras=True)
+        for i, ligne in enumerate(corps.split("|")):
+            d.texte(x + 133, 138 + i * 17, ligne, taille=11.5, couleur="encre2")
+        if x < 600:
+            d.fleche(x + 268, 155, x + 284, 155, teinte="attenue")
+        x += 287
+    d.boite(30, 250, 840, 92, teinte="attenue", rayon=8, tirets=True)
+    d.texte(450, 276, "Ce que vous gardez", taille=13, gras=True)
+    d.lignes_de_texte(450, 302, [
+        "La capture de la page de la demande de fusion, avant et après : la vérification rouge, la clé nommée.",
+        "Si la porte laisse passer, votre garantie était un confort. Ensuite, la branche d'essai se supprime.",
+    ], taille=11, couleur="encre2")
     return d
 
 
@@ -848,6 +1037,25 @@ def vcu_verifier_le_travail_de_relecture() -> Dessin:
     return d
 
 
+# ---------------------------------------------------------------------------
+# Jalon VIII
+# ---------------------------------------------------------------------------
+
+def vcu_trois_epreuves_du_jalon() -> Dessin:
+    d = _cadre(900, 400, "Trois épreuves qui prouvent la chaîne, en un quart d'heure",
+               "Chacune se demande à l'agent en français, et se constate sur la page de la demande de fusion.")
+    colonnes = [(240, "s1", False, True), (290, "trait", False, False), (286, "attenue", True, False)]
+    _rangees(d, 80, colonnes, [
+        ("L'épreuve", "Ce que vous demandez", "Ce que vous constatez"),
+        ("La porte serveur tient", "une fausse clé enregistrée|en sautant les crochets", "la vérification passe|au rouge, clé nommée"),
+        ("La rangée vide se mesure", "retirer une vérification|d'autorisation, sur une branche", "ce qui l'attrape :|un test, la relecture, personne"),
+        ("Le commit reste rapide", "un commit ordinaire,|chronomètre en main", "quelques secondes,|sinon un crochet à déplacer"),
+    ], hauteur=62, pas=72)
+    d.texte(450, 382, "Une configuration relue montre une intention ; seule une épreuve montre une porte qui tient.",
+            taille=11.5, couleur="encre2")
+    return d
+
+
 FIGURES_VIBECODING_AUDITS = {
     "vcu-quatre-familles.svg": vcu_quatre_familles,
     "vcu-ce-que-sast-manque.svg": vcu_ce_que_sast_manque,
@@ -882,4 +1090,11 @@ FIGURES_VIBECODING_AUDITS = {
     "vcu-demande-de-relecture.svg": vcu_demande_de_relecture,
     "vcu-compte-rendu-dans-l-ordre.svg": vcu_compte_rendu_dans_l_ordre,
     "vcu-verifier-le-travail-de-relecture.svg": vcu_verifier_le_travail_de_relecture,
+    "vcu-demande-deux-modes-de-secrets.svg": vcu_demande_deux_modes_de_secrets,
+    "vcu-demande-balayage-de-base.svg": vcu_demande_balayage_de_base,
+    "vcu-matrice-jouee-par-l-agent.svg": vcu_matrice_jouee_par_l_agent,
+    "vcu-ce-qui-se-delegue-dans-le-tri.svg": vcu_ce_qui_se_delegue_dans_le_tri,
+    "vcu-demande-de-crochets.svg": vcu_demande_de_crochets,
+    "vcu-epreuve-de-contournement.svg": vcu_epreuve_de_contournement,
+    "vcu-trois-epreuves-du-jalon.svg": vcu_trois_epreuves_du_jalon,
 }

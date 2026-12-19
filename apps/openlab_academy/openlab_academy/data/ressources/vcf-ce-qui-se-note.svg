@@ -49,21 +49,21 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="880" height="400" fill="var(--surface)"/>
-<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Ce qui se note a la soutenance</text>
+<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Ce qui se note à la soutenance</text>
 <rect x="40" y="64" width="390" height="280" rx="12" class="b-bon" fill="var(--surface)"/>
-<text x="235" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--bon)">Note</text>
-<text x="235" y="124" text-anchor="middle" font-size="11" fill="var(--encre2)">La demonstration qui va au bout.</text>
-<text x="235" y="144" text-anchor="middle" font-size="11" fill="var(--encre2)">Les choix justifies, avec leur trace.</text>
+<text x="235" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--bon)">Noté</text>
+<text x="235" y="124" text-anchor="middle" font-size="11" fill="var(--encre2)">La démonstration qui va au bout.</text>
+<text x="235" y="144" text-anchor="middle" font-size="11" fill="var(--encre2)">Les choix expliqués, avec leur trace.</text>
 <text x="235" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">Les droits de l&#x27;agent, et leur motif.</text>
-<text x="235" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">Les resultats rejoues devant.</text>
-<text x="235" y="204" text-anchor="middle" font-size="11" fill="var(--encre2)">Les limites ecrites et qualifiees.</text>
+<text x="235" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">Les résultats rejoués devant.</text>
+<text x="235" y="204" text-anchor="middle" font-size="11" fill="var(--encre2)">Les limites écrites et qualifiées.</text>
 <text x="235" y="224" text-anchor="middle" font-size="11" fill="var(--encre2)">Ce que vous feriez ensuite.</text>
 <rect x="470" y="64" width="370" height="280" rx="12" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="655" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--attenue)">Pas note</text>
+<text x="655" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--attenue)">Pas noté</text>
 <text x="655" y="124" text-anchor="middle" font-size="11" fill="var(--encre2)">Le nombre de diapositives.</text>
-<text x="655" y="144" text-anchor="middle" font-size="11" fill="var(--encre2)">Le soin graphique de la presentation.</text>
-<text x="655" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">Le nombre de lignes ecrites.</text>
-<text x="655" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">Le nom des outils employes.</text>
+<text x="655" y="144" text-anchor="middle" font-size="11" fill="var(--encre2)">Le soin graphique de la présentation.</text>
+<text x="655" y="164" text-anchor="middle" font-size="11" fill="var(--encre2)">La quantité produite par l&#x27;agent.</text>
+<text x="655" y="184" text-anchor="middle" font-size="11" fill="var(--encre2)">Le nom des outils employés.</text>
 <text x="655" y="204" text-anchor="middle" font-size="11" fill="var(--encre2)">Une liste de limites vide.</text>
 <text x="655" y="224" text-anchor="middle" font-size="11" fill="var(--encre2)">La promesse de corriger plus tard.</text>
 <text x="440" y="380" text-anchor="middle" font-size="11" fill="var(--attenue)">Une liste de limites vide n&#x27;est pas une bonne note : c&#x27;est une relecture qui n&#x27;a pas eu lieu</text>

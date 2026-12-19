@@ -52,7 +52,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Revenir en arrière ne ramène que le code</text>
 <text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation Kubernetes, page Deployments : seule la partie gabarit de pod revient</text>
 <rect x="30" y="80" width="400" height="120" rx="8" class="b-s1" fill="var(--surface)"/>
-<text x="230" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que la commande défait</text>
+<text x="230" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que le retour arrière défait</text>
 <text x="230" y="134" text-anchor="middle" font-size="11.5" fill="var(--encre2)">l&#x27;image utilisée</text>
 <text x="230" y="149" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les variables du gabarit</text>
 <text x="230" y="164" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les ressources demandées</text>

@@ -6,10 +6,12 @@ statut: complet
 domaine: ia
 title: "Vibecoding VIII : audits en fonctionnement, API et chaîne de contrôles"
 short_introduction: >-
-  Tester l'application qui tourne, qualifier ce que les outils rapportent, et poser les
-  contrôles qui tiennent à chaque fusion.
+  Savoir ce qu'un tableau de bord vert garantit vraiment : faire tester l'application qui
+  tourne par l'agent, trier ce que les outils rapportent, et poser des contrôles qui tiennent
+  à chaque fusion, sans écrire une ligne de code.
 description: >-
-  <p><b>Pourquoi ce parcours.</b> Un scan rend des alertes, pas des vérités. Cette partie apprend à les qualifier, à prouver une correction, et à placer les contrôles au bon endroit de la chaîne, y compris l'audit de tout fichier ajouté sous .claude.</p>
+  <p><b>Pourquoi ce parcours.</b> Un scan rend des alertes, pas des vérités. À la fin de cette partie, vous savez dire à un client ce qui est réellement vérifié sur son application, ce qui ne l'est pas, et par quoi commencer quand un rapport annonce onze alertes critiques. Vous faites travailler l'agent pour vous, vous vérifiez tout à l'écran, et vous n'écrivez ni ne lisez aucune ligne de code.</p>
+  <p><b>Ce que vous faites :</b> faire lancer quatre familles de contrôles et écrire ce que chacune ne voit pas ; prouver avec deux comptes qu'une pharmacie ne voit que ses propres ventes ; trier des alertes par ce qu'elles coûteraient vraiment ; placer chaque contrôle au bon moment de la chaîne et prouver qu'il ne se contourne pas ; brancher une relecture automatique dont une personne garde la décision.</p>
   <p><b>Prérequis :</b> la partie précédente. Les scans ne se font que sur l'application de laboratoire autorisée.</p>
   <p><b>Format :</b> cinq séances d'environ trois heures, un livrable par séance, un jalon de fin de partie.</p>
   <p><b>Place dans le parcours :</b> ce parcours se suit seul et se certifie seul. Le parcours Vibecoding en compte dix, pris dans l'ordre ; il y tient le rang 8 sur 10. Un projet fil rouge commun les traverse pour qui les suit tous.</p>
@@ -46,19 +48,23 @@ blocs:
           des outils derrière cette relecture, et apprend d'abord ce qu'ils ne savent pas faire.
           Quatre familles, quatre regards : le code au repos, la liste des dépendances,
           l'historique du dépôt, l'application qui tourne. Chacune a un angle mort documenté par
-          ses propres auteurs, et il y a un défaut que les quatre laissent passer ensemble. On
-          sort de la séance avec quatre outils lancés sur l'application de laboratoire, et une
-          page qui dit, pour chaque famille, ce qu'elle a trouvé et ce qu'elle ne pouvait pas
-          trouver.
+          ses propres auteurs, et il y a un défaut que les quatre laissent passer ensemble. Vous
+          ne taperez aucune commande : vous demanderez à l'agent, en français, de lancer les
+          quatre outils sur l'application de laboratoire, vous lirez leurs rapports à l'écran, et
+          vous écrirez une page qui dit, pour chaque famille, ce qu'elle a trouvé et ce qu'elle
+          ne pouvait pas trouver.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
-              Trois objectifs. Un : nommer, pour chacune des quatre familles, ce qu'elle lit, ce
-              qu'elle rapporte et ce qu'elle ne peut pas voir, en citant la source qui le dit.
-              Deux : lancer les quatre sur l'application de laboratoire et obtenir quatre
-              rapports, dont vous saurez lire le code de sortie. Trois : écrire la page la plus
-              utile des quatre, celle qui liste ce qu'aucun des quatre outils ne cherche, et qui
-              reste donc à la revue humaine et aux tests.
+              Trois objectifs. Un : expliquer à un client, en une phrase par famille, ce que
+              chacun des quatre contrôles regarde et ce qu'il ne peut pas voir, en citant la
+              source qui le dit. Vous saurez donc ce que vaut vraiment un tableau de bord vert
+              sur votre projet ou sur celui d'un client. Deux : faire lancer les quatre par
+              l'agent sur l'application de laboratoire, et vérifier à l'écran que vous avez
+              quatre rapports complets, ce que chacun a rendu, et qu'aucun secret n'y est lisible.
+              Trois : écrire la page la plus utile des quatre, celle qui liste ce qu'aucun des
+              quatre outils ne cherche, et qui reste donc à la revue humaine et aux tests. C'est
+              la page qui évite de vendre, ou d'acheter, une sécurité que personne n'a vérifiée.
 
               Ce que cette séance ne fera pas : vous faire choisir un outil. Le choix d'un
               produit dépend de votre langage, de votre budget et de votre chaîne, et il change
@@ -157,12 +163,21 @@ blocs:
 
               Gitleaks est l'un des outils de cette famille, et deux détails de sa documentation
               changent la façon de s'en servir. Il a deux modes qui ne cherchent pas au même
-              endroit : `gitleaks git` parcourt l'historique d'un dépôt, `gitleaks dir` parcourt
-              des fichiers et des dossiers sans rien savoir de git. Lancer le second sur une copie
-              de travail et croire l'historique propre est l'erreur la plus courante. Ses codes de
-              sortie, ensuite : 0 veut dire aucune fuite, 1 veut dire une fuite ou une erreur.
-              Le même 1 pour deux situations très différentes, ce qui oblige à lire le journal du
-              travail avant de conclure.
+              endroit : l'un parcourt tout l'historique d'un dépôt, l'autre parcourt des fichiers
+              et des dossiers sans rien savoir de cet historique. Lancer le second sur le dépôt et
+              croire l'historique propre est l'erreur la plus courante. Le résultat qu'il rend,
+              ensuite : un succès veut dire aucune fuite, et un même échec veut dire soit une fuite,
+              soit une erreur de l'outil. Deux situations très différentes sous le même signal, ce
+              qui oblige à lire le journal du travail avant de conclure.
+
+              Vous n'avez pas à retenir comment on lance l'outil : vous le demandez à l'agent, en
+              exigeant les deux modes, et vous exigez aussi que la valeur de chaque secret soit
+              masquée dans les rapports. L'outil sait le faire, et sans cette précaution, le rapport
+              publie la clé qu'il signale. Puis vous vérifiez trois choses à l'écran : deux
+              rapports, un par mode ; le secret ancien présent seulement dans celui de
+              l'historique ; aucune valeur de clé lisible. Si l'agent annonce un échec, vous lui
+              demandez lequel des deux, fuite ou outil qui n'a pas tourné, et il vous montre la
+              ligne du journal qui le dit.
 
               La correction, enfin, n'est pas dans le dépôt. Une clé qui est sortie est sortie :
               le seul geste qui ferme la fuite est de la révoquer chez le fournisseur et d'en
@@ -174,23 +189,8 @@ blocs:
                 legende: "Quatre dates : la clé entre, la ligne disparaît, l'historique la garde, la rotation ferme la fuite"
               - nom: source-secrets-dans-un-ticket.png
                 legende: "Des jetons collés dans un ticket public. Le détecteur de secrets les repère dans le texte ; il ne peut rien pour ceux déjà publiés, qui se révoquent avant de s'effacer. IssueGuard: Real-Time Secret Leak Prevention Tool for GitHub Issue Reports, figure 2, Rahman et al., CC BY 4.0"
-            code:
-              - titre: "Les deux modes de gitleaks, relevés dans sa documentation le 10 décembre 2026"
-                langage: bash
-                source: |
-                  # L'historique complet du dépôt : c'est le mode qui trouve la clé de mars.
-                  gitleaks git . --report-format json --report-path fuites-historique.json --redact
-
-                  # Les fichiers tels qu'ils sont, sans rien savoir de git : utile sur une archive
-                  # ou un dossier de configuration, insuffisant sur un dépôt.
-                  gitleaks dir . --report-format json --report-path fuites-fichiers.json --redact
-
-                  # --redact masque la valeur du secret dans la sortie et dans les journaux.
-                  # Sans lui, le rapport du travail d'intégration publie la clé qu'il signale.
-
-                  # Codes de sortie documentés : 0 aucune fuite, 1 fuite ou erreur, 126 option
-                  # inconnue. Le 1 couvrant les deux cas, un script qui ne lit que le code ne
-                  # distingue pas « une clé trouvée » de « l'outil n'a pas démarré ».
+              - nom: vcu-demande-deux-modes-de-secrets.svg
+                legende: "La demande faite à l'agent pour les deux modes, valeurs masquées, et les quatre vérifications à faire sur les rapports avant de conclure"
           - titre: "Les dépendances : celle qui vous expose n'est pas celle que vous avez choisie"
             texte: >-
               Vous avez écrit trois noms de bibliothèques dans le fichier du projet. La machine en
@@ -235,9 +235,20 @@ blocs:
               minute par défaut, attend la fin de l'analyse passive, puis rend son rapport.
               L'analyse passive observe les réponses de l'application sans rien lui envoyer de
               piégé. Le balayage de base ne mène donc aucune attaque réelle, et on peut le poser
-              dans une chaîne d'intégration sans discussion. Ses quatre codes de sortie sont
-              simples : 0 pour un succès, 1 quand au moins une règle est en échec, 2 quand
-              il n'y a que des avertissements, 3 pour tout autre problème.
+              dans une chaîne d'intégration sans discussion. Il rend l'une de quatre issues, et sa
+              documentation les distingue : un succès, au moins une règle en échec, des
+              avertissements seulement, ou un autre problème, par exemple une cible injoignable.
+              L'issue des avertissements seuls est celle qui pose la question de la séance 04 :
+              faut-il qu'elle bloque, ou seulement qu'elle informe ?
+
+              Là encore, vous demandez et vous vérifiez. Vous demandez à l'agent de lancer le
+              balayage de base contre l'application de laboratoire démarrée en local, et contre
+              elle seule, sans compte connecté, d'écrire le rapport complet en page web, de vous
+              dire en français laquelle des quatre issues il a rendue, et de vous donner la liste
+              des pages visitées. Vous vérifiez que l'adresse visée est bien celle du laboratoire,
+              vous ouvrez le rapport dans votre navigateur, et vous cherchez dans la liste trois
+              pages de l'application qui n'y sont pas. Si une autre adresse apparaît, vous arrêtez
+              tout : le périmètre autorisé ne s'étend pas parce que l'outil l'a fait.
 
               Son angle mort est le symétrique de celui de l'analyse statique. Il ne voit pas une
               règle de calcul fausse, parce qu'il ne sait pas combien devrait faire le total. Il
@@ -248,25 +259,8 @@ blocs:
             figures:
               - nom: vcu-dast-boite-noire.svg
                 legende: "L'outil interroge, l'application répond : aucune ligne de code n'est lue, et trois défauts restent invisibles"
-            code:
-              - titre: "Le balayage de base de ZAP, relevé dans sa documentation le 10 décembre 2026"
-                langage: bash
-                source: |
-                  # Le balayage passif : une minute d'exploration, puis l'attente de l'analyse.
-                  # La documentation précise qu'il ne mène aucune attaque réelle.
-                  docker run -t ghcr.io/zaproxy/zaproxy:stable \
-                    zap-baseline.py -t https://laboratoire.interne.exemple
-
-                  # -I : ne pas échouer sur un avertissement, le temps de trier les premiers.
-                  # -r : écrire le rapport complet en HTML dans un fichier.
-                  # -c : donner un fichier de règles, pour passer une règle en IGNORE ou en FAIL.
-
-                  # Codes de sortie documentés :
-                  #   0  aucune règle en échec
-                  #   1  au moins une règle en échec
-                  #   2  des avertissements, aucun échec
-                  #   3  autre problème, par exemple la cible injoignable
-                  # Le 2 est celui qui pose la question de la séance 04 : bloquant, ou informatif ?
+              - nom: vcu-demande-balayage-de-base.svg
+                legende: "La demande de balayage bornée au laboratoire, et ce qu'on vérifie : l'adresse visée, l'issue rendue, le rapport, les pages jamais atteintes"
           - titre: "L'angle mort que les quatre partagent"
             texte: >-
               Mettez les quatre familles en colonnes et quelques défauts en rangées, et une
@@ -322,7 +316,7 @@ blocs:
               Les quatre pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles ne
               sont pas citées pour l'autorité, mais pour les énoncés précis que cette séance
               reprend : les faiblesses déclarées de l'analyse statique, la définition du balayage
-              depuis l'extérieur, les codes de sortie des deux outils de l'atelier, et l'ordre
+              depuis l'extérieur, les issues que rendent les deux outils de l'atelier, et l'ordre
               dans lequel un guide reconnu range ces contrôles.
             tableaux:
               - titre: "Ce que chaque source apporte à cette séance"
@@ -330,8 +324,8 @@ blocs:
                 lignes:
                   - ["OWASP, « Source Code Analysis Tools », https://community.owasp.org/Source_Code_Analysis_Tools", "Forces de l'analyse statique, et faiblesses déclarées : authentification, contrôle d'accès et cryptographie difficiles à automatiser, beaucoup de faux positifs, configuration hors du code, et un pourcentage relativement faible des défauts identifié automatiquement", "La section sur l'analyse statique, et la rangée vide de la matrice"]
                   - ["OWASP, « Vulnerability Scanning Tools », https://community.owasp.org/Vulnerability_Scanning_Tools", "Un scanner d'application web est un outil automatisé qui balaie l'application normalement depuis l'extérieur, à la recherche de défauts comme le script entre sites et l'injection SQL", "La définition du test dynamique et son angle mort"]
-                  - ["ZAP, « ZAP Baseline Scan », https://www.zaproxy.org/docs/docker/baseline-scan/", "Une minute d'exploration par défaut, attente de l'analyse passive, aucune attaque réelle, et quatre codes de sortie : 0, 1, 2, 3", "L'extrait de commande du test dynamique, et la question du contrôle bloquant"]
-                  - ["Gitleaks, dépôt du projet, https://github.com/gitleaks/gitleaks", "Deux modes distincts, `gitleaks git` sur l'historique et `gitleaks dir` sur des fichiers ; codes de sortie 0, 1 et 126 ; `gitleaks detect` déprécié depuis la version 8.19.0", "L'extrait de commande de la détection de secrets"]
+                  - ["ZAP, « ZAP Baseline Scan », https://www.zaproxy.org/docs/docker/baseline-scan/", "Une minute d'exploration par défaut, attente de l'analyse passive, aucune attaque réelle, un rapport complet en page web sur demande, et quatre issues distinctes : succès, règle en échec, avertissements seuls, autre problème", "La demande de balayage faite à l'agent, et la question du contrôle bloquant"]
+                  - ["Gitleaks, dépôt du projet, https://github.com/gitleaks/gitleaks", "Deux modes distincts, l'un sur l'historique du dépôt, l'autre sur des fichiers et des dossiers ; le masquage de la valeur des secrets dans la sortie ; un succès quand rien n'est trouvé, et un même échec pour une fuite ou une erreur ; l'ancienne commande de détection dépréciée depuis la version 8.19.0", "La demande de détection de secrets faite à l'agent, et ce qu'on vérifie dans ses rapports"]
           - titre: "Résumé de la séance"
             texte: >-
               Un : quatre familles posent quatre questions différentes. L'analyse statique lit le
@@ -379,25 +373,31 @@ blocs:
               rotation le jour même plutôt qu'un commit de suppression et une promesse.
         travaux_pratiques: >-
           Quatre épreuves, trois heures, sur l'application de laboratoire du parcours et sur elle
-          seule. Première, quarante minutes : lancez l'analyse statique de votre langage sur le
-          dépôt, et comptez les alertes. Puis prenez les cinq premières et répondez en une ligne
-          chacune à la question « ce chemin est-il atteignable par un utilisateur ? ». Notez
-          combien des cinq vous n'arrivez pas à trancher.
+          seule, sans taper une commande. Première, quarante minutes : demandez à l'agent de
+          lancer l'analyse statique sur le dépôt et de vous dire combien d'alertes elle rend.
+          Puis demandez-lui d'expliquer en français les cinq premières, chacune avec l'écran ou
+          la page de l'application qu'elle concerne. Répondez vous-même, en une ligne chacune, à
+          la question « ce chemin est-il atteignable par un utilisateur ? ». Notez combien des
+          cinq vous n'arrivez pas à trancher.
 
-          Deuxième, quarante minutes : lancez la détection de secrets dans ses deux modes, sur
-          l'historique puis sur les fichiers, et comparez les deux rapports. Un secret de
-          laboratoire a été posé dans un commit ancien et retiré depuis : le mode fichiers ne le
-          verra pas. Écrivez les deux codes de sortie obtenus, et ce qu'ils ne vous disent pas.
+          Deuxième, quarante minutes : demandez la détection de secrets dans ses deux modes, sur
+          l'historique puis sur les fichiers, valeurs masquées, et comparez les deux rapports. Un
+          secret de laboratoire a été posé dans un commit ancien et retiré depuis : le mode
+          fichiers ne le verra pas. Notez ce que chaque passage a rendu, succès ou échec, et ce
+          que ce résultat ne vous dit pas.
 
-          Troisième, cinquante minutes : lancez l'analyse de composition, et choisissez l'alerte
-          dont le nom vous est le plus inconnu. Remontez la chaîne jusqu'à la dépendance directe
-          qui l'a fait entrer, puis répondez aux deux questions de la séance : la fonction
-          vulnérable est-elle appelée par votre code, et le paquet tourne-t-il sur le serveur ?
+          Troisième, cinquante minutes : demandez l'analyse de composition, et choisissez
+          l'alerte dont le nom vous est le plus inconnu. Demandez à l'agent de vous montrer la
+          chaîne qui l'a fait entrer, jusqu'à la dépendance que le projet a choisie, puis de
+          répondre en français aux deux questions de la séance : la fonction vulnérable est-elle
+          appelée par l'application, et le paquet tourne-t-il sur le serveur ? Exigez qu'il
+          montre d'où il tient chaque réponse.
 
-          Quatrième, trente minutes : lancez le balayage de base contre l'application de
-          laboratoire démarrée en local, sans compte connecté, puis listez trois pages que l'outil
-          n'a jamais atteintes. Ces trois pages sont le périmètre de la séance 02. Terminez par la
-          page de l'angle mort : ce que vos quatre rapports réunis ne couvrent pas.
+          Quatrième, trente minutes : demandez le balayage de base contre l'application de
+          laboratoire démarrée en local, sans compte connecté, ouvrez le rapport dans votre
+          navigateur, puis listez trois pages que l'outil n'a jamais atteintes. Ces trois pages
+          sont le périmètre de la séance 02. Terminez par la page de l'angle mort : ce que vos
+          quatre rapports réunis ne couvrent pas.
         mise_en_situation: >-
           La gérante d'une pharmacie cliente vous transmet le rapport d'un prestataire : quatre-vingts
           alertes, dont onze marquées critiques, et une facture pour les corriger. Elle vous
@@ -417,20 +417,21 @@ blocs:
           consiste à parler des alertes, alors que la vraie question est ce que l'outil a
           regardé et ce qu'il n'a pas regardé.
         livrable: >-
-          Un dossier `controles/` contenant cinq fichiers. Les quatre rapports bruts des quatre
-          familles, tels que les outils les ont écrits, avec le code de sortie de chacun noté en
-          en-tête. Et `angles-morts.md`, qui est la pièce notée : pour chacune des quatre
-          familles, trois lignes disant ce qu'elle lit, ce qu'elle a trouvé sur ce dépôt, et ce
-          qu'elle ne cherche pas, cette dernière ligne appuyée sur la documentation de l'outil
-          avec son adresse.
+          Un dossier « contrôles » contenant cinq pièces. Les quatre rapports des quatre familles,
+          tels que l'agent vous les a rendus, chacun avec une capture de l'écran où se lit ce
+          qu'il a rendu, succès ou échec, et la date. Et la page des angles morts, écrite en
+          français par vous, qui est la pièce notée : pour chacune des quatre familles, trois
+          lignes disant ce qu'elle lit, ce qu'elle a trouvé sur ce dépôt, et ce qu'elle ne
+          cherche pas, cette dernière ligne appuyée sur la documentation de l'outil avec son
+          adresse.
 
-          Le fichier se termine par la liste des défauts qu'aucun des quatre ne couvre sur ce
+          La page se termine par la liste des défauts qu'aucun des quatre ne couvre sur ce
           projet, et par la façon dont vous comptez les trouver autrement.
 
-          Est irrecevable : un rapport sans son code de sortie ; une ligne « ce qu'elle ne cherche
+          Est irrecevable : un rapport sans ce qu'il a rendu ; une ligne « ce qu'elle ne cherche
           pas » rédigée de mémoire, sans adresse de documentation ; une détection de secrets
-          lancée sur les fichiers seulement ; un dossier qui ne nomme aucun défaut hors de portée
-          des quatre outils.
+          lancée sur les fichiers seulement ; un rapport où la valeur d'un secret est lisible ;
+          un dossier qui ne nomme aucun défaut hors de portée des quatre outils.
         quiz:
           - question: "Quatre contrôles sont verts et le caissier d'une pharmacie consulte les ventes d'une autre pharmacie. Pourquoi aucun des quatre ne l'a vu ?"
             options:
@@ -458,7 +459,7 @@ blocs:
             options:
               - "Révoquer la clé chez le fournisseur et la remplacer"
               - "Réécrire l'historique du dépôt pour effacer le commit de mars"
-              - "Ajouter le fichier au `.gitignore` et recommencer"
+              - "Ajouter le fichier à la liste des fichiers ignorés et recommencer"
               - "Attendre le prochain balayage pour confirmer qu'elle a disparu"
             bonnes: [1]
             explication: >-
@@ -486,14 +487,15 @@ blocs:
             explication: >-
               Un paquet présent dans la liste n'est pas forcément un paquet exécuté, et une
               dépendance de construction ou de test ne tourne pas en production. Ces deux
-              réponses ne sont données par aucun outil : elles demandent de lire le code et la
-              configuration de déploiement.
+              réponses ne sont données par aucun outil d'analyse : on les demande à l'agent, qui
+              doit montrer d'où il tient chacune, dans le projet et dans son déploiement.
       - num: "02"
         title: "Tests de sécurité d'API : authentification, autorisation, exposition, limitation de débit"
         contenu: >-
           La séance 01 s'est terminée sur une rangée vide : le droit mal attribué, qu'aucun des
           quatre outils ne cherche. Cette séance la remplit, et elle la remplit avec des tests
-          que vous écrivez. L'OWASP tient une liste dédiée à la sécurité des interfaces de
+          que l'agent écrit à partir des règles que vous lui donnez, et que vous vérifiez à
+          l'écran. L'OWASP tient une liste dédiée à la sécurité des interfaces de
           programmation, ou API : les points d'entrée qu'un autre programme appelle pour lire ou
           modifier vos données. Cette liste est distincte de son Top 10 applicatif, et cinq de ses
           dix entrées parlent d'autorisation ou d'authentification. On en tire quatre familles de tests, une matrice
@@ -502,12 +504,16 @@ blocs:
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
-              Trois objectifs. Un : écrire une matrice rôle par point d'entrée, et la remplir avec
-              les codes de réponse attendus plutôt qu'avec des intentions. Deux : écrire les
-              quatre familles de tests que cette matrice appelle, sur l'authentification,
-              l'autorisation au niveau de l'objet, l'autorisation au niveau de la fonction et les
-              propriétés rendues ou acceptées. Trois : vérifier une limite de débit en mesurant ce
-              qu'elle compte vraiment, et montrer comment elle se contourne.
+              Trois objectifs. Un : écrire, en français et dans un tableau, qui a le droit de quoi
+              dans votre application, rôle par rôle et point d'entrée par point d'entrée, avec la
+              réponse attendue dans chaque case plutôt qu'une intention. C'est le tableau qui
+              permet de dire à un client « une pharmacie ne voit que ses propres ventes, et c'est
+              prouvé ». Deux : faire jouer ce tableau par l'agent, puis lui faire écrire les quatre
+              familles de tests qu'il appelle, sur l'authentification, l'autorisation au niveau de
+              l'objet, l'autorisation au niveau de la fonction et les propriétés rendues ou
+              acceptées, et vérifier vous-même, avec deux comptes, qu'un écart se voit à l'écran.
+              Trois : vérifier une limite de débit en comptant ce qu'elle laisse passer, et
+              montrer comment elle se contourne.
 
               Ce que cette séance ne fera pas : vous apprendre à attaquer une interface. Les
               requêtes de cette séance se jouent contre l'application de laboratoire du parcours,
@@ -520,11 +526,11 @@ blocs:
             texte: >-
               Reprenons le SaaS de la pharmacie. Le caissier changeait un chiffre dans l'adresse
               d'un reçu et voyait les ventes d'une autre pharmacie cliente. Mettons ce défaut par
-              écrit en une seule ligne de test : avec le jeton d'un caissier de la pharmacie 12,
+              écrit en une seule phrase de test : connecté comme caissier de la pharmacie 12,
               demander la vente 4813, qui appartient à la pharmacie 15, et exiger un refus.
 
-              Le test tient en trois lignes et il échoue. C'est tout ce dont l'éditeur avait
-              besoin, et personne ne l'avait écrit. La raison n'est pas la paresse : personne
+              Le test tient en une phrase et il échoue. C'est tout ce dont l'éditeur avait
+              besoin, et personne ne l'avait demandé. La raison n'est pas la paresse : personne
               n'avait écrit la règle « une pharmacie ne voit que ses propres ventes ». Elle paraissait
               évidente. Or les règles évidentes sont justement celles que l'on ne teste pas. Ce
               sont aussi celles que l'agent n'implémente pas, parce qu'il ne devine pas une
@@ -613,7 +619,8 @@ blocs:
               requête est bien formée. Seul l'identifiant demandé n'appartient pas à la personne
               connectée, et c'est la seule chose que le code ne vérifie pas. La page de l'OWASP
               parle d'un mécanisme de contrôle d'accès qui s'implémente au niveau du code. C'est
-              donc là qu'il faut le chercher : dans chaque fonction, une par une.
+              donc dans chaque fonction que l'agent doit poser la vérification, une par une, et
+              c'est un test joué avec deux comptes qui vous prouve qu'il l'a fait.
 
               Ses recommandations se transposent directement. Un mécanisme d'autorisation unique,
               appuyé sur les rôles et la hiérarchie, appelé par tout le monde au lieu d'être
@@ -648,7 +655,8 @@ blocs:
               supposez pas qu'un point d'entrée est ordinaire ou réservé à l'administration en
               vous fiant à son chemin. Autrement dit, un chemin qui ne contient pas le mot
               « admin » n'est pas pour autant un chemin public, et le contraire est tout aussi
-              faux. Le rôle se lit dans le code de la fonction, pas dans son adresse.
+              faux. Le rôle se vérifie dans la fonction elle-même, pas dans son adresse, et c'est
+              un essai fait avec le compte d'un autre rôle qui le prouve.
             figures:
               - nom: vcu-bfla-une-methode.svg
                 legende: "Deux scénarios de l'OWASP : on change la méthode ou on devine le chemin, et la fonction répond"
@@ -687,7 +695,7 @@ blocs:
               requête, comme l'envoi de messages, de courriels, ou une validation biométrique.
               C'est là que l'absence de limite ne produit pas une panne, mais une facture.
 
-              Les trois scénarios de la page sont à connaître. Le premier : un script rejoue des
+              Les trois scénarios de la page sont à connaître. Le premier : un automate rejoue des
               dizaines de milliers de fois la demande d'oubli de mot de passe, et le fournisseur
               envoie autant de messages payants. Le deuxième est le plus instructif, parce qu'il
               casse une limite correctement posée : l'attaquant range un grand nombre
@@ -729,47 +737,35 @@ blocs:
               est d'en avoir deux selon le point d'entrée, parce qu'alors la différence elle-même
               renseigne l'attaquant.
 
-              La matrice se remplit une fois et se rejoue à chaque pull request. La séance 04 dira
-              à quelle étape de la chaîne la placer. Retenez pour l'instant qu'elle n'a de valeur
-              que rejouée : le défaut qu'elle attrape est celui qu'une modification innocente
-              réintroduit six mois plus tard.
+              La matrice se remplit une fois et se rejoue à chaque pull request, c'est-à-dire à
+              chaque demande de fusion. La séance 04 dira à quelle étape de la chaîne la placer.
+              Retenez pour l'instant qu'elle n'a de valeur que rejouée : le défaut qu'elle attrape
+              est celui qu'une modification innocente réintroduit six mois plus tard.
+
+              La première fois, vous la faites jouer par l'agent, et vous ne lui demandez rien
+              d'autre. Vous lui donnez la matrice et le cahier, vous lui demandez de jouer chaque
+              case sur l'application de laboratoire, et sur elle seule, avec trois comptes,
+              anonyme, caissier et gérante, et de vous rendre un tableau en français : la case, la
+              réponse attendue, la réponse obtenue. Vous précisez qu'il ne corrige rien : un écart
+              corrigé avant d'être noté ne peut plus servir de test.
+
+              Puis vous vérifiez un écart de vos propres yeux, parce qu'un tableau se recopie et
+              qu'un écran ne ment pas. Connecté comme caissier de la pharmacie 12, vous ouvrez le
+              reçu d'une de ses ventes, vous changez le numéro dans l'adresse pour celui d'une vente
+              de la pharmacie 15, et vous regardez ce que la page affiche. Si elle affiche la vente,
+              l'écart est réel, et vous en gardez la capture.
             figures:
               - nom: vcu-matrice-role-point-d-entree.svg
-                legende: "Une matrice rôle par point d'entrée : chaque case est un test, et le code attendu est écrit"
-            code:
-              - titre: "La matrice jouée à la main, avant d'être jouée par la suite de tests"
-                langage: bash
-                source: |
-                  # Trois jetons obtenus une fois pour toutes, sur l'application de laboratoire.
-                  ANON=""
-                  CAISSIER="$(cat jetons/caissier-pharmacie-12.txt)"
-                  GERANTE="$(cat jetons/gerante.txt)"
-
-                  # Une fonction qui ne rend que le code de réponse : c'est tout ce que la matrice veut.
-                  code() {
-                    curl -s -o /dev/null -w '%{http_code}' \
-                      -H "Authorization: Bearer $1" "http://localhost:8000$2"
-                  }
-
-                  # Une vente de sa pharmacie : 200 attendu pour le caissier, 401 pour l'anonyme.
-                  code "$CAISSIER"    /ventes/4812
-                  code "$ANON"    /ventes/4812
-
-                  # La vente d'une autre pharmacie cliente : c'est la case qui a échoué dans le SaaS.
-                  code "$CAISSIER"    /ventes/4813
-
-                  # Une fonction réservée à la gérante : on change de rôle, pas d'identifiant.
-                  code "$CAISSIER"    /gestion/personnel
-                  code "$GERANTE" /gestion/personnel
-
-                  # Un 200 là où la matrice attend 403 est une faille, et la ligne suffit à le dire.
+                legende: "Une matrice rôle par point d'entrée : chaque case est un test, et la réponse attendue est écrite"
+              - nom: vcu-matrice-jouee-par-l-agent.svg
+                legende: "La demande qui fait jouer la matrice par l'agent sans rien corriger, et l'écart qu'on rejoue soi-même à l'écran avec le compte du caissier"
           - titre: "Trois pièges de cette séance"
             texte: >-
               Le premier : tester l'autorisation avec un seul compte. Un test joué avec le compte
               de la gérante passe toujours, et il ne prouve rien. La forme minimale d'un test
               d'autorisation demande deux comptes et deux réponses différentes attendues. Si votre
-              jeu d'essai ne contient qu'un utilisateur, le travail commence par en créer un
-              second, et c'est une demi-heure bien dépensée.
+              jeu d'essai ne contient qu'un utilisateur, le travail commence par demander à
+              l'agent d'en créer un second, et c'est une demi-heure bien dépensée.
 
               Le deuxième : demander à l'agent d'écrire ces tests à partir du code. Il les
               écrira, et ils passeront tous. Il aura lu dans le code ce que l'application fait, et
@@ -838,25 +834,30 @@ blocs:
               existe, demandez ce qu'elle compte. Des requêtes, des opérations, des envois, des
               dépenses ? La réponse dit d'avance par où elle se contourne.
         travaux_pratiques: >-
-          Quatre épreuves, trois heures, sur l'application de laboratoire et sur elle seule.
-          Première, quarante minutes : écrivez la matrice. Trois rôles au moins, huit points
-          d'entrée au moins, et un code de réponse attendu dans chaque case. Marquez d'une croix
-          les cases où vous avez hésité : ce sont des règles métier manquantes, et vous les
-          écrirez avant de tester.
+          Quatre épreuves, trois heures, sur l'application de laboratoire et sur elle seule, sans
+          taper une commande. Première, quarante minutes : écrivez la matrice, en français, dans
+          un tableau. Trois rôles au moins, huit points d'entrée au moins, et une réponse
+          attendue dans chaque case. Marquez d'une croix les cases où vous avez hésité : ce sont
+          des règles métier manquantes, et vous les écrirez avant de tester.
 
-          Deuxième, quarante minutes : jouez la matrice à la main, avec deux comptes réels et le
-          cas anonyme. Notez les écarts entre attendu et obtenu, sans encore corriger. Un écart
-          dont vous ne comprenez pas la cause se note aussi : c'est souvent le plus intéressant.
+          Deuxième, quarante minutes : faites jouer la matrice par l'agent, avec deux comptes
+          réels et le cas anonyme, avec la demande de la séance, sans rien corriger. Rejouez
+          vous-même à l'écran au moins un écart, connecté avec le compte concerné, et gardez la
+          capture. Un écart dont vous ne comprenez pas la cause se note aussi : c'est souvent le
+          plus intéressant.
 
-          Troisième, cinquante minutes : transformez les écarts en tests automatisés, dans la
-          suite de la partie VI. La contrainte est stricte : chaque test se dérive de la matrice
-          et du cahier, et vous n'ouvrez pas le code de l'application pendant que vous les
-          écrivez. Vérifiez qu'ils échouent avant la correction, et seulement ensuite corrigez.
+          Troisième, cinquante minutes : demandez à l'agent de transformer les écarts en tests
+          automatiques, dans la suite de la partie VI. La contrainte est stricte : vous lui donnez
+          la matrice et le cahier, et vous lui interdisez d'ouvrir le code de l'application pour
+          écrire les tests. Demandez-lui la liste des tests en français, une phrase par test.
+          Vérifiez sur la page de la demande de fusion qu'ils échouent avant la correction, et
+          seulement ensuite demandez la correction, puis vérifiez qu'ils passent.
 
           Quatrième, trente minutes : prenez le point d'entrée qui déclenche un envoi, un message
-          ou un courriel, et mesurez combien d'envois vous obtenez en une minute. Comparez au
-          nombre que vous croyiez avoir autorisé. Si l'interface accepte des lots, essayez le
-          deuxième scénario de l'entrée 4 : la même opération répétée dans une seule requête.
+          ou un courriel, et demandez à l'agent de compter combien d'envois l'application de
+          laboratoire accepte en une minute. Comparez au nombre que vous croyiez avoir autorisé.
+          Si l'interface accepte des lots, demandez-lui d'essayer le deuxième scénario de
+          l'entrée 4 : la même opération répétée dans une seule requête.
         mise_en_situation: >-
           La gérante d'une pharmacie cliente vous écrit un dimanche soir : un paiement mobile
           money de trente-huit mille francs, destiné à un de ses fournisseurs, est arrivé sur le
@@ -866,30 +867,34 @@ blocs:
           La mauvaise réponse est de lancer un balayage et d'attendre. Le balayage de la séance 01
           ne voit pas les droits, c'est acquis, et il ne dira rien ce soir.
 
-          Ce qui se fait en une heure : prenez le compte du caissier qui a reçu le paiement,
-          donnez-vous son jeton sur une copie de la base, et jouez la matrice avec lui. Quatre
-          cases suffisent : une vente de sa pharmacie, une vente d'une autre pharmacie, la
-          validation d'un paiement mobile money, et la liste des pharmacies clientes. Si l'une des trois dernières rend 200, vous avez la réponse,
-          et vous l'avez obtenue avec une ligne de commande.
+          Ce qui se fait en une heure : demandez à l'agent de préparer une copie de la base où le
+          compte du caissier qui a reçu le paiement existe, et faites-lui jouer la matrice avec
+          ce compte. Quatre cases suffisent : une vente de sa pharmacie, une vente d'une autre
+          pharmacie, la validation d'un paiement mobile money, et la liste des pharmacies
+          clientes. Si l'une des trois dernières est acceptée, vous avez la réponse, et vous la
+          rejouez vous-même à l'écran pour en garder la capture.
 
           Le piège ici n'est pas le diagnostic. C'est la tentation de corriger avant d'avoir écrit
           le test. Or seul le test écrit d'abord empêchera la même faille de revenir au prochain
           lot. C'est aussi lui que vous montrerez à la gérante pour prouver que c'est réglé.
         livrable: >-
-          Un dossier `api/` contenant trois fichiers. `matrice.md` : la matrice complète, trois
-          rôles au moins et huit points d'entrée au moins, chaque case portant un code de réponse
-          attendu et la règle du cahier qui le justifie. `ecarts.md` : les écarts relevés en
-          jouant la matrice à la main, avec la requête exacte et la réponse obtenue.
-          `tests/` : les tests automatisés qui couvrent les quatre familles de la séance,
-          authentification, autorisation d'objet, autorisation de fonction, propriétés.
+          Un dossier « interface » contenant quatre pièces, toutes en français. La matrice
+          complète, trois rôles au moins et huit points d'entrée au moins, chaque case portant
+          une réponse attendue et la règle du cahier qui la justifie. Les écarts relevés quand
+          l'agent a joué la matrice, chacun avec la case, la réponse attendue, la réponse
+          obtenue, et la capture d'au moins un écart rejoué par vous à l'écran. La liste des
+          tests automatiques que l'agent a écrits, une phrase par test, couvrant les quatre
+          familles de la séance, authentification, autorisation d'objet, autorisation de
+          fonction, propriétés, avec la capture de la vérification rouge avant correction et
+          verte après.
 
-          Un quatrième fichier, `debit.md`, porte la mesure : le nombre d'envois obtenus en une
+          Une quatrième pièce porte la mesure du débit : le nombre d'envois obtenus en une
           minute, le nombre autorisé en théorie, et la façon dont la limite se contourne si elle
           se contourne.
 
           Est irrecevable : une matrice dont une case dit « ça dépend » sans règle écrite en face ;
-          un test d'autorisation joué avec un seul compte ; un test écrit après lecture du code de
-          l'application plutôt qu'à partir du cahier ; une limite de débit déclarée vérifiée sans
+          un test d'autorisation joué avec un seul compte ; des tests que l'agent a tirés du code
+          de l'application plutôt que du cahier ; une limite de débit déclarée vérifiée sans
           un nombre mesuré.
         quiz:
           - question: "Pourquoi l'OWASP maintient-il une liste d'API distincte de son Top 10 applicatif ?"
@@ -961,11 +966,14 @@ blocs:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
               Trois objectifs. Un : lire une note de sévérité pour ce qu'elle est, en nommant le
-              groupe de métriques dont elle vient et ce qu'elle ne contient pas. Deux : poser les
-              quatre questions du tri dans l'ordre, et savoir laquelle des quatre vous est donnée
-              par un outil, laquelle par une source publique, et lesquelles par personne. Trois :
-              rendre une décision en un mot qui engage une échéance, et écrire la ligne qui la
-              rouvrirait.
+              groupe de métriques dont elle vient et ce qu'elle ne contient pas. Vous ne vous
+              laisserez plus vendre, ni ne vendrez, une facture de correctifs sur la seule foi
+              d'un rapport. Deux : poser les quatre questions du tri dans l'ordre, et savoir
+              laquelle des quatre vous est donnée par un outil, laquelle par une source publique,
+              lesquelles par personne, et ce que l'agent peut rassembler pour vous. Trois : rendre
+              une décision en un mot qui engage une échéance, et écrire la ligne qui la
+              rouvrirait. C'est ce qui transforme quatre-vingts alertes en une demi-journée de
+              travail que vous savez défendre devant la personne qui paie.
 
               Ce que cette séance ne fera pas : vous donner un seuil. Aucun chiffre ne dit « au
               dessus de sept, on corrige », et toute personne qui vous donne ce seuil n'a pas lu
@@ -1092,8 +1100,10 @@ blocs:
             texte: >-
               La troisième question est la plus rentable, et c'est pour cela qu'elle est posée en
               troisième : quand elle répond non, les deux premières ne servent plus. Elle se
-              décompose en trois sous-questions, qui se répondent en lisant le code et le
-              déploiement, et non le rapport.
+              décompose en trois sous-questions, dont la réponse est dans le code et le
+              déploiement, et non dans le rapport. Vous ne les lisez pas vous-même : vous les posez
+              à l'agent, et vous exigez qu'il montre en français d'où il tient chaque réponse,
+              quel écran, quelle page, quel compte.
 
               Le code vulnérable est-il appelé ? Une bibliothèque installée dont vous n'appelez
               aucune fonction vulnérable est une ligne à noter, pas une urgence. Tourne-t-il sur le
@@ -1194,13 +1204,18 @@ blocs:
               travail d'instruction : retrouver si la fonction vulnérable est appelée, lister les
               chemins qui mènent au paquet, rassembler les notes EPSS, dire si la faille est au
               catalogue. C'est beaucoup, et c'est précisément ce qu'on ne fait jamais faute de
-              temps.
+              temps. La demande tient en une phrase par alerte : montre-moi où cette bibliothèque
+              est appelée, si elle tourne sur le serveur ou seulement pour les tests, sa note EPSS
+              du jour et sa présence au catalogue, et ne décide rien.
 
               Le troisième : trier une fois. Une fiche de tri a une durée de validité, et elle est
               courte : la note EPSS bouge, le catalogue s'allonge, et votre déploiement change.
               Relisez les fiches classées « suivre » au début de chaque lot, en ne regardant qu'une
               chose, la septième ligne. Cela prend dix minutes et c'est la différence entre un tri
               et un classement.
+            figures:
+              - nom: vcu-ce-qui-se-delegue-dans-le-tri.svg
+                legende: "Le travail d'instruction se demande à l'agent ; l'exposition chez vous, l'impact, la décision et la ligne qui la rouvrirait restent à vous"
           - titre: "Sources de la séance"
             texte: >-
               Les cinq pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles sont
@@ -1263,14 +1278,16 @@ blocs:
           classez-les sur la seule donnée dont vous disposez, la sévérité. Gardez cette liste de
           côté, telle quelle : elle servira de point de comparaison à la fin.
 
-          Deuxième, cinquante minutes : pour chacune des dix, répondez à la question
-          d'exposition, en lisant le code et la configuration de déploiement, et non le rapport.
-          Trois réponses par alerte : la fonction vulnérable est-elle appelée, le paquet tourne-t-il
-          sur le serveur, qui peut atteindre le chemin. Notez les alertes que cette seule question
-          fait tomber.
+          Deuxième, cinquante minutes : pour chacune des dix, posez la question d'exposition à
+          l'agent, avec la demande de la séance, et exigez qu'il montre d'où il tient chaque
+          réponse. Trois réponses par alerte : la fonction vulnérable est-elle appelée, le paquet
+          tourne-t-il sur le serveur, qui peut atteindre le chemin. La troisième, vous la vérifiez
+          vous-même à l'écran : connecté avec le compte du rôle concerné, l'écran qui mène au
+          chemin est-il accessible ? Notez les alertes que cette seule question fait tomber.
 
-          Troisième, quarante minutes : pour les alertes qui restent, relevez ce que les deux
-          sources publiques disent de leur exploitation, et notez la date du relevé. Puis
+          Troisième, quarante minutes : pour les alertes qui restent, demandez à l'agent ce que
+          les deux sources publiques disent de leur exploitation, ouvrez vous-même la page du
+          catalogue pour au moins une d'entre elles, et notez la date du relevé. Puis
           choisissez votre vocabulaire de décision, quatre termes au plus, et écrivez en face de
           chaque terme l'échéance qu'il engage.
 
@@ -1300,21 +1317,22 @@ blocs:
           corrigeant le code. Le vendredi soir, la bonne mesure est souvent de fermer le chemin ;
           la correction du code vient le lundi.
         livrable: >-
-          Un dossier `tri/` contenant trois fichiers. `vocabulaire.md` : les quatre termes au plus
-          de votre vocabulaire de décision, et en face de chacun l'échéance qu'il engage et qui
-          s'en saisit. `fiches/` : une fiche de sept lignes par alerte triée, dix au moins, dont
-          les trois les plus urgentes entièrement remplies. `avant-apres.md` : la liste des dix
-          alertes classées par sévérité seule, la liste finale, et trois lignes qui expliquent les
-          écarts.
+          Un dossier « tri » contenant trois pièces, toutes en français. Le vocabulaire : les
+          quatre termes au plus de votre vocabulaire de décision, et en face de chacun l'échéance
+          qu'il engage et qui s'en saisit. Les fiches : une fiche de sept lignes par alerte
+          triée, dix au moins, dont les trois les plus urgentes entièrement remplies. L'avant et
+          l'après : la liste des dix alertes classées par sévérité seule, la liste finale, et
+          trois lignes qui expliquent les écarts.
 
           Chaque fiche porte la date du relevé des sources publiques, parce qu'une note de
           probabilité et un catalogue bougent et qu'une fiche sans date n'est plus vérifiable.
 
           Est irrecevable : une fiche sans la ligne « ce qui changerait l'avis » ; une réponse
-          d'exposition qui ne cite ni un fichier de code ni un fichier de déploiement ; un impact
-          métier rédigé par vous plutôt que recueilli auprès de quelqu'un ; un vocabulaire de
-          décision dont un terme ne porte pas d'échéance ; un classement final identique au
-          classement par sévérité, sans une ligne expliquant pourquoi le tri n'a rien changé.
+          d'exposition qui ne dit pas d'où elle vient, l'écran, la page ou le compte que l'agent
+          a montrés ; un impact métier rédigé par vous plutôt que recueilli auprès de quelqu'un ;
+          une décision prise par l'agent ; un vocabulaire de décision dont un terme ne porte pas
+          d'échéance ; un classement final identique au classement par sévérité, sans une ligne
+          expliquant pourquoi le tri n'a rien changé.
         quiz:
           - question: "Que dit le guide d'utilisation de CVSS 4.0 à propos de la note de base ?"
             options:
@@ -1382,18 +1400,24 @@ blocs:
           met en chaîne. Une porte est un moment où un contrôle peut arrêter un changement. Quatre
           portes, quatre budgets de temps, et une règle qui décide à quelle porte chaque contrôle
           se place : la vitesse exigée et le bruit toléré, c'est-à-dire le nombre de fausses
-          alertes accepté. On apprend aussi pourquoi un crochet local, un script que git lance
-          sur votre poste, ne fait pas le même travail qu'une porte serveur. Et pourquoi un
-          contrôle ne devient bloquant que le jour où son taux de bruit est connu.
+          alertes accepté. On apprend aussi pourquoi un crochet local, un contrôle que votre
+          poste lance tout seul à chaque commit, c'est-à-dire à chaque enregistrement d'un
+          changement, ne fait pas le même travail qu'une porte serveur. Et pourquoi un contrôle
+          ne devient bloquant que le jour où son taux de bruit est connu. Vous n'écrirez aucune
+          configuration : vous la demanderez à l'agent, avec un budget de temps par porte, et
+          vous la vérifierez chronomètre en main et sur la page de la demande de fusion.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
               Trois objectifs. Un : placer chacun des contrôles des séances 01 et 02 à une porte,
               et justifier ce placement par le temps qu'il prend et le bruit qu'il fait, non par
-              l'habitude. Deux : écrire la configuration qui joue les mêmes crochets sur la
-              machine du développeur et dans la chaîne d'intégration, à partir d'un seul fichier.
+              l'habitude. Deux : faire poser par l'agent les mêmes crochets sur le poste et dans
+              la chaîne d'intégration, à partir d'un seul fichier, puis prouver devant témoin que
+              la porte serveur arrête une fausse clé même quand le poste l'a laissée passer.
               Trois : décider, contrôle par contrôle, ce qui bloque une fusion et ce qui informe,
-              et savoir à quelle condition un contrôle informatif devient bloquant.
+              et savoir à quelle condition un contrôle informatif devient bloquant. Vous pourrez
+              alors dire à un client ce qui est vérifié sur son projet, à quel moment, et le lui
+              montrer sur une page.
 
               Ce que cette séance ne fera pas : vous donner un modèle de chaîne à recopier. La
               forme d'une chaîne dépend de votre hébergeur et de votre langage. Le partage du
@@ -1474,8 +1498,8 @@ blocs:
             texte: >-
               C'est la distinction que l'atelier de Bouaké avait manquée, et elle n'est pas une
               question de confiance dans l'équipe. Un crochet de pré-commit tourne sur la machine
-              du développeur. Il faut qu'une commande l'y ait installé, et rien ne garantit
-              qu'elle a été lancée sur le poste réinstallé la semaine dernière. Il existe une
+              du développeur. Il faut l'y avoir installé, et rien ne garantit qu'on l'a fait sur
+              le poste réinstallé la semaine dernière. Il existe une
               option pour le sauter, et elle sert à de vraies choses, comme finir un commit de
               sauvegarde avant de rentrer. Et son absence ne produit aucun message.
 
@@ -1502,69 +1526,48 @@ blocs:
               chaque crochet a besoin, quel que soit leur langage, ce qui évite d'exiger la même
               installation sur chaque poste.
 
-              Sa configuration tient dans un fichier versionné, `.pre-commit-config.yaml`. Toute
-              la séance repose sur ce fichier unique. La commande `pre-commit install` écrit les
-              scripts dans le dossier des crochets du dépôt, et sa sortie le dit explicitement.
-              La commande `pre-commit run --all-files` joue tous les crochets sur tous les
-              fichiers. La documentation la recommande à deux moments précis : quand on ajoute un
-              crochet, et dans une chaîne d'intégration.
+              Sa configuration tient dans un seul fichier, rangé dans le dépôt avec le reste du
+              projet, et toute la séance repose sur ce fichier unique. Sur chaque poste, les
+              crochets s'installent une fois, puis tournent à chaque commit sur les fichiers
+              modifiés. La documentation décrit aussi une façon de jouer tous les crochets sur tous
+              les fichiers du dépôt, et elle la recommande à deux moments précis : quand on ajoute
+              un crochet, et dans une chaîne d'intégration.
 
               Cette dernière phrase est la réponse au problème de Bouaké. La même configuration est
               jouée à la porte serveur, sur le dépôt entier, et là personne ne la saute. Le
               crochet local devient alors ce qu'il doit être : un gain de temps, pas une garantie.
 
-              Deux détails de la documentation servent à affiner. La clé `stages` dit à quel
-              moment un crochet se déclenche. Depuis la version 3.2.0, ses valeurs sont les noms
-              des crochets de git, dont `pre-commit`, `pre-push`, `pre-merge-commit`,
-              `commit-msg` et `prepare-commit-msg`. Ensuite, `manual` est un étage particulier
-              qu'aucun crochet de git ne déclenche. Il se joue à la demande, par
-              `pre-commit run --hook-stage manual`. C'est exactement ce qu'il faut pour un
-              contrôle trop lent pour le commit, mais utile avant une livraison.
+              Deux détails de la documentation servent à affiner. Chaque crochet porte un étage,
+              qui dit à quel moment il se déclenche ; depuis la version 3.2.0, les étages portent
+              les noms des moments que git connaît, parmi lesquels avant un commit, avant un envoi
+              et avant une fusion. Et il existe un étage manuel, qu'aucun de ces moments ne déclenche : il se
+              joue à la demande. C'est exactement ce qu'il faut pour un contrôle trop lent pour le
+              commit, mais utile avant une livraison, comme la matrice des droits de la séance 02.
+
+              Vous n'écrivez rien de tout cela. Vous demandez à l'agent la configuration unique, en
+              lui donnant le budget de chaque porte comme une contrainte : au commit, la détection
+              de secrets et la mise en forme, rien d'autre ; la matrice des droits dans l'étage
+              manuel ; la version de chaque outil figée, parce qu'un crochet dont la version flotte
+              change de comportement sans que personne ne l'ait décidé ; la valeur de tout secret
+              masquée ; et la même configuration jouée sur tout le dépôt à chaque demande de
+              fusion. Vous lui demandez ensuite d'expliquer chaque crochet en une phrase, avec son
+              moment et sa version. Puis vous vérifiez deux choses qui ne se lisent pas dans sa
+              réponse : un commit ordinaire, chronomètre en main, prend quelques secondes ; et la
+              vérification apparaît d'elle-même sur la page de la demande de fusion.
+
+              Reste l'épreuve qui prouve la porte serveur, et c'est la seule qui compte. Vous
+              demandez à l'agent, sur une branche d'essai, d'enregistrer une fausse clé en sautant
+              les crochets, puis d'ouvrir une demande de fusion. Le poste la laisse passer, sans un
+              message. Sur la page de la demande, la vérification doit passer au rouge et nommer le
+              fichier de la fausse clé, valeur masquée. Vous gardez la capture, avant et après. Si
+              rien ne l'arrête, votre garantie était un confort.
             figures:
               - nom: vcu-pre-commit-et-ci.svg
                 legende: "Un seul fichier de configuration, deux endroits où il se joue, et deux portées différentes"
-            code:
-              - titre: ".pre-commit-config.yaml, trois crochets rapides et un étage manuel"
-                langage: yaml
-                source: |
-                  # Les clés et les noms d'étapes sont ceux de la documentation de pre-commit,
-                  # relevés le 10 décembre 2026. La version du dépôt de crochets se fige dans
-                  # « rev » : un crochet dont la version flotte change de comportement sans commit.
-                  repos:
-                    - repo: https://github.com/gitleaks/gitleaks
-                      rev: v8.24.2
-                      hooks:
-                        - id: gitleaks
-                          # Pas de « stages » : l'étage par défaut suffit, et c'est le pré-commit.
-
-                    - repo: local
-                      hooks:
-                        - id: format
-                          name: Mise en forme du code
-                          entry: ./outils/formater.sh
-                          language: script
-                          pass_filenames: true
-
-                        - id: matrice-api
-                          name: Matrice des droits de la séance 02
-                          entry: ./outils/matrice.sh
-                          language: script
-                          pass_filenames: false
-                          # Trop lent pour un commit : on le range dans l'étage manuel, qu'aucun
-                          # crochet de git ne déclenche, et la chaîne l'appelle explicitement.
-                          stages: [manual]
-              - titre: "Les trois commandes, et ce que chacune joue"
-                langage: bash
-                source: |
-                  # Sur la machine du développeur, une fois : les scripts entrent dans le dépôt.
-                  pre-commit install
-
-                  # À la porte serveur : tous les crochets, tous les fichiers du dépôt.
-                  # La documentation recommande cette forme en intégration continue.
-                  pre-commit run --all-files
-
-                  # L'étage manuel, celui des contrôles trop lents pour un commit.
-                  pre-commit run --hook-stage manual matrice-api
+              - nom: vcu-demande-de-crochets.svg
+                legende: "La demande faite à l'agent, avec le budget de temps comme contrainte, et les quatre vérifications : moment et version de chaque crochet, chronomètre, page de la demande de fusion"
+              - nom: vcu-epreuve-de-contournement.svg
+                legende: "Une fausse clé, des crochets sautés exprès : le poste laisse passer, la porte serveur arrête, et la capture en garde la preuve"
           - titre: "Bloquant ou informatif, et la règle qui départage"
             texte: >-
               Un contrôle bloquant empêche une fusion. Un contrôle informatif écrit un commentaire
@@ -1638,7 +1641,8 @@ blocs:
             texte: >-
               Les trois sources ci-dessous ont été ouvertes et lues le 10 décembre 2026. Les deux
               premières sont citées pour des énoncés vérifiables : l'ordre dans lequel un guide
-              reconnu range les contrôles, et les commandes exactes d'un gestionnaire de crochets.
+              reconnu range les contrôles, et ce que la documentation d'un gestionnaire de
+              crochets recommande.
               La troisième est reprise d'une partie antérieure, pour sa conclusion et non pour ses
               chiffres.
             tableaux:
@@ -1646,7 +1650,7 @@ blocs:
                 entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
                 lignes:
                   - ["OWASP DevSecOps Guideline, https://owasp.github.io/www-project-devsecops-guideline/latest/", "Son chapitre 1, « Pre-commit », ne contient que la gestion des secrets et l'analyse de style ; son chapitre 2, « Vulnerability Scanning », contient l'analyse statique, dynamique, interactive, la composition, l'infrastructure et les conteneurs ; son chapitre 3 traite la conformité", "Le placement des contrôles aux quatre portes"]
-                  - ["pre-commit, https://pre-commit.com/", "Un gestionnaire de paquets multi-langage pour crochets de pré-commit ; configuration dans `.pre-commit-config.yaml` ; `pre-commit install` écrit les scripts dans le dossier des crochets ; `pre-commit run --all-files` joue tous les crochets sur tous les fichiers, recommandé à l'ajout d'un crochet et en intégration continue ; la clé `stages` prend les noms des crochets git depuis la version 3.2.0, et `manual` se joue par `pre-commit run --hook-stage manual`", "La section sur le fichier unique, et ses deux extraits"]
+                  - ["pre-commit, https://pre-commit.com/", "Un gestionnaire de paquets multi-langage pour crochets de pré-commit ; une configuration unique rangée dans le dépôt ; une installation des crochets sur chaque poste ; une façon de jouer tous les crochets sur tous les fichiers, recommandée à l'ajout d'un crochet et en intégration continue ; des étages qui portent les noms des moments de git depuis la version 3.2.0, et un étage manuel joué à la demande", "La section sur le fichier unique, la demande faite à l'agent, et l'épreuve de contournement"]
                   - ["Forsgren, Humble, Kim, « Accelerate », IT Revolution, 2018, https://itrevolution.com/product/accelerate/", "Les équipes qui livrent par petits lots fréquents sont à la fois plus rapides et plus stables : il n'y a pas d'arbitrage à faire entre vitesse et sûreté", "La section sur le coût du retard"]
           - titre: "Résumé de la séance"
             texte: >-
@@ -1665,10 +1669,11 @@ blocs:
               se contourne pas. Le crochet sert le confort, la porte sert la garantie, et un
               projet sérieux a les deux.
 
-              Quatre : un seul fichier décrit les deux endroits. La commande qui joue tous les
-              crochets sur tous les fichiers est celle que la documentation recommande en
-              intégration continue, et l'étage manuel accueille les contrôles trop lents pour un
-              commit.
+              Quatre : un seul fichier décrit les deux endroits, et c'est l'agent qui l'écrit,
+              sous la contrainte du budget de temps. Jouer tous les crochets sur tous les fichiers
+              est ce que la documentation recommande en intégration continue, et l'étage manuel
+              accueille les contrôles trop lents pour un commit. La porte serveur se prouve par
+              une fausse clé poussée en sautant les crochets, qu'elle doit arrêter.
 
               Cinq : un contrôle devient bloquant le jour où son taux de bruit est connu, et pas
               avant, parce qu'un contrôle qui bloque sur du bruit sera désactivé définitivement.
@@ -1687,20 +1692,24 @@ blocs:
               laquelle vous devez pouvoir répondre par un nombre : combien de fausses alertes a-t-il
               produites le mois dernier ? Si vous ne savez pas, il n'est pas prêt à bloquer.
         travaux_pratiques: >-
-          Quatre épreuves, trois heures. Première, trente minutes : chronométrez. Lancez chacun
-          des contrôles des séances 01 et 02 sur le dépôt de laboratoire et notez le temps réel de
-          chacun, en secondes. Vous aurez des surprises dans les deux sens, et ce tableau décide
-          de tout ce qui suit.
+          Quatre épreuves, trois heures, sur le dépôt de laboratoire, sans taper une commande.
+          Première, trente minutes : chronométrez. Demandez à l'agent de lancer un par un les
+          contrôles des séances 01 et 02, et notez le temps réel de chacun, en secondes, montre
+          en main. Vous aurez des surprises dans les deux sens, et ce tableau décide de tout ce
+          qui suit.
 
-          Deuxième, cinquante minutes : écrivez le fichier de configuration unique, avec au moins
-          trois crochets au pré-commit et un dans l'étage manuel. Installez les crochets, puis
-          vérifiez le temps réel d'un commit ordinaire. S'il dépasse une dizaine de secondes,
-          déplacez un crochet et recommencez.
+          Deuxième, cinquante minutes : demandez à l'agent la configuration unique, avec la
+          demande de la séance, au moins trois crochets au pré-commit et un dans l'étage manuel.
+          Faites-lui expliquer chaque crochet en une phrase, avec son moment et sa version.
+          Demandez-lui d'installer les crochets, puis chronométrez un commit ordinaire. S'il
+          dépasse une dizaine de secondes, demandez-lui de déplacer un crochet, et chronométrez
+          de nouveau.
 
-          Troisième, quarante minutes : posez la porte serveur. La même configuration jouée sur le
-          dépôt entier, et le résultat visible sur la demande de fusion. Puis faites l'épreuve qui
-          compte : commettez une fausse clé en sautant les crochets, poussez, et vérifiez que la
-          porte serveur l'arrête.
+          Troisième, quarante minutes : faites poser la porte serveur, la même configuration
+          jouée sur le dépôt entier, et vérifiez que son résultat apparaît sur la page de la
+          demande de fusion. Puis faites l'épreuve qui compte : demandez à l'agent, sur une
+          branche d'essai, d'enregistrer une fausse clé en sautant les crochets et d'ouvrir une
+          demande de fusion, et vérifiez à l'écran que la porte serveur l'arrête.
 
           Quatrième, quarante minutes : remplissez le tableau bloquant contre informatif pour vos
           contrôles, avec en face de chaque ligne informative le nom d'un lecteur et un moment de
@@ -1716,8 +1725,9 @@ blocs:
           Retirer le crochet : vous perdez le confort, et les dix minutes d'attente à chaque faute
           de frappe reviennent.
 
-          La troisième réponse commence par le chronomètre. Mesurez les deux minutes, crochet par
-          crochet, et vous trouverez presque toujours qu'un seul en représente l'essentiel. Celui-là
+          La troisième réponse commence par le chronomètre. Faites jouer les crochets un par un
+          par l'agent et mesurez les deux minutes, crochet par crochet : vous trouverez presque
+          toujours qu'un seul en représente l'essentiel. Celui-là
           descend dans l'étage manuel ou monte à la porte serveur, selon qu'il doit être joué avant
           une livraison ou à chaque fusion. Le pré-commit redescend à quelques secondes, le
           développeur réinstalle les crochets de lui-même, et la garantie n'a pas bougé parce
@@ -1726,19 +1736,20 @@ blocs:
           Le piège de cette situation n'est pas le contournement : c'est de traiter un problème de
           budget de temps comme un problème de discipline.
         livrable: >-
-          Un dossier `chaine/` contenant quatre fichiers. `temps.md` : le temps réel mesuré de
-          chaque contrôle, en secondes, et la porte où il est placé, avec une ligne de
-          justification par placement. `.pre-commit-config.yaml` : la configuration unique, avec au
-          moins un crochet dans l'étage manuel et la version de chaque dépôt de crochets figée.
-          `porte-serveur.md` : la définition de la porte jouée chez l'hébergeur, et la capture de
-          l'épreuve de contournement, c'est-à-dire la fausse clé poussée en sautant les crochets et
-          arrêtée par le serveur. `bloquant.md` : le tableau bloquant contre informatif, avec un
-          nombre de fausses alertes par ligne bloquante et un lecteur nommé par ligne informative.
+          Un dossier « chaîne » contenant quatre pièces, toutes en français. Le tableau des temps :
+          le temps réel mesuré de chaque contrôle, en secondes, et la porte où il est placé, avec
+          une ligne de justification par placement. La configuration : la demande que vous avez
+          faite à l'agent, et son explication crochet par crochet, avec le moment et la version
+          figée de chacun, dont au moins un dans l'étage manuel. La porte serveur : la capture de
+          la vérification sur la page d'une demande de fusion, et les captures de l'épreuve de
+          contournement, avant et après, la fausse clé poussée en sautant les crochets et arrêtée
+          par le serveur. Le tableau bloquant contre informatif, avec un nombre de fausses
+          alertes par ligne bloquante et un lecteur nommé par ligne informative.
 
           Est irrecevable : un placement justifié par l'habitude plutôt que par un temps mesuré ;
-          une configuration dont la version d'un dépôt de crochets flotte ; une porte serveur
-          déclarée sans l'épreuve de contournement ; une ligne bloquante dont le taux de fausses
-          alertes est inconnu ; une ligne informative sans lecteur nommé.
+          une explication où la version d'un crochet n'est pas figée ; une porte serveur déclarée
+          sans l'épreuve de contournement ; une ligne bloquante dont le taux de fausses alertes
+          est inconnu ; une ligne informative sans lecteur nommé.
         quiz:
           - question: "Quels contrôles le guide DevSecOps de l'OWASP place-t-il dans son chapitre « Pre-commit » ?"
             options:
@@ -1762,12 +1773,12 @@ blocs:
               C'est l'histoire de l'atelier de Bouaké : le contrôle existait, était documenté, et
               n'avait pas tourné depuis six semaines. La garantie est à la porte serveur, que
               personne n'installe et que personne ne saute.
-          - question: "Quelle commande la documentation de pre-commit recommande-t-elle en intégration continue ?"
+          - question: "Quelle façon de jouer les crochets la documentation de pre-commit recommande-t-elle en intégration continue ?"
             options:
-              - "`pre-commit install`"
-              - "`pre-commit run --all-files`"
-              - "`pre-commit autoupdate`"
-              - "`pre-commit run --hook-stage manual`"
+              - "Les installer une fois sur chaque poste"
+              - "Jouer tous les crochets sur tous les fichiers du dépôt"
+              - "Mettre à jour la version de chaque crochet avant de les jouer"
+              - "Ne jouer que l'étage manuel"
             bonnes: [2]
             explication: >-
               Elle joue tous les crochets sur tous les fichiers du dépôt, alors qu'un commit
@@ -2216,63 +2227,68 @@ capstone:
   duree_h: 3
   niveau: semi-guide
   contexte: >-
-    La partie VII a modélisé les menaces et relu le code à la main. Cette partie a mis des outils
-    derrière cette relecture, et elle a surtout appris ce que ces outils ne savent pas faire.
+    La partie VII a modélisé les menaces et relu le code avec l'agent. Cette partie a mis des
+    outils derrière cette relecture, et elle a surtout appris ce que ces outils ne savent pas faire.
 
-    Cinq séances ont produit cinq pièces : quatre familles de contrôles lancées et leurs angles
-    morts écrits, une matrice de droits transformée en tests, une méthode de tri avec son
-    vocabulaire de décision, une chaîne à quatre portes avec un fichier de crochets unique, et un
-    agent borné en mode non interactif. Ce jalon les assemble en une chaîne qui tourne vraiment, et
-    en un dossier de tri qu'une personne du métier peut lire.
+    Cinq séances ont produit cinq pièces : quatre familles de contrôles lancées par l'agent et leurs
+    angles morts écrits, une matrice de droits transformée en tests, une méthode de tri avec son
+    vocabulaire de décision, une chaîne à quatre portes posée à partir d'une configuration unique,
+    et une relecture automatique bornée par quatre garde-fous. Ce jalon les assemble en une chaîne
+    qui tourne vraiment, et en un dossier de tri qu'une personne du métier peut lire.
 
-    Deux choses distinguent ce jalon des précédents. La première : ce qui est demandé ici doit
-    tourner, et la preuve est une exécution, pas une configuration. La seconde : le dossier de tri
-    se défend devant quelqu'un, et le barème le sanctionne. Une chaîne verte dont personne ne sait
-    dire ce qu'elle ne regarde pas vaut moins qu'une chaîne partielle dont les limites sont écrites.
+    Vous n'écrirez ni ne lirez aucune ligne de code : tout se demande à l'agent en français, et tout
+    se prouve à l'écran, sur la page de la demande de fusion, dans l'application qui tourne, ou par
+    une capture. Deux choses distinguent ce jalon des précédents. La première : ce qui est demandé
+    ici doit tourner, et la preuve est une exécution constatée, pas une configuration relue. La
+    seconde : le dossier de tri se défend devant quelqu'un, et le barème le sanctionne. Une chaîne
+    verte dont personne ne sait dire ce qu'elle ne regarde pas vaut moins qu'une chaîne partielle
+    dont les limites sont écrites. C'est ce dossier que vous pourrez montrer à un client pour lui
+    dire ce qui est vérifié sur son projet, et ce qui ne l'est pas.
   objectifs:
-    - "Faire tourner les quatre familles de contrôles dans une chaîne, chacune à la porte que son temps mesuré lui assigne"
+    - "Faire tourner les quatre familles de contrôles dans la chaîne, chacune à la porte que son temps mesuré lui assigne"
     - "Prouver qu'une porte serveur ne se contourne pas, en essayant de la contourner devant témoin"
     - "Trier dix alertes réelles par les quatre questions, et rendre une décision qui porte un nom, une date et une condition de révision"
-    - "Borner un agent en chaîne par des options documentées, et lire sa sortie par un script qui regarde d'abord les refus"
+    - "Borner la relecture automatique par les quatre garde-fous, et vérifier sur la page de la demande de fusion que la liste des refus se lit en premier"
     - "Écrire la règle de fusion du projet, et nommer la personne qui relit"
   fonctionnalites:
-    - "Une chaîne de contrôles versionnée dans le dépôt du projet fil rouge, avec un fichier de crochets unique joué aux deux endroits"
-    - "Les tests de droits de la séance 02, dérivés de la matrice et joués à chaque demande de fusion"
+    - "Une chaîne de contrôles rangée dans le dépôt du projet fil rouge, posée par l'agent à partir d'une configuration unique jouée sur le poste et à la porte serveur"
+    - "Les tests de droits de la séance 02, écrits par l'agent à partir de la matrice et du cahier, et joués à chaque demande de fusion"
     - "Un dossier de tri de dix alertes au moins, une fiche de sept lignes par alerte"
-    - "Une relecture automatique bornée, dont la sortie est lue par un script qui décide"
+    - "Une relecture automatique bornée, dont le compte rendu passe en orange quand la liste des refus n'est pas vide, et en rouge quand il y a un constat"
     - "Une page de limites : ce que cette chaîne ne regarde pas, et comment ces défauts seront trouvés autrement"
   stack:
     - "Le dépôt du projet fil rouge, avec la suite de tests de la partie VI et le cahier de la partie III"
-    - "Les quatre familles d'outils de la séance 01, dans les versions que vous avez figées"
+    - "Les quatre familles d'outils de la séance 01, dans les versions figées par l'agent à votre demande"
     - "Un gestionnaire de crochets, et la chaîne d'intégration de votre hébergeur"
-    - "Claude Code en mode non interactif, avec les options relevées en séance 05"
+    - "Claude Code, en conversation pour poser la chaîne, et en relecture automatique avec les quatre garde-fous de la séance 05"
     - "Aucun service payant supplémentaire, et aucun système tiers dans le périmètre de test"
   criteres_acceptation:
-    - "Les quatre familles de contrôles tournent dans la chaîne, et le dossier porte le temps mesuré de chacune en secondes, pas une estimation"
+    - "Les quatre familles de contrôles tournent dans la chaîne, et le dossier porte le temps mesuré de chacune en secondes, chronomètre en main, pas une estimation"
     - "Chaque placement de contrôle est justifié par son temps mesuré et par son taux de fausses alertes du mois, ou bien porte la mention « inconnu » et reste informatif"
-    - "L'épreuve de contournement est faite et consignée : une fausse clé commise en sautant les crochets, poussée, et arrêtée par la porte serveur"
+    - "L'épreuve de contournement est faite et consignée par des captures : une fausse clé enregistrée en sautant les crochets, envoyée, et arrêtée par la porte serveur"
     - "Les tests de droits couvrent les quatre familles de la séance 02 et se dérivent du cahier ; un test d'autorisation joué avec un seul compte ne compte pas"
-    - "Chaque fiche de tri porte ses sept lignes, dont l'exposition appuyée sur un fichier de code ou de déploiement nommé, et la condition qui changerait l'avis"
-    - "L'agent en chaîne tourne avec un plafond de tours, une liste d'outils autorisés, et un script qui lit la liste des refus avant le texte"
+    - "Chaque fiche de tri porte ses sept lignes, dont l'exposition appuyée sur ce que l'agent a montré, écran, page ou compte, et la condition qui changerait l'avis"
+    - "La relecture automatique tourne avec un plafond de tours et une liste d'outils permis, et un refus provoqué exprès fait passer le travail en orange, capture à l'appui"
   exigences_specifiques:
-    - "Barème : la chaîne qui tourne et ses temps mesurés 25, les tests de droits 20, le dossier de tri 25, l'agent borné et la lecture de sa sortie 15, la page de limites et la règle de fusion 15"
+    - "Barème : la chaîne qui tourne et ses temps mesurés 25, les tests de droits 20, le dossier de tri 25, la relecture bornée et la lecture de son compte rendu 15, la page de limites et la règle de fusion 15"
     - "Cinq choses retirent la recevabilité : un temps de contrôle estimé au lieu d'être mesuré ; l'absence d'épreuve de contournement ; une fiche de tri sans sa condition de révision ; l'emploi du mode qui saute les permissions ; une règle de fusion qui ne nomme personne"
     - "Une chaîne sans page de limites est refusée : elle affirme alors une sécurité que ses contrôles ne couvrent pas, et c'est le défaut que toute la partie combat"
     - "Un impact métier rédigé par vous ne compte pas : il se recueille auprès d'une personne, et se recopie dans ses mots"
+    - "Une décision de tri prise par l'agent ne compte pas : il instruit, vous tranchez"
     - "Aucun contrôle ne porte sur un système que vous n'avez pas le droit de tester ; le périmètre écrit en partie II s'applique, et il ne s'étend pas parce qu'un test serait intéressant"
     - "Aucune pièce ne doit avoir été écrite pour le jalon : elles viennent des cinq séances, et le travail est de les faire tenir ensemble et tourner"
   livrables:
-    - "La chaîne de contrôles versionnée, et le journal d'une exécution complète qui montre les quatre familles"
-    - "Le fichier de crochets unique, le tableau des temps mesurés, et le tableau bloquant contre informatif"
-    - "La consignation de l'épreuve de contournement, avant et après"
+    - "La capture d'une exécution complète de la chaîne sur la page d'une demande de fusion, où se lisent les quatre familles"
+    - "L'explication en français de la configuration unique, crochet par crochet, le tableau des temps mesurés, et le tableau bloquant contre informatif"
+    - "Les captures de l'épreuve de contournement, avant et après"
     - "Le dossier de tri : dix fiches au moins, et la comparaison entre le classement par sévérité seule et le classement final"
-    - "Le script de lecture de la sortie de l'agent, et les trois chemins de décision vérifiés"
+    - "Les captures des trois couleurs du compte rendu de la relecture : vert, orange sur un refus provoqué, rouge sur un constat"
     - "Une page de limites d'une page, et la règle de fusion du projet en cinq lignes"
   cours:
     - titre: "Ce que chacune des cinq pièces prouve"
       texte: >-
-        Les quatre contrôles lancés prouvent que vous savez faire tourner un outil et lire son code
-        de sortie. Leurs angles morts écrits prouvent quelque chose de plus rare : que vous savez ce
+        Les quatre contrôles lancés prouvent que vous savez les faire tourner et lire ce qu'ils
+        rendent. Leurs angles morts écrits prouvent quelque chose de plus rare : que vous savez ce
         que leur résultat vert signifie, et donc ce qu'il ne signifie pas.
 
         Les tests de droits prouvent que vous avez rempli la rangée que les quatre familles laissent
@@ -2280,25 +2296,29 @@ capstone:
         qui paie. La chaîne à quatre portes prouve que vous avez placé chaque contrôle sur une mesure
         et non sur une habitude.
 
-        L'agent borné prouve la dernière chose, et c'est celle que les équipes découvrent le plus
-        tard : qu'un automate utile est un automate dont on connaît les limites, et dont on lit ce
-        qui lui a été refusé.
+        La relecture bornée prouve la dernière chose, et c'est celle que les équipes découvrent le
+        plus tard : qu'un automate utile est un automate dont on connaît les limites, et dont on lit
+        ce qui lui a été refusé.
     - titre: "Une chaîne se juge sur une exécution, pas sur une configuration"
       texte: >-
-        Un fichier de chaîne se relit en deux minutes et il ne prouve rien. Trois gestes prouvent
-        quelque chose, et aucun ne demande d'outil supplémentaire.
+        Une configuration se relit en deux minutes et elle ne prouve rien. Trois épreuves prouvent
+        quelque chose, et aucune ne demande d'outil supplémentaire : vous les demandez à l'agent en
+        français, et vous les constatez à l'écran.
 
-        Le premier : commettre une fausse clé, en sautant les crochets locaux, et pousser. Si la
-        porte serveur ne l'arrête pas, votre garantie était un confort. Le deuxième : retirer une
-        vérification d'autorisation de la matrice de la séance 02, ouvrir une demande de fusion, et
-        regarder ce qui l'attrape. Si rien ne l'attrape, vous venez de mesurer la rangée vide de la
-        séance 01 sur votre propre projet. Le troisième : chronométrer un commit ordinaire. S'il
-        dépasse une dizaine de secondes, votre pré-commit sera contourné, et vous le saurez avant
-        que l'équipe ne vous le dise.
+        La première : faire enregistrer une fausse clé en sautant les crochets du poste, puis
+        l'envoyer. Si la porte serveur ne l'arrête pas, votre garantie était un confort. La
+        deuxième : faire retirer, sur une branche, une vérification d'autorisation de la matrice de
+        la séance 02, ouvrir une demande de fusion, et regarder ce qui l'attrape. Si rien ne
+        l'attrape, vous venez de mesurer la rangée vide de la séance 01 sur votre propre projet. La
+        troisième : chronométrer un commit ordinaire. S'il dépasse une dizaine de secondes, votre
+        pré-commit sera contourné, et vous le saurez avant que l'équipe ne vous le dise.
 
-        Ces trois gestes prennent un quart d'heure et ils sont les seuls qui prouvent quelque chose.
-        Une relecture de la configuration ne montre pas une porte qui tient : elle montre
+        Ces trois épreuves prennent un quart d'heure et elles sont les seules qui prouvent quelque
+        chose. Une relecture de la configuration ne montre pas une porte qui tient : elle montre
         seulement l'intention d'en poser une.
+      figures:
+        - nom: vcu-trois-epreuves-du-jalon.svg
+          legende: "Trois épreuves demandées à l'agent en français, et ce que vous constatez à l'écran pour chacune"
     - titre: "Trier, et défendre le tri devant quelqu'un"
       texte: >-
         Le dossier de tri attendu ici ne se classe pas par note. Il se classe par les quatre
@@ -2322,10 +2342,10 @@ capstone:
         étrange de la terminer en en produisant un autre.
 
         La page de limites tient en une page et porte trois choses. La liste des défauts qu'aucun de
-        vos contrôles ne cherche, familles d'outils comprises et agent compris. La façon dont vous
-        comptez les trouver autrement, en nommant la revue, le test ou la personne. Et ce que vous
-        avez choisi de ne pas couvrir pour l'instant, avec la raison, exactement comme une exclusion
-        de périmètre en partie III.
+        vos contrôles ne cherche, familles d'outils comprises et relecture automatique comprise. La
+        façon dont vous comptez les trouver autrement, en nommant la revue, le test ou la personne.
+        Et ce que vous avez choisi de ne pas couvrir pour l'instant, avec la raison, exactement
+        comme une exclusion de périmètre en partie III.
 
         Deux rangées y figurent presque toujours, et vous les avez rencontrées. Les droits, parce
         qu'un contrôle d'accès faux est du code correct qui sert la mauvaise personne. Et les
@@ -2334,9 +2354,9 @@ capstone:
     - titre: "La règle de fusion, et la personne qu'elle nomme"
       texte: >-
         La dernière pièce est la plus courte et la plus engageante. Cinq lignes : ce qu'un relecteur
-        lit avant de fusionner une branche écrite par un agent, ce qui est fusionné automatiquement
-        s'il y a quelque chose, ce que la suite de tests ne couvre pas, qui relit, et sous quelle
-        échéance.
+        regarde avant d'accepter un changement écrit par un agent, ce qui est accepté
+        automatiquement s'il y a quelque chose, ce que la suite de tests ne couvre pas, qui relit,
+        et sous quelle échéance.
 
         La troisième ligne est celle que l'on saute, et c'est la seule qui rend la deuxième
         défendable. Autoriser une fusion automatique est un pari sur la couverture des tests. Un
@@ -2345,5 +2365,6 @@ capstone:
 
         La quatrième ligne demande un nom de personne, pas un rôle. Un rôle ne relit rien. Et la
         documentation de l'action que vous avez branchée le demande explicitement : relire les
-        changements de l'agent avant de fusionner. Vous n'avez donc pas à défendre cette exigence
-        devant votre client : elle se cite telle quelle, et vous dites qui s'en charge chez vous.
+        changements de l'agent avant de les accepter. Vous n'avez donc pas à défendre cette
+        exigence devant votre client : elle se cite telle quelle, et vous dites qui s'en charge
+        chez vous.

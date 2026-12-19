@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 302" width="900" height="302" role="img" aria-label="Le tri par colonne : une liste fermée, et un essai à la main">
+<title>Le tri par colonne : une liste fermée, et un essai à la main</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="302" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Le tri par colonne : une liste fermée, et un essai à la main</text>
+<text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">Une valeur saisie ne doit jamais être relue comme une instruction par la base.</text>
+<rect x="30" y="76" width="400" height="172" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="230" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que vous demandez à l&#x27;agent</text>
+<text x="230" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre2)">« Toute valeur saisie passe en paramètre,</text>
+<text x="230" y="148" text-anchor="middle" font-size="11.5" fill="var(--encre2)">jamais collée dans la requête. Le tri se</text>
+<text x="230" y="166" text-anchor="middle" font-size="11.5" fill="var(--encre2)">choisit dans une liste de quatre colonnes</text>
+<text x="230" y="184" text-anchor="middle" font-size="11.5" fill="var(--encre2)">écrite d&#x27;avance. Une autre valeur donne</text>
+<text x="230" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le tri par date, et la tentative est</text>
+<text x="230" y="220" text-anchor="middle" font-size="11.5" fill="var(--encre2)">notée au journal. »</text>
+<rect x="470" y="76" width="400" height="172" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="670" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que vous vérifiez à l&#x27;écran</text>
+<text x="670" y="130" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Dans l&#x27;adresse de la liste des ventes,</text>
+<text x="670" y="148" text-anchor="middle" font-size="11.5" fill="var(--encre2)">remplacez le nom du tri par n&#x27;importe quoi</text>
+<text x="670" y="166" text-anchor="middle" font-size="11.5" fill="var(--encre2)"></text>
+<text x="670" y="184" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La liste s&#x27;affiche, triée par date</text>
+<text x="670" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Rien ne casse, aucun message technique</text>
+<text x="670" y="220" text-anchor="middle" font-size="11.5" fill="var(--encre2)">L&#x27;agent vous montre la ligne du journal</text>
+<path d="M 434 162 L 466 162" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<text x="450" y="276" text-anchor="middle" font-size="12" fill="var(--encre2)">Échapper un nom de colonne se rate ; choisir dans quatre noms ne rate jamais.</text>
+</svg>

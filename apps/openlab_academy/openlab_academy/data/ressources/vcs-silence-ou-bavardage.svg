@@ -53,7 +53,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="450" y="52" text-anchor="middle" font-size="12" fill="var(--encre2)">A10 décrit les deux comportements opposés, et un agent produit les deux.</text>
 <rect x="30" y="86" width="257.33" height="96" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="158.67" y="116" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Le silence</text>
-<text x="158.67" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">Exception attrapée,</text>
+<text x="158.67" y="142" text-anchor="middle" font-size="11" fill="var(--encre2)">Erreur avalée,</text>
 <text x="158.67" y="157" text-anchor="middle" font-size="11" fill="var(--encre2)">écran vert, rien enregistré</text>
 <rect x="321.33" y="86" width="257.33" height="96" rx="8" class="b-serieux" fill="var(--surface)"/>
 <text x="450" y="116" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--encre)">Le bavardage</text>
