@@ -2488,6 +2488,9 @@ capstone:
         que l'agent a écrit. Elle se fait avec deux comptes, à l'écran, devant quelqu'un : le premier
         voit, le second reçoit un refus. Trois minutes, et c'est la seule preuve que personne ne peut
         discuter.
+      figures:
+        - nom: vcs-deux-comptes-un-numero.svg
+          legende: "La fermeture d'un contrôle d'accès, démontrée à l'écran : ce que vous demandez à l'agent, et l'essai à deux comptes que vous menez devant témoin"
     - titre: "Ce que veut dire « reste ouvert », et pourquoi il faut l'écrire"
       texte: >-
         Un dossier de sécurité honnête contient une liste de ce qui n'est pas fermé. C'est
