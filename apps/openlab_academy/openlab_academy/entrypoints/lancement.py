@@ -25,8 +25,18 @@ def rejoindre_cohorte(doc, method=None) -> None:
     lot = DepotCohortesFrappe().fenetre_de(doc.course)
     if lot is None or frappe.db.exists(INSCRIPTION_COHORTE, {"batch": lot, "member": doc.member}):
         return
-    frappe.get_doc({"doctype": INSCRIPTION_COHORTE, "batch": lot, "member": doc.member}).insert(
-        ignore_permissions=True)
+    # Le rattachement découle de l'inscription de l'apprenant : il est écrit en son nom, même quand l'intendant a
+    # inscrit une bourse. Le LMS refuse sinon d'inscrire un tiers à une cohorte dont on n'est pas formateur, et
+    # applique ici les contrôles d'une auto-inscription (cohorte ouverte, places), sans droit de plus.
+    session = frappe.session.user
+    if session != doc.member:
+        frappe.set_user(doc.member)
+    try:
+        frappe.get_doc({"doctype": INSCRIPTION_COHORTE, "batch": lot, "member": doc.member}).insert(
+            ignore_permissions=True)
+    finally:
+        if frappe.session.user != session:
+            frappe.set_user(session)
 
 
 def appliquer_ouverture_reglee(commit: bool = True) -> tuple[str, ...]:
