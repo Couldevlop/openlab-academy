@@ -64,11 +64,11 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="538" y="134" width="332" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="704" y="163" text-anchor="middle" font-size="11.5" fill="var(--encre2)">nommé, et joignable</text>
 <rect x="30" y="190" width="150" height="46" rx="8" class="b-s3" fill="var(--surface)"/>
-<text x="105" y="219" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La commande</text>
+<text x="105" y="219" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La procédure</text>
 <rect x="194" y="190" width="330" height="46" rx="6" class="b-trait" fill="var(--surface)"/>
-<text x="359" y="219" text-anchor="middle" font-size="11.5" fill="var(--encre)">Quelle commande exacte, testée</text>
+<text x="359" y="219" text-anchor="middle" font-size="11.5" fill="var(--encre)">Quelle procédure exacte, essayée</text>
 <rect x="538" y="190" width="332" height="46" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="704" y="219" text-anchor="middle" font-size="11.5" fill="var(--encre2)">elle a déjà été lancée une fois</text>
+<text x="704" y="219" text-anchor="middle" font-size="11.5" fill="var(--encre2)">elle a déjà été exécutée une fois</text>
 <rect x="30" y="246" width="150" height="46" rx="8" class="b-attention" fill="var(--surface)"/>
 <text x="105" y="275" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La donnée</text>
 <rect x="194" y="246" width="330" height="46" rx="6" class="b-trait" fill="var(--surface)"/>

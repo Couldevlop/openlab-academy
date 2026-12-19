@@ -65,7 +65,7 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="354" y="187" text-anchor="middle" font-size="11.5" fill="var(--encre)">Décide quand redémarrer</text>
 <text x="354" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre)">le conteneur</text>
 <rect x="518" y="156" width="360" height="66" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="698" y="187" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec répété, le kubelet</text>
+<text x="698" y="187" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec répété, la machine</text>
 <text x="698" y="202" text-anchor="middle" font-size="11.5" fill="var(--encre2)">redémarre le conteneur</text>
 <rect x="30" y="234" width="160" height="66" rx="8" class="b-bon" fill="var(--surface)"/>
 <text x="110" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Disponibilité</text>
@@ -73,14 +73,14 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="354" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre)">Décide quand le conteneur peut</text>
 <text x="354" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre)">recevoir du trafic</text>
 <rect x="518" y="234" width="360" height="66" rx="6" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="698" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec, l&#x27;adresse du pod sort</text>
-<text x="698" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre2)">des Services ; il tourne toujours</text>
+<text x="698" y="265" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en échec, il ne reçoit plus de</text>
+<text x="698" y="280" text-anchor="middle" font-size="11.5" fill="var(--encre2)">clients ; il tourne toujours</text>
 <rect x="30" y="318" width="840" height="72" rx="8" class="b-s2" fill="var(--surface)"/>
 <text x="450" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Le motif que la documentation recommande, et qui règle la confusion</text>
 <text x="450" y="366" text-anchor="middle" font-size="11.5" fill="var(--encre2)">La sonde de vie passe quand l&#x27;application elle-même est saine. La sonde de disponibilité</text>
 <text x="450" y="381" text-anchor="middle" font-size="11.5" fill="var(--encre2)">vérifie en plus que chaque service d&#x27;arrière plan requis répond.</text>
 <rect x="30" y="402" width="840" height="68" rx="8" class="b-critique" fill="var(--surface)"/>
-<text x="450" y="428" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Quatre mécanismes, et un seul par sonde</text>
-<text x="450" y="450" text-anchor="middle" font-size="11.5" fill="var(--encre2)">`httpGet` réussit si le code est au moins 200 et inférieur à 400 ; `exec` si la commande</text>
-<text x="450" y="465" text-anchor="middle" font-size="11.5" fill="var(--encre2)">sort avec 0 ; `tcpSocket` si le port est ouvert ; `grpc` si l&#x27;état répondu est SERVING.</text>
+<text x="450" y="428" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Quatre façons d&#x27;interroger, et une seule par sonde</text>
+<text x="450" y="450" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Une adresse web qui répond par un code de 200 à 399 ; une vérification lancée dans le conteneur</text>
+<text x="450" y="465" text-anchor="middle" font-size="11.5" fill="var(--encre2)">qui réussit ; un port qui accepte la connexion ; un service distant qui se dit en marche.</text>
 </svg>

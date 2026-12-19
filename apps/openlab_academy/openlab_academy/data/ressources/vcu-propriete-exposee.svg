@@ -53,16 +53,16 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">OWASP API3:2023 réunit l&#x27;exposition excessive de données et l&#x27;affectation de masse.</text>
 <rect x="30" y="82" width="414" height="150" rx="8" class="b-s2" fill="var(--surface)"/>
 <text x="237" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Trop de champs rendus</text>
-<text x="237" y="132" text-anchor="middle" font-size="11" fill="var(--encre2)">la fiche d&#x27;un producteur rend aussi</text>
-<text x="237" y="147" text-anchor="middle" font-size="11" fill="var(--encre2)">son numéro de compte et sa position</text>
-<text x="237" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">le client n&#x27;affiche que son nom,</text>
+<text x="237" y="132" text-anchor="middle" font-size="11" fill="var(--encre2)">la fiche d&#x27;un fournisseur rend aussi</text>
+<text x="237" y="147" text-anchor="middle" font-size="11" fill="var(--encre2)">son numéro de compte bancaire</text>
+<text x="237" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">l&#x27;écran n&#x27;affiche que son nom,</text>
 <text x="237" y="177" text-anchor="middle" font-size="11" fill="var(--encre2)">mais la réponse porte tout le reste</text>
 <rect x="456" y="82" width="414" height="150" rx="8" class="b-critique" fill="var(--surface)" stroke-dasharray="5 4"/>
 <text x="663" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Trop de champs acceptés</text>
-<text x="663" y="132" text-anchor="middle" font-size="11" fill="var(--encre2)">la mise à jour accepte un champ</text>
-<text x="663" y="147" text-anchor="middle" font-size="11" fill="var(--encre2)">« prix_total » envoyé par le client</text>
-<text x="663" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">ou un champ « valide » que seul</text>
-<text x="663" y="177" text-anchor="middle" font-size="11" fill="var(--encre2)">le gérant devrait pouvoir changer</text>
+<text x="663" y="132" text-anchor="middle" font-size="11" fill="var(--encre2)">la validation d&#x27;une réservation accepte</text>
+<text x="663" y="147" text-anchor="middle" font-size="11" fill="var(--encre2)">un prix total ajouté par le client,</text>
+<text x="663" y="162" text-anchor="middle" font-size="11" fill="var(--encre2)">la mise à jour d&#x27;une vidéo, un champ</text>
+<text x="663" y="177" text-anchor="middle" font-size="11" fill="var(--encre2)">qui la déclare non bloquée</text>
 <rect x="30" y="250" width="840" height="118" rx="8" class="b-s3" fill="var(--surface)"/>
 <text x="450" y="276" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Un seul geste corrige les deux : nommer les champs, dans les deux sens</text>
 <text x="450" y="304" text-anchor="middle" font-size="11" fill="var(--encre2)">En sortie : choisir les propriétés rendues, au lieu d&#x27;un convertisseur générique qui rend l&#x27;objet entier.</text>

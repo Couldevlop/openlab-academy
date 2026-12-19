@@ -78,7 +78,8 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="30" y="316" width="270" height="68" rx="6" class="b-trait" fill="var(--surface)"/>
 <text x="165" y="354" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">une page de résultats</text>
 <rect x="312" y="316" width="270" height="68" rx="6" class="b-critique" fill="var(--surface)"/>
-<text x="447" y="354" text-anchor="middle" font-size="11.5" fill="var(--encre2)">page_size=1000000</text>
+<text x="447" y="346.5" text-anchor="middle" font-size="11.5" fill="var(--encre2)">un million de lignes</text>
+<text x="447" y="361.5" text-anchor="middle" font-size="11.5" fill="var(--encre2)">demandées d&#x27;un coup</text>
 <rect x="594" y="316" width="270" height="68" rx="6" class="b-bon" fill="var(--surface)"/>
 <text x="729" y="346.5" text-anchor="middle" font-size="11.5" fill="var(--encre2)">un maximum imposé</text>
 <text x="729" y="361.5" text-anchor="middle" font-size="11.5" fill="var(--encre2)">côté serveur</text>

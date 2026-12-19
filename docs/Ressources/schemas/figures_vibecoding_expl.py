@@ -1,7 +1,10 @@
 """Figures de Vibecoding IX : mise en service, exploitation et observabilité.
 
-Trente figures, six par séance, préfixées `vcx-`. Elles ne disent rien que leur section ne
-dise déjà, identifiants de code et valeurs par défaut compris.
+Trente-neuf figures préfixées `vcx-`, de sept à huit par séance. Elles ne disent rien que leur
+section ne dise déjà, valeurs par défaut comprises. La partie se suit sans une ligne de code :
+aucune figure ne dessine une commande, une option ou un nom d'instruction ; les figures
+« demande et écran » montrent ce que l'apprenant demande à l'agent en français, et ce qu'il
+constate lui-même à l'écran.
 
 Les faits datés ci dessous ont été relevés dans leur source primaire les 9 et 10 décembre
 2026. Ce sont les premières lignes à relire si une de ces sources change.
@@ -174,6 +177,28 @@ def colonnes(d: Dessin, y: float, cases: list[tuple], *, hauteur: float = 150,
     return y + hauteur + 12
 
 
+def demande_et_ecran(titre: str, sous_titre: str, demande: list[str], ecran: list[str], *,
+                     titre_demande: str = "Ce que vous demandez à l'agent",
+                     titre_ecran: str = "Ce que vous vérifiez à l'écran",
+                     pied: tuple[str, list[str]] | None = None) -> Dessin:
+    """Deux panneaux : la demande en français, puis ce que l'apprenant constate lui-même."""
+    hauteur_panneau = 52 + 16 * max(len(demande), len(ecran))
+    hauteur = 76 + hauteur_panneau + 24 + (84 if pied else 0)
+    d = Dessin(900, hauteur, titre)
+    entete(d, titre, sous_titre)
+    d.boite(30, 76, 400, hauteur_panneau, teinte="s1", rayon=8)
+    poser(d, 230, 400, 102, titre_demande, taille=13, gras=True)
+    poser_lignes(d, 230, 400, 130, demande, taille=11.5, interligne=16)
+    d.fleche(434, 76 + hauteur_panneau / 2, 466, 76 + hauteur_panneau / 2, teinte="attenue")
+    d.boite(470, 76, 400, hauteur_panneau, teinte="bon", rayon=8)
+    poser(d, 670, 400, 102, titre_ecran, taille=13, gras=True)
+    poser_lignes(d, 670, 400, 130, ecran, taille=11.5, interligne=16)
+    if pied:
+        bandeau(d, 76 + hauteur_panneau + 14, pied[0], pied[1], teinte="attenue",
+                tirets=True, hauteur=70)
+    return d
+
+
 # ---------------------------------------------------------------------------
 # Séance 01 — Environnements, construction reproductible et configuration
 # ---------------------------------------------------------------------------
@@ -277,21 +302,21 @@ def vcx_ce_que_l_agent_suppose_du_deploiement() -> Dessin:
 
 
 def vcx_construction_reproductible() -> Dessin:
-    d = Dessin(900, 380, "La même commande, deux images différentes")
-    entete(d, "La même commande, deux images différentes",
+    d = Dessin(900, 380, "La même demande, deux images différentes")
+    entete(d, "La même demande, deux images différentes",
            "Documentation Docker : « Image tags are mutable »")
     d.boite(30, 78, 400, 120, teinte="critique", rayon=8)
     poser(d, 230, 400, 104, "L'étiquette, qui bouge sans prévenir", taille=13, gras=True)
     poser_lignes(d, 230, 400, 130, [
-        "FROM python:3.13-slim",
+        "un nom, comme « la version 3.13 allégée »",
         "Celui qui publie peut faire pointer",
-        "cette étiquette ailleurs demain.",
+        "ce nom sur une autre image demain.",
     ], taille=11.5)
     d.boite(470, 78, 400, 120, teinte="bon", rayon=8)
     poser(d, 670, 400, 104, "L'empreinte, qui ne bouge jamais", taille=13, gras=True)
     poser_lignes(d, 670, 400, 130, [
-        "FROM python:3.13-slim@sha256:...",
-        "La même suite d'octets, aujourd'hui",
+        "une suite de caractères calculée sur",
+        "le contenu : la même image aujourd'hui",
         "et dans six mois.",
     ], taille=11.5)
     y = bandeau(d, 214, "Reproductible ne veut pas dire figé",
@@ -300,8 +325,51 @@ def vcx_construction_reproductible() -> Dessin:
                 teinte="attention", tirets=True)
     bandeau(d, y, "Ce qui se verrouille aussi, et qu'on oublie",
             ["Le fichier de verrouillage des dépendances, et le contexte de construction, réduit par",
-             "un `.dockerignore` : la documentation en fait le moyen d'exclure des fichiers du contexte."],
+             "un fichier d'exclusion : la documentation en fait le moyen d'écarter des fichiers."],
             hauteur=68)
+    return d
+
+
+def vcx_demande_fichier_d_exemple() -> Dessin:
+    return demande_et_ecran(
+        "Le fichier d'exemple : demandé en français, vérifié sur GitHub",
+        "Les noms et leur usage restent dans le dépôt ; les vraies valeurs, jamais",
+        ["« Fais un fichier d'exemple qui liste",
+         "chaque valeur de configuration du projet :",
+         "son nom, à quoi elle sert, et aucune",
+         "vraie valeur. Le fichier réel ne doit",
+         "jamais être enregistré dans le dépôt.",
+         "Puis explique-moi chaque ligne",
+         "en une phrase, en français. »"],
+        ["Sur la page GitHub du dépôt :",
+         "le fichier d'exemple est présent,",
+         "le fichier réel n'apparaît nulle part.",
+         "Dans l'explication de l'agent : la base,",
+         "la clé de paiement, l'hôte public, le niveau",
+         "des journaux, la version livrée.",
+         "Aucune valeur réelle n'y est lisible."],
+        pied=("Une vraie clé lue dans l'exemple est une clé déjà partie",
+              ["On ne la cache pas : on la remplace chez le fournisseur, puis on vide la ligne.",
+               "Le dépôt doit pouvoir devenir public ce soir sans que rien ne change demain."]))
+
+
+def vcx_depot_publiable_a_l_ecran() -> Dessin:
+    d = Dessin(900, 420, "Quatre vérifications qui closent la séance, sans ouvrir un fichier")
+    entete(d, "Quatre vérifications qui closent la séance, sans ouvrir un fichier",
+           "Vous posez la question à l'agent, et la réponse se constate à l'écran")
+    rangs(d, 78, [
+        ("Non suivi", ["« Le fichier réel est-il bien", "exclu du dépôt ? »"],
+         ["il n'apparaît pas dans la liste", "des fichiers de la page GitHub"], "s1"),
+        ("Historique", ["« Une clé a-t-elle déjà été", "enregistrée par le passé ? »"],
+         ["une date et un fichier,", "ou bien « aucune »"], "critique"),
+        ("Démarrage", ["« Démarre l'application avec", "le seul exemple rempli »"],
+         ["la page de l'application", "s'ouvre dans le navigateur"], "s2"),
+        ("Deux constructions", ["« Construis deux fois de suite,", "et donne-moi les empreintes »"],
+         ["les deux suites de caractères", "sont identiques"], "bon"),
+    ], hauteur=58, saut=68, cols=(170, 300, 340))
+    bandeau(d, 358, "Un secret trouvé dans l'historique est un secret brûlé",
+            ["Le retirer aujourd'hui ne retire rien des enregistrements d'avant : il se remplace."],
+            hauteur=48)
     return d
 
 
@@ -342,11 +410,11 @@ def vcx_image_contexte_et_couches() -> Dessin:
     entete(d, "Ce qu'une image contient, et ce que le contexte y envoie",
            "Chaque instruction ajoute une couche, et une couche écrite ne se reprend pas")
     couches = [
-        ("FROM", "L'image de base, épinglée", "s1"),
-        ("COPY", "Le code, depuis le contexte", "s2"),
-        ("RUN", "Les dépendances installées", "s3"),
-        ("USER", "L'utilisateur d'exécution", "bon"),
-        ("CMD", "Ce qui démarre au lancement", "attention"),
+        ("La base", "L'image de départ, épinglée", "s1"),
+        ("Le code", "Copié depuis le contexte", "s2"),
+        ("Les paquets", "Les dépendances installées", "s3"),
+        ("Le compte", "L'utilisateur d'exécution", "bon"),
+        ("Le départ", "Ce qui démarre au lancement", "attention"),
     ]
     y = 82
     for nom, quoi, teinte in couches:
@@ -360,10 +428,10 @@ def vcx_image_contexte_et_couches() -> Dessin:
     poser_lignes(d, 210, 360, 136, [
         "Tout ce que le dossier contient part",
         "au constructeur : le dossier de dépôt,",
-        "les journaux locaux, le fichier .env,",
-        "les clés oubliées dans un coin.",
+        "les journaux locaux, la configuration",
+        "réelle, les clés oubliées dans un coin.",
         "",
-        "Un `.dockerignore` les exclut du",
+        "Un fichier d'exclusion les écarte du",
         "contexte, dit la documentation.",
     ], taille=11.5)
     bandeau(d, 348, "Le défaut qu'on ne voit jamais à l'écran",
@@ -383,7 +451,7 @@ def vcx_deux_etapes_de_construction() -> Dessin:
         "les paquets de développement,",
         "les outils de test et leurs caches",
     ], taille=11.5)
-    poser(d, 220, 380, 204, "FROM node:22 AS construction", taille=11, couleur="encre")
+    poser(d, 220, 380, 204, "elle porte un nom : « construction »", taille=11, couleur="encre")
     d.boite(490, 80, 380, 150, teinte="bon", rayon=8)
     poser(d, 680, 380, 106, "Étape d'exécution", taille=13.5, gras=True)
     poser_lignes(d, 680, 380, 134, [
@@ -391,7 +459,7 @@ def vcx_deux_etapes_de_construction() -> Dessin:
         "dépendances d'exécution,",
         "et rien d'autre",
     ], taille=11.5)
-    poser(d, 680, 380, 204, "COPY --from=construction /app/dist ./dist", taille=11, couleur="encre")
+    poser(d, 680, 380, 204, "elle ne reprend que le résultat de « construction »", taille=11, couleur="encre")
     d.fleche(410, 155, 490, 155, teinte="s2")
     y = bandeau(d, 246, "Le gain n'est pas d'abord la taille, c'est la surface",
                 ["Un compilateur présent dans l'image de production est un outil de plus à la disposition",
@@ -406,21 +474,21 @@ def vcx_deux_etapes_de_construction() -> Dessin:
 def vcx_arg_ou_env() -> Dessin:
     d = Dessin(900, 490, "Argument de construction, variable d'environnement, secret : trois choses")
     entete(d, "Argument de construction, variable d'environnement, secret : trois choses",
-           "Documentation Docker, page de référence du Dockerfile")
+           "Documentation Docker, page de référence du fichier de construction")
     rangs(d, 80, [
-        ("ARG", ["N'est pas embarqué dans l'image,", "ni disponible dans le conteneur"],
-         ["mais visible dans", "`docker history`"], "s1"),
-        ("ENV", ["Les valeurs sont toujours", "conservées dans l'image construite"],
+        ("Argument", ["N'est pas embarqué dans l'image,", "ni disponible dans le conteneur"],
+         ["mais visible dans", "l'historique de l'image"], "s1"),
+        ("Variable", ["Les valeurs sont toujours", "conservées dans l'image construite"],
          ["même retirée plus tard,", "la valeur reste dans la couche"], "s2"),
-        ("Secret", ["`RUN --mount=type=secret` donne", "accès à la valeur pendant l'étape"],
-         ["sans la cuire dans l'image ;", "cible /run/secrets/<id>"], "bon"),
+        ("Secret", ["Un montage dédié donne accès", "à la valeur pendant l'étape"],
+         ["sans l'écrire dans l'image ;", "lisible à un endroit réservé"], "bon"),
     ], hauteur=66, saut=78, cols=(130, 330, 360))
     y = bandeau(d, 320, "La phrase exacte de la documentation, qui règle la question",
                 ["Elle déconseille de passer un secret en argument de construction, parce qu'il est",
-                 "visible dans `docker history`, et renvoie au montage de secret pour le faire proprement."],
+                 "visible dans l'historique de l'image, et renvoie au montage de secret."],
                 teinte="attention", tirets=True)
     bandeau(d, y, "L'erreur de la première conteneurisation, toujours la même",
-            ["La clé du service de paiement, posée en `ENV` « pour que ça marche ».",
+            ["La clé du service de paiement, posée en variable d'environnement « pour que ça marche ».",
              "Elle part avec l'image, dans le registre, chez tout le monde qui la télécharge."],
             hauteur=68)
     return d
@@ -429,9 +497,9 @@ def vcx_arg_ou_env() -> Dessin:
 def vcx_utilisateur_non_privilegie() -> Dessin:
     d = Dessin(900, 400, "Pourquoi le conteneur ne tourne pas en administrateur")
     entete(d, "Pourquoi le conteneur ne tourne pas en administrateur",
-           "Bonnes pratiques Docker : « If a service can run without privileges, use USER »")
+           "Bonnes pratiques Docker : un service qui peut tourner sans privilèges change de compte")
     d.boite(30, 78, 400, 136, teinte="critique", rayon=8)
-    poser(d, 230, 400, 104, "Sans instruction USER", taille=13.5, gras=True)
+    poser(d, 230, 400, 104, "Sans instruction d'utilisateur", taille=13.5, gras=True)
     poser_lignes(d, 230, 400, 132, [
         "le processus de l'application est",
         "administrateur dans le conteneur ;",
@@ -439,20 +507,20 @@ def vcx_utilisateur_non_privilegie() -> Dessin:
         "devient une faille sur tout l'arbre",
     ], taille=11.5)
     d.boite(470, 78, 400, 136, teinte="bon", rayon=8)
-    poser(d, 670, 400, 104, "Avec un UID explicite", taille=13.5, gras=True)
+    poser(d, 670, 400, 104, "Avec un identifiant explicite", taille=13.5, gras=True)
     poser_lignes(d, 670, 400, 132, [
         "l'application ne peut écrire que",
         "là où on l'y a autorisée ;",
-        "les droits se lisent dans le",
-        "Dockerfile, pas dans un ticket",
+        "le compte se lit dans le fichier",
+        "de construction, pas dans un ticket",
     ], taille=11.5)
-    y = bandeau(d, 230, "Ce que l'instruction fait exactement, mot pour mot",
-                ["Elle fixe l'utilisateur et le groupe pour la suite de l'étape courante : les `RUN`",
-                 "qui suivent, puis `ENTRYPOINT` et `CMD` à l'exécution. Pas avant, pas ailleurs."],
+    y = bandeau(d, 230, "Ce que l'instruction fait exactement",
+                ["Elle fixe l'utilisateur et le groupe pour la suite de l'étape en cours : les commandes",
+                 "de construction qui suivent, puis le démarrage du conteneur. Pas avant, pas ailleurs."],
                 teinte="s1")
     bandeau(d, y, "Le piège documenté : l'utilisateur sans groupe primaire",
-            ["La page avertit que, sans groupe primaire, l'image tourne avec le groupe root.",
-             "On crée donc le groupe et l'utilisateur, avec un UID et un GID écrits en clair."],
+            ["La page avertit que, sans groupe primaire, l'image tourne avec le groupe administrateur.",
+             "On crée donc le groupe puis l'utilisateur, avec deux identifiants numériques en clair."],
             hauteur=68)
     return d
 
@@ -460,11 +528,11 @@ def vcx_utilisateur_non_privilegie() -> Dessin:
 def vcx_healthcheck_trois_etats() -> Dessin:
     d = Dessin(900, 440, "Trois états de santé, et les cinq réglages qui les produisent")
     entete(d, "Trois états de santé, et les cinq réglages qui les produisent",
-           "Documentation Docker, instruction HEALTHCHECK, valeurs par défaut relevées")
+           "Documentation Docker, vérification de santé, valeurs par défaut relevées")
     etats = [
-        ("starting", "Le conteneur démarre", "bon"),
-        ("healthy", "La commande sort avec 0", "s1"),
-        ("unhealthy", "Assez d'échecs de suite", "critique"),
+        ("En démarrage", "Le conteneur démarre", "bon"),
+        ("Sain", "Une vérification a réussi", "s1"),
+        ("Non sain", "Assez d'échecs de suite", "critique"),
     ]
     x = 40
     for nom, quoi, teinte in etats:
@@ -475,11 +543,11 @@ def vcx_healthcheck_trois_etats() -> Dessin:
     d.fleche(290, 116, 315, 116, teinte="bon")
     d.fleche(565, 116, 590, 116, teinte="critique")
     reglages = [
-        ("--interval", "30 s", "entre deux vérifications"),
-        ("--timeout", "30 s", "au delà, la vérification a échoué"),
-        ("--start-period", "0 s", "les échecs n'y comptent pas"),
-        ("--start-interval", "5 s", "pendant la période de démarrage"),
-        ("--retries", "3", "échecs de suite avant unhealthy"),
+        ("Intervalle", "30 s", "entre deux vérifications"),
+        ("Délai d'attente", "30 s", "au delà, la vérification a échoué"),
+        ("Période de démarrage", "0 s", "les échecs n'y comptent pas"),
+        ("Intervalle au démarrage", "5 s", "pendant la période de démarrage"),
+        ("Tentatives", "3", "échecs de suite avant « non sain »"),
     ]
     y = 172
     for nom, defaut, quoi in reglages:
@@ -490,20 +558,20 @@ def vcx_healthcheck_trois_etats() -> Dessin:
         d.boite(338, y, 532, 36, teinte="attenue", rayon=6, tirets=True)
         poser(d, 604, 532, y + 23, quoi, taille=11.5, couleur="encre2")
         y += 42
-    bandeau(d, 386, "Une seule instruction compte par Dockerfile : la dernière écrite", [],
+    bandeau(d, 386, "Une seule vérification compte par fichier de construction : la dernière écrite", [],
             teinte="attenue", hauteur=42, tirets=True)
     return d
 
 
 def vcx_dockerfile_que_l_agent_ecrit() -> Dessin:
-    d = Dessin(900, 400, "Le Dockerfile que l'agent écrit seul, et ses quatre défauts")
-    entete(d, "Le Dockerfile que l'agent écrit seul, et ses quatre défauts",
-           "Il démarre, il répond, il passe la démonstration. Ce n'est pas la question.")
+    d = Dessin(900, 400, "L'image que l'agent construit seul, et ses quatre défauts")
+    entete(d, "L'image que l'agent construit seul, et ses quatre défauts",
+           "Elle démarre, elle répond, elle passe la démonstration. Ce n'est pas la question.")
     defauts = [
-        ("Base non épinglée", "FROM node:latest", "l'image change sans date", "s1"),
+        ("Base non épinglée", "« la dernière version »", "l'image change sans date", "s1"),
         ("Une seule étape", "le compilateur reste", "dans l'image livrée", "s2"),
-        ("Racine", "pas d'instruction USER", "le service est administrateur", "attention"),
-        ("Secret en ENV", "ENV API_KEY=...", "visible par qui tire l'image", "critique"),
+        ("Administrateur", "aucun compte d'exécution", "le service a tous les droits", "attention"),
+        ("Secret dans l'image", "la clé en variable", "visible par qui tire l'image", "critique"),
     ]
     y = 78
     for nom, quoi, consequence, teinte in defauts:
@@ -514,9 +582,57 @@ def vcx_dockerfile_que_l_agent_ecrit() -> Dessin:
         d.boite(528, y, 342, 54, teinte="attenue", rayon=6, tirets=True)
         poser(d, 699, 342, y + 33, consequence, taille=11.5, couleur="encre2")
         y += 64
-    y = bandeau(d, 338, "La relecture tient en quatre questions, dans cet ordre",
+    y = bandeau(d, 338, "Le contrôle tient en quatre questions, dans cet ordre",
                 ["Quelle empreinte ? Quelle étape livre quoi ? Quel utilisateur exécute ? Quel secret traverse ?"],
                 hauteur=50)
+    return d
+
+
+def vcx_demande_d_image_a_deux_etapes() -> Dessin:
+    return demande_et_ecran(
+        "L'image à deux étapes, demandée en français",
+        "Vous ne lisez pas le fichier de construction : vous exigez quatre choses dans la réponse",
+        ["« Conteneurise l'application en deux",
+         "étapes : la première construit, la",
+         "seconde ne garde que le résultat, sans",
+         "compilateur ni outil de développement.",
+         "Épingle l'image de base par son empreinte.",
+         "Fais tourner le service sous un compte",
+         "non administrateur, avec un groupe et",
+         "des identifiants numériques en clair.",
+         "Ajoute une vérification de santé qui ne",
+         "regarde que l'application. Aucune clé",
+         "dans l'image. »"],
+        ["1. Deux étapes, la première nommée",
+         "2. La base désignée par son empreinte",
+         "3. Le compte et son groupe, en chiffres",
+         "4. Une vérification de santé qui ne",
+         "    regarde que l'application",
+         "",
+         "Un point absent : vous redemandez.",
+         "Puis vous vérifiez sur l'image construite,",
+         "et non sur ce que l'agent en dit."],
+        titre_ecran="Ce que vous exigez dans sa réponse")
+
+
+def vcx_verifier_l_image_sans_l_ouvrir() -> Dessin:
+    d = Dessin(900, 440, "Quatre vérifications sur l'image construite, pas sur le fichier")
+    entete(d, "Quatre vérifications sur l'image construite, pas sur le fichier",
+           "La réponse brute de la machine, recopiée par l'agent : un nombre ou un mot")
+    rangs(d, 78, [
+        ("Qui exécute ?", ["« Sous quel identifiant tourne", "le processus de l'image ? »"],
+         ["un autre nombre que zéro :", "zéro veut dire administrateur"], "s1"),
+        ("Quel outillage ?", ["« Cherche un compilateur", "dans l'image livrée »"],
+         ["« absent »"], "s2"),
+        ("Quel secret ?", ["« Cherche clé, jeton, mot de passe", "dans l'historique de l'image »"],
+         ["rien, sauf la fausse clé", "posée exprès pour l'épreuve"], "critique"),
+        ("Quelle santé ?", ["« Quel état de santé, trente", "secondes après le démarrage ? »"],
+         ["« starting », puis « healthy » :", "en démarrage, puis sain"], "bon"),
+    ], hauteur=58, saut=68, cols=(160, 310, 340))
+    bandeau(d, 358, "Pourquoi l'image, et pas le fichier",
+            ["Le fichier dit ce qu'on a voulu, l'image dit ce qui est. Un compte posé dans la mauvaise",
+             "étape ne produit aucune erreur : seule la réponse de l'image construite le montre."],
+            teinte="attenue", tirets=True, hauteur=68)
     return d
 
 
@@ -560,7 +676,7 @@ def vcx_trois_approches_de_sauvegarde() -> Dessin:
     entete(d, "Trois approches de sauvegarde, et ce que chacune permet",
            "Documentation PostgreSQL 19, chapitre 25 : trois approches fondamentalement différentes")
     rangs(d, 78, [
-        ("Copie SQL", ["`pg_dump` écrit les commandes", "qui recréent la base"],
+        ("Copie SQL", ["Un outil écrit les instructions", "qui recréent la base"],
          ["se recharge en général dans", "une version plus récente"], "s1"),
         ("Système de fichiers", ["On copie les fichiers de la base", "serveur arrêté"],
          ["très dépendant de la version", "exacte du serveur"], "s2"),
@@ -568,7 +684,7 @@ def vcx_trois_approches_de_sauvegarde() -> Dessin:
          ["permet de revenir à un instant", "choisi, pas à une nuit près"], "s3"),
     ], hauteur=66, saut=78, cols=(170, 300, 350))
     y = bandeau(d, 318, "Ce que la documentation dit de la copie SQL, et qui rassure",
-                ["Elle est cohérente en interne : un instantané pris au moment où la commande a commencé.",
+                ["Elle est cohérente en interne : un instantané pris au moment où la copie a commencé.",
                  "Elle ne bloque pas les autres opérations, sauf celles à verrou exclusif."],
                 teinte="bon")
     bandeau(d, y, "Pour une application de quartier, la première suffit souvent", [
@@ -580,21 +696,21 @@ def vcx_trois_approches_de_sauvegarde() -> Dessin:
 def vcx_restauration_tout_ou_rien() -> Dessin:
     d = Dessin(900, 400, "Restaurer à moitié est le pire des trois résultats")
     entete(d, "Restaurer à moitié est le pire des trois résultats",
-           "Documentation PostgreSQL : par défaut, le client poursuit après une erreur SQL")
+           "Documentation PostgreSQL : par défaut, le client poursuit après une erreur")
     d.boite(30, 78, 400, 130, teinte="critique", rayon=8)
     poser(d, 230, 400, 104, "Le comportement par défaut", taille=13, gras=True)
     poser_lignes(d, 230, 400, 132, [
-        "psql < copie.sql",
-        "Une erreur en ligne 400 n'arrête rien.",
+        "La copie se recharge ligne après ligne.",
+        "Une erreur à la ligne 400 n'arrête rien.",
         "La base finit à moitié restaurée,",
-        "et la commande rend la main sans bruit.",
+        "et l'outil rend la main sans bruit.",
     ], taille=11.5)
     d.boite(470, 78, 400, 130, teinte="bon", rayon=8)
-    poser(d, 670, 400, 104, "Les deux options qui changent tout", taille=13, gras=True)
+    poser(d, 670, 400, 104, "Les deux réglages qui changent tout", taille=13, gras=True)
     poser_lignes(d, 670, 400, 132, [
-        "--set ON_ERROR_STOP=on",
-        "sort avec le code 3 à la première erreur",
-        "--single-transaction",
+        "S'arrêter à la première erreur :",
+        "l'outil sort en échec, et le dit",
+        "Tout restaurer en une seule fois :",
         "entière ou nulle, jamais entre les deux",
     ], taille=11.5)
     y = bandeau(d, 224, "Ce que la documentation prévient sur la seconde",
@@ -613,7 +729,7 @@ def vcx_code_et_donnees_separes() -> Dessin:
     entete(d, "Revenir en arrière ne ramène que le code",
            "Documentation Kubernetes, page Deployments : seule la partie gabarit de pod revient")
     d.boite(30, 80, 400, 120, teinte="s1", rayon=8)
-    poser(d, 230, 400, 106, "Ce que la commande défait", taille=13, gras=True)
+    poser(d, 230, 400, 106, "Ce que le retour arrière défait", taille=13, gras=True)
     poser_lignes(d, 230, 400, 134, [
         "l'image utilisée",
         "les variables du gabarit",
@@ -672,7 +788,7 @@ def vcx_plan_de_retour_arriere() -> Dessin:
     plan = [
         ("Le signal", "Qu'est-ce qui déclenche le retour", "pas « ça a l'air cassé »", "s1"),
         ("Qui", "Qui a le droit de le déclencher", "nommé, et joignable", "s2"),
-        ("La commande", "Quelle commande exacte, testée", "elle a déjà été lancée une fois", "s3"),
+        ("La procédure", "Quelle procédure exacte, essayée", "elle a déjà été exécutée une fois", "s3"),
         ("La donnée", "Ce que l'ancienne version sait lire", "migration par migration", "attention"),
         ("La limite", "Au bout de quoi on ne revient plus", "et ce qu'on fait alors", "critique"),
     ]
@@ -688,6 +804,54 @@ def vcx_plan_de_retour_arriere() -> Dessin:
     bandeau(d, 364, "Un plan non essayé est une intention : il s'exécute une fois, en recette, au chronomètre",
             [], hauteur=30)
     return d
+
+
+def vcx_migration_en_cinq_temps_demandee() -> Dessin:
+    return demande_et_ecran(
+        "Le renommage en cinq temps, demandé en français",
+        "L'agent écrit chaque étape ; c'est vous qui exigez le découpage",
+        ["« Renomme la colonne du montant, mais",
+         "l'ancienne version de l'application doit",
+         "continuer de fonctionner à chaque étape.",
+         "Découpe le travail en cinq temps, sur",
+         "deux livraisons au moins. Pour chaque",
+         "temps, dis-moi en une phrase ce qui",
+         "change dans la base, et si l'ancienne",
+         "version sait encore la lire. »"],
+        ["Cinq lignes dans sa réponse : ajouter,",
+         "écrire dans les deux, remplir, basculer",
+         "la lecture, retirer des jours plus tard.",
+         "« L'ancienne version lit encore : oui »",
+         "sur chacune des quatre premières.",
+         "En recette, après le deuxième temps :",
+         "vous revenez à la version d'avant,",
+         "et une vente s'enregistre à l'écran."],
+        pied=("Une seule migration qui fait tout : vous redemandez",
+              ["C'est ce que l'agent produit quand la demande ne dit rien de l'ancienne version.",
+               "Elle est correcte, et elle rend le retour arrière impossible."]))
+
+
+def vcx_demande_de_restauration() -> Dessin:
+    return demande_et_ecran(
+        "L'épreuve de restauration, demandée en français et vérifiée à l'écran",
+        "Une base vide, une autre machine, tout ou rien, et le chronomètre en main",
+        ["« Restaure la copie d'hier soir dans",
+         "une base vide, sur la machine de",
+         "recette, jamais sur la production.",
+         "Arrête-toi à la première erreur, et",
+         "restaure tout ou rien. Relance ensuite",
+         "le calcul des statistiques. Dis-moi",
+         "quand c'est fini, sans rien résumer. »"],
+        ["L'application ouverte sur la base",
+         "restaurée : la dernière vente d'hier",
+         "soir est là, celles du jour n'y sont pas.",
+         "La durée, notée à votre chronomètre,",
+         "de la demande jusqu'à l'écran utilisable.",
+         "Ce qui manque : tout ce qui a été saisi",
+         "depuis la copie. Ce sont vos deux nombres."],
+        pied=("Jamais par dessus une base qui sert",
+              ["Une restauration par dessus la production écrase le travail du jour.",
+               "Elle se fait dans une base vide, ailleurs, et l'on regarde avant de décider."]))
 
 
 # ---------------------------------------------------------------------------
@@ -787,17 +951,17 @@ def vcx_trois_sondes() -> Dessin:
         ("Démarrage", ["Vérifie que l'application a fini", "de démarrer"],
          ["tant qu'elle n'a pas réussi,", "les deux autres n'ont pas lieu"], "s1"),
         ("Vie", ["Décide quand redémarrer", "le conteneur"],
-         ["en échec répété, le kubelet", "redémarre le conteneur"], "critique"),
+         ["en échec répété, la machine", "redémarre le conteneur"], "critique"),
         ("Disponibilité", ["Décide quand le conteneur peut", "recevoir du trafic"],
-         ["en échec, l'adresse du pod sort", "des Services ; il tourne toujours"], "bon"),
+         ["en échec, il ne reçoit plus de", "clients ; il tourne toujours"], "bon"),
     ], hauteur=66, saut=78, cols=(160, 300, 360))
     y = bandeau(d, 318, "Le motif que la documentation recommande, et qui règle la confusion",
                 ["La sonde de vie passe quand l'application elle-même est saine. La sonde de disponibilité",
                  "vérifie en plus que chaque service d'arrière plan requis répond."],
                 teinte="s2")
-    bandeau(d, y, "Quatre mécanismes, et un seul par sonde",
-            ["`httpGet` réussit si le code est au moins 200 et inférieur à 400 ; `exec` si la commande",
-             "sort avec 0 ; `tcpSocket` si le port est ouvert ; `grpc` si l'état répondu est SERVING."],
+    bandeau(d, y, "Quatre façons d'interroger, et une seule par sonde",
+            ["Une adresse web qui répond par un code de 200 à 399 ; une vérification lancée dans le conteneur",
+             "qui réussit ; un port qui accepte la connexion ; un service distant qui se dit en marche."],
             hauteur=68)
     return d
 
@@ -809,8 +973,8 @@ def vcx_sonde_mal_reglee() -> Dessin:
     etapes = [
         ("1", "La base ralentit sous la charge du soir", "s1"),
         ("2", "La sonde de vie l'interroge, et dépasse son délai", "s2"),
-        ("3", "Le kubelet redémarre les conteneurs, un par un", "attention"),
-        ("4", "Les pods restants reçoivent la charge des redémarrés", "serieux"),
+        ("3", "La machine redémarre les conteneurs, un par un", "attention"),
+        ("4", "Les conteneurs restants reçoivent la charge des redémarrés", "serieux"),
         ("5", "Ils ralentissent, et leur sonde échoue à son tour", "critique"),
     ]
     y = 78
@@ -856,6 +1020,54 @@ def vcx_symptome_ou_cause() -> Dessin:
              "pas un message au milieu de la nuit. Une alerte qu'on ignore deux fois est morte."],
             hauteur=68)
     return d
+
+
+def vcx_ligne_de_journal_lisible() -> Dessin:
+    return demande_et_ecran(
+        "Une ligne de journal qui se lit un samedi matin",
+        "Vous demandez le format en français, puis vous provoquez l'événement et lisez la ligne",
+        ["« À chaque événement, écris une ligne",
+         "qui porte l'heure, le niveau, un numéro",
+         "de requête, et ce qui s'est passé en",
+         "mots du métier. Jamais de mot de passe,",
+         "de jeton ni de contenu de message,",
+         "même en recette. Puis refuse exprès une",
+         "vente, et montre-moi la ligne produite. »"],
+        ["Une ligne utile, qui se lit sans le code :",
+         "18 h 42, avertissement, son numéro de requête,",
+         "vente 4312 refusée : stock insuffisant",
+         "pour l'article 88, en 34 millisecondes.",
+         "",
+         "Une ligne inutile : « Erreur ».",
+         "Et nulle part : un mot de passe, un jeton."],
+        titre_ecran="Ce que vous lisez dans le journal",
+        pied=("Où lire le journal",
+              ["Là où votre hébergeur affiche les journaux de l'application, ou dans la réponse de",
+               "l'agent, recopiée telle quelle. Un mot de passe trouvé là est déjà parti ailleurs."]))
+
+
+def vcx_epreuve_des_deux_sondes() -> Dessin:
+    return demande_et_ecran(
+        "Deux sondes distinctes, et l'épreuve de la base coupée",
+        "La sonde de vie ne touche à rien d'extérieur ; celle de disponibilité vérifie les dépendances",
+        ["« Fais deux points de contrôle séparés.",
+         "Celui de la sonde de vie ne vérifie que",
+         "l'application, sans toucher à la base",
+         "ni au service de paiement. Celui de la",
+         "sonde de disponibilité vérifie en plus",
+         "la base et le paiement, et annonce la",
+         "version. Donne-moi leurs deux adresses,",
+         "et fais-leur répondre en français. »"],
+        ["En recette, la base coupée exprès :",
+         "la première adresse affiche « vivant »,",
+         "la seconde affiche « indisponible : base »,",
+         "et le processus n'a pas redémarré.",
+         "",
+         "La base rétablie : les deux reviennent",
+         "au vert d'elles-mêmes, sans rien relancer."],
+        pied=("Si le processus redémarre, vous venez de voir la cascade",
+              ["La sonde de vie interroge encore la base. Vous redemandez à l'agent de l'en retirer,",
+               "puis vous refaites l'épreuve jusqu'à ce que la vie reste au vert."]))
 
 
 # ---------------------------------------------------------------------------
@@ -921,8 +1133,8 @@ def vcx_frontiere_des_decisions() -> Dessin:
         "construire l'image et la publier",
         "lancer la suite de tests, et la relancer",
         "déployer en recette, autant de fois qu'il faut",
-        "rédiger la note de version depuis les commits",
-        "préparer la commande de retour arrière",
+        "rédiger la note de version de la livraison",
+        "préparer la procédure de retour arrière",
         "exécuter le test de fumée, et en rendre compte",
     ], taille=11.5)
     d.boite(470, 78, 400, 190, teinte="critique", rayon=8)
@@ -976,7 +1188,7 @@ def vcx_ou_la_regle_tient() -> Dessin:
            "Une consigne se contourne par accident ; un droit absent ne se contourne pas")
     niveaux = [
         ("Le fichier d'instructions", "Une phrase polie", "tient jusqu'au premier malentendu", "critique"),
-        ("Le refus de permission", "Un outil interdit", "la commande n'est pas proposée", "attention"),
+        ("Le refus de permission", "Un outil interdit", "le geste est refusé, ou soumis à accord", "attention"),
         ("Le jeton de déploiement", "Un droit absent", "la machine ne peut pas livrer", "bon"),
         ("L'approbation de la chaîne", "Un humain nommé", "la livraison attend une action", "s1"),
     ]
@@ -1022,6 +1234,30 @@ def vcx_apres_la_livraison() -> Dessin:
     return d
 
 
+def vcx_demande_de_test_de_fumee() -> Dessin:
+    return demande_et_ecran(
+        "Le test de fumée, demandé en français et vu échouer exprès",
+        "Cinq vérifications de l'extérieur après chaque livraison, et un compte rendu en clair",
+        ["« Fais un test de fumée de cinq",
+         "vérifications, lancé de l'extérieur sur",
+         "l'adresse publique après chaque livraison :",
+         "l'accueil, une bonne et une mauvaise",
+         "connexion, une vente d'essai écrite, relue",
+         "puis retirée, la disponibilité, la version.",
+         "Au premier échec, il s'arrête en rouge",
+         "et nomme la vérification qui a cédé. »"],
+        ["Sur la page de la chaîne, après livraison :",
+         "le travail en vert, cinq lignes en français.",
+         "Puis cassez exprès chaque vérification :",
+         "cinq fois rouge, cinq noms différents.",
+         "Et l'épreuve de la version : l'ancienne",
+         "reste en place, quatre lignes passent,",
+         "la cinquième s'arrête en rouge."],
+        pied=("Le même test se fait à la main, dans le navigateur",
+              ["Ouvrir l'accueil, se connecter avec un faux mot de passe, enregistrer une vente d'essai",
+               "puis la retirer, lire la version affichée : deux minutes, et vous savez ce qu'il vérifie."]))
+
+
 FIGURES_VIBECODING_EXPL = {
     # Séance 01
     "vcx-trois-environnements.svg": vcx_trois_environnements,
@@ -1030,6 +1266,8 @@ FIGURES_VIBECODING_EXPL = {
     "vcx-ce-que-l-agent-suppose-du-deploiement.svg": vcx_ce_que_l_agent_suppose_du_deploiement,
     "vcx-construction-reproductible.svg": vcx_construction_reproductible,
     "vcx-quatre-facteurs-de-cette-partie.svg": vcx_quatre_facteurs_de_cette_partie,
+    "vcx-demande-fichier-d-exemple.svg": vcx_demande_fichier_d_exemple,
+    "vcx-depot-publiable-a-l-ecran.svg": vcx_depot_publiable_a_l_ecran,
     # Séance 02
     "vcx-image-contexte-et-couches.svg": vcx_image_contexte_et_couches,
     "vcx-deux-etapes-de-construction.svg": vcx_deux_etapes_de_construction,
@@ -1037,6 +1275,8 @@ FIGURES_VIBECODING_EXPL = {
     "vcx-utilisateur-non-privilegie.svg": vcx_utilisateur_non_privilegie,
     "vcx-healthcheck-trois-etats.svg": vcx_healthcheck_trois_etats,
     "vcx-dockerfile-que-l-agent-ecrit.svg": vcx_dockerfile_que_l_agent_ecrit,
+    "vcx-demande-d-image-a-deux-etapes.svg": vcx_demande_d_image_a_deux_etapes,
+    "vcx-verifier-l-image-sans-l-ouvrir.svg": vcx_verifier_l_image_sans_l_ouvrir,
     # Séance 03
     "vcx-migration-n-est-pas-symetrique.svg": vcx_migration_n_est_pas_symetrique,
     "vcx-trois-approches-de-sauvegarde.svg": vcx_trois_approches_de_sauvegarde,
@@ -1044,6 +1284,8 @@ FIGURES_VIBECODING_EXPL = {
     "vcx-code-et-donnees-separes.svg": vcx_code_et_donnees_separes,
     "vcx-epreuve-de-restauration.svg": vcx_epreuve_de_restauration,
     "vcx-plan-de-retour-arriere.svg": vcx_plan_de_retour_arriere,
+    "vcx-migration-en-cinq-temps-demandee.svg": vcx_migration_en_cinq_temps_demandee,
+    "vcx-demande-de-restauration.svg": vcx_demande_de_restauration,
     # Séance 04
     "vcx-journaux-flux-d-evenements.svg": vcx_journaux_flux_d_evenements,
     "vcx-quatre-signaux-d-or.svg": vcx_quatre_signaux_d_or,
@@ -1051,6 +1293,8 @@ FIGURES_VIBECODING_EXPL = {
     "vcx-trois-sondes.svg": vcx_trois_sondes,
     "vcx-sonde-mal-reglee.svg": vcx_sonde_mal_reglee,
     "vcx-symptome-ou-cause.svg": vcx_symptome_ou_cause,
+    "vcx-ligne-de-journal-lisible.svg": vcx_ligne_de_journal_lisible,
+    "vcx-epreuve-des-deux-sondes.svg": vcx_epreuve_des_deux_sondes,
     # Séance 05
     "vcx-test-de-fumee.svg": vcx_test_de_fumee,
     "vcx-ce-que-le-vert-ne-dit-pas.svg": vcx_ce_que_le_vert_ne_dit_pas,
@@ -1058,4 +1302,5 @@ FIGURES_VIBECODING_EXPL = {
     "vcx-quatre-raisons-de-la-regle.svg": vcx_quatre_raisons_de_la_regle,
     "vcx-ou-la-regle-tient.svg": vcx_ou_la_regle_tient,
     "vcx-apres-la-livraison.svg": vcx_apres_la_livraison,
+    "vcx-demande-de-test-de-fumee.svg": vcx_demande_de_test_de_fumee,
 }

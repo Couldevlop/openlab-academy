@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Poser une relecture automatique sans écrire une ligne">
+<title>Poser une relecture automatique sans écrire une ligne</title>
+<defs><marker id="pointe-attenue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--attenue)"/></marker><marker id="pointe-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s1)"/></marker><marker id="pointe-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s2)"/></marker><marker id="pointe-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--s3)"/></marker><marker id="pointe-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--critique)"/></marker><marker id="pointe-bon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bon)"/></marker></defs>
+<style>
+svg{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;background:var(--surface)}
+:root{
+  --surface: #fcfcfb;
+  --encre: #0b0b0b;
+  --encre2: #52514e;
+  --attenue: #898781;
+  --trait: #c3c2b7;
+  --grille: #e1e0d9;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface: #1a1a19;
+  --encre: #f0efec;
+  --encre2: #c3c2b7;
+  --attenue: #898781;
+  --trait: #383835;
+  --grille: #2c2c2a;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --bon: #0ca30c;
+  --attention: #fab219;
+  --serieux: #ec835a;
+  --critique: #d03b3b;
+}}
+rect[class^='b-']{stroke-width:1.5}
+.b-surface{stroke:var(--surface)}
+.b-encre{stroke:var(--encre)}
+.b-encre2{stroke:var(--encre2)}
+.b-attenue{stroke:var(--attenue)}
+.b-trait{stroke:var(--trait)}
+.b-grille{stroke:var(--grille)}
+.b-s1{stroke:var(--s1)}
+.b-s2{stroke:var(--s2)}
+.b-s3{stroke:var(--s3)}
+.b-bon{stroke:var(--bon)}
+.b-attention{stroke:var(--attention)}
+.b-serieux{stroke:var(--serieux)}
+.b-critique{stroke:var(--critique)}
+</style>
+<rect width="900" height="400" fill="var(--surface)"/>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">Poser une relecture automatique sans écrire une ligne</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Vous écrivez la demande en français ; l&#x27;agent pose le travail ; vous vérifiez les quatre réglages.</text>
+<rect x="30" y="76" width="400" height="300" rx="8" class="b-s1" fill="var(--surface)"/>
+<text x="230" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que vous demandez à l&#x27;agent</text>
+<text x="230" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">« Pose une relecture automatique</text>
+<text x="230" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">qui se lance à chaque demande de fusion.</text>
+<text x="230" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elle lit le changement et signale</text>
+<text x="230" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">les défauts d&#x27;autorisation.</text>
+<text x="230" y="192" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elle ne peut rien écrire dans le dépôt.</text>
+<text x="230" y="207" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Elle refuse sans demander, n&#x27;attend</text>
+<text x="230" y="222" text-anchor="middle" font-size="11.5" fill="var(--encre2)">personne, n&#x27;a que la lecture comme outil,</text>
+<text x="230" y="237" text-anchor="middle" font-size="11.5" fill="var(--encre2)">et s&#x27;arrête au bout de huit tours.</text>
+<text x="230" y="252" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Explique-moi ensuite chaque réglage</text>
+<text x="230" y="267" text-anchor="middle" font-size="11.5" fill="var(--encre2)">en une phrase, en français. »</text>
+<path d="M 434 226 L 466 226" fill="none" stroke="var(--attenue)" stroke-width="2" marker-end="url(#pointe-attenue)"/>
+<rect x="470" y="76" width="400" height="300" rx="8" class="b-bon" fill="var(--surface)"/>
+<text x="670" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="var(--encre)">Ce que vous vérifiez dans sa réponse</text>
+<text x="670" y="132" text-anchor="middle" font-size="11.5" fill="var(--encre2)">1. Refuser sans demander : présent</text>
+<text x="670" y="147" text-anchor="middle" font-size="11.5" fill="var(--encre2)">2. N&#x27;attendre personne : présent</text>
+<text x="670" y="162" text-anchor="middle" font-size="11.5" fill="var(--encre2)">3. Outils permis : la lecture, et elle seule</text>
+<text x="670" y="177" text-anchor="middle" font-size="11.5" fill="var(--encre2)">4. Plafond de tours : un nombre écrit</text>
+<text x="670" y="192" text-anchor="middle" font-size="11.5" fill="var(--encre2)"></text>
+<text x="670" y="207" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Et deux choses de plus :</text>
+<text x="670" y="222" text-anchor="middle" font-size="11.5" fill="var(--encre2)">la clé vient des secrets du dépôt,</text>
+<text x="670" y="237" text-anchor="middle" font-size="11.5" fill="var(--encre2)">le travail n&#x27;a que des droits de lecture.</text>
+<text x="670" y="252" text-anchor="middle" font-size="11.5" fill="var(--encre2)"></text>
+<text x="670" y="267" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Un réglage absent : vous redemandez.</text>
+</svg>

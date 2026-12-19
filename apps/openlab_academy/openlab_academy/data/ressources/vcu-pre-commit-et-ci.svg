@@ -50,21 +50,21 @@ rect[class^='b-']{stroke-width:1.5}
 </style>
 <rect width="900" height="330" fill="var(--surface)"/>
 <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="var(--encre)">La même configuration jouée aux deux endroits</text>
-<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">pre-commit.com : la page recommande « run --all-files » à l&#x27;ajout d&#x27;un crochet et en intégration.</text>
+<text x="450" y="52" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Documentation de pre-commit : tous les crochets sur tous les fichiers, en intégration continue.</text>
 <rect x="30" y="82" width="410" height="62" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="235" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Sur la machine du développeur</text>
+<text x="235" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Sur le poste</text>
 <rect x="452" y="82" width="430" height="62" rx="6" class="b-s3" fill="var(--surface)"/>
 <text x="667" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">Dans la chaîne d&#x27;intégration</text>
 <rect x="30" y="154" width="410" height="62" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="235" y="181.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">pre-commit install</text>
-<text x="235" y="196.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">les crochets entrent dans .git/hooks</text>
+<text x="235" y="181.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">installés une fois sur ce poste,</text>
+<text x="235" y="196.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">ils tournent à chaque commit</text>
 <rect x="452" y="154" width="430" height="62" rx="6" class="b-s3" fill="var(--surface)"/>
-<text x="667" y="181.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">pre-commit run --all-files</text>
-<text x="667" y="196.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">tous les crochets, tous les fichiers</text>
+<text x="667" y="181.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">tous les crochets,</text>
+<text x="667" y="196.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">sur tous les fichiers du dépôt</text>
 <rect x="30" y="226" width="410" height="62" rx="6" class="b-s1" fill="var(--surface)"/>
-<text x="235" y="261" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">au commit : seuls les fichiers modifiés</text>
+<text x="235" y="261" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">au commit : les fichiers modifiés</text>
 <rect x="452" y="226" width="430" height="62" rx="6" class="b-s3" fill="var(--surface)"/>
-<text x="667" y="261" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">à la pull request : le dépôt entier</text>
+<text x="667" y="261" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--encre)">à chaque demande de fusion : le dépôt entier</text>
 <rect x="30" y="266" width="840" height="56" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>
-<text x="450" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Un seul fichier décrit les deux : .pre-commit-config.yaml, versionné avec le code.</text>
+<text x="450" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="var(--encre)">Un seul fichier de configuration décrit les deux, rangé dans le dépôt avec le reste du projet.</text>
 </svg>

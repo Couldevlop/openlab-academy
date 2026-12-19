@@ -49,16 +49,16 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="880" height="430" fill="var(--surface)"/>
-<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Quatre familles de preuves, et la question a laquelle chacune repond</text>
-<text x="440" y="52" text-anchor="middle" font-size="12" fill="var(--attenue)">Aucune ne repond a la place d&#x27;une autre</text>
+<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--encre)">Quatre familles de preuves, et la question à laquelle chacune répond</text>
+<text x="440" y="52" text-anchor="middle" font-size="12" fill="var(--attenue)">Aucune ne répond à la place d&#x27;une autre</text>
 <rect x="40" y="86" width="800" height="72" rx="10" class="b-s1" fill="var(--surface)"/>
 <text x="60" y="116" text-anchor="start" font-size="13" font-weight="600" fill="var(--s1)">Les tests</text>
-<text x="290" y="116" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">La regle tient-elle ?</text>
+<text x="290" y="116" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">La règle tient-elle ?</text>
 <text x="60" y="140" text-anchor="start" font-size="10" fill="var(--attenue)">ce qu&#x27;elle ne dit pas :</text>
-<text x="195" y="140" text-anchor="start" font-size="11" fill="var(--encre2)">Ils ne disent rien de ce qui n&#x27;est pas teste.</text>
+<text x="195" y="140" text-anchor="start" font-size="11" fill="var(--encre2)">Ils ne disent rien de ce qui n&#x27;est pas testé.</text>
 <rect x="40" y="168" width="800" height="72" rx="10" class="b-s2" fill="var(--surface)"/>
 <text x="60" y="198" text-anchor="start" font-size="13" font-weight="600" fill="var(--s2)">Les scans</text>
-<text x="290" y="198" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Le code expose-t-il ?</text>
+<text x="290" y="198" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Un défaut connu est-il présent ?</text>
 <text x="60" y="222" text-anchor="start" font-size="10" fill="var(--attenue)">ce qu&#x27;elle ne dit pas :</text>
 <text x="195" y="222" text-anchor="start" font-size="11" fill="var(--encre2)">Ils signalent, ils ne qualifient pas.</text>
 <rect x="40" y="250" width="800" height="72" rx="10" class="b-s3" fill="var(--surface)"/>
@@ -67,9 +67,9 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="60" y="304" text-anchor="start" font-size="10" fill="var(--attenue)">ce qu&#x27;elle ne dit pas :</text>
 <text x="195" y="304" text-anchor="start" font-size="11" fill="var(--encre2)">Elle ne dit rien de la justesse.</text>
 <rect x="40" y="332" width="800" height="72" rx="10" class="b-bon" fill="var(--surface)"/>
-<text x="60" y="362" text-anchor="start" font-size="13" font-weight="600" fill="var(--bon)">La demonstration</text>
+<text x="60" y="362" text-anchor="start" font-size="13" font-weight="600" fill="var(--bon)">La démonstration</text>
 <text x="290" y="362" text-anchor="start" font-size="12" font-weight="600" fill="var(--encre)">Est-ce utilisable ?</text>
 <text x="60" y="386" text-anchor="start" font-size="10" fill="var(--attenue)">ce qu&#x27;elle ne dit pas :</text>
-<text x="195" y="386" text-anchor="start" font-size="11" fill="var(--encre2)">Elle ne prouve que le chemin montre.</text>
+<text x="195" y="386" text-anchor="start" font-size="11" fill="var(--encre2)">Elle ne prouve que le chemin montré.</text>
 <text x="440" y="414" text-anchor="middle" font-size="11" fill="var(--attenue)">Une soutenance qui n&#x27;apporte qu&#x27;une famille laisse trois questions ouvertes</text>
 </svg>
