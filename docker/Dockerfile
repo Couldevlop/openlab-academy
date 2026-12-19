@@ -4,9 +4,9 @@
 FROM frappe/bench@sha256:1b27bb30ab18b0a50b5264f44988335bfe8e280a68b45d0ff2daf72ca6ddb85f
 USER frappe
 WORKDIR /home/frappe
-ARG FRAPPE_REF=v15.123.1
+ARG FRAPPE_REF=v15.131.0
 ARG PAYMENTS_REF=9885a6e500104f1f160add47d55b370773e67a81
-ARG LMS_REF=aa8b53b0a7e940871cdb006962a212daccb52a09
+ARG LMS_REF=1efa6b52d96bf019dd66f611fb3937cd0b73645e
 RUN yarn config set network-timeout 600000 -g \
  && bench init --frappe-branch "$FRAPPE_REF" --skip-redis-config-generation --skip-assets frappe-bench
 WORKDIR /home/frappe/frappe-bench

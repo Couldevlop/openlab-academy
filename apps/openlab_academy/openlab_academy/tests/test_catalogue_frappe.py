@@ -10,6 +10,7 @@ from lms.lms import api as lms_api
 from lms.lms import utils as lms_utils
 
 from openlab_academy import hooks
+from openlab_academy.application import catalogue as regles
 from openlab_academy.domain.cohorte import Cohorte
 from openlab_academy.domain.lancement import PhaseLancement
 from openlab_academy.domain.parcours import Bloc
@@ -140,23 +141,27 @@ class TestCatalogue(Base):
         self.assertEqual(noms(catalogue.get_courses({"created": 1})), [self.c[0]])
         self.assertEqual(catalogue.get_course_count({"created": 1}), 1)
 
-    def test_filtre_de_nom_du_client_conserve_et_filtre(self):
-        frappe.set_user(ELEVE)
-        for filtre in ({"name": self.c[3]}, {"name": ["in", [self.c[0], self.c[3]]]},
-                       {"name": ["like", "%atalogue-test%"]}, {"name": ["not in", [self.c[1]]]}):
-            with self.subTest(filtre=filtre):
-                liste = noms(catalogue.get_courses(dict(filtre)))
-                self.assertFalse(set(liste) & set(self.caches))
-                self.assertEqual(len(liste), catalogue.get_course_count(dict(filtre)))
-        self.assertEqual(noms(catalogue.get_courses({"name": ["in", [self.c[0], self.c[3]]]})), [self.c[0]])
-
-    def test_filtre_in_en_chaine_separee_par_des_virgules(self):
+    def test_un_filtre_de_nom_du_client_est_refuse_et_rien_ne_fuit(self):
+        """Le LMS refuse lui-même un filtre `name` venu du client sur cette liste ouverte aux visiteurs : un parcours
+        caché ne se retrouve donc pas en le nommant. Le filtre posé par le LMS pour les onglets reste amputé."""
         for u in (ELEVE, "Guest"):
-            with self.subTest(u=u):
-                frappe.set_user(u)
-                filtre = {"name": ["in", f"{self.c[0]}, {self.c[3]},{self.c[1]}"]}
-                self.assertCountEqual(noms(catalogue.get_courses(dict(filtre))), [self.c[0], self.c[1]])
-                self.assertEqual(catalogue.get_course_count(dict(filtre)), 2)
+            frappe.set_user(u)
+            for filtre in ({"name": self.c[3]}, {"name": ["in", [self.c[0], self.c[3]]]},
+                           {"name": ["like", "%atalogue-test%"]}, {"name": ["not in", [self.c[1]]]},
+                           {"name": ["in", f"{self.c[0]}, {self.c[3]},{self.c[1]}"]}):
+                with self.subTest(u=u, filtre=filtre):
+                    with self.assertRaises(frappe.ValidationError):
+                        catalogue.get_courses(dict(filtre))
+                    with self.assertRaises(frappe.ValidationError):
+                        catalogue.get_course_count(dict(filtre))
+
+    def test_le_filtre_de_nom_ne_laisse_passer_que_ce_qu_il_sait_lire(self):
+        exclus = ["b"]
+        self.assertEqual(regles.filtre_de_nom(None, exclus), ["not in", ["b"]])
+        self.assertEqual(regles.filtre_de_nom(["in", ["a", "b"]], exclus), ["in", ["a"]])
+        for inattendu in ("a", ["like", "%a%"], ["in", "a, b"], ["not in", ["c"]]):
+            with self.subTest(inattendu=inattendu):
+                self.assertEqual(regles.filtre_de_nom(inattendu, exclus), ["in", []])
 
     def test_filet_si_le_lms_cesse_d_appeler_les_filtres(self):
         """Défense en profondeur : même sans l'exclusion avant requête, les listes sont refiltrées (et journalisées)."""
