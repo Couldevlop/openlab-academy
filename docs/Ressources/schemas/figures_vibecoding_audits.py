@@ -659,29 +659,29 @@ def vcu_mode_non_interactif() -> Dessin:
                "Documentation Claude Code, relevée le 10 décembre 2026.")
     colonnes = [(300, "trait", False, True), (260, "s1", False, False), (268, "critique", False, False)]
     _rangees(d, 80, colonnes, [
-        ("", "En session interactive", "Avec -p, sans personne"),
+        ("", "En session interactive", "Dans la chaîne, sans personne"),
         ("Une permission à accorder", "vous répondez", "refusée, ou attendue sans fin"),
         ("Une question à l'utilisateur", "vous répondez", "l'outil est retiré"),
-        ("Une sortie à relire", "vous lisez l'écran", "un flux à faire lire par un script"),
+        ("Un compte rendu à lire", "vous lisez l'écran", "la chaîne le lit pour vous"),
     ], hauteur=52, pas=60)
     d.boite(30, 290, 840, 48, teinte="bon", rayon=8)
-    d.texte(450, 320, "Le code de sortie est 0 au succès, non nul à l'échec : c'est ce qu'une chaîne lit en premier.",
+    d.texte(450, 320, "Le travail finit en vert ou en rouge : c'est ce que la chaîne regarde en premier, et vous aussi.",
             taille=12, gras=True)
     return d
 
 
 def vcu_trois_garde_fous() -> Dessin:
     d = _cadre(900, 390, "Quatre garde-fous, et ce que chacun borne",
-               "Aucun ne remplace les trois autres. Les valeurs sont celles de la documentation.")
+               "Quatre réglages documentés, à exiger de l'agent en français. Aucun ne remplace les trois autres.")
     colonnes = [(300, "s1", False, True), (540, "attenue", True, False)]
     _rangees(d, 78, colonnes, [
-        ("--permission-mode dontAsk", "Tout appel qui aurait demandé une permission est refusé"),
-        ("--permission-prompts none", "Rien n'attend de réponse humaine, et le travail continue"),
-        ("--allowedTools", "La liste de ce qui passe sans demander, et rien d'autre"),
-        ("--max-turns et --max-budget-usd", "Un plafond de tours et un plafond de dépense, en mode print"),
+        ("Refuser sans demander", "Tout ce qui aurait demandé une permission est refusé"),
+        ("N'attendre personne", "Rien n'attend de réponse humaine, et le travail continue"),
+        ("Une liste d'outils permis", "Ce qui passe sans demander, nommé un par un, et rien d'autre"),
+        ("Deux plafonds", "Un nombre de tours et une dépense maximum ; sans eux, aucune limite"),
     ], hauteur=52, pas=60)
     d.boite(30, 320, 840, 62, teinte="critique", rayon=8)
-    d.texte(450, 346, "Le mode bypassPermissions n'est pas un garde-fou desserré : c'est leur absence",
+    d.texte(450, 346, "Le mode qui saute les permissions n'est pas un garde-fou desserré : c'est leur absence",
             taille=12.5, gras=True)
     d.texte(450, 370, "La documentation écrit qu'il n'offre aucune protection contre l'injection de prompt.",
             taille=11, couleur="encre2")
@@ -700,7 +700,7 @@ def vcu_qui_declenche() -> Dessin:
     d.boite(470, 86, 400, 120, teinte="s2", rayon=8)
     d.texte(670, 112, "Acteur humain exigé", taille=12.5, gras=True)
     d.lignes_de_texte(670, 140, ["un robot est refusé, sauf s'il est",
-                                 "nommé dans allowed_bots,",
+                                 "nommé dans la liste des robots admis,",
                                  "ce qui évite qu'un agent",
                                  "en déclenche un autre en boucle"], taille=11, couleur="encre2")
     d.boite(30, 226, 840, 98, teinte="attenue", rayon=8, tirets=True)
@@ -729,16 +729,16 @@ def vcu_secret_dans_le_journal() -> Dessin:
 
 
 def vcu_sortie_lisible_par_machine() -> Dessin:
-    d = _cadre(900, 350, "Une sortie qu'un script peut lire, et trois champs qui servent",
-               "Mode print : --output-format accepte text, json et stream-json.")
+    d = _cadre(900, 350, "Le compte rendu de l'agent : trois rubriques, et celle à lire d'abord",
+               "Demandez à l'agent de les écrire, chacune sous son nom, à la fin de chaque relecture.")
     colonnes = [(250, "s1", False, True), (590, "attenue", True, False)]
     _rangees(d, 80, colonnes, [
-        ("result", "Le texte de la réponse, celui qu'un humain lirait"),
-        ("structured_output", "Présent quand --json-schema est donné, absent s'il n'a rien produit"),
-        ("permission_denials", "Les appels refusés : la liste de ce que l'agent a voulu faire"),
+        ("La réponse", "Le texte de la relecture, celui qu'un humain lirait"),
+        ("Les constats", "Un défaut par ligne, ou rien ; absents si l'agent n'a rien pu produire"),
+        ("Les refus", "Ce que l'agent a voulu faire et qu'on lui a refusé"),
     ], hauteur=58, pas=66)
     d.boite(30, 282, 840, 56, teinte="critique", rayon=8)
-    d.texte(450, 306, "Lisez permission_denials avant le reste", taille=13, gras=True)
+    d.texte(450, 306, "Lisez les refus avant le reste", taille=13, gras=True)
     d.texte(450, 328, "Un travail vert dont l'agent s'est vu refuser dix appels n'a pas fait ce que vous croyez.",
             taille=11, couleur="encre2")
     return d
@@ -769,6 +769,82 @@ def vcu_humain_qui_fusionne() -> Dessin:
         "C'est aussi la raison pratique : la chaîne ne voit pas les droits, et la séance 01 a dit pourquoi.",
         "Le relecteur lit le diff, parce qu'un résumé d'agent dit ce qu'il a voulu faire.",
     ], taille=11, couleur="encre2")
+    return d
+
+
+def vcu_demande_de_relecture() -> Dessin:
+    d = _cadre(900, 400, "Poser une relecture automatique sans écrire une ligne",
+               "Vous écrivez la demande en français ; l'agent pose le travail ; vous vérifiez les quatre réglages.")
+    d.boite(30, 76, 400, 300, teinte="s1", rayon=8)
+    d.texte(230, 102, "Ce que vous demandez à l'agent", taille=13, gras=True)
+    d.lignes_de_texte(230, 132, [
+        "« Pose une relecture automatique",
+        "qui se lance à chaque demande de fusion.",
+        "Elle lit le changement et signale",
+        "les défauts d'autorisation.",
+        "Elle ne peut rien écrire dans le dépôt.",
+        "Elle refuse sans demander, n'attend",
+        "personne, n'a que la lecture comme outil,",
+        "et s'arrête au bout de huit tours.",
+        "Explique-moi ensuite chaque réglage",
+        "en une phrase, en français. »",
+    ], taille=11.5, couleur="encre2")
+    d.fleche(434, 226, 466, 226, teinte="attenue")
+    d.boite(470, 76, 400, 300, teinte="bon", rayon=8)
+    d.texte(670, 102, "Ce que vous vérifiez dans sa réponse", taille=13, gras=True)
+    d.lignes_de_texte(670, 132, [
+        "1. Refuser sans demander : présent",
+        "2. N'attendre personne : présent",
+        "3. Outils permis : la lecture, et elle seule",
+        "4. Plafond de tours : un nombre écrit",
+        "",
+        "Et deux choses de plus :",
+        "la clé vient des secrets du dépôt,",
+        "le travail n'a que des droits de lecture.",
+        "",
+        "Un réglage absent : vous redemandez.",
+    ], taille=11.5, couleur="encre2")
+    return d
+
+
+def vcu_compte_rendu_dans_l_ordre() -> Dessin:
+    d = _cadre(900, 360, "Lire le compte rendu dans le bon ordre, et la couleur qui en découle",
+               "La règle se demande à l'agent une fois ; ensuite, la chaîne l'applique à chaque relecture.")
+    etapes = [
+        ("1. Les refus", "une liste non vide :|le travail passe en orange", "critique"),
+        ("2. Les constats", "un défaut signalé :|le travail passe en rouge", "attention"),
+        ("3. La réponse", "lue en dernier, et|seulement alors crue", "s1"),
+    ]
+    x = 30
+    for titre, corps, teinte in etapes:
+        d.boite(x, 86, 266, 110, teinte=teinte, rayon=8)
+        d.texte(x + 133, 116, titre, taille=13, gras=True)
+        for i, ligne in enumerate(corps.split("|")):
+            d.texte(x + 133, 146 + i * 18, ligne, taille=11.5, couleur="encre2")
+        if x < 600:
+            d.fleche(x + 268, 141, x + 284, 141, teinte="attenue")
+        x += 287
+    d.boite(30, 218, 840, 126, teinte="attenue", rayon=8, tirets=True)
+    d.texte(450, 244, "Pourquoi les refus d'abord", taille=13, gras=True)
+    d.lignes_de_texte(450, 272, [
+        "Une relecture qui n'a pas pu ouvrir les fichiers ressemble en tout point à une relecture qui n'a rien trouvé.",
+        "Seule la liste des refus les distingue. Elle dit aussi quelle autorisation manque, et vous la nommez.",
+        "Pour vérifier la règle, provoquez un refus exprès : le travail doit passer en orange.",
+    ], taille=11, couleur="encre2")
+    return d
+
+
+def vcu_verifier_le_travail_de_relecture() -> Dessin:
+    d = _cadre(900, 400, "Cinq vérifications sur la page de la demande de fusion",
+               "Rien à lire dans les fichiers : tout se voit sur GitHub, ou se demande à l'agent en français.")
+    colonnes = [(330, "s1", False, True), (510, "attenue", True, False)]
+    _rangees(d, 78, colonnes, [
+        ("La relecture s'est lancée seule", "Elle apparaît dans les vérifications sans qu'on l'appelle"),
+        ("Elle n'a que des droits de lecture", "Demandez à l'agent la liste des droits, un par un"),
+        ("La clé n'est pas dans le dépôt", "Elle est rangée dans les secrets, réglages du dépôt"),
+        ("Le compte rendu a trois rubriques", "Les refus, les constats, la réponse, sous leur nom"),
+        ("La fusion attend une personne", "Le bouton reste à vous, même quand tout est vert"),
+    ], hauteur=48, pas=60)
     return d
 
 
@@ -803,4 +879,7 @@ FIGURES_VIBECODING_AUDITS = {
     "vcu-secret-dans-le-journal.svg": vcu_secret_dans_le_journal,
     "vcu-sortie-lisible-par-machine.svg": vcu_sortie_lisible_par_machine,
     "vcu-humain-qui-fusionne.svg": vcu_humain_qui_fusionne,
+    "vcu-demande-de-relecture.svg": vcu_demande_de_relecture,
+    "vcu-compte-rendu-dans-l-ordre.svg": vcu_compte_rendu_dans_l_ordre,
+    "vcu-verifier-le-travail-de-relecture.svg": vcu_verifier_le_travail_de_relecture,
 }

@@ -60,7 +60,7 @@ rect[class^='b-']{stroke-width:1.5}
 <rect x="470" y="86" width="400" height="120" rx="8" class="b-s2" fill="var(--surface)"/>
 <text x="670" y="112" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Acteur humain exigé</text>
 <text x="670" y="140" text-anchor="middle" font-size="11" fill="var(--encre2)">un robot est refusé, sauf s&#x27;il est</text>
-<text x="670" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">nommé dans allowed_bots,</text>
+<text x="670" y="155" text-anchor="middle" font-size="11" fill="var(--encre2)">nommé dans la liste des robots admis,</text>
 <text x="670" y="170" text-anchor="middle" font-size="11" fill="var(--encre2)">ce qui évite qu&#x27;un agent</text>
 <text x="670" y="185" text-anchor="middle" font-size="11" fill="var(--encre2)">en déclenche un autre en boucle</text>
 <rect x="30" y="226" width="840" height="98" rx="8" class="b-attenue" fill="var(--surface)" stroke-dasharray="5 4"/>

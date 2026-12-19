@@ -1800,40 +1800,42 @@ blocs:
         contenu: >-
           La séance 04 a posé les quatre portes. Celle-ci met un agent derrière l'une d'elles, et
           elle commence par ce qui change quand personne ne regarde l'écran : il n'y a plus
-          personne pour répondre à une demande de permission, et plus personne pour lire la
-          sortie. On relève les options documentées qui bornent un agent non interactif, les deux
-          contrôles que l'action d'intégration fait sur la personne qui déclenche, les trois
-          champs d'une sortie lisible par un script, et la seule étape de la chaîne qui ne
-          s'automatise pas : la fusion.
+          personne pour répondre à une demande de permission, et plus personne pour lire ce que
+          l'agent écrit. Vous ne taperez aucune commande et ne lirez aucun fichier technique. Vous
+          demanderez à l'agent, en français, de poser une relecture automatique avec quatre
+          garde-fous ; vous vérifierez sur la page de la demande de fusion qu'il l'a fait ; et vous
+          écrirez la seule règle qui ne s'automatise pas : qui fusionne.
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
-              Trois objectifs. Un : lancer l'agent en mode non interactif avec les options qui le
-              bornent, et nommer ce que chacune borne. Deux : lire sa sortie avec un script, en
-              regardant d'abord le champ qui liste ce qui lui a été refusé. Trois : écrire la règle
-              de fusion de votre projet, c'est-à-dire ce qu'un humain relit avant de fusionner une
-              branche écrite par un agent, et pourquoi cette étape reste à lui.
+              Trois objectifs. Un : demander à l'agent une relecture automatique qui tourne sans
+              personne devant l'écran, en exigeant les quatre garde-fous qui la bornent, et
+              vérifier dans sa réponse que chacun y est. Deux : lire le compte rendu d'une
+              relecture dans le bon ordre, en commençant par la liste de ce qui a été refusé à
+              l'agent. Trois : écrire la règle de fusion de votre projet, c'est-à-dire ce qu'une
+              personne relit avant d'accepter un changement écrit par un agent, et pourquoi cette
+              étape reste à elle.
 
               Ce que cette séance ne fera pas : automatiser la correction des alertes. Un agent qui
-              corrige tout seul des défauts de sécurité et fusionne son travail est exactement la
-              configuration que ce parcours enseigne à ne pas construire, et la séance dira
-              pourquoi en citant la documentation.
+              corrige tout seul des défauts de sécurité et accepte son propre travail est
+              exactement la configuration que ce parcours enseigne à ne pas construire, et la
+              séance dira pourquoi en citant la documentation.
             figures:
               - nom: vcu-mode-non-interactif.svg
-                legende: "Ce qui change avec le mode non interactif : trois situations, et ce qu'elles deviennent quand personne ne regarde"
-          - titre: "Le problème d'abord : la pull request verte que personne n'a lue"
+                legende: "Ce qui change quand l'agent tourne dans la chaîne : trois situations, et ce qu'elles deviennent quand personne ne regarde"
+          - titre: "Le problème d'abord : la demande de fusion verte que personne n'a lue"
             texte: >-
               Une école de Yamoussoukro fait maintenir son logiciel d'inscriptions par un
-              prestataire, qui a branché un agent sur la chaîne : à chaque alerte de dépendance,
-              l'agent ouvre une branche, monte la version, et ouvre une demande de fusion. La
-              chaîne est verte, la demande est fusionnée automatiquement quand elle est verte, et
-              le tableau de bord des alertes descend à zéro chaque semaine.
+              prestataire, qui a branché un agent sur la chaîne de contrôles : à chaque alerte sur
+              une bibliothèque, l'agent prépare la mise à jour et ouvre une demande de fusion. La
+              chaîne est verte, la demande est acceptée automatiquement quand elle est verte, et le
+              tableau de bord des alertes descend à zéro chaque semaine.
 
               Trois mois plus tard, une inscription sur dix perd son justificatif de domicile. En
-              remontant, on trouve la cause : l'agent avait monté une bibliothèque de lecture de
-              fichiers, dont la nouvelle version refuse un type de document que l'ancienne
-              acceptait. La chaîne était verte parce qu'aucun test ne couvrait ce type de
-              document. Personne n'avait lu les vingt-trois fusions des trois mois précédents.
+              remontant, on trouve la cause : l'agent avait mis à jour une bibliothèque de lecture
+              de fichiers, dont la nouvelle version refuse un type de document que l'ancienne
+              acceptait. La chaîne était verte parce qu'aucun test ne couvrait ce type de document.
+              Personne n'avait lu les vingt-trois fusions des trois mois précédents.
 
               Deux choses à retenir pour cette séance. La première : un agent en chaîne produit
               surtout des changements corrects et sans surprise. Mais de temps en temps, il en
@@ -1843,271 +1845,178 @@ blocs:
             figures:
               - nom: source-pr-d-agent.png
                 legende: "Une pull request de remaniement ouverte par un agent : résumé, liste de changements, vérification, tests, deux relecteurs. Tout y est bien rangé, ce qui ne dit pas que quelqu'un l'a lue. How AI Agents Refactor, and How We Perceive It, figure 1, AlOmar et al., CC0"
-          - titre: "Ce que le mode non interactif change vraiment"
+          - titre: "Ce qui change quand personne ne regarde l'écran"
             texte: >-
-              Lancer l'agent sans interface se fait avec une option, `-p`, ou sa forme longue
-              `--print` : elle rend la réponse sans mode interactif. Tout le reste de la séance
-              découle de trois conséquences, et aucune n'est évidente avant de les avoir vues.
+              Jusqu'ici, vous travailliez avec l'agent en conversation : il proposait, vous
+              répondiez. Dans une chaîne de contrôles, l'agent tourne seul, sans conversation. La
+              documentation de Claude Code appelle cela le mode non interactif, et tout le reste de
+              la séance découle de trois conséquences.
 
-              La première : il n'y a plus personne pour accorder une permission. Une session
-              interactive vous demande avant d'écrire un fichier ou de lancer une commande ; sans
-              personne, cette demande n'a pas de destinataire. La documentation traite ce cas
-              explicitement, avec l'option `--permission-prompts none`. Avec elle, le travail
-              n'attend plus de réponse. Tout ce qui aurait demandé une réponse est refusé. Et
-              l'agent est informé que personne ne peut approuver la demande, et qu'il ne doit pas
-              la réessayer. Sans cette option, un travail planifié peut attendre une réponse qui
-              ne viendra jamais.
+              La première : il n'y a plus personne pour accorder une permission. En conversation,
+              l'agent vous demande avant de modifier un fichier ; dans la chaîne, cette question n'a
+              pas de destinataire. La documentation prévoit un réglage pour ce cas : avec lui, ce
+              qui aurait demandé une réponse est refusé, et l'agent est prévenu que personne ne
+              peut approuver et qu'il ne doit pas réessayer. Sans ce réglage, un travail planifié
+              peut attendre une réponse qui ne viendra jamais.
 
-              La deuxième : les outils qui demandent une réponse humaine n'ont plus de sens, et la
-              documentation précise qu'avec cette option ils sont retirés, pour que l'agent ne
-              puisse pas les appeler.
+              La deuxième : les outils qui posent une question à une personne n'ont plus de sens, et
+              la documentation précise qu'avec ce même réglage ils sont retirés, pour que l'agent
+              ne puisse pas les appeler.
 
-              La troisième : la sortie ne se lit plus à l'écran, elle se lit par un script.
-              L'option `--output-format` n'existe qu'en mode print et accepte trois valeurs :
-              `text`, qui est le défaut, `json`, qui ajoute l'identifiant de session et des
-              métadonnées, et `stream-json`, qui écrit un objet par ligne au fil de l'eau.
-
-              Un dernier point, le plus important pour une chaîne : le code de sortie. Il vaut 0
-              au succès et une valeur non nulle à l'échec, ce qui permet à une chaîne de brancher
-              dessus sans rien lire d'autre.
+              La troisième : personne ne lit l'écran, donc l'agent doit rendre un compte rendu que
+              la chaîne sait lire. Le travail se termine en vert s'il a réussi, en rouge s'il a
+              échoué, et c'est la première chose que la chaîne regarde.
           - titre: "Quatre garde-fous, et ce que chacun borne"
             texte: >-
-              Quatre options documentées bornent un agent non interactif, et elles ne se
-              remplacent pas les unes les autres. Les relever exactement évite de croire protégé
-              ce qui ne l'est pas.
+              Quatre réglages documentés bornent un agent qui tourne seul. Ils ne se remplacent pas
+              les uns les autres, et vous n'avez pas à les écrire vous-même : vous les exigez de
+              l'agent, en français, et vous vérifiez qu'il les a posés.
 
-              `--permission-mode dontAsk` fixe le comportement par défaut de toute la session :
-              tout appel qui aurait demandé une permission est refusé automatiquement. La
-              documentation précise ce qui tourne quand même, et c'est utile à savoir : les
-              lectures de fichiers dans les dossiers de travail, l'ensemble des commandes en
-              lecture seule, et les appels couverts par une règle d'autorisation. La documentation
-              recommande ce mode pour les chaînes verrouillées.
+              Refuser sans demander. C'est la politique de toute la session : tout ce qui aurait
+              demandé une permission est refusé d'office. La documentation précise ce qui passe
+              quand même, la lecture des fichiers du projet et ce qui a été expressément autorisé,
+              et elle recommande ce mode pour les chaînes verrouillées.
 
-              `--permission-prompts none` traite le cas vu dans la section précédente : personne
-              n'est là pour répondre. Les deux options ne font pas la même chose, et c'est la nuance la
-              plus facile à manquer. Le mode fixe une politique, l'option règle le sort de ce qui
-              échappe à cette politique.
+              N'attendre personne. C'est le réglage vu à la section précédente. La nuance est la
+              plus facile à manquer : le premier fixe une politique, le second règle le sort de ce
+              qui y échappe. Il faut les deux.
 
-              `--allowedTools`, dont `--allowed-tools` est l'alias, liste ce qui passe sans
-              demander. La documentation montre que la liste accepte des règles fines, pas
-              seulement des noms d'outils : on peut autoriser une commande précise plutôt que
-              toutes les commandes du terminal. Son symétrique, `--disallowedTools`, pose des refus, et un nom
-              d'outil nu y retire l'outil du contexte de l'agent, ce qui est plus fort qu'un refus
-              à l'appel.
+              Une liste d'outils permis. Elle nomme ce qui passe sans demander, et la documentation
+              montre qu'elle peut être fine : on peut permettre la lecture sans permettre
+              l'écriture. Pour une relecture, la lecture suffit.
 
-              `--max-turns` et `--max-budget-usd` plafonnent le travail, en nombre de tours et en
-              dépense estimée, et les deux n'existent qu'en mode print. La documentation précise
-              qu'il n'y a pas de limite de tours par défaut, ce qui est la raison pratique de
-              toujours en poser une dans une chaîne.
+              Deux plafonds. Un nombre maximum de tours et une dépense maximum. La documentation
+              précise qu'il n'y a pas de limite de tours par défaut : c'est la raison pratique d'en
+              poser toujours une.
 
-              Reste un mode dont il faut parler pour dire de ne pas s'en servir ici :
-              `bypassPermissions`, dont `--dangerously-skip-permissions` est l'équivalent. La
-              documentation écrit qu'il n'offre aucune protection contre l'injection de prompt et
-              le réserve aux environnements isolés, conteneurs ou machines virtuelles sans accès
-              à internet. Une chaîne d'intégration qui a accès au dépôt et à des secrets n'est pas
-              un environnement isolé.
+              Reste un mode dont il faut parler pour dire de ne pas s'en servir : celui qui saute
+              toutes les permissions. La documentation écrit qu'il n'offre aucune protection contre
+              l'injection de prompt et le réserve aux environnements isolés, sans accès à internet.
+              Une chaîne qui a accès au dépôt et à des secrets n'est pas un environnement isolé. Si
+              l'agent vous le propose pour « faire passer » la chaîne, la réponse est non.
             figures:
               - nom: vcu-trois-garde-fous.svg
-                legende: "Quatre options documentées, ce que chacune borne, et le mode qui n'est pas un garde-fou"
+                legende: "Quatre réglages documentés, ce que chacun borne, et le mode qui n'est pas un garde-fou"
+              - nom: vcu-demande-de-relecture.svg
+                legende: "La demande faite à l'agent, en français, et les quatre réglages qu'on vérifie dans sa réponse avant d'aller plus loin"
               - nom: source-quatre-points-d-interception.png
                 legende: "Les garde-fous d'un agent dans une chaîne s'appliquent à des endroits différents : autour de l'outil, à la passerelle, sur le réseau, au crochet. Chacun borne ce qu'il voit, et rien de plus. One Policy, Four Interception Points: Differential Testing of Agent Governance, figure 1, Animesh Shaw, CC BY 4.0"
-            code:
-              - titre: "Un appel non interactif borné, options relevées dans la documentation le 10 décembre 2026"
-                langage: bash
-                source: |
-                  # Le diff est passé par l'entrée standard : l'agent n'a donc pas besoin
-                  # d'une permission sur git pour le lire. C'est le garde-fou le moins coûteux
-                  # de tous, et il se décide avant de choisir une option.
-                  git diff origin/main... | claude -p \
-                    --append-system-prompt "Tu relis un diff et tu signales les défauts d'autorisation." \
-                    --permission-mode dontAsk \
-                    --permission-prompts none \
-                    --allowedTools "Read" \
-                    --max-turns 8 \
-                    --output-format json > relecture.json
-
-                  # Le code de sortie d'abord : 0 au succès, non nul à l'échec.
-                  if [ $? -ne 0 ]; then
-                    echo "la relecture n'a pas abouti" >&2
-                    exit 1
-                  fi
-          - titre: "Lire la sortie, et le champ par lequel commencer"
+          - titre: "Lire le compte rendu, et la rubrique par laquelle commencer"
             texte: >-
-              Avec `--output-format json`, la réponse est un objet. Trois de ses champs servent
-              dans une chaîne, et l'ordre dans lequel on les lit n'est pas celui auquel on pense.
+              Le compte rendu d'une relecture automatique porte trois choses, et la documentation
+              les nomme : la réponse, c'est-à-dire le texte qu'un humain lirait ; les constats,
+              quand on a demandé une liste structurée, avec la précision qu'ils peuvent manquer,
+              par exemple si l'agent a refusé la demande ; et la liste des appels qui ont été
+              refusés à l'agent. Demandez à l'agent d'écrire ces trois rubriques sous leur nom, à
+              la fin de chaque relecture.
 
-              Le champ `result` porte le texte de la réponse, celui qu'un humain lirait. Le champ
-              `structured_output` n'apparaît que si vous avez passé un schéma avec l'option
-              `--json-schema`, et la documentation prévient qu'il peut être absent, par exemple si
-              l'agent a refusé la demande : un script doit donc vérifier sa présence avant de s'en
-              servir. Et le champ `permission_denials` liste les appels qui ont été refusés.
+              C'est la liste des refus qu'il faut lire en premier, et la raison est celle du tableau
+              de bord vert de la séance 01. Un travail qui se termine en vert, mais dans lequel
+              l'agent s'est vu refuser dix appels, n'a pas fait ce que vous croyez. Il a fait ce
+              qu'il pouvait, puis il a conclu. Sans cette liste, vous ne distinguez pas une
+              relecture complète d'une relecture qui n'a pas pu ouvrir les fichiers.
 
-              C'est ce dernier qu'il faut lire en premier, et la raison est la même que celle du
-              tableau de bord vert de la séance 01. Un travail qui se termine avec un code de
-              sortie 0, mais dans lequel l'agent s'est vu refuser dix appels, n'a pas fait ce que
-              vous croyez. Il a fait ce qu'il pouvait, puis il a conclu. Sans lire cette liste,
-              vous ne distinguez pas une relecture complète d'une relecture qui n'a pas pu ouvrir
-              les fichiers.
+              Un exemple. L'agent devait relire les pages de paiement mobile money du SaaS de la
+              pharmacie. Sa liste de refus contient trois tentatives d'ouvrir des fichiers voisins
+              du changement. Il n'a donc vu que le changement, pas ce qui l'entoure. Sa réponse
+              « aucun défaut d'autorisation » ne porte que sur ce qu'il a pu lire.
 
-              Un exemple. L'agent devait relire les routes de paiement mobile money du SaaS de la pharmacie. Sa
-              liste de refus contient trois tentatives de lire des fichiers voisins du diff. Il
-              n'a donc vu que le diff, pas le code autour. Sa réponse « aucun défaut
-              d'autorisation » ne porte que sur ce qu'il a pu lire.
-
-              La pratique qui en découle tient en une ligne de votre script : si cette liste n'est
-              pas vide, le travail est en avertissement, même quand le code de sortie vaut 0. Vous
-              saurez alors qu'il manque une autorisation, et laquelle, au lieu de vous demander
+              La règle qui en découle se demande une fois à l'agent : si la liste des refus n'est
+              pas vide, le travail passe en orange, même quand tout le reste est vert ; s'il y a un
+              constat, il passe en rouge. Puis vous vérifiez la règle en provoquant un refus exprès.
+              Vous saurez alors qu'il manque une autorisation, et laquelle, au lieu de vous demander
               six semaines plus tard pourquoi l'agent ne signale plus rien.
             figures:
               - nom: vcu-sortie-lisible-par-machine.svg
-                legende: "Trois champs d'une sortie en json, et celui qu'un script doit lire en premier"
-            code:
-              - titre: "Lire la sortie sans jq, qui n'est pas toujours installé"
-                langage: python
-                source: |
-                  # Un script de chaîne lit trois choses, dans cet ordre : les refus, puis le
-                  # texte. Le code de sortie a déjà été vérifié par le script appelant.
-                  import json
-                  import sys
-
-                  with open("relecture.json", encoding="utf-8") as fichier:
-                      reponse = json.load(fichier)
-
-                  refus = reponse.get("permission_denials") or []
-                  if refus:
-                      # Un travail vert dont dix appels ont été refusés n'a pas fait ce qu'on croit.
-                      print("avertissement : %d appel(s) refuse(s)" % len(refus), file=sys.stderr)
-                      for appel in refus:
-                          print("  -", appel, file=sys.stderr)
-
-                  # « structured_output » n'existe que si un schema a ete passe, et peut manquer.
-                  if "structured_output" in reponse:
-                      constats = reponse["structured_output"].get("constats", [])
-                  else:
-                      constats = []
-
-                  print(reponse.get("result", ""))
-                  sys.exit(1 if constats or refus else 0)
+                legende: "Les trois rubriques du compte rendu, et celle qu'on lit en premier"
+              - nom: vcu-compte-rendu-dans-l-ordre.svg
+                legende: "Les refus d'abord, les constats ensuite, la réponse en dernier : la couleur du travail suit cet ordre, et un refus provoqué exprès la vérifie"
           - titre: "Qui a le droit de déclencher l'agent"
             texte: >-
-              Quand l'agent tourne dans une chaîne d'intégration, une question nouvelle se pose :
-              qui décide de ce qu'il fait ? La réponse n'est pas évidente, parce qu'un commentaire
-              de demande de fusion est un texte venu de l'extérieur, et que la partie VII a montré
-              ce qu'un texte venu de l'extérieur peut faire à un agent.
+              Quand l'agent tourne dans une chaîne, une question nouvelle se pose : qui décide de ce
+              qu'il fait ? La réponse n'est pas évidente, parce qu'un commentaire sur une demande de
+              fusion est un texte venu de l'extérieur, et que la partie VII a montré ce qu'un texte
+              venu de l'extérieur peut faire à un agent.
 
-              L'action d'intégration de Claude Code pour GitHub, `anthropics/claude-code-action@v1`,
-              applique deux contrôles sur la personne qui déclenche, avant que l'agent démarre. Si
-              l'un des deux refuse, le travail échoue. Le premier : sur les évènements d'issue et
-              de demande de fusion, la personne doit avoir un accès en écriture au dépôt. Le
-              second : sur tous les évènements, un acteur robot est refusé, sauf s'il est nommé
-              dans l'entrée `allowed_bots`. Cela empêche un automate d'en déclencher un autre en
-              boucle.
+              L'action GitHub de Claude Code applique deux contrôles sur la personne qui déclenche,
+              avant que l'agent démarre. Si l'un des deux refuse, le travail échoue. Le premier : sur
+              les tickets et les demandes de fusion, la personne doit avoir le droit d'écrire dans
+              le dépôt. Le second : un robot est refusé, sauf s'il figure dans la liste des robots
+              admis. Cela empêche un automate d'en déclencher un autre en boucle.
 
-              Ces deux contrôles sont les bons, et il vaut la peine de comprendre pourquoi. Sans
-              le premier, n'importe quel visiteur pourrait dicter le travail d'un agent qui a accès
-              en écriture au dépôt. Sans le second, deux automates se répondent jusqu'à épuisement
+              Ces deux contrôles sont les bons, et il vaut la peine de comprendre pourquoi. Sans le
+              premier, n'importe quel visiteur pourrait dicter le travail d'un agent qui a le droit
+              d'écrire dans le dépôt. Sans le second, deux automates se répondent jusqu'à épuisement
               du budget, et la documentation nomme ce risque explicitement.
 
-              L'action distingue par ailleurs deux façons de tourner. Sans entrée `prompt`, elle
-              attend une phrase de déclenchement dans un commentaire, `@claude` par défaut. Avec
-              une entrée `prompt`, elle tourne en mode automatisation sur n'importe quel évènement,
-              sans attendre de mention, et les contrôles sur la personne qui déclenche continuent
-              de s'appliquer. C'est ce second mode qu'on emploie pour une relecture systématique à
-              l'ouverture d'une demande de fusion.
+              L'action tourne de deux façons. Sans consigne écrite d'avance, elle attend qu'on
+              l'appelle par son nom dans un commentaire. Avec une consigne écrite d'avance, elle
+              tourne d'elle-même, à chaque demande de fusion, et les deux contrôles continuent de
+              s'appliquer. C'est la seconde façon qu'on demande à l'agent pour une relecture
+              systématique.
             figures:
               - nom: vcu-qui-declenche.svg
                 legende: "Deux contrôles avant le démarrage, et la raison de chacun : ils portent sur la personne, pas sur le texte"
           - titre: "Les secrets de la chaîne, et ce que l'hébergeur fait pour vous"
             texte: >-
-              Quatre règles, dont une que vous n'avez pas à appliquer parce qu'elle s'applique
-              toute seule.
+              Quatre règles, dont une que vous n'avez pas à appliquer parce qu'elle s'applique toute
+              seule.
 
-              La première est écrite en avertissement dans la documentation : ne jamais commettre
-              une clé d'interface ou un jeton directement dans le dépôt, et toujours les ranger
-              dans les secrets du dépôt pour les citer depuis le fichier de travail. C'est
-              exactement le sujet de la séance 01, appliqué au secret de l'agent lui-même.
+              La première est écrite en avertissement dans la documentation : la clé de l'agent ne
+              s'écrit jamais dans le dépôt, elle se range dans les secrets du dépôt, que GitHub
+              garde à part. C'est exactement le sujet de la séance 01, appliqué au secret de
+              l'agent lui-même. Vous le vérifiez dans les réglages du dépôt, rubrique des secrets :
+              la clé y est, et nulle part ailleurs.
 
-              La deuxième est dans la même page, en une phrase : n'accorder au travail que les
-              permissions dont il a besoin. Les exemples de la documentation le font visiblement,
-              en listant une par une les permissions du bloc du travail, et en expliquant à quoi
-              sert chacune.
+              La deuxième est dans la même page, en une phrase : n'accorder au travail que les droits
+              dont il a besoin. Une relecture lit ; elle n'a besoin d'aucun droit d'écriture.
+              Demandez à l'agent la liste des droits qu'il a accordés, un par un, en français.
 
               La troisième est la plus importante de la séance, et elle vient de la même phrase :
-              relire les changements de l'agent avant de fusionner. Elle est écrite dans la
+              relire les changements de l'agent avant de les accepter. Elle est écrite dans la
               documentation, et elle ferme le débat que l'école de Yamoussoukro avait tranché dans
               l'autre sens.
 
               La quatrième est appliquée par l'hébergeur : sur un dépôt public, GitHub retire les
-              secrets des exécutions déclenchées par une demande de fusion venue d'une
-              bifurcation, c'est-à-dire d'une copie du dépôt faite par quelqu'un d'autre. La
-              documentation le signale pour expliquer qu'une relecture automatique
-              ne tourne alors que sur les branches du dépôt lui-même. Ce n'est pas une limite
+              secrets des travaux déclenchés par une demande de fusion venue d'une bifurcation,
+              c'est-à-dire d'une copie du dépôt faite par quelqu'un d'autre. Ce n'est pas une limite
               gênante, c'est la protection qui empêche n'importe qui d'ouvrir une demande de fusion
               pour faire sortir vos secrets.
 
-              Un dernier détail, qui coûte toujours une demi-journée à celui qui ne le sait pas :
-              GitHub ne déclenche pas de chaîne sur les commits faits avec le jeton par défaut. Si
-              l'agent pousse avec ce jeton, vos tests ne tourneront pas sur son travail, et la
-              demande de fusion sera verte parce que rien n'aura tourné.
+              Un dernier détail, qui coûte toujours une demi-journée à qui ne le sait pas : GitHub ne
+              relance pas la chaîne sur un changement que l'agent a envoyé avec le jeton fourni par
+              défaut. Vos tests ne tourneront pas sur son travail, et la demande de fusion sera
+              verte parce que rien n'aura tourné. Si vous voyez une demande de l'agent sans aucune
+              vérification lancée, c'est cela.
             figures:
               - nom: vcu-secret-dans-le-journal.svg
                 legende: "Quatre règles sur les secrets d'une chaîne, dont une que l'hébergeur applique sans rien demander"
-            code:
-              - titre: "Un travail de relecture à l'ouverture d'une demande de fusion"
-                langage: yaml
-                source: |
-                  # Structure et noms d'entrées relevés dans la documentation de l'action,
-                  # le 10 décembre 2026. Les permissions sont listées une par une, et en
-                  # lecture seule : ce travail relit, il n'écrit rien.
-                  name: Relecture de securite
-                  on:
-                    pull_request:
-                      types: [opened, synchronize, reopened]
-                  jobs:
-                    relire:
-                      runs-on: ubuntu-latest
-                      permissions:
-                        contents: read
-                        pull-requests: read
-                        id-token: write
-                      steps:
-                        - uses: actions/checkout@v6
-                          with:
-                            fetch-depth: 1
-                        - uses: anthropics/claude-code-action@v1
-                          with:
-                            # La cle vient des secrets du depot, jamais du fichier.
-                            anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-                            # Une entree « prompt » fait tourner l'action en mode automatisation,
-                            # sans attendre de mention dans un commentaire.
-                            prompt: "Relis ce diff et signale les defauts d'autorisation."
-                            # Les options de la ligne de commande passent par « claude_args ».
-                            claude_args: |
-                              --max-turns 8
-                              --allowedTools "Read"
+              - nom: vcu-verifier-le-travail-de-relecture.svg
+                legende: "Cinq vérifications à faire sur la page de la demande de fusion ou en interrogeant l'agent, sans ouvrir un seul fichier"
           - titre: "L'agent propose, la chaîne vérifie, une personne fusionne"
             texte: >-
-              Nous arrivons à la phrase qui ferme la partie. La documentation de l'action demande
-              de relire les changements de l'agent avant de fusionner, et cette séance en donne
-              deux raisons, une de principe et une pratique.
+              Nous arrivons à la phrase qui ferme la partie. La documentation de l'action demande de
+              relire les changements de l'agent avant de les accepter, et cette séance en donne deux
+              raisons, une de principe et une pratique.
 
-              La raison de principe est celle de la partie III, déplacée d'un cran : une fusion est
-              un engagement devant quelqu'un, et un automate n'engage personne. Le jour où une
-              inscription perd son justificatif, c'est à la directrice de l'école qu'il faut
-              répondre, et « la chaîne était verte » n'est pas une réponse.
+              La raison de principe est celle de la partie III, déplacée d'un cran : accepter un
+              changement est un engagement devant quelqu'un, et un automate n'engage personne. Le
+              jour où une inscription perd son justificatif, c'est à la directrice de l'école qu'il
+              faut répondre, et « la chaîne était verte » n'est pas une réponse.
 
               La raison pratique est celle de la séance 01, et elle est plus difficile à contester
               encore. La chaîne ne voit pas les droits. Un changement qui retire une vérification
               d'autorisation passe les quatre familles d'outils, parce qu'un contrôle d'accès faux
-              est du code correct qui sert la mauvaise personne. La seule chose qui l'attrape est
-              un humain qui lit le diff, ou un test de la séance 02, s'il existe.
+              fonctionne très bien pour la mauvaise personne. La seule chose qui l'attrape est une
+              personne qui regarde ce qui a changé, ou un test de la séance 02, s'il existe.
 
-              Un mot, enfin, sur ce que le relecteur lit. Il lit le diff, pas le résumé de
-              l'agent. Un résumé dit ce que l'agent a voulu faire, et c'est presque toujours
-              exact ; le diff dit ce qu'il a fait. La partie VI a listé les signatures à chercher
-              dans un diff produit par un agent, et la liste reste valable ici, avec une entrée de
-              plus, propre à cette partie : la vérification d'autorisation qui a disparu sans
-              qu'aucun test ne s'en plaigne.
+              Un mot, enfin, sur ce que regarde cette personne. Pas le résumé de l'agent : un résumé
+              dit ce que l'agent a voulu faire, et c'est presque toujours exact. Elle regarde ce qui
+              a changé, page par page et règle par règle, et elle demande à l'agent de le lui
+              expliquer en français quand ce n'est pas clair. La partie VI a listé les signes à
+              chercher dans un travail d'agent, et la liste reste valable ici, avec une entrée de
+              plus : la vérification d'autorisation qui a disparu sans qu'aucun test ne s'en
+              plaigne.
             figures:
               - nom: vcu-humain-qui-fusionne.svg
                 legende: "Quatre étapes, et la seule qui ne s'automatise pas : celle qui engage quelqu'un"
@@ -2115,195 +2024,192 @@ blocs:
                 legende: "Un flux d'agent qui s'arrête sur le cas à risque et attend une personne avant de reprendre. Dans la chaîne de la séance, ce point d'arrêt est la fusion : l'agent propose, la chaîne vérifie, une personne décide. Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes, figure 2, Pearson et al., CC BY 4.0"
           - titre: "Trois pièges de cette séance"
             texte: >-
-              Le premier : fusionner automatiquement sur chaîne verte. C'est le choix de l'école
-              de Yamoussoukro, et il n'est pas absurde en soi : il transforme la qualité de vos
-              tests en qualité de votre produit. Il devient absurde quand personne n'a pris ce
-              pari consciemment, et quand la suite de tests ne couvre pas ce que les changements
-              touchent. Si vous le prenez, écrivez-le, et écrivez ce que la suite ne couvre pas.
+              Le premier : accepter automatiquement sur chaîne verte. C'est le choix de l'école de
+              Yamoussoukro, et il n'est pas absurde en soi : il transforme la qualité de vos tests en
+              qualité de votre produit. Il devient absurde quand personne n'a pris ce pari
+              consciemment, et quand les tests ne couvrent pas ce que les changements touchent. Si
+              vous le prenez, écrivez-le, et écrivez ce que les tests ne couvrent pas.
 
-              Le deuxième : employer le mode qui saute les permissions parce que la chaîne échoue
-              sur une demande d'autorisation. C'est la correction la plus rapide et la plus
-              coûteuse. La documentation écrit que ce mode n'offre aucune protection contre
-              l'injection de prompt, et une chaîne d'intégration a accès au dépôt et aux secrets.
-              La bonne correction est de lister l'outil manquant, nommément, dans les outils
-              autorisés.
+              Le deuxième : accepter le mode qui saute les permissions parce que la chaîne échoue sur
+              une demande d'autorisation. C'est la correction la plus rapide et la plus coûteuse. La
+              documentation écrit que ce mode n'offre aucune protection contre l'injection de
+              prompt, et une chaîne a accès au dépôt et aux secrets. La bonne correction est de
+              demander à l'agent d'ajouter l'outil manquant, nommément, à la liste des outils
+              permis.
 
               Le troisième : ne pas lire la liste des refus. Un travail vert qui a vu dix appels
               refusés ressemble en tout point à un travail vert qui n'a rien trouvé. Six semaines
               plus tard, vous aurez une relecture automatique qui ne signale jamais rien, et vous
-              conclurez que le code est propre. C'est la version agentique du tableau de bord vert
-              de la séance 01, et elle se détecte en trois lignes de script.
+              conclurez que le projet est propre. C'est la version agentique du tableau de bord vert
+              de la séance 01, et elle se détecte en provoquant un refus exprès.
           - titre: "Sources de la séance"
             texte: >-
               Les trois pages ci-dessous ont été ouvertes et lues le 10 décembre 2026. Elles sont
-              citées pour des éléments vérifiables et datés : les noms exacts des options, les
-              valeurs qu'elles acceptent, les contrôles appliqués avant le démarrage dans une
-              chaîne, et les phrases de sécurité que la documentation écrit elle-même. Les options
-              d'un outil qui évolue vite se revérifient avant usage.
+              citées pour des éléments vérifiables et datés : les réglages qui bornent un agent seul,
+              les contrôles appliqués avant son démarrage dans une chaîne, et les phrases de sécurité
+              que la documentation écrit elle-même. Les réglages d'un outil qui évolue vite se
+              revérifient avant usage : demandez à l'agent de les relire dans la documentation du
+              jour.
             tableaux:
               - titre: "Ce que chaque source apporte à cette séance"
                 entetes: ["Source", "Ce qu'elle établit", "Où elle sert ici"]
                 lignes:
-                  - ["Documentation Claude Code, référence de la ligne de commande, https://code.claude.com/docs/en/cli-reference", "`-p` ou `--print` rend la réponse sans mode interactif ; `--output-format` n'existe qu'en mode print et accepte `text`, `json`, `stream-json` ; `--permission-mode` accepte `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` et `manual` ; `--allowedTools` a pour alias `--allowed-tools` ; `--dangerously-skip-permissions` équivaut au mode `bypassPermissions` ; `--max-turns` et `--max-budget-usd` n'existent qu'en mode print", "Les sections sur le mode non interactif et les quatre garde-fous"]
-                  - ["Documentation Claude Code, exécution programmatique, https://code.claude.com/docs/en/headless", "Le code de sortie vaut 0 au succès et une valeur non nulle à l'échec ; `--permission-prompts none` évite d'attendre un répondant et refuse ce qui aurait demandé une réponse, en retirant les outils qui en demandent une ; la sortie json porte le texte dans `result`, `structured_output` quand un schéma est passé, et les refus dans `permission_denials`", "Les sections sur les garde-fous et sur la lecture de la sortie"]
-                  - ["Documentation Claude Code, action GitHub, https://code.claude.com/docs/en/github-actions", "L'action est `anthropics/claude-code-action@v1` ; deux contrôles sur l'auteur du déclenchement, accès en écriture et acteur humain sauf `allowed_bots` ; une entrée `prompt` fait passer en mode automatisation ; ne jamais commettre une clé, n'accorder que les permissions nécessaires, et relire les changements de l'agent avant de fusionner ; sur un dépôt public GitHub retire les secrets des exécutions venues d'une bifurcation ; un commit fait avec le jeton par défaut ne déclenche pas de chaîne", "Les sections sur le déclenchement, les secrets, et la fusion"]
+                  - ["Documentation Claude Code, référence de la ligne de commande, https://code.claude.com/docs/en/cli-reference", "Le mode non interactif ; le mode qui refuse sans demander ; la liste des outils permis ; les plafonds de tours et de dépense, propres à ce mode ; le mode qui saute les permissions", "Les sections sur le mode non interactif et les quatre garde-fous"]
+                  - ["Documentation Claude Code, exécution programmatique, https://code.claude.com/docs/en/headless", "Le travail réussit ou échoue de façon lisible par la chaîne ; le réglage qui évite d'attendre un répondant refuse ce qui aurait demandé une réponse et retire les outils qui en demandent une ; le compte rendu porte la réponse, les constats quand on les demande, et les appels refusés", "Les sections sur les garde-fous et sur la lecture du compte rendu"]
+                  - ["Documentation Claude Code, action GitHub, https://code.claude.com/docs/en/github-actions", "Deux contrôles sur l'auteur du déclenchement, droit d'écriture et acteur humain sauf robots admis ; une consigne écrite d'avance fait tourner l'action d'elle-même ; ne jamais écrire une clé dans le dépôt, n'accorder que les droits nécessaires, relire les changements de l'agent avant de les accepter ; sur un dépôt public GitHub retire les secrets des travaux venus d'une bifurcation ; un envoi fait avec le jeton par défaut ne relance pas la chaîne", "Les sections sur le déclenchement, les secrets, et la fusion"]
           - titre: "Résumé de la séance"
             texte: >-
-              Un : le mode non interactif se lance avec `-p`, et il change trois choses. Personne
-              n'accorde plus de permission, les outils qui demandent une réponse humaine n'ont
-              plus de sens, et la sortie se lit par un script. Le code de sortie vaut 0 au succès
-              et une valeur non nulle à l'échec.
+              Un : quand l'agent tourne seul dans la chaîne, trois choses changent. Personne
+              n'accorde plus de permission, les outils qui posent une question à une personne n'ont
+              plus de sens, et le compte rendu se lit par la chaîne. Le travail finit en vert ou en
+              rouge, et c'est ce que la chaîne regarde en premier.
 
-              Deux : quatre options bornent l'agent, et elles ne se remplacent pas. Le mode
-              `dontAsk` refuse tout appel qui aurait demandé une permission. L'option
-              `--permission-prompts none` évite d'attendre un répondant qui n'existe pas. La liste
-              des outils autorisés dit ce qui passe sans demander. Et les plafonds de tours et de
-              dépense bornent le travail, sachant qu'il n'y a pas de limite de tours par défaut.
+              Deux : quatre garde-fous bornent l'agent, et ils ne se remplacent pas. Refuser sans
+              demander fixe la politique. N'attendre personne règle le sort de ce qui y échappe. La
+              liste des outils permis dit ce qui passe. Et deux plafonds, de tours et de dépense,
+              bornent le travail, sachant qu'il n'y a pas de limite de tours par défaut. Vous les
+              exigez de l'agent en français et vous vérifiez qu'ils y sont.
 
-              Trois : le mode qui saute les permissions n'est pas un garde-fou desserré, c'est
-              leur absence. La documentation écrit qu'il n'offre aucune protection contre
-              l'injection de prompt et le réserve aux environnements isolés, ce qu'une chaîne
-              d'intégration n'est pas.
+              Trois : le mode qui saute les permissions n'est pas un garde-fou desserré, c'est leur
+              absence. La documentation écrit qu'il n'offre aucune protection contre l'injection de
+              prompt et le réserve aux environnements isolés, ce qu'une chaîne n'est pas.
 
-              Quatre : la sortie en json porte le texte dans `result`, la sortie structurée dans
-              `structured_output` quand un schéma a été passé, et les appels refusés dans
-              `permission_denials`. Ce dernier se lit en premier, parce qu'un travail vert dont
-              dix appels ont été refusés n'a pas fait ce qu'on croit.
+              Quatre : le compte rendu porte la réponse, les constats et la liste des refus. Les
+              refus se lisent en premier, parce qu'un travail vert dont dix appels ont été refusés
+              n'a pas fait ce qu'on croit ; la règle de couleur se vérifie en provoquant un refus.
 
-              Cinq : l'action d'intégration applique deux contrôles sur la personne qui déclenche,
-              un accès en écriture et le refus d'un acteur robot, et sa documentation demande de
-              relire les changements de l'agent avant de fusionner. La chaîne ne voit pas les
-              droits ; la fusion reste à une personne, qui lit le diff et non le résumé.
+              Cinq : l'action GitHub applique deux contrôles sur la personne qui déclenche, le droit
+              d'écrire et le refus d'un robot, et sa documentation demande de relire les changements
+              de l'agent avant de les accepter. La chaîne ne voit pas les droits ; la fusion reste à
+              une personne, qui regarde ce qui a changé et non le résumé.
           - titre: "Astuces pour retenir cette séance"
             texte: >-
-              La question du répondant. Avant de lancer un agent dans une chaîne, posez une seule
+              La question du répondant. Avant de laisser un agent tourner seul, posez une seule
               question : qui répond si une permission est demandée ? Si la réponse est personne,
-              deux options sont à écrire, le mode et le sort des demandes restantes, et elles ne
+              deux réglages sont à exiger, refuser sans demander et n'attendre personne, et ils ne
               font pas le même travail.
 
-              Les refus d'abord. Prenez l'habitude de lire la liste des appels refusés avant le
-              texte de la réponse. C'est la seule façon de distinguer une relecture qui n'a rien
-              trouvé d'une relecture qui n'a rien pu ouvrir.
+              Les refus d'abord. Prenez l'habitude de lire la liste des refus avant la réponse.
+              C'est la seule façon de distinguer une relecture qui n'a rien trouvé d'une relecture
+              qui n'a rien pu ouvrir.
 
-              Le diff, pas le résumé. Devant le travail d'un agent, rappelez-vous qu'un résumé dit
-              ce qu'il a voulu faire, et un diff ce qu'il a fait. Les deux sont presque toujours
-              d'accord, et c'est la fois où ils diffèrent qui coûte une journée de production.
+              Ce qui a changé, pas le résumé. Devant le travail d'un agent, rappelez-vous qu'un
+              résumé dit ce qu'il a voulu faire, et la liste des changements ce qu'il a fait. Les
+              deux sont presque toujours d'accord, et c'est la fois où ils diffèrent qui coûte une
+              journée de production.
         travaux_pratiques: >-
-          Quatre épreuves, trois heures, sur le dépôt de laboratoire. Première, quarante minutes :
-          lancez l'agent en mode non interactif sur un diff passé par l'entrée standard, d'abord
-          sans aucune option, puis avec les quatre garde-fous de la séance. Relevez à chaque fois
-          le code de sortie et le contenu du champ des refus, et notez la différence entre les
-          deux appels.
+          Quatre épreuves, trois heures, sur le dépôt de laboratoire, sans taper une commande.
+          Première, quarante minutes : demandez à l'agent de poser la relecture automatique avec
+          la demande de la séance, puis de vous expliquer chaque réglage en une phrase. Cochez les
+          quatre garde-fous dans sa réponse, la clé rangée dans les secrets et les droits en
+          lecture seule. Ce qui manque, vous le redemandez.
 
-          Deuxième, trente minutes : provoquez volontairement un refus. Demandez à l'agent une
-          tâche qui a besoin d'un outil absent de votre liste d'outils autorisés, et vérifiez que
-          le travail se termine, que son code de sortie reste 0, et que la liste des refus n'est
-          pas vide. C'est l'épreuve qui justifie tout le reste de la séance.
+          Deuxième, trente minutes : demandez à l'agent d'écrire le compte rendu en trois
+          rubriques, les refus, les constats, la réponse, et la règle de couleur : orange quand la
+          liste des refus n'est pas vide, rouge quand il y a un constat.
 
-          Troisième, cinquante minutes : écrivez le script qui lit la sortie et décide. Trois
-          règles : code de sortie non nul, échec ; liste de refus non vide, avertissement avec le
-          détail ; constats présents, échec avec la liste. Vérifiez les trois chemins en forçant
-          chacun.
+          Troisième, cinquante minutes : provoquez un refus exprès. Ouvrez une demande de fusion,
+          et demandez à la relecture une tâche qui a besoin d'un outil qu'elle n'a pas, par exemple
+          modifier un fichier. Vérifiez sur la page de la demande que le travail se termine, qu'il
+          passe en orange, et que le refus est nommé dans le compte rendu. C'est l'épreuve qui
+          justifie tout le reste de la séance.
 
-          Quatrième, quarante minutes : posez le travail de relecture à l'ouverture d'une demande
-          de fusion, avec des permissions en lecture seule listées une par une. Puis ouvrez une
-          demande de fusion qui retire une vérification d'autorisation de la matrice de la
-          séance 02, et regardez ce qui l'attrape : l'agent, un test, les deux, ou personne.
+          Quatrième, quarante minutes : demandez à l'agent, dans une autre branche, de retirer
+          une vérification d'autorisation de la matrice de la séance 02, puis d'ouvrir la demande
+          de fusion. Regardez ce qui l'attrape : la relecture, un test, les deux, ou personne.
+          Notez-le, avec une capture de la page.
         mise_en_situation: >-
           Le prestataire de l'école vous propose un gain de temps : brancher l'agent sur les
-          alertes de dépendances, qu'il corrige et fusionne tout seul quand la chaîne est verte.
+          alertes de bibliothèques, qu'il corrige et accepte tout seul quand la chaîne est verte.
           Il a un argument solide, et c'est ce qui rend la situation difficile : les vingt-trois
           fusions des trois derniers mois étaient toutes correctes.
 
           Deux mauvaises réponses. Refuser par principe : vous perdez un vrai gain, et l'argument
           des vingt-trois fusions correctes vous sera resservi à chaque réunion. Accepter : vous
-          venez de parier que votre suite de tests couvre tout ce que les montées de version
-          touchent, et personne n'a vérifié ce pari.
+          venez de parier que vos tests couvrent tout ce que les mises à jour touchent, et
+          personne n'a vérifié ce pari.
 
-          La troisième réponse transforme la question. Demandez ce que la suite de tests ne couvre
-          pas, et faites la liste : les types de documents acceptés à l'inscription, par exemple.
-          Puis proposez le découpage qui tient : l'agent ouvre les demandes de fusion, la chaîne
-          les vérifie, et la fusion reste à une personne, qui lit le diff. Pour les montées de
-          version d'un ensemble de paquets dont la suite couvre réellement l'usage, nommez-les et
-          acceptez la fusion automatique sur ceux-là, par écrit.
+          La troisième réponse transforme la question. Demandez ce que les tests ne couvrent pas,
+          et faites la liste : les types de documents acceptés à l'inscription, par exemple. Puis
+          proposez le découpage qui tient : l'agent ouvre les demandes de fusion, la chaîne les
+          vérifie, et la fusion reste à une personne, qui regarde ce qui a changé. Pour les mises à
+          jour de bibliothèques dont les tests couvrent réellement l'usage, nommez-les et acceptez
+          la fusion automatique sur celles-là, par écrit.
 
-          Le piège de cette situation n'est pas l'automatisation : c'est de prendre un pari sur la
-          couverture des tests sans l'avoir écrit, et donc sans que personne puisse le relire dans
-          six mois.
+          Le piège de cette situation n'est pas l'automatisation : c'est de prendre un pari sur
+          les tests sans l'avoir écrit, et donc sans que personne puisse le relire dans six mois.
         livrable: >-
-          Un dossier `agent-en-chaine/` contenant quatre pièces. `appels.md` : les deux appels non
-          interactifs, sans options puis avec les quatre garde-fous, avec pour chacun le code de
-          sortie et le contenu du champ des refus. `lecture.py` : le script qui lit la sortie et
-          décide, avec les trois chemins vérifiés. Le fichier de travail de la relecture
-          automatique, avec ses permissions listées une par une en lecture seule.
-          `regle-de-fusion.md` : la règle de fusion de votre projet.
+          Un dossier « agent en chaîne » contenant quatre pièces. La demande que vous avez faite
+          à l'agent pour poser la relecture, et son explication de chaque réglage, avec les
+          quatre garde-fous cochés. Les captures de la page de la demande de fusion pour le refus
+          provoqué : le travail en orange et le refus nommé dans le compte rendu. La capture de
+          l'épreuve de la vérification retirée, avec ce qui l'a attrapée. Et la règle de fusion de
+          votre projet.
 
-          Cette dernière pièce est la plus notée, et elle tient en cinq lignes : ce qu'un relecteur
-          lit avant de fusionner une branche écrite par un agent, ce qui est fusionné
-          automatiquement s'il y a quelque chose, ce que la suite de tests ne couvre pas, qui
-          relit, et sous quelle échéance.
+          Cette dernière pièce est la plus notée, et elle tient en cinq lignes : ce qu'une
+          personne regarde avant d'accepter un changement écrit par un agent, ce qui est accepté
+          automatiquement s'il y a quelque chose, ce que les tests ne couvrent pas, qui relit, et
+          sous quelle échéance.
 
-          Est irrecevable : un appel non interactif sans aucun plafond de tours ; l'emploi du mode
-          qui saute les permissions ; un script qui ne lit pas la liste des refus ; un fichier de
-          travail dont les permissions sont accordées en bloc ; une règle de fusion qui ne nomme
-          personne ; une règle de fusion automatique sans la liste de ce que la suite de tests ne
-          couvre pas.
+          Est irrecevable : une relecture sans plafond de tours ; l'emploi du mode qui saute les
+          permissions ; une règle de couleur qui ignore la liste des refus ; une relecture qui a
+          des droits d'écriture ; une règle de fusion qui ne nomme personne ; une règle de fusion
+          automatique sans la liste de ce que les tests ne couvrent pas.
         quiz:
-          - question: "Que change l'option `--permission-prompts none` dans un travail planifié ?"
+          - question: "Que fait le réglage « n'attendre personne » quand l'agent tourne seul ?"
             options:
-              - "Elle accorde toutes les permissions automatiquement"
-              - "Elle évite d'attendre un répondant, refuse ce qui aurait demandé une réponse, et retire les outils qui en demandent une"
-              - "Elle désactive les règles de refus du projet"
-              - "Elle remplace le mode de permission de la session"
+              - "Il accorde toutes les permissions automatiquement"
+              - "Il évite d'attendre un répondant, refuse ce qui aurait demandé une réponse, et retire les outils qui posent une question"
+              - "Il désactive les règles de refus du projet"
+              - "Il remplace la politique « refuser sans demander »"
             bonnes: [2]
             explication: >-
-              Sans elle, un travail où personne ne peut répondre peut attendre une réponse qui ne
-              viendra jamais. Elle ne remplace pas le mode de permission : le mode fixe une
-              politique, l'option règle le sort de ce qui lui échappe.
-          - question: "Quel champ d'une sortie en json faut-il lire en premier dans une chaîne, et pourquoi ?"
+              Sans lui, un travail où personne ne peut répondre peut attendre une réponse qui ne
+              viendra jamais. Il ne remplace pas la politique : refuser sans demander fixe la règle,
+              n'attendre personne règle le sort de ce qui lui échappe.
+          - question: "Quelle rubrique du compte rendu faut-il lire en premier, et pourquoi ?"
             options:
-              - "`result`, parce qu'il porte la réponse"
-              - "`structured_output`, parce qu'il est validé par un schéma"
-              - "`permission_denials`, parce qu'un travail vert dont des appels ont été refusés n'a pas fait ce qu'on croit"
-              - "L'identifiant de session, pour pouvoir reprendre la conversation"
+              - "La réponse, parce qu'elle dit ce que l'agent a trouvé"
+              - "Les constats, parce qu'ils sont rangés ligne par ligne"
+              - "La liste des refus, parce qu'un travail vert dont des appels ont été refusés n'a pas fait ce qu'on croit"
+              - "La date, pour savoir si la relecture est récente"
             bonnes: [3]
             explication: >-
-              C'est la version agentique du tableau de bord vert de la séance 01. Une relecture
-              qui n'a rien pu ouvrir ressemble en tout point à une relecture qui n'a rien trouvé,
-              et trois lignes de script suffisent à les distinguer.
-          - question: "Quels deux contrôles l'action d'intégration applique-t-elle avant que l'agent démarre ?"
+              C'est la version agentique du tableau de bord vert de la séance 01. Une relecture qui
+              n'a rien pu ouvrir ressemble en tout point à une relecture qui n'a rien trouvé, et
+              seule la liste des refus les distingue.
+          - question: "Quels deux contrôles l'action GitHub de Claude Code applique-t-elle avant que l'agent démarre ?"
             options:
-              - "La signature du commit et la présence d'un fichier d'instructions"
-              - "Un accès en écriture au dépôt pour l'auteur du déclenchement, et le refus d'un acteur robot sauf s'il est listé"
-              - "La couverture des tests et le résultat de l'analyse statique"
-              - "La présence d'une clé valide et l'absence de conflit de fusion"
+              - "La signature du changement et la présence d'un fichier d'instructions"
+              - "Le droit d'écrire dans le dépôt pour l'auteur du déclenchement, et le refus d'un robot sauf s'il est admis"
+              - "La couverture des tests et le résultat de l'analyse"
+              - "La présence d'une clé valide et l'absence de conflit"
             bonnes: [2]
             explication: >-
-              Sans le premier, n'importe quel visiteur dicterait le travail d'un agent qui a accès
-              en écriture au dépôt. Sans le second, deux automates se répondraient jusqu'à
+              Sans le premier, n'importe quel visiteur dicterait le travail d'un agent qui a le
+              droit d'écrire dans le dépôt. Sans le second, deux automates se répondraient jusqu'à
               épuisement du budget.
-          - question: "Pourquoi ne pas employer le mode qui saute les permissions dans une chaîne d'intégration ?"
+          - question: "L'agent vous propose le mode qui saute les permissions pour que la chaîne passe. Que répondez-vous ?"
             options:
-              - "Parce qu'il est plus lent que les autres modes"
-              - "Parce que la documentation écrit qu'il n'offre aucune protection contre l'injection de prompt, et le réserve aux environnements isolés"
-              - "Parce qu'il n'est pas disponible en mode non interactif"
-              - "Parce qu'il empêche de lire la liste des refus"
+              - "Oui, s'il est plus rapide que les autres modes"
+              - "Non : la documentation écrit qu'il n'offre aucune protection contre l'injection de prompt et le réserve aux environnements isolés ; je lui demande d'ajouter l'outil manquant à la liste des outils permis"
+              - "Oui, à condition de le retirer après la première relecture"
+              - "Non, parce qu'il empêche de lire le compte rendu"
             bonnes: [2]
             explication: >-
-              Une chaîne d'intégration a accès au dépôt et à des secrets : ce n'est pas un
-              environnement isolé. La bonne correction, quand la chaîne échoue sur une demande
-              d'autorisation, est de nommer l'outil manquant dans les outils autorisés.
+              Une chaîne a accès au dépôt et à des secrets : ce n'est pas un environnement isolé.
+              La bonne correction est de nommer l'outil qui manque, et lui seul.
           - question: "Pourquoi la fusion reste-t-elle à une personne, même quand la chaîne est verte ?"
             options:
-              - "Parce que l'hébergeur interdit la fusion automatique"
-              - "Parce que la chaîne ne voit pas les droits, et parce qu'une fusion engage quelqu'un"
+              - "Parce que GitHub interdit la fusion automatique"
+              - "Parce que la chaîne ne voit pas les droits, et parce qu'accepter un changement engage quelqu'un"
               - "Parce que les agents ne savent pas résoudre les conflits"
-              - "Parce que le code de sortie n'est pas fiable"
+              - "Parce que la couleur du travail n'est pas fiable"
             bonnes: [2]
             explication: >-
               Un changement qui retire une vérification d'autorisation passe les quatre familles
-              d'outils, puisqu'il laisse du code correct qui sert la mauvaise personne. Et « la
-              chaîne était verte » n'est pas une réponse à faire à la directrice de l'école.
+              d'outils, puisqu'il fonctionne très bien pour la mauvaise personne. Et « la chaîne
+              était verte » n'est pas une réponse à faire à la directrice de l'école.
 
 capstone:
   titre: "Jalon VIII : la chaîne de contrôles qui tourne, et le tri d'alertes qui se défend"
