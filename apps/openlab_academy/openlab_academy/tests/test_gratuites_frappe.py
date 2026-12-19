@@ -13,6 +13,7 @@ from openlab_academy.infrastructure.depot_dossiers_frappe import DepotDossiersFr
 from openlab_academy.infrastructure.gratuites_frappe import DOCTYPE, GratuitesFrappe
 from openlab_academy.tests.menage import effacer_jetables
 from openlab_academy.tests.sans_lancement import sans_phase_de_lancement
+from openlab_academy.tests.test_paiement_api_frappe import agent
 from openlab_academy.tests.test_paiement_donnees_frappe import cours, tarif, utilisateur
 
 JOURNAL = "Journal Paiement OpenLab"
@@ -84,6 +85,17 @@ class TestInscriptionOfferte(_Socle):
     def test_le_parcours_offert_s_inscrit_depuis_l_ecran(self):
         self.offrir()
         self.inscrire()
+        self.assertTrue(frappe.db.exists("LMS Enrollment", {"course": self.cours, "member": self.apprenant}))
+
+    def test_l_intendant_inscrit_la_personne_a_qui_le_parcours_est_offert(self):
+        """Le LMS n'inscrit un tiers que pour l'auteur du parcours ou l'administrateur du site : l'intendant
+        n'est ni l'un ni l'autre, et c'est pourtant lui qui inscrit les bourses."""
+        self.offrir()
+        frappe.set_user(agent("intendant.gratuite@example.ci", "Intendant OpenLab"))
+        try:
+            self.inscrire()
+        finally:
+            frappe.set_user("Administrator")
         self.assertTrue(frappe.db.exists("LMS Enrollment", {"course": self.cours, "member": self.apprenant}))
 
     def test_le_dossier_nait_et_se_dispense(self):

@@ -14,6 +14,7 @@ from openlab_academy.domain.parcours import Bloc
 from openlab_academy.infrastructure import parties_frappe
 from openlab_academy.infrastructure.depot_frappe import DepotFrappe
 from openlab_academy.tests.test_exercices_frappe import module
+from openlab_academy.tests.test_retouches_frappe import renommer_les_devoirs
 
 TITRE = "Parcours parties test"
 CHAMP = parties_frappe.CHAMP
@@ -154,7 +155,7 @@ class TestRepublication(_Socle):
         partie = self.partie("livrable")
         partie.contenu = partie.contenu.replace("Livrable", "Rendu")
         partie.save(ignore_permissions=True)
-        anciens = set(frappe.get_all("LMS Assignment", {"course": self.cours}, pluck="name"))
+        anciens = renommer_les_devoirs(self.cours)
         self.republier()
         contenu = self.lecon().content
         for ancien in anciens:

@@ -67,8 +67,11 @@ def inscrire(cours: str, apprenant: str) -> dict:
         frappe.throw(_("Ce parcours n'est pas offert à cette personne : offrez-le d'abord."),
                      frappe.ValidationError)
     if not frappe.db.exists("LMS Enrollment", {"course": cours, "member": apprenant}):
-        frappe.get_doc({"doctype": "LMS Enrollment", "course": cours, "member": apprenant}).insert(
-            ignore_permissions=True)
+        inscription = frappe.get_doc({"doctype": "LMS Enrollment", "course": cours, "member": apprenant})
+        # Le droit et la gratuité viennent d'être vérifiés : l'intendant inscrit ici comme le ferait
+        # l'auteur du parcours. Sans ce drapeau, le LMS refuse d'inscrire un tiers et exige un paiement.
+        inscription.flags.managed_by_caller = True
+        inscription.insert(ignore_permissions=True)
     return inscrits(cours)
 
 
