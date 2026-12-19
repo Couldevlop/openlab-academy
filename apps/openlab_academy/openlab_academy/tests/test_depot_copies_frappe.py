@@ -115,9 +115,12 @@ class TestGrillesExercice(Base):
 
     def test_republication_sans_copie_remplace_les_grilles(self):
         avant = frappe.db.count("Grille Exercice OpenLab")
+        # le LMS nomme le devoir d'après son titre : recréé, il peut garder son nom, mais sa grille est neuve
+        ancienne = frappe.db.get_value("Grille Exercice OpenLab", {"exercice": self.livrable})
         DepotFrappe(commit=False).remplacer(self.cours, self.p)
         self.assertEqual(frappe.db.count("Grille Exercice OpenLab"), avant)
-        self.assertFalse(frappe.db.exists("Grille Exercice OpenLab", {"exercice": self.livrable}))
+        self.assertTrue(ancienne)
+        self.assertFalse(frappe.db.exists("Grille Exercice OpenLab", ancienne))
 
     def test_republication_ne_touche_pas_une_grille_ayant_des_copies(self):
         self.soumettre(self.livrable)
