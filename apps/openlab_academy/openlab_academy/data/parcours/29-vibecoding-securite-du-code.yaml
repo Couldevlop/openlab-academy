@@ -18,7 +18,7 @@ description: >-
 couverture: couverture-vibecoding-securite-du-code.svg
 tags: [Vibecoding, OWASP, Secrets, Dépendances, Injection de prompt]
 card_gradient: Red
-acces_limite_a_la_cohorte: true
+acces_limite_a_la_cohorte: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
