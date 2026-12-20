@@ -19,7 +19,7 @@ description: >-
 couverture: couverture-vibecoding-soutenance.svg
 tags: [Vibecoding, Soutenance, Preuves, Revue de dépôt, Retour d'expérience]
 card_gradient: Purple
-acces_limite_a_la_cohorte: true
+acces_limite_a_la_cohorte: false
 parametres:
   projets_par_portfolio: 0
   heures_par_module: 3
