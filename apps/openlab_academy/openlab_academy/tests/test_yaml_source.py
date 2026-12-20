@@ -518,3 +518,16 @@ class TestLaVideoDuJalonDansLeFichier(unittest.TestCase):
         with self.assertRaises(FormatInvalide) as refus:
             depuis_dict(brut, "t.yaml")
         self.assertIn("video", str(refus.exception))
+
+
+class TestOffreGroupeeVibecoding(unittest.TestCase):
+    """VII à X se vendent ensemble, dans une cohorte d'offre groupée qui fixe les dates et les places. Limités à une
+    cohorte-fenêtre, ils restaient fermés : aucune fenêtre ne les porte, et l'inscription à l'offre était refusée."""
+
+    def test_les_parties_vii_a_x_ne_sont_pas_limitees_a_une_fenetre(self):
+        parties = ("Vibecoding VII ", "Vibecoding VIII ", "Vibecoding IX ", "Vibecoding X ")
+        trouves = [p for p in charger_dossier(PARCOURS_DIR) if p.title.startswith(parties)]
+        self.assertEqual(len(trouves), 4)
+        for p in trouves:
+            with self.subTest(parcours=p.title):
+                self.assertFalse(p.acces_limite_a_la_cohorte)
