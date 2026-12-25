@@ -285,7 +285,8 @@ def vcu_angle_mort_croise() -> Dessin:
     return d
 
 
-def _demande_et_verification(titre: str, sous_titre: str, demande: list, verification: list) -> Dessin:
+def _demande_et_verification(titre: str, sous_titre: str, demande: list, verification: list,
+                            gauche: str = "Ce que vous demandez à l'agent") -> Dessin:
     """Deux cases côte à côte : ce qu'on demande à l'agent, ce qu'on vérifie à l'écran.
 
     La hauteur suit la plus longue des deux listes, pour ne laisser ni débordement ni vide.
@@ -293,7 +294,7 @@ def _demande_et_verification(titre: str, sous_titre: str, demande: list, verific
     bas = 132 + 17 * (max(len(demande), len(verification)) - 1) + 26
     d = _cadre(900, bas + 24, titre, sous_titre)
     d.boite(30, 76, 400, bas - 76, teinte="s1", rayon=8)
-    d.texte(230, 102, "Ce que vous demandez à l'agent", taille=13, gras=True)
+    d.texte(230, 102, gauche, taille=13, gras=True)
     d.lignes_de_texte(230, 132, demande, taille=11.5, couleur="encre2", interligne=17)
     d.fleche(434, (76 + bas) / 2, 466, (76 + bas) / 2, teinte="attenue")
     d.boite(470, 76, 400, bas - 76, teinte="bon", rayon=8)

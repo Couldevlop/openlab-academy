@@ -1,0 +1,6 @@
+# HTTPS public : le domaine doit pointer vers ce serveur, ports 80 et 443 ouverts.
+{$SITE_NAME} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy nginx:8080
+}
