@@ -1,4 +1,4 @@
-"""Les parties de Vibecoding vendues au lancement s'adressent à des non-développeurs.
+"""Les parties de Vibecoding réécrites s'adressent à des non-développeurs.
 
 L'apprenant pilote un agent : il lui dit quoi faire en français et vérifie le résultat à l'écran.
 Il ne lit ni n'écrit une ligne de code. Ces tests le gardent sur tout ce que la leçon affiche :
@@ -13,8 +13,9 @@ from openlab_academy.domain.parcours import Parcours
 from openlab_academy.infrastructure.yaml_source import PARCOURS_DIR, charger_dossier
 from openlab_academy.tests.test_typographie import _textes_du_parcours
 
-# les parties concernées ; I à VI suivront, et s'ajouteront ici
-PARTIES = ("Vibecoding VII ", "Vibecoding VIII ", "Vibecoding IX ", "Vibecoding X ")
+# les parties concernées ; I et III à VI suivront, et s'ajouteront ici
+PARTIES = ("Vibecoding II ", "Vibecoding VII ", "Vibecoding VIII ", "Vibecoding IX ",
+           "Vibecoding X ")
 RESSOURCES = pathlib.Path(PARCOURS_DIR).parent / "ressources"
 
 # ce qui trahit du code ou une commande, même écrit sans accents graves
@@ -56,7 +57,7 @@ def _porteurs(p: Parcours):
 
 
 class TestSansCode(unittest.TestCase):
-    def test_les_quatre_parties_sont_chargees(self):
+    def test_toutes_les_parties_sont_chargees(self):
         self.assertEqual(len(_parties()), len(PARTIES))
 
     def test_aucun_extrait_de_code(self):

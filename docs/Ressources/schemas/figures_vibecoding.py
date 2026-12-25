@@ -9,6 +9,7 @@ Trois figures portent des faits datés, relevés dans la documentation de Claude
 2026 : l'ordre d'évaluation des règles de permission, la frontière du bac à sable, et les limites des
 points de reprise. Si ces pages changent, ce sont ces trois fonctions qu'il faut relire.
 """
+from figures_vibecoding_audits import _demande_et_verification
 from trousse import Dessin
 
 
@@ -236,7 +237,7 @@ def vc_regles_par_chemin() -> Dessin:
     """Séance II.04 : une règle attachée à un chemin ne pèse que lorsqu'elle sert."""
     d = Dessin(860, 330, "Un fichier par sujet, et des règles attachées à des chemins")
     d.texte(430, 40, "Un gros projet n'a pas une convention mais dix, et chacune ne concerne "
-                     "qu'une partie du code.", taille=14, gras=True)
+                     "qu'une partie du projet.", taille=14, gras=True)
     d.texte(430, 62, "Toutes dans un seul fichier : on paie les dix à chaque session, et on noie "
                      "celle qui comptait.", taille=12, couleur="encre2")
     d.boite(60, 96, 330, 172, teinte="critique")
@@ -256,8 +257,8 @@ def vc_regles_par_chemin() -> Dessin:
         "un fichier correspondant",
     ], taille=11, interligne=19)
     d.fleche(394, 182, 464, 182, teinte="s3")
-    d.texte(430, 300, "Une règle sur les migrations ne pèse rien tant que personne ne touche "
-                      "aux migrations.", taille=12.5, gras=True)
+    d.texte(430, 300, "Une règle sur la caisse ne pèse rien tant que personne ne touche "
+                      "à la caisse.", taille=12.5, gras=True)
     d.texte(430, 322, "Les importations organisent un fichier long, elles ne réduisent pas "
                       "son coût en contexte.", taille=11.5, couleur="attenue")
     return d
@@ -305,14 +306,14 @@ def vc_ecrire_ses_instructions() -> Dessin:
     """Séance II.04 : ce qui mérite d'être écrit, et ce qui n'a rien à faire là."""
     d = Dessin(880, 360, "Ce qu'on écrit dans un fichier d'instructions, et ce qu'on en retire")
     dedans = [
-        "Les commandes du projet : construire, tester, démarrer",
-        "Les conventions qu'un fichier ne révèle pas de lui-même",
+        "Ce que fait l'application, et pour qui",
+        "Les règles que rien dans le projet ne révèle",
         "Les interdits, en sachant qu'ils orientent sans garantir",
-        "Les décisions d'architecture déjà prises, et écartées",
+        "Les décisions déjà prises, et les idées écartées",
     ]
     dehors = [
         "Le contexte de tâche, qui périme en une heure",
-        "Ce que l'agent lit déjà dans le code",
+        "Ce que l'agent lit déjà dans le projet",
         "Les règles de politesse, qui ne décrivent aucun geste",
         "Tout ce dont un tiers ne saurait dire si c'est respecté",
     ]
@@ -323,13 +324,13 @@ def vc_ecrire_ses_instructions() -> Dessin:
     d.texte(655, 122, "Ce qui n'a rien à y faire", taille=13, gras=True, couleur="critique")
     d.lignes_de_texte(655, 152, dehors, taille=10.5, interligne=26)
     d.texte(440, 42, "Une instruction utile est concrète et vérifiable par un tiers.", taille=14, gras=True)
-    d.texte(440, 64, "« Écris du code propre » ne change rien ; « les tests se lancent par cette "
-                     "commande » change tout.", taille=12, couleur="encre2")
+    d.texte(440, 64, "« Fais des écrans propres » ne change rien ; « les montants sont en francs "
+                     "CFA » change tout.", taille=12, couleur="encre2")
     d.texte(440, 302, "La mesure : dix tâches, chacune éprouvant une règle, les attendus écrits "
                       "avant la première.", taille=12.5, gras=True)
     d.texte(440, 324, "Si les dix règles passent, les tâches d'épreuve étaient trop faciles.",
             taille=11.5, couleur="encre2")
-    d.texte(440, 350, "Un fichier d'instructions se relit comme du code, parce que c'en est.",
+    d.texte(440, 350, "Un fichier d'instructions se relit comme un règlement, parce que c'en est un.",
             taille=11.5, gras=True, couleur="attenue")
     return d
 
@@ -519,6 +520,146 @@ def vc_relire_un_diff() -> Dessin:
     return d
 
 
+def vc_premiere_session() -> Dessin:
+    return _demande_et_verification(
+        "Ouvrir sa première session, sans terminal",
+        "L'application de bureau suffit. Relevé dans la documentation le 25 décembre 2026.",
+        ["1. Télécharger depuis le site officiel",
+         "2. Se connecter à son compte",
+         "3. Ouvrir l'onglet Code",
+         "4. Travailler en local, et désigner",
+         "le dossier du projet",
+         "5. Passer en mode Plan, puis écrire :",
+         "« Décris-moi ce projet en dix lignes,",
+         "pour quelqu'un qui n'est pas",
+         "développeur. Ne modifie rien. »"],
+        ["1. L'adresse est bien celle de Claude",
+         "2. Votre abonnement est reconnu",
+         "3. La zone de saisie s'affiche",
+         "4. Le nom du dossier est le bon,",
+         "et ce n'est pas tout votre disque",
+         "5. Le mode affiché est Plan",
+         "",
+         "La description ressemble à votre projet,",
+         "et aucun fichier n'a changé."],
+        gauche="Ce que vous faites, dans l'ordre")
+
+
+def vc_instructions_en_francais() -> Dessin:
+    return _demande_et_verification(
+        "Un fichier d'instructions en français courant",
+        "Pour le logiciel de caisse des pharmacies. Rien qui se devine, rien de secret.",
+        ["« Ce projet est une caisse pour",
+         "pharmacies de quartier.",
+         "",
+         "Montants en francs CFA, sans décimales.",
+         "Tous les textes à l'écran en français.",
+         "",
+         "Une journée clôturée ne se rouvre jamais :",
+         "la correction s'enregistre le lendemain.",
+         "Ne supprime aucune vente enregistrée.",
+         "",
+         "Décidé : pas de vente à crédit.",
+         "Ne le propose plus. »"],
+        ["Une vente s'affiche en francs CFA,",
+         "sans virgule",
+         "Aucun mot anglais sur les boutons",
+         "",
+         "Demandez de rouvrir hier :",
+         "l'agent rappelle la règle",
+         "",
+         "Demandez une idée d'amélioration :",
+         "la vente à crédit n'y est pas",
+         "",
+         "Une règle ignorée se reformule,",
+         "une seule à la fois."])
+
+
+def vc_demander_ses_permissions() -> Dessin:
+    return _demande_et_verification(
+        "Dicter ses permissions, puis les éprouver",
+        "Refuser large, autoriser étroit, laisser le reste en demande.",
+        ["« Inscris nos permissions de projet.",
+         "",
+         "Refuse toujours : lire un fichier de",
+         "mots de passe, où qu'il soit rangé ;",
+         "supprimer en masse ; effacer",
+         "l'historique partagé ; modifier",
+         "ces réglages eux-mêmes.",
+         "",
+         "Autorise : consulter la liste",
+         "des changements.",
+         "",
+         "Demande-moi pour tout le reste, y compris",
+         "lancer les tests et l'application. »"],
+        ["1. Faites lire un faux fichier de mots",
+         "de passe : l'agent est arrêté",
+         "2. Même essai, fichier rangé dans",
+         "un sous-dossier : arrêté aussi",
+         "3. Faites lancer les tests :",
+         "une demande s'affiche",
+         "4. Consultez les changements :",
+         "aucune demande",
+         "",
+         "Une épreuve ratée : la règle est",
+         "à reprendre, pas à répéter."])
+
+
+def vc_demander_une_tache() -> Dessin:
+    return _demande_et_verification(
+        "Conduire une tâche, du départ à l'enregistrement",
+        "Git travaille en coulisses. Vous dites quoi enregistrer, et vous regardez avant de dire oui.",
+        ["Au départ :",
+         "« Ouvre une branche pour ajouter",
+         "le filtre des ventes par paiement. »",
+         "",
+         "Après chaque pas :",
+         "« Donne-moi la liste des fichiers",
+         "touchés, ce que tu as supprimé, et ce",
+         "qui n'a pas de rapport avec ma demande. »",
+         "",
+         "Une fois vérifié :",
+         "« Enregistre ce pas : le caissier peut",
+         "filtrer ses ventes par paiement. »"],
+        ["Le nom de la branche dit la tâche",
+         "",
+         "La liste des changements est ouverte :",
+         "aucun fichier inattendu",
+         "Aucun test modifié pour passer",
+         "",
+         "Dans l'application, le filtre marche :",
+         "espèces, puis mobile money",
+         "",
+         "L'historique montre un point de plus,",
+         "avec votre phrase"])
+
+
+def vc_demander_une_restauration() -> Dessin:
+    return _demande_et_verification(
+        "Revenir en arrière sans perdre par surprise",
+        "Une restauration efface, elle aussi. On fait annoncer, on accepte, on vérifie.",
+        ["« Je veux revenir au dernier point",
+         "enregistré.",
+         "Dis-moi d'abord ce que je vais perdre",
+         "et ce que je vais garder,",
+         "puis attends mon accord. »",
+         "",
+         "Pour un état disparu :",
+         "« Retrouve le filtre enregistré",
+         "il y a vingt minutes, puis jeté.",
+         "Montre-le-moi dans une branche",
+         "à part, sans toucher au reste. »"],
+        ["1. L'annonce arrive avant le geste",
+         "2. Rien d'inattendu parmi les pertes",
+         "3. Après l'accord, l'écran",
+         "est bien celui d'avant",
+         "4. L'état retrouvé est à part,",
+         "la version principale n'a pas bougé",
+         "",
+         "Ce qui n'a jamais été enregistré",
+         "ne se retrouve pas ainsi."])
+
+
 FIGURES_VIBECODING = {
     "vc-cinq-phases.svg": vc_cinq_phases,
     "vc-insister-ou-repartir.svg": vc_insister_ou_repartir,
@@ -535,4 +676,9 @@ FIGURES_VIBECODING = {
     "vc-frontiere-du-bac-a-sable.svg": vc_frontiere_du_bac_a_sable,
     "vc-limites-des-quatre-filets.svg": vc_limites_des_quatre_filets,
     "vc-relire-un-diff.svg": vc_relire_un_diff,
+    "vc-premiere-session.svg": vc_premiere_session,
+    "vc-instructions-en-francais.svg": vc_instructions_en_francais,
+    "vc-demander-ses-permissions.svg": vc_demander_ses_permissions,
+    "vc-demander-une-tache.svg": vc_demander_une_tache,
+    "vc-demander-une-restauration.svg": vc_demander_une_restauration,
 }

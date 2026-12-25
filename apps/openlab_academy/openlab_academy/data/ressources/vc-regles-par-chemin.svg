@@ -49,7 +49,7 @@ rect[class^='b-']{stroke-width:1.5}
 .b-critique{stroke:var(--critique)}
 </style>
 <rect width="860" height="330" fill="var(--surface)"/>
-<text x="430" y="40" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un gros projet n&#x27;a pas une convention mais dix, et chacune ne concerne qu&#x27;une partie du code.</text>
+<text x="430" y="40" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Un gros projet n&#x27;a pas une convention mais dix, et chacune ne concerne qu&#x27;une partie du projet.</text>
 <text x="430" y="62" text-anchor="middle" font-size="12" fill="var(--encre2)">Toutes dans un seul fichier : on paie les dix à chaque session, et on noie celle qui comptait.</text>
 <rect x="60" y="96" width="330" height="172" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="225" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Un seul fichier, dix sujets</text>
@@ -64,6 +64,6 @@ rect[class^='b-']{stroke-width:1.5}
 <text x="635" y="188" text-anchor="middle" font-size="11" fill="var(--encre2)">chargée quand l&#x27;agent touche</text>
 <text x="635" y="207" text-anchor="middle" font-size="11" fill="var(--encre2)">un fichier correspondant</text>
 <path d="M 394 182 L 464 182" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#pointe-s3)"/>
-<text x="430" y="300" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Une règle sur les migrations ne pèse rien tant que personne ne touche aux migrations.</text>
+<text x="430" y="300" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">Une règle sur la caisse ne pèse rien tant que personne ne touche à la caisse.</text>
 <text x="430" y="322" text-anchor="middle" font-size="11.5" fill="var(--attenue)">Les importations organisent un fichier long, elles ne réduisent pas son coût en contexte.</text>
 </svg>

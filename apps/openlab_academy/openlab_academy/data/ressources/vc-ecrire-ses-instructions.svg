@@ -51,19 +51,19 @@ rect[class^='b-']{stroke-width:1.5}
 <rect width="880" height="360" fill="var(--surface)"/>
 <rect x="40" y="96" width="390" height="176" rx="8" class="b-s3" fill="var(--surface)"/>
 <text x="235" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--s3)">Ce qui mérite d&#x27;y être</text>
-<text x="235" y="152" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les commandes du projet : construire, tester, démarrer</text>
-<text x="235" y="178" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les conventions qu&#x27;un fichier ne révèle pas de lui-même</text>
+<text x="235" y="152" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Ce que fait l&#x27;application, et pour qui</text>
+<text x="235" y="178" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les règles que rien dans le projet ne révèle</text>
 <text x="235" y="204" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les interdits, en sachant qu&#x27;ils orientent sans garantir</text>
-<text x="235" y="230" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les décisions d&#x27;architecture déjà prises, et écartées</text>
+<text x="235" y="230" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les décisions déjà prises, et les idées écartées</text>
 <rect x="460" y="96" width="390" height="176" rx="8" class="b-critique" fill="var(--surface)"/>
 <text x="655" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="var(--critique)">Ce qui n&#x27;a rien à y faire</text>
 <text x="655" y="152" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Le contexte de tâche, qui périme en une heure</text>
-<text x="655" y="178" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Ce que l&#x27;agent lit déjà dans le code</text>
+<text x="655" y="178" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Ce que l&#x27;agent lit déjà dans le projet</text>
 <text x="655" y="204" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Les règles de politesse, qui ne décrivent aucun geste</text>
 <text x="655" y="230" text-anchor="middle" font-size="10.5" fill="var(--encre2)">Tout ce dont un tiers ne saurait dire si c&#x27;est respecté</text>
 <text x="440" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--encre)">Une instruction utile est concrète et vérifiable par un tiers.</text>
-<text x="440" y="64" text-anchor="middle" font-size="12" fill="var(--encre2)">« Écris du code propre » ne change rien ; « les tests se lancent par cette commande » change tout.</text>
+<text x="440" y="64" text-anchor="middle" font-size="12" fill="var(--encre2)">« Fais des écrans propres » ne change rien ; « les montants sont en francs CFA » change tout.</text>
 <text x="440" y="302" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--encre)">La mesure : dix tâches, chacune éprouvant une règle, les attendus écrits avant la première.</text>
 <text x="440" y="324" text-anchor="middle" font-size="11.5" fill="var(--encre2)">Si les dix règles passent, les tâches d&#x27;épreuve étaient trop faciles.</text>
-<text x="440" y="350" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--attenue)">Un fichier d&#x27;instructions se relit comme du code, parce que c&#x27;en est.</text>
+<text x="440" y="350" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--attenue)">Un fichier d&#x27;instructions se relit comme un règlement, parce que c&#x27;en est un.</text>
 </svg>
