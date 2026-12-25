@@ -46,6 +46,10 @@ class TestHttps(unittest.TestCase):
     def test_socketio_rappelle_le_site_sans_port(self):
         self.assertRegex(lire("nginx.conf.template"), r"(?m)^\s+listen 80;")
 
+    def test_nginx_n_ecoute_que_sur_la_machine_par_defaut(self):
+        self.assertIn('"${PORT_HTTP:-127.0.0.1:8080}:8080"', lire("docker-compose.yml"))
+        self.assertIn("\nPORT_HTTP=127.0.0.1:8080\n", lire(".env.example"))
+
     def test_le_frontal_https_et_les_cookies_surs(self):
         surcouche = lire("docker-compose.https.yml")
         self.assertIn('USE_PROXY: "1"', surcouche)

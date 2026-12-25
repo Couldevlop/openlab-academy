@@ -35,7 +35,7 @@ cd docker
 cp .env.example .env                      # nom du site, port publié
 cp -r secrets.example secrets             # puis remplacer les deux mots de passe (fichiers hors git)
 docker-compose -p ol-academy build
-docker-compose -p ol-academy up -d        # http://<hôte>:8080
+docker-compose -p ol-academy up -d        # http://localhost:8080, cette machine seulement
 ```
 
 - Services : `nginx` (seul port publié, fichiers statiques, en-têtes de sécurité) → `web` (gunicorn) et `socketio` ;
@@ -49,7 +49,7 @@ docker-compose -p ol-academy up -d        # http://<hôte>:8080
   `mariadb-data`. Les assets ne sont recopiés dans le volume que lorsque l'image a changé.
 - HTTPS : sur un serveur dédié, ajouter la surcouche `docker-compose.https.yml` (Caddy, certificat automatique) :
   `docker compose -f docker-compose.yml -f docker-compose.https.yml up -d`, avec dans `.env` le domaine
-  (`SITE_NAME`), `SITE_URL=https://<domaine>` et `PORT_HTTP=127.0.0.1:8080`. Derrière un autre frontal TLS, celui-ci
+  (`SITE_NAME`) et `SITE_URL=https://<domaine>`. Derrière un autre frontal TLS, celui-ci
   transmet `X-Forwarded-Proto` et `web` reçoit `USE_PROXY=1`. Ne jamais publier MariaDB ni Redis.
 - Sauvegarde : `bash docker/sauvegarder.sh`, chaque nuit par cron, vers `/var/backups/openlab-academy` (14 jours
   gardés ; `DOSSIER_SAUVEGARDES` et `JOURS_GARDES` pour changer). L'archive porte des données personnelles et des

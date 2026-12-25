@@ -1,7 +1,7 @@
 # Surcouche de production : Caddy devant nginx, certificat obtenu et renouvelé seul.
 #   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d
-# Dans .env : PORT_HTTP=127.0.0.1:8080 (nginx ne doit pas rester joignable en clair de l'extérieur) et
-# SITE_URL=https://<domaine>.
+# Dans .env : SITE_NAME=<domaine> et SITE_URL=https://<domaine>. nginx n'écoute que sur la machine elle-même
+# (PORT_HTTP) : ne pas l'ouvrir au réseau, il servirait le site en clair à côté de Caddy.
 version: "3.7"
 
 services:
