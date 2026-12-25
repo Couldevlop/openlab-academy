@@ -1,11 +1,18 @@
 # Frontal nginx : fichiers statiques servis depuis le volume « sites », le reste vers gunicorn (web) et socketio.
 # ${SITE_NAME} est remplacé au démarrage du conteneur nginx (gabarits de l'image officielle) ; les variables nginx
 # ($uri, $host…) ne sont pas des variables d'environnement et restent intactes.
+# protocole vu par le visiteur : celui du frontal HTTPS s'il y en a un, sinon celui de nginx
+map $http_x_forwarded_proto $protocole {
+    default $scheme;
+    https   https;
+}
+
 upstream openlab_web { server web:8000; }
 upstream openlab_socketio { server socketio:9000; }
 
 server {
     listen 8080;
+    listen 80;  # socketio rappelle http://SITE_NAME, sans port, quand la page est servie en HTTPS
     server_name _;
     root /home/frappe/frappe-bench/sites;
     client_max_body_size 50m;
@@ -67,7 +74,11 @@ server {
     location @webserver {
         proxy_http_version 1.1;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Proto $protocole;
+        # jamais ceux du visiteur : Frappe s'y fierait pour composer ses adresses
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_set_header X-Forwarded-Prefix "";
         proxy_set_header X-Frappe-Site-Name $site;
         proxy_set_header Host $host;
         proxy_set_header X-Use-X-Accel-Redirect True;

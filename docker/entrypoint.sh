@@ -47,6 +47,10 @@ preparer() {
       bench --site "$SITE_NAME" install-app "$app"
     fi
   done
+  # adresse publique des liens envoyés par courriel (confirmation, mot de passe)
+  if [ -n "${SITE_URL:-}" ]; then
+    bench --site "$SITE_NAME" set-config host_name "$SITE_URL"
+  fi
   bench use "$SITE_NAME"
   bench --site "$SITE_NAME" enable-scheduler
   touch sites/.pret

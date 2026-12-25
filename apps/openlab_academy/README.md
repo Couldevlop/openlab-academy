@@ -47,8 +47,16 @@ docker-compose -p ol-academy up -d        # http://<hôte>:8080
   Africa/Abidjan / XOF, publication des parcours, cohorte pilote standard) ; les autres services attendent qu'il soit
   prêt. Redémarrages suivants : `bench migrate`, aucune recréation ; données dans les volumes `sites` et
   `mariadb-data`. Les assets ne sont recopiés dans le volume que lorsque l'image a changé.
-- HTTPS : placer la pile derrière le frontal TLS de l'hébergement (Ingress K3s, Traefik, Caddy…), qui transmet
-  `X-Forwarded-Proto`. Ne jamais publier MariaDB ni Redis.
+- HTTPS : sur un serveur dédié, ajouter la surcouche `docker-compose.https.yml` (Caddy, certificat automatique) :
+  `docker compose -f docker-compose.yml -f docker-compose.https.yml up -d`, avec dans `.env` le domaine
+  (`SITE_NAME`), `SITE_URL=https://<domaine>` et `PORT_HTTP=127.0.0.1:8080`. Derrière un autre frontal TLS, celui-ci
+  transmet `X-Forwarded-Proto` et `web` reçoit `USE_PROXY=1`. Ne jamais publier MariaDB ni Redis.
+- Sauvegarde : `bash docker/sauvegarder.sh`, chaque nuit par cron, vers `/var/backups/openlab-academy` (14 jours
+  gardés ; `DOSSIER_SAUVEGARDES` et `JOURS_GARDES` pour changer). L'archive porte des données personnelles et des
+  secrets : la copier aussi hors du serveur, chiffrée. Restauration : `bash docker/restaurer.sh <archive>`, à
+  essayer avant l'ouverture et non le jour de la panne.
+- Vidéos : les déposer sous `sites/<site>/public/files/videos/` **toutes ensemble**, puis migrer. Dès que ce dossier
+  existe, un film référencé mais absent fait échouer la publication de son parcours.
 - Ouvrir une cohorte intensive (16 h/semaine) :
   `docker exec ol-academy_web_1 bench --site <site> execute openlab_academy.entrypoints.cohorte.ouvrir_pilote --kwargs "{'rythme': 'intensif'}"`
 - Ajouter ou modifier un parcours : éditer `data/parcours/NN-<slug>.yaml` (10 projets + 1 capstone obligatoires),

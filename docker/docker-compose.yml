@@ -4,7 +4,7 @@
 version: "3.7"
 
 x-app: &app
-  image: openlab-academy:0.2.0
+  image: openlab-academy:0.3.0
   env_file: .env
   depends_on: [mariadb, redis]
   volumes: [sites:/home/frappe/frappe-bench/sites]
