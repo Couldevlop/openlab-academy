@@ -120,7 +120,7 @@ def _prompt(modele: PromptModele) -> list[dict]:
     """La demande vague s'il y en a une, le prompt écrit en entier, puis la réponse obtenue en le lançant."""
     lignes = [("Demande trop vague", modele.vague), ("Le bon prompt", modele.prompt),
               ("Réponse de Claude Code", modele.resultat)]
-    contenu = [[f"<b>{libelle}</b>", "<br>".join(_prose(ligne.strip()) for ligne in texte.split("\n") if ligne.strip())]
+    contenu = [["<br>".join([f"<b>{libelle}</b>"] + [_prose(l.strip()) for l in texte.split("\n") if l.strip()])]
                for libelle, texte in lignes if texte.strip()]
     return [_bloc("paragraph", text=f"<b>{_e(modele.titre)}</b>"),
             _bloc("table", withHeadings=False, content=contenu)]

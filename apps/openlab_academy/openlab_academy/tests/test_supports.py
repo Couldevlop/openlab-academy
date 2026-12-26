@@ -132,13 +132,14 @@ class TestPromptModele(unittest.TestCase):
                 self._section(**{champ: "  "})
 
     def test_prompt_puis_resultat(self):
+        """Une seule colonne : le LMS partage la largeur à égalité, un libellé à part en prendrait la moitié."""
         self.assertEqual(self._table()["data"]["content"], [
-            ["<b>Le bon prompt</b>", "Décris ce projet.<br>Ne modifie rien."],
-            ["<b>Réponse de Claude Code</b>", "Dix lignes en français."]])
+            ["<b>Le bon prompt</b><br>Décris ce projet.<br>Ne modifie rien."],
+            ["<b>Réponse de Claude Code</b><br>Dix lignes en français."]])
 
     def test_la_demande_vague_ouvre_la_comparaison(self):
         lignes = self._table(vague="Explique-moi.")["data"]["content"]
-        self.assertEqual(lignes[0], ["<b>Demande trop vague</b>", "Explique-moi."])
+        self.assertEqual(lignes[0], ["<b>Demande trop vague</b><br>Explique-moi."])
         self.assertEqual(len(lignes), 3)
 
     def test_suit_les_indications_et_precede_les_figures(self):
