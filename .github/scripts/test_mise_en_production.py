@@ -57,6 +57,41 @@ class TestHttps(unittest.TestCase):
         self.assertIn("reverse_proxy nginx:8080", lire("Caddyfile"))
 
 
+class TestDurcissement(unittest.TestCase):
+    """Un service compromis ne doit ni gagner de droits, ni réécrire son image."""
+
+    def services(self):
+        import yaml
+        for nom in ("docker-compose.yml", "docker-compose.https.yml"):
+            for service, reglages in yaml.safe_load(lire(nom))["services"].items():
+                if "image" in reglages:
+                    yield f"{nom}:{service}", reglages
+
+    def test_chaque_service_est_enferme(self):
+        vus = 0
+        for nom, reglages in self.services():
+            vus += 1
+            with self.subTest(service=nom):
+                self.assertIn("no-new-privileges:true", reglages.get("security_opt", []))
+                self.assertEqual(reglages.get("cap_drop"), ["ALL"])
+                self.assertIs(reglages.get("read_only"), True)
+        self.assertEqual(vus, 8)
+
+    def test_les_archives_ne_tiennent_pas_en_memoire(self):
+        import yaml
+        web = yaml.safe_load(lire("docker-compose.yml"))["services"]["web"]
+        self.assertIn("/tmp", web["volumes"])
+        self.assertFalse([d for d in web["tmpfs"] if d.split(":")[0] == "/tmp"])
+
+    def test_l_hote_envoye_par_le_visiteur_n_atteint_pas_l_application(self):
+        gabarit = lire("nginx.conf.template")
+        self.assertNotRegex(gabarit, r"proxy_set_header\s+\S+\s+[^;]*\$(http_host|host)\b")
+        self.assertEqual(gabarit.count("proxy_set_header Host $site;"), 2)
+
+    def test_une_page_etrangere_n_ouvre_pas_le_temps_reel(self):
+        self.assertIn("if ($hote_origine != $site) { return 403; }", lire("nginx.conf.template"))
+
+
 @unittest.skipUnless(BASH, "bash absent")
 class TestScripts(unittest.TestCase):
     def setUp(self):

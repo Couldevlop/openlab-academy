@@ -8,7 +8,8 @@ import re
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urlsplit
 
-from openlab_academy.domain.parcours import AvecCours, Extrait, Figure, Module, Projet, Section, Tableau
+from openlab_academy.domain.parcours import (AvecCours, Extrait, Figure, Module, Projet, PromptModele, Section,
+                                             Tableau)
 from openlab_academy.domain.reglages import Reglages, ReglagesExercices
 
 
@@ -115,6 +116,16 @@ def _extrait(extrait: Extrait) -> list[dict]:
             _bloc("codeBox", code=_e(extrait.code), language=extrait.langage)]
 
 
+def _prompt(modele: PromptModele) -> list[dict]:
+    """La demande vague s'il y en a une, le prompt écrit en entier, puis la réponse obtenue en le lançant."""
+    lignes = [("Demande trop vague", modele.vague), ("Le bon prompt", modele.prompt),
+              ("Réponse de Claude Code", modele.resultat)]
+    contenu = [["<br>".join([f"<b>{libelle}</b>"] + [_prose(l.strip()) for l in texte.split("\n") if l.strip()])]
+               for libelle, texte in lignes if texte.strip()]
+    return [_bloc("paragraph", text=f"<b>{_e(modele.titre)}</b>"),
+            _bloc("table", withHeadings=False, content=contenu)]
+
+
 def _supports(module: AvecCours | Section, figures_urls: dict[str, str]) -> list[dict]:
     """La figure ouvre, le tableau tranche, le code montre. Un lecteur qui survole la page doit comprendre la
     séance avant d'en lire une phrase."""
@@ -129,6 +140,8 @@ def _supports(module: AvecCours | Section, figures_urls: dict[str, str]) -> list
 def _section(section: Section, figures_urls: dict[str, str]) -> list[dict]:
     blocs = [_titre(_e(section.titre), niveau=3)]
     blocs += [_bloc("paragraph", text=_prose(p.strip())) for p in section.paragraphes if p.strip()]
+    for modele in section.prompts:
+        blocs += _prompt(modele)
     return blocs + _supports(section, figures_urls)
 
 

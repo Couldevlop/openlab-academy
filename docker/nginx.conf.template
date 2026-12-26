@@ -1,10 +1,16 @@
 # Frontal nginx : fichiers statiques servis depuis le volume « sites », le reste vers gunicorn (web) et socketio.
 # ${SITE_NAME} est remplacé au démarrage du conteneur nginx (gabarits de l'image officielle) ; les variables nginx
-# ($uri, $host…) ne sont pas des variables d'environnement et restent intactes.
+# (celles de la requête) ne sont pas des variables d'environnement et restent intactes.
 # protocole vu par le visiteur : celui du frontal HTTPS s'il y en a un, sinon celui de nginx
 map $http_x_forwarded_proto $protocole {
     default $scheme;
     https   https;
+}
+
+# nom de la page qui ouvre le temps réel ; vide si l'origine n'est pas une adresse web
+map $http_origin $hote_page {
+    default "refusee";
+    "~^https?://(?<hote>[^/:]+)(:[0-9]+)?$" $hote;
 }
 
 upstream openlab_web { server web:8000; }
@@ -56,8 +62,13 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_set_header X-Frappe-Site-Name $site;
-        proxy_set_header Origin $scheme://$http_host;
-        proxy_set_header Host $host;
+        # seule une page de ce site ouvre le temps réel ; une requête sans origine vient du site lui-même
+        set $hote_origine $hote_page;
+        if ($http_origin = "") { set $hote_origine $site; }
+        if ($hote_origine != $site) { return 403; }
+        # socketio vérifie la session à cette adresse : toujours nginx, jamais un hôte choisi par le visiteur
+        proxy_set_header Origin http://$site:8080;
+        proxy_set_header Host $site;
         proxy_pass http://openlab_socketio;
     }
 
@@ -80,7 +91,7 @@ server {
         proxy_set_header X-Forwarded-Port "";
         proxy_set_header X-Forwarded-Prefix "";
         proxy_set_header X-Frappe-Site-Name $site;
-        proxy_set_header Host $host;
+        proxy_set_header Host $site;
         proxy_set_header X-Use-X-Accel-Redirect True;
         proxy_read_timeout 120;
         proxy_redirect off;

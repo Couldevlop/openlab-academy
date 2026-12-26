@@ -2,9 +2,12 @@
 # Une seule image pour tous les services (docker-compose.yml) : web (gunicorn), socketio, worker, schedule ; le
 # frontal nginx sert les fichiers statiques. Le serveur de développement (bench start) n'est plus utilisé.
 FROM frappe/bench@sha256:1b27bb30ab18b0a50b5264f44988335bfe8e280a68b45d0ff2daf72ca6ddb85f
+# correctifs système parus depuis cette image de base
+USER root
+RUN apt-get update -qq && apt-get upgrade -y -qq && apt-get clean
 USER frappe
 WORKDIR /home/frappe
-ARG FRAPPE_REF=v15.131.0
+ARG FRAPPE_REF=v15.132.1
 ARG PAYMENTS_REF=9885a6e500104f1f160add47d55b370773e67a81
 ARG LMS_REF=1efa6b52d96bf019dd66f611fb3937cd0b73645e
 RUN yarn config set network-timeout 600000 -g \

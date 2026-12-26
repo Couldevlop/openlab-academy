@@ -469,6 +469,8 @@ class TestHooks(FrappeTestCase):
         hors_catalogue = {k: v for k, v in hooks.override_whitelisted_methods.items()
                           if not v.startswith("openlab_academy.entrypoints.catalogue.")}  # voir test_catalogue_frappe
         self.assertEqual(hors_catalogue, {
+            "frappe.core.doctype.sms_settings.sms_settings.get_contact_number":
+                "openlab_academy.entrypoints.contacts.get_contact_number",
             "lms.lms.api.get_translations": "openlab_academy.entrypoints.langue.get_translations",
             "lms.lms.utils.get_lesson": "openlab_academy.entrypoints.lms.get_lesson",
             "lms.lms.utils.get_course_details": "openlab_academy.entrypoints.lms.get_course_details",

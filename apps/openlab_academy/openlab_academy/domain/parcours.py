@@ -199,6 +199,22 @@ class Extrait:
 
 
 @dataclass(frozen=True)
+class PromptModele:
+    """Un prompt écrit en entier et la réponse réellement obtenue, à la suite des indications qui l'expliquent.
+    La demande vague qu'il remplace est facultative : elle n'a de sens que là où l'on compare."""
+
+    titre: str
+    prompt: str
+    resultat: str
+    vague: str = ""
+
+    def __post_init__(self):
+        for champ in ("titre", "prompt", "resultat"):
+            if not getattr(self, champ).strip():
+                raise ParcoursInvalide(f"prompt « {self.titre} » : {champ} obligatoire")
+
+
+@dataclass(frozen=True)
 class Section:
     """Une partie du cours d'une séance. Une leçon est un chapitre : elle se lit en sections titrées, chacune
     portant au plus près du texte la figure, le tableau ou l'extrait qui l'explique. Un support posé en fin de
@@ -209,6 +225,7 @@ class Section:
     figures: tuple[Figure, ...] = ()
     tableaux: tuple[Tableau, ...] = ()
     extraits: tuple[Extrait, ...] = ()
+    prompts: tuple[PromptModele, ...] = ()
 
     def __post_init__(self):
         if not self.titre.strip():

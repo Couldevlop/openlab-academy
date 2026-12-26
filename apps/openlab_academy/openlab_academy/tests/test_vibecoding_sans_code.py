@@ -16,6 +16,9 @@ from openlab_academy.tests.test_typographie import _textes_du_parcours
 # les parties concernées ; I et III à VI suivront, et s'ajouteront ici
 PARTIES = ("Vibecoding II ", "Vibecoding VII ", "Vibecoding VIII ", "Vibecoding IX ",
            "Vibecoding X ")
+# les parties où chaque séance montre des prompts écrits en entier, avec leur résultat
+AVEC_PROMPTS = ("Vibecoding II ",)
+PROMPTS_PAR_SEANCE = 3
 RESSOURCES = pathlib.Path(PARCOURS_DIR).parent / "ressources"
 
 # ce qui trahit du code ou une commande, même écrit sans accents graves
@@ -66,6 +69,15 @@ class TestSansCode(unittest.TestCase):
                 with self.subTest(parcours=p.title[:20], ou=getattr(porteur, "titre", "")
                                   or getattr(porteur, "title", "")):
                     self.assertEqual(porteur.extraits, ())
+
+    def test_chaque_seance_montre_des_prompts_et_leur_resultat(self):
+        """Retirer le code ne suffit pas : après la méthode, l'apprenant doit voir le bon prompt écrit."""
+        for p in _parties():
+            if not p.title.startswith(AVEC_PROMPTS):
+                continue
+            for m in _seances(p):
+                with self.subTest(parcours=p.title[:20], seance=m.num):
+                    self.assertGreaterEqual(sum(len(s.prompts) for s in m.cours), PROMPTS_PAR_SEANCE)
 
     def test_aucune_commande_ni_fragment_de_code_dans_le_texte(self):
         for p in _parties():
