@@ -74,7 +74,7 @@ def joindre_couverture(cours: str, nom: str, doctype: str = "LMS Course") -> str
     même façon. Le paramètre garde sa valeur par défaut, de sorte que les appels existants ne changent pas.
     """
     contenu = chemin(nom).read_bytes()
-    empreinte = hashlib.md5(contenu).hexdigest()
+    empreinte = hashlib.md5(contenu, usedforsecurity=False).hexdigest()
     for deja in frappe.get_all("File", {"attached_to_doctype": doctype, "attached_to_name": cours,
                                         "attached_to_field": "image"}, ["name", "content_hash", "file_url"]):
         if deja.content_hash == empreinte:
@@ -109,7 +109,7 @@ def joindre(lecon: str, nom: str) -> str:
     archive au même contenu est réutilisée, une archive périmée du même dépôt est retirée.
     """
     contenu = chemin(nom).read_bytes()
-    empreinte = hashlib.md5(contenu).hexdigest()
+    empreinte = hashlib.md5(contenu, usedforsecurity=False).hexdigest()
     for deja in frappe.get_all("File", {"attached_to_doctype": "Course Lesson",
                                         "attached_to_name": lecon, "is_private": 1},
                                ["name", "file_name", "content_hash", "file_url"]):

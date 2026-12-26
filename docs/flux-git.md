@@ -24,11 +24,9 @@ git switch -c feat/mon-sujet
    - `securite` : Semgrep (Python, JavaScript, secrets), Gitleaks sur l'historique — version figée, avec une
      exception à deux conditions pour les identifiants inventés des tests de canaux (`.gitleaks.toml`) — et
      `.github/scripts/audit_front.py` sur le front — mêmes exigences que
-     `npm audit --omit=dev --audit-level=high`, à ceci près qu'un avis de sévérité haute sans correctif
+     `npm audit`, outillage compris et toutes gravités, à ceci près qu'un avis sans correctif
      publié en amont passe s'il est inscrit, justifié et daté dans `exceptions-audit.json`, et qu'il échoue
-     de nouveau dès qu'un correctif sort ou que la date de revue tombe. Le backend n'a aucune dépendance Python propre.
-     Restent quatre avis **modérés** non bloquants, hérités de `frappe-ui` (XSS d'Apache ECharts) : aucun
-     correctif n'existe sans sortir de la version de `frappe-ui` qu'impose le LMS ;
+     de nouveau dès qu'un correctif sort ou que la date de revue tombe. Le backend n'a aucune dépendance Python propre ;
 1bis. **`gardien.yml`** — sur toute PR **humaine** vers `main` : refuse une source autre que `develop`.
    Sur la PR que la promotion ouvre avec GITHUB_TOKEN, il ne contrôle rien : GitHub crée une exécution
    qu'il ne distribue jamais, qui conclut « failure » sans aucun job. La croix rouge qui en découle ne dit
