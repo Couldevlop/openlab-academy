@@ -1,0 +1,19 @@
+La pharmacie de démonstration : une application d'exercice
+
+Pour l'ouvrir : décompressez l'archive, puis double-cliquez sur « index.html ».
+La page s'ouvre dans votre navigateur. Il n'y a rien à installer.
+
+Neuf écrans : Comptoir, Tableau de bord, Ventes, Stock, Commandes, Clients,
+Clôture, Journal et Réglages. En haut à droite, choisissez qui tient la
+caisse. Seul le gérant peut annuler une vente, commander,
+recevoir de la marchandise, clôturer la journée et changer les réglages.
+Le bouton « Recommencer l'exercice », en bas à gauche, remet tout au départ.
+
+Pour refaire cette application vous-même, puis l'améliorer : « CONSTRUIRE.txt ».
+
+Médicaments, prix, lots et ventes sont inventés pour l'exercice. Tout reste dans
+votre navigateur : rien n'est envoyé sur Internet. N'y saisissez pas de vraies
+données de patients.
+
+Pour vous exercer, désignez ce dossier à Claude Code et relancez les prompts du
+parcours. Gardez une copie du dossier de départ : vous pourrez toujours y revenir.

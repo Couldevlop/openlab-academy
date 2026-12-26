@@ -25,17 +25,23 @@ def _parcours():
     return [p for p in charger_dossier(PARCOURS_DIR) if isinstance(p, Parcours)]
 
 
+def _textes_de_section(section):
+    yield from (section.titre, *section.paragraphes)
+    for p in section.prompts:
+        yield from (p.titre, p.vague, p.prompt, p.resultat)
+    for t in section.tableaux:
+        yield from (t.titre, *t.entetes, *(c for ligne in t.lignes for c in ligne))
+    for f in section.figures:
+        yield f.legende
+
+
 def _textes_du_parcours(p: Parcours):
     yield from (p.short_introduction, p.description, *p.tags)
     for bloc in p.blocs:
         for m in bloc.modules:
             yield from (m.contenu, m.livrable, m.mise_en_situation, m.travaux_pratiques or "")
             for section in m.cours:
-                yield from (section.titre, *section.paragraphes)
-                for t in section.tableaux:
-                    yield from (t.titre, *t.entetes, *(c for ligne in t.lignes for c in ligne))
-                for f in section.figures:
-                    yield f.legende
+                yield from _textes_de_section(section)
             for q in m.quiz:
                 yield from (q.enonce, q.explication, *q.options)
     for projet in (*(p.portfolio or ()), p.capstone):
@@ -44,11 +50,7 @@ def _textes_du_parcours(p: Parcours):
         yield from (projet.contexte, *projet.objectifs, *projet.fonctionnalites, *projet.stack,
                     *projet.criteres_acceptation, *projet.exigences_specifiques, *projet.livrables)
         for section in projet.cours:
-            yield from (section.titre, *section.paragraphes)
-            for t in section.tableaux:
-                yield from (t.titre, *t.entetes, *(c for ligne in t.lignes for c in ligne))
-            for f in section.figures:
-                yield f.legende
+            yield from _textes_de_section(section)
 
 
 def _prose_rendue(p: Parcours, reglages: Reglages):

@@ -6,8 +6,8 @@ import yaml
 
 from openlab_academy.domain.grille import Grille, GrilleInvalide
 from openlab_academy.domain.parcours import (Annonce, Bloc, BlocAnnonce, Evaluations, Extrait, Figure, Module,
-                                             Niveau, Parcours, ParcoursInvalide, Projet, Question, Section,
-                                             Tableau, valider_video)
+                                             Niveau, Parcours, ParcoursInvalide, Projet, PromptModele, Question,
+                                             Section, Tableau, valider_video)
 from openlab_academy.domain.reglages import Reglages, ReglagesInvalides
 from openlab_academy.domain.reglages_evaluation import Chaine
 
@@ -15,7 +15,8 @@ PARCOURS_DIR = pathlib.Path(__file__).parents[1] / "data" / "parcours"
 
 # Une section de cours : tout le reste est une faute de frappe, et une faute de frappe qui passe
 # fait disparaître du contenu sans bruit.
-CLES_DE_SECTION = frozenset({"titre", "texte", "figures", "tableaux", "code"})
+CLES_DE_SECTION = frozenset({"titre", "texte", "figures", "tableaux", "code", "prompts"})
+CLES_DE_PROMPT = frozenset({"titre", "vague", "prompt", "resultat"})
 _NOM_ARCHIVE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.zip")
 _NOM_IMAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:jpg|jpeg|png|webp|svg)")
 _LISTES_PROJET = ("objectifs", "fonctionnalites", "stack", "criteres_acceptation", "livrables")
@@ -230,6 +231,22 @@ class _Lecteur:
                              langage=str(e.get("langage") or ""), code=str(e.get("source") or ""))
             for i, e in enumerate(self._entrees(brut, chemin)))
 
+    def _refuser_inconnues(self, brut: dict, attendues: frozenset, ou: str) -> None:
+        inconnues = sorted(set(brut) - attendues)
+        if inconnues:
+            raise FormatInvalide(f"{self.source}: {ou} porte des clés inconnues : "
+                                 f"{', '.join(inconnues)} ; attendu {', '.join(sorted(attendues))}")
+
+    def prompts(self, brut, chemin: str) -> tuple[PromptModele, ...]:
+        """Clé facultative `prompts:` : les prompts écrits en entier, chacun avec la réponse obtenue."""
+        resultat = []
+        for i, p in enumerate(self._entrees(brut, chemin)):
+            ou = f"{chemin}[{i}]"
+            self._refuser_inconnues(p, CLES_DE_PROMPT, ou)
+            resultat.append(self._construire(
+                PromptModele, ou, **{cle: str(p.get(cle) or "").strip() for cle in CLES_DE_PROMPT}))
+        return tuple(resultat)
+
     def sections(self, brut, chemin: str) -> tuple[Section, ...]:
         """Clé facultative `cours:` : le chapitre en sections titrées. Le texte d'une section se découpe en
         paragraphes sur les sauts de ligne, comme les travaux pratiques : un scalaire YAML replié (>-)
@@ -237,16 +254,14 @@ class _Lecteur:
         resultat = []
         for i, s in enumerate(self._entrees(brut, chemin)):
             ou = f"{chemin}[{i}]"
-            inconnues = sorted(set(s) - CLES_DE_SECTION)
-            if inconnues:
-                raise FormatInvalide(f"{self.source}: {ou} porte des clés inconnues : "
-                                     f"{', '.join(inconnues)} ; attendu {', '.join(sorted(CLES_DE_SECTION))}")
+            self._refuser_inconnues(s, CLES_DE_SECTION, ou)
             paragraphes = tuple(p.strip() for p in re.split(r"\n+", str(s.get("texte") or "")) if p.strip())
             resultat.append(self._construire(
                 Section, ou, titre=str(s.get("titre") or ""), paragraphes=paragraphes,
                 figures=self.figures(s.get("figures"), f"{ou}.figures"),
                 tableaux=self.tableaux(s.get("tableaux"), f"{ou}.tableaux"),
-                extraits=self.extraits(s.get("code"), f"{ou}.code")))
+                extraits=self.extraits(s.get("code"), f"{ou}.code"),
+                prompts=self.prompts(s.get("prompts"), f"{ou}.prompts")))
         return tuple(resultat)
 
     def module(self, m: dict, chemin: str) -> Module:
