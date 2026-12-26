@@ -52,10 +52,16 @@ function annulerVente(id) {
   annoncer("Vente annulée");
 }
 
+// Un texte qui commence comme une formule serait exécuté par le tableur : l'apostrophe le garde en texte.
+function celluleDeTableur(valeur) {
+  const texte = typeof valeur === "string" && /^[=+\-@\t\r]/.test(valeur) ? `'${valeur}` : String(valeur);
+  return `"${texte.replaceAll('"', '""')}"`;
+}
+
 function exporterVentes(ventes) {
   const lignes = [["Numéro", "Jour", "Heure", "Total", "Payé", "Paiement", "Caisse", "Annulée"],
     ...ventes.map((v) => [v.id, v.jour, v.heure, v.total, v.aPayer, nomDesPaiements(v.paiements), v.caissier, v.annulee ? "oui" : "non"])];
-  const texte = lignes.map((l) => l.map((c) => `"${String(c).replaceAll('"', '""')}"`).join(";")).join("\r\n");
+  const texte = lignes.map((l) => l.map(celluleDeTableur).join(";")).join("\r\n");
   telecharger(`ventes-${jourLocal()}.csv`, "text/csv", "\ufeff", texte);
   annoncer(`${ventes.length} ventes exportées`);
 }
