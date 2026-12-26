@@ -8,8 +8,10 @@ fichier de contenu deviendrait un vecteur d'injection (OWASP A03).
 import json
 import unittest
 
-from openlab_academy.domain.parcours import Extrait, Figure, Module, Tableau
-from openlab_academy.infrastructure import editorjs
+from openlab_academy.domain.parcours import (Extrait, Figure, Module, ParcoursInvalide, PromptModele, Section,
+                                             Tableau)
+from openlab_academy.infrastructure import editorjs, html_blocs
+from openlab_academy.infrastructure.yaml_source import FormatInvalide
 
 FIGURE_URL = "/private/files/boucle-agent.svg"
 
@@ -105,6 +107,55 @@ class TestRenduDesSupports(unittest.TestCase):
             extraits=(Extrait("t", "python", "x = 1"),))]
         self.assertLess(types.index("image"), types.index("table"))
         self.assertLess(types.index("table"), types.index("codeBox"))
+
+
+class TestPromptModele(unittest.TestCase):
+    """Le prompt écrit en entier, puis ce qu'il produit : l'apprenant voit la forme finie, pas la seule méthode."""
+
+    def _section(self, **kw):
+        champs = {"titre": "Visite guidée", "prompt": "Décris ce projet.\n\nNe modifie rien.",
+                  "resultat": "Dix lignes en français."}
+        return Section("S", ("Les indications.",), prompts=(PromptModele(**{**champs, **kw}),),
+                       figures=(Figure("boucle-agent.svg", "l"),))
+
+    def _blocs(self, **kw):
+        rendu = editorjs.lecon_module(module(cours=(self._section(**kw),)), "D", 3,
+                                      figures_urls={"boucle-agent.svg": FIGURE_URL})
+        return json.loads(rendu)["blocks"]
+
+    def _table(self, **kw):
+        return next(b for b in self._blocs(**kw) if b["type"] == "table")
+
+    def test_titre_prompt_et_resultat_obligatoires(self):
+        for champ in ("titre", "prompt", "resultat"):
+            with self.subTest(champ), self.assertRaises(ParcoursInvalide):
+                self._section(**{champ: "  "})
+
+    def test_prompt_puis_resultat(self):
+        self.assertEqual(self._table()["data"]["content"], [
+            ["<b>Le bon prompt</b>", "Décris ce projet.<br>Ne modifie rien."],
+            ["<b>Réponse de Claude Code</b>", "Dix lignes en français."]])
+
+    def test_la_demande_vague_ouvre_la_comparaison(self):
+        lignes = self._table(vague="Explique-moi.")["data"]["content"]
+        self.assertEqual(lignes[0], ["<b>Demande trop vague</b>", "Explique-moi."])
+        self.assertEqual(len(lignes), 3)
+
+    def test_suit_les_indications_et_precede_les_figures(self):
+        types = [b["type"] for b in self._blocs()]
+        textes = [b["data"].get("text") for b in self._blocs()]
+        self.assertLess(textes.index("Les indications."), types.index("table"))
+        self.assertLess(types.index("table"), types.index("image"))
+
+    def test_contenu_hostile_echappe(self):
+        hostile = '<img src=x onerror="alert(1)">'
+        rendu = json.dumps(self._blocs(titre=hostile, vague=hostile, prompt=hostile, resultat=hostile))
+        self.assertNotIn("<img src=x", rendu)
+
+    def test_survit_a_l_editeur_riche(self):
+        table = self._table(vague="Explique-moi.")
+        relus = [b for b in html_blocs.vers_blocs(html_blocs.vers_html([table])) if b["type"] == "table"]
+        self.assertEqual(relus[0]["data"]["content"], table["data"]["content"])
 
 
 class TestInjectionDansLesSupports(unittest.TestCase):
@@ -245,6 +296,18 @@ class TestLectureYamlDesSections(unittest.TestCase):
         self.assertEqual(section.figures[0].nom, "boucle-agent.svg")
         self.assertEqual(section.tableaux[0].titre, "T")
         self.assertEqual(section.extraits[0].langage, "python")
+
+    def test_prompts_lus(self):
+        m = self._module({"cours": [{"titre": "S", "texte": "p", "prompts": [
+            {"titre": "T", "vague": "v", "prompt": "a\nb", "resultat": "r"}]}]})
+        self.assertEqual(m.cours[0].prompts, (PromptModele("T", "a\nb", "r", "v"),))
+
+    def test_prompt_sans_resultat_ou_cle_inconnue_refuse(self):
+        for prompt in ({"titre": "T", "prompt": "a"},
+                       {"titre": "T", "prompt": "a", "resultat": "r", "reponse": "x"}):
+            with self.subTest(prompt), self.assertRaises(FormatInvalide) as capture:
+                self._module({"cours": [{"titre": "S", "texte": "p", "prompts": [prompt]}]})
+            self.assertIn("cours[0].prompts[0]", str(capture.exception))
 
     def test_section_mal_formee_refusee_en_nommant_la_cle(self):
         with self.assertRaises(Exception) as capture:

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacie de démonstration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="rail">
+    <span class="croix" aria-hidden="true"></span>
+    <nav id="menu" aria-label="Écrans"></nav>
+    <div class="reglages" id="reglages"></div>
+  </header>
+  <main>
+    <div class="haut">
+      <h1 id="titre"></h1>
+      <span id="garde" class="etiquette" hidden>De garde</span>
+      <button id="partout-ouvrir" type="button">Chercher partout <kbd>Ctrl K</kbd></button>
+      <div id="utilisateur"></div>
+    </div>
+    <div id="ecran"></div>
+  </main>
+  <div id="messages" popover="manual"></div>
+  <dialog id="boite"></dialog>
+  <script src="js/regles.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/dessins.js"></script>
+  <script src="js/comptoir.js"></script>
+  <script src="js/tableau.js"></script>
+  <script src="js/ventes.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/clients.js"></script>
+  <script src="js/cloture.js"></script>
+  <script src="js/reglages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

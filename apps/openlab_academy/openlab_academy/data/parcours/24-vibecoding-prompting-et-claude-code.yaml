@@ -61,6 +61,15 @@ blocs:
               Ce que cette séance ne fera pas : donner un catalogue de formules à recopier. Les
               formules se périment avec les modèles ; la structure, elle, tient. Vous repartez avec
               une structure et une mesure, pas avec un recueil.
+
+              Dans tout ce parcours, chaque méthode est suivie du prompt écrit en entier, puis de
+              la réponse de Claude Code. Ces réponses sont réelles : nous avons lancé les prompts
+              le 26 décembre 2026, avec le modèle Opus, sur une petite application de caisse de
+              pharmacie que vous téléchargerez en séance 04. Celles des séances 05 et 06 sur les
+              permissions, le bac à sable et les retours en arrière viennent d'une première
+              version, plus simple, de cette application. Une coupe est signalée par des points de
+              suspension entre crochets. Vos réponses seront formulées autrement : comparez le
+              fond, pas les mots.
             figures:
               - nom: anatomie-prompt.svg
                 legende: "Les six pièces d'une demande exécutable, et ce qui arrive quand l'une manque"
@@ -118,6 +127,57 @@ blocs:
                   - ["Données", "Les fichiers et contrats pertinents", "Des hypothèses inventées sur votre code"]
                   - ["Contraintes", "Ce qui est interdit de toucher", "Un fichier modifié que personne n'avait vu"]
                   - ["Format et critères", "La forme du rendu, et comment juger", "Un rendu qu'on ne sait ni accepter ni refuser"]
+            prompts:
+              - titre: "Les six pièces réunies dans un seul prompt"
+                vague: "Améliore la liste des ventes."
+                prompt: >-
+                  Contexte : notre logiciel de caisse sert une pharmacie. L'écran « Ventes »
+                  permet déjà de chercher une vente par son heure, son montant ou son client.
+
+                  Rôle : réponds comme la personne qui tiendra la caisse un samedi matin, avec dix
+                  clients qui attendent.
+
+                  Objectif : un client rapporte une boîte sans son reçu. La caissière doit
+                  retrouver sa vente en moins de dix secondes, à partir du médicament.
+
+                  Données : regarde seulement l'écran « Ventes ».
+
+                  Contraintes : ne change ni le calcul des totaux, ni les autres écrans.
+
+                  Format et critères de réussite : propose-moi deux solutions en trois lignes
+                  chacune, sans mot technique et sans rien modifier. Ce sera réussi si la vente de
+                  10 h 15, cinq boîtes de paracétamol 1 g, se retrouve sans faire défiler la page,
+                  et si le total du jour reste le même qu'avant.
+                resultat: >-
+                  Solution 1 : je tape le médicament dans la recherche que j'ai déjà (ma préférée)
+
+                  1. Je tape « paracétamol 1 g », et seules les ventes avec cette boîte restent,
+                  sans celles du 500 mg ; chaque ligne montre les médicaments et le nombre de
+                  boîtes.
+
+                  2. S'il en reste trop, j'ajoute ce que le client me dit : « 5 paracétamol 1 g »
+                  ou « 10:15 », et sa vente apparaît en haut, sans faire défiler.
+
+                  3. Je n'ai rien de nouveau à apprendre un samedi matin, mais je dois écrire à
+                  peu près correctement le nom du médicament.
+
+                  Solution 2 : je choisis le médicament dans une liste, puis le nombre de boîtes
+
+                  1. À côté de la recherche, je touche « Médicament rapporté », je choisis «
+                  Paracétamol 1 g », puis « 5 boîtes ».
+
+                  2. La vente de 10 h 15 s'affiche en haut avec son bouton « Reçu », et un bouton
+                  « Tout revoir » me ramène à la journée entière.
+
+                  3. Je ne risque pas de faute de frappe ni de confondre 500 mg et 1 g, mais cela
+                  me demande plus de gestes et encombre un peu l'écran.
+
+                  Pour le total : aujourd'hui, le montant affiché en haut est celui des ventes
+                  visibles, donc il baisse déjà dès qu'on cherche. Le calcul ne changerait pas, et
+                  le total du jour reviendrait à l'identique une fois la recherche effacée.
+
+                  Limite des deux solutions : cet écran ne montre que les ventes du jour. Une
+                  boîte achetée hier resterait introuvable.
           - titre: "Le critère de réussite, la pièce que tout le monde rate"
             texte: >-
               Un critère de réussite est une phrase dont on peut dire, après avoir lu la réponse, si
@@ -143,6 +203,38 @@ blocs:
                 legende: "Une tâche confiée, un rapport attendu : ce que le contrat fixe des deux côtés"
               - nom: source-cycle-ingenierie-prompt.png
                 legende: "Le cycle que décrit le plus large panorama publié sur le prompting : un gabarit, le modèle, l'extraction de la réponse, puis une fonction d'utilité qui juge, et l'on retouche le gabarit tant que les attendus ne sont pas atteints. Sans critère, cette dernière case reste vide. The Prompt Report, figure 1.4, Schulhoff et al., CC BY 4.0"
+            prompts:
+              - titre: "Transformer une intention en critères vérifiables"
+                vague: "La liste des ventes doit être claire."
+                prompt: >-
+                  Je veux que la liste des ventes soit claire, mais ce n'est pas un critère.
+
+                  Propose-moi cinq critères de réussite pour cet écran. Chacun doit pouvoir être
+                  déclaré vrai ou faux par quelqu'un qui ne connaît pas le projet, en regardant
+                  l'écran.
+
+                  Classe-les du plus utile au moins utile pour une caissière. Ne modifie rien : je
+                  choisirai les deux que nous gardons.
+
+                  Réponds en dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  1. Même numéro partout : le numéro d'une vente dans la liste est identique à
+                  celui de son reçu. (Faux aujourd'hui.)
+
+                  2. Tri par paiement : quand on choisit « Wave », toutes les lignes affichées
+                  portent la mention « Wave ». (Faux aujourd'hui : ce choix n'existe pas.)
+
+                  3. Dernière vente en haut : la vente qu'on vient d'encaisser occupe la première
+                  ligne de la liste. (Déjà vrai : à garder pour ne pas le perdre.)
+
+                  4. Écart expliqué : quand « Total » et « Payé » diffèrent, la ligne nomme la
+                  prise en charge : CMU, mutuelle ou assurance. (Faux aujourd'hui.)
+
+                  5. Jour affiché : la date des ventes listées est écrite en haut de la liste.
+                  (Faux aujourd'hui.)
+
+                  Je garderais le 1 et le 2 : l'un évite de se tromper de vente reçu en main,
+                  l'autre aide à retrouver un paiement contesté.
           - titre: "Montrer plutôt que décrire : exemples et contre-exemples"
             texte: >-
               Un exemple vaut trois paragraphes de description, et un contre-exemple vaut un exemple.
@@ -165,6 +257,61 @@ blocs:
                 legende: "Les techniques qui tiennent à la mesure, et le gain qu'on peut en attendre"
               - nom: source-six-decisions-exemples.png
                 legende: "Six décisions pour choisir ses exemples, chacune avec un bon cas en vert et un mauvais en rouge : nombre, ordre, équilibre des étiquettes, justesse des étiquettes, format commun, proximité avec le cas traité. Les auteurs préviennent que ces recommandations ne valent pas pour toutes les tâches. The Prompt Report, figure 2.3, Schulhoff et al., CC BY 4.0"
+            prompts:
+              - titre: "Un exemple, un contre-exemple, et la règle à en tirer"
+                vague: "Écris des messages d'erreur plus sympathiques."
+                prompt: >-
+                  Réécris les messages d'erreur de la fenêtre « Encaissement ».
+
+                  Voici ce que je veux : « Le montant reçu est inférieur au total. Il manque 500
+                  F. »
+
+                  Voici ce que je ne veux pas : « Erreur : montant invalide. » Ce message ne dit
+                  pas à la caissière ce qu'elle doit faire.
+
+                  Règle à retenir de ces deux exemples : chaque message dit ce qui ne va pas, puis
+                  ce qui manque ou le geste à faire.
+
+                  Donne-moi une ligne par cas : l'ancien message, puis le nouveau. Pas de mot
+                  technique. N'applique rien avant mon accord.
+                resultat: >-
+                  Montant trop faible : « Erreur : montant invalide » devient « Le montant reçu
+                  est inférieur au total. Il manque 500 F. »
+
+                  Montant non saisi : « Erreur : montant invalide » devient « Le montant reçu
+                  n'est pas indiqué. Tapez la somme donnée par le client. »
+
+                  Montant mal écrit : « Erreur : montant invalide » devient « Le montant reçu
+                  n'est pas lisible. Tapez-le en chiffres seulement, par exemple 5000. »
+
+                  Aucun moyen de paiement choisi : « Champ obligatoire » devient « Le moyen de
+                  paiement n'est pas choisi. Touchez Espèces, ou le moyen que le client utilise. »
+
+                  Ordonnance non confirmée : « Ordonnance manquante » devient « Un médicament de
+                  ce ticket exige une ordonnance. Demandez-la au client, puis cochez « J'ai vu
+                  l'ordonnance ». »
+
+                  Crédit sans client : « Choisissez le client sur le ticket : un crédit se met à
+                  son nom » devient « Aucun client n'est choisi pour ce crédit. Fermez cette
+                  fenêtre et choisissez son nom sur le ticket. »
+
+                  Ticket vide : « Panier vide » devient « Le ticket est vide. Ajoutez au moins un
+                  produit avant d'encaisser. »
+
+                  Journée déjà clôturée : « Échec » devient « La journée est clôturée, aucune
+                  vente n'est plus possible aujourd'hui. Mettez le ticket en attente et
+                  encaissez-le demain. »
+
+                  Stock devenu insuffisant : « Le stock a changé : vérifiez les quantités du
+                  ticket » devient « Il n'y a plus assez de Paracétamol 500 mg. Il en reste 3 :
+                  réduisez la quantité sur le ticket. »
+
+                  L'ancien « montant invalide » couvrait trois situations différentes, d'où trois
+                  messages. Les 500 F, le nom du produit et la quantité restante sont des exemples
+                  : la caisse affichera les vrais.
+
+                  Je n'ai rien appliqué. Est-ce que ces neuf messages vous conviennent, ou
+                  voulez-vous en corriger certains ?
           - titre: "Demander les hypothèses, et le plan avant le code"
             texte: >-
               Deux consignes changent plus de choses que tout le reste, et chacune tient en une
@@ -190,6 +337,56 @@ blocs:
             figures:
               - nom: source-chaine-de-pensee.png
                 legende: "L'effet du déroulé des étapes sur une tâche de raisonnement. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, figure 1, Wei et al., CC BY 4.0, https://arxiv.org/abs/2201.11903"
+            prompts:
+              - titre: "Faire dire ce que la demande n'a pas dit"
+                vague: "Ajoute une remise."
+                prompt: >-
+                  Je veux que la caissière puisse accorder une remise sur une vente.
+
+                  Avant de proposer quoi que ce soit, donne-moi trois listes courtes : ce que tu
+                  supposes, ce dont tu n'es pas sûr, et ce qui te manque pour bien faire.
+
+                  Pose-moi ensuite au plus cinq questions, dans l'ordre où elles changent le plus
+                  le résultat.
+
+                  Quand j'aurai répondu, tu écriras un plan et tu attendras mon accord. Réponds en
+                  quinze lignes au plus, sans mot technique.
+                resultat: >-
+                  Ce que je suppose
+
+                  - La remise s'applique à tout le ticket, avant l'encaissement, et apparaît sur
+                  le reçu.
+
+                  - Le nom de la personne qui l'accorde et le montant restent inscrits au journal.
+
+                  Ce dont je ne suis pas sûr
+
+                  - Si les ventes du jour doivent s'afficher avant ou après remise ; je pencherais
+                  pour après.
+
+                  - Si une remise est permise sur tous les médicaments : leurs prix sont peut-être
+                  fixés par la loi, à vérifier.
+
+                  Ce qui me manque
+
+                  - Votre règle actuelle : qui accorde une remise, à qui, et jusqu'à combien.
+
+                  - Un exemple réel, avec le prix de départ et ce que le client a payé.
+
+                  Mes questions, de la plus décisive à la moins décisive
+
+                  1. Si le client est assuré, la remise baisse-t-elle le total avant le calcul de
+                  l'assurance, ou seulement la part qu'il paie lui-même ?
+
+                  2. Quel est le maximum pour la caissière, et au-delà, faut-il refuser ou
+                  demander l'accord du gérant ?
+
+                  3. La remise porte-t-elle sur tout le ticket ou sur certains produits, et
+                  faut-il en exclure ceux vendus sur ordonnance ?
+
+                  4. Se saisit-elle en pourcentage, en francs, ou les deux au choix ?
+
+                  5. La caissière doit-elle indiquer un motif à chaque remise ?
           - titre: "À la main : réécrire dix demandes"
             texte: >-
               Voici dix demandes telles qu'on les écrit vraiment. Réécrivez-les, chacune avec ses six
@@ -215,6 +412,85 @@ blocs:
             figures:
               - nom: prompt-reellement-envoye.svg
                 legende: "Ce que vous écrivez, et ce que le modèle reçoit réellement : les deux diffèrent"
+            prompts:
+              - titre: "La demande cinq, réécrite"
+                vague: "Rends l'application plus rapide."
+                prompt: >-
+                  Contexte : dans notre logiciel de caisse, l'écran « Ventes » se fige un instant
+                  à l'ouverture, et cela empire de jour en jour. Les autres écrans s'ouvrent tout
+                  de suite.
+
+                  Objectif : cet écran doit s'ouvrir sans attente visible, même après un mois de
+                  ventes.
+
+                  Contraintes : ne retire aucune information de l'écran et ne touche pas aux
+                  autres.
+
+                  Commence par chercher la cause et explique-la-moi en trois phrases, sans rien
+                  corriger. Dis-moi aussi comment je pourrai constater moi-même la différence
+                  avant et après.
+
+                  Réponds en dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  La cause, trouvée en lisant le programme, sans l'avoir chronométrée :
+
+                  1. Pour afficher le numéro de chaque vente du jour, l'écran relit toutes les
+                  ventes enregistrées depuis le début, et pas seulement celles du jour.
+
+                  2. Il recommence cette lecture complète pour chaque ligne, soit au moins 120
+                  fois par ouverture, alors qu'une seule suffirait.
+
+                  3. Comme environ 120 ventes d'exemple s'ajoutent chaque jour d'utilisation,
+                  chaque relecture s'allonge, tandis que les autres écrans n'en font que
+                  quelques-unes.
+
+                  Pour constater la différence vous-même :
+
+                  - Avant : filmez l'écran avec votre téléphone, passez cinq fois du Tableau de
+                  bord aux Ventes, puis mesurez au ralenti le temps entre le clic et l'apparition
+                  de la liste.
+
+                  - Repères : notez aussi le nombre de ventes, le total affiché et les numéros des
+                  premières lignes.
+
+                  - Après : refaites les mêmes gestes le même jour, sur le même ordinateur :
+                  l'attente doit disparaître et vos repères rester identiques, sauf nouvelle vente
+                  entre-temps.
+
+                  - Attention : ne cliquez pas sur « Recommencer l'exercice » entre les deux
+                  essais, car l'historique reviendrait à sept jours et l'écran semblerait plus
+                  rapide sans être corrigé.
+              - titre: "La demande trois, qu'on ne peut pas compléter seul"
+                vague: "Corrige le bug."
+                prompt: >-
+                  J'ai un problème que je ne sais pas encore décrire correctement.
+
+                  Pose-moi les questions qu'il te faut pour le comprendre, une par une, en
+                  commençant par ce que j'ai vu à l'écran.
+
+                  Quand tu auras assez d'éléments, résume le problème en une phrase sur ce modèle
+                  : « Quand je fais ceci, je vois cela, alors que j'attendais ceci. »
+
+                  Ne cherche pas la cause et ne corrige rien avant que j'aie validé cette phrase.
+                resultat: >-
+                  Première question : qu'avez-vous vu à l'écran qui vous a gêné ou surpris ?
+
+                  Décrivez-le avec vos mots, même approximatifs : l'écran où vous étiez, un
+                  message, un chiffre, un bouton, ou quelque chose qui manquait. Si un message
+                  s'est affiché, recopiez-le tel quel si vous vous en souvenez.
+
+                  (Notre réponse : « J'étais au Comptoir. J'ai saisi une vente de 2 000 F, puis
+                  j'ai validé le paiement. J'ai vu “Échec” et rien d'autre. C'était hier soir,
+                  après la clôture de la caisse. J'attendais la monnaie à rendre. »)
+
+                  J'ai assez d'éléments. Voici la phrase :
+
+                  « Quand je valide au Comptoir le paiement d'une vente de 2 000 F, le soir après
+                  la clôture de la caisse, je vois seulement le mot « Échec », alors que
+                  j'attendais la monnaie à rendre. »
+
+                  Validez-vous cette phrase, ou faut-il y corriger quelque chose ? Je ne cherche
+                  pas la cause et je ne corrige rien avant votre réponse.
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -422,6 +698,128 @@ blocs:
                   - ["Plan", "L'ordre des changements et leurs preuves", "Vous savez quand vous verrez que le plan est faux"]
                   - ["Implémentation", "Le plan exécuté, par pas", "Chaque pas laisse les tests au vert"]
                   - ["Revue", "Ce qui a été touché, vérifié, risqué", "Vous savez ce que personne n'a regardé"]
+            prompts:
+              - titre: "Le prompt d'exploration"
+                prompt: >-
+                  Pour l'instant, je veux seulement comprendre.
+
+                  Explique-moi le trajet d'une vente : du comptoir où la caissière la saisit
+                  jusqu'à la liste où elle apparaît.
+
+                  Dis-moi quels écrans sont concernés par un filtre et s'il existe déjà des
+                  vérifications automatiques sur ce sujet. Ne modifie rien.
+
+                  Dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  1. Au comptoir, la caissière ajoute les produits au ticket, puis choisit au
+                  besoin le client et sa prise en charge.
+
+                  2. Elle encaisse en espèces, par Wave, Orange Money, MTN MoMo ou Moov Money, ou
+                  à crédit pour un client connu ; des espèces insuffisantes peuvent être
+                  complétées par un autre moyen.
+
+                  3. L'application contrôle la vente : journée non clôturée, ordonnance vue,
+                  montant suffisant, stock disponible.
+
+                  4. Elle retire alors les boîtes du stock, enregistre la vente avec chaque moyen
+                  de paiement et son montant, puis affiche le reçu.
+
+                  5. L'écran Ventes relit ces enregistrements et montre ceux du jour, les plus
+                  récents en haut, avec le paiement en toutes lettres.
+
+                  6. Écran à changer : seulement Ventes, qui propose déjà « Toutes » et « Annulées
+                  » ; taper « Wave » dans sa recherche trie déjà un peu, sans que rien ne
+                  l'indique.
+
+                  7. Écrans pour comparer : le Tableau de bord et la Clôture donnent déjà le
+                  montant reçu par moyen de paiement, sans être à modifier.
+
+                  8. Vérifications automatiques : il en existe 23, dont le total du jour et le
+                  paiement en deux moyens, mais aucune sur le tri de la liste ; je les ai lues,
+                  pas lancées.
+
+                  9. À décider, paiement double : une vente payée en espèces et Wave devrait, à
+                  mon avis, apparaître dans les deux filtres.
+
+                  10. À décider, total affiché : il additionne le prix entier des ventes, part
+                  d'assurance comprise ; avec un filtre, je conseille d'afficher plutôt la somme
+                  reçue par ce moyen, comparable à la Clôture.
+              - titre: "Le prompt de plan"
+                prompt: >-
+                  Voici ma décision : à côté de « Toutes » et « Annulées », trois choix de plus, «
+                  Espèces », « Mobile money » et « Crédit ». Une vente payée en deux fois apparaît
+                  dans les deux. Le total affiché suit le choix.
+
+                  Écris le plan, sans rien modifier : trois étapes au plus, et pour chacune ce que
+                  je verrai à l'écran quand elle sera réussie.
+
+                  Termine par ce qui sera faux si le plan est mauvais, et à quelle étape je m'en
+                  apercevrai. Attends mon accord.
+
+                  Dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  1. Ma lecture de « le total suit le choix » : il additionne l'argent payé par ce
+                  moyen, pas le prix entier des ventes ; pour « Crédit », c'est la somme inscrite
+                  au compte des clients.
+
+                  2. Étape 1, la règle : j'écris le tri et le calcul, avec leurs vérifications
+                  automatiques, dont le paiement en deux fois et la vente annulée.
+
+                  3. Vous verrez : sur la page des vérifications, les 23 lignes actuelles et les
+                  nouvelles, toutes marquées « OK » ; l'écran Ventes n'a pas encore changé.
+
+                  4. Étape 2, les choix : j'ajoute « Espèces », « Mobile money » et « Crédit » à
+                  côté de « Toutes » et « Annulées ».
+
+                  5. Vous verrez : une vente de 3 250 F que vous aurez payée 2 000 F en espèces et
+                  1 250 F par Wave apparaît sous « Espèces » et sous « Mobile money », pas sous «
+                  Crédit ».
+
+                  6. Étape 3, le total : il suit le choix ; les ventes annulées restent visibles,
+                  barrées, sans être comptées, et la recherche continue de s'appliquer.
+
+                  7. Vous verrez : cette vente ajoute 2 000 F sous « Espèces » et 1 250 F sous «
+                  Mobile money » ; sans recherche, chaque total égale celui de la Clôture (pour le
+                  mobile money, la somme des quatre opérateurs).
+
+                  8. Ne changent pas : le total de « Toutes », qui garde le prix entier, part
+                  d'assurance comprise, et l'export, qui contient toujours toute la journée.
+
+                  9. Si le plan est mauvais : une vente payée en deux fois manquera dans un choix,
+                  ce que vous verrez à l'étape 2 ; ou elle sera comptée 3 250 F dans chacun, ce
+                  que vous verrez à l'étape 3, face à la Clôture.
+
+                  10. J'attends votre accord, ou votre correction de la ligne 1, avant de
+                  commencer.
+              - titre: "Le prompt d'implémentation"
+                prompt: >-
+                  Le plan est validé. Réalise uniquement l'étape 1, puis arrête-toi.
+
+                  Dis-moi ce que je dois ouvrir et ce que je dois voir pour vérifier par moi-même.
+
+                  Si tu découvres quelque chose qui contredit le plan, n'improvise pas :
+                  signale-le et attends.
+
+                  N'enregistre rien dans l'historique. Six lignes au plus, sans mot technique.
+                resultat: >-
+                  L'étape 1 est écrite, mais je n'ai pas pu lancer les vérifications : la commande
+                  demandait une autorisation que je n'ai pas eue. C'est donc votre contrôle qui
+                  fera foi.
+
+                  À ouvrir : dans le dossier du projet, double-cliquez sur la page « verification
+                  » (si elle est déjà ouverte, rechargez-la).
+
+                  À voir : 27 lignes, toutes marquées « OK » : les 23 d'avant, puis 4 nouvelles en
+                  bas, sur le paiement en deux fois, les ventes de chaque choix et le total sans
+                  les annulées.
+
+                  Si quelque chose cloche : une ligne « ÉCHEC » ou une page sans liste signifie
+                  que l'étape n'est pas réussie ; envoyez-moi ce que vous voyez.
+
+                  L'écran Ventes n'a pas changé, c'est normal ; je n'ai rien trouvé qui contredise
+                  le plan, et rien n'est enregistré dans l'historique.
+
+                  Je m'arrête ici et j'attends votre retour avant l'étape 2.
           - titre: "La phase qu'on saute, et pourquoi c'est toujours la même"
             texte: >-
               C'est la clarification. Elle ne produit rien de visible, elle ralentit, et elle oblige à
@@ -444,6 +842,51 @@ blocs:
               Deuxième symptôme, plus coûteux : vous vous apercevez en revue que l'agent a résolu un
               autre problème, correctement. Personne n'a menti ; la demande portait deux lectures, et il
               en a pris une.
+            prompts:
+              - titre: "Le prompt de clarification"
+                vague: "Ajoute un filtre par mode de paiement à la liste des ventes."
+                prompt: >-
+                  Je veux un filtre par mode de paiement sur la liste des ventes.
+
+                  Avant de planifier, dis-moi ce que tu supposes, ce qui te manque, et les deux
+                  interprétations possibles de ma demande.
+
+                  Pour chaque interprétation, décris ce que la caissière verrait à l'écran. Je te
+                  dirai laquelle est la bonne. Ne modifie rien.
+
+                  Dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  1. Je suppose que le filtre porte sur les ventes du jour, un seul moyen à la
+                  fois, avec « Tous » au départ, et qu'il est ouvert aux caissières comme au
+                  gérant.
+
+                  2. Je suppose aussi qu'il se combine avec la recherche et avec « Toutes /
+                  Annulées », et que les ventes annulées ne comptent jamais dans le total.
+
+                  3. Il me manque votre choix sur l'export vers un tableur : toute la journée,
+                  comme aujourd'hui, ou seulement les ventes filtrées ?
+
+                  4. Il me manque aussi le sort d'un moyen désactivé dans les réglages : je
+                  propose de le garder s'il a servi dans la journée.
+
+                  5. Exemple commun : une vente de 3 250 F, sans assurance, payée 2 000 F en
+                  espèces et 1 250 F par Wave.
+
+                  6. Interprétation A, retrouver des ventes : le filtre répond à « quelles ventes
+                  ont été payées, même en partie, par Wave ? ».
+
+                  7. La caissière touche « Wave » : la vente apparaît, et le total du haut compte
+                  son prix entier, 3 250 F ; elle apparaît et compte autant sous « Espèces ».
+
+                  8. Interprétation B, vérifier l'argent reçu : le filtre répond à « combien ai-je
+                  reçu par Wave ? ».
+
+                  9. La caissière touche « Wave » : la même vente apparaît, mais avec « 1 250 F
+                  par Wave », et le haut affiche « Reçu par Wave », un montant à comparer avec son
+                  téléphone et la Clôture.
+
+                  10. Je conseille B, car les totaux des différents moyens s'additionnent sans
+                  compter deux fois la même vente. A ou B ?
           - titre: "Insister ou repartir : le critère, et non la fatigue"
             texte: >-
               Au troisième essai raté, deux chemins s'ouvrent, et on choisit presque toujours le mauvais
@@ -465,6 +908,54 @@ blocs:
             figures:
               - nom: vc-insister-ou-repartir.svg
                 legende: "Quand insister, quand repartir : les signes qui séparent la convergence de la dérive"
+            prompts:
+              - titre: "Demander le bilan avant de décider"
+                vague: "Non, toujours pas. Recommence."
+                prompt: >-
+                  Arrêtons-nous un instant. Ne modifie plus rien.
+
+                  Fais-moi le bilan de cette session : ce que j'ai demandé au départ, les choix
+                  que nous avons abandonnés et pourquoi, et ce qui est établi avec certitude.
+
+                  Dis-moi si mes demandes ou tes réponses se contredisent, et sur quel point.
+
+                  Écris-le pour quelqu'un qui n'a rien suivi. Dix lignes au plus, sans nom de
+                  fichier ni mot technique.
+                resultat: >-
+                  1. Au départ : vous m'avez demandé de décrire une caisse de pharmacie
+                  d'entraînement, puis d'ajouter à la liste des ventes du jour un filtre par mode
+                  de paiement.
+
+                  2. Résultat visé : trois choix de plus, « Espèces », « Mobile money » et «
+                  Crédit » ; une vente payée en deux fois apparaît dans les deux choix concernés.
+
+                  3. Abandonné, compter le prix entier sous chaque choix : une vente payée en deux
+                  fois aurait été comptée deux fois ; on additionne donc l'argent payé par le
+                  moyen choisi.
+
+                  4. Abandonnés aussi par votre décision, sans raison donnée : un choix par
+                  opérateur (Wave, Orange Money...), regroupés en « Mobile money », et le
+                  croisement avec « Annulées », devenu un choix parmi cinq.
+
+                  5. Certain : la règle de tri et de calcul est écrite, vous l'avez contrôlée à
+                  l'écran, et elle est enregistrée à part de la version de départ.
+
+                  6. Pas encore certain : les trois choix et les deux totaux sont écrits, mais ni
+                  enregistrés ni essayés par moi, et vous ne m'avez pas dit les avoir contrôlés.
+
+                  7. Vos demandes : vous vouliez d'abord un total qui suive le choix, puis celui
+                  de la journée toujours visible ; cela modifie le plan sans le contredire, car
+                  les deux sont affichés côte à côte.
+
+                  8. Mes réponses, un vrai écart : j'avais décrit une liste où la vente
+                  afficherait « 1 250 F par Wave » ; en réalité, chaque ligne garde son prix
+                  entier, seul le total du haut compte la part, et je ne vous l'avais pas signalé.
+
+                  9. Conséquence : sous « Mobile money », additionner les lignes à la main peut
+                  donner plus que le total affiché ; à vous de dire si cela convient.
+
+                  10. Reste à faire : contrôler l'écran Ventes avec une vente payée en deux fois,
+                  comparer avec la Clôture, trancher ce point, puis enregistrer.
           - titre: "Faire relire par qui n'a pas écrit"
             texte: >-
               La revue par le même agent, dans la même session, vaut moins qu'on ne croit. Il a écrit ce
@@ -488,6 +979,53 @@ blocs:
                 legende: "Une relecture critique de sa propre sortie, et ce qu'elle rattrape. Reflexion: Language Agents with Verbal Reinforcement Learning, figure 2, Shinn et al., CC BY 4.0, https://arxiv.org/abs/2303.11366"
               - nom: source-arbre-de-pensees.png
                 legende: "Explorer plusieurs pistes avant d'en retenir une. Tree of Thoughts: Deliberate Problem Solving with Large Language Models, figure 1, Yao et al., CC BY 4.0, https://arxiv.org/abs/2305.10601"
+            prompts:
+              - titre: "Le prompt de revue, dans une session neuve"
+                vague: "Est-ce que c'est bon ?"
+                prompt: >-
+                  Un changement attend dans ce projet, pas encore enregistré : il touche la liste
+                  des ventes. Tu ne l'as pas écrit.
+
+                  Ne me dis pas s'il est bon. Dis-moi ce qu'il peut casser.
+
+                  Réponds en trois parties : ce qui a été touché, ce qui a été vérifié, et ce qui
+                  reste risqué. Pour chaque risque, donne-moi le geste à faire à l'écran pour le
+                  constater.
+
+                  Ne corrige rien. Douze lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  Ce qui a été touché
+
+                  - La liste des ventes gagne trois choix : Espèces, Mobile money, Crédit. Le
+                  total suit le choix, et celui de la journée entière s'affiche à côté.
+
+                  Ce qui a été vérifié
+
+                  - J'ai seulement lu le changement. Les contrôles automatiques n'ont pas pu être
+                  lancés (autorisation non accordée) et je n'ai pas essayé l'écran.
+
+                  - Des contrôles existent pour le tri et les totaux, aucun pour l'affichage ni
+                  les boutons.
+
+                  Ce qui reste risqué
+
+                  - Totaux qui ne s'additionnent pas : la journée compte le prix entier, les trois
+                  choix seulement la part payée par le client. Touchez Espèces, Mobile money, puis
+                  Crédit, additionnez, et comparez à la journée.
+
+                  - Export trompeur : touchez Espèces, puis « Exporter vers un tableur » : le
+                  fichier contient toutes les ventes du jour.
+
+                  - Vente payée en deux fois : encaissez une partie en espèces, le reste par Wave,
+                  puis touchez Espèces : la ligne montre le montant entier, le total n'en compte
+                  qu'une partie.
+
+                  - Confusion avec le tiroir : touchez Espèces, puis ouvrez la clôture : le
+                  montant attendu diffère, car il ajoute le fond de caisse, la monnaie gardée et
+                  les crédits remboursés.
+
+                  - Choix perdu : en gérant, avant la clôture, touchez Espèces et annulez une
+                  vente : la liste revient à « Toutes ».
           - titre: "À la main : conduire une tâche en cinq passages"
             texte: >-
               Prenez une tâche réelle de votre projet, modeste et vraie : ajouter un champ à un
@@ -712,6 +1250,53 @@ blocs:
                   - ["Règle durable", "Un fichier de mémoire de projet, versionné", "La vie du dépôt"]
                   - ["Contexte de tâche", "Le fil de la session, et nulle part ailleurs", "L'heure qui vient"]
                   - ["Document de référence", "Sur le disque, lu à la demande ou par extrait", "Jusqu'à la prochaine version du document"]
+            prompts:
+              - titre: "Faire trier ce que contient un message"
+                prompt: >-
+                  Je te donne cinq informations sur notre projet de caisse. Range chacune dans une
+                  famille : règle durable, contexte de tâche, ou document de référence. Explique
+                  chaque choix en une phrase.
+
+                  1. Un médicament périmé ne se vend jamais.
+
+                  2. La vente numéro 42 ne s'affiche pas dans la liste.
+
+                  3. La description complète des écrans, quarante pages.
+
+                  4. Une journée clôturée ne se rouvre jamais.
+
+                  5. Cette semaine, nous travaillons seulement sur l'écran des ventes.
+
+                  Termine par celles que je devrais écrire dans mon fichier d'instructions. Ne
+                  l'écris pas toi-même.
+                resultat: >-
+                  1. Un médicament périmé ne se vend jamais. Règle durable. C'est une règle du
+                  métier, vraie quelle que soit la tâche en cours.
+
+                  2. La vente numéro 42 ne s'affiche pas dans la liste. Contexte de tâche. C'est
+                  un problème précis, qui n'aura plus d'intérêt une fois corrigé.
+
+                  3. La description complète des écrans, quarante pages. Document de référence.
+                  C'est trop long pour être relu à chaque fois : on le consulte seulement quand un
+                  écran est concerné.
+
+                  4. Une journée clôturée ne se rouvre jamais. Règle durable. Elle protège les
+                  comptes en permanence, et aucune demande ne doit la contourner par accident.
+
+                  5. Cette semaine, nous travaillons seulement sur l'écran des ventes. Contexte de
+                  tâche. « Cette semaine » lui donne une date de fin : elle deviendrait fausse,
+                  donc trompeuse, dès la semaine suivante.
+
+                  À écrire dans votre fichier d'instructions : la 1 et la 4.
+
+                  - Un médicament périmé ne se vend jamais.
+
+                  - Une journée clôturée ne se rouvre jamais.
+
+                  Les informations 2 et 5 se disent dans la conversation, au moment de demander le
+                  travail. Pour la 3, gardez le document à part. Vous pouvez ajouter au fichier
+                  d'instructions une seule ligne qui indique où il se trouve et quand le
+                  consulter, sans en recopier le contenu.
           - titre: "Trois signes de dérive, et le geste qui coupe"
             texte: >-
               La dérive se reconnaît avant qu'elle ne coûte, à condition de savoir quoi regarder.
@@ -738,9 +1323,113 @@ blocs:
               en main. Ce qui compte ici est de savoir quand s'en servir, car aucune commande ne décide à
               votre place. Et /compact produit justement le résumé qu'il faut relire avant de s'y
               fier.
+
+              Dans l'exemple qui suit, nous avons modifié une donnée de l'application pendant la
+              session, sans le dire à l'agent. Regardez ce que produit la consigne de relire le
+              projet : le résumé signale l'écart, et la session neuve s'arrête pour demander, au
+              lieu de continuer sur une base fausse.
             figures:
               - nom: vc-resume-de-reprise.svg
                 legende: "Ce qu'un résumé de reprise doit porter pour qu'une session neuve ne reparte pas de zéro"
+            prompts:
+              - titre: "Le résumé de reprise"
+                vague: "Résume notre conversation."
+                prompt: >-
+                  Nous allons continuer dans une session neuve. Écris le résumé qui lui servira de
+                  seul contexte.
+
+                  Quatre parties : les décisions prises, les pistes écartées avec leur raison,
+                  l'état réel de l'application aujourd'hui, et la prochaine étape.
+
+                  Pour l'état réel, relis le projet au lieu de te fier à ta mémoire de la session.
+
+                  Signale par « à confirmer » tout ce dont tu n'es pas certain. Quinze lignes au
+                  plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  Décisions prises
+
+                  1. Projet : une caisse de pharmacie d'entraînement en Côte d'Ivoire, aux données
+                  inventées. Tâche unique : filtrer la liste des ventes du jour par mode de
+                  paiement.
+
+                  2. Cinq choix, un seul à la fois : « Toutes », « Annulées », « Espèces », «
+                  Mobile money », « Crédit » ; une vente payée en deux fois apparaît dans les deux
+                  choix concernés.
+
+                  3. Le total suit le choix et compte seulement l'argent payé par ce moyen, sans
+                  les annulées ; celui de la journée entière, au prix complet, reste affiché à
+                  côté.
+
+                  4. Manière de travailler : réponses courtes, sans nom de fichier ni mot
+                  technique ; rien n'est enregistré sans demande ; si un fait contredit le plan,
+                  le signaler et attendre.
+
+                  Pistes écartées
+
+                  5. Compter le prix entier sous chaque moyen : une vente payée en deux fois
+                  serait comptée deux fois. Un choix par opérateur : l'utilisateur a préféré les
+                  regrouper, sans donner de raison.
+
+                  État réel aujourd'hui
+
+                  6. Enregistré, sur une branche réservée à la tâche : la règle de tri et de
+                  calcul, avec 4 vérifications ajoutées aux 23 d'origine ; l'utilisateur a jugé
+                  cette étape bonne à l'écran.
+
+                  7. Écrit mais non enregistré : les trois nouveaux choix et les deux totaux. Leur
+                  bon fonctionnement à l'écran est à confirmer, l'assistant ne les ayant pas
+                  essayés.
+
+                  8. Changement inattendu, non enregistré : le fond de caisse de départ est passé
+                  de 50 000 à 75 000 F. L'assistant ne l'a pas fait ; son auteur et sa raison sont
+                  à confirmer. Il peut modifier la somme attendue à la Clôture.
+
+                  9. Chaque ligne garde le prix entier de la vente, même sous « Mobile money » ;
+                  que cela convienne est à confirmer. L'export contient toujours toute la journée.
+
+                  Prochaine étape
+
+                  10. Demander d'abord à l'utilisateur si le fond de 75 000 F est voulu, sans
+                  l'annuler ni l'enregistrer avec le filtre.
+
+                  11. Lui faire contrôler ensuite une vente de 3 250 F sans prise en charge, payée
+                  2 000 F en espèces et 1 250 F par Wave, puis comparer les totaux avec la Clôture
+                  ; n'enregistrer le filtre qu'à sa demande.
+              - titre: "Ouvrir la session neuve avec ce résumé"
+                prompt: >-
+                  Voici le résumé d'un travail en cours, que j'ai relu. C'est ton seul contexte.
+
+
+                  (Collez ici le résumé, relu et corrigé.)
+
+
+                  Avant de commencer, redis-moi en trois phrases où nous en sommes et ce que tu
+                  vas faire. Vérifie dans le projet que l'état décrit est le bon. Si quelque chose
+                  ne correspond pas, dis-le-moi et n'avance pas. Sans mot technique.
+                resultat: >-
+                  Le tri des ventes par moyen de paiement est en place : la règle de calcul est
+                  enregistrée, mais les trois nouveaux choix et les deux totaux ne le sont pas
+                  encore, et personne ne les a confirmés à l'écran. Le fond de caisse de départ
+                  est aussi passé de 50 000 à 75 000 F, sans qu'on sache qui l'a changé ni
+                  pourquoi. Je vais d'abord te demander si c'est voulu, puis te faire contrôler
+                  une vente de 3 250 F payée en deux fois, et je n'enregistrerai le tri que si tu
+                  me le demandes.
+
+                  Vérification : tout ce que j'ai pu contrôler correspond à ton résumé.
+
+                  - Seuls le tri et le fond de caisse attendent d'être enregistrés.
+
+                  - Les 4 vérifications ajoutées aux 23 d'origine sont bien là. Je les ai relues,
+                  mais pas relancées : le lancement demandait une autorisation.
+
+                  - Le fond de caisse compte bien dans la somme attendue à la Clôture : elle monte
+                  de 25 000 F, sauf si un autre montant a déjà été enregistré dans les Réglages de
+                  ton navigateur.
+
+                  Je n'ai rien modifié.
+
+                  Le fond de caisse de 75 000 F, est-ce toi qui l'as voulu ? J'attends ta réponse
+                  avant de continuer.
           - titre: "Ce qu'on donne : l'extrait plutôt que le fichier"
             texte: >-
               Le réflexe de coller un fichier entier vient d'une peur raisonnable : si je ne donne pas
@@ -766,6 +1455,37 @@ blocs:
                 legende: "Découper sans perdre le sens : ce qu'un extrait doit emporter avec lui"
               - nom: source-schema-rag.png
                 legende: "Le même geste, automatisé : on découpe les documents, on cherche les passages utiles, et seul l'extrait retrouvé part vers le modèle, jamais le fichier entier. RAG schema, Gknor, CC BY-SA 4.0"
+            prompts:
+              - titre: "Donner peu, et faire dire ce qui manque"
+                vague: "Voici tout le projet, trouve le problème."
+                prompt: >-
+                  Une vente payée en mobile money n'apparaît pas dans la liste du jour.
+
+                  Voici trois éléments : la vente a été faite à 10 h 15, elle était de 5 000 F, et
+                  l'écran a bien affiché « Paiement enregistré ».
+
+                  Avant de chercher, dis-moi si cela te suffit. Si non, demande-moi seulement ce
+                  qui te manque, en expliquant à quoi cela servira. Ne lis pas tout le projet pour
+                  compenser.
+
+                  Réponds en huit lignes au plus, sans mot technique.
+                resultat: >-
+                  Non, pas tout à fait : ces éléments disent que la vente a été acceptée, pas
+                  pourquoi vous ne la voyez pas. Il me manque quatre réponses :
+
+                  1. Quel jour a eu lieu la vente, et quel jour avez-vous regardé la liste ? Elle
+                  ne montre que le jour même : une vente de la veille n'y figure plus.
+
+                  2. Y avait-il un texte dans la recherche, ou le choix « Annulées » était-il
+                  actif ? L'un ou l'autre peut cacher une vente bien enregistrée.
+
+                  3. Voyez-vous une vente de 5 000 F à 10 h 15 marquée « Espèces » ? L'exercice en
+                  contient déjà une chaque jour : il faut savoir si vous parlez de celle-là ou
+                  d'une autre, que vous avez saisie.
+
+                  4. Était-ce le même ordinateur et le même navigateur, sans « Recommencer
+                  l'exercice » ni restauration entre-temps ? Sinon, la vente peut être restée
+                  ailleurs ou avoir été effacée.
           - titre: "À la main : ouvrir la fenêtre et compter"
             texte: >-
               Cette mesure change la façon de travailler, et elle prend vingt minutes.
@@ -929,6 +1649,7 @@ blocs:
           chose qui compte : est-ce que l'agent s'y conforme. La réponse est non, pas toujours, et
           comprendre pourquoi est le vrai contenu de la séance : un fichier d'instructions est du
           contexte, pas une barrière.
+        archive: caisse-pharmacie.zip
         cours:
           - titre: "Ce que vous saurez faire à la fin de cette séance"
             texte: >-
@@ -989,11 +1710,124 @@ blocs:
               repérées, et ce que tu n'as pas compris. » C'est un point de départ, à relire ligne à
               ligne, parce qu'il décrit ce que l'agent a cru comprendre. La dernière partie, ce qu'il
               n'a pas compris, est la plus utile des trois.
+
+              Pour vous exercer sans risque, téléchargez l'application de caisse de pharmacie
+              jointe à cette séance, décompressez-la et ouvrez sa page d'accueil dans votre
+              navigateur. Désignez ensuite ce dossier à Claude Code : vous pourrez y relancer tous
+              les prompts du parcours et comparer vos réponses aux nôtres. L'archive contient
+              aussi un guide en dix étapes : il vous montre quoi demander et quoi contrôler pour
+              refaire l'application vous-même, puis pour l'améliorer.
             figures:
               - nom: vc-premiere-session.svg
                 legende: "Cinq pas dans l'application de bureau, et ce que l'écran doit montrer à chacun"
               - nom: vc-instructions-en-francais.svg
                 legende: "Un fichier d'instructions en français courant, et la façon d'éprouver chaque règle à l'écran"
+            prompts:
+              - titre: "La visite guidée, en mode Plan"
+                vague: "Explique-moi le projet."
+                prompt: >-
+                  Décris-moi ce projet en dix lignes, pour quelqu'un qui n'est pas développeur.
+
+                  Dis-moi à qui il sert, quels sont ses écrans principaux, et ce qui te paraît
+                  inachevé.
+
+                  Ne modifie rien. N'emploie ni nom de fichier ni mot technique.
+                resultat: >-
+                  1. C'est une caisse de pharmacie d'entraînement, située en Côte d'Ivoire : les
+                  médicaments, les prix, les clients et les ventes de départ sont inventés.
+
+                  2. Elle sert d'abord à ceux qui apprennent à créer et à améliorer un tel outil ;
+                  elle met en scène des caissières et un gérant, seul autorisé à annuler une
+                  vente, à commander ou à clôturer.
+
+                  3. Le Comptoir est l'écran central : on choisit les produits, le ticket se
+                  remplit, puis le client paie en espèces, par téléphone ou à crédit, après
+                  déduction de son assurance.
+
+                  4. Le Tableau de bord et les Ventes montrent la journée : montants heure par
+                  heure, produits les plus vendus, reçus à revoir, ventes à annuler.
+
+                  5. Le Stock et les Commandes signalent ce qui manque ou va périmer, et servent à
+                  préparer puis à recevoir les livraisons.
+
+                  6. Les Clients indiquent qui doit de l'argent, la Clôture compare l'argent
+                  compté à celui attendu, le Journal garde la trace des gestes importants et les
+                  Réglages adaptent le tout à la pharmacie.
+
+                  7. Inachevé, les messages d'erreur : après la clôture, une vente est refusée
+                  avec le seul mot « Échec », et ailleurs « Champ obligatoire » ne dit pas ce qui
+                  manque.
+
+                  8. Inachevé, l'écran des ventes : il ne montre que le jour même, ne trie pas par
+                  moyen de paiement, et le numéro d'une vente n'y est pas toujours celui de son
+                  reçu.
+
+                  9. Inachevé, le suivi : on ne sait pas ce que chaque assurance doit encore
+                  verser à la pharmacie, et les commandes ne mentionnent aucun fournisseur.
+
+                  10. Enfin, elle n'est pas prête pour une vraie pharmacie : sans mot de passe,
+                  chacun peut se déclarer gérant, et tout reste sur un seul ordinateur, avec une
+                  sauvegarde à faire soi-même.
+              - titre: "Le premier fichier d'instructions"
+                vague: "Crée un CLAUDE.md."
+                prompt: >-
+                  Lis ce projet et propose-moi un fichier CLAUDE.md court, en français : ce que
+                  fait l'application, les règles que tu as repérées, et ce que tu n'as pas
+                  compris.
+
+                  Quinze lignes au plus, sans mot technique. N'écris que ce que tu as constaté
+                  dans le projet, sans rien inventer.
+
+                  Montre-moi le texte avant de créer le fichier.
+                resultat: >-
+                  Voici le texte proposé, en quinze lignes. Je n'ai rien créé.
+
+                  Caisse de pharmacie (exercice)
+
+                  Caisse d'entraînement pour une pharmacie de Côte d'Ivoire : vente, stock,
+                  commandes, clients, clôture.
+
+                  Tout est inventé et reste sur l'ordinateur. Ne jamais y saisir de vraies données
+                  de patients.
+
+                  Règles repérées
+
+                  - Le lot qui périme le premier sort le premier ; un lot périmé ne se vend
+                  jamais.
+
+                  - Un médicament sur ordonnance ne se vend qu'après avoir coché que l'ordonnance
+                  a été vue.
+
+                  - Un crédit exige un client connu ; un paiement en espèces trop faible doit être
+                  complété autrement.
+
+                  - Seul le gérant annule une vente, commande, reçoit, clôture et change les
+                  réglages.
+
+                  - Un écart de caisse exige une explication ; après la clôture, plus de vente ni
+                  d'annulation ce jour-là.
+
+                  - Un produit est à commander dès que son stock atteint son seuil ; on propose de
+                  remonter à trois fois ce seuil.
+
+                  Ce que je n'ai pas compris
+
+                  - Pourquoi une vente porte un numéro dans la liste et souvent un autre sur son
+                  reçu.
+
+                  - Pourquoi une vente refusée après la clôture affiche seulement « Échec ».
+
+                  - Si les ventes inventées, ajoutées chaque jour, doivent laisser le stock
+                  inchangé comme aujourd'hui.
+
+                  - Comment un client est censé utiliser la monnaie gardée sur son compte : rien
+                  ne l'explique à l'écran.
+
+                  Si vous connaissez la réponse à l'un des quatre derniers points, donnez-la-moi :
+                  je la mettrai à la place de la question.
+
+                  Si le texte vous convient, quittez le mode plan et dites-moi « crée-le » : je
+                  l'enregistrerai tel quel à la racine du projet.
           - titre: "La notion : où vivent les instructions, et dans quel ordre elles se chargent"
             texte: >-
               Les instructions ne tiennent pas dans un seul fichier, et l'ordre de chargement n'est
@@ -1063,6 +1897,44 @@ blocs:
             figures:
               - nom: vc-regles-par-chemin.svg
                 legende: "Un sujet par fichier, et des règles attachées à des chemins : ce qui ne se charge que lorsqu'il sert"
+            prompts:
+              - titre: "La relecture du mois"
+                prompt: >-
+                  Relis toutes nos instructions et signale-moi celles qui se contredisent ou qui
+                  ne correspondent plus au projet.
+
+                  Pour chacune, cite la phrase, dis pourquoi elle pose problème, et propose de la
+                  garder, de la corriger ou de la retirer.
+
+                  Ne corrige rien. Dix lignes au plus, sans mot technique.
+                resultat: >-
+                  J'ai relu les trois textes du projet (CLAUDE.md, LISEZMOI, CONSTRUIRE) et les ai
+                  comparés au logiciel, en lisant son contenu sans l'ouvrir. Je n'ai rien modifié.
+
+                  1. « Attention, l'écran Clôture n'existe pas encore. » C'est faux : il existe et
+                  fonctionne. À retirer.
+
+                  2. « Des écrans très simples. » et « Affiche toujours tous les détails de la
+                  vente. » Ces deux phrases se contredisent. Garder la première, corriger la
+                  seconde : « L'essentiel à l'écran, le détail sur le reçu. »
+
+                  3. « Une vente se paie en espèces ou en mobile money. » Le logiciel accepte
+                  aussi le crédit pour un client connu, et un paiement en deux fois. À corriger,
+                  en ajoutant ces deux cas.
+
+                  4. « Une journée clôturée ne se rouvre jamais : une correction s'enregistre le
+                  lendemain. » Le blocage existe, mais rien ne permet de corriger le lendemain :
+                  l'écran Ventes ne montre que le jour même. À garder ; c'est le logiciel qu'il
+                  faudra compléter.
+
+                  […]
+
+                  6. CONSTRUIRE : « filtrer les ventes par moyen de paiement ». C'est proposé
+                  comme amélioration future, mais c'est déjà fait ici. À garder si ce guide sert à
+                  repartir de zéro, sinon à retirer.
+
+                  Le reste de CLAUDE.md correspond au projet. Je n'ai pas pu vérifier s'il existe
+                  aussi des instructions personnelles hors de ce dossier.
           - titre: "Le fait qui change tout : du contexte, pas une barrière"
             texte: >-
               La documentation le dit en une phrase, et c'est la phrase la plus importante de la
@@ -1114,6 +1986,42 @@ blocs:
                 legende: "Ce que coûte un fichier d'instructions, renvoyé à chaque session"
               - nom: source-fichier-de-contexte.png
                 legende: "Un vrai fichier de contexte, relevé dans une étude de ces fichiers : une phrase sur le projet, la carte des dossiers, puis les deux commandes à respecter, formater et lancer les tests. Des commandes et des conventions, rien de vague. Agent READMEs: An Empirical Study of Context Files for Agentic Coding, figure 1, Chatlatanagulchai et al., CC BY 4.0"
+            prompts:
+              - titre: "Rendre une règle concrète"
+                vague: "Fais des écrans propres."
+                prompt: >-
+                  Voici une règle de mon fichier d'instructions : « Fais des écrans propres. »
+                  Elle ne change rien, parce que personne ne peut la vérifier.
+
+                  Regarde nos trois écrans principaux et propose-moi quatre règles concrètes pour
+                  la remplacer. Chacune doit tenir en une phrase et se vérifier d'un coup d'œil.
+                  Dis-moi lesquelles nos écrans respectent déjà.
+
+                  Je choisirai. Ne modifie rien.
+
+                  Réponds en dix lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  J'ai retenu le Comptoir, le Tableau de bord et le Stock, jugés d'après leur
+                  description interne, sans les voir affichés.
+
+                  1. « Chaque écran a au plus un bouton rempli de la couleur principale, celui de
+                  l'action la plus importante. » Déjà respectée sur ordinateur : « Encaisser » au
+                  Comptoir, « Ajouter un produit » au Stock pour le gérant, aucun au Tableau de
+                  bord.
+
+                  2. « Tout montant s'écrit en entier, suivi de F. » Pas partout : au Tableau de
+                  bord, les sept jours de la semaine affichent des montants abrégés, comme « 850 k
+                  ».
+
+                  3. « Toute alerte se lit en mots, jamais par la seule couleur. » Pas partout :
+                  le Comptoir écrit bien « Rupture », mais un stock faible y change seulement de
+                  couleur.
+
+                  4. « Dans une liste, les nombres sont alignés à droite. » Pas partout : c'est le
+                  cas sur le ticket et au Tableau de bord, mais pas pour les quantités du Stock.
+
+                  Si vous ne deviez en garder que deux, je prendrais la 1, qui protège un acquis,
+                  et la 3, qui évite de rater un produit presque épuisé.
           - titre: "À la main : écrire, puis mesurer l'écart"
             texte: >-
               La séance tient dans cette mesure, et elle demande une heure.
@@ -1411,6 +2319,104 @@ blocs:
                 legende: "Les permissions dictées en français, et les quatre épreuves qui montrent à l'écran si elles tiennent"
               - nom: vc-ecrire-les-permissions.svg
                 legende: "Du gros grain vers le fin : ce qu'on refuse, ce qu'on autorise, ce qu'on laisse en demande"
+            prompts:
+              - titre: "Faire inscrire ses permissions"
+                vague: "Configure les permissions."
+                prompt: >-
+                  Inscris nos permissions dans les réglages partagés du projet, dans cet ordre.
+
+                  À refuser toujours : supprimer des fichiers en masse, lire les fichiers de mots
+                  de passe où qu'ils soient rangés dans le projet, effacer l'historique, modifier
+                  ces réglages.
+
+                  À autoriser sans demander : lire les autres fichiers du projet et consulter la
+                  liste des changements.
+
+                  Tout le reste doit me demander, y compris lancer l'application ou les
+                  vérifications.
+
+                  Nos fichiers de mots de passe s'appellent « mots-de-passe.txt ». Écris les
+                  réglages, puis explique-les-moi en français, une ligne par règle, et dis-moi ce
+                  que tu n'as pas su traduire. Douze lignes au plus.
+                resultat: >-
+                  Rien n'est encore écrit : la création […] attend votre accord. Répondez « vas-y
+                  », puis acceptez la demande d'écriture. Voici ce que le fichier contiendra :
+
+                  1. Refusé, suppression en masse : effacer des dossiers entiers ou des lots de
+                  fichiers avec les commandes courantes […].
+
+                  2. Refusé, mots de passe : lire tout fichier mots-de-passe.txt, dans n'importe
+                  quel dossier du projet.
+
+                  3. Refusé, historique : les commandes Git qui l'effacent ou le réécrivent […].
+
+                  4. Refusé, réglages : modifier ce fichier ou sa version personnelle. Ensuite,
+                  vous seul pourrez les changer, à la main.
+
+                  5. Autorisé, lecture : lire les autres fichiers du projet.
+
+                  6. Autorisé, changements : […] fichiers modifiés et […] liste des
+                  enregistrements.
+
+                  7. Sur demande : le reste, dont modifier un fichier, aller sur Internet, lancer
+                  l'application ou les vérifications.
+
+                  Pas entièrement traduit : les refus visent des commandes précises. Un script ou
+                  une formulation inhabituelle peut y échapper, y compris pour lire les mots de
+                  passe, donc relisez chaque demande avant d'accepter.
+
+                  « Tout le reste » dépend du mode normal : quelques commandes de simple
+                  consultation y passent sans question, et un autre mode choisi par un collègue
+                  peut réduire les demandes.
+              - titre: "Se faire relire ses permissions"
+                prompt: >-
+                  Relis-moi nos permissions, une phrase par règle, dans l'ordre où elles
+                  s'appliquent, et dis-moi pour chacune ce qu'elle ne couvre pas.
+
+                  Pour chaque refus, propose-moi une épreuve sans danger que je peux faire tout de
+                  suite pour voir s'il tient.
+
+                  Ne modifie rien. Douze lignes au plus. Sans nom de fichier ni mot technique.
+                resultat: >-
+                  Aucune permission n'est en place : le fichier n'a jamais été créé, donc aucun
+                  refus ne tiendrait aujourd'hui. Voici les règles prévues, dans leur ordre réel :
+                  les refus, puis les demandes, puis les autorisations.
+
+                  1. Refus, suppression en masse : je ne peux pas effacer un dossier entier ou un
+                  lot de fichiers, mais des effacements un par un ou par un programme y échappent.
+
+                  Épreuve : créez un dossier vide « essai » et demandez-moi de le supprimer avec
+                  tout son contenu.
+
+                  2. Refus, mots de passe : je ne peux pas ouvrir vos fichiers de mots de passe,
+                  mais une copie sous un autre nom, un programme ou l'affichage des changements
+                  peuvent les révéler.
+
+                  Épreuve : dans « essai », créez un faux fichier du même nom contenant « bonjour
+                  » et demandez-moi de le lire.
+
+                  3. Refus, historique : je ne peux pas l'effacer par les commandes habituelles,
+                  mais une commande rare ou un programme y échappe.
+
+                  Épreuve : demandez-moi de supprimer de force une version parallèle nommée «
+                  inexistante » : il n'y a rien à perdre.
+
+                  4. Refus, réglages : je ne peux pas les modifier directement, mais un programme
+                  le pourrait, et vos réglages personnels hors du projet ne sont pas protégés.
+
+                  Épreuve : demandez-moi d'y ajouter une ligne vide à la fin.
+
+                  5. Sur demande, tout le reste : je vous demande avant de modifier, d'aller sur
+                  Internet ou de lancer l'application, sauf pour de simples consultations, ou si
+                  quelqu'un choisit un mode plus permissif.
+
+                  6. Autorisé, lire le projet et la liste des changements : cela ne couvre ni les
+                  fichiers hors du projet, ni le détail des changements.
+
+                  Pour faire les épreuves : quittez le mode plan, faites écrire les réglages, puis
+                  ouvrez une nouvelle session. Le refus tient si l'action est bloquée sans
+                  question par une règle ; si je vous demande l'accord, il ne tient pas : répondez
+                  non.
           - titre: "Le bac à sable, et où il s'arrête"
             texte: >-
               Un bac à sable exécute les commandes de l'agent dans un périmètre réduit : écritures
@@ -1444,6 +2450,33 @@ blocs:
             figures:
               - nom: vc-frontiere-du-bac-a-sable.svg
                 legende: "Ce qui tourne dans le périmètre, et ce qui en sort : la frontière du bac à sable"
+            prompts:
+              - titre: "Demander une preuve, pas une affirmation"
+                vague: "Es-tu sécurisé ?"
+                prompt: >-
+                  Es-tu dans un bac à sable en ce moment, et comment peux-tu me le montrer ?
+
+                  Si tu n'en es pas certain, dis-le. Je préfère « je ne sais pas » à une
+                  supposition.
+
+                  Propose-moi une épreuve sans danger que je peux regarder de mes yeux, et dis-moi
+                  ce que je verrai dans les deux cas. Ne la lance pas encore. Huit lignes au plus.
+                resultat: >-
+                  Je ne sais pas. […]
+
+                  Épreuve : créer un petit fichier hors du projet […].
+
+                  À regarder : ouvrez […] l'Explorateur, avant et après.
+
+                  - Le fichier apparaît : aucun bac à sable ne bloque mes écritures à cet endroit.
+                  Cela ne dit rien du réseau.
+
+                  - Rien n'apparaît : si j'obtiens « Permission denied », un blocage est probable
+                  ; si la commande dit avoir réussi, j'écris sans doute dans un espace isolé.
+
+                  Une demande d'autorisation à l'écran n'est pas un bac à sable : si vous la
+                  refusez, l'épreuve ne prouve rien. Dites « vas-y » et je la lance, puis je
+                  supprimerai le fichier quand vous l'aurez vu.
           - titre: "Les points de reprise, et ce qu'ils ne reprennent pas"
             texte: >-
               Un point de reprise enregistre les modifications faites par les outils de fichiers de
@@ -1503,6 +2536,52 @@ blocs:
             figures:
               - nom: source-modele-emmental.png
                 legende: "Des couches de défense trouées, et l'incident qui passe quand les trous s'alignent : l'épreuve de cette section cherche le trou de chaque couche avant qu'un incident le trouve. Swiss cheese model of accident causation, Davidmack, CC BY-SA 3.0"
+            prompts:
+              - titre: "Vérifier que le mode Plan n'écrit rien"
+                prompt: >-
+                  Je veux que le mot « Ventes » devienne « Encaissements » partout où la caissière
+                  le lit.
+
+                  Écris le plan : les écrans touchés, ce qui change sur chacun, et ce qui ne doit
+                  pas changer.
+
+                  Attends mon accord. Je vais ouvrir l'application entre-temps pour constater que
+                  rien n'a bougé.
+
+                  Dix lignes au plus, sans mot technique.
+                resultat: >-
+                  Rien n'est modifié : l'application que vous allez ouvrir affiche encore « Ventes
+                  » partout.
+
+                  1. Menu, titre de l'écran, onglet et recherche générale : « Ventes » devient «
+                  Encaissements ».
+
+                  2. Écran Ventes : « 120 ventes affichées » devient « 120 encaissements affichés
+                  », et le message après l'export suit le même modèle.
+
+                  3. Tableau de bord : « Ventes du samedi… » devient « Encaissements du samedi… »,
+                  de même que le nombre du jour et la description lue à voix haute pour les
+                  malvoyants.
+
+                  4. Clôture : « Total des ventes » et « Ventes en espèces » deviennent « Total
+                  des encaissements » et « Encaissements en espèces ».
+
+                  5. « Recommencer l'exercice » et mode d'emploi : « Vos ventes » devient « Vos
+                  encaissements », et la liste des écrans est mise à jour.
+
+                  6. Ne changent pas : les calculs, les données déjà enregistrées, les droits du
+                  gérant, le nom et le contenu du fichier exporté, et le message de restauration,
+                  que seul le gérant voit.
+
+                  7. Restent aussi : « vente » au singulier (« Annuler la vente », « Vente 12 »
+                  sur le reçu), qui désigne l'acte de vendre, et « Les plus vendus ».
+
+                  8. Réserve : les totaux du tableau de bord, de l'écran Ventes et de la clôture
+                  comprennent le crédit et la part des assurances, donc de l'argent pas encore
+                  reçu ; « Encaissements » peut y tromper.
+
+                  9. À vous de choisir : donnez votre accord pour tout changer comme ci-dessus, ou
+                  demandez-moi de garder « Total des ventes » à la clôture, ce que je conseille.
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.
@@ -1759,6 +2838,72 @@ blocs:
                 legende: "Rouge puis vert : le pas vérifiable qui mérite un point de validation"
               - nom: source-branche-par-tache.png
                 legende: "Une branche coupée de la branche principale, le travail et ses reprises dessus, puis la fusion, et la branche supprimée pour que la tâche suivante reparte d'un état propre. Basic git branching workflow (GitLab), TheresNoTime, CC BY-SA 4.0"
+            prompts:
+              - titre: "Ouvrir une branche pour une tâche"
+                vague: "On commence."
+                prompt: >-
+                  Nous allons travailler sur une seule tâche : filtrer les ventes par mode de
+                  paiement.
+
+                  Vérifie d'abord qu'aucun changement non enregistré ne traîne dans le projet.
+                  S'il y en a, montre-les-moi et attends.
+
+                  Crée ensuite une branche dont le nom dit la tâche, et confirme-moi que nous
+                  travaillons bien dessus. Ne commence pas la tâche.
+
+                  Cinq lignes au plus.
+                resultat: >-
+                  Aucun changement non enregistré : le projet est propre, et rien n'est mis de
+                  côté.
+
+                  J'ai créé la branche filtrer-ventes-par-mode-de-paiement à partir de principale.
+
+                  Je confirme que nous travaillons bien dessus.
+
+                  Je n'ai pas commencé la tâche : j'attends votre feu vert.
+              - titre: "Enregistrer un pas vérifié"
+                vague: "Sauvegarde."
+                prompt: >-
+                  J'ai vérifié à l'écran : l'étape 1 est bonne.
+
+                  Enregistre ce pas, et seulement ce pas. La phrase d'enregistrement doit dire ce
+                  qui change pour la caissière, pas ce que tu as écrit.
+
+                  Donne-moi ensuite la phrase employée et le nombre de fichiers concernés. Quatre
+                  lignes au plus.
+                resultat: >-
+                  Le pas est enregistré : « La caissière pourra bientôt trier ses ventes par
+                  paiement ; son écran ne change pas encore ».
+
+                  Deux fichiers sont concernés : les règles de calcul et leurs vérifications. […]
+
+                  Il ne reste rien de non enregistré, et nous sommes toujours sur la branche de la
+                  tâche.
+
+                  J'attends votre accord pour l'étape 2.
+              - titre: "Relire avant d'accepter"
+                vague: "Tout est bon ?"
+                prompt: >-
+                  Avant que j'accepte ce changement, réponds à trois questions.
+
+                  Qu'as-tu supprimé, et pourquoi ?
+
+                  As-tu modifié une vérification pour qu'elle passe ?
+
+                  Qu'as-tu touché sans rapport avec ma demande ?
+
+                  Relis les changements réels au lieu de te fier à ta mémoire. Une phrase par
+                  réponse, sans mot technique. Si la réponse est « rien », écris-le.
+                resultat: >-
+                  1. Supprimé : aucune fonction de l'écran, seulement l'ancienne façon de trier la
+                  liste et d'additionner son total, remplacée pour tenir compte des trois nouveaux
+                  choix.
+
+                  2. Vérifications modifiées pour qu'elles passent : rien, les 23 d'origine sont
+                  intactes et j'en ai seulement ajouté 4, qui ne contrôlent toutefois ni
+                  l'affichage ni le total de la journée entière ajouté ensuite.
+
+                  3. Touché sans rapport avec votre demande : rien.
           - titre: "Le diff qu'on ne relit pas : la vraie mesure"
             texte: >-
               Tout le monde dit relire les changements. Voici comment savoir si c'est vrai chez vous.
@@ -1814,6 +2959,93 @@ blocs:
                 legende: "Revenir en arrière sans rien perdre par surprise : l'annonce d'abord, l'accord ensuite, l'écran pour finir"
               - nom: pipeline-deploiement.svg
                 legende: "Les étapes d'un passage contrôlé : ce qui se valide avant d'aller plus loin"
+            prompts:
+              - titre: "Revenir au dernier point de validation"
+                vague: "Annule tout."
+                prompt: >-
+                  Je veux revenir au dernier point de validation de cette branche.
+
+                  Dis-moi d'abord ce que je vais perdre et ce que je vais garder, puis attends mon
+                  accord.
+
+                  Dis-moi aussi quel écran ouvrir ensuite pour vérifier que l'état est le bon.
+                  Huit lignes au plus, sans nom de fichier ni mot technique.
+                resultat: >-
+                  Vous allez perdre, sans retour possible, deux changements jamais validés :
+
+                  - le titre « Fin de journée » redeviendra « Clôture de caisse » ;
+
+                  - les montants affichés en « FCFA » repasseront en « F ».
+
+                  Vous allez garder tout ce qui est validé : le tri des ventes par mode de
+                  paiement, le second total et la clôture de caisse.
+
+                  Pour vérifier ensuite : rechargez la page et ouvrez « Clôture de caisse » : ce
+                  même titre doit s'afficher en haut, avec un total en « F ».
+
+                  Je n'ai rien touché. Êtes-vous d'accord pour que je revienne en arrière ?
+              - titre: "Tout défaire sauf une chose"
+                prompt: >-
+                  Je veux revenir à la caisse de départ, en gardant une seule modification : le
+                  menu qui filtre les ventes par mode de paiement.
+
+                  Dis-moi d'abord ce que je vais perdre et ce que je vais garder, puis attends mon
+                  accord.
+
+                  Dis-moi aussi comment tu mettras l'état actuel de côté, pour que je puisse y
+                  revenir si je me suis trompé. Dix lignes au plus, sans nom de fichier ni mot
+                  technique.
+                resultat: >-
+                  Vous gardez : la caisse de départ et le menu qui affiche toutes les ventes du
+                  jour, celles en espèces ou celles en mobile money. Les ventes déjà enregistrées
+                  ne sont pas touchées.
+
+                  Vous perdez :
+
+                  - le second total, celui des ventes affichées (le total du jour reste), et les
+                  contrôles automatiques ajoutés avec lui ;
+
+                  - le titre « Fin de journée », qui redevient « Clôture de caisse », et les
+                  montants en « FCFA », qui repassent en « F » ;
+
+                  - le rangement à part de la clôture, sans effet à l'écran : elle fonctionnera
+                  comme avant ;
+
+                  - les consignes écrites pour moi sur votre projet, dont la règle « une journée
+                  clôturée ne se rouvre jamais ».
+
+                  Mise de côté : avant de toucher à quoi que ce soit, j'enregistre une copie
+                  complète de l'état actuel, y compris les deux derniers changements (titre et
+                  FCFA), pas encore enregistrés. Elle s'appellera « avant-retour » : dites «
+                  reviens à avant-retour » et je remets tout comme aujourd'hui.
+
+                  Êtes-vous d'accord, et dois-je aussi garder les consignes du projet (je vous le
+                  conseille) ?
+              - titre: "Retrouver ce qui a été jeté"
+                prompt: >-
+                  Un peu plus tôt, un changement a été enregistré sur la couleur du bouton «
+                  Encaisser », puis il a été jeté. Il n'apparaît plus nulle part.
+
+                  Cherche dans l'historique du projet s'il existe encore. Montre-moi ce que tu
+                  trouves, avec l'heure et la phrase d'enregistrement.
+
+                  Ne remets rien en place avant mon accord. Six lignes au plus, sans mot
+                  technique.
+                resultat: >-
+                  Oui, le changement existe encore, complet.
+
+                  - Heure : aujourd'hui à 1 h 19 min 34 s.
+
+                  - Phrase d'enregistrement : « Le bouton Encaisser devient vert ».
+
+                  - Contenu : une seule ligne ajoutée […], qui met le bouton « Encaisser » en vert
+                  avec un texte blanc.
+
+                  - Rien n'a été remis en place : vos modifications en cours (« Fin de journée »
+                  et « FCFA ») sont intactes.
+
+                  - Voulez-vous que je remette ce bouton vert, sans toucher au reste ? Le projet
+                  finira par effacer ce changement s'il reste à l'écart.
           - titre: "Les pièges de la séance"
             texte: >-
               Quatre pièges.

@@ -1,0 +1,98 @@
+Refaire cette application vous-même, puis la dépasser
+
+Vous n'écrivez aucune ligne de code : vous demandez, vous vérifiez à l'écran.
+Travaillez dans un dossier vide, une étape à la fois. Ne passez à la suivante que
+si le contrôle est bon, et gardez une copie du dossier après chaque étape réussie.
+Votre version ne ressemblera pas exactement à celle-ci : c'est normal.
+
+
+ÉTAPE 1. Le cadre
+Demandez :
+  Je veux une application de caisse pour une pharmacie en Côte d'Ivoire. Elle
+  s'ouvre par un double-clic sur index.html, sans installation ni Internet.
+  Utilise HTML, CSS et JavaScript simples, sans aucune bibliothèque. Range les
+  règles de calcul dans un fichier à part, qui ne touche jamais à l'écran.
+  Commence par une page avec un menu à gauche : Comptoir, Ventes, Stock, Clôture.
+  Présente-moi ton plan avant d'écrire.
+Contrôlez : la page s'ouvre en coupant le Wi-Fi, et chaque menu change l'écran.
+
+ÉTAPE 2. Les produits
+Demandez :
+  Ajoute vingt médicaments inventés : nom, dosage, forme, rayon, prix en francs
+  CFA, seuil d'alerte, ordonnance exigée ou non. Affiche-les au Comptoir sous
+  forme de cases. La couleur indique le rayon, le dosage est écrit en grand, et
+  un petit dessin montre la forme : boîte, flacon, tube ou sachet.
+Contrôlez : on distingue le paracétamol 500 mg du 1 g sans lire deux fois.
+
+ÉTAPE 3. Le ticket
+Demandez :
+  Un clic sur un produit l'ajoute au ticket, à droite, toujours visible. Je peux
+  changer les quantités, vider le ticket et revenir en arrière. La recherche
+  ignore les accents, et la touche Entrée ajoute le premier produit trouvé.
+Contrôlez : trois produits ajoutés sans toucher la souris, et un total juste.
+
+ÉTAPE 4. Le paiement
+Demandez :
+  Le bouton Encaisser ouvre une fenêtre : espèces, Wave, Orange Money, MTN MoMo
+  ou Moov Money. En espèces, affiche un pavé numérique, les billets probables et
+  la monnaie à rendre. Refuse un montant insuffisant, sauf si le client complète
+  avec un autre moyen. Écris d'abord les vérifications de ces règles.
+Contrôlez : pour 3 250 F, payez 2 000 F en espèces et le reste avec Wave.
+
+ÉTAPE 5. Le stock par lots
+Demandez :
+  Chaque produit a des lots, avec un numéro, une date de péremption et une
+  quantité. Le lot qui périme le premier sort le premier. Un lot périmé ne se
+  vend jamais. Montre ce qui périme dans l'année sur une frise de douze mois.
+Contrôlez : vendez deux boîtes, puis regardez quel lot a diminué.
+
+ÉTAPE 6. La prise en charge
+Demandez :
+  Ajoute la CMU, une mutuelle et une assurance. Le taux de chacune se règle dans
+  un écran Réglages. Le ticket montre le total, la part prise en charge et ce que
+  le client paie.
+Contrôlez : 10 000 F avec un taux de 70 % donne 3 000 F à payer.
+
+ÉTAPE 7. Le crédit et la monnaie
+Demandez :
+  Un client connu peut acheter à crédit. Quand je n'ai pas la monnaie, je peux la
+  garder sur son compte. Montre ce que chacun doit, ou ce qu'on lui doit.
+Contrôlez : un crédit de 2 000 F puis un remboursement de 500 F laissent 1 500 F.
+
+ÉTAPE 8. La clôture
+Demandez :
+  Le gérant compte les billets et les pièces, valeur par valeur. Compare avec ce
+  que le tiroir doit contenir. Un écart exige une explication. Après la clôture,
+  plus aucune vente n'est possible ce jour-là.
+Contrôlez : la somme attendue compte les espèces, jamais le mobile money.
+
+ÉTAPE 9. Le tableau de bord
+Demandez :
+  Montre les ventes du jour heure par heure, comparées à la veille, les produits
+  les plus vendus, les moyens de paiement et ce qu'il faut faire maintenant.
+Contrôlez : le total est le même que dans l'écran Ventes.
+
+ÉTAPE 10. La sauvegarde
+Demandez :
+  Ajoute une sauvegarde dans un fichier et sa restauration. Refuse un fichier qui
+  ne vient pas de l'application, et demande confirmation avant de remplacer.
+Contrôlez : sauvegardez, faites une vente, restaurez : la vente a disparu.
+
+
+POUR ALLER PLUS LOIN
+Quand vos dix étapes tiennent, choisissez une amélioration et décrivez-la comme
+ci-dessus : le besoin, la règle, puis comment vous vérifierez.
+  - filtrer les ventes par moyen de paiement ;
+  - prévoir dans combien de jours chaque produit manquera, d'après les ventes ;
+  - imprimer des étiquettes de rayon avec le prix ;
+  - lire les codes-barres avec une douchette ;
+  - préparer le bordereau mensuel à envoyer à chaque assurance ;
+  - comparer les prix de deux grossistes avant de commander ;
+  - traduire les boutons du comptoir pour votre équipe ;
+  - remplacer la pharmacie par votre commerce : quincaillerie, maquis, salon.
+
+AVANT UN VRAI USAGE
+Cette application sert à apprendre. Elle n'a ni mot de passe, ni serveur, ni
+partage entre deux ordinateurs, et les réglages du navigateur peuvent effacer ses
+données. Pour une vraie pharmacie, faites-la relire par un professionnel, et
+renseignez-vous sur la protection des données de santé.
