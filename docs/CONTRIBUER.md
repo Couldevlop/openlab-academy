@@ -52,7 +52,7 @@ python docs/Ressources/construire_depots_python.py --verifier
 # les reconstruire : le même script sans --verifier
 python docs/Ressources/construire_notebooks.py
 
-# dépendances de production du front
+# dépendances du front, outillage compris
 python .github/scripts/audit_front.py apps/openlab_academy/frontend
 
 # répartiteur des lots de tests : ses propres tests, et la table des coûts mesurés

@@ -1,6 +1,6 @@
-"""Audit des dependances de production du front, avec exceptions datees et justifiees.
+"""Audit des dependances du front, outillage compris, avec exceptions datees et justifiees.
 
-`npm audit` echoue des qu'un avis de severite haute existe, meme quand l'amont n'a
+`npm audit` echoue des qu'un avis existe, meme mineur, meme quand l'amont n'a
 publie aucune version corrigee : la chaine reste alors rouge sans qu'aucun geste ne
 puisse la rendre verte. Ce controle garde la meme exigence, et ne tolere un avis que
 s'il est inscrit dans exceptions-audit.json, qu'il n'a pas de correctif disponible, et
@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-SEVERITES = {"high", "critical"}
+SEVERITES = {"low", "moderate", "high", "critical"}
 IDENTIFIANT = re.compile(r"^GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}$")
 HORIZON_MAXIMAL = 180  # jours : une tolerance ne peut pas etre reportee indefiniment
 
@@ -32,7 +32,7 @@ def _audit(dossier: pathlib.Path) -> dict:
     if not (dossier / "package-lock.json").is_file():
         _echec(f"Aucun package-lock.json dans {dossier} : l'audit ne porterait sur rien.")
     execution = subprocess.run(
-        ["npm", "audit", "--omit=dev", "--json"],
+        ["npm", "audit", "--json"],
         cwd=dossier, capture_output=True, text=True, shell=sys.platform == "win32",
     )
     # npm rend 0 sans faille et 1 avec ; tout autre code signale un audit qui n'a pas tourne
@@ -49,7 +49,7 @@ def _audit(dossier: pathlib.Path) -> dict:
 
 
 def _avis(rapport: dict) -> dict[str, dict]:
-    """Les avis de severite haute, par identifiant GHSA."""
+    """Les avis, par identifiant GHSA."""
     trouves = {}
     for paquet, faille in (rapport.get("vulnerabilities") or {}).items():
         for via in faille.get("via") or []:
@@ -73,7 +73,7 @@ def _avis(rapport: dict) -> dict[str, dict]:
 
 
 def _inexpliques(rapport: dict) -> list[str]:
-    """Les paquets de severite haute qu'aucun avis du rapport n'explique.
+    """Les paquets vulnerables qu'aucun avis du rapport n'explique.
 
     npm decrit une faille soit par un avis (un objet dans « via »), soit par le nom du
     paquet dont elle est heritee (une chaine). Un paquet dont la chaine ne mene a aucun
@@ -86,7 +86,7 @@ def _inexpliques(rapport: dict) -> list[str]:
             continue
         liens = faille.get("via") or []
         if not liens:
-            inexpliques.append(f"{nom} : severite haute sans avis ni origine")
+            inexpliques.append(f"{nom} : vulnerable sans avis ni origine")
             continue
         for via in liens:
             if isinstance(via, dict):
@@ -99,7 +99,7 @@ def _inexpliques(rapport: dict) -> list[str]:
     attendus = sum(compteurs.get(severite, 0) for severite in SEVERITES)
     comptes = sum(1 for f in failles.values() if f.get("severity") in SEVERITES)
     if attendus != comptes:
-        inexpliques.append(f"npm annonce {attendus} paquets de severite haute, {comptes} lus")
+        inexpliques.append(f"npm annonce {attendus} paquets vulnerables, {comptes} lus")
     return inexpliques
 
 
@@ -184,7 +184,7 @@ def main() -> int:
         for ligne in refus:
             print("  " + ligne)
         return 1
-    print(f"\nAudit du front : {len(avis)} avis de severite haute, tous tolerees et datees.")
+    print(f"\nAudit du front : {len(avis)} avis, tous toleres et dates.")
     return 0
 
 

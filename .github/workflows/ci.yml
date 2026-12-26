@@ -26,7 +26,7 @@ env:
   # test_lots_de_tests.py, pour qu'un ecart ne puisse pas laisser un lot entier hors de la mesure.
   LOTS: "4"
   # versions épinglées, identiques à docker/Dockerfile
-  FRAPPE_REF: v15.131.0
+  FRAPPE_REF: v15.132.1
   PAYMENTS_REF: 9885a6e500104f1f160add47d55b370773e67a81
   LMS_REF: 1efa6b52d96bf019dd66f611fb3937cd0b73645e
 
@@ -365,7 +365,7 @@ jobs:
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1             detect --source=/repo --config=/repo/.gitleaks.toml --redact --no-banner --exit-code 1
 
       # le backend n'a aucune dépendance Python propre (pyproject : dependencies = []) : seul le front en a
-      # un avis de sévérité haute sans correctif publié en amont est toléré s'il est inscrit,
+      # un avis, même mineur, sans correctif publié en amont est toléré s'il est inscrit,
       # justifié et daté dans exceptions-audit.json ; tout le reste fait échouer la chaîne
-      - name: npm audit (dépendances de production du front)
+      - name: npm audit (toutes les dépendances du front, toutes gravités)
         run: python .github/scripts/audit_front.py apps/openlab_academy/frontend
