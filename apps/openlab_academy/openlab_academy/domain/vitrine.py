@@ -21,6 +21,9 @@ def questions_publiees(lignes: list[Question]) -> list[Question]:
     return sorted(gardees, key=lambda q: q.ordre)
 
 
+# Où écrire quand la FAQ n'a pas suffi ; se change dans la console. Donnée par le porteur le 28/12/2026.
+ASSISTANCE_INITIALE = "info@openlabacademy.com"
+
 # Prérempli à l'installation, puis édité dans la console. Faits donnés par le porteur le 17/12/2026.
 FAQ_INITIALE: tuple[Question, ...] = (
     Question("Quel niveau faut-il pour commencer ?",
@@ -36,8 +39,9 @@ FAQ_INITIALE: tuple[Question, ...] = (
              "parcours sont gratuits. Paiement par Orange Money, MTN MoMo, Moov, Wave, carte "
              "bancaire ou virement.", 3, True),
     Question("Comment se passent les séances ?",
-             "En ligne, à heure fixe, avec votre promotion. Un mini-parcours compte environ "
-             "80 heures. Les parcours en accès libre se suivent à votre rythme.", 4, True),
+             "En ligne, à votre rythme : vous lisez la séance, vous pratiquez, puis vous passez le "
+             "quiz. Un mini-parcours compte environ 80 heures. Quand la formation se suit avec une "
+             "promotion, elle reste ouverte entre ses dates de début et de fin.", 4, True),
     Question("Mes travaux sont-ils vraiment corrigés ?",
              "Oui, un par un, sur une grille que vous connaissez avant de rendre. Les travaux des "
              "parcours gratuits sont aussi corrigés.", 5, True),

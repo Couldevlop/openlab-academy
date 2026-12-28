@@ -27,6 +27,9 @@ home_page = "accueil"
 website_route_rules = [{"from_route": "/espace/<path:app_path>", "to_route": "espace"},
                        # fiche publique d'un parcours : un seul segment, le nom ne sort pas du préfixe
                        {"from_route": "/parcours/<parcours>", "to_route": "parcours-public"},
+                       # les deux pages d'une formation : ses supports, et l'aide (questions fréquentes puis assistance)
+                       {"from_route": "/parcours/<parcours>/deroulement", "to_route": "guide-formation"},
+                       {"from_route": "/parcours/<parcours>/aide", "to_route": "aide-formation"},
                        # parcours fermé : destination d'un refus de la fenêtre d'accès (page publique)
                        {"from_route": "/parcours-ferme/<cours>", "to_route": "parcours-ferme"},
                        # page d'une filière : un seul segment, la clé ne sort pas du préfixe
@@ -80,7 +83,9 @@ permission_query_conditions = {
 }
 doc_events = {
     "User": {"after_insert": "openlab_academy.entrypoints.langue.initialiser_langue"},
-    "LMS Course": {"on_update": ["openlab_academy.entrypoints.paiement.parcours_enregistre",
+    # un parcours gratuit n'annonce ni ne délivre de certificat
+    "LMS Course": {"validate": "openlab_academy.infrastructure.certificats_frappe.accorder",
+                   "on_update": ["openlab_academy.entrypoints.paiement.parcours_enregistre",
                                  "openlab_academy.infrastructure.retouches_frappe.retouche",
                                  # gratuité décochée (ou recochée) ici : la publication n'y revient plus
                                  "openlab_academy.infrastructure.gratuite_administree_frappe.marquer"]},

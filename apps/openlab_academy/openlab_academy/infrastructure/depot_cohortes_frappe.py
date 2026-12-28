@@ -5,6 +5,7 @@ import frappe
 from frappe.utils import getdate
 
 from openlab_academy.domain.cohorte import PLACES_FENETRE, Cohorte
+from openlab_academy.infrastructure.depot_dossiers_frappe import ParcoursGratuitsFrappe
 
 
 def _details_fenetre(debut: datetime.date, fin: datetime.date) -> str:
@@ -71,5 +72,6 @@ class DepotCohortesFrappe:
             "start_time": cohorte.heure_debut, "end_time": cohorte.heure_fin, "timezone": cohorte.fuseau,
             "description": description, "batch_details": details,
             "instructors": [{"instructor": self._formateur}], "courses": [{"course": cours}],
-            "allow_self_enrollment": 1, "seat_count": cohorte.places, "certification": 1, "evaluation": 1,
+            "allow_self_enrollment": 1, "seat_count": cohorte.places,
+            "certification": int(not ParcoursGratuitsFrappe().gratuit(cours)), "evaluation": 1,
         }).insert(ignore_permissions=True).name
