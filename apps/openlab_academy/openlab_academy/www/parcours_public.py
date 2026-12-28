@@ -63,6 +63,7 @@ def get_context(context) -> None:
     context.programme = _programme(cours)
     context.offre = offre
     context.prix = catalogue_public.montant_lisible(offre.get("montant"))
+    context.periode = catalogue_public.periode_lisible(offre.get("debut"), offre.get("fin"))
     groupe = OffresFrappe().de_parcours(cours)
     context.offre_groupee = groupe.nom if groupe else ""
 

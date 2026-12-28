@@ -282,6 +282,7 @@ séances,sessions
 séances publiées,published sessions
 une,an
 "{0} a déjà un compte : il est repris tel quel, son mot de passe n'a pas été touché.","{0} already has an account: it is reused as is, and the password was left untouched."
+{0} au {1},{0} to {1}
 {0} blocs,{0} blocks
 {0} parcours accueillent des inscriptions en ce moment.,{0} courses are accepting enrollments right now.
 {0} session(s) ouverte(s) en ce moment,{0} session(s) open right now

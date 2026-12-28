@@ -14,7 +14,9 @@ affranchit. Le raisonnement complet est dans `site_api.parcours_du_catalogue`.
 `lancement.retirer_parcours_echus` s'en sert chaque nuit.
 """
 import frappe
+from babel.dates import format_date
 from frappe import _
+from frappe.utils import getdate
 
 from openlab_academy.entrypoints import site_api
 from openlab_academy.infrastructure import domaines_frappe
@@ -70,6 +72,25 @@ def montant_lisible(montant) -> str:
     if not montant:
         return ""
     return f"{int(montant):,}".replace(",", " ") + " F CFA"
+
+
+def _jour_lisible(jour, langue: str, avec_annee: bool = True) -> str:
+    """« 4 janvier 2027 », et « 1er » pour le premier du mois, que Babel écrit « 1 »."""
+    if langue != "fr":
+        return format_date(jour, "long", locale=langue)
+    texte = format_date(jour, "d MMMM y" if avec_annee else "d MMMM", locale="fr")
+    return "1er" + texte[1:] if jour.day == 1 else texte
+
+
+def periode_lisible(debut, fin) -> str:
+    """« 4 janvier au 4 février 2027 », à lire après le libellé « Du ». L'offre porte des dates ISO, faites
+    pour un script ; un apprenant ne les lit pas. L'année ne se répète que si elle change."""
+    if not debut or not fin:
+        return ""
+    debut, fin = getdate(debut), getdate(fin)
+    langue = "en" if (frappe.local.lang or "").startswith("en") else "fr"
+    return _("{0} au {1}").format(_jour_lisible(debut, langue, avec_annee=debut.year != fin.year),
+                                  _jour_lisible(fin, langue))
 
 
 def chiffres(cours: list, cartes: list | None = None) -> dict:
