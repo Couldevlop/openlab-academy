@@ -8,6 +8,7 @@ import type {
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
+  DepotPromotions,
   DepotVideos,
   DepotRelecture,
   DepotRetour,
@@ -89,6 +90,21 @@ export function fauxDepotEspace() {
   } satisfies DepotEspace
 }
 
+/** Promotions : aucune publiée ; un changement de dates est accepté tel quel. */
+export function fauxDepotPromotions() {
+  return {
+    promotions: vi.fn<DepotPromotions['promotions']>(async () => []),
+    changerDates: vi.fn<DepotPromotions['changerDates']>(async (nom, debut, fin) => ({
+      nom,
+      titre: nom,
+      debut,
+      fin,
+      acces_libre: false,
+      inscrits: 0,
+    })),
+  } satisfies DepotPromotions
+}
+
 /** Session sans droit d'agent, sauf mention contraire. */
 export function fausseSession() {
   return {
@@ -135,6 +151,7 @@ export function fauxPorts() {
     pilotage: fauxDepotPilotage(),
     videos: fauxDepotVideos(),
     espace: fauxDepotEspace(),
+    promotions: fauxDepotPromotions(),
     compte: fauxCompte(),
     session: fausseSession(),
     navigateur: fauxNavigateur(),

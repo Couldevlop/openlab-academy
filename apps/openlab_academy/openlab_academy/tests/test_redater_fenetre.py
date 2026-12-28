@@ -44,6 +44,12 @@ class TestRedaterFenetre(unittest.TestCase):
         self.assertEqual(self.depot.dates("Promo 1 — IA"), (nouvelle, datetime.date(2027, 2, 11)))
         self.assertIn("déplacée", self.journal[0])
 
+    def test_la_fin_reglee_remplace_le_mois(self):
+        debut, fin = datetime.date(2027, 2, 4), datetime.date(2027, 12, 31)
+        self.assertTrue(self.cas.executer("ia", debut, fin))
+        self.assertEqual(self.depot.dates("Promo 1 — IA"), (debut, fin))
+        self.assertFalse(self.cas.executer("ia", debut, fin))
+
     def test_dates_deja_bonnes_n_ecrivent_rien(self):
         """L'écran de réglages s'enregistre pour trente raisons, une seule concerne la fenêtre."""
         self.assertFalse(self.cas.executer("ia", AUJOURD_HUI))

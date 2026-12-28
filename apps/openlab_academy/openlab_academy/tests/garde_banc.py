@@ -14,7 +14,8 @@ from unittest import mock
 import frappe
 
 REGLAGES = "Reglages OpenLab Academy"
-CHAMPS_LANCEMENT = ("parcours_pilote", "phase_lancement", "lancement_initialise", "ouverture_lancement")
+CHAMPS_LANCEMENT = ("parcours_pilote", "phase_lancement", "lancement_initialise", "ouverture_lancement",
+                    "fermeture_lancement")
 
 
 def etat_du_lancement() -> dict:

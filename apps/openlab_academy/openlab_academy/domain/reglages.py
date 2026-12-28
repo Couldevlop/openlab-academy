@@ -150,6 +150,7 @@ class Reglages:
     formateur: str = "Administrator"
     places_par_cohorte: int = 30  # sans places, le LMS n'offre pas l'inscription autonome
     ouverture_lancement: datetime.date | None = None  # ouverture du parcours de lancement (vide = date du jour)
+    fermeture_lancement: datetime.date | None = None  # dernier jour de ces parcours (vide = un mois après l'ouverture)
     source_pyodide: str = SOURCE_PYODIDE_DEFAUT  # d'où l'atelier charge son interpréteur Python
     # Catalogue unique : la liste du LMS renvoie au catalogue de l'académie, qui range les sous-parcours
     # sous une carte de filière au lieu de les lister à plat. Décocher laisse la liste d'origine du LMS.
@@ -183,6 +184,9 @@ class Reglages:
                 raise ReglagesInvalides(f"heure « {heure} » invalide (format HH:MM)")
         if self.heure_fin <= self.heure_debut:
             raise ReglagesInvalides("la séance doit finir après son début")
+        if (self.ouverture_lancement and self.fermeture_lancement
+                and self.fermeture_lancement <= self.ouverture_lancement):
+            raise ReglagesInvalides("la date de fin des parcours de lancement doit suivre leur date d'ouverture")
         self._verifier_source_pyodide()
 
     def _verifier_source_pyodide(self) -> None:

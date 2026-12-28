@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from openlab_academy.domain.fenetre import Fenetre, FenetreInvalide, date_ouverture, un_mois_apres
+from openlab_academy.domain.fenetre import Fenetre, FenetreInvalide, date_ouverture, fin_de_fenetre, un_mois_apres
 
 
 class TestUnMoisApres(unittest.TestCase):
@@ -12,6 +12,16 @@ class TestUnMoisApres(unittest.TestCase):
     def test_jour_ramene_au_dernier_du_mois(self):
         self.assertEqual(un_mois_apres(date(2027, 1, 31)), date(2027, 2, 28))
         self.assertEqual(un_mois_apres(date(2028, 1, 31)), date(2028, 2, 29))
+
+
+class TestFinDeFenetre(unittest.TestCase):
+    def test_fin_reglee_sinon_un_mois(self):
+        debut = date(2027, 2, 4)
+        self.assertEqual(fin_de_fenetre(debut, date(2027, 12, 31)), date(2027, 12, 31))
+        self.assertEqual(fin_de_fenetre(debut), date(2027, 3, 4))
+
+    def test_une_fin_reglee_deja_passee_ne_compte_pas(self):
+        self.assertEqual(fin_de_fenetre(date(2028, 1, 10), date(2027, 12, 31)), date(2028, 2, 10))
 
 
 class TestFenetre(unittest.TestCase):

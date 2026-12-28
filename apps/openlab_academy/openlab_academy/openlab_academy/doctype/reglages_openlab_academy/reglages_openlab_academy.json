@@ -45,6 +45,7 @@
   "inscriptions_ouvertes",
   "parcours_lancement",
   "ouverture_lancement",
+  "fermeture_lancement",
   "lancement_initialise",
   "section_securite",
   "deuxieme_facteur",
@@ -292,10 +293,16 @@
    "options": "Parcours Lancement OpenLab"
   },
   {
-   "description": "Premier jour de la fenêtre des parcours ci-dessus ; elle dure un mois. Vide, l'ouverture se fait le jour même. Changer cette date ici déplace la fenêtre de la cohorte déjà ouverte, et remet le parcours au catalogue si elle n'est pas terminée.",
+   "description": "Premier jour de la fenêtre des parcours ci-dessus. Vide, l'ouverture se fait le jour même. Changer cette date ici déplace la fenêtre de la cohorte déjà ouverte, et remet le parcours au catalogue si elle n'est pas terminée.",
    "fieldname": "ouverture_lancement",
    "fieldtype": "Date",
    "label": "Date d'ouverture du parcours de lancement"
+  },
+  {
+   "description": "Dernier jour de ces parcours. Vide, ils ferment un mois après l'ouverture. Changer une de ces deux dates redate toutes leurs promotions en accès libre, et remplace les dates saisies une par une dans l'administration.",
+   "fieldname": "fermeture_lancement",
+   "fieldtype": "Date",
+   "label": "Date de fin des parcours de lancement"
   },
   {
    "fieldname": "lancement_initialise",
@@ -358,7 +365,7 @@
  ],
  "issingle": 1,
  "istable": 0,
- "modified": "2026-11-21 14:53:45.678156",
+ "modified": "2026-12-28 21:30:00.000000",
  "modified_by": "Administrator",
  "module": "OpenLab Academy",
  "name": "Reglages OpenLab Academy",

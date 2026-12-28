@@ -2,7 +2,7 @@
 import datetime
 from dataclasses import dataclass
 
-from openlab_academy.domain.fenetre import un_mois_apres
+from openlab_academy.domain.fenetre import fin_de_fenetre
 from openlab_academy.domain.parcours import Parcours
 from openlab_academy.domain.reglages import Reglages, Rythme
 
@@ -58,8 +58,9 @@ class Cohorte:
 
     @classmethod
     def fenetre(cls, parcours: Parcours, debut: datetime.date, reglages: Reglages) -> "Cohorte":
-        """Parcours limité à ses dates : ouvert du début à un mois plus tard inclus, à toute heure, sans rythme."""
+        """Parcours limité à ses dates : ouvert à toute heure, sans rythme, du début à la fin réglée, sinon un mois."""
         return cls(
-            titre=f"Promo 1 — {parcours.title}", cours=parcours.title, debut=debut, fin=un_mois_apres(debut),
+            titre=f"Promo 1 — {parcours.title}", cours=parcours.title, debut=debut,
+            fin=fin_de_fenetre(debut, reglages.fermeture_lancement),
             heure_debut="00:00", heure_fin="23:59", fuseau=reglages.fuseau, rythme=None, places=PLACES_FENETRE,
         )

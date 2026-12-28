@@ -97,6 +97,9 @@ doc_events = {
                          # parcours offert : le dossier naît quand même, puis se dispense
                          "openlab_academy.entrypoints.paiement.apres_inscription_parcours"],
     },
+    # dates changées, ici ou dans le bureau : la phrase affichée suit, et le parcours prolongé revient au catalogue
+    "LMS Batch": {"validate": "openlab_academy.infrastructure.promotions_frappe.accorder_la_phrase",
+                  "on_update": "openlab_academy.entrypoints.lancement.promotion_enregistree"},
     "LMS Batch Enrollment": {
         "before_insert": "openlab_academy.entrypoints.paiement.avant_inscription",
         "after_insert": "openlab_academy.entrypoints.paiement.apres_inscription",

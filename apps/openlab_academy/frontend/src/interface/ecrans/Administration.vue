@@ -6,6 +6,7 @@ import { onMounted, ref } from 'vue'
 import { messageErreur } from '../../application/erreurs'
 import { RUBRIQUES, statutTache, type TachePlanifiee } from '../../domaine/accueil'
 import { formaterDate } from '../../domaine/dates'
+import DatesPromotions from '../composants/DatesPromotions.vue'
 import EnTete from '../composants/EnTete.vue'
 import NavAgents from '../composants/NavAgents.vue'
 import { utiliserCasUsages } from '../injection'
@@ -142,6 +143,8 @@ onMounted(charger)
           </li>
         </ul>
       </section>
+
+      <DatesPromotions />
 
       <section v-for="r in RUBRIQUES" :key="r.titre" :aria-label="r.titre">
         <h2>{{ r.titre }}</h2>

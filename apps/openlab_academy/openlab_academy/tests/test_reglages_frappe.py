@@ -22,6 +22,8 @@ def vider():
         doc.set(table, [])
     doc.flags.ignore_validate = True
     doc.save(ignore_permissions=True)
+    for champ in ("ouverture_lancement", "fermeture_lancement"):  # réglées sur le banc
+        frappe.db.set_single_value(DOCTYPE, champ, None)
 
 
 class TestSourceReglagesFrappe(FrappeTestCase):
@@ -136,9 +138,10 @@ class TestLancementFrappe(FrappeTestCase):
         source.initialiser()
         self.assertIsNone(source.charger().ouverture_lancement)
         doc = frappe.get_single(DOCTYPE)
-        doc.ouverture_lancement = "2026-11-16"
+        doc.ouverture_lancement, doc.fermeture_lancement = "2026-11-16", "2027-12-31"
         doc.save(ignore_permissions=True)
         self.assertEqual(source.charger().ouverture_lancement, datetime.date(2026, 11, 16))
+        self.assertEqual(source.charger().fermeture_lancement, datetime.date(2027, 12, 31))
 
     def test_ecran_reserve_a_l_administrateur(self):
         mail = "moderateur.reglages@example.ci"
