@@ -14,6 +14,7 @@ from openlab_academy.infrastructure.depot_cohortes_frappe import DepotCohortesFr
 from openlab_academy.infrastructure.visibilite_frappe import SourceVisibiliteFrappe
 
 INSCRIPTION_COHORTE = "LMS Batch Enrollment"
+ADMINISTRATEUR = "System Manager"
 
 
 def rejoindre_cohorte(doc, method=None) -> None:
@@ -74,7 +75,10 @@ def appliquer_ouverture_reglee(commit: bool = True) -> tuple[str, ...]:
 
 def promotion_enregistree(doc, method=None) -> None:
     """`on_update` de LMS Batch : prolonger une promotion finie rend au catalogue les parcours limités qu'elle
-    portait, comme le fait la date d'ouverture des réglages."""
+    portait, comme le fait la date d'ouverture des réglages. Réservé à l'administrateur, comme cet écran : le LMS
+    laisse d'autres rôles modifier une cohorte, et aucun d'eux ne doit pouvoir publier un parcours par ce détour."""
+    if ADMINISTRATEUR not in frappe.get_roles():
+        return
     avant = doc.get_doc_before_save()
     if avant is None or not doc.published or not (avant.end_date and doc.end_date):
         return

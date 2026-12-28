@@ -14,6 +14,7 @@ from openlab_academy.tests.garde_banc import SansAbimerLeBanc
 
 AUJOURD_HUI = datetime.date.today()
 APPRENANT = "apprenant.promotions@example.com"
+EVALUATEUR = "evaluateur.promotions@example.com"
 
 
 def jour(n: int) -> datetime.date:
@@ -70,6 +71,20 @@ class TestPromotionsApi(SansAbimerLeBanc, FrappeTestCase):
         self.assertEqual(self.publie(), 0)
         self.changer(jour(-60), jour(5))
         self.assertEqual(self.publie(), 1)
+
+    def test_un_autre_role_change_les_dates_sans_publier_le_parcours(self):
+        self.changer(jour(-60), jour(-2))
+        frappe.db.set_value("LMS Course", self.cours, "published", 0)
+        if not frappe.db.exists("User", EVALUATEUR):
+            frappe.get_doc({"doctype": "User", "email": EVALUATEUR, "first_name": "Eval",
+                            "send_welcome_email": 0}).insert(ignore_permissions=True)
+        frappe.get_doc("User", EVALUATEUR).add_roles("Batch Evaluator")
+        frappe.set_user(EVALUATEUR)
+        lot = frappe.get_doc("LMS Batch", self.lot)
+        lot.end_date = jour(5)
+        lot.save(ignore_permissions=True)
+        self.assertEqual(DepotCohortesFrappe().dates(self.lot)[1], jour(5))
+        self.assertEqual(self.publie(), 0)
 
     def test_un_parcours_retire_a_la_main_reste_retire(self):
         self.changer(jour(-5), jour(5))
