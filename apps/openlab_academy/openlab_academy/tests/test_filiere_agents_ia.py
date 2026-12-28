@@ -73,22 +73,31 @@ class TestLeBlocNEstPlusUnParcoursDuCatalogue(unittest.TestCase):
         self.assertTrue(SOURCE_BLOC.exists(), "la source du découpage a disparu")
         self.assertEqual(_bloc().title, TITRE_BLOC)
 
-    def test_le_lancement_expose_les_quatre_parties_et_non_le_bloc(self):
+    def test_le_lancement_s_ouvre_sur_les_quatre_parties_et_non_le_bloc(self):
         """La phase de lancement ne peut plus montrer un parcours que le semis ne publie pas.
 
         Elle ne laissait voir que « IA agentique », d'un seul bloc. Ce parcours parti du catalogue,
         elle aurait caché toute la filière : le pilote est donc la première partie, et les quatre
         parties sont exposées ensemble, sans quoi un apprenant verrait la partie I et rien après.
         """
-        from openlab_academy.domain.reglages import TITRE_LANCEMENT, TITRES_LANCEMENT
+        from openlab_academy.domain.reglages import TITRE_LANCEMENT, TITRES_AGENTS_IA, TITRES_LANCEMENT
 
-        semes = {p.title for p in charger_dossier(PARCOURS_DIR)}
-        self.assertEqual(list(TITRES_LANCEMENT), [titre for _, titre, *_ in DECOUPAGE])
-        self.assertIn(TITRE_LANCEMENT, semes)
+        self.assertEqual(list(TITRES_AGENTS_IA), [titre for _, titre, *_ in DECOUPAGE])
+        self.assertEqual(TITRES_LANCEMENT[:len(TITRES_AGENTS_IA)], TITRES_AGENTS_IA)
         self.assertEqual(TITRE_LANCEMENT, TITRES_LANCEMENT[0])
-        for titre in TITRES_LANCEMENT:
-            with self.subTest(titre):
-                self.assertIn(titre, semes)
+
+    def test_le_lancement_expose_les_trois_offres_au_complet(self):
+        """Agents IA, Vibecoding et Initiation à l'IA, chacun avec toutes ses parties.
+
+        La phase cache tout ce qu'elle n'énumère pas : un titre oublié ou renommé dans un fichier de
+        parcours disparaîtrait d'un site neuf sans une erreur. La liste se compare donc au catalogue.
+        """
+        from openlab_academy.domain.reglages import TITRES_LANCEMENT
+
+        attendus = [p.title for p in charger_dossier(PARCOURS_DIR)
+                    if p.title.startswith(("Agents IA ", "Vibecoding ", "Initiation à l'IA"))]
+        self.assertEqual(len(attendus), 15)
+        self.assertCountEqual(TITRES_LANCEMENT, attendus)
 
     def test_le_catalogue_ne_porte_qu_une_entree_pour_cette_matiere(self):
         """Aucun parcours semé ne reprend le titre du bloc, même partiellement."""

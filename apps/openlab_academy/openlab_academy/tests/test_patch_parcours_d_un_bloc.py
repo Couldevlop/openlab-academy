@@ -37,7 +37,7 @@ class Base(SansAbimerLeBanc, FrappeTestCase):
 
     def setUp(self):
         super().setUp()
-        for cible, valeur in (("TITRE_BLOC", BLOC), ("TITRES_LANCEMENT", PARTIES)):
+        for cible, valeur in (("TITRE_BLOC", BLOC), ("TITRES_AGENTS_IA", PARTIES)):
             correctif = mock.patch.object(patch, cible, valeur)
             correctif.start()
             self.addCleanup(correctif.stop)

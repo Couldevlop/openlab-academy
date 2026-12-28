@@ -23,7 +23,7 @@ ni le drapeau ni les réglages qu'il protège, hors les deux lignes ci dessus.
 """
 import frappe
 
-from openlab_academy.domain.reglages import TITRES_LANCEMENT
+from openlab_academy.domain.reglages import TITRES_AGENTS_IA
 from openlab_academy.infrastructure.reglages_source_frappe import DOCTYPE as REGLAGES
 
 TITRE_BLOC = "IA agentique : comprendre, concevoir et maîtriser les agents IA"
@@ -34,7 +34,7 @@ def execute():
         return
     bloc = frappe.db.get_value("LMS Course", {"title": TITRE_BLOC})
     parties = [n for n in (frappe.db.get_value("LMS Course", {"title": t})
-                           for t in TITRES_LANCEMENT) if n]
+                           for t in TITRES_AGENTS_IA) if n]
     if not parties:
         # La filière n'est pas encore semée : rien à remplacer, et dépublier le bloc priverait le
         # site de son seul parcours d'IA. Le patch repassera après le semis.
@@ -46,7 +46,7 @@ def execute():
     if frappe.db.exists("DocType", REGLAGES):
         doc = frappe.get_single(REGLAGES)
         if doc.parcours_pilote == TITRE_BLOC:
-            doc.parcours_pilote = TITRES_LANCEMENT[0]
+            doc.parcours_pilote = TITRES_AGENTS_IA[0]
         exposes = {ligne.cours for ligne in (doc.get("parcours_lancement") or [])}
         if not exposes or exposes <= {bloc}:
             doc.set("parcours_lancement", [{"cours": n} for n in parties])
