@@ -3,7 +3,7 @@
  "owner": "Administrator",
  "modified_by": "Administrator",
  "creation": "2026-12-17 00:00:00",
- "modified": "2026-12-18 00:00:00",
+ "modified": "2026-12-28 00:00:00",
  "sort_field": "modified",
  "sort_order": "DESC",
  "custom": 0,
@@ -14,11 +14,25 @@
  "istable": 0,
  "editable_grid": 0,
  "field_order": [
+  "section_assistance",
+  "courriel_assistance",
   "section_questions",
   "questions",
   "faq_preremplie"
  ],
  "fields": [
+  {
+   "fieldname": "section_assistance",
+   "fieldtype": "Section Break",
+   "label": "Assistance"
+  },
+  {
+   "fieldname": "courriel_assistance",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Adresse de l'assistance",
+   "description": "Affichée sur la page « Besoin d'aide » de chaque formation, après les questions fréquentes. Vide : la page n'annonce aucune assistance."
+  },
   {
    "fieldname": "section_questions",
    "fieldtype": "Section Break",

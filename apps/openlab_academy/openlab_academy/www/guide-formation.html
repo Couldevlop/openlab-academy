@@ -1,0 +1,36 @@
+{% extends "templates/site_public.html" %}
+
+{% block titre %}{{ _("Comment se déroule la formation") }} : {{ titre | e }}{% endblock %}
+
+{% block contenu %}
+<div class="ol-site ol-guide">
+  <nav class="ol-fil" aria-label="{{ _('Fil d’Ariane') }}">
+    <a href="/parcours">{{ _("Les parcours") }}</a>
+    <span aria-hidden="true">›</span>
+    <a href="{{ lien_fiche | e }}">{{ titre | e }}</a>
+  </nav>
+  <h1>{{ _("Comment se déroule la formation") }}</h1>
+  <p>{{ _("Chers apprenants, chères apprenantes,") }}</p>
+  <p class="ol-guide-intro">{{ _("Voici ce que vous trouverez dans cette formation, et comment vous en servir.") }}</p>
+
+  <h2>{{ _("Vos supports") }}</h2>
+  <dl class="ol-guide-supports">
+    {% for support in supports %}
+    <div>
+      <dt>{{ support.titre | e }}</dt>
+      <dd>{{ support.texte | e }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+
+  <h2>{{ _("Comment avancer") }}</h2>
+  <ul class="ol-guide-conseils">
+    {% for conseil in conseils %}<li>{{ conseil | e }}</li>{% endfor %}
+  </ul>
+
+  <p class="ol-guide-suite">
+    <a class="ol-bouton" href="{{ lien_cours | e }}">{{ _("Ouvrir la formation") }}</a>
+    <a class="ol-lien-fort" href="{{ lien_aide | e }}">{{ _("Une difficulté ? Obtenir de l’aide") }}</a>
+  </p>
+</div>
+{% endblock %}

@@ -109,8 +109,8 @@ def preparer_lancement(commit: bool = True) -> None:
     if doc.lancement_initialise:
         return
     doc.update({"parcours_pilote": TITRE_LANCEMENT, "phase_lancement": 1, "lancement_initialise": 1})
-    # Les quatre parties de la filière, et non le seul pilote : la phase de lancement cache tout ce
-    # qu'elle n'énumère pas, et un apprenant qui finit la partie I doit voir la suivante.
+    # Tous les parcours annoncés, et non le seul pilote : la phase de lancement cache tout ce qu'elle
+    # n'énumère pas, et un apprenant qui finit la partie I doit voir la suivante.
     noms = [n for n in (frappe.db.get_value("LMS Course", {"title": t}) for t in TITRES_LANCEMENT)
             if n]
     doc.set("parcours_lancement", [{"cours": n} for n in noms])

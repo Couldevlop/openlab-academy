@@ -19,6 +19,8 @@ class TestLesQuestions(unittest.TestCase):
         reponses = " ".join(q.reponse for q in FAQ_INITIALE)
         self.assertIn("pas de certificat", reponses)
         self.assertIn("aussi corrigés", reponses)
+        self.assertIn("à votre rythme", reponses)
+        self.assertNotIn("heure fixe", reponses)  # aucune séance en direct n'est programmée
         self.assertIn("connexion internet stable", reponses)
         self.assertIn("Wave", reponses)
         apres = [q for q in FAQ_INITIALE if "après la formation" in q.question.lower()]

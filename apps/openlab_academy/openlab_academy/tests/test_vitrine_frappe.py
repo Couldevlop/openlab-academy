@@ -4,7 +4,7 @@ from unittest import mock
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from openlab_academy.domain.vitrine import FAQ_INITIALE
+from openlab_academy.domain.vitrine import ASSISTANCE_INITIALE, FAQ_INITIALE
 from openlab_academy.infrastructure import vitrine_frappe
 
 
@@ -14,6 +14,7 @@ class TestLaFicheVitrine(FrappeTestCase):
         doc = frappe.get_single(vitrine_frappe.DOCTYPE)
         doc.set("questions", [])
         doc.faq_preremplie = 0
+        doc.courriel_assistance = ""
         doc.save(ignore_permissions=True)
 
     def tearDown(self):
@@ -24,6 +25,15 @@ class TestLaFicheVitrine(FrappeTestCase):
         vitrine_frappe.preparer()
         lignes = frappe.get_single(vitrine_frappe.DOCTYPE).questions
         self.assertEqual([r.question for r in lignes], [q.question for q in FAQ_INITIALE])
+
+    def test_preparer_pose_l_adresse_d_assistance_sans_ecraser_celle_de_la_console(self):
+        vitrine_frappe.preparer()
+        self.assertEqual(vitrine_frappe.courriel_assistance(), ASSISTANCE_INITIALE)
+        doc = frappe.get_single(vitrine_frappe.DOCTYPE)
+        doc.update({"faq_preremplie": 0, "courriel_assistance": "aide@openlab.test"})
+        doc.save(ignore_permissions=True)
+        vitrine_frappe.preparer()
+        self.assertEqual(vitrine_frappe.courriel_assistance(), "aide@openlab.test")
 
     def test_preparer_ne_touche_pas_une_faq_deja_saisie(self):
         """Une réponse réécrite dans la console survit à la migration suivante."""

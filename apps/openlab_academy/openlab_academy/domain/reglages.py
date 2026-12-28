@@ -8,15 +8,30 @@ import re
 from dataclasses import dataclass, field
 
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
-# Le lancement porte sur la filière « Agents IA », quatre parties autonomes. Il a d'abord porté sur
-# « IA agentique », les mêmes séances d'un seul bloc ; ce parcours a quitté le catalogue, puisque la
-# filière est sa réorganisation et non un second programme. Exposer les quatre est nécessaire : avec
-# la seule partie I, un apprenant qui la finit ne verrait rien après elle.
-TITRES_LANCEMENT = (
+# La filière « Agents IA », quatre parties autonomes. Le lancement a d'abord porté sur « IA agentique »,
+# les mêmes séances d'un seul bloc ; ce parcours a quitté le catalogue, puisque la filière est sa
+# réorganisation et non un second programme.
+TITRES_AGENTS_IA = (
     "Agents IA I : comprendre et piloter un modèle de langage",
     "Agents IA II : construire un agent sans framework",
     "Agents IA III : mémoire, documents, cadres et interopérabilité",
     "Agents IA IV : sécuriser, déployer et exploiter un agent",
+)
+# Tout ce qu'un site neuf montre pendant la phase de lancement, qui cache ce qu'elle n'énumère pas. Chaque
+# filière y est au complet : avec la seule partie I, un apprenant qui la finit ne verrait rien après elle.
+TITRES_LANCEMENT = (
+    *TITRES_AGENTS_IA,
+    "Vibecoding I : la culture IA dont un développeur a besoin",
+    "Vibecoding II : prompting, contexte et prise en main de Claude Code",
+    "Vibecoding III : de l'idée au MVP, cadrage produit et interface",
+    "Vibecoding IV : construire l'application, du formulaire à la base",
+    "Vibecoding V : industrialiser l'agent, skills, subagents, hooks et plugins",
+    "Vibecoding VI : architecture, qualité et tests qui prouvent quelque chose",
+    "Vibecoding VII : sécurité du code, des données et de la chaîne agentique",
+    "Vibecoding VIII : audits en fonctionnement, API et chaîne de contrôles",
+    "Vibecoding IX : déploiement, exploitation et observabilité",
+    "Vibecoding X : finalisation, preuves et soutenance",
+    "Initiation à l'IA : comprendre le vocabulaire et savoir juger",
 )
 TITRE_LANCEMENT = TITRES_LANCEMENT[0]  # le parcours pilote : celui par lequel on entre
 _HEURE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")

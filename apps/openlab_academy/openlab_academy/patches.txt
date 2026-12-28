@@ -15,3 +15,5 @@ openlab_academy.patches.retirer_marqueur_de_couverture
 openlab_academy.patches.retirer_le_parcours_d_un_bloc
 openlab_academy.patches.activer_catalogue_unique
 openlab_academy.patches.verrouiller_la_progression
+openlab_academy.patches.reserver_le_certificat_aux_payants
+openlab_academy.patches.vitrine_sans_heure_fixe

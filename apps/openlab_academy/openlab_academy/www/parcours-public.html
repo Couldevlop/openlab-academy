@@ -56,6 +56,10 @@
       </section>
       {% endif %}
 
+      {% if lien_deroulement %}
+      <p class="ol-guide-suite"><a class="ol-lien-fort" href="{{ lien_deroulement | e }}">{{ _("Comment se déroule la formation") }}</a></p>
+      {% endif %}
+
       <p class="ol-retour"><a class="ol-lien-fort" href="{{ lien_parcours }}">&larr; {{ _("Voir tous les parcours") }}</a></p>
     </div>
 

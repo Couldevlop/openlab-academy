@@ -74,6 +74,7 @@ def get_context(context) -> None:
     etat = catalogue_public.etat_de({"upcoming": frappe.db.get_value("LMS Course", cours, "upcoming"),
                                      "offre": offre})
     context.etat = etat
+    context.lien_deroulement = "" if etat == "preparation" else f"{catalogue_public.lien_de(cours)}/deroulement"
     context.etat_libelle = catalogue_public.libelle_etat(etat)
     context.blocs = len(context.programme)
     context.seances = sum(len(bloc["seances"]) for bloc in context.programme)

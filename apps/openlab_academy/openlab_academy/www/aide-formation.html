@@ -1,0 +1,36 @@
+{% extends "templates/site_public.html" %}
+
+{% block titre %}{{ _("Besoin d’aide") }} : {{ titre | e }}{% endblock %}
+
+{% block contenu %}
+<div class="ol-site ol-guide">
+  <nav class="ol-fil" aria-label="{{ _('Fil d’Ariane') }}">
+    <a href="/parcours">{{ _("Les parcours") }}</a>
+    <span aria-hidden="true">›</span>
+    <a href="{{ lien_fiche | e }}">{{ titre | e }}</a>
+  </nav>
+  <h1>{{ _("Besoin d’aide") }}</h1>
+  <p>{{ _("Chers apprenants, chères apprenantes,") }}</p>
+  <p class="ol-guide-intro">{{ _("Une difficulté avec la plateforme ou avec une séance ? Regardez d’abord les questions fréquentes : la réponse y est souvent, et vous gagnez du temps.") }}</p>
+
+  {% if questions %}
+  <h2>{{ _("Questions fréquentes") }}</h2>
+  <div class="ol-guide-questions">
+    {% for q in questions %}
+    <details><summary>{{ q.question | e }}</summary><p>{{ q.reponse | e }}</p></details>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if assistance %}
+  <h2>{{ _("Vous n’avez pas trouvé la réponse ?") }}</h2>
+  <p>{{ _("Écrivez à notre équipe, elle vous aidera. Indiquez le nom de la formation, la séance concernée, ce que vous avez fait et le message affiché. Une capture d’écran aide beaucoup. N’envoyez jamais votre mot de passe.") }}</p>
+  <p><a class="ol-bouton" href="mailto:{{ assistance | e }}">{{ _("Écrire à l’assistance") }}</a></p>
+  <p class="ol-note">{{ assistance | e }}</p>
+  {% endif %}
+
+  <p class="ol-guide-suite">
+    <a class="ol-lien-fort" href="{{ lien_deroulement | e }}">{{ _("Comment se déroule la formation") }}</a>
+  </p>
+</div>
+{% endblock %}

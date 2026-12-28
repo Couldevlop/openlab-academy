@@ -84,11 +84,11 @@ class TestInstallation(SansAbimerLeBanc, FrappeTestCase):
             install.preparer_lancement(commit=False)
         self.assertEqual(frappe.get_single(REGLAGES).get("parcours_lancement"), [])
 
-    def test_le_lancement_expose_chaque_partie_de_la_filiere(self):
-        """Les quatre parties, et pas seulement le pilote.
+    def test_le_lancement_expose_chaque_parcours_annonce(self):
+        """Tous les parcours du lancement, et pas seulement le pilote.
 
-        La phase cache tout ce qu'elle n'énumère pas. N'exposer que la partie I rendait les trois
-        suivantes introuvables : un apprenant qui finissait la première ne voyait rien après elle.
+        La phase cache tout ce qu'elle n'énumère pas : un parcours absent de la liste est introuvable
+        et refuse les inscriptions, alors même qu'il est publié.
         """
         frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)
         with mock.patch.object(install.cohorte, "ouvrir_pilote"):

@@ -7,7 +7,7 @@ from werkzeug.wrappers import Request, Response
 from openlab_academy import hooks
 from openlab_academy.entrypoints import http
 from openlab_academy.infrastructure.reglages_frappe import cible_du_catalogue
-from openlab_academy.infrastructure.habillage import (AVIS, FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT,
+from openlab_academy.infrastructure.habillage import (AIDE, AVIS, FEUILLE, LIEN, SCRIPT, SCRIPT_PAIEMENT,
                                                       SCRIPT_PROGRESSION, injecter)
 
 PAGE = "<html><head><title>x</title></head><body></body></html>"
@@ -15,7 +15,7 @@ PAGE = "<html><head><title>x</title></head><body></body></html>"
 # que l'injection tient, et c'est ici qu'on l'écrit une fois. Un bloc de plus se déclare ici, et les
 # assertions qui s'y réfèrent suivent — elles figeaient l'adjacence de deux blocs, et le script du
 # catalogue puis celui de la progression les ont rendues fausses sans que personne ne les relise.
-SANS_CONDITION = LIEN + SCRIPT + AVIS
+SANS_CONDITION = LIEN + SCRIPT + AVIS + AIDE
 CSS = pathlib.Path(__file__).parents[1] / "public" / "css" / "openlab.css"
 
 

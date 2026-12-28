@@ -70,8 +70,6 @@ De l'idée à une application qui tient en production.,From idea to an applicati
 Demander mon inscription,Request my registration
 "Des parcours encadrés, des projets corrigés un par un, et un certificat qui atteste de ce que vous savez faire.","Mentored courses, projects marked one by one, and a certificate that attests to what you can do."
 "Des projets, pas des QCM.","Projects, not multiple-choice quizzes."
-Des promotions à heure fixe,Cohorts on a fixed schedule
-"Des séances en ligne avec un groupe, à l'heure d'Abidjan. Ou à votre rythme pour les parcours libres.","Online sessions with a group, on Abidjan time. Or at your own pace for open-access courses."
 Des tests automatiques prouvent que le code fait ce qu'il annonce.,Automated tests prove the code does what it claims.
 Donnez votre avis sur la leçon précédente pour continuer.,Rate the previous lesson to continue.
 Dont {0} en accès libre.,Including {0} in open access.
@@ -98,7 +96,6 @@ Filtrer par famille,Filter by field
 Gestion de pharmacie,Pharmacy management
 Gestion des secrets,Secrets management
 Gratuit,Free
-Heure d'Abidjan (GMT). La promotion avance ensemble.,Abidjan time (GMT). The cohort moves forward together.
 IA appliquée,Applied AI
 Inscriptions fermées,Enrollment closed
 Inscriptions ouvertes,Enrollment open
@@ -138,7 +135,6 @@ Les inscriptions à ce parcours ne sont pas ouvertes.,Registration for this cour
 Les inscriptions à ce parcours sont fermées.,Enrollment for this course is closed.
 Les parcours,The courses
 Les parcours — Openlab Academy,Courses — Openlab Academy
-"Les séances ont lieu à heure fixe, en ligne. Les parcours en accès libre se suivent à votre rythme.",Sessions take place online at fixed times. Open-access courses are followed at your own pace.
 Leçon inconnue.,Unknown lesson.
 Leçon introuvable,Lesson not found
 "Lien YouTube, Vimeo ou fichier vidéo ; affichée en tête de la leçon.","YouTube or Vimeo link, or video file; shown at the top of the lesson."
@@ -217,7 +213,6 @@ Se connecter,Log in
 "Se former à l’IA et à la data, depuis Abidjan.","Learn AI and data, from Abidjan."
 "Stock, ventes, alertes de péremption. Authentification sécurisée.","Stock, sales, expiry alerts. Secure authentication."
 Supervision,Monitoring
-"Séance ce soir, 18 h","Session tonight, 6 pm"
 Sécuriser,Secure
 Sécurité : aucune faille OWASP connue,Security: no known OWASP flaw
 Sécurité des API,API security
@@ -243,7 +238,6 @@ Une appli vibecodée passe au scanner.,A vibecoded app goes through the scanner.
 Une filière compte pour une formation.,A track counts as one programme.
 Une grille connue d'avance,A rubric known in advance
 "Une revue humaine et une revue de sécurité, sur une grille connue.","A human review and a security review, against a known rubric."
-Une semaine de promotion,A cohort week
 Une école qui travaille en direct.,A school that works live.
 Ven,Fri
 Vibecoding responsable,Responsible vibecoding
@@ -272,7 +266,6 @@ fonction courte et lisible.,"short, readable function."
 formations au catalogue,programmes in the catalogue
 grille connue d'avance,rubric known in advance
 grille détaillée,detailed rubric
-heure d'Abidjan,Abidjan time
 l'idée,idea
 mot de passe comparé en clair. Utilisez un hachage (bcrypt) et une comparaison à temps constant.,password compared in plain text. Use a hash (bcrypt) and a constant-time comparison.
 note sécurité,security score
@@ -307,3 +300,25 @@ une,an
 ✓ tests · revue OWASP,✓ tests · OWASP review
 ✓ traces vérifiées,✓ traces verified
 ✓ validation croisée,✓ cross-validation
+Les supports de la formation et la façon de la suivre.,The course materials and how to follow the course.
+Les réponses aux questions fréquentes et l'assistance.,"Answers to frequently asked questions, and support."
+Comment se déroule la formation,How the course works
+"Voici ce que vous trouverez dans cette formation, et comment vous en servir.","Here is what you will find in this course, and how to use it."
+Vos supports,Your materials
+Comment avancer,How to progress
+Ouvrir la formation,Open the course
+Une difficulté ? Obtenir de l’aide,Stuck? Get help
+Besoin d’aide,Need help
+"Une difficulté avec la plateforme ou avec une séance ? Regardez d’abord les questions fréquentes : la réponse y est souvent, et vous gagnez du temps.","Having trouble with the platform or a session? Check the frequently asked questions first: the answer is often there, and it saves you time."
+Vous n’avez pas trouvé la réponse ?,Did not find your answer?
+"Écrivez à notre équipe, elle vous aidera. Indiquez le nom de la formation, la séance concernée, ce que vous avez fait et le message affiché. Une capture d’écran aide beaucoup. N’envoyez jamais votre mot de passe.","Write to our team and they will help you. Give the course name, the session concerned, what you did and the message displayed. A screenshot helps a lot. Never send your password."
+Écrire à l’assistance,Write to support
+"Chers apprenants, chères apprenantes,","Dear learners,"
+Une semaine à votre rythme,A week at your own pace
+Vous avancez à votre rythme,You move at your own pace
+"Des séances écrites, des quiz et des projets, au jour et à l'heure qui vous conviennent.","Written sessions, quizzes and projects, on the days and at the times that suit you."
+Un exemple de semaine. Vous choisissez vos jours et vos heures.,A sample week. You choose your days and hours.
+Séance suivante ouverte,Next session unlocked
+quiz réussi,quiz passed
+Séance,Session
+Quiz,Quiz

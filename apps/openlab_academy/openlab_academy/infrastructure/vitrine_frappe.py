@@ -6,11 +6,12 @@ et une qui regarnirait une FAQ vidée défairait un choix : la case `faq_preremp
 """
 import frappe
 
-from openlab_academy.domain.vitrine import FAQ_INITIALE, Question
+from openlab_academy.domain.vitrine import ASSISTANCE_INITIALE, FAQ_INITIALE, Question
 
 DOCTYPE = "Vitrine OpenLab"
 CHAMP_QUESTIONS = "questions"
 CHAMP_PREREMPLIE = "faq_preremplie"
+CHAMP_ASSISTANCE = "courriel_assistance"
 TABLE_QUESTIONS = "Question Frequente OpenLab"
 
 
@@ -29,6 +30,12 @@ def questions() -> list[Question]:
                      ordre=ligne.ordre or 0, publiee=bool(ligne.publiee)) for ligne in lignes]
 
 
+def courriel_assistance() -> str:
+    """L'adresse de l'assistance réglée dans la console, ou vide : rien n'est alors promis au visiteur."""
+    adresse = (frappe.db.get_single_value(DOCTYPE, CHAMP_ASSISTANCE) or "").strip()
+    return adresse if frappe.utils.validate_email_address(adresse) == adresse else ""
+
+
 def preparer() -> None:
     """Remplit la FAQ initiale une seule fois dans la vie du site. Idempotent.
 
@@ -43,5 +50,7 @@ def preparer() -> None:
         for q in FAQ_INITIALE:
             doc.append(CHAMP_QUESTIONS, {"question": q.question, "reponse": q.reponse,
                                          "ordre": q.ordre, "publiee": int(q.publiee)})
+    if not doc.get(CHAMP_ASSISTANCE):
+        doc.set(CHAMP_ASSISTANCE, ASSISTANCE_INITIALE)
     doc.set(CHAMP_PREREMPLIE, 1)
     doc.save(ignore_permissions=True)
