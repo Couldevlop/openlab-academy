@@ -24,7 +24,8 @@ from openlab_academy.domain.verrou import ExercicesVerrouilles
 from openlab_academy.infrastructure import contenus_parcours_frappe as contenus
 from openlab_academy.infrastructure import editorjs
 from openlab_academy.infrastructure import reglages_source_frappe
-from openlab_academy.infrastructure.depot_dossiers_frappe import DOSSIER, DepotDossiersFrappe
+from openlab_academy.infrastructure.depot_dossiers_frappe import (DOSSIER, DepotDossiersFrappe,
+                                                                  ParcoursGratuitsFrappe)
 from openlab_academy.infrastructure.depot_ouvertures_frappe import DelaiExercicesFrappe, DepotOuverturesFrappe
 from openlab_academy.infrastructure.visibilite_frappe import CHAMP_VIDEO, SourceVisibiliteFrappe
 
@@ -529,6 +530,8 @@ def avant_certificat(doc, method=None) -> None:
     délivre (évaluateur, administrateur) n'est jamais arrêté par le paiement."""
     if _concerne(frappe.session.user):
         _refuser(doc.course, doc.member)
+        if ParcoursGratuitsFrappe().gratuit(doc.course):
+            frappe.throw("Un parcours gratuit ne délivre pas de certificat.", frappe.PermissionError)
 
 
 # --- soumissions : parcours bloqué, puis verrou des exercices ----------------------------------------------

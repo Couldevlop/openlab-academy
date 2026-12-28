@@ -189,6 +189,7 @@ class DepotFrappe:
                     CHAMP_SEQUENTIEL: int(p.progression_sequentielle)}
         if p.gratuit and not (cours_id and gratuite_administree_frappe.decidee(cours_id)):
             drapeaux[CHAMP_GRATUIT] = 1
+            drapeaux["enable_certification"] = 0  # `completer` écrit sans passer par le document
         if p.mise_en_avant:
             drapeaux["featured"] = 1
         return drapeaux

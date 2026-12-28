@@ -81,7 +81,7 @@
       <div id="onglets">
         <button type="button" class="onglet actif" data-vue="0" data-titre="{{ _('Exemple de copie annotée') }}"><h3><span class="ico">✎</span>{{ _("Chaque travail corrigé un par un") }}</h3><p>{{ _("Relu, annoté et noté. Vous savez exactement quoi améliorer.") }}</p><span class="jauge"></span></button>
         <button type="button" class="onglet" data-vue="1" data-titre="{{ _('Exemple de grille') }}"><h3><span class="ico">▤</span>{{ _("Une grille connue d'avance") }}</h3><p>{{ _("Les critères sont publiés avant le rendu : pas de surprise à la note.") }}</p><span class="jauge"></span></button>
-        <button type="button" class="onglet" data-vue="2" data-titre="{{ _('Une semaine de promotion') }}"><h3><span class="ico">◷</span>{{ _("Des promotions à heure fixe") }}</h3><p>{{ _("Des séances en ligne avec un groupe, à l'heure d'Abidjan. Ou à votre rythme pour les parcours libres.") }}</p><span class="jauge"></span></button>
+        <button type="button" class="onglet" data-vue="2" data-titre="{{ _('Une semaine à votre rythme') }}"><h3><span class="ico">◷</span>{{ _("Vous avancez à votre rythme") }}</h3><p>{{ _("Des séances écrites, des quiz et des projets, au jour et à l'heure qui vous conviennent.") }}</p><span class="jauge"></span></button>
         <button type="button" class="onglet" data-vue="3" data-titre="{{ _('Certificat') }}"><h3><span class="ico">★</span>{{ _("Un certificat qui prouve") }}</h3><p>{{ _("Pour les parcours payants : il atteste de projets réellement livrés et corrigés.") }}</p><span class="jauge"></span></button>
       </div>
       <div class="ecran">
@@ -98,8 +98,8 @@
           {%- endfor %}
         </div>
         <div class="vue-atout">
-          <div class="agenda"><div>{{ _("Lun") }}</div><div>{{ _("Mar") }}</div><div>{{ _("Mer") }}</div><div>{{ _("Jeu") }}</div><div>{{ _("Ven") }}</div><div>·</div><div class="seance">18 h</div><div>·</div><div class="seance">18 h</div><div>·</div><div>·</div><div class="seance">{{ _("Projet") }}</div><div>·</div><div>·</div><div>·</div></div>
-          <p style="margin:1.2rem 0 0;color:#4a5163">{{ _("Heure d'Abidjan (GMT). La promotion avance ensemble.") }}</p>
+          <div class="agenda"><div>{{ _("Lun") }}</div><div>{{ _("Mar") }}</div><div>{{ _("Mer") }}</div><div>{{ _("Jeu") }}</div><div>{{ _("Ven") }}</div><div>·</div><div class="seance">{{ _("Séance") }}</div><div>·</div><div class="seance">{{ _("Quiz") }}</div><div>·</div><div>·</div><div class="seance">{{ _("Projet") }}</div><div>·</div><div>·</div><div>·</div></div>
+          <p style="margin:1.2rem 0 0;color:#4a5163">{{ _("Un exemple de semaine. Vous choisissez vos jours et vos heures.") }}</p>
         </div>
         <div class="vue-atout">
           <div class="certif"><div class="sceau"><span>OPENLAB</span></div><b style="font:800 1.1rem var(--display);color:var(--navy)">{{ _("Certificat de réussite") }}</b><p style="margin:.4rem 0 0;color:#4a5163">{{ _("Parcours payants : projets livrés et corrigés") }}</p></div>
@@ -131,7 +131,7 @@
           <div><h3>{{ _("Rien ne se perd") }}</h3><p>{{ _("Corrections, séances, échéances : tout arrive dans votre espace.") }}</p><small class="exemple">{{ _("Exemples de notifications.") }}</small></div>
           <div class="alertes" id="alertes">
             <div class="alerte"><i style="color:#27ae60;background:#27ae60"></i><span><b>{{ _("Copie corrigée") }}</b><small>{{ _("grille détaillée") }}</small></span></div>
-            <div class="alerte"><i style="color:#2890c8;background:#2890c8"></i><span><b>{{ _("Séance ce soir, 18 h") }}</b><small>{{ _("heure d'Abidjan") }}</small></span></div>
+            <div class="alerte"><i style="color:#2890c8;background:#2890c8"></i><span><b>{{ _("Séance suivante ouverte") }}</b><small>{{ _("quiz réussi") }}</small></span></div>
             <div class="alerte"><i style="color:#f39a5b;background:#f39a5b"></i><span><b>{{ _("Rendu attendu vendredi") }}</b><small>{{ _("dans 3 jours") }}</small></span></div>
           </div>
         </div>

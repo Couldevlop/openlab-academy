@@ -626,6 +626,33 @@
 
 .ol-retour { padding: 3rem 0 0; }
 
+/* --- pages « déroulement » et « besoin d'aide » d'une formation ----------- */
+
+.ol-guide { padding-top: 2.5rem; padding-bottom: 4rem; }
+.ol-guide > * { max-width: 46rem; }
+/* le fil d'Ariane de la fiche est blanc, pour sa bannière sombre : ici le fond est clair */
+.ol-guide .ol-fil, .ol-guide .ol-fil a { color: var(--ol-navy-soft); }
+.ol-guide h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 1rem 0 0.75rem; }
+.ol-guide h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; }
+.ol-guide p, .ol-guide li, .ol-guide dd { line-height: 1.7; }
+.ol-guide-intro { font-size: 1.1rem; }
+.ol-guide-supports { margin: 0; }
+.ol-guide-supports > div {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--ol-mist);
+}
+.ol-guide-supports dt { font-weight: 700; color: var(--ol-navy); }
+.ol-guide-supports dd { margin: 0; }
+.ol-guide-conseils { padding-left: 1.2rem; }
+.ol-guide-conseils li + li { margin-top: 0.5rem; }
+.ol-guide-questions details { border-top: 1px solid var(--ol-mist); padding: 0.9rem 0; }
+.ol-guide-questions summary { cursor: pointer; font-weight: 700; color: var(--ol-navy); }
+.ol-guide-suite { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.5rem; }
+@media (max-width: 40rem) { .ol-guide-supports > div { grid-template-columns: 1fr; } }
+
 /* --- page « parcours fermé » ---------------------------------------------- */
 
 .ol-parcours-ferme { max-width: 40rem; margin: 4rem auto; padding: 0 1.25rem; }
