@@ -483,6 +483,31 @@ class TestLesCohortesVuesDeLaFacade(FrappeTestCase):
 
 
 class TestLesPetitsOutilsDuCatalogue(FrappeTestCase):
+    def periode(self, debut, fin, langue="fr"):
+        avant = frappe.local.lang
+        frappe.local.lang = langue
+        try:
+            return catalogue_public.periode_lisible(debut, fin)
+        finally:
+            frappe.local.lang = avant
+
+    def test_une_periode_se_lit_en_toutes_lettres(self):
+        self.assertEqual(self.periode("2027-01-04", "2027-02-04"), "4 janvier au 4 février 2027")
+
+    def test_l_annee_se_repete_quand_elle_change_et_le_premier_s_ecrit_1er(self):
+        self.assertEqual(self.periode("2026-12-01", "2027-01-01"), "1er décembre 2026 au 1er janvier 2027")
+
+    def test_une_periode_se_lit_aussi_en_anglais(self):
+        self.assertEqual(self.periode("2027-01-04", "2027-02-04", "en"), "January 4, 2027 to February 4, 2027")
+
+    def test_sans_dates_la_periode_est_vide(self):
+        self.assertEqual(self.periode(None, "2027-02-04"), "")
+        self.assertEqual(self.periode("2027-01-04", ""), "")
+
+    def test_la_fiche_affiche_la_periode_et_non_les_dates_brutes(self):
+        gabarit = (Path(catalogue_public.__file__).parent / "parcours-public.html").read_text(encoding="utf-8")
+        self.assertIn('data-role="session-dates">{{ periode | e }}</dd>', gabarit)
+
     def tearDown(self):
         frappe.db.rollback()
 
