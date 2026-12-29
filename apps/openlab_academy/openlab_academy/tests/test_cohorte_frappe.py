@@ -39,26 +39,25 @@ class TestDepotCohortesFrappe(FrappeTestCase):
         cours = DepotFrappe(commit=False).creer(p)
         depot = DepotCohortesFrappe()
         nom = depot.creer(Cohorte.pilote(p, LUNDI, STANDARD, Reglages()))
-        self.assertEqual(depot.trouver("Promo 1 — Parcours cohorte test · Standard 12 h"), nom)
+        self.assertEqual(depot.trouver("Promo 1 — Parcours cohorte test"), nom)
         b = frappe.get_doc("LMS Batch", nom)
         self.assertEqual([c.course for c in b.courses], [cours])
         self.assertEqual((b.paid_batch, b.published, b.medium, b.timezone), (0, 1, "Online", "Africa/Abidjan"))
         self.assertEqual((str(b.start_date), str(b.end_date)), ("2026-11-02", "2027-02-22"))
-        self.assertEqual((str(b.start_time), str(b.end_time)), ("18:30:00", "20:30:00"))
+        self.assertEqual((str(b.start_time).zfill(8), str(b.end_time)), ("00:00:00", "23:59:00"))
         self.assertEqual((b.allow_self_enrollment, b.certification, b.evaluation), (1, 1, 1))
-        self.assertIn("12 h par semaine", b.batch_details)
-        self.assertIn("Séances de 18 h 30 à 20 h 30 (heure d'Abidjan).", b.batch_details)
+        # aucune séance en direct : ni horaire, ni soirée, ni jours de travail
+        self.assertEqual(b.batch_details, "<p>Ouvert du 02/11/2026 au 22/02/2027 inclus, à toute heure.</p>")
+        self.assertNotIn("soirée", b.description)
         # sans places, le LMS masque « Enroll Now » : aucune inscription autonome possible
         self.assertEqual(b.seat_count, 30)
 
-    def test_places_et_seances_des_reglages(self):
+    def test_places_des_reglages(self):
         p = parcours(title="Parcours cohorte réglée")
         DepotFrappe(commit=False).creer(p)
-        reglages = Reglages(heure_debut="19:00", heure_fin="21:00", places_par_cohorte=12)
+        reglages = Reglages(places_par_cohorte=12)
         b = frappe.get_doc("LMS Batch", DepotCohortesFrappe().creer(Cohorte.pilote(p, LUNDI, STANDARD, reglages)))
         self.assertEqual(b.seat_count, 12)
-        self.assertIn("Séances de 19 h à 21 h", b.batch_details)
-        self.assertNotIn("18 h 30", b.batch_details)
 
     def test_lot_fenetre_cree(self):
         p = parcours(title="Parcours fenêtre test", acces_limite_a_la_cohorte=True)
@@ -120,8 +119,8 @@ class TestCommandeCohorte(FrappeTestCase):
         self.pilote(PILOTE_ORDINAIRE)
         resultat = commande.ouvrir_pilote(rythme="intensif", commit=False)
         b = frappe.get_doc("LMS Batch", resultat["cohorte"])
-        self.assertTrue(b.title.endswith("· Intensif 16 h"))
-        self.assertIn("3 h les samedi et dimanche", b.batch_details)
+        self.assertTrue(b.title.endswith("· Intensif"))
+        self.assertIn("à toute heure", b.batch_details)
 
     def test_rythme_inconnu_refuse(self):
         with self.assertRaisesRegex(ValueError, "rythme « turbo » inconnu"):

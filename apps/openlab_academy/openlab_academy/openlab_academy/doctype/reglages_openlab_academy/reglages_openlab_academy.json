@@ -24,9 +24,6 @@
   "section_rythmes",
   "rythmes",
   "section_seances",
-  "heure_debut",
-  "heure_fin",
-  "col_seances",
   "fuseau",
   "section_cohorte",
   "parcours_pilote",
@@ -167,24 +164,7 @@
   {
    "fieldname": "section_seances",
    "fieldtype": "Section Break",
-   "label": "Séances"
-  },
-  {
-   "default": "18:30:00",
-   "fieldname": "heure_debut",
-   "fieldtype": "Time",
-   "label": "Début des séances"
-  },
-  {
-   "default": "20:30:00",
-   "fieldname": "heure_fin",
-   "fieldtype": "Time",
-   "label": "Fin des séances"
-  },
-  {
-   "fieldname": "col_seances",
-   "fieldtype": "Column Break",
-   "label": ""
+   "label": "Fuseau"
   },
   {
    "default": "Africa/Abidjan",
@@ -365,7 +345,7 @@
  ],
  "issingle": 1,
  "istable": 0,
- "modified": "2026-12-28 21:30:00.000000",
+ "modified": "2026-12-29 06:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenLab Academy",
  "name": "Reglages OpenLab Academy",

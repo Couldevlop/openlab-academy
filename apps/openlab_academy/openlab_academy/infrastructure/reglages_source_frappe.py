@@ -10,13 +10,6 @@ PLATEFORME_DEFAUT = {"nom_plateforme": "OpenLab Academy", "logo": "/assets/openl
                      "langue": "fr", "devise": "XOF"}
 
 
-def _hhmm(valeur) -> str:
-    """Les champs Time arrivent en « HH:MM:SS » ou en timedelta ; le domaine attend « HH:MM »."""
-    texte = str(valeur or "")
-    heures, minutes = texte.split(":")[:2]
-    return f"{int(heures):02d}:{minutes}"
-
-
 def _est_initialise(doc) -> bool:
     return bool(doc.get("rythmes"))
 
@@ -33,7 +26,7 @@ def vers_domaine(doc) -> Reglages:
         exigences_communes=tuple(e.texte for e in doc.exigences),
         rythmes=tuple(Rythme(r.code or "", r.libelle or "", tuple(int(r.get(j) or 0) for j in JOURS))
                       for r in doc.rythmes),
-        heure_debut=_hhmm(doc.heure_debut), heure_fin=_hhmm(doc.heure_fin), fuseau=doc.fuseau or "",
+        fuseau=doc.fuseau or "",
         parcours_pilote=doc.parcours_pilote or "", formateur=doc.formateur or "",
         places_par_cohorte=int(doc.places_par_cohorte or 0),
         ouverture_lancement=getdate(doc.ouverture_lancement) if doc.ouverture_lancement else None,
@@ -87,7 +80,7 @@ def initialiser() -> None:
         "delai_ouverture_semaines": d.delai_ouverture_semaines, "jour_ouverture": JOURS[d.jour_ouverture].capitalize(),
         "questions_par_quiz": d.questions_par_quiz, "tentatives_max": d.tentatives_max, "score_min": d.score_min,
         "delai_exercices_minutes": d.delai_exercices_minutes,
-        "heure_debut": f"{d.heure_debut}:00", "heure_fin": f"{d.heure_fin}:00", "fuseau": d.fuseau,
+        "fuseau": d.fuseau,
         "parcours_pilote": d.parcours_pilote, "formateur": d.formateur, "places_par_cohorte": d.places_par_cohorte,
         "source_pyodide": d.source_pyodide,
         "catalogue_unique": int(d.catalogue_unique),

@@ -26,11 +26,6 @@ class TestRythme(unittest.TestCase):
         self.assertEqual(r.heures, 16)
         self.assertEqual(r.semaine, tuple(zip(JOURS_SEMAINE, (2, 2, 2, 2, 2, 3, 3))))
 
-    def test_descriptif_regroupe_les_jours(self):
-        self.assertEqual(rythme(heures=(2, 2, 2, 2, 2, 3, 3)).descriptif,
-                         "16 h par semaine : 2 h les lundi, mardi, mercredi, jeudi et vendredi, 3 h les samedi et dimanche")
-        self.assertEqual(rythme(heures=(0, 0, 0, 0, 0, 4, 0)).descriptif, "4 h par semaine : 4 h le samedi")
-
     def test_sept_jours_obligatoires(self):
         with self.assertRaisesRegex(ReglagesInvalides, "7 valeurs"):
             rythme(heures=(2, 2))
@@ -51,7 +46,7 @@ class TestReglagesParDefaut(unittest.TestCase):
         r = Reglages()
         self.assertEqual((r.projets_par_portfolio, r.heures_par_module, r.delai_ouverture_semaines, r.jour_ouverture),
                          (10, 8, 2, 0))
-        self.assertEqual((r.heure_debut, r.heure_fin, r.fuseau), ("18:30", "20:30", "Africa/Abidjan"))
+        self.assertEqual(r.fuseau, "Africa/Abidjan")
         self.assertEqual((r.parcours_pilote, r.formateur), (TITRE_LANCEMENT, "Administrator"))
         self.assertIsNone(r.ouverture_lancement)
         self.assertIsNone(r.fermeture_lancement)
@@ -92,14 +87,6 @@ class TestInvariantsReglages(unittest.TestCase):
     def test_codes_de_rythme_uniques(self):
         with self.assertRaisesRegex(ReglagesInvalides, "code de rythme « r » en double"):
             Reglages(rythmes=(rythme(), rythme()))
-
-    def test_seance_coherente(self):
-        with self.assertRaisesRegex(ReglagesInvalides, "la séance doit finir après son début"):
-            Reglages(heure_debut="20:30", heure_fin="18:30")
-
-    def test_format_heure(self):
-        with self.assertRaisesRegex(ReglagesInvalides, "heure « 25:00 » invalide"):
-            Reglages(heure_debut="25:00", heure_fin="26:00")
 
     def test_valeurs_positives(self):
         for champ in ("projets_par_portfolio", "heures_par_module"):

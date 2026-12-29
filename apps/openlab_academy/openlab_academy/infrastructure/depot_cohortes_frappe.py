@@ -9,7 +9,8 @@ from openlab_academy.infrastructure.depot_dossiers_frappe import ParcoursGratuit
 
 
 def details_fenetre(debut: datetime.date, fin: datetime.date) -> str:
-    """La phrase que l'apprenant lit sur la cohorte-fenêtre ; écrite à la création et à chaque déplacement."""
+    """La phrase que l'apprenant lit sur sa cohorte : aucune séance en direct, donc aucun horaire ; écrite à
+    la création et à chaque déplacement."""
     return f"<p>Ouvert du {debut:%d/%m/%Y} au {fin:%d/%m/%Y} inclus, à toute heure.</p>"
 
 
@@ -61,16 +62,13 @@ class DepotCohortesFrappe:
             raise ValueError(f"cours « {cohorte.cours} » introuvable : publiez les parcours d'abord")
         if cohorte.rythme is None:
             description = "Parcours en vidéo, à votre rythme : quiz, exercices et projet final corrigé sur la plateforme."
-            details = details_fenetre(cohorte.debut, cohorte.fin)
         else:
-            description = "Cohorte pilote en soirée : modules hebdomadaires, semaines projet, capstone devant jury."
-            details = (f"<p><b>Format {cohorte.rythme.libelle.lower()}</b> — {cohorte.rythme.descriptif}.</p>"
-                       f"<p>{cohorte.seances}</p>")
+            description = "Cohorte pilote, à votre rythme : modules hebdomadaires, semaines projet, capstone devant jury."
         return frappe.get_doc({
             "doctype": "LMS Batch", "title": cohorte.titre, "published": 1, "medium": "Online",
             "start_date": cohorte.debut, "end_date": cohorte.fin,
-            "start_time": cohorte.heure_debut, "end_time": cohorte.heure_fin, "timezone": cohorte.fuseau,
-            "description": description, "batch_details": details,
+            "start_time": "00:00", "end_time": "23:59", "timezone": cohorte.fuseau,
+            "description": description, "batch_details": details_fenetre(cohorte.debut, cohorte.fin),
             "instructors": [{"instructor": self._formateur}], "courses": [{"course": cours}],
             "allow_self_enrollment": 1, "seat_count": cohorte.places,
             "certification": int(not ParcoursGratuitsFrappe().gratuit(cours)), "evaluation": 1,
