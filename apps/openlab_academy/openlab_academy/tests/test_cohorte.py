@@ -34,22 +34,22 @@ class TestChargeDuParcours(unittest.TestCase):
 class TestCohortePilote(unittest.TestCase):
     def test_pilote_calee_sur_le_parcours_et_les_reglages(self):
         c = Cohorte.pilote(parcours(title="Fondamentaux"), LUNDI, STANDARD, REGLAGES)
-        self.assertEqual(c.titre, "Promo 1 — Fondamentaux · Standard 12 h")
+        self.assertEqual(c.titre, "Promo 1 — Fondamentaux")
         self.assertEqual((c.cours, c.debut, c.rythme), ("Fondamentaux", LUNDI, STANDARD))
         self.assertEqual(c.fin, LUNDI + datetime.timedelta(weeks=16))
-        self.assertEqual((c.heure_debut, c.heure_fin, c.fuseau), ("18:30", "20:30", "Africa/Abidjan"))
+        self.assertEqual(c.fuseau, "Africa/Abidjan")
 
     def test_pilote_intensive_plus_courte(self):
         c = Cohorte.pilote(parcours(title="Fondamentaux"), LUNDI, INTENSIF, REGLAGES)
-        self.assertEqual(c.titre, "Promo 1 — Fondamentaux · Intensif 16 h")
+        self.assertEqual(c.titre, "Promo 1 — Fondamentaux · Intensif")
         self.assertEqual(c.fin, LUNDI + datetime.timedelta(weeks=12))  # 188 / 16 = 11,75
 
-    def test_seances_et_rythme_personnalises(self):
-        reglages = Reglages(heure_debut="19:00", heure_fin="21:00", fuseau="Africa/Dakar")
+    def test_fuseau_et_rythme_personnalises(self):
+        reglages = Reglages(fuseau="Africa/Dakar")
         week_end = Rythme("week-end", "Week-end", (0, 0, 0, 0, 0, 5, 5))
         c = Cohorte.pilote(parcours(title="P"), LUNDI, week_end, reglages)
-        self.assertEqual((c.heure_debut, c.heure_fin, c.fuseau), ("19:00", "21:00", "Africa/Dakar"))
-        self.assertEqual(c.titre, "Promo 1 — P · Week-end 10 h")
+        self.assertEqual(c.fuseau, "Africa/Dakar")
+        self.assertEqual(c.titre, "Promo 1 — P · Week-end")
         self.assertEqual(c.fin, LUNDI + datetime.timedelta(weeks=19))  # 188 / 10 = 18,8
 
     def test_places_reglees(self):
@@ -59,23 +59,12 @@ class TestCohortePilote(unittest.TestCase):
 
     def test_places_positives(self):
         with self.assertRaisesRegex(CohorteInvalide, "au moins une place"):
-            Cohorte("T", "C", LUNDI, LUNDI + datetime.timedelta(days=1), "18:30", "20:30", "Africa/Abidjan",
+            Cohorte("T", "C", LUNDI, LUNDI + datetime.timedelta(days=1), "Africa/Abidjan",
                     STANDARD, places=0)
-
-    def test_seances_lisibles_tirees_des_horaires(self):
-        c = Cohorte.pilote(parcours(title="P"), LUNDI, STANDARD, REGLAGES)
-        self.assertEqual(c.seances, "Séances de 18 h 30 à 20 h 30 (heure d'Abidjan).")
-        autre = Cohorte.pilote(parcours(title="P"), LUNDI, STANDARD,
-                               Reglages(heure_debut="19:00", heure_fin="21:05", fuseau="Africa/Dakar"))
-        self.assertEqual(autre.seances, "Séances de 19 h à 21 h 05 (fuseau Africa/Dakar).")
 
     def test_fin_apres_debut(self):
         with self.assertRaisesRegex(CohorteInvalide, "la fin doit suivre le début"):
-            Cohorte("T", "C", LUNDI, LUNDI, "18:30", "20:30", "Africa/Abidjan", STANDARD)
-
-    def test_horaires_coherents(self):
-        with self.assertRaisesRegex(CohorteInvalide, "horaire"):
-            Cohorte("T", "C", LUNDI, LUNDI + datetime.timedelta(days=1), "20:30", "18:30", "Africa/Abidjan", STANDARD)
+            Cohorte("T", "C", LUNDI, LUNDI, "Africa/Abidjan", STANDARD)
 
 
 class TestCohorteFenetre(unittest.TestCase):
@@ -83,10 +72,9 @@ class TestCohorteFenetre(unittest.TestCase):
         c = Cohorte.fenetre(parcours(title="IA"), LUNDI, REGLAGES)
         self.assertEqual(c.titre, "Promo 1 — IA")
         self.assertEqual((c.cours, c.debut, c.fin), ("IA", LUNDI, datetime.date(2026, 12, 2)))
-        self.assertEqual((c.heure_debut, c.heure_fin, c.fuseau), ("00:00", "23:59", "Africa/Abidjan"))
+        self.assertEqual(c.fuseau, "Africa/Abidjan")
         self.assertIsNone(c.rythme)
         self.assertEqual((c.places, PLACES_FENETRE), (10_000, 10_000))
-        self.assertEqual(c.seances, "Accès libre, à toute heure.")
 
     def test_fenetre_fin_de_mois(self):
         c = Cohorte.fenetre(parcours(title="IA"), datetime.date(2027, 1, 31), REGLAGES)
@@ -120,27 +108,27 @@ class TestOuvrirCohorte(unittest.TestCase):
         cas = OuvrirCohorte(depot, REGLAGES)
         premiere = cas.executer(parcours(title="P0"), LUNDI)
         seconde = cas.executer(parcours(title="P0"), LUNDI + datetime.timedelta(weeks=1))
-        self.assertEqual(premiere, ("Promo 1 — P0 · Standard 12 h", True))
-        self.assertEqual(seconde, ("Promo 1 — P0 · Standard 12 h", False))
-        self.assertEqual(depot.cohortes["Promo 1 — P0 · Standard 12 h"].debut, LUNDI)
+        self.assertEqual(premiere, ("Promo 1 — P0", True))
+        self.assertEqual(seconde, ("Promo 1 — P0", False))
+        self.assertEqual(depot.cohortes["Promo 1 — P0"].debut, LUNDI)
 
     def test_les_deux_formats_coexistent(self):
         depot = DepotCohortesEnMemoire()
         cas = OuvrirCohorte(depot, REGLAGES)
         cas.executer(parcours(title="P0"), LUNDI)
         cas.executer(parcours(title="P0"), LUNDI, INTENSIF)
-        self.assertEqual(sorted(depot.cohortes), ["Promo 1 — P0 · Intensif 16 h", "Promo 1 — P0 · Standard 12 h"])
+        self.assertEqual(sorted(depot.cohortes), ["Promo 1 — P0", "Promo 1 — P0 · Intensif"])
 
     def test_debut_par_defaut_selon_delai_et_jour_regles(self):
         jeudi = datetime.date(2026, 10, 15)
         depot = DepotCohortesEnMemoire()
         OuvrirCohorte(depot, REGLAGES, aujourd_hui=lambda: jeudi).executer(parcours(title="P0"))
-        self.assertEqual(depot.cohortes["Promo 1 — P0 · Standard 12 h"].debut, datetime.date(2026, 11, 2))
+        self.assertEqual(depot.cohortes["Promo 1 — P0"].debut, datetime.date(2026, 11, 2))
 
         depot = DepotCohortesEnMemoire()
         samedi_dans_une_semaine = Reglages(delai_ouverture_semaines=1, jour_ouverture=5)
         OuvrirCohorte(depot, samedi_dans_une_semaine, aujourd_hui=lambda: jeudi).executer(parcours(title="P0"))
-        debut = depot.cohortes["Promo 1 — P0 · Standard 12 h"].debut
+        debut = depot.cohortes["Promo 1 — P0"].debut
         self.assertEqual((debut, debut.weekday()), (datetime.date(2026, 10, 24), 5))
 
 
