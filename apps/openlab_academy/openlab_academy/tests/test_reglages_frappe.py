@@ -54,14 +54,14 @@ class TestSourceReglagesFrappe(FrappeTestCase):
         vider()
         source.initialiser()
         doc = frappe.get_single(DOCTYPE)
-        doc.update({"heures_par_module": 6, "jour_ouverture": "Samedi", "heure_debut": "19:00:00",
+        doc.update({"heures_par_module": 6, "jour_ouverture": "Samedi",
                     "questions_par_quiz": 4, "tentatives_max": 2, "score_min": 80, "delai_exercices_minutes": 30,
-                    "heure_fin": "21:00:00", "parcours_pilote": "Développeur Python", "places_par_cohorte": 12})
+                    "parcours_pilote": "Développeur Python", "places_par_cohorte": 12})
         doc.append("rythmes", {"code": "week-end", "libelle": "Week-end", "samedi": 5, "dimanche": 5})
         doc.save(ignore_permissions=True)
         r = source.charger()
-        self.assertEqual((r.heures_par_module, r.jour_ouverture, r.heure_debut, r.heure_fin, r.parcours_pilote),
-                         (6, 5, "19:00", "21:00", "Développeur Python"))
+        self.assertEqual((r.heures_par_module, r.jour_ouverture, r.parcours_pilote),
+                         (6, 5, "Développeur Python"))
         self.assertEqual(r.rythme("week-end").heures, 10)
         self.assertEqual(r.places_par_cohorte, 12)
         self.assertEqual((r.questions_par_quiz, r.tentatives_max, r.score_min, r.delai_exercices_minutes),

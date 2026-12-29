@@ -4,7 +4,6 @@ Les valeurs par défaut sont celles du lancement ; les invariants garantissent q
 ne peut être enregistré.
 """
 import datetime
-import re
 from dataclasses import dataclass, field
 
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
@@ -34,7 +33,6 @@ TITRES_LANCEMENT = (
     "Initiation à l'IA : comprendre le vocabulaire et savoir juger",
 )
 TITRE_LANCEMENT = TITRES_LANCEMENT[0]  # le parcours pilote : celui par lequel on entre
-_HEURE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 # Pyodide, l'interpréteur Python du navigateur : version figée, servie par le CDN du projet.
 # Réglable pour une installation hors ligne ou pour figer la version d'une promotion.
 SOURCE_PYODIDE_DEFAUT = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/"
@@ -42,10 +40,6 @@ SOURCE_PYODIDE_DEFAUT = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/"
 
 class ReglagesInvalides(ValueError):
     """Un réglage est incohérent."""
-
-
-def _enumerer(mots: list[str]) -> str:
-    return mots[0] if len(mots) == 1 else f"{', '.join(mots[:-1])} et {mots[-1]}"
 
 
 @dataclass(frozen=True)
@@ -73,15 +67,6 @@ class Rythme:
     @property
     def semaine(self) -> tuple[tuple[str, int], ...]:
         return tuple(zip(JOURS, self.heures_par_jour))
-
-    @property
-    def descriptif(self) -> str:
-        groupes: dict[int, list[str]] = {}
-        for jour, heures in self.semaine:
-            if heures:
-                groupes.setdefault(heures, []).append(jour)
-        parties = [f"{h} h {'le' if len(j) == 1 else 'les'} {_enumerer(j)}" for h, j in groupes.items()]
-        return f"{self.heures} h par semaine : {', '.join(parties)}"
 
 
 @dataclass(frozen=True)
@@ -143,8 +128,6 @@ class Reglages:
     bareme: tuple[CritereBareme, ...] = BAREME_DEFAUT
     exigences_communes: tuple[str, ...] = EXIGENCES_DEFAUT
     rythmes: tuple[Rythme, ...] = field(default=RYTHMES_DEFAUT)
-    heure_debut: str = "18:30"
-    heure_fin: str = "20:30"
     fuseau: str = "Africa/Abidjan"
     parcours_pilote: str = TITRE_LANCEMENT
     formateur: str = "Administrator"
@@ -179,11 +162,6 @@ class Reglages:
                 raise ReglagesInvalides(f"{champ} manquant")
         self._verifier_bareme()
         self._verifier_rythmes()
-        for heure in (self.heure_debut, self.heure_fin):
-            if not _HEURE.match(heure):
-                raise ReglagesInvalides(f"heure « {heure} » invalide (format HH:MM)")
-        if self.heure_fin <= self.heure_debut:
-            raise ReglagesInvalides("la séance doit finir après son début")
         if (self.ouverture_lancement and self.fermeture_lancement
                 and self.fermeture_lancement <= self.ouverture_lancement):
             raise ReglagesInvalides("la date de fin des parcours de lancement doit suivre leur date d'ouverture")
