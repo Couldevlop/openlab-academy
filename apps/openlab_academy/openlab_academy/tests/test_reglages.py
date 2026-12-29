@@ -1,4 +1,5 @@
 import dataclasses
+import datetime
 import unittest
 
 from openlab_academy.domain.reglages import (TITRE_LANCEMENT, CritereBareme, Reglages, ReglagesExercices,
@@ -9,6 +10,14 @@ JOURS_SEMAINE = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "d
 
 def rythme(code="r", heures=(2, 0, 0, 0, 0, 3, 3), libelle="R"):
     return Rythme(code=code, libelle=libelle, heures_par_jour=heures)
+
+
+class TestDatesDeLancement(unittest.TestCase):
+    def test_la_fin_suit_l_ouverture(self):
+        ouverture = datetime.date(2027, 2, 4)
+        Reglages(ouverture_lancement=ouverture, fermeture_lancement=datetime.date(2027, 12, 31))
+        with self.assertRaisesRegex(ReglagesInvalides, "date de fin"):
+            Reglages(ouverture_lancement=ouverture, fermeture_lancement=ouverture)
 
 
 class TestRythme(unittest.TestCase):
@@ -45,6 +54,7 @@ class TestReglagesParDefaut(unittest.TestCase):
         self.assertEqual((r.heure_debut, r.heure_fin, r.fuseau), ("18:30", "20:30", "Africa/Abidjan"))
         self.assertEqual((r.parcours_pilote, r.formateur), (TITRE_LANCEMENT, "Administrator"))
         self.assertIsNone(r.ouverture_lancement)
+        self.assertIsNone(r.fermeture_lancement)
         self.assertEqual([(c.nom, c.poids) for c in r.bareme],
                          [("Fonctionnel", 40), ("Qualité & tests", 25), ("Architecture", 15), ("Sécurité", 10),
                           ("Documentation", 10)])

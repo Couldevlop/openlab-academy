@@ -28,6 +28,7 @@ import type {
   DepotIntendance,
   DepotPaiement,
   DepotPilotage,
+  DepotPromotions,
   DepotRelecture,
   DepotRetour,
   DepotVideos,
@@ -35,6 +36,7 @@ import type {
   Navigateur,
   Session,
 } from './ports'
+import { ChangerDates, ConsulterPromotions } from './promotions'
 import { ConsulterRelectures, EnvoyerRelecture, GarderBrouillon, OuvrirRelecture } from './relecture'
 import { ConsulterAccuse, ConsulterRetour } from './retour'
 import { ConsulterVideos, DeposerVideo } from './videos'
@@ -49,6 +51,7 @@ export interface Ports {
   pilotage: DepotPilotage
   videos: DepotVideos
   espace: DepotEspace
+  promotions: DepotPromotions
   session: Session
   navigateur: Navigateur
   brouillons: DepotBrouillons
@@ -62,6 +65,8 @@ export function creerCasUsages(p: Ports) {
     consulterChiffres: new ConsulterChiffres(p.session, p.relecture, p.correction, p.intendance, p.pilotage, p.videos),
     consulterTaches: new ConsulterTaches(p.espace),
     lancerTache: new LancerTache(p.espace),
+    consulterPromotions: new ConsulterPromotions(p.promotions),
+    changerDates: new ChangerDates(p.promotions),
     deposerVideo: new DeposerVideo(p.videos),
     consulterFile: new ConsulterFile(p.correction),
     ouvrirCopie: new OuvrirCopie(p.correction),

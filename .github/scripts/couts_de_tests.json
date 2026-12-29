@@ -119,6 +119,8 @@
     "test_pre_corriger": 0.0,
     "test_presentation": 0.0,
     "test_progression": 0.0,
+    "test_promotion": 0.0,
+    "test_promotions_api": 12.0,
     "test_publier_filieres": 0.8,
     "test_publier_parcours": 0.0,
     "test_rappels": 0.0,

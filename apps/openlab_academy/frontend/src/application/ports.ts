@@ -1,5 +1,6 @@
 // Ports des cas d'usage : ce que l'application attend du monde extérieur (API d'évaluation, appareil, horloge).
 // Les adaptateurs (infrastructure) les implémentent ; un échec d'appel est une ErreurDepot.
+import type { Promotion } from '../domaine/promotions'
 import type { ChargeCorrection, FileCorrection, ResultatLot, VersionTexte, VueCopie } from '../domaine/correction'
 import type { Brouillon, ResumeRelecture, SaisieRelecture, VueRelecture } from '../domaine/relecture'
 import type { FicheIntendance, MoyenConstate, ResumeFinances, VueIntendance } from '../domaine/intendance'
@@ -118,6 +119,12 @@ export interface Horloge {
 export interface DepotVideos {
   inventaire(): Promise<ParcoursVideos[]>
   deposer(dossier: string, seance: string, fichier: File): Promise<{ chemin: string; adresse: string }>
+}
+
+/** Dates des promotions publiées, changées par l'administrateur ; le serveur vérifie le rôle et les dates. */
+export interface DepotPromotions {
+  promotions(): Promise<Promotion[]>
+  changerDates(promotion: string, debut: string, fin: string): Promise<Promotion>
 }
 
 /** Accueil de l'espace et administration générale. L'apprenant est toujours la session ; le serveur

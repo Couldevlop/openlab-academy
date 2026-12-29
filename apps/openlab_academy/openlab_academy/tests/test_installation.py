@@ -57,6 +57,7 @@ class TestInstallation(SansAbimerLeBanc, FrappeTestCase):
     def setUp(self):
         super().setUp()
         frappe.db.set_single_value(REGLAGES, "ouverture_lancement", None)  # indépendant de l'état du banc
+        frappe.db.set_single_value(REGLAGES, "fermeture_lancement", None)
 
     def test_after_install_configure_et_publie(self):
         frappe.db.set_single_value(REGLAGES, "lancement_initialise", 0)

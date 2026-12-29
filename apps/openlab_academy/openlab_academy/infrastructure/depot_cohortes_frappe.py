@@ -8,7 +8,7 @@ from openlab_academy.domain.cohorte import PLACES_FENETRE, Cohorte
 from openlab_academy.infrastructure.depot_dossiers_frappe import ParcoursGratuitsFrappe
 
 
-def _details_fenetre(debut: datetime.date, fin: datetime.date) -> str:
+def details_fenetre(debut: datetime.date, fin: datetime.date) -> str:
     """La phrase que l'apprenant lit sur la cohorte-fenêtre ; écrite à la création et à chaque déplacement."""
     return f"<p>Ouvert du {debut:%d/%m/%Y} au {fin:%d/%m/%Y} inclus, à toute heure.</p>"
 
@@ -52,7 +52,7 @@ class DepotCohortesFrappe:
         page annoncer des dates que la plateforme n'applique plus.
         """
         frappe.db.set_value("LMS Batch", cohorte, {"start_date": debut, "end_date": fin,
-                                                   "batch_details": _details_fenetre(debut, fin)})
+                                                   "batch_details": details_fenetre(debut, fin)})
         frappe.clear_document_cache("LMS Batch", cohorte)
 
     def creer(self, cohorte: Cohorte) -> str:
@@ -61,7 +61,7 @@ class DepotCohortesFrappe:
             raise ValueError(f"cours « {cohorte.cours} » introuvable : publiez les parcours d'abord")
         if cohorte.rythme is None:
             description = "Parcours en vidéo, à votre rythme : quiz, exercices et projet final corrigé sur la plateforme."
-            details = _details_fenetre(cohorte.debut, cohorte.fin)
+            details = details_fenetre(cohorte.debut, cohorte.fin)
         else:
             description = "Cohorte pilote en soirée : modules hebdomadaires, semaines projet, capstone devant jury."
             details = (f"<p><b>Format {cohorte.rythme.libelle.lower()}</b> — {cohorte.rythme.descriptif}.</p>"
