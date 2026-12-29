@@ -28,7 +28,7 @@ class OuvrirCohorte:
     def executer(self, parcours: Parcours, debut: datetime.date | None = None,
                  rythme: Rythme | None = None) -> tuple[str, bool]:
         """Renvoie (identifiant, créée ?). Rythme par défaut : le premier des réglages. Un parcours limité à ses
-        dates reçoit une fenêtre d'un mois, sans rythme, depuis la date d'ouverture réglée."""
+        dates reçoit une fenêtre sans rythme, de la date d'ouverture à la date de fin réglées."""
         if parcours.acces_limite_a_la_cohorte:
             ouverture = date_ouverture(self._reglages.ouverture_lancement, self._aujourd_hui())
             cohorte = Cohorte.fenetre(parcours, debut or ouverture, self._reglages)

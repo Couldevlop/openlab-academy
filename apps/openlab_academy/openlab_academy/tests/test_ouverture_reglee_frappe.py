@@ -33,7 +33,7 @@ class TestOuvertureReglee(SansAbimerLeBanc, FrappeTestCase):
         doc = frappe.get_doc(REGLAGES)
         doc.phase_lancement = 1
         doc.set("parcours_lancement", [{"cours": self.cours}])
-        doc.ouverture_lancement = None
+        doc.ouverture_lancement = doc.fermeture_lancement = None
         doc.save(ignore_permissions=True)
 
     def regler(self, date):
@@ -45,6 +45,15 @@ class TestOuvertureReglee(SansAbimerLeBanc, FrappeTestCase):
         voulue = datetime.date.today() + datetime.timedelta(days=10)
         self.regler(voulue)
         self.assertEqual(self.depot.dates(self.cohorte), (voulue, un_mois_apres(voulue)))
+
+    def test_la_date_de_fin_reglee_ferme_la_fenetre_et_se_change_seule(self):
+        debut = datetime.date.today() + datetime.timedelta(days=10)
+        self.regler(debut)
+        for jours in (100, 200):
+            doc = frappe.get_doc(REGLAGES)
+            doc.fermeture_lancement = debut + datetime.timedelta(days=jours)
+            doc.save(ignore_permissions=True)
+            self.assertEqual(self.depot.dates(self.cohorte), (debut, debut + datetime.timedelta(days=jours)))
 
     def test_la_phrase_lue_par_l_apprenant_suit_les_dates(self):
         """Les dates sont écrites deux fois : dans les champs, et en toutes lettres dans le détail."""

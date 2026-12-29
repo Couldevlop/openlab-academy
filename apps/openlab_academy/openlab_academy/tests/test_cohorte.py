@@ -93,6 +93,10 @@ class TestCohorteFenetre(unittest.TestCase):
         self.assertEqual(c.fin, un_mois_apres(datetime.date(2027, 1, 31)))
         self.assertEqual(c.fin, datetime.date(2027, 2, 28))
 
+    def test_fenetre_jusqu_a_la_fin_reglee(self):
+        fin = datetime.date(2027, 12, 31)
+        self.assertEqual(Cohorte.fenetre(parcours(title="IA"), LUNDI, Reglages(fermeture_lancement=fin)).fin, fin)
+
     def test_fuseau_des_reglages(self):
         c = Cohorte.fenetre(parcours(title="IA"), LUNDI, Reglages(fuseau="Africa/Dakar"))
         self.assertEqual(c.fuseau, "Africa/Dakar")

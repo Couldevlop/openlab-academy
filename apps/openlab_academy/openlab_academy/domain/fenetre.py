@@ -30,6 +30,12 @@ def un_mois_apres(d: datetime.date) -> datetime.date:
     return datetime.date(annee, mois, min(d.day, calendar.monthrange(annee, mois)[1]))
 
 
+def fin_de_fenetre(debut: datetime.date, reglee: datetime.date | None = None) -> datetime.date:
+    """Dernier jour d'une fenêtre : la date de fin réglée, sinon un mois après le début. Une fin réglée qui ne suit
+    pas le début ne décrit aucune fenêtre : le mois s'applique."""
+    return reglee if reglee is not None and reglee > debut else un_mois_apres(debut)
+
+
 def date_ouverture(reglee: datetime.date | None, aujourd_hui: datetime.date) -> datetime.date:
     """Date d'ouverture réglée ; vide ou passée, c'est le jour même."""
     return aujourd_hui if reglee is None or reglee < aujourd_hui else reglee

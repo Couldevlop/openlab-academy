@@ -10,7 +10,7 @@ import datetime
 from collections.abc import Callable
 from typing import Protocol
 
-from openlab_academy.domain.fenetre import un_mois_apres
+from openlab_academy.domain.fenetre import fin_de_fenetre
 
 
 class DepotFenetre(Protocol):
@@ -26,8 +26,8 @@ class RedaterFenetre:
         self._depot = depot
         self._journal = journal
 
-    def executer(self, cours: str, debut: datetime.date) -> bool:
-        """Place la fenêtre du parcours à un mois depuis `debut`. Renvoie vrai si elle a bougé.
+    def executer(self, cours: str, debut: datetime.date, fermeture: datetime.date | None = None) -> bool:
+        """Place la fenêtre du parcours de `debut` à `fermeture`, un mois à défaut. Renvoie vrai si elle a bougé.
 
         Sans cohorte-fenêtre, il n'y a rien à déplacer et ce n'est pas une erreur : le parcours n'a
         pas encore été ouvert, et l'ouverture lira la même date. Des dates déjà bonnes n'écrivent
@@ -36,7 +36,7 @@ class RedaterFenetre:
         nom = self._depot.fenetre_de(cours)
         if nom is None:
             return False
-        fin = un_mois_apres(debut)
+        fin = fin_de_fenetre(debut, fermeture)
         if self._depot.dates(nom) == (debut, fin):
             return False
         self._depot.redater(nom, debut, fin)

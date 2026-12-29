@@ -31,6 +31,6 @@ class ReglagesOpenLabAcademy(Document):
             appliquer_catalogue_unique()
         if self.has_value_changed("progression_verrouillee"):
             appliquer_progression_verrouillee()
-        if not self.has_value_changed("ouverture_lancement"):
+        if not (self.has_value_changed("ouverture_lancement") or self.has_value_changed("fermeture_lancement")):
             return
         lancement.appliquer_ouverture_reglee(commit=False)

@@ -37,6 +37,7 @@ def vers_domaine(doc) -> Reglages:
         parcours_pilote=doc.parcours_pilote or "", formateur=doc.formateur or "",
         places_par_cohorte=int(doc.places_par_cohorte or 0),
         ouverture_lancement=getdate(doc.ouverture_lancement) if doc.ouverture_lancement else None,
+        fermeture_lancement=getdate(doc.get("fermeture_lancement")) if doc.get("fermeture_lancement") else None,
         **({"source_pyodide": doc.source_pyodide.strip()} if doc.get("source_pyodide") else {}),
         catalogue_unique=bool(doc.get("catalogue_unique")),
         progression_verrouillee=bool(doc.get("progression_verrouillee")),
